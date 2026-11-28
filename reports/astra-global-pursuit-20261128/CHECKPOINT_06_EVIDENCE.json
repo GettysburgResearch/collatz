@@ -1,0 +1,68 @@
+{
+  "scope": "Checkpoint 6 reconstructed written arguments and exact finite controls; not complete Collatz verification",
+  "execution": "Coordinator ran every listed script normally and with Python -O on 2026-11-28. All six processes exited zero; counts matched within each pair.",
+  "replays": [
+    {
+      "script": "research/astra-global-pursuit-20261128/check_mixed_mellin.py",
+      "source_sha256": "ad0946eb64772c597711dcf3e4036dc6c9dba1e1eccf455cec10cabeb7949cfc",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "exact_conditional_drifts": 6141,
+        "independent_physical_endpoints": 4094,
+        "exact_coordinate_moments": 22
+      }
+    },
+    {
+      "script": "research/astra-global-pursuit-20261128/wild/check_upward_gain.py",
+      "source_sha256": "65f4225b3cf30ed216f9bc0f9ed899110bb8fa509162372a8455e0bd2356ac98",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "first_upcross_words": 55,
+        "target_multiplicity_gain_pairs": 2000
+      }
+    },
+    {
+      "script": "research/astra-global-pursuit-20261128/arithmetic/check_extremal_gaps.py",
+      "source_sha256": "c6c651dcbe97cb55fae46a562c5ccd687531290be44d864130f497ba8d6eed3e",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "translated_balanced_comparisons": 231,
+        "rational_meshes": 40
+      }
+    }
+  ],
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/MIXED_STOPPED_MELLIN.md",
+      "source_sha256": "72394d4cd4fd0aa1f879e57872758e662d5fd5892bcfd1a53c264cac79aee4b1",
+      "review": "Coordinator reconstruction for agent notes; adaptive-stopping researcher independently reconstructed the coordinator mixed Mellin note. Scope in CHECKPOINT_06_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/UPWARD_GAIN_EXIT.md",
+      "source_sha256": "e0ecda933ac2c45ca86dc212fc159ccac65d2543064324824530d789b2880265",
+      "review": "Coordinator reconstruction for agent notes; adaptive-stopping researcher independently reconstructed the coordinator mixed Mellin note. Scope in CHECKPOINT_06_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/INTEGER_TRIT_PROFILES.md",
+      "source_sha256": "3074fe54338e09a021db4d0a068c5529a66e5ce93662d24a3ed8d3ac17c46840",
+      "review": "Coordinator reconstruction for agent notes; adaptive-stopping researcher independently reconstructed the coordinator mixed Mellin note. Scope in CHECKPOINT_06_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/BALANCED_EXTREMAL_GAPS.md",
+      "source_sha256": "9fbc46ce6e70f107a7d25b745a12094e4be918375a30495cf49e4ec07f60d2a5",
+      "review": "Coordinator reconstruction for agent notes; adaptive-stopping researcher independently reconstructed the coordinator mixed Mellin note. Scope in CHECKPOINT_06_REVIEW.md."
+    }
+  ],
+  "source_statement_checks": [
+    "Weaver18 equation (C.2), including ordered pre-minimum drawup and source-window scope, read in the primary paper.",
+    "Furstenberg1967 Theorem IV.1 read in the original paper at https://mathweb.ucsd.edu/~asalehig/F_Disjointness.pdf; density is used, not an equidistribution rate."
+  ],
+  "lean": "No new local Lean compilation. Earlier thirteen displayed roots remain the full local formal receipt for this pass. Outside Lean reports are not local verification.",
+  "continuation": "Active through the requested 21:31:15 UTC target."
+}

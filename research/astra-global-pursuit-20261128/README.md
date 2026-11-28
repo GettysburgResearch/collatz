@@ -6,6 +6,17 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 6
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_06_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_06_EVIDENCE.json).
+
+- [Complete first upward exits](wild/UPWARD_GAIN_EXIT.md): the bounded ordinary target law agrees with ternary Haar at a power rate, while the full harmonic gain sum has the exact extra term `(1-p_H)b_escape`. Any escaping mass must be carried by polynomially heavy sparse target fibres. The first-moment tail is now a direct target.
+- [Uniform integer trit profiles](dynamics/INTEGER_TRIT_PROFILES.md): all positive ordinary increments are uniformly approximated by the translated profiles of actual escaping components. The finite maxima have an unconditional limit, positive exactly when escape exists, and canonical histories satisfy an exact merger law.
+- [Simultaneous extremal gaps](arithmetic/BALANCED_EXTREMAL_GAPS.md): escape forces arbitrarily large absolute balanced-class deficits throughout every finite multiplicative pattern on lifts of one fixed forward ray. A bounded-loss representative theorem for even one fixed pattern would exclude escape; none is assumed.
+- [Mixed stopped Mellin drift](MIXED_STOPPED_MELLIN.md): one uniform occupation identity connects the two reciprocals, keeps the unresolved ordinary terminal defect, and resolves the critical parameter layer explicitly in terms of periodic basin mass.
+
+These written results have independent reconstruction and exact finite controls. No new local analytic Lean claim is made. The nine-hour pursuit continues.
+
 ## Checkpoint 5
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_05_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_05_EVIDENCE.json).
