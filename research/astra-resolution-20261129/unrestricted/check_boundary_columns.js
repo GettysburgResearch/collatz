@@ -42,7 +42,7 @@ function firstCycle(numerator, denominator, limit) {
 }
 
 function checkPairedCycles() {
-  const counts = { allOnes: 0, zeroCycle: 0, bothNonzero: 0 };
+  const counts = { allOnes: 0, zeroCycle: 0, bothNonzero: 0, surviveEveryCountedFactor: 0 };
   for (let length = 1; length <= 8; length++) {
     for (let mask = 0; mask < 2 ** length; mask++) {
       let block = 0n;
@@ -59,14 +59,32 @@ function checkPairedCycles() {
       const numerator = block / common;
       const lower = firstCycle(-numerator, denominator, 3000);
       const upper = firstCycle(denominator - numerator, denominator, 3000);
-      if (lower[2] > 0 && upper[2] > 0) counts.bothNonzero++;
+      if (lower[2] > 0 && upper[2] > 0) {
+        counts.bothNonzero++;
+        let rotated = numerator;
+        let countedMeeting = false;
+        for (let phase = 0; phase < 2 * length; phase++) {
+          const left = firstCycle(-rotated, denominator, 3000);
+          const right = firstCycle(denominator - rotated, denominator, 3000);
+          const time = Math.max(left[0], right[0]);
+          const [x, qx] = trajectory(-rotated, denominator, time);
+          const [y, qy] = trajectory(denominator - rotated, denominator, time);
+          if (x === y && qx === qy) {
+            countedMeeting = true;
+            break;
+          }
+          rotated = (2n * rotated) % denominator;
+        }
+        if (!countedMeeting) counts.surviveEveryCountedFactor++;
+      }
       else {
         requireCondition(mask === 0, "Unexpected zero-shadow block");
         counts.zeroCycle++;
       }
     }
   }
-  requireCondition(counts.allOnes === 8 && counts.zeroCycle === 8 && counts.bothNonzero === 494,
+  requireCondition(counts.allOnes === 8 && counts.zeroCycle === 8 && counts.bothNonzero === 494 &&
+                   counts.surviveEveryCountedFactor === 92,
                    "Paired-cycle count");
   return counts;
 }

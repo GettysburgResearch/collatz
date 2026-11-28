@@ -81,19 +81,16 @@ integer by evaluation at \(j=0\). Although the two refinement depths
 can be different, their original endpoint colors are opposite at
 every index. This contradicts affine column merger.
 
-**Ternary-power consequence.** If every positive *integer* orbit is
-bounded, allowing any number of cycles, the reduced periodic-tail
-denominator cannot be \(3^e\) for \(e\ge2\). Rotating the tail doubles
-its fraction modulo one. Two generates the units modulo \(3^e\), since
-it has order two modulo three and \(v_3(4^{3^k}-1)=k+1\). Choose the
-phase \(r=1/3^e\). The first odd step of \(-1/3^e\) is positive, and
-\(1-1/3^e>0\). Every positive rational with 3-power denominator
-reaches a positive integer, since each odd step removes a factor of
-three until the denominator clears, and a positive rational of odd
-denominator cannot undergo only halvings forever. Under the hypothesis
-both resulting ordinary orbits cycle. Unconditionally such a persistent
-address would force an escape from one of these two specific ordinary
-descendants.
+**Ternary-power comparison and priority.** In fact every reduced
+periodic-tail denominator \(3^e\) for \(e\ge2\) is already ruled out
+*unconditionally* by PR221's earlier forbidden binary factor 100.
+Two generates the units modulo \(3^e\), since it has order two modulo
+three and \(v_3(4^{3^k}-1)=k+1\). For \(e=2\), the doubling orbit
+contains \(5/9\). For \(e\ge3\) the interval
+\([3^e/2,5\cdot3^e/8)\) has length \(3^e/8>3\) and contains a ternary
+unit. Thus a rotation of the binary expansion starts 100. The
+independent-clock argument is needed at other denominators, as the
+denominator 15 test below shows.
 
 ## Runs inside general addresses
 
@@ -132,8 +129,19 @@ finite integer arithmetic.
 In all 510 paired-alphabet blocks of one through eight pairs, the
 checker finds 8 all-ones cases outside the nondyadic argument, 8
 pure-alternating cases with a zero shadow, and 494 cases where both
-rational shadows demonstrably enter nonzero cycles. The counts include
-nonprimitive repetitions. The program uses integer equality, parity,
+rational shadows demonstrably enter nonzero cycles. In 92 of the 494 nonzero cases *no* finite
+factor anywhere in the periodic bi-infinite word gives the old
+synchronous counted-fusion certificate. At each cyclic phase the
+signed 2-adic limit of the lower numerators is precisely the negative
+of the rotated fraction. Its last \(t\) digits certify a same-date
+counted merger exactly when this rational and its translate by one
+merge with equal odd counts by date \(t\). For eventually cyclic arms,
+test their respective states and counts at the larger preperiod.
+Earlier merger persists, and once both arms are on cycles they cannot
+first coincide strictly after this date, by injectivity on the cycle.
+For 1011, at all four phases the limiting arms even have distinct eventual
+periods 3 and 5. Thus its exclusion genuinely escapes every finite
+same-date counted-factor test. The counts include nonprimitive repetitions. The program uses integer equality, parity,
 and explicit first repeats. It was run in the V8 JavaScript tool
 runtime, with no local Lean compilation.
 
