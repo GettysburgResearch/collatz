@@ -6,6 +6,17 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 15
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_15_REVIEW.md) · [source receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_15_EVIDENCE.json).
+
+- [Ordinary critical first-hit mass](dynamics/POSITIVE_CRITICAL_WALL.md) is smaller than `y/log^K(y)` for every fixed `K`, uniformly in depth. The [small-core expansion](dynamics/UNIFORM_SMALL_CORE.md) approximates every finite-depth macroscopic positive profile by translates of finitely many actual low-root profiles, retaining both clocks.
+- [Rational critical ceilings](dynamics/RATIONAL_CRITICAL_GAIN_GAPS.md) are bounded at every fixed rational ternary address, even where the unrestricted envelope has a pole. [Raw record shadows](dynamics/POWER_RECORD_SHADOWS.md) have least positive residues at least a constant times the replay length to the power `50/49`.
+- [The infinite ancestral extremum](arithmetic/INFINITE_ANCESTRAL_EXTREMUM.md) is attained along an actual inverse ray. On a hypothetical escape it selects a unique eventual forward trunk; a general monotone-current argument excludes the proposed adaptive conductance closure.
+- [Moving-barrier record flux](wild/RECORD_FLUX_PROFILE.md) persists whenever the target divided by the barrier tends to infinity, with an exact atomic endpoint for finitely many sources. [Common rows at shorter clocks](wild/SHORT_CLOCK_UPPER_EXIT_ROWS.md) have an unconditional power saving; the continuing long suffix remains under attack.
+
+Seven written arguments were independently reconstructed, with primary-source checks and prior-work attribution. An additional [outside formal-scope audit](../../reports/astra-global-pursuit-20261128/EXTERNAL_FISHNET_FORMAL_SCOPE.md) imports no convergence claim. No new local Lean compilation is claimed. All three researchers remain active through the nine-hour deadline.
+
 ## Checkpoint 14
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_14_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_14_EVIDENCE.json).

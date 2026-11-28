@@ -1,0 +1,14 @@
+# A superlinear least-positive residue bound at a raw gain record
+
+Let an ordinary positive orbit reach a raw homogeneous gain record \(y\), meaning the homogeneous gain from its fixed origin to \(y\) is at least that to every earlier raw state in the segment. Choose any terminal part of this segment with \(t\) raw moves and \(k\) odd departures. Let \(v\) be the least positive representative of \(y\bmod3^k\). Then
+\[
+                  t+1\ll (1+v)^{49/50},\qquad
+                     v\gg (t+1)^{50/49}\quad(t\ \hbox{large}).       \tag{1}
+\]
+There is no parity restriction on the least representative. A bound using only the number \(k\) follows from \(t\ge k\).
+
+The whole inverse word is legal at \(v\), since its ternary integrality uses only \(k\) trits. Reversing a raw even departure sends an integer \(b\) to \(2b\). A legal reversed odd departure sends it to the positive odd integer \((2b-1)/3\); the permitted input has \(b\equiv2\bmod3\). Thus one gets a genuine positive raw path at every step regardless of the parity of \(v\). The homogeneous gain of *each raw inverse prefix* is the gain of the record divided by that at the corresponding earlier point, hence at least one. Every inverse state \(x\) in the replay has \(v=Ax+B\) with \(A\ge1,\ B\ge0\), so \(1\le x\le v\).
+
+A repeated state would put \(v\) on the positive cycle reached by forward deterministic iteration from that state. Every edge from the first repeat down to \(v\) in the reverse history must then follow that cycle, and the reverse history includes an entire lap starting at \(v\). Its homogeneous multiplier \(\lambda\) is strictly below one by \(v=\lambda v+B_{\rm lap}\), \(B_{\rm lap}>0\). This violates the *raw*-prefix gain bound. Hence the replay is simple. Apply [the signed interval image estimate](RATIONAL_CRITICAL_GAIN_GAPS.md) with \(D=1\) to its \(t+1\) distinct states in \([1,v]\). This proves (1). The same argument excludes every positive representative smaller than this scale, even when it is not the least.
+
+[PR 221, TWO_SIDED_ORDINARY_SHADOWS.md, 96b55be5](https://github.com/GettysburgResearch/collatz/blob/96b55be5efe90dfdae0892a2e49de6b287ae8b8b/research/astra-nine-hour-resolution-20261128/wild/TWO_SIDED_ORDINARY_SHADOWS.md) gives the underlying least-positive-residue replay and \(v\ge1+k/3\) at odd-date records. For an odd-date-only record, the proof of (1) still applies if the representative is odd or nonperiodic, with a harmless constant in the physical upper bound on raw states. Indeed outward odd states are at most \(v\), intermediate forward raw states are at most \(3v/2+1/2\), and any full lap from an odd root ends at an odd date. An even periodic representative could return during an incomplete odd gap; for such a representative the odd-date hypothesis alone need not prohibit all repetitions. The raw record statement avoids this issue.
