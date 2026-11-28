@@ -210,3 +210,17 @@ one complete positive basin is not established. The full ordinary
 distinction remains under active investigation. The
 [late source intake](../../reports/astra-nine-hour-resolution-20261128/LATE_SOURCE_SCREEN.md)
 also freezes the additional concurrent PR222 work and its qualifications.
+
+## Fourteenth checkpoint: full histories and all odd denominators
+
+The [fourteenth review](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_14_REVIEW.md)
+reconstructs the [full real-history anchor theorem](analysis/REAL_ESCAPE_FULL_BRANCH_ANCHORS.md),
+the [arbitrary odd-denominator companion deadline](arithmetic/ODD_DENOMINATOR_COMPANIONS.md),
+and the [coupled tilted Green measures](wild/ORDINARY_TILTED_GREEN_MEASURES.md).
+The signed chart control now has one boundary-density modulus across all
+grades. Each statement retains the positive ordinary realization or
+upper-bound question that it has not settled.
+
+The [active assessment](FINAL_ASSESSMENT.md) records five full-consumer
+directions and the evidence for this pass. It remains a working document
+until the complete nine-hour interval has elapsed.
