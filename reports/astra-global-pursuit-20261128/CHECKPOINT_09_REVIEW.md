@@ -1,5 +1,16 @@
 # Checkpoint 9: closed ordinary real supports and arithmetic comparisons
 
+**Prior-work correction added at checkpoint 10.** The closed-support
+conclusions below were already proved in PR193, and PR212 already had the
+universal simple-segment version. PR193 also had the unit grade topology
+and the all-dilation exponential class floor used in the next checkpoint.
+The coordinator has now read those exact primary repository files. The
+finite-source singular-mixture and sibling-carrier argument here is a
+different reconstruction; no priority is claimed for the nullity
+conclusions or for removing Weaver175's positive-length premise. See
+[checkpoint 10, section 1](CHECKPOINT_10_REVIEW.md) for the exact source
+pins and the distinction from the new finite-scale work.
+
 The nine-hour pass remains active through **21:31:15 UTC on 28 November
 2026**. No complete Collatz proof is established. This checkpoint preserves
 six author commits after independent reconstruction. The principal result

@@ -6,11 +6,25 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 10
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_10_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_10_EVIDENCE.json).
+
+**Prior-work correction:** PR193 already proves the closed fixed-root and escaping-component nullity, the unit grade topology, and the all-dilation exponential class floor. PR212 already has the universal simple-segment compact null set. The coordinator read those exact sources; their pins and the distinction from this pass's physical-source reconstruction are prominent in the review. No priority for those conclusions is claimed here.
+
+- [Finite physical carriers](dynamics/FINITE_SCALE_SURVIVAL_CARRIERS.md) capture exact continuous marks in length `O(1/sqrt(log X))` with a stretched-exponentially small exceptional fraction, without bounding the full first-hit clock.
+- [Dyadic class counts](dynamics/DYADIC_CLASS_SUBLEVEL_COUNTS.md) are exact eventual quasipolynomials below a fixed endpoint. The [periodic calibration](dynamics/CYCLIC_DYADIC_CLASS_SPECTRA.md) shows that local well-order and stabilized positive successor gaps also hold in the known basin of one.
+- [Intrinsic ordinary optimizers](arithmetic/ORDINARY_OPTIMAL_REPRESENTATIVES.md) eventually become constant as integers in every positive component. The finite maximizing test is explicit; proving that one is its only permanent optimizer remains open. [Threshold transport](arithmetic/DYADIC_SUCCESSOR_TRANSPORT.md) retains the exact integer switches and the extra division clock.
+- [Random grade recharge](wild/RANDOM_GRADE_RECHARGE.md) transports the exact continuous mark beyond the original binary precision to a subpower height with a vanishing failure probability.
+- [Balanced native returns](wild/BALANCED_ORDINARY_RETURNS.md) supply many exact transports of entire left unit intervals with no merger delay, and a density bound for randomized choices on a common multiplicative lattice.
+
+Ten author commits were independently reconstructed. The exact finite controls agree in normal and optimized Python. The nine-hour pursuit continues, with no new analytic Lean claim.
+
 ## Checkpoint 9
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_09_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_09_EVIDENCE.json).
 
-- [Complete ordinary real support](dynamics/ORDINARY_REAL_FIBRE_SUPPORT.md): the entire closed real coding set at every positive ordinary root is Lebesgue-null, including exceptional inverse rays. A uniform physical cutoff extends nullity to the global closed set of all escaping survival marks. This strengthens the typical-ray carrier in Weaver 175 and removes its stated positive-length premise; it also holds at the standard root 1.
+- [Complete ordinary real support](dynamics/ORDINARY_REAL_FIBRE_SUPPORT.md): an independent finite-source reconstruction of the earlier PR193/212 closed-nullity conclusions, including exceptional inverse rays and the global escaping support. Those earlier repository results already strengthen the typical-ray carrier in Weaver175 and remove its positive-length premise. The standard root 1 has the same nullity.
 - [Native mesh thickness](wild/CLOSED_MARK_AT_NATIVE_MESH.md) gives a quantitative lower neighborhood bound inside each escaping fibre. Combined with closed nullity, it forces increasing crowding between different central grades, without assuming an unavailable spacing bound across grades.
 - [Sibling clocks](wild/SIBLING_CLOCK_SEPARATION.md) give a summable budget for disjoint genuine ordinary cones. A short-clock theorem would exclude escape, while the negative fixed-point calibration rules out a universal modular shortcut.
 - [Ternary cycle geometry](arithmetic/TERNARY_CYCLE_INTERSECTIONS.md) supplies a second exact intersection interpretation of the cycle determinant and a carry-word description with isolated swaps. Its finite checker passed in both Python modes; carry words retain a height coboundary relative to physical parity.

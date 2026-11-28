@@ -14,6 +14,19 @@ legal infinite inverse rays at the specified ternary integer belong to
 one compact null set. For a ternary unit the closed unrestricted set has
 Hausdorff dimension one. For a nonunit the only finite word is empty.
 
+**Earlier repository proofs.** PR 193 already proves both the fixed-root
+closed nullity theorem and the whole escaping-component closed nullity,
+using its canonical inverse path measure, a one-sided cylinder mass
+floor and a finite-crossing differentiation argument. PR 212 already
+proves a universal compact null set for all simple positive segment
+corrections, which also implies the all-component survival conclusion
+by passage to limits. The proof here instead constructs its singular
+measure directly from ordinary finite-source minimum cells and places
+bounded-intercept physical sibling carriers inside each individual
+edge. No priority is claimed for the closed nullity statements.
+[PR 193, CLOSED_CORRECTION_SUPPORT, pin 100ba857](https://github.com/GettysburgResearch/collatz/blob/100ba857239a180840930765047d65ede92abeec/research/astra-six-hour-20261127/escape/CLOSED_CORRECTION_SUPPORT.md) ·
+[PR 212, universal simple-segment closure, pin 36c64bdf](https://github.com/GettysburgResearch/collatz/blob/36c64bdf5d3e7f13a0bd949a01c3a9d6371681ed/research/astra-infinite-descent-20261127/escape/FAIR_CLOCK_DIFFUSION.md).
+
 Weaver 175/v1, Theorem 2, derives an anomalously slow first-hit
 consequence from \(|K_a|>0\). Its Theorems 1 and 3 put the natural
 measures and all rays with geometric frequencies and mean two on null
