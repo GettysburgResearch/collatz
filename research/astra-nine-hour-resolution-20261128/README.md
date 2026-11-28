@@ -90,3 +90,16 @@ and mechanisms that use the exact +1 contribution.
 The [fifth checkpoint reconstruction](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_05_REVIEW.md)
 records the proofs checked and their external inputs. The pass continues toward
 full closure; these statements neither exclude every escape nor every cycle.
+
+## Sixth checkpoint: global arithmetic and complete termination certificates
+
+| Contribution | Statement and role in the ongoing search |
+|---|---|
+| [Additive defects and local endpoint mass](arithmetic/ADDITIVE_DEFECT_AND_ENDPOINT.md) | Every escaping component has superlinear counts of actual sites with bounded additive defect, separately in each fixed ternary class. Local loss intervals carry ordinary mass, with a finer scaled lower bound when defects diverge. A cross-grade upper count remains open. |
+| [Adjoint cyclic staircases](wild/ADJOINT_CYCLIC_STAIRCASES.md) | Binary and variable-radix representations of every cyclic cokernel class differ in number by exactly one. Integrality of the reflected staircase center is precisely the ordinary cycle condition; it has not been excluded for every other word. |
+| [Canonical-string termination certificate](termination/CANONICAL_SELECTOR.md) | A finite stateful natural-matrix solution would prove every positive orbit reaches one. Its full-proof consumer has two independent written reconstructions. Full-system and stateful searches are active, with exact independent candidate checkers; no satisfying certificate has been obtained. |
+
+The [sixth checkpoint review](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_06_REVIEW.md)
+and [search snapshot](../../reports/astra-nine-hour-resolution-20261128/TERMINATION_SEARCH_CHECKPOINT_06.json)
+retain the accepted matrices, source pins, controls and rejected attempts.
+The pass remains active toward the full requested deadline.
