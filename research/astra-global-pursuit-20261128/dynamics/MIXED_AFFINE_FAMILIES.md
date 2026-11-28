@@ -40,6 +40,8 @@ Take \(m=\lceil C_\alpha L\rceil\) so \(\rho^mV\le1\). The inhomogeneous term is
 
 In particular, if \(U=\max_i|c_i-3^{Q_i}\beta|\), replace \(L\) in (1) by \(C(1+\log(2M)+\log(2+U))\). With fixed \(M\), bounded \(K\), and large spread, the time scale from (1) is \(O(\log(2+U))\). With \(D\) consecutive offsets at grade zero the time scale is \(O((\log(2+D))^2)\).
 
+For two arms with canonical offset \(c\) and grade gap \(k\), centering at \(c/3^k\) recovers the scalar tail of [Weaver 124/v1, Lemma 2, equation (5)](https://rstation.ai/problems/collatz/papers/124/v1). That scalar case predates the present joint-family bound.
+
 ## Simultaneous ordinary intervals
 
 For each \(h\ge1\), consider *all* ordinary starts

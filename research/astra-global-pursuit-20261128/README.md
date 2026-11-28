@@ -6,6 +6,17 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 7
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_07_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_07_EVIDENCE.json).
+
+- [Specified positive real fibres](dynamics/ORDINARY_REAL_FIBRE_DIMENSION.md) have exact dimension one, with a logarithmic Hausdorff gauge and ordinary-depth conditional convergence. The [physical inverse shell law](dynamics/ORDINARY_INVERSE_SHELLS.md) supplies all finite gap frequencies, upper iterated-logarithm fluctuations, and maximal valuations while retaining the initial reverse delay.
+- [Uniform cyclic atom floor](dynamics/FINITE_ATOM_FLOOR.md) gives one finite rational statistic that tends to zero under full Collatz and has positive lower limit under either failure type. Its decay remains unproved.
+- [Bounded-correction extrema](arithmetic/UNIFORM_BOUNDED_CORRECTION_EXTREMA.md) have a uniform absolute loss rate across all native grades; the tame exponent is below 0.349 on the stated outside inverse-policy input. The [closed finite-exclusion language](arithmetic/EXTREMAL_RESIDUE_DIMENSION.md) has Hausdorff dimension at least 0.949955, so an ordinary-membership distinction matters in a potential covering argument.
+- [Upper-exit multiplicity](wild/UPPER_EXIT_MULTIPLICITY.md) has genuine polynomial positive examples, while every uncapped moment below exponent one converges to its Haar value. The [separated local potential](wild/TRIADIC_ENTRANCE_POTENTIAL.md) resolves exactly into integer entrance-weighted occupation, with uniform finite-source approximation at nonperiodic targets.
+
+The arguments were independently reconstructed and all three new exact controls passed in normal and optimized Python. No new local analytic Lean claim is made. The nine-hour pursuit continues.
+
 ## Checkpoint 6
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_06_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_06_EVIDENCE.json).
