@@ -1,9 +1,14 @@
 # A stateful canonical-string certificate for the entire conjecture
 
-**Active proof search, not a certificate.** The inequalities below are a
-sufficient finite certificate for all positive ordinary starts. No model
-satisfying them has been obtained. A solver timeout or bounded UNSAT response
-does not rule out this architecture.
+**Retired after a dimension-free scope reduction.** The inequalities below
+are a sufficient finite certificate for all positive ordinary starts, but
+the particular natural-matrix architectures searched here cannot satisfy
+them. The [scalarization argument](../analysis/RATIONAL_SELECTOR_SCALARIZATION.md)
+reduces even the one-residue selectors, and the append-certified logarithmic
+variant, to Nashida's external natural-automaton impossibility theorem.
+Its pinned Lean statement was inspected; its reported build was not replayed
+locally. No model was obtained. The retirement rests on that theorem and
+the written reductions, not on timeouts or bounded UNSAT responses.
 
 ## Why this search is different from counting verified residue classes
 
@@ -167,7 +172,9 @@ Each search receipt records the actual binary hash, parameters, CNF hash,
 status and every accepted algebraic stage. Fresh runs set `PYTHONHASHSEED=0`
 and record it. Early runs did not record the randomized Python hash seed;
 their accepted matrices remain directly checkable, but exact CNF regeneration
-is not asserted from those receipts alone. No Lean result is claimed.
+is not asserted from those receipts alone. No locally compiled Lean result
+is claimed. The [final search scope and statuses](SEARCH_RETIREMENT.md)
+supersede the active-search language in the historical sixth checkpoint.
 
 Primary source: [Yolcu, Aaronson and Heule, *An Automated Approach to the
 Collatz Conjecture*, v3](https://arxiv.org/abs/2105.14697v3), and its

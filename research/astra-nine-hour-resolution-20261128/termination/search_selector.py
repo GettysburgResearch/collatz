@@ -5,6 +5,7 @@ This is not an expansion of verified residue coverage.  Any returned candidate
 must satisfy check_selector.py's exact global sufficient inequalities.
 """
 import argparse
+import gc
 import hashlib
 import json
 import os
@@ -26,10 +27,23 @@ def main():
     parser.add_argument("--width", type=int, default=16)
     parser.add_argument("--input-width", type=int, default=4)
     parser.add_argument("--strict", choices=["even", "odd"], default="even")
+    parser.add_argument("--strict-states", type=int, nargs="+",
+                        help="default: even state 1, or odd state 2")
     parser.add_argument("--terminal", type=int, nargs="+")
+    parser.add_argument("--logarithmic", action="store_true")
+    parser.add_argument("--append-gain", type=int, default=2)
+    parser.add_argument("--odd-allowance", type=int, default=1)
     parser.add_argument("--seconds", type=int, default=7200)
     parser.add_argument("--seed", type=int, default=410)
     args = parser.parse_args()
+    states = args.strict_states or ([1] if args.strict == "even" else [2])
+    if len(set(states)) != len(states) or any(i not in (0, 1, 2) for i in states):
+        raise ValueError("invalid strict core states")
+    if (1 if args.strict == "even" else 2) not in states:
+        raise ValueError("strict set lacks a proven recurrent boundary state")
+    if args.logarithmic and (args.append_gain <= 0 or args.odd_allowance < 0 or
+            3 ** args.append_gain <= 2 ** (args.append_gain + args.odd_allowance)):
+        raise ValueError("the logarithmic drift is not strictly positive")
     d = 3 + args.intermediate
     terminal = [1, 1, 1] + (args.terminal or [1] * args.intermediate)
     if len(terminal) != d or min(terminal) < 0:
@@ -45,10 +59,16 @@ def main():
     system.full = False
     for rule in system.rules:
         rule.strict = False
+    if args.logarithmic:
+        system.rules = [r for r in system.rules
+                        if r.left not in (("a", "d"), ("b", "d"))]
     config = SimpleNamespace(interpretation="natural", negwidth=0,
         dimension=d, resultwidth=args.width - 1, removeany=False,
         inputwidth=args.input_width - 1, marktop=None, markbot=None)
     encoder = upstream_main.encode(system, config)
+    if args.logarithmic:
+        for symbol in ("a", "b", "g"):
+            encoder.concatenate((symbol,), ("d",))
 
     def fix(key, value):
         if not 0 <= value <= config.resultwidth:
@@ -68,10 +88,28 @@ def main():
         for j in range(d):
             fix(("M", ("c",), i, j), int(i == 0 and j == 1))
             fix(("M", ("d",), i, j), 0)
-    left, right = (("a", "d"), ("d",)) if args.strict == "even" else (
-        ("b", "d"), ("g", "d"))
-    for i in range(3):
-        encoder.less(("v", right, i), ("v", left, i))
+    if args.logarithmic:
+        for i in range(3):
+            lower = ("append_lower", i)
+            fix(lower, terminal[i] + args.append_gain)
+            for symbol in ("a", "b"):
+                encoder.lessorequal(lower, ("v", (symbol, "d"), i))
+            # Unary exact inequality v(gd) <= v(bd) + allowance.
+            for bit in range(args.odd_allowance, config.resultwidth):
+                encoder.add((-encoder.index(("v", ("g", "d"), i, bit)),
+                             encoder.index(("v", ("b", "d"), i,
+                                            bit - args.odd_allowance))))
+        for i in range(3, d):
+            for symbol in ("a", "b"):
+                encoder.lessorequal(("v", ("d",), i),
+                                    ("v", (symbol, "d"), i))
+            encoder.lessorequal(("v", ("g", "d"), i),
+                                ("v", ("b", "d"), i))
+    else:
+        left, right = (("a", "d"), ("d",)) if args.strict == "even" else (
+            ("b", "d"), ("g", "d"))
+        for i in states:
+            encoder.less(("v", right, i), ("v", left, i))
     cnf_root = Path("/dev/shm/collatz-ninehour-cnfs")
     cnf_root.mkdir(exist_ok=True)
     cnf = cnf_root / (args.output.name + ".cnf")
@@ -79,6 +117,7 @@ def main():
         encoder.dimacs(file=stream)
     summary = {"status": "solver_running", "started_unix": time.time(),
         "pythonhashseed": os.environ.get("PYTHONHASHSEED", "randomized-unrecorded"),
+        "strict_core_states": states,
         "parameters": {k: str(v) if isinstance(v, Path) else v
                        for k, v in vars(args).items()},
         "upstream_commit": subprocess.check_output(
@@ -87,6 +126,8 @@ def main():
         "variables": len(encoder.variables), "clauses": len(encoder.clauses),
         "cnf_sha256": hashlib.sha256(cnf.read_bytes()).hexdigest()}
     path = args.output / "summary.json"
+    encoder.clauses.clear()
+    gc.collect()
     path.write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary), flush=True)
     model_path = args.output / "solver.out"
@@ -101,9 +142,9 @@ def main():
         cnf.unlink(missing_ok=True)
         path.write_text(json.dumps(summary, indent=2) + "\n")
         return
-    cnf.unlink(missing_ok=True)
     summary["returncode"] = result.returncode
     if result.returncode != 10:
+        cnf.unlink(missing_ok=True)
         summary["status"] = ("bounded_unsat_solver_report_only" if result.returncode == 20
                              else "solver_error")
         path.write_text(json.dumps(summary, indent=2) + "\n")
@@ -118,20 +159,36 @@ def main():
                     if abs(literal) in model and model[abs(literal)] != (literal > 0):
                         raise ValueError("inconsistent solver assignment")
                     model[abs(literal)] = literal > 0
-    for ci, clause in enumerate(encoder.clauses):
-        if not any(abs(lit) in model and model[abs(lit)] == (lit > 0) for lit in clause):
-            summary["status"] = "rejected_sat_witness"
-            summary["first_unsatisfied_clause"] = ci
-            summary["assigned_variables"] = len(model)
-            path.write_text(json.dumps(summary, indent=2) + "\n")
-            raise ValueError("model fails encoded clause; see exact failure receipt")
+    checked_clauses = 0
+    with cnf.open() as stream:
+        for line in stream:
+            if line.startswith(("p", "c")) or not line.strip():
+                continue
+            clause = [int(x) for x in line.split()]
+            if clause[-1:] != [0]:
+                raise ValueError("unexpected DIMACS clause framing")
+            if not any(abs(lit) in model and model[abs(lit)] == (lit > 0)
+                       for lit in clause[:-1]):
+                summary["status"] = "rejected_sat_witness"
+                summary["first_unsatisfied_clause"] = checked_clauses
+                summary["assigned_variables"] = len(model)
+                path.write_text(json.dumps(summary, indent=2) + "\n")
+                cnf.unlink(missing_ok=True)
+                raise ValueError("model fails encoded clause; see exact failure receipt")
+            checked_clauses += 1
+    cnf.unlink(missing_ok=True)
+    if checked_clauses != summary["clauses"]:
+        raise ValueError("DIMACS clause count changed")
     matrices = {}
     for name in MAPS:
         matrices[name] = [[sum(model[encoder.variables[("M", (name,), i, j, k)]]
                               for k in range(config.resultwidth))
                            for j in range(d)] for i in range(d)]
     certificate = {"matrices": matrices, "terminal": terminal,
-                   "strict_boundary": args.strict}
+                   "strict_boundary": args.strict, "strict_core_states": states}
+    if args.logarithmic:
+        certificate.update(mode="logarithmic", append_gain=args.append_gain,
+                           odd_allowance=args.odd_allowance)
     verification = check(certificate)
     (args.output / "certificate.json").write_text(json.dumps(certificate, indent=2) + "\n")
     (args.output / "verification.json").write_text(json.dumps(verification, indent=2) + "\n")

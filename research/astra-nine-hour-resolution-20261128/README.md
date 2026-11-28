@@ -97,9 +97,25 @@ full closure; these statements neither exclude every escape nor every cycle.
 |---|---|
 | [Additive defects and local endpoint mass](arithmetic/ADDITIVE_DEFECT_AND_ENDPOINT.md) | Every escaping component has superlinear counts of actual sites with bounded additive defect, separately in each fixed ternary class. Local loss intervals carry ordinary mass, with a finer scaled lower bound when defects diverge. A cross-grade upper count remains open. |
 | [Adjoint cyclic staircases](wild/ADJOINT_CYCLIC_STAIRCASES.md) | Binary and variable-radix representations of every cyclic cokernel class differ in number by exactly one. Integrality of the reflected staircase center is precisely the ordinary cycle condition; it has not been excluded for every other word. |
-| [Canonical-string termination certificate](termination/CANONICAL_SELECTOR.md) | A finite stateful natural-matrix solution would prove every positive orbit reaches one. Its full-proof consumer has two independent written reconstructions. Full-system and stateful searches are active, with exact independent candidate checkers; no satisfying certificate has been obtained. |
+| [Canonical-string termination certificate](termination/CANONICAL_SELECTOR.md) | A finite stateful natural-matrix solution would prove every positive orbit reaches one. Its full-proof consumer has two independent written reconstructions. The searches were active at checkpoint six; the seventh checkpoint below closes their particular architectures using external theorems and written reductions. No satisfying certificate was obtained. |
 
 The [sixth checkpoint review](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_06_REVIEW.md)
 and [search snapshot](../../reports/astra-nine-hour-resolution-20261128/TERMINATION_SEARCH_CHECKPOINT_06.json)
 retain the accepted matrices, source pins, controls and rejected attempts.
 The pass remains active toward the full requested deadline.
+
+## Seventh checkpoint: ordinary carry fronts and a change of search direction
+
+| Contribution | Statement and role in the ongoing search |
+|---|---|
+| [Rational-base carry front](arithmetic/RATIONAL_BASE_CARRY_FRONT.md) | An exact three-state halving transducer expresses the complete future carry stream at every earlier orbit cut as a finite redundant binary expansion. The earlier prefix vanishes at one of two specified even-step dates. Escaping length losses obey an irrational rotation outside a density-zero set; control of the moving generated front is still missing. |
+| [Two-ended rank flow](wild/TWO_ENDED_RANK_FLOW.md) | Two actual finite conserved laws on each odd grade concentrate on every specified forward ray. The reciprocal-height mass has positive backward Cesàro mean and tends to zero forwards. No Hilbert-space realization forcing equality of those means has been established. |
+| [Tripling tower mergers](wild/TRIPLING_TOWER_MERGERS.md) | Every ordinary positive tripling tower has finite adjusted merger classes, yet the infinite exceptional set of adjacent failures has upper Banach density zero. Full Haar measure of affine coupling therefore does not permit chaining an entire ordinary tower. |
+| [Selector scalarizations](analysis/RATIONAL_SELECTOR_SCALARIZATION.md) and [search retirement](termination/SEARCH_RETIREMENT.md) | The specific natural selector variants reduce to an everywhere-strict natural automaton. Nashida's pinned, outsider-compiled Lean theorem excludes them in every dimension. The standard natural and arctic searches are covered directly. All these runs are retired, with exact statuses and accepted control matrices retained. |
+
+The [seventh checkpoint review](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_07_REVIEW.md)
+records the coordinator's reconstructions and finite checks. The corrected
+[final search snapshot](../../reports/astra-nine-hour-resolution-20261128/TERMINATION_SEARCH_CHECKPOINT_07.json)
+supersedes the earlier running statuses. The team continues the full pass,
+including new ordinary-network and rational-base approaches; this change of
+direction is not its completion.

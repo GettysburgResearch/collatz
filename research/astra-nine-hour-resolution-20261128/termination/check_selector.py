@@ -45,9 +45,18 @@ def column(a, b):
 
 def check(certificate):
     matrices, terminal = certificate["matrices"], certificate["terminal"]
-    strict = certificate["strict_boundary"]
+    mode = certificate.get("mode", "monotone")
+    strict = certificate.get("strict_boundary", "even")
+    states = certificate.get("strict_core_states", [0, 1, 2])
     require(set(matrices) == set(MAPS), "wrong digit alphabet")
-    require(strict in {"even", "odd"}, "unknown strict boundary")
+    require(mode in {"monotone", "logarithmic"}, "unknown certificate mode")
+    if mode == "monotone":
+        require(strict in {"even", "odd"}, "unknown strict boundary")
+        require(type(states) is list and states and
+                all(type(x) is int and x in (0, 1, 2) for x in states) and
+                len(set(states)) == len(states), "invalid strict core states")
+        require((1 if strict == "even" else 2) in states,
+                "strict set lacks a proven recurrent positive boundary state")
     d = len(terminal)
     require(d > 3, "missing intermediate block")
     require(terminal[:3] == [1, 1, 1], "terminal core must be one")
@@ -73,11 +82,29 @@ def check(certificate):
     even = [x - y for x, y in zip(column(matrices["a"], terminal), terminal)]
     odd = [x - y for x, y in zip(column(matrices["b"], terminal),
                                column(matrices["g"], terminal))]
+    if mode == "logarithmic":
+        gain, allowance = certificate["append_gain"], certificate["odd_allowance"]
+        require(type(gain) is int and gain > 0 and
+                type(allowance) is int and allowance >= 0, "invalid integer drift")
+        require(3 ** gain > 2 ** (gain + allowance),
+                "logarithmic drift is not strictly positive")
+        append_b = [x - y for x, y in zip(column(matrices["b"], terminal), terminal)]
+        require(all(x >= gain for x in even[:3] + append_b[:3]),
+                "binary append fails the length lower bound")
+        require(all(x >= 0 for x in even[3:] + append_b[3:] + odd[3:]),
+                "intermediate state can magnify a negative boundary gap")
+        require(all(x >= -allowance for x in odd[:3]),
+                "odd boundary cost exceeds the allowance")
+        return {"dimension": d, "mode": mode, "append_gain": gain,
+                "odd_allowance": allowance,
+                "exact_drift_check": "3^L > 2^(L+R)",
+                "result": "all exact sufficient logarithmic-rank inequalities hold"}
     require(all(x >= 0 for x in even + odd), "right boundary is not weak")
     gap = even if strict == "even" else odd
-    require(all(x >= 1 for x in gap[:3]), "strict boundary misses a core state")
+    require(all(gap[i] >= 1 for i in states), "strict boundary misses a required core state")
     return {"dimension": d, "strict_boundary": strict,
-            "minimum_core_decrease": min(gap[:3]),
+            "strict_core_states": states,
+            "minimum_core_decrease": min(gap[i] for i in states),
             "result": "all exact sufficient canonical-string inequalities hold"}
 
 

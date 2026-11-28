@@ -31,7 +31,7 @@ It is bounded by \(m_{0,0}=R^{-\kappa}\). For a forward edge from \(x\) to \(y\)
    \exp\!\left[-\frac{\tau[1+c(2^e-3)]}{3R_x}\right]m_{\tau,c}(y).
                                                                          \tag{2}
 \]
-At \(c=0\) this is exactly the finite real correction \(\exp[-\tau/(3R_x)]\) at every odd source, independently of its gap. At \(c=1\) it equals one on all rise edges, as in the centered observable \((n+1)/H(n)\) on odd inputs. The centered identity on rises is also the plateau identity in the Mahler reduction. [Wren 168, Lemma 3](https://rstation.ai/problems/collatz/papers/168/v1).
+At \(c=0\) this is exactly the finite real correction \(\exp[-\tau/(3R_x)]\) at every odd source, independently of its gap. At \(c=1\) it equals one on all rise edges, as in the centered observable \((n+1)/H(n)\) on odd inputs. The centered identity on rises is also the plateau identity in the Mahler reduction. [Paper 168, Lemma 3, by u/tame_orbits](https://rstation.ai/problems/collatz/papers/168/v1).
 
 ## Finiteness for almost every choice of parameter
 

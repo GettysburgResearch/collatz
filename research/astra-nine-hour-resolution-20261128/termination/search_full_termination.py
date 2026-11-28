@@ -7,6 +7,7 @@ is independently recomposed by check_interpretation.py using Python integers.
 Timeouts and unproved bounded UNSAT reports are not mathematical obstructions.
 """
 import argparse
+import gc
 import hashlib
 import json
 import os
@@ -125,6 +126,8 @@ def main():
                   "strict_before": sum(rule.strict for rule in system.rules),
                   "status": "solver_running"}
         summary["stages"].append(record)
+        encoder.clauses.clear()
+        gc.collect()
         dump(summary_path, summary)
         print(json.dumps(record), flush=True)
         remaining = deadline - time.monotonic()
@@ -147,10 +150,10 @@ def main():
             dump(summary_path, summary)
             print(json.dumps(record), flush=True)
             return
-        cnf.unlink(missing_ok=True)
         record["returncode"] = result.returncode
         record["elapsed_seconds"] = time.monotonic() - start
         if result.returncode != 10:
+            cnf.unlink(missing_ok=True)
             record["status"] = summary["status"] = (
                 "bounded_unsat_solver_report_only" if result.returncode == 20
                 else "solver_error")
@@ -167,16 +170,26 @@ def main():
                                 model[abs(literal)] == (literal > 0),
                                 "conflicting SAT assignments")
                         model[abs(literal)] = literal > 0
-        bad_clause = next((ci for ci, clause in enumerate(encoder.clauses)
-                           if not any(abs(lit) in model and
-                                      model[abs(lit)] == (lit > 0)
-                                      for lit in clause)), None)
+        bad_clause, checked_clauses = None, 0
+        with cnf.open() as stream:
+            for line in stream:
+                if line.startswith(("p", "c")) or not line.strip():
+                    continue
+                clause = [int(x) for x in line.split()]
+                require(clause[-1:] == [0], "unexpected DIMACS clause framing")
+                if not any(abs(lit) in model and model[abs(lit)] == (lit > 0)
+                           for lit in clause[:-1]):
+                    bad_clause = checked_clauses
+                    break
+                checked_clauses += 1
+        cnf.unlink(missing_ok=True)
         if bad_clause is not None:
             record["status"] = summary["status"] = "rejected_sat_witness"
             record["first_unsatisfied_clause"] = bad_clause
             record["assigned_variables"] = len(model)
             dump(summary_path, summary)
             raise RuntimeError("SAT witness rejected; see exact failure receipt")
+        require(checked_clauses == record["clauses"], "DIMACS clause count changed")
 
         def coefficient(key):
             bits = [model[encoder.variables[(*key, k)]]
