@@ -6,6 +6,18 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 9
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_09_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_09_EVIDENCE.json).
+
+- [Complete ordinary real support](dynamics/ORDINARY_REAL_FIBRE_SUPPORT.md): the entire closed real coding set at every positive ordinary root is Lebesgue-null, including exceptional inverse rays. A uniform physical cutoff extends nullity to the global closed set of all escaping survival marks. This strengthens the typical-ray carrier in Weaver 175 and removes its stated positive-length premise; it also holds at the standard root 1.
+- [Native mesh thickness](wild/CLOSED_MARK_AT_NATIVE_MESH.md) gives a quantitative lower neighborhood bound inside each escaping fibre. Combined with closed nullity, it forces increasing crowding between different central grades, without assuming an unavailable spacing bound across grades.
+- [Sibling clocks](wild/SIBLING_CLOCK_SEPARATION.md) give a summable budget for disjoint genuine ordinary cones. A short-clock theorem would exclude escape, while the negative fixed-point calibration rules out a universal modular shortcut.
+- [Ternary cycle geometry](arithmetic/TERNARY_CYCLE_INTERSECTIONS.md) supplies a second exact intersection interpretation of the cycle determinant and a carry-word description with isolated swaps. Its finite checker passed in both Python modes; carry words retain a height coboundary relative to physical parity.
+- [Stationary mass and maximum gain](dynamics/STATIONARY_MASS_AND_MAXIMUM_GAIN.md) equates two uniform comparison problems and obtains ordinary completions with `h/(alpha G)>11000` using an outside finite certificate. That certificate was source-checked, not replayed locally; the ratio is not `h/y`.
+
+All six author commits were independently reconstructed with their named outside inputs. No new local Lean compilation is claimed. The nine-hour pursuit continues.
+
 ## Checkpoint 8
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_08_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_08_EVIDENCE.json).
