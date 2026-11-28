@@ -6,6 +6,18 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 13
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_13_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_13_EVIDENCE.json).
+
+- [Nearly linear common-clock fibres](wild/NEAR_LINEAR_UPPER_EXIT_FIBRES.md): escape would force at least `c X/sqrt(log X)` ordinary sources in one first-upward gain fibre with the same raw date and odd grade, on every large source octave. The complete harmonic excess survives deleting every smaller-order cap. A uniform opposing upper bound remains under attack.
+- [Functional inverse clocks](dynamics/INVERSE_CLOCK_INVARIANCE_PRINCIPLE.md) have a Brownian path limit at each fixed unit, and beyond the actual reversed trunk at moving escape endpoints. The [moving first-ascent law](dynamics/MOVING_FIRST_ASCENT.md) retains that trunk and gives a quadratic-clock Levy passage limit with superpolynomial arrival height.
+- [Positive Catalan rows](dynamics/ORDINARY_CATALAN_ROWS.md) have a uniform inverse-square-root bound and a stronger fixed-root decay. The [translated meander heat estimate](dynamics/TRANSLATED_MEANDER_HEAT.md) gives target-uniform subpolynomial total gain on the nonnegative side of the inverse clock.
+- [Tilted ladder powers](wild/TILTED_LADDER_SPECTRUM.md) have an exact spectral radius, a complete pointwise extremizer classification, a polynomial loss on the positive integer cone, and an explicit real sign cost. The full conductor in the conditioned kernel is retained.
+- [Product first-landing transport](arithmetic/LANDING_FREQUENCY_TRANSFER.md) constrains a moving color spectrum across subpower frequency ratios. [Isolated ordinary interfaces](arithmetic/ISOLATED_BOUNDARY_CONGRUENCES.md) lie in strong dyadic congruence classes. Both keep the actual visit-to-five calibration and the need for the exact low-root contribution.
+
+Eight written notes were independently reconstructed. The new exact tilted control passed in normal and optimized Python. No new analytic Lean compilation is claimed; the sixteen earlier displayed local roots keep their stated scopes. All three researchers continue through the full requested interval.
+
 ## Checkpoint 12
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_12_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_12_EVIDENCE.json).
