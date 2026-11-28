@@ -18,6 +18,14 @@ The periods and odd densities of the two cycles can differ.
 
 ## Affine column merger
 
+The affine merger and power-column sampling themselves are prior inputs.
+[PR222's rational-root tangent argument](https://github.com/GettysburgResearch/collatz/blob/27f3b98e3f00e910b1e469947fb8087468f7503a/research/astra-global-pursuit-20261128/arithmetic/RATIONAL_ROOT_TANGENTS.md)
+explicitly uses a general fixed pair \(x,3^d x+D\), including quantitative
+sampling on progressions, and distinguishes zero and nonzero rational
+channels. Its direct rational lifting there concerns ternary-power
+denominators. We use the qualitative input below at independently chosen
+refinements of one oriented boundary for arbitrary odd denominators.
+
 For \(d\ge0\) and \(D\in\mathbb Z\), Haar-almost every \(x\in\mathbb Z_2\)
 has a finite date \(t\) at which the arms from \(x,3^dx+D\) meet with
 \(q_t(x)=d+q_t(3^dx+D)\), where \(q_t\) counts odd departures. The
