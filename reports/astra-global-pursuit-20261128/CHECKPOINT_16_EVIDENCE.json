@@ -1,0 +1,90 @@
+{
+  "scope": "Checkpoint16 independently reconstructed written arguments and exact finite replays; no complete Collatz verification",
+  "author_commits": [
+    "142a526f21b1282fdf6c574baefeafc2b1c60121",
+    "dbbf3d6d8b1ff54eb4e8e68cbe525ef69306bdda",
+    "10531f1eeab565d5330eb16bf49f17d6585f7932",
+    "2df4c3d35d434b0eacf5cba6fdce3e7fe0cfd99a"
+  ],
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/POSITIVE_WIENER_PARITY_FLUX.md",
+      "source_sha256": "2cf94fa7057ae19b7114869b3380772c8bdd0d7d4ee8de383fab7771620fdbfe",
+      "review": "Independently reconstructed by coordinator; scope and retained assumptions in CHECKPOINT_16_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/MECHANICAL_TERNARY_HEIGHT.md",
+      "source_sha256": "e4db15ab5d8091a8dd64b93f66b50561f3c0adcd193941514195cd7dfc0878d6",
+      "review": "Independently reconstructed by coordinator; scope and retained assumptions in CHECKPOINT_16_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/FIXED_DENOMINATOR_MECHANICAL_BLOCKS.md",
+      "source_sha256": "04ef9e537040e3c7fe5ac1fc1734a8c8e1cfe0eb151cedcd9ebe04b9c6b0629a",
+      "review": "Independently reconstructed by coordinator; scope and retained assumptions in CHECKPOINT_16_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/FIXED_TREE_ALL_CLOCK_UPPER.md",
+      "source_sha256": "3202134758ac6fe47c4277ceaea2265517f1695e8915f3f1134837c842cab190",
+      "review": "Independently reconstructed by coordinator; scope and retained assumptions in CHECKPOINT_16_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/CRITICAL_ROWS_ON_FINITE_RECORD_RAYS.md",
+      "source_sha256": "25babe5a0248fabe6cdfcdf3e8d282f9b5d9bb852ba4174ecd1e5099cb1d5064",
+      "review": "Independently reconstructed by coordinator; scope and retained assumptions in CHECKPOINT_16_REVIEW.md."
+    }
+  ],
+  "finite_replay": [
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/check_wiener_parity_flux.py",
+      "source_sha256": "c2f215f4acc41471a9008d7bb4ccd4174e32f3d05a06206c9b7b583eb92c19a0",
+      "normal_exit": 0,
+      "optimized_exit": 0,
+      "observed_output": "320 ordinary weighted paths and 48 truncated comparison laws",
+      "scope": "Finite algebra, endpoint, sign, and clock controls only; no all-scale analytic verification."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/check_critical_record_rows.py",
+      "source_sha256": "10ce004417298824aa13d1992e64c6434f2813fa1fc1cba9597bd0f4c230379a",
+      "normal_exit": 0,
+      "optimized_exit": 0,
+      "observed_output": "312 first-hit rows; 4656 raw first-up anchor splits",
+      "scope": "Finite algebra, endpoint, sign, and clock controls only; no all-scale analytic verification."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/check_mechanical_ternary_height.py",
+      "source_sha256": "e8a15c8254c97ea8d84502a35e964f95fb228a04117db3d294b6f7d5e9f92a4b",
+      "normal_exit": 0,
+      "optimized_exit": 0,
+      "observed_output": "17762 exact clocks; 8 periodic congruences; 3414 signed balanced cycle phases",
+      "scope": "Finite algebra, endpoint, sign, and clock controls only; no all-scale analytic verification."
+    }
+  ],
+  "primary_source_checks": [
+    {
+      "source": "PR195",
+      "commit": "3fa7ef4a0011b35447a70f587b400878d5ea8ebe",
+      "notes": [
+        "MARKED_FIBRES.md equation(3)",
+        "ROOT_CLOCKS.md fixed-root local law",
+        "LOCAL_HEIGHT_LAW.md global forcing and height-tail bounds"
+      ],
+      "scope": "Original marked transfer and both all-cell local limits read; their stated external inputs remain explicit."
+    },
+    {
+      "source": "Weaver84/v1",
+      "url": "https://rstation.ai/problems/collatz/papers/84",
+      "scope": "Primary sections8\u20139 and positive-source statement read; exact cycle denominator and imported two-logarithm inequality checked at written level. Outside builds not replayed."
+    },
+    {
+      "source": "Ridout1958",
+      "doi": "10.1112/S0025579300001339",
+      "scope": "Primary bibliographic record checked. Standard one-place p-adic Roth theorem used externally; original full proof not read or rebuilt in Lean."
+    }
+  ],
+  "lean": {
+    "new_local_compilation": false,
+    "earlier_displayed_roots": 16,
+    "outside_builds": "No new replay; outsider-reported claims remain separate."
+  },
+  "continuation": "Active through 2026-11-28 21:31:15 UTC."
+}

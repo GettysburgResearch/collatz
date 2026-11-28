@@ -6,6 +6,16 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 16
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_16_REVIEW.md) · [source and replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_16_EVIDENCE.json).
+
+- [All-clock critical first-upward rows](wild/CRITICAL_ROWS_ON_FINITE_RECORD_RAYS.md) are confined to strict gain records of finitely many actual escaping seeds. The [fixed-tree upper](wild/FIXED_TREE_ALL_CLOCK_UPPER.md) and a simultaneous first-hit forcing argument remove the entire union of periodic basins at this scale, even allowing infinitely many hypothetical cycles.
+- [The positive Wiener parity law](arithmetic/POSITIVE_WIENER_PARITY_FLUX.md) characterizes escape by a nonnegative summable ordinary adjoint. Every such law has a forced positive parity boundary flux; the opposite radial bound remains unproved. The initial source term gives an exact coefficient two on a single forward orbit.
+- [The mechanical ternary address](dynamics/MECHANICAL_TERNARY_HEIGHT.md) has exponential signed ordinary completion height and is transcendental using the external one-place p-adic Roth theorem. [All critical intercepts on fixed denominators](dynamics/FIXED_DENOMINATOR_MECHANICAL_BLOCKS.md) satisfy an exponential separation after a denominator-dependent onset. Prior positive-integer bounds are credited.
+
+Three finite controls passed in normal and optimized Python. The analytic results are independently reconstructed written arguments with their external inputs stated; no new analytic Lean compilation is claimed. The nine-hour pass continues through 21:31:15 UTC.
+
 ## Checkpoint 15
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_15_REVIEW.md) · [source receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_15_EVIDENCE.json).
