@@ -177,3 +177,20 @@ UNSAT, with a separate proper-system control and no general nonlinear claim.
 The [thermodynamic operator review](THERMODYNAMIC_OPERATOR_REVIEW.md) corrects
 a different outside cycle assertion and determines the exact operator norm on
 the proposed power-weight spaces. All three agents remain active.
+
+## Twelfth checkpoint: simultaneous ordinary limits
+
+The [twelfth review](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_12_REVIEW.md)
+records the classification of
+[finite-variation interfaces on all rationally scaled charts](wild/ORDINARY_SOLENOID_INTERFACES.md),
+including its consequence that a nonconstant positive invariant label needs
+unbounded finite boundary clusters. The required variation or concentration
+estimate for arbitrary limits is still being pursued.
+
+[Complementary rational heights](arithmetic/COMPLEMENTARY_RATIONAL_HEIGHT.md)
+give exact denominator clocks in the standard basin and quantitative
+exclusion neighborhoods at actual escaping height records.
+[Singular spatial occupation](analysis/SINGULAR_SPATIAL_OCCUPATION.md)
+locates forced canonical trace mass in a universal Haar-null ternary set.
+Neither the matching rational upper bound nor the canonical regularity upper
+has been obtained. All three research lanes continue through the deadline.
