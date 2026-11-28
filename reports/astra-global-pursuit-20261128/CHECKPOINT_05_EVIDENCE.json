@@ -1,0 +1,104 @@
+{
+  "scope": "Checkpoint 5 independent finite controls and reconstructed written arguments; not complete Collatz verification",
+  "execution": "Coordinator executed all four scripts normally and with Python -O in author worktrees on 2026-11-28. All eight processes exited zero. Counts agreed for each normal/optimized pair. The committed source files are integrated here.",
+  "replays": [
+    {
+      "script": "research/astra-global-pursuit-20261128/wild/check_sign_barrier.py",
+      "source_sha256": "e120cadeb418f0752a0c9fefd2a720521efd50aa6a17806e773cf1fecaec9d69",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "raw_crossings": 3538,
+        "completed_odd_crossings": 879,
+        "positive_level_stops": 697
+      }
+    },
+    {
+      "script": "research/astra-global-pursuit-20261128/arithmetic/check_exponent_tripling.py",
+      "source_sha256": "698eb107a24d0e176c652c46e670a6d1dc42d9d712723e8f4c253a4f24654621",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "ordinary_two_arm_rises": 3531,
+        "complete_exponent_periods": 24,
+        "first_hit_crest_marks": 960
+      }
+    },
+    {
+      "script": "research/astra-global-pursuit-20261128/arithmetic/check_stopped_cycle_transform.py",
+      "source_sha256": "0246c398c6d6f28a9ccdf3d5d3058f0a6e82b8cbae0eadeaf94277b25fc8f007",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "ordinary_stops": 5995,
+        "marked_cycle_windows": 159,
+        "numerical_rung_quadratures": 3
+      }
+    },
+    {
+      "script": "research/astra-global-pursuit-20261128/dynamics/check_grade_atoms.py",
+      "source_sha256": "fbac6ec6f1b914b854b1b84c2bc4a5fdd2f1eba7b0c0fb8e19f7083b6efdf279",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "independent_geometric_checks": 178,
+        "ternary_refinement_levels": 6,
+        "positive_maximizers_by_depth": {
+          "1": [],
+          "2": [],
+          "3": [
+            5
+          ],
+          "4": [],
+          "5": [
+            29
+          ]
+        }
+      }
+    }
+  ],
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/ADAPTIVE_SIGN_BARRIER.md",
+      "source_sha256": "00082a842f6255469c935ec877369913a4fb439ccbc73943f2cc19d828b5481c",
+      "review": "Reconstructed by the coordinator; scope and external inputs are identified in CHECKPOINT_05_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/ADAPTIVE_HAAR_AND_DEFECT.md",
+      "source_sha256": "b98a171b86187f9b6fffeea95c6544a15487e637329167cfc0c0ad04b90ed9bf",
+      "review": "Reconstructed by the coordinator; scope and external inputs are identified in CHECKPOINT_05_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/ADAPTIVE_CYCLE_HEIGHT.md",
+      "source_sha256": "76985b8033f94703cb27fdd976207595dfd5ded36bdbc09b025185000bc6189b",
+      "review": "Reconstructed by the coordinator; scope and external inputs are identified in CHECKPOINT_05_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/FINITE_CREST_CLASSES.md",
+      "source_sha256": "be9ea187f1b6e6e1676bf54e39e8dcee91a69d84a1b7c503e5cd5bc35379b30a",
+      "review": "Reconstructed by the coordinator; scope and external inputs are identified in CHECKPOINT_05_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/STOPPED_CYCLE_SOURCE_TRANSFORM.md",
+      "source_sha256": "45b7a6ebcb6b17e0023ee0f230e61243ac7e5dd72382c34218f366814ad4b353",
+      "review": "Reconstructed by the coordinator; scope and external inputs are identified in CHECKPOINT_05_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/GRADE_ENTRANCE_PROFILE.md",
+      "source_sha256": "09e862a9ec73d96f3b945458a79e62778bfdfebb9ec1bc83cbdd2d44aaf11fb3",
+      "review": "Reconstructed by the coordinator; scope and external inputs are identified in CHECKPOINT_05_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/MOVING_STATIONARY_FIBRE.md",
+      "source_sha256": "96a6b2baea9c611b79ca49cc202eba4b5c1c97eceaec1ef142227005c5e97298",
+      "review": "Reconstructed by the coordinator; scope and external inputs are identified in CHECKPOINT_05_REVIEW.md."
+    }
+  ],
+  "finite_control_limits": "Rung quadratures are numerical checks. The other displayed controls use exact arithmetic. Finite checks do not establish the external analytic inputs or the unbounded limiting theorems. Checks use explicit exceptions, retained under Python optimization.",
+  "lean": "No new Lean compilation in this checkpoint. Thirteen displayed roots were locally compiled in checkpoints 1 and 2. Outside Lean claims are not described as locally verified.",
+  "continuation": "Research remains active toward 21:31:15 UTC."
+}

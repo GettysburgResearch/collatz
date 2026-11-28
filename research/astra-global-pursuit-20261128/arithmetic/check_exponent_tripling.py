@@ -36,6 +36,20 @@ def first_hit_one(x):
     raise RuntimeError("control did not reach one")
 
 
+def crest_grade_at_common_clock(b, k, deadline):
+    value = 3**k * b - 1
+    grade = k
+    hit_mark = None
+    for t in range(deadline + 1):
+        if value == 1 and hit_mark is None:
+            hit_mark = 2 * grade - t
+        if t < deadline:
+            grade += value % 2
+            value = shortcut(value)
+    check(hit_mark is not None)
+    return hit_mark, (value, grade)
+
+
 def main():
     controls = 0
     for b in range(1, 66, 2):
@@ -69,7 +83,18 @@ def main():
             check(observed == expected)
             periods += 1
     check((first_hit_one(7), first_hit_one(21)) == (11, 6))
-    print(f"{controls} two-arm ordinary rises; {periods} exact exponent periods")
+    checked_crests = 0
+    for b in (1, 3, 5, 7, 11, 21):
+        mark_to_pair = {}
+        pair_to_mark = {}
+        for k in range(1, 161):
+            mark, pair = crest_grade_at_common_clock(b, k, 4000)
+            check(mark_to_pair.setdefault(mark, pair) == pair)
+            check(pair_to_mark.setdefault(pair, mark) == mark)
+            checked_crests += 1
+        check(1 < len(mark_to_pair) < 160)
+    print(f"{controls} two-arm ordinary rises; {periods} exact exponent periods; "
+          f"{checked_crests} first-hit crest marks")
 
 
 if __name__ == "__main__":

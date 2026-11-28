@@ -6,6 +6,18 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 5
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_05_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_05_EVIDENCE.json).
+
+- [Adaptive signed crossing](wild/ADAPTIVE_HAAR_AND_DEFECT.md) recovers the Haar leading term with a bounded error and identifies the remaining source-gap excess as the ordinary harmonic mass of periodic basins. [Fixed positive real levels](wild/ADAPTIVE_CYCLE_HEIGHT.md) separate cycles by maximum odd height; level one retains only nonstandard cycle basins.
+- [Stopped cycle-source transform](arithmetic/STOPPED_CYCLE_SOURCE_TRANSFORM.md) recovers the standard basin's ordinary Laplace series from a marked positive residue and gives an exact all-alias Hurwitz trace of sources crossing the real barrier.
+- [Odd-grade entrance profile](dynamics/GRADE_ENTRANCE_PROFILE.md) shows that any escaping ordinary component would produce persistent positive, linear-sized ternary increments at the same actual moving endpoints. An exactly finite-computable maximum tends to zero under universal eventual periodicity and has positive lower limit if any escape exists. Its decay remains under direct attack.
+- [Moving joint stationary fibre](dynamics/MOVING_STATIONARY_FIBRE.md) identifies the native conditional law in total variation, retaining the full ordinary source mixture and the distinction between native and excess inverse clocks.
+- [Finite crest classes](arithmetic/FINITE_CREST_CLASSES.md) proves unconditional finiteness of each counted class, even though classes of unbounded size fill almost every position in long exponent blocks.
+
+All four new or extended finite controls passed independently in normal and optimized Python. These are reconstructed written results with stated external inputs; this checkpoint adds no local analytic Lean claim.
+
 ## Checkpoint 4
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_04_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_04_EVIDENCE.json).
