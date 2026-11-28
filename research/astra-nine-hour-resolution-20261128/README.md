@@ -194,3 +194,19 @@ exclusion neighborhoods at actual escaping height records.
 locates forced canonical trace mass in a universal Haar-null ternary set.
 Neither the matching rational upper bound nor the canonical regularity upper
 has been obtained. All three research lanes continue through the deadline.
+
+## Thirteenth checkpoint: binary regularity and the positive-source distinction
+
+The [thirteenth review](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_13_REVIEW.md)
+records an elementary binary-marginal version of the
+[singular occupation criterion](analysis/SINGULAR_SPATIAL_OCCUPATION.md).
+It needs no binary/ternary independence assumption. The simultaneous
+two-coordinate statement uses actual two-sided gap histories.
+
+An [exact signed rational chart field](wild/SIGNED_RATIONAL_CHART_CONTROL.md)
+has every local native edge, exact step interfaces on all upper grades,
+and uniformly sparse but unbounded refined variation. Its realization by
+one complete positive basin is not established. The full ordinary
+distinction remains under active investigation. The
+[late source intake](../../reports/astra-nine-hour-resolution-20261128/LATE_SOURCE_SCREEN.md)
+also freezes the additional concurrent PR222 work and its qualifications.
