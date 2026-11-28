@@ -1,0 +1,85 @@
+{
+  "scope": "Checkpoint 15 independent written reconstruction and outside source assessment; no complete Collatz verification",
+  "author_commits": [
+    "db81f6bc56774b57323e4ea1f3f3b63f22096f90",
+    "743b477bd8b1bb647f61380a6f9f0e82e45ff966",
+    "3e3b73b5870d6524734f9807a3c5babfe65d6dbf",
+    "8413d4e8b473cd5d0b955b19a04bb5287a23c7cc",
+    "455c6d2f4fa998d4c1d684bd8b274469ce4d6af8",
+    "881d92bc4c3ea52150e1e61b602906055a3edfa6"
+  ],
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/POSITIVE_CRITICAL_WALL.md",
+      "source_sha256": "5f1a6d942c3b4123f8865322b5b35c2f8033a0f7e9b186331d27432a079470ec",
+      "review": "Independently reconstructed by coordinator; exact scope and boundary cases are in CHECKPOINT_15_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/UNIFORM_SMALL_CORE.md",
+      "source_sha256": "9440bac257458f1739bc644f14e7b0c97aa51af125eca0c11dbf98eb7076a51e",
+      "review": "Independently reconstructed by coordinator; exact scope and boundary cases are in CHECKPOINT_15_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/RATIONAL_CRITICAL_GAIN_GAPS.md",
+      "source_sha256": "02795ea4059209dcb0a218a33beff2d82656cbb0d5174b784254f84ca9835983",
+      "review": "Independently reconstructed by coordinator; exact scope and boundary cases are in CHECKPOINT_15_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/POWER_RECORD_SHADOWS.md",
+      "source_sha256": "2cf5b8351cd8e59d5fcc1e4f18361fce0acf8fea254ec3bacbde4d87f0590578",
+      "review": "Independently reconstructed by coordinator; exact scope and boundary cases are in CHECKPOINT_15_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/INFINITE_ANCESTRAL_EXTREMUM.md",
+      "source_sha256": "4b9e24c733a509e5fefed8034b2c89f04531fc7b4ed5d4ca0bc5ab4b9a9c6768",
+      "review": "Independently reconstructed by coordinator; exact scope and boundary cases are in CHECKPOINT_15_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/RECORD_FLUX_PROFILE.md",
+      "source_sha256": "fd9dd7e532dbd72808e1be966d86fa58fa4c2e1ee50c44f2d8ee5eca80881940",
+      "review": "Independently reconstructed by coordinator; exact scope and boundary cases are in CHECKPOINT_15_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/SHORT_CLOCK_UPPER_EXIT_ROWS.md",
+      "source_sha256": "a4599388f4838cbde9ce6c8895bb3f9a627ca863e40c9fddaf065944aee7ef77",
+      "review": "Independently reconstructed by coordinator; exact scope and boundary cases are in CHECKPOINT_15_REVIEW.md."
+    }
+  ],
+  "primary_source_checks": [
+    {
+      "source": "Concurrent PR221",
+      "commit": "96b55be5efe90dfdae0892a2e49de6b287ae8b8b",
+      "complete_notes_read": [
+        "reports/astra-nine-hour-resolution-20261128/CHECKPOINT_11_REVIEW.md",
+        "research/astra-nine-hour-resolution-20261128/analysis/RATIONAL_ENVELOPE_CLASSIFICATION.md",
+        "research/astra-nine-hour-resolution-20261128/arithmetic/RECIPROCAL_DEFECT_CLOCK.md",
+        "research/astra-nine-hour-resolution-20261128/wild/TWO_SIDED_ORDINARY_SHADOWS.md",
+        "research/astra-nine-hour-resolution-20261128/wild/HEAVY_ORDINARY_PRECURSOR_ROOTS.md"
+      ],
+      "scope": "Prior signed first-hit bound, finite stationary superlevels, literal record residue replay and weighted defect law retained with credit; outside formal claims not rebuilt."
+    },
+    {
+      "source": "Inselmann, arXiv2402.03276v3",
+      "url": "https://arxiv.org/html/2402.03276v3",
+      "scope": "Opened primary source and read Theorem2.18, star-density definition and the proof extension. The printed power-saving physical approximation is an external written input."
+    },
+    {
+      "source": "Fishnet Lean artifact",
+      "url": "https://zenodo.org/records/21960729/files/CollatzProof.lean?download=1",
+      "source_listing_md5": "8a01a91a5ee927b346a1d4916924a961",
+      "scope": "Complete displayed 323-line source read. Build not replayed; no convergence theorem imported. Reported MD5 is from the source listing, not a fresh byte-level hash.",
+      "review_file": "reports/astra-global-pursuit-20261128/EXTERNAL_FISHNET_FORMAL_SCOPE.md",
+      "review_sha256": "eb34d5a16b9a32bfee5ec4d58973721c8fe74a77f48aa7229953a820c21ac3d5"
+    }
+  ],
+  "finite_replay": {
+    "new_checker": false,
+    "note": "No new finite checker was added or claimed in this checkpoint."
+  },
+  "lean": {
+    "new_local_compilation": false,
+    "earlier_displayed_roots": 16,
+    "outside_builds": "No new replay; outsider-reported claims remain separate."
+  },
+  "continuation": "Active through 2026-11-28 21:31:15 UTC."
+}

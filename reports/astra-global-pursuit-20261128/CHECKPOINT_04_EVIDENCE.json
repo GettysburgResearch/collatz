@@ -1,0 +1,104 @@
+{
+  "scope": "Checkpoint 4 independent finite exact controls and reconstructed written arguments; not complete Collatz verification",
+  "execution": "Coordinator executed every listed script normally and with Python -O in the author worktree on 2026-11-28; the same source files are integrated here. All ten processes exited zero and displayed identical counts for each normal/optimized pair.",
+  "replays": [
+    {
+      "script": "research/astra-global-pursuit-20261128/wild/check_clock_fibres.py",
+      "source_sha256": "e8d2bfc82d89a1c5d4dc49ae3d45d87d361c4abc2f5e49d0544888352bf6ad9d",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "checked_ordinary_addresses": 37,
+        "exact_clock_residue_rows": 176,
+        "multiple_child_rows": 556,
+        "nonempty_finite_layers": 37,
+        "selected_separated_intervals": 37,
+        "triple_child_rows": 2
+      }
+    },
+    {
+      "script": "research/astra-global-pursuit-20261128/wild/check_stopped_dyadic.py",
+      "source_sha256": "e4b819f6926072a82e50a3e7725391ed8d381f4860d4c5e372b855639da4c2ba",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "exact_stopped_identities": 36,
+        "exact_word_identities": 4080
+      }
+    },
+    {
+      "script": "research/astra-global-pursuit-20261128/dynamics/check_rational_base.py",
+      "source_sha256": "62af61f6dbb2bede6ff1d2d105cfa140958c2f5faffe75d5f59a2993f5716b68",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "finite_word_registers": 3279,
+        "fully_recovered_sources": 4096,
+        "native_halving_charges": 57358,
+        "off_native_paths": 1489
+      }
+    },
+    {
+      "script": "research/astra-global-pursuit-20261128/dynamics/check_charged_bridges.py",
+      "source_sha256": "8ffa78ad13c5c5f1b7721c7817a058631030a0b7fb7cd1927cc732e08032d4bb",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "accepted": 6199,
+        "high_height_acceptances": 1697,
+        "low_height_rejections": 804,
+        "projected_bit_transitions": 6993,
+        "rejected": 1901
+      }
+    },
+    {
+      "script": "research/astra-global-pursuit-20261128/arithmetic/check_exponent_tripling.py",
+      "source_sha256": "2cb8c13e616e7a2bd2b8df24627ca42019d29d8cd212c921c0f25e3c1607c611",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "ordinary_two_arm_rises": 3531,
+        "complete_exponent_periods": 24
+      }
+    }
+  ],
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/PRESCRIBED_CLOCK_FIBRES.md",
+      "source_sha256": "887d64cb14436e8976d4d170cac3ad6e3e4b45afc5b98580ec83091e19459933",
+      "review": "Reconstructed by the coordinator; scope and external dependencies are stated in CHECKPOINT_04_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/STOPPED_DYADIC_RECIPROCAL.md",
+      "source_sha256": "2e60fb51774c578d3191c809bc24f5d9f5e40a58c2ddc0cff31dba4560d3d33f",
+      "review": "Reconstructed by the coordinator; scope and external dependencies are stated in CHECKPOINT_04_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/POSITIVE_GAIN_CALIBRATION.md",
+      "source_sha256": "04f3e0a208c56c1617c36e6cbaae187aa1fd4326e85ecb49d3c22cae9f4c2a8b",
+      "review": "Reconstructed by the coordinator; scope and external dependencies are stated in CHECKPOINT_04_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/RATIONAL_BASE_CARRIES.md",
+      "source_sha256": "59c22550f3ccecf79655f106df54ecec32ef2d4353c5f7908c0b1b5024e537db",
+      "review": "Reconstructed by the coordinator; scope and external dependencies are stated in CHECKPOINT_04_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/FINITE_CHARGED_BRIDGES.md",
+      "source_sha256": "74481aa3ae4c1cf93c6d72af449faf28b3ea7cd7888430de3db1d40191c378d0",
+      "review": "Reconstructed by the coordinator; scope and external dependencies are stated in CHECKPOINT_04_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/EXPONENT_SAMPLED_TRIPLING.md",
+      "source_sha256": "e0959714283668c06e988c103647c11353bd1dc8472739dca294a94bf95bc92b",
+      "review": "Reconstructed by the coordinator; scope and external dependencies are stated in CHECKPOINT_04_REVIEW.md."
+    }
+  ],
+  "lean": "No new Lean compilation in this checkpoint. Thirteen displayed roots were locally compiled in checkpoints 1 and 2. Outside Lean claims are not described as locally verified.",
+  "continuation": "Research remains active toward the 21:31:15 UTC target."
+}

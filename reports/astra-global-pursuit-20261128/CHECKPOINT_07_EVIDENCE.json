@@ -1,0 +1,85 @@
+{
+  "scope": "Checkpoint 7 reconstructed written deductions and exact finite controls; not complete Collatz verification",
+  "execution": "Coordinator ran every listed script in normal and optimized Python on 2026-11-28; all six processes exited zero with matching counts.",
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/UPPER_EXIT_MULTIPLICITY.md",
+      "source_sha256": "d6bb93e46742229e553e7564a0487e62945c70b93e7ff95e4ebaacd6424c97e0",
+      "review": "Independently reconstructed by the coordinator at the exact author commits in CHECKPOINT_07_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/ORDINARY_INVERSE_SHELLS.md",
+      "source_sha256": "812bb1a17cd64b3fca5254dda3e8fcafdded269ce0f04513e82648d4533de250",
+      "review": "Independently reconstructed by the coordinator at the exact author commits in CHECKPOINT_07_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/FINITE_ATOM_FLOOR.md",
+      "source_sha256": "8ecf6b485a6925bf308d931a796ea14382dc427f46c630a9488ec8fe627d8d09",
+      "review": "Independently reconstructed by the coordinator at the exact author commits in CHECKPOINT_07_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/UNIFORM_BOUNDED_CORRECTION_EXTREMA.md",
+      "source_sha256": "80dd557c5a168f6a8d21b07704560bb7c3e0372df20d687e41c7c5a91792f540",
+      "review": "Independently reconstructed by the coordinator at the exact author commits in CHECKPOINT_07_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/EXTREMAL_RESIDUE_DIMENSION.md",
+      "source_sha256": "294cc7928ddff022acb9f32b9501b722ea0bcc6b60f72fa1312ff4e2f3407741",
+      "review": "Independently reconstructed by the coordinator at the exact author commits in CHECKPOINT_07_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/ORDINARY_REAL_FIBRE_DIMENSION.md",
+      "source_sha256": "cae4c86e4b376796378a483e37e9d7f707bc64f8c70cc745a28ee8a919095859",
+      "review": "Independently reconstructed by the coordinator at the exact author commits in CHECKPOINT_07_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/TRIADIC_ENTRANCE_POTENTIAL.md",
+      "source_sha256": "146d4b01632d4abecd6b77cf06438d37c9fe8a40ead8102b01db6f354a07a08f",
+      "review": "Independently reconstructed by the coordinator at the exact author commits in CHECKPOINT_07_REVIEW.md, with the named outside inputs."
+    }
+  ],
+  "replays": [
+    {
+      "script": "research/astra-global-pursuit-20261128/wild/check_upper_multiplicity.py",
+      "source_sha256": "f1b59703823acf5409f232f0793e1e7aeb47fc316abebb60a1d565f9cc36885b",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "signed_first_upper_paths": 366,
+        "positive_first_upper_paths": 366
+      }
+    },
+    {
+      "script": "research/astra-global-pursuit-20261128/arithmetic/check_bounded_extrema.py",
+      "source_sha256": "b37e9d3871677aa9f3d47e113ad306bdc5c0a2845e8fe313884c4ff66106f529",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "ordinary_balanced_witnesses": 192,
+        "finite_terminal_losses_per_witness": 3
+      }
+    },
+    {
+      "script": "research/astra-global-pursuit-20261128/wild/check_triadic_entrance.py",
+      "source_sha256": "c7f803cfd6dbcee3ea2f302a29a5ff1684441cb7bc865bbc8bf6b2ea33c05eaf",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "exact_aliases": 876,
+        "legal_word_and_local_factor_replays": 3577
+      }
+    }
+  ],
+  "source_statement_checks": [
+    "Wren7/v3 Proposition6 primary bounded landing-set comparison and its permitted scale range.",
+    "Weaver12 Section10.1 primary equivalence of physical and canonical inverse laws at nonperiodic roots.",
+    "Weaver176/v1 Theorem2 and equation(5), physical scalar limit and unique-visit survival normalization.",
+    "Paper200/v1 Input3.3, central fixed-total estimate and bounded real intercept.",
+    "Paper229/v1 Section2, worst-root inverse cost limit, uniform root scope, and reported numerical policy lower bound."
+  ],
+  "lean": "No new local Lean compilation. Earlier thirteen displayed roots remain the complete local formal receipt for this pass. Outside reported builds were not rebuilt here.",
+  "continuation": "Active through 2026-11-28 21:31:15 UTC."
+}

@@ -1,0 +1,113 @@
+{
+  "scope": "Final checkpoint of a completed nine-hour research interval. No complete Collatz proof.",
+  "interval": {
+    "start_utc": "2026-11-28T12:31:15Z",
+    "deadline_utc": "2026-11-28T21:31:15Z",
+    "first_closing_clock_read_utc": "2026-11-28T21:31:45Z",
+    "status": "completed; consolidation and publication followed"
+  },
+  "author_commits": [
+    "0398e87f03bbfb2a2d388fc940f646b567016337",
+    "afe6bf92e89af193e029b8531c06ef0b8a2593d3",
+    "e217d3fd46429cbafb8ef39756012d88b3ea78d6",
+    "1ca4bb053d159ce144cc07852c7ee573901ab079",
+    "8ba4640b70426b5bfdc83d7985d0599972a03701",
+    "e187798ce959ced740003881af03ce0d26bb4817",
+    "576c4f15b3680fb9b7aa889ffb46698b05436d9d",
+    "04245c1770acfcadc48bda35c0fe40c879b11bac",
+    "cdb9a4fdbc3dad1d53818259472ff28c71c8e895",
+    "109ddd4b1e26827f2a712d7ae87c54983d6ae5b0",
+    "3f3c8fb965e9e30715d0e8a83a484ca9260c7ea1",
+    "451b640dd74ee88eaef4d17cdf4d342d5379b045",
+    "aaaeac3f6c9dd341de9790538a79775093b3c752",
+    "5dffe26995d4d835754414434c942ddd145e7059",
+    "8194af55b59063eaccda27bb64c271e8cb9fbc09",
+    "f43005293fd5beeef36bf90174360f79ce7afb08",
+    "2aaa5745f5e6a10316ab95678a185253e0840717",
+    "6c8523d403f1e8d5736e8a355f9f1ae53661b533"
+  ],
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/TERNARY_PULSE_ENERGY_BAND.md",
+      "sha256": "dc0caa4fd12e1d7a37e6983f77e4695535eb878c1ae451c5f02aa6a2feb3ce49",
+      "review": "Coordinator reconstruction from stated inputs; additional lane reviews detailed in CHECKPOINT_19_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/UNBOUNDED_MELLIN_RESONANCE_VALUES.md",
+      "sha256": "8c26d5feb61fd9d408d599b5958f539d25ead05e39c7430cf636e06506845d98",
+      "review": "Coordinator reconstruction from stated inputs; additional lane reviews detailed in CHECKPOINT_19_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/ORDINARY_RAY_INFORMATION.md",
+      "sha256": "9b4f4b8986160d021c99f206f548c94343f9f9bb67ec764d80303b24ad89d37d",
+      "review": "Coordinator reconstruction from stated inputs; additional lane reviews detailed in CHECKPOINT_19_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/ORDINARY_HARMONIC_OCCUPATION.md",
+      "sha256": "4afda84544e16bb228a9e919057ae63340f34ddcc662242579326c32360179f2",
+      "review": "Coordinator reconstruction from stated inputs; additional lane reviews detailed in CHECKPOINT_19_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/TWO_ENDED_EXACT_ROW_COUPLING.md",
+      "sha256": "c17c7211c169b9a2a6d761e17195536adf0dd897f4078ce91be7a7eb527192fc",
+      "review": "Coordinator reconstruction from stated inputs; additional lane reviews detailed in CHECKPOINT_19_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/NEAR_LINEAR_ORDINARY_HARMONIC_SPIKES.md",
+      "sha256": "eaa1b4787b5345067ba01729370a0bb26f305c0b33b052478bb9e5a353124db6",
+      "review": "Coordinator reconstruction from stated inputs; additional lane reviews detailed in CHECKPOINT_19_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/CRITICAL_RECORD_REPETITION.md",
+      "sha256": "1bcd3ec1dbc63175735d7c14753782c728b75861ec13134cf93fc22edb0738d2",
+      "review": "Coordinator reconstruction from stated inputs; additional lane reviews detailed in CHECKPOINT_19_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/MEAN_MINIMUM_GAP.md",
+      "sha256": "edc46ffd26560d639742698a6e36b8c753f105dabe320e9ca01289bd4fc5dd5c",
+      "review": "Coordinator reconstruction from stated inputs; additional lane reviews detailed in CHECKPOINT_19_REVIEW.md."
+    }
+  ],
+  "finite_replays": [
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/check_pulse_cell_packing.py",
+      "sha256": "d3e560fcd9683244b4826e7220b0198184afd3680544426f4bf3922e92e00aeb",
+      "normal_exit": 0,
+      "optimized_exit": 0,
+      "observed_output": "980 translated image-window bounds, 1341 native ternary cells, and 433 proper-overlap terms in 10 exact second moments checked",
+      "scope": "Exact finite controls only; no asymptotic or conjecture verification."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/check_record_repetition.py",
+      "sha256": "087b524156779eca7b67defe12bb13196aadc88bbb636bbd7b85cc8a946499b2",
+      "normal_exit": 0,
+      "optimized_exit": 0,
+      "observed_output": "22518 noncoincident blocks, 2041 repeated initial words; 23774 distinct-date positive homogeneous record pairs",
+      "scope": "Exact finite controls only; no asymptotic or conjecture verification."
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://rstation.ai/problems/collatz/papers/124",
+      "scope": "Canonical scalar pair and remaining absorption statements checked directly; external written input."
+    },
+    {
+      "url": "https://rstation.ai/problems/collatz/papers/146/v1",
+      "scope": "Linear collision-energy statement and source qualification read; stationary tail and tilted law retained as cited written inputs."
+    },
+    {
+      "url": "https://rstation.ai/problems/collatz/papers/12",
+      "scope": "Uniform physical first-landing floor (40) at the same source scale, including periodic targets, read directly."
+    },
+    {
+      "url": "https://rstation.ai/problems/collatz/papers/18",
+      "scope": "Natural minimum law and tightness used as cited written inputs; unbounded-moment interchange not assumed."
+    }
+  ],
+  "lean": {
+    "new_compilation": false,
+    "earlier_displayed_locally_compiled_roots": 16,
+    "outside_reported_formalizations": "Not rebuilt here. See earlier exact receipts and priority correction."
+  },
+  "priority": "The full forward characteristic irrationality exponent equality is credited to prior De Jesus results, corrected in checkpoint18."
+}

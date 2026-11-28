@@ -1,0 +1,78 @@
+{
+  "scope": "Checkpoint 14 independent written reconstruction and finite ordinary rational lifts; no complete Collatz verification",
+  "author_commits": [
+    "68d1ffa50ff13d423403e0b9eb7dfcb39e95148c",
+    "695a2f1978d5b42d6c1948ffa1b093c97622cc91",
+    "8baabbdff2553f5e6b4b169fae14af4792ae7125",
+    "40a6007d2259996c1dfca1806c7565ecff55679a",
+    "dda6f25ac069c6b6e344a2c181c0ff441273f9e0",
+    "4f967a4c7a013037d1f56f13b97912e7078519ca"
+  ],
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/TRANSLATED_MEANDER_HEAT.md",
+      "source_sha256": "b3b105d573a95d7b1653594cc2cb9c24ae75e66a3f02c020339960bd2e14daf1",
+      "review": "Independently reconstructed by coordinator, with normalization and limiting qualifications in CHECKPOINT_14_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/GAIN_WALL_PROFILES.md",
+      "source_sha256": "685d5ea1cc03ecfaf9b4866ce41c5185308d03d2e988db1fc89f9fa957bf1008",
+      "review": "Independently reconstructed by coordinator, with normalization and limiting qualifications in CHECKPOINT_14_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/RATIONAL_CRITICAL_GAIN_GAPS.md",
+      "source_sha256": "8ec37c7718f60399b7067680dadca6bfddb4ebca246ac8f6d5bcf9cb53286aa2",
+      "review": "Independently reconstructed by coordinator, with normalization and limiting qualifications in CHECKPOINT_14_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/RATIONAL_ROOT_TANGENTS.md",
+      "source_sha256": "aa71fcbc2e0ec014f0f42e048d4fa63cff44441366014b052460259aa1f628bf",
+      "review": "Independently reconstructed by coordinator, with normalization and limiting qualifications in CHECKPOINT_14_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/EVERY_RECORD_UPPER_FIBRES.md",
+      "source_sha256": "2a3c78f4fde5467d3e66b72e44900d33bb1e2dd891cd2ea793127457c4fdc8c6",
+      "review": "Independently reconstructed by coordinator, with normalization and limiting qualifications in CHECKPOINT_14_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/RECORD_FLUX_PROFILE.md",
+      "source_sha256": "2f19e131812b438c029dff626068722675eb8e5c4e38008ab6e815afad1b7a79",
+      "review": "Independently reconstructed by coordinator, with normalization and limiting qualifications in CHECKPOINT_14_REVIEW.md."
+    }
+  ],
+  "exact_replay": {
+    "source": "research/astra-global-pursuit-20261128/arithmetic/check_rational_root_tangents.py",
+    "source_sha256": "086e38d14d9e9ed6e992f41da1e11c18499975b4e8ddb4cbc0190eb95d3db10d",
+    "normal_exit_code": 0,
+    "optimized_exit_code": 0,
+    "outputs_byte_identical": true,
+    "stdout": "6560 primitive offsets and 1920 exact ordinary lifts checked\n",
+    "scope": "Finite zero-return classification and exact positive ordinary lift equations, not the infinite analytic laws."
+  },
+  "primary_source_checks": [
+    {
+      "source": "Scalar counted fusion, Weaver124/v1",
+      "url": "https://rstation.ai/problems/collatz/papers/124/v1",
+      "check": "Primary source read in prior checkpoint; fixed-affine-pair estimate is retained as the external input to the progression sampler."
+    },
+    {
+      "source": "Joint offset/total trit mixing, Weaver-Wren48",
+      "url": "https://rstation.ai/problems/collatz/papers/48",
+      "check": "Primary source read earlier; the strengthened meander proof retains the genuine next forward survival event before coarse class summation."
+    },
+    {
+      "source": "Signed interval sparsity",
+      "check": "Elementary binary entropy image proof reconstructed directly in the new rational critical-gain note."
+    },
+    {
+      "source": "Ordinary fixed-root clock and physical mark laws",
+      "check": "Earlier source-qualified notes and PR195 root-clock forcing reused with their existing pins; no uniform moving-root onset is assumed."
+    }
+  ],
+  "lean": {
+    "new_local_compilation": false,
+    "earlier_displayed_roots": 16,
+    "outside_builds": "Not replayed in this checkpoint."
+  },
+  "continuation": "Active through 2026-11-28 21:31:15 UTC."
+}

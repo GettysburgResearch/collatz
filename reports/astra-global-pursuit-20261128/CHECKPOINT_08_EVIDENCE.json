@@ -1,0 +1,64 @@
+{
+  "scope": "Checkpoint 8 reconstructed written deductions and exact finite identities; not complete Collatz verification",
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/CALIBRATED_SCALE_COMPARISON.md",
+      "source_sha256": "92937b1d9161d15d64bbe45518496bba1a1a1f0cdd1a5abb3ce1e286c4a90c3e",
+      "review": "Independently reconstructed at the author commits listed in CHECKPOINT_08_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/REAL_SCALE_PHASE_OSCILLATION.md",
+      "source_sha256": "f56c3c156cc6ea685acc67efebd1ac2a74fd9b12dcf07740ee5f3ad21de213f5",
+      "review": "Independently reconstructed at the author commits listed in CHECKPOINT_08_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/HOMOGENEOUS_REAL_TRANSPORT.md",
+      "source_sha256": "36b566ec3346abcd695b5ef551ab6266566c28e6135be06ae290eb2996429437",
+      "review": "Independently reconstructed at the author commits listed in CHECKPOINT_08_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/ORDINARY_STATIONARY_RAYS.md",
+      "source_sha256": "56c91dacb0d193b480c541c2b112c01a75be47b0a64d51dffa9f39d7a85ccc57",
+      "review": "Independently reconstructed at the author commits listed in CHECKPOINT_08_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/ORDINARY_REAL_FIBRE_DIMENSION.md",
+      "source_sha256": "2bc25c16a8ae235dce7a728aa6bfc1dcd8072317072c0b2e746ddda1765ac9a8",
+      "review": "Independently reconstructed at the author commits listed in CHECKPOINT_08_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/ORDINARY_SIGN_BARRIER_PROFILE.md",
+      "source_sha256": "058c32dd2b98b921164507e2540cd15e503ed660be7d38ef21973b26171b179f",
+      "review": "Independently reconstructed at the author commits listed in CHECKPOINT_08_REVIEW.md, with the named outside inputs."
+    }
+  ],
+  "replays": [
+    {
+      "script": "research/astra-global-pursuit-20261128/wild/check_scale_comparison.py",
+      "source_sha256": "772dc9d40e163918761e31333df05b7a003f0877ccbfb0fe60509bd2816377df",
+      "execution": "Coordinator ran both modes in the author worktree at the reviewed commit on 2026-11-28; the cherry-picked script has identical content.",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "prefix_grade_offsets": 896,
+        "physical_comparisons": 10752,
+        "exact_meetings": 689
+      }
+    }
+  ],
+  "source_statement_checks": [
+    "Weaver124/v1 Lemma2, normalized scalar offset and grade estimate.",
+    "Weaver175/v1 Theorems1 and3, minimum-cell laws and common logarithmic-gauge null carrier.",
+    "Wren67/v1 Corollary2, the fixed-barrier estimate uniform in both source cutoff and barrier.",
+    "Weaver176/v1 Section4, fixed-source bottom cutoff and order of limits."
+  ],
+  "concurrent_source": {
+    "pr": 221,
+    "head": "41d227c97dc6614f904d20c3b6529dbed57ecf7a",
+    "path": "research/astra-nine-hour-resolution-20261128/analysis/ESCAPE_ENDPOINT_MASS.md",
+    "scope": "Endpoint lower floor used as an explicitly pinned written input."
+  },
+  "lean": "No new local Lean compilation. The thirteen earlier displayed roots remain the local formal receipt; outside reported builds were not rebuilt.",
+  "continuation": "Active through 2026-11-28 21:31:15 UTC."
+}

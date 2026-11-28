@@ -1,0 +1,62 @@
+{
+  "scope": "Checkpoint18 written reconstruction and exact finite replay; no complete Collatz verification",
+  "author_commits": [
+    "1260e5cd082addf40bb262e4e7cf6c69ec377d3c",
+    "26c7734ceae8f98e7410ace152898f09bb5e8663",
+    "e557092f3012496330f038bf8897bacf1fb6cf6e",
+    "33a4834d3dd4bff370fc81d57363ec4031084633",
+    "fb3b260ec58c26e827e75d491f60d046c80008f6"
+  ],
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/POSITIVE_CUBIC_AND_MELLIN_FLUX.md",
+      "source_sha256": "34296fc6345cdd3de2f9f2796dc454a7ac818d6b5afb271727a2b1060e532089",
+      "review": "Independently reconstructed by coordinator; exact-exponent proof additionally reconstructed by wild. See CHECKPOINT_18_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/PHYSICAL_FIRST_UP_RECORD_ROWS.md",
+      "source_sha256": "e15168bfbfb4726af4d1ef426f89e0e49c8287ec8a725206fe6508d8923e46a7",
+      "review": "Independently reconstructed by coordinator; exact-exponent proof additionally reconstructed by wild. See CHECKPOINT_18_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/PERSISTENT_BIAS_INSIDE_EVERY_TREE.md",
+      "source_sha256": "a25f0df0fba62f1a6f924a7fdd7d85bc7ecd7b85b0a2bbb0358223868ca04a0b",
+      "review": "Independently reconstructed by coordinator; exact-exponent proof additionally reconstructed by wild. See CHECKPOINT_18_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/EXACT_MECHANICAL_APPROXIMATION_EXPONENTS.md",
+      "source_sha256": "26703284b5a397a800030b963a05be39a61872d68f74a80da3d5fdc2c0f47afc",
+      "review": "Independently reconstructed by coordinator; exact-exponent proof additionally reconstructed by wild. See CHECKPOINT_18_REVIEW.md."
+    }
+  ],
+  "finite_replay": {
+    "source": "research/astra-global-pursuit-20261128/arithmetic/check_cubic_mellin_flux.py",
+    "source_sha256": "432b40775116b9e572f1453f395d61683bfdb0d6403c5628579b93355164b642",
+    "normal_exit": 0,
+    "optimized_exit": 0,
+    "observed_output": "256 native pulse tilings, 1536 Mellin identities, 768 physical cutoff identities, and 666 rational cubes checked",
+    "scope": "Exact finite endpoints, source terms, centered moments and cutoff identities; no asymptotic verification."
+  },
+  "primary_source_checks": [
+    {
+      "source": "De Jesus, Hexagon2611.00108v2",
+      "url": "https://hexagonmath.org/pdf/2611.00108v2",
+      "scope": "Primary statements and proof surrounding Theorems1.2,6.1,7.3 read. Its stated upper simplifies to1+Lambda because lambda>1; forward equality credited as prior. Outside-reported Lean not rebuilt."
+    },
+    {
+      "source": "Weaver84",
+      "url": "https://rstation.ai/problems/collatz/papers/84",
+      "scope": "Primitive balanced rotation gcd used with the signed extension; primary section8 previously read."
+    },
+    {
+      "source": "Weaver12 and PR195",
+      "scope": "Canonical-natural likelihood ratio, fixed-root local laws and true source trit transfer used at their stated scopes; pins retained in source notes and checkpoint17 receipt."
+    }
+  ],
+  "lean": {
+    "new_local_compilation": false,
+    "earlier_displayed_roots": 16,
+    "outside_builds": "No new replay."
+  },
+  "continuation": "Active through 2026-11-28 21:31:15 UTC."
+}

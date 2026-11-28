@@ -1,0 +1,64 @@
+{
+  "scope": "Checkpoint17 independently reconstructed exact row and bridge arguments; no complete Collatz verification",
+  "author_commits": [
+    "a2c999f8cabf47b9896ca0831ebc512227641831",
+    "ec8fb52cc04a478044de1dcf626b1f800ee909c5",
+    "f32774c86347979faef049cd41469a0cef2440d0",
+    "82c93753347ab67861b18ce46b1074edd2d40b01"
+  ],
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/SHARP_ESCAPING_RECORD_ROWS.md",
+      "source_sha256": "d0cfd31db7416d014ac01fbdd9793a7a9c8afaf62ec69c536bbfd29ad1ef88c7",
+      "review": "Independently reconstructed by coordinator; both bridge notes also independently reconstructed by the wild lane. See CHECKPOINT_17_REVIEW.md for exact scope."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/EXACT_FIRST_UP_RECORD_ROWS.md",
+      "source_sha256": "b241cd826eeccd8f30ef6eaaf1ca9d68f2513f82b5dd92847ad2dddd31206bf0",
+      "review": "Independently reconstructed by coordinator; both bridge notes also independently reconstructed by the wild lane. See CHECKPOINT_17_REVIEW.md for exact scope."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/ORDINARY_EXACT_CLOCK_BRIDGES.md",
+      "source_sha256": "5db11d6aa59d2f5685f8bd45e10b80a8c8f6a318c00c29a2752618f709c2a5a2",
+      "review": "Independently reconstructed by coordinator; both bridge notes also independently reconstructed by the wild lane. See CHECKPOINT_17_REVIEW.md for exact scope."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/MOVING_EXACT_CLOCK_BRIDGES.md",
+      "source_sha256": "612e84345bd4706dc62e1e006672dd57851682f01d53b938087c4e4ead53accd",
+      "review": "Independently reconstructed by coordinator; both bridge notes also independently reconstructed by the wild lane. See CHECKPOINT_17_REVIEW.md for exact scope."
+    }
+  ],
+  "primary_source_checks": [
+    {
+      "source": "PR195",
+      "commit": "3fa7ef4a0011b35447a70f587b400878d5ea8ebe",
+      "notes": [
+        "MARKED_FIBRES.md",
+        "ROOT_CLOCKS.md",
+        "LOCAL_HEIGHT_LAW.md"
+      ],
+      "scope": "Marked source transfer and local limits used at their stated clocks and ordinary roots."
+    },
+    {
+      "source": "Weaver12",
+      "url": "https://rstation.ai/problems/collatz/papers/12",
+      "scope": "Primary equations23\u201326 for trace normalization and comparison, and Lemma13 equation39 for the retained fixed-total floor, opened and read. Imported dependencies are written inputs; outside formal developments not rebuilt."
+    },
+    {
+      "source": "PR221",
+      "commit": "96b55be5efe90dfdae0892a2e49de6b287ae8b8b",
+      "note": "research/astra-nine-hour-resolution-20261128/analysis/RATIONAL_ENVELOPE_CLASSIFICATION.md",
+      "scope": "Previously read complete primary note; signed first-hit bound at fixed -1 used with the exact cycle-lap qualification."
+    }
+  ],
+  "finite_replay": {
+    "new_checker": false,
+    "note": "No new finite checker or replay is claimed in this checkpoint."
+  },
+  "lean": {
+    "new_local_compilation": false,
+    "earlier_displayed_roots": 16,
+    "outside_builds": "No new replay."
+  },
+  "continuation": "Active through 2026-11-28 21:31:15 UTC."
+}

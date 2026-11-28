@@ -1,0 +1,52 @@
+{
+  "scope": "Exact refutation of one outside bounded-clock axiom, not a Collatz counterexample",
+  "outside_source": {
+    "repository": "AIDoctrine/CollatzLayerA",
+    "commit": "5e27e335c8a1bca3b0cf2f89ee593d7bbe6d08fd",
+    "blob": "09c4f01648d9fecc734c3905fb0e9c3fc658e1c7",
+    "path": "CollatzLayerA_v8_1_FINAL.lean",
+    "axiom": "CollatzLayerA.odd_steps_certificate",
+    "inspection": "Complete source read; its map and odd-input counter reproduced in the local certificate.",
+    "outside_build": "Not replayed locally; the audit does not depend on build success."
+  },
+  "local_lean": {
+    "source": "research/astra-global-pursuit-20261128/ExternalBoundedClockCounterexample.lean",
+    "source_sha256": "6ab9eaab31f1dbdbaaad434d215cdcbe4ed20b2a4e7cfaf763265b7c7ad1232b",
+    "compiler": "Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)",
+    "command": "/workspace/scratch/collatz-ninehour-20261128/runtime/lean-4.34.1-linux/bin/lean -DwarningAsError=true -o <scratch>/ExternalBoundedClockCounterexample.olean research/astra-global-pursuit-20261128/ExternalBoundedClockCounterexample.lean",
+    "exit_code": 0,
+    "displayed_roots": 3,
+    "axioms": {
+      "witness_hypotheses": [],
+      "no_bounded_clock": [],
+      "false_bounded_clock_certificate": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "finite_decision": "Kernel-reduced decide; no native_decide or custom axioms."
+  },
+  "python": {
+    "source": "reports/astra-global-pursuit-20261128/check_external_clock_claim.py",
+    "source_sha256": "56a2222d49f6b365cc95bd6bdd693ff8f118c8055464f619f3f829cde28683c5",
+    "normal_exit_code": 0,
+    "optimized_exit_code": 0,
+    "outputs_byte_identical": true,
+    "receipt": {
+      "certificate_witnesses": 0,
+      "checked_clocks": 201,
+      "clock_range": [
+        0,
+        200
+      ],
+      "counterexample": 2535301200456458802993406410751,
+      "last_even_count": 100,
+      "last_odd_count": 100,
+      "scope": "Refutes the displayed bounded-clock axiom; no disproof of Collatz.",
+      "source_axiom": "CollatzLayerA.odd_steps_certificate",
+      "source_blob": "09c4f01648d9fecc734c3905fb0e9c3fc658e1c7",
+      "source_commit": "5e27e335c8a1bca3b0cf2f89ee593d7bbe6d08fd",
+      "trace_sha256": "d6db0d64c543adff97927a7d8a47371336ed287cbf6180ec5aea13b5ea4967e8"
+    }
+  }
+}

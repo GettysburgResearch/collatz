@@ -1,0 +1,68 @@
+{
+  "scope": "Checkpoint 9 reconstructed written deductions and exact finite identities; not complete Collatz verification",
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/SIBLING_CLOCK_SEPARATION.md",
+      "source_sha256": "8af022a872f3134ddb4925c1e0f63c1bc40c26058b7b6618eb4cbe56006ecde7",
+      "review": "Independently reconstructed at the author commits listed in CHECKPOINT_09_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/TERNARY_CYCLE_INTERSECTIONS.md",
+      "source_sha256": "e9731767ff77c9109975e8e18f047c70389fc0d3741f5f7bee9e33dad67115c4",
+      "review": "Independently reconstructed at the author commits listed in CHECKPOINT_09_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/STATIONARY_MASS_AND_MAXIMUM_GAIN.md",
+      "source_sha256": "6f8c59efc2af9dd598c8bb275dcd20275dd4da1381bd06e37c3663a3bf2c52a6",
+      "review": "Independently reconstructed at the author commits listed in CHECKPOINT_09_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/ORDINARY_REAL_FIBRE_SUPPORT.md",
+      "source_sha256": "e85b560b08deba4a0bad850403bd6705d3c6f4199f7726ccf1333607e4385e9d",
+      "review": "Independently reconstructed at the author commits listed in CHECKPOINT_09_REVIEW.md, with the named outside inputs."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/CLOSED_MARK_AT_NATIVE_MESH.md",
+      "source_sha256": "042f59728d3d29d60cde763a74cc5b74b98a4c79f1b6efa59be204d05614bbb4",
+      "review": "Independently reconstructed at the author commits listed in CHECKPOINT_09_REVIEW.md, with the named outside inputs."
+    }
+  ],
+  "replays": [
+    {
+      "script": "research/astra-global-pursuit-20261128/arithmetic/check_ternary_cycle_intersections.py",
+      "source_sha256": "0e9b840aa489923591f48fc89a5c933e7abb11e16e4ae5f7bb5bae396e3d26d0",
+      "execution": "Coordinator ran both modes in the author worktree at the reviewed commit on 2026-11-28; cherry-picked content is identical.",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "ordered_cycle_pairs": 20,
+        "signed_segment_identities": 1536,
+        "cut_sums": 3207,
+        "complete_carry_words": 1528,
+        "finite_swap_controls": 2920,
+        "swap_hits": 3299
+      }
+    }
+  ],
+  "exact_inequality": {
+    "claim": "(5 M/252) sqrt(3/(M+4)) > 11000",
+    "M": 114186137064,
+    "positive_integer_margin_75M2_minus_11000sq_252sq_Mplus4": 100481092067575678507200,
+    "scope": "Exact final algebra only; the outside division-minimality horizon was not recomputed."
+  },
+  "source_statement_checks": [
+    "Weaver175/v1 Theorems1-3 and final discussion: singular minimum-cell laws, typical-ray carrier, and the full closed-support positive-length premise.",
+    "Weaver139/v1 Theorem5: balanced-word division minimality through the stated finite horizon; outside certificate not replayed locally.",
+    "Weaver178/v1 Section2: ternary Haar inverse-gain tail at exponent two.",
+    "Weaver108/v1: related negative-cycle inverse minimization and its prior scope."
+  ],
+  "concurrent_source": {
+    "pr": 221,
+    "head": "41d227c97dc6614f904d20c3b6529dbed57ecf7a",
+    "path": "research/astra-nine-hour-resolution-20261128/analysis/ESCAPE_ENDPOINT_MASS.md",
+    "scope": "Bounded-intercept positive ordinary carrier with uniform c/z lower density; construction independently reconstructed from its outside fixed-total word-floor input."
+  },
+  "lean": "No new local Lean compilation. The thirteen earlier displayed roots remain the local formal receipt; outside reported builds and the large balanced-word certificate were not rebuilt.",
+  "continuation": "Active through 2026-11-28 21:31:15 UTC."
+}

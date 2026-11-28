@@ -1,0 +1,98 @@
+{
+  "scope": "Checkpoint 13 independent written reconstruction and finite tilted-ladder control; no complete Collatz verification",
+  "author_commits": [
+    "31fa3b780a7761024455c4499fa80a12c699a393",
+    "b34f2196f9f29fe6b00c0720bbe2db49aab22742",
+    "be293935b76f36d87dc09b582e56faf4156da6d4",
+    "1322ce85e88a5e4942932f6ddee17755afe74805",
+    "61fdbceb34b063b76bb7120487e861a911474a39",
+    "13090b83f4306e690d33fad594d277d23ee4b769",
+    "aabe74e70f6b347e56080e440bf94c7dbaaeee46",
+    "f0f0cce7ecbd58c2434d221f004d81746929a650",
+    "a978b2cc0c6e7fe9d126ba7c67b3ae2a26e53983"
+  ],
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/NEAR_LINEAR_UPPER_EXIT_FIBRES.md",
+      "source_sha256": "82118b2c0f69d2e2e3ebef72c9d967fbbe0d3257c260800605135d191d8bc5e1",
+      "review": "Independently reconstructed by coordinator, with qualifications and normalization checks in CHECKPOINT_13_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/INVERSE_CLOCK_INVARIANCE_PRINCIPLE.md",
+      "source_sha256": "b502b83a52c342d44a5e73c1793e2f7a2b98ce4b52be940215f536bfbb9cd7b3",
+      "review": "Independently reconstructed by coordinator, with qualifications and normalization checks in CHECKPOINT_13_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/MOVING_FIRST_ASCENT.md",
+      "source_sha256": "0cdb80ebda37a1c6581da68a8454602af7f3d5de07690b3e063a0272485ab811",
+      "review": "Independently reconstructed by coordinator, with qualifications and normalization checks in CHECKPOINT_13_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/ORDINARY_CATALAN_ROWS.md",
+      "source_sha256": "257bc59663f2485abb4ea13edc4ea057de61a7744e1a376f1c53cc0e6aa959b2",
+      "review": "Independently reconstructed by coordinator, with qualifications and normalization checks in CHECKPOINT_13_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/TILTED_LADDER_SPECTRUM.md",
+      "source_sha256": "ef58006784d73fd3a32918b33810c31a624ff518eccdf4e98f83bbc790eb2c5c",
+      "review": "Independently reconstructed by coordinator, with qualifications and normalization checks in CHECKPOINT_13_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/TRANSLATED_MEANDER_HEAT.md",
+      "source_sha256": "c5b45fd579cdd0b200987642efef030249ae4c9c32c4d0101c4c204dda093c60",
+      "review": "Independently reconstructed by coordinator, with qualifications and normalization checks in CHECKPOINT_13_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/LANDING_FREQUENCY_TRANSFER.md",
+      "source_sha256": "b4fc7e7be3b0596b2446a83df7c4d8eea21c2b985fe7ae5ccf4dec2a6a805747",
+      "review": "Independently reconstructed by coordinator, with qualifications and normalization checks in CHECKPOINT_13_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/ISOLATED_BOUNDARY_CONGRUENCES.md",
+      "source_sha256": "e1d26f199a05851e8fd3bca56af57c01974b3c6059484fc017a91c0ac221f00d",
+      "review": "Independently reconstructed by coordinator, with qualifications and normalization checks in CHECKPOINT_13_REVIEW.md."
+    }
+  ],
+  "exact_replay": {
+    "source": "research/astra-global-pursuit-20261128/wild/check_tilted_ladders.py",
+    "source_sha256": "dd3ca081f90a0a2a9e5b7034abc4ba77d29cb7a681d3900badabcf907c60e751",
+    "normal_exit_code": 0,
+    "optimized_exit_code": 0,
+    "outputs_byte_identical": true,
+    "stdout": "2870 positive ballot words, 30 fixed-grade occupancy bounds\n",
+    "scope": "Finite ballot counts, affine intercept bounds, critical tilt, sign barrier and residue occupancy; not the infinite analytic arguments."
+  },
+  "primary_source_checks": [
+    {
+      "source": "PR195 ROOT_CLOCKS",
+      "commit": "3fa7ef4a0011b35447a70f587b400878d5ea8ebe",
+      "check": "Re-read complete exact row, signed forcing and moving-root law; absolute forcing summability used before the strip-tail limit."
+    },
+    {
+      "source": "Weaver12/v1, Lemma13 and Theorem14",
+      "url": "https://rstation.ai/problems/collatz/papers/12",
+      "check": "Read retained joint floor, complete ordinary first-landing proof, real multiplier/intercept constraints, uniqueness and common central clocks."
+    },
+    {
+      "source": "Weaver124/v1, Lemma2, equation5",
+      "url": "https://rstation.ai/problems/collatz/papers/124/v1",
+      "check": "Read individual-offset bound and proof; averaged offsets suffice for the subpower spectral ratio range."
+    },
+    {
+      "source": "Furstenberg1967, PartIV, LemmaIV.2 and TheoremIV.1",
+      "url": "https://mathweb.ucsd.edu/~asalehig/F_Disjointness.pdf",
+      "check": "Read the primary nonlacunary circle theorem; compact arc avoidance and integer rounding are separate deductions."
+    },
+    {
+      "source": "PR221 block variance and recurrent current",
+      "commit": "0df68e7ceedacf7d8e12c741e87a80da83a6a455",
+      "check": "Read both complete primary notes; retained the visit-to-five calibration and earlier corrector obstruction."
+    }
+  ],
+  "lean": {
+    "new_local_compilation": false,
+    "earlier_displayed_roots": 16,
+    "outside_builds": "Not replayed in this checkpoint."
+  },
+  "continuation": "Active through 2026-11-28 21:31:15 UTC."
+}

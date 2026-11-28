@@ -1,0 +1,117 @@
+{
+  "scope": "Checkpoint 10 reconstructed written deductions, prior-source corrections and exact finite interfaces; not complete Collatz verification",
+  "author_commits": [
+    "3f6cfbb66744ab5f84c9b3dd57a48eb1c06297c7",
+    "9cae3f2bf2f2f15d51d23579ab3ae9e149d4f201",
+    "615d8311a86df52b99f27043a1d86b2c6e354f71",
+    "70dc93049e00be21a000d4790cea91f6a72325e5",
+    "3edd760f5ea5cf7487aa871eeafe2d59cbc616bb",
+    "21ade508bb751ac57c40939ce5acf5b306dfecdb",
+    "12f443e35c67b2a747c8bc3d6efd2dcf933317e1",
+    "1a5f72d4f9a2cd8c1a136e1c75e02262a5ae1b9e",
+    "4c4dcef2d08537d19e8f772fbf35f88e9bc03010",
+    "2e6c0dccd9d0e6033a50f843729533bf153f707c"
+  ],
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/GRADE_ORDERED_REAL_SPECTRA.md",
+      "source_sha256": "e4bdec655679184dce3ebe681b1c536afd817cd50b50e8255035c902d8891628",
+      "review": "Coordinator independently reconstructed the written deductions with named inputs; prior results are attributed in CHECKPOINT_10_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/DYADIC_CLASS_SUBLEVEL_COUNTS.md",
+      "source_sha256": "c4c0ae79c641aa6baf1e35a286050a1dc0038e7393f8f440b8df51ba1203e780",
+      "review": "Coordinator independently reconstructed the written deductions with named inputs; prior results are attributed in CHECKPOINT_10_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/FINITE_SCALE_SURVIVAL_CARRIERS.md",
+      "source_sha256": "ca505453cd34e40aa0bc527d4198a5ad50171ca0869fbd3f7047d58e48ca1a24",
+      "review": "Coordinator independently reconstructed the written deductions with named inputs; prior results are attributed in CHECKPOINT_10_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/CYCLIC_DYADIC_CLASS_SPECTRA.md",
+      "source_sha256": "2505fbb4e15ae83f8ec29b70299c63490397cd5e82c34f87f423944af442ee81",
+      "review": "Coordinator independently reconstructed the written deductions with named inputs; prior results are attributed in CHECKPOINT_10_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/dynamics/ORDINARY_REAL_FIBRE_SUPPORT.md",
+      "source_sha256": "667703e9918768db5fcde0555fa46c92c45dc92c61f08301b8f2fb7c94adcad7",
+      "review": "Coordinator independently reconstructed the written deductions with named inputs; prior results are attributed in CHECKPOINT_10_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/DYADIC_SUCCESSOR_TRANSPORT.md",
+      "source_sha256": "13f6534531a7f93f34f41202b9af745ec23a9390367eb556e36b33653460dd6a",
+      "review": "Coordinator independently reconstructed the written deductions with named inputs; prior results are attributed in CHECKPOINT_10_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/ORDINARY_OPTIMAL_REPRESENTATIVES.md",
+      "source_sha256": "74974666cc2593197ad36bf2f05dbbb714fd7cb3bc770861f84366eddb9e1bd1",
+      "review": "Coordinator independently reconstructed the written deductions with named inputs; prior results are attributed in CHECKPOINT_10_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/RANDOM_GRADE_RECHARGE.md",
+      "source_sha256": "025e22ea23493c46e0ebb574ea051d8e681bd5e36e4d90130570cd1c4939a613",
+      "review": "Coordinator independently reconstructed the written deductions with named inputs; prior results are attributed in CHECKPOINT_10_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/BALANCED_ORDINARY_RETURNS.md",
+      "source_sha256": "8a43c267d3461c2937f52f3917373ec9407adcbaf517ba387aea8dc07178b781",
+      "review": "Coordinator independently reconstructed the written deductions with named inputs; prior results are attributed in CHECKPOINT_10_REVIEW.md."
+    }
+  ],
+  "prior_repository_sources": [
+    {
+      "pr": 193,
+      "commit": "100ba857239a180840930765047d65ede92abeec",
+      "paths": [
+        "research/astra-six-hour-20261127/escape/CLOSED_CORRECTION_SUPPORT.md",
+        "research/astra-six-hour-20261127/escape/GRADED_CORRECTION_SETS.md"
+      ],
+      "inspection": "Coordinator fetched and read both complete primary files. Closed-nullity conclusions, unit graded topology and all-dilation floor are prior work."
+    },
+    {
+      "pr": 212,
+      "commit": "36c64bdf5d3e7f13a0bd949a01c3a9d6371681ed",
+      "paths": [
+        "research/astra-infinite-descent-20261127/escape/FAIR_CLOCK_DIFFUSION.md"
+      ],
+      "inspection": "Coordinator fetched and read the complete primary file. Universal simple-segment compact nullity is prior work."
+    }
+  ],
+  "replays": [
+    {
+      "script": "research/astra-global-pursuit-20261128/arithmetic/check_dyadic_successors.py",
+      "source_sha256": "07776bd3503bbbfd5627584d761cc6d294f7c09dd64d6ee8b6f4d1d637c68be6",
+      "execution": "Coordinator replay in author worktree; cherry-picked contents identical.",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "direct_rooted_maxima": 52,
+        "native_transitions": 543,
+        "switches": 17,
+        "unit_lifts": 833
+      }
+    },
+    {
+      "script": "reports/astra-global-pursuit-20261128/check_balanced_returns.py",
+      "source_sha256": "42653f2311f5485df66b0990ecdbcbead1b18d5f9d908a37f261f80aa3bae8e4",
+      "execution": "Coordinator independent Fraction enumeration in the root worktree.",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "normal_and_optimized_counts_agree": true,
+      "observed_counts": {
+        "balanced_words": 4706,
+        "Dyck_words": 625,
+        "certified_small_intercept_words": 484
+      }
+    }
+  ],
+  "outside_statement_checks": [
+    "Weaver175/v1 Section2, equations4 andA: source-capped interval cover summed over all depths, with root-dependent constant; symmetric-interval extension independently reconstructed.",
+    "Weaver124/v1 scalar offset and grade estimate, retained at the prior source check.",
+    "Freelan200/v1 fixed-total atom floor remains an identified external analytic input; no new formal rebuild."
+  ],
+  "lean": "No new local Lean compilation. The thirteen earlier displayed roots remain the local formal receipt; outside reported builds were not rebuilt.",
+  "continuation": "Active through 2026-11-28 21:31:15 UTC."
+}
