@@ -86,7 +86,15 @@ positive predecessor density gives pointwise constancy. The further reduction
 to the even adjacent edges follows from a directly checked variation
 recurrence.
 
-**Verdict:** a reviewed sufficient criterion for full closure, with the
+**Priority correction:** Paper 212 v1, “Density from dyadic siblings,” already
+proves this criterion (also with finitely many exceptional edges). PR217 at
+`3d700eaf6aac6617cab81b59cbeb8f75c5d38aaf`,
+`research/astra-collision-factor-bridge-20261128/collision/DYADIC_BOUNDARY_ZERO_ONE.md`,
+already gives the harmonic form and even-edge equivalence. This checkpoint
+independently reconstructed a prior theorem; it did not produce a new closure
+criterion. The exact links are in the mathematical note.
+
+**Verdict:** a reviewed prior sufficient criterion for full closure, with the
 outside positive-density input explicitly named. No finite-energy estimate
 for the actual basin, and no improvement of generic merger tails, is claimed.
 

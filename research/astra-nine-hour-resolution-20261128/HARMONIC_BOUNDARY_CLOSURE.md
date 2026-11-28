@@ -1,6 +1,8 @@
 # A summable boundary criterion for complete orbit closure
 
-**PROPOSED written theorem.** This is a sufficient global criterion, not an established estimate for the Collatz basin. Its purpose is to identify an actual energy estimate that would settle both escape and additional positive cycles. It concerns disagreement of eventual orbit labels, which is a different quantity from failure of a prescribed counted merger.
+**PRIOR written theorem, independently reconstructed here.** This is a sufficient global criterion, not an established estimate for the Collatz basin. Its purpose is to identify an actual energy estimate that would settle both escape and additional positive cycles. It concerns disagreement of eventual orbit labels, which is a different quantity from failure of a prescribed counted merger.
+
+**Priority correction, 28 November 2026.** Lean Assurance Lab's [Paper 212 v1, “Density from dyadic siblings”](https://rstation.ai/problems/collatz/papers/212) already proves the dyadic summability criterion, including finitely many exceptional edges. [PR217's pinned reconstruction](https://github.com/GettysburgResearch/collatz/blob/3d700eaf6aac6617cab81b59cbeb8f75c5d38aaf/research/astra-collision-factor-bridge-20261128/collision/DYADIC_BOUNDARY_ZERO_ONE.md) already states the harmonic form, the even-edge equivalence, and the positive-density implication below. Our independent proof is retained as a checked dependency and active target; it is not a new theorem of this pass. The current infinite argument is written mathematics. We did not replay the finite Lean checks associated with those sources.
 
 Let
 
@@ -107,4 +109,4 @@ Iteration on \(X=2^j-1\) gives \(\mathcal V(f)\le2+4A\). The converse follows by
 
 The existing generic counted-pair absorption estimate has inverse-square-root order in the available clock. It does not establish this summability. The construction in (3) shows exactly where the stronger information is used: it prevents Boolean mass from moving indefinitely to finer spatial scales. Neither natural density, equality of the densities in every fixed progression, nor convergence of each fixed Fourier coefficient supplies (4).
 
-The active attack is to bound this boundary energy using certified neighbor switches and the actual invariant label. Replacing the label disagreement by generic nonabsorption loses the information the criterion needs. No claim of novelty relative to all measurable renormalization criteria is made.
+The active attack is to bound this boundary energy using certified neighbor switches and the actual invariant label. Replacing the label disagreement by generic nonabsorption loses the information the criterion needs. The criterion and its even-edge reduction have the explicit prior sources named above.

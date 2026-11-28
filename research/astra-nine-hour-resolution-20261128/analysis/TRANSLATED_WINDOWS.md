@@ -1,5 +1,12 @@
 # Actual translated windows and component frequencies
 
+**Attribution update, 28 November 2026.** PR215 phase 6 already proves the
+arbitrary-translate signed-trit estimate for the full shortcut odd-count and
+endpoint pair. W2 below is a direct odd-clock derivation of a corresponding
+input; the underlying translated signed transport is prior work. W1's
+uniform moving height-to-width localization is the separate deduction here.
+[Pinned prior signed transport](https://github.com/GettysburgResearch/collatz/blob/4f33ecc2de6f0ccf605a68c28da5abea0348e47b/research/astra-nine-hour-20261128/escape/phase6/LOCAL_TRIT_AND_RAJCHMAN.md)
+
 Let \(T(2n)=n,T(2n+1)=3n+2\) on the positive integers. For \(|f|\le1\) put
 \[
  D(X,H)=H^{-1}\sum_{X\le n<X+H}f(n)

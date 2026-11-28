@@ -31,3 +31,9 @@ This is a unit. The fixed-total theorem supplies a legal positive odd source $n=
 The same argument at total $2q-\lfloor\sqrt q\rfloor$ shows $t\le2q-\lfloor\sqrt q\rfloor$ for every sufficiently large $q$ on the native forward orbit of every rank minimizer. This is an upper clock bound for that chosen starting source.
 
 The rank sequence has a true minimum and grows on both ends. The four-increment constraint and the uniform cost of realizing ternary residues leave room for such a numerical sequence. A proof of incompatible mean costs in its two tails would require additional information on the actual minimizing residues. The same broad direction also arose independently in the arithmetic lane.
+
+There is uniform real control on the positive-rank tail of the whole component. Let $B_j$ be the minimum of the ordinary positive sources of ranks at least $j$, including their even representatives. Then $B_j\to\infty$, since there are finitely many ordinary inputs below each numerical cutoff. The complete future of any source of rank at least $j$ stays above $B_j$. Uniform reciprocal packing on distinct orbits therefore gives
+
+$$ \sup_{n\in C,\ b(n)\ge j}\left|\frac{H(n)}n-1\right|\longrightarrow0. $$
+
+In particular *all* sources at any one sufficiently high signed rank lie in shrinking relative neighborhoods below the dyadic multiples of $Y_b$. This is an entire-rank conclusion, stronger than convergence of the correction along just one forward ray.
