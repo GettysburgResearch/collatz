@@ -6,6 +6,16 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 17
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_17_REVIEW.md) · [source receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_17_EVIDENCE.json).
+
+- [Individual first-upward rows](wild/EXACT_FIRST_UP_RECORD_ROWS.md) have an exact survival factor and record-interval gate, at fixed or moving barriers. At any one prescribed `H>1`, their global normalized limsup is `(1-p_H) sqrt(log(4/3)/pi)` times the largest escaping component charge. Thus vanishing at `H=2` alone would exclude all escape; that vanishing is not proved.
+- [Sharp escape-record peaks](wild/SHARP_ESCAPING_RECORD_ROWS.md) retain the all-integer factor two and the physical component normalization. A slowly tuned large barrier attains the exact peak on every high record.
+- [Actual fixed-root central rows](dynamics/ORDINARY_EXACT_CLOCK_BRIDGES.md) satisfy a functional Brownian bridge, with a uniform comparison for arbitrary bounded marks of a macroscopic initial inverse history. [Moving exact rows](dynamics/MOVING_EXACT_CLOCK_BRIDGES.md) retain the deterministic ordinary escape trunk. Positive roots congruent to `-1 mod 3^N` give an explicit macroscopic bias at depth `N`, ruling out the unqualified moving-root extension.
+
+Four written arguments were independently reconstructed; the two bridge notes received an additional independent lane audit. External analytic inputs remain explicit. No new finite checker or analytic Lean compilation is claimed in this checkpoint. The nine-hour pass continues.
+
 ## Checkpoint 16
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_16_REVIEW.md) · [source and replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_16_EVIDENCE.json).
