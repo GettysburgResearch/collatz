@@ -1,0 +1,238 @@
+{
+  "status": "retired scalar architecture; no full-system certificate",
+  "unsat_scope": "solver-reported bounded UNSAT, not independently certified and not used as a theorem",
+  "runs": [
+    {
+      "run": "nonlinear-polynomial-even2",
+      "summary": {
+        "status": "bounded_unsat_solver_report_only",
+        "started_unix": 1795887304.237522,
+        "upstream_commit": "8a4dfda60f97a6d33ff0a24fdfa7a172d4bec340",
+        "solver_sha256": "fc50b94cbef7550ba5b8e4b3b21724ad10a34834da51f65195225d6f946b92da",
+        "pythonhashseed": "0",
+        "parameters": {
+          "upstream": "/workspace/scratch/921bae088f07/rewriting-collatz-upstream",
+          "solver": "/dev/shm/cadical-ninehour-stable/build/cadical",
+          "output": "/workspace/scratch/921bae088f07/nonlinear-polynomial-even2",
+          "cnf_root": "/dev/shm/collatz-ninehour-cnfs",
+          "degree": 2,
+          "coefficient_bound": 2,
+          "arithmetic_bound": 24,
+          "initial_score": 0,
+          "strict": "even",
+          "strict_states": null,
+          "seconds": 1200,
+          "seed": 707,
+          "allow_linear": false
+        },
+        "variables": 17400,
+        "clauses": 263532,
+        "cnf_sha256": "dd56d17a7c1f51b5c52905dc8a70419e7da67ab10595f8ee36e6947d6b0379da",
+        "solver_command": [
+          "/dev/shm/cadical-ninehour-stable/build/cadical",
+          "--seed=707",
+          "--phase=false",
+          "--forcephase=true",
+          "/dev/shm/collatz-ninehour-cnfs/nonlinear-polynomial-even2.cnf"
+        ],
+        "returncode": 20
+      },
+      "solver.out_sha256": "e74a7b481574ef3d26bafae597e8139b9ee52ca5d6f2d95fc359872fc02661b2",
+      "solver.err_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run": "nonlinear-polynomial-odd2",
+      "summary": {
+        "status": "bounded_unsat_solver_report_only",
+        "started_unix": 1795887317.0090206,
+        "upstream_commit": "8a4dfda60f97a6d33ff0a24fdfa7a172d4bec340",
+        "solver_sha256": "fc50b94cbef7550ba5b8e4b3b21724ad10a34834da51f65195225d6f946b92da",
+        "pythonhashseed": "0",
+        "parameters": {
+          "upstream": "/workspace/scratch/921bae088f07/rewriting-collatz-upstream",
+          "solver": "/dev/shm/cadical-ninehour-stable/build/cadical",
+          "output": "/workspace/scratch/921bae088f07/nonlinear-polynomial-odd2",
+          "cnf_root": "/dev/shm/collatz-ninehour-cnfs",
+          "degree": 2,
+          "coefficient_bound": 3,
+          "arithmetic_bound": 64,
+          "initial_score": 0,
+          "strict": "odd",
+          "strict_states": null,
+          "seconds": 1200,
+          "seed": 708,
+          "allow_linear": false
+        },
+        "variables": 46400,
+        "clauses": 1343662,
+        "cnf_sha256": "9dccf9e18b02a55ba6699eb8cf8850af29e8632822905fbff3a970f9b1d6fe9c",
+        "solver_command": [
+          "/dev/shm/cadical-ninehour-stable/build/cadical",
+          "--seed=708",
+          "--phase=false",
+          "--forcephase=true",
+          "/dev/shm/collatz-ninehour-cnfs/nonlinear-polynomial-odd2.cnf"
+        ],
+        "returncode": 20
+      },
+      "solver.out_sha256": "d33d79592e10b53044385e7ddb26a7219ca3bfed7793d24da6e77a17bc653b06",
+      "solver.err_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "run": "nonlinear-polynomial-control",
+      "summary": {
+        "status": "exact_proper_system_control_checked",
+        "started_unix": 1795888687.67319,
+        "upstream_commit": "8a4dfda60f97a6d33ff0a24fdfa7a172d4bec340",
+        "solver_sha256": "fc50b94cbef7550ba5b8e4b3b21724ad10a34834da51f65195225d6f946b92da",
+        "pythonhashseed": "0",
+        "parameters": {
+          "upstream": "/workspace/scratch/921bae088f07/rewriting-collatz-upstream",
+          "solver": "/dev/shm/cadical-ninehour-stable/build/cadical",
+          "output": "/workspace/scratch/921bae088f07/nonlinear-polynomial-control",
+          "cnf_root": "/dev/shm/collatz-ninehour-cnfs",
+          "degree": 2,
+          "coefficient_bound": 4,
+          "arithmetic_bound": 32,
+          "initial_score": 0,
+          "strict": "even",
+          "strict_states": null,
+          "seconds": 120,
+          "seed": 709,
+          "allow_linear": true,
+          "omit_boundary": "odd"
+        },
+        "variables": 23200,
+        "clauses": 417931,
+        "cnf_sha256": "82a90beabb6f6eec6779f7fee42162474baf8b80d15662237eef88616dc2ca5a",
+        "solver_command": [
+          "/dev/shm/cadical-ninehour-stable/build/cadical",
+          "--seed=709",
+          "--phase=false",
+          "--forcephase=true",
+          "/dev/shm/collatz-ninehour-cnfs/nonlinear-polynomial-control.cnf"
+        ],
+        "returncode": 10,
+        "verification": {
+          "result": "all exact coefficient inequalities hold",
+          "scope": "proper-system control only",
+          "maximum_degree": 1,
+          "strict_boundary": "even",
+          "strict_core_states": [
+            1
+          ],
+          "initial_score": 0
+        }
+      },
+      "certificate": {
+        "initial_score": 0,
+        "strict_boundary": "even",
+        "strict_core_states": [
+          1
+        ],
+        "polynomials": {
+          "a": [
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "b": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "e": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ]
+          ],
+          "f": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ]
+          ],
+          "g": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ]
+          ]
+        },
+        "omitted_boundary": "odd"
+      },
+      "coordinator_replay": {
+        "result": "all exact coefficient inequalities hold",
+        "scope": "proper-system control only",
+        "maximum_degree": 1,
+        "strict_boundary": "even",
+        "strict_core_states": [
+          1
+        ],
+        "initial_score": 0
+      },
+      "default_control_rejection": "a control omits an ordinary boundary",
+      "corruption_rejection": "carry coefficient failure ae, state 1",
+      "solver.out_sha256": "75d57525c237caa1a0e1c3a4986343b0285c2d0b46abef4233ab91e0a1c5ad1d",
+      "solver.err_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

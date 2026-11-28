@@ -119,3 +119,19 @@ records the coordinator's reconstructions and finite checks. The corrected
 supersedes the earlier running statuses. The team continues the full pass,
 including new ordinary-network and rational-base approaches; this change of
 direction is not its completion.
+
+## Eighth checkpoint: finite codes and ordinary limit geometry
+
+| Contribution | Statement and role in the ongoing search |
+|---|---|
+| [Dual finite carry code](arithmetic/DUAL_FINITE_CARRY_CODE.md) | The full carry stream embeds the binary integers continuously into redundant binary digit streams; ordinary nonnegative sources are exactly the eventually-zero codes. The exact leading transitions leave a global event budget unresolved. |
+| [Joint rank fibres](wild/SCATTERED_RANK_FIBRES.md) | The complete binary and ternary fibres over each real fixed-rank stratum are identified. The real scattered-spectrum theorem is credited to earlier repository work. |
+| [Closed correction sets](arithmetic/CLOSED_NULL_CORRECTION_SETS.md) | An alternate physical-source reconstruction of prior closed-null results, using translated first-minimum laws. No novelty for those conclusions is claimed. |
+| [Ordinary height and entropy](analysis/SPARSE_ORBIT_ENTROPY.md) | A positive time fraction below polynomial height forces positive metric entropy in an ordinary empirical orbit limit. This does not imply fair parity. |
+| [Recurrent component current](analysis/RECURRENT_COMPONENT_CURRENT.md) | A sublinear arithmetic corrector with a one-sided current inequality would exclude escape; a broad family of smaller global correctors is itself impossible. |
+| [Scalar polynomial experiment](nonlinear/README.md) | An independent exact checker and proper-system control were completed. A separate normal-lift argument excludes the scalar architecture, so its search has stopped without a full certificate. |
+
+The [eighth checkpoint review](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_08_REVIEW.md)
+records the coordinator's independent reconstructions, corrected attribution,
+finite replay and dependency scope. All three research agents continue toward
+the full deadline.
