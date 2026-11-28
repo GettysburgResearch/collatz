@@ -1,4 +1,4 @@
-# Scalar polynomial selectors: checked experiment and retirement
+# Polynomial selectors: scalar retirement and a vector experiment
 
 **Status: retired; no complete certificate was obtained.** This experiment
 replaced the earlier natural matrices by genuinely nonlinear scalar digit
@@ -75,3 +75,40 @@ claimed for this experiment or for the scalar normal-lift exclusion.
 
 Primary implementation source: [Yolcu, Aaronson and Heule](https://arxiv.org/abs/2105.14697v3)
 and [their repository](https://github.com/emreyolcu/rewriting-collatz).
+
+## Two interacting coordinates
+
+The [vector checker](check_vector_polynomial.py) and
+[search driver](search_vector_polynomial.py) retain the three-state arithmetic
+core but replace the scalar score by a pair of natural numbers. Each digit
+has two polynomials in the two coordinates. All six monomials of total degree
+at most two are present in the finite search. Carry rules and ordinary
+boundaries are compared coefficientwise in both coordinates. The recurrent
+marked boundary requires a constant gap in the first coordinate. The head
+rules are evaluated only at the actual initial vector, here `(0,0)`.
+Monotonicity makes administrative comparisons valid in context, and the sum
+of the two canonical binary coordinates would be a natural-number rank
+with infinitely many strict decreases on any nonterminal orbit. Thus an
+accepted full-system certificate would settle both escape and cycles.
+
+One complete bounded run, with coefficients at most 2 and intermediate
+arithmetic bound 16, reported UNSAT. It used 157,968 Boolean variables and
+2,187,301 clauses; the solver and upstream pins are the same as above.
+This response has no independent UNSAT proof and does not exclude the
+unbounded vector architecture. The scalar exclusion does not automatically
+extend to interacting coordinates, whose degree growth can include resets
+or dormant coordinates. No parameter ladder was run.
+
+The separate proper-system checker control omits the odd boundary. It
+embeds the earlier affine scalar control in the first coordinate and uses
+`y -> y+y^2` for binary digits in the second. That second coordinate starts
+at zero and remains dormant. This control exercises exact nonlinear
+composition; it is not a discovered global rank or a useful nonlinear
+termination result. The default checker rejects the omission, and a changed
+coefficient is rejected. Twenty-four random symbolic compositions were
+also compared with an independent SymPy expansion. Complete control data,
+parameters and hashes are retained in the
+[ninth-checkpoint receipt](../../../reports/astra-nine-hour-resolution-20261128/VECTOR_POLYNOMIAL_CHECKPOINT_09.json).
+
+No accepted full-system vector certificate and no new Lean compilation are
+claimed.

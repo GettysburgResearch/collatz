@@ -1,0 +1,380 @@
+{
+  "status": "one bounded vector search; no full-system certificate",
+  "run": {
+    "status": "bounded_unsat_solver_report_only",
+    "started_unix": 1795890697.4559143,
+    "upstream_commit": "8a4dfda60f97a6d33ff0a24fdfa7a172d4bec340",
+    "solver_sha256": "fc50b94cbef7550ba5b8e4b3b21724ad10a34834da51f65195225d6f946b92da",
+    "pythonhashseed": "0",
+    "parameters": {
+      "upstream": "/workspace/scratch/921bae088f07/rewriting-collatz-upstream",
+      "solver": "/dev/shm/cadical-ninehour-stable/build/cadical",
+      "output": "/workspace/scratch/921bae088f07/vector-polynomial-even2",
+      "cnf_root": "/dev/shm/collatz-ninehour-cnfs",
+      "coefficient_bound": 2,
+      "arithmetic_bound": 16,
+      "strict": "even",
+      "seconds": 1800,
+      "seed": 811,
+      "omit_boundary": null,
+      "allow_affine": false
+    },
+    "variables": 157968,
+    "clauses": 2187301,
+    "cnf_sha256": "f5f37aa5dec5064398f50082c5fcea8a295afcfe91ae523e33431234023601fc",
+    "solver_command": [
+      "/dev/shm/cadical-ninehour-stable/build/cadical",
+      "--seed=811",
+      "--phase=false",
+      "--forcephase=true",
+      "/dev/shm/collatz-ninehour-cnfs/vector-polynomial-even2.cnf"
+    ],
+    "returncode": 20
+  },
+  "control_certificate": {
+    "initial_score": [
+      0,
+      0
+    ],
+    "strict_boundary": "even",
+    "strict_core_states": [
+      1
+    ],
+    "omitted_boundary": "odd",
+    "monomials": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "polynomials": {
+      "a": [
+        [
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "b": [
+        [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        ]
+      ],
+      "e": [
+        [
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "f": [
+        [
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "g": [
+        [
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      ]
+    }
+  },
+  "control_verification": {
+    "control": {
+      "result": "all exact multivariate coefficient inequalities hold",
+      "scope": "proper-system control only",
+      "dimension": 2,
+      "strict_boundary": "even",
+      "strict_core_states": [
+        1
+      ],
+      "maximum_total_degree": 2
+    },
+    "default_rejected": "a control omits an ordinary boundary",
+    "bad_rejected": "carry failure ae, state 1, coordinate 0",
+    "symbolic_backend_compositions": 24
+  },
+  "limits": [
+    "UNSAT is solver reported, not independently certified.",
+    "The control omits the odd boundary and its nonlinear coordinate remains zero.",
+    "The multivariate architecture is outside the proved scalar exclusion.",
+    "No new Lean compilation."
+  ],
+  "hashes": {
+    "solver.out": "0c4b9b55d5f954ee4aec97d5164561e8b2f725012423ebf7a3364d00649389e2",
+    "solver.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "check_vector_polynomial.py": "9a4347c745b807b11b29b3532f51753c8ff8bf0c361cc967e8ebe7d99b340f66",
+    "search_vector_polynomial.py": "0c667eff40b3beb05e48da76542c38d323dd25b98afc1181cd7fa257b7c40e6e"
+  }
+}
