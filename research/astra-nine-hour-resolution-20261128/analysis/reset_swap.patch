@@ -1,0 +1,64 @@
+--- a/check_vector_polynomial.py
++++ b/check_vector_polynomial.py
+@@ -78,7 +78,8 @@
+     omitted = certificate.get("omitted_boundary")
+     require(omitted in (None, "even", "odd"), "invalid boundary omission")
+     require(omitted is None or allow_control, "a control omits an ordinary boundary")
+-    require(strict in ("even", "odd"), "invalid strict boundary")
++    require(strict == "even", "invalid strict boundary")
++    require(certificate.get("policy") == "reset-even-swap-odd", "wrong terminal policy")
+     require(omitted != strict, "strict boundary was omitted")
+     require(type(initial) is list and len(initial) == 2 and
+             all(type(x) is int and x >= 0 for x in initial), "invalid initial vector")
+@@ -126,12 +127,12 @@
+     for state in range(3):
+         for coordinate in range(2):
+             if omitted != "even":
+-                gap = int(strict == "even" and state in states and coordinate == 0)
+-                require(dominates(ps["a"][state][coordinate], IDENTITY[coordinate], gap),
++                gap = int(state in states)
++                require(dominates(ps["a"][state][coordinate], IDENTITY[0], gap),
+                         f"even failure, state {state}, coordinate {coordinate}")
+             if omitted != "odd":
+                 gap = int(strict == "odd" and state in states and coordinate == 0)
+-                require(dominates(ps["b"][state][coordinate], ps["g"][state][coordinate], gap),
++                require(dominates(ps["b"][state][coordinate], ps["g"][state][1 - coordinate], gap),
+                         f"odd failure, state {state}, coordinate {coordinate}")
+     return {"result": "all exact multivariate coefficient inequalities hold",
+             "scope": "proper-system control only" if omitted else
+--- a/search_vector_polynomial.py
++++ b/search_vector_polynomial.py
+@@ -27,7 +27,7 @@
+     parser.add_argument("--cnf-root", type=Path, required=True)
+     parser.add_argument("--coefficient-bound", type=int, default=2)
+     parser.add_argument("--arithmetic-bound", type=int, default=16)
+-    parser.add_argument("--strict", choices=("even", "odd"), default="even")
++    parser.add_argument("--strict", choices=("even",), default="even")
+     parser.add_argument("--seconds", type=int, default=1800)
+     parser.add_argument("--seed", type=int, default=811)
+     parser.add_argument("--omit-boundary", choices=("even", "odd"))
+@@ -154,12 +154,12 @@
+     strict_state = 1 if args.strict == "even" else 2
+     for state in range(3):
+         for coordinate in range(2):
+-            marked = state == strict_state and coordinate == 0
++            marked = state == strict_state
+             if args.omit_boundary != "even":
+-                dominate(ps["a"][state][coordinate], identity[coordinate],
++                dominate(ps["a"][state][coordinate], identity[0],
+                          marked and args.strict == "even")
+             if args.omit_boundary != "odd":
+-                dominate(ps["b"][state][coordinate], ps["g"][state][coordinate],
++                dominate(ps["b"][state][coordinate], ps["g"][state][1 - coordinate],
+                          marked and args.strict == "odd")
+     cnf = args.cnf_root / (args.output.name + ".cnf")
+     with cnf.open("w") as stream:
+@@ -213,7 +213,7 @@
+             checked += 1
+     assert checked == summary["clauses"]
+     cnf.unlink(missing_ok=True)
+-    certificate = {"initial_score": [0, 0], "strict_boundary": args.strict,
++    certificate = {"policy": "reset-even-swap-odd", "initial_score": [0, 0], "strict_boundary": args.strict,
+                    "strict_core_states": [strict_state], "monomials": [list(m) for m in MONOMIALS],
+                    "polynomials": {s: [[[sum(model[e.index((*p[m], i))] for i in range(e.width))
+                                            for m in MONOMIALS] for p in row] for row in rows]

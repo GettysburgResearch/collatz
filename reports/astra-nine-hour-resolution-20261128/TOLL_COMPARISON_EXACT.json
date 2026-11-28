@@ -1,0 +1,13 @@
+{
+  "depth": 13,
+  "modulus": 1594323,
+  "fixed_point_bits": 32,
+  "quotient_bits": 16,
+  "iterations_per_depth": 64,
+  "toll_upper_exact": "128513848482593320049/897523777113549701120",
+  "delta_lower_exact": "36263/252105",
+  "strict_gap_exact": "29584191552892772152283/45254046365842289480171520",
+  "toll_upper_decimal_for_display": 0.14318712412934156,
+  "delta_lower_decimal_for_display": 0.143840859959144,
+  "conclusion": "I_13 < log(4/3)/2; the all-depth lower bound is false"
+}

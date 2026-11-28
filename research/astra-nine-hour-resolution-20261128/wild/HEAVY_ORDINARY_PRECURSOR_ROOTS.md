@@ -1,0 +1,15 @@
+# Each fixed precursor-density threshold is a finite union of forward orbits
+
+Let \(d(a)\) be the natural density, relative to odd sources, of the ordinary odd integers whose forward orbit visits the positive odd integer \(a\). Use the known natural predecessor densities and their decay \(d(x)\to0\) as \(x\to\infty\) within the ancestors of a *fixed* ordinary root. The latter follows from the fixed-root boundary limit for \(h(x)/x\) and the lower comparison with \(d(x)\), away from the finitely many periodic vertices of that root. These are written inputs. [Valbuena's results in Weaver 12, Theorem 6](https://rstation.ai/problems/collatz/papers/12)
+
+For each \(0<\eta\le1\), the **entire ordinary superlevel**
+\[
+                         E_\eta=\{a:d(a)\ge\eta\}
+\]
+is the union of the complete odd forward orbits of at most \(\lfloor1/\eta\rfloor\) positive seeds. There is no asymptotic exception and no assumption about the outcome of any of the seeds.
+
+The precursor set of \(a\) is contained in that of \(Ua\). Thus the superlevel is forward closed, including on positive cycles. Collapse each cycle to one point, whose precursor density is the common original density there. Order the resulting vertices by forward reachability. Incomparable vertices have disjoint precursor sets. Every finite antichain in the superlevel therefore has at most \(\lfloor1/\eta\rfloor\) vertices. For any fixed target, its intersection of the ancestral cone with the superlevel is finite, by fixed-root decay. Each superlevel vertex consequently has a minimal superlevel ancestor. The minimal ones form an antichain, so there are at most the indicated number. Undo the cycle collapse, choosing one representative if a minimal vertex is a cycle. The forward orbits of these representatives and the remaining minimal seeds give exactly the claimed set. The zero-density case is excluded from the threshold.
+
+For odd nonperiodic roots, the same written comparison gives \(h(a)/a\le c d(a)\) with an absolute constant. Thus every ordinary nonperiodic profile peak \(h(a)\ge\epsilon a\) belongs to at most \(\lfloor c/\epsilon\rfloor\) complete forward orbits, with the finite collection chosen once for the whole positive line. For a fixed positive density threshold, cycles and all finitely terminating segments of those selected seed orbits contribute finitely many roots. The remaining roots lie on finitely many genuine escaping rays and satisfy the [conditional ray analysis](TWO_ENDED_RANK_FLOW.md). A uniform bound on \(h(a)/a\) at arbitrary additional *cycle points* is not needed for this implication as the periodic return multiplier enters the trace formula there.
+
+In particular infinitely many pairwise incomparable roots of any fixed positive precursor density are impossible. A possible contradiction would need to produce such multiple macroscopic incoming branches from the hypothesized one. The fixed-root inverse floors produce many smaller-mass branches and are consistent with this finite union. This global description is an elementary consequence of the cited cone densities and decay, not a new estimate on either quantity.

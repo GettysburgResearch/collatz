@@ -1,0 +1,30 @@
+{
+  "schema": "collatz-nine-hour-research-record/v1",
+  "date_utc": "2026-11-28",
+  "research_start_utc": "2026-11-28T12:33:06Z",
+  "research_deadline_utc": "2026-11-28T21:33:06Z",
+  "completion_observed_utc": "2026-11-28T21:33:36Z",
+  "authorized_research_seconds": 32400,
+  "research_window_completed": true,
+  "publication_after_deadline": true,
+  "agent_model": "gpt-6.2-astra",
+  "agent_reasoning_effort": "ultra",
+  "parallel_research_lanes": 3,
+  "intermediate_remote_checkpoints": 15,
+  "closing_checkpoint_number": 16,
+  "branch": "research/astra-nine-hour-resolution-20261128",
+  "pull_request": 221,
+  "base_commit": "960b4252f9a787ab8d25e9e5894cb007d1b08977",
+  "checkpoint_15_remote_head": "e8057eef6c889a8ef26daac8a620e531ffcc89ed",
+  "final_lane_source_commits": {
+    "analytic": "7dc54c4307456271795d58cf0ebc33777787f605",
+    "arithmetic": "3f2b22236c0ecc8b4fcb18497a58e89df842e0e2",
+    "independent": "cc774aa29b026f2e8b6c314fd0de5ade5da1379b"
+  },
+  "mathematical_status": "No complete Collatz proof or verified counterexample; neither all escape nor all additional positive cycles excluded.",
+  "local_new_lean_compilations": 0,
+  "outside_lean_builds_replayed": false,
+  "written_reconstruction_is_kernel_verification": false,
+  "repository_integrity_is_mathematical_verification": false,
+  "merged": false
+}
