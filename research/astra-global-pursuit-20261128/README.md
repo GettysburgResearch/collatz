@@ -6,6 +6,17 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 18
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_18_REVIEW.md) · [source and replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_18_EVIDENCE.json).
+
+- [Positive cubic and Mellin flux](arithmetic/POSITIVE_CUBIC_AND_MELLIN_FLUX.md) strengthens the parity lower to every radial scale. The actual initial source and centered native pulse intervals give mass exactly two, locally unbounded logarithmic density and forced nonzero resonance bands.
+- [Physical first-upward rows](wild/PHYSICAL_FIRST_UP_RECORD_ROWS.md) retain the weighted real-mark law and distinguish macroscopic true-height record jumps from shrinking record gaps. Vanishing of this physical peak would force critical limiting odd frequency on every escape; it is not proved.
+- [Persistent bias in every fixed tree](dynamics/PERSISTENT_BIAS_INSIDE_EVERY_TREE.md) realizes nearly deterministic inverse strings even upstream of the known terminating root five, keeping its distinction from one bounded escaping forward origin.
+- [Mechanical approximation exponents](dynamics/EXACT_MECHANICAL_APPROXIMATION_EXPONENTS.md) give the backward ternary exponent and a classification of exceptionally close rational approximants. The entire forward characteristic exponent equality is explicitly credited to the earlier De Jesús results after checking the primary PDF.
+
+The new exact pulse control passed normally and under optimization. Four written arguments were independently reconstructed. No new local analytic Lean compilation is claimed. The nine-hour pursuit remains active through 21:31:15 UTC.
+
 ## Checkpoint 17
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_17_REVIEW.md) · [source receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_17_EVIDENCE.json).
