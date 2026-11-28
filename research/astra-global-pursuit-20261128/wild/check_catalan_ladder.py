@@ -48,6 +48,24 @@ def check_word(word):
     return 2
 
 
+def check_cycle_threshold():
+    cutoff = 4823
+    steps = []
+    for seed in range(1, cutoff, 2):
+        value = seed
+        for date in range(1000):
+            if value == 1:
+                steps.append(date)
+                break
+            value = (3 * value + 1) // 2 if value % 2 else value // 2
+        else:
+            raise RuntimeError(f"failed to reach 1 from {seed}")
+    require(2**382 > 3**241, "escape threshold comparison failed")
+    require((3 * cutoff + 1)**241 < 2**382 * cutoff**241,
+            "cyclic threshold comparison failed")
+    return len(steps), max(steps)
+
+
 def main():
     word_count = 0
     endpoint_count = 0
@@ -67,8 +85,10 @@ def main():
         clipped += 1 - cumulative
     require(clipped == Fraction(187, 128), "incorrect clipped Haar mean")
     require(2**502 > 3**315, "growth threshold comparison failed")
+    seeds, max_date = check_cycle_threshold()
     print(f"{word_count} first-passage words, {endpoint_count} ordinary endpoints, "
-          f"clipped Haar mean {clipped}")
+          f"clipped Haar mean {clipped}, {seeds} ordinary starts reached 1 "
+          f"within {max_date} raw steps")
 
 
 if __name__ == "__main__":

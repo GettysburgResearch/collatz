@@ -6,6 +6,17 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 12
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_12_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_12_EVIDENCE.json).
+
+- [One ladder statistic](wild/CYCLE_LADDER_THRESHOLD.md) gives a common sufficient inequality for escape and every nonstandard positive cycle. Its universal lower bound remains under attack; the Haar mean has not been substituted for the actual deterministic average.
+- [Ordinary optimizer repayment](arithmetic/CYCLIC_OPTIMIZER_CLOCKS.md) proves that every strict normalized clock improvement yields a smaller ordinary balanced representative somewhere on the true later orbit. The full cyclic optimizer geometry retains native edges, clock switches and their repayments. Later repayment need not descend below the original start.
+- [The exact optimizer language](arithmetic/OPTIMIZER_LANGUAGE.md) has no finite-state recognizer, even with the initial ternary unit. The proof transfers negative rational optimizer prefixes to positive ordinary sources and then contradicts a universal live state using actual sources in the basin of one. Direct arithmetic and unbounded-state approaches remain open.
+- [The outside bounded-clock audit](../../reports/astra-global-pursuit-20261128/EXTERNAL_BOUNDED_CLOCK_AUDIT.md) identifies an explicit false axiom in a claimed formal proof. The witness `2^101-1` has a freshly compiled independent Std-only Lean certificate. It refutes that axiom, not Collatz. The outside build was not replayed.
+
+All new finite controls agree in normal and optimized Python. There are now sixteen displayed locally compiled roots, including the three new finite/refutation roots; the infinite analytic deductions remain reviewed written arguments. The nine-hour pursuit continues.
+
 ## Checkpoint 11
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_11_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_11_EVIDENCE.json).

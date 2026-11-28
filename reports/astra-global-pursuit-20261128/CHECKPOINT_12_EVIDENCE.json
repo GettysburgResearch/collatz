@@ -1,0 +1,51 @@
+{
+  "scope": "Checkpoint 12 written deductions, exact finite replays, and a local Lean refutation of one outside axiom; not complete Collatz verification",
+  "author_commits": [
+    "67aa653b781037b307f8dbdc85b46de353061d37",
+    "32735c7fa86b269f1b111b4d71a7a516c1d2b9ae",
+    "845abc5776860d5161da2753cbc11b1cc7862e8b",
+    "4fdb8f6c8824185dc54c0cda3d819da37a2115ad"
+  ],
+  "written_arguments": [
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/CYCLE_LADDER_THRESHOLD.md",
+      "source_sha256": "0bd9725452e46a8bf411a1552ba42a08836b4b82148a39b8346915fdae06f3bc",
+      "review": "Independently reconstructed by coordinator; qualifications in CHECKPOINT_12_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/CYCLIC_OPTIMIZER_CLOCKS.md",
+      "source_sha256": "8effc2b441eea218193244d89398e6ca52c172863c140c888bcf7cd26b57957a",
+      "review": "Independently reconstructed by coordinator; qualifications in CHECKPOINT_12_REVIEW.md."
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/OPTIMIZER_LANGUAGE.md",
+      "source_sha256": "650f0771ee5c44f54844fdadedea599e75e5c78f49579e53a3689a8bf04f8c7a",
+      "review": "Independently reconstructed by coordinator; qualifications in CHECKPOINT_12_REVIEW.md."
+    }
+  ],
+  "exact_replays": [
+    {
+      "source": "research/astra-global-pursuit-20261128/wild/check_catalan_ladder.py",
+      "source_sha256": "c303c660b69f762adc0e6081c5b1744aa7e1cbf9eda5d64349d2d28da0933ef3",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "outputs_byte_identical": true,
+      "stdout": "6918 first-passage words, 13836 ordinary endpoints, clipped Haar mean 187/128, 2411 ordinary starts reached 1 within 150 raw steps\n"
+    },
+    {
+      "source": "research/astra-global-pursuit-20261128/arithmetic/check_dyadic_successors.py",
+      "source_sha256": "77562e885c5011c6b1c82ba4318bd9b2d9819822c203fb3bf8cc50b289368bdf",
+      "normal_exit_code": 0,
+      "optimized_exit_code": 0,
+      "outputs_byte_identical": true,
+      "stdout": "direct rooted maxima 52, native transitions 543, switches 17, unit lifts 833\nstrict improvements 549, deferred ordinary repayments 127\n"
+    }
+  ],
+  "local_lean": {
+    "evidence": "reports/astra-global-pursuit-20261128/EXTERNAL_BOUNDED_CLOCK_EVIDENCE.json",
+    "new_displayed_roots": 3,
+    "pass_displayed_roots_total": 16,
+    "scope": "Exact refutation of an outside bounded-clock axiom, not a new analytic Collatz theorem. Outside compilation was not replayed."
+  },
+  "continuation": "Active through 2026-11-28 21:31:15 UTC."
+}

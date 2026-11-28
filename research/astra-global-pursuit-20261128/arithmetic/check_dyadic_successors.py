@@ -125,7 +125,59 @@ def check_total_representatives():
     return checked
 
 
+
+def dyadic_scale(exponent):
+    if exponent >= 0:
+        return Fraction(1 << exponent)
+    return Fraction(1, 1 << -exponent)
+
+
+def ranked_path(x, depth):
+    values = [x]
+    clocks = [0]
+    for _ in range(depth):
+        x, e = odd_step(x)
+        values.append(x)
+        clocks.append(clocks[-1] + e)
+    return values, clocks
+
+
+def check_repayments():
+    improved = 0
+    deferred = 0
+    for n in range(1, 501, 2):
+        if n % 3 == 0:
+            continue
+        native, native_clocks = ranked_path(n, 7)
+        for d in range(1, 8):
+            _, _, v, _ = root_minimum(native[d], d)
+            if v == n:
+                continue
+            rival, rival_clocks = ranked_path(v, d)
+            require(rival[d] == native[d], "rival endpoint")
+            excess = [
+                rival_clocks[d] - rival_clocks[i] - native_clocks[d] + native_clocks[i]
+                for i in range(d + 1)
+            ]
+            difference = [dyadic_scale(-a) * y - x for a, y, x in zip(excess, rival, native)]
+            require(difference[0] < 0 and difference[d] == 0, "strict improvement")
+            for i in range(d):
+                step = native_clocks[i + 1] - native_clocks[i]
+                lifted = (3 * difference[i] + dyadic_scale(-excess[i]) - 1) / (1 << step)
+                require(lifted == difference[i + 1], "repayment recurrence")
+            idx = 0 if excess[0] <= 0 else next(i for i, a in enumerate(excess) if a < 0)
+            member = (1 << -excess[idx]) * rival[idx]
+            require(member < native[idx], "physical repayment")
+            require(-excess[idx] + rival_clocks[d] - rival_clocks[idx]
+                    == native_clocks[d] - native_clocks[idx], "balanced repayment")
+            improved += 1
+            deferred += idx > 0
+    return improved, deferred
+
+
 if __name__ == "__main__":
     direct, native, switched = check_rooted_minima()
     lifts = check_total_representatives()
     print(f"direct rooted maxima {direct}, native transitions {native}, switches {switched}, unit lifts {lifts}")
+    improved, deferred = check_repayments()
+    print(f"strict improvements {improved}, deferred ordinary repayments {deferred}")
