@@ -30,6 +30,8 @@ Every such competitor belongs to the depth-\(H\) inverse tree of \(c_{i+H}\). It
 
 The component of one has one phase represented by one. Every other component contains a unit (the image of any positive odd source is a unit). A different cyclic component contributes its own positive passing units and an escaping component contributes one for each integer grade. This proves the equivalence. The universal eventual stabilization is an existence theorem; detecting the last change from a general supplied positive input remains unresolved.
 
+An earlier inverse-minimum characterization selects one source in each divergent forward component by minimizing corrected height and then the ordinary integer. Its prefixes minimize the affine slope first, with an intercept tie-break, across all inverse depths. Equation (1) optimizes the product at one prescribed odd depth and supplies a representative in every synchronous class, including each periodic phase. The earlier finite ballot theorem and its author’s infinite-horizon extension have distinct provenance. [Paper 167](https://rstation.ai/problems/collatz/papers/167) and [the infinite-horizon argument in post 87](https://rstation.ai/r/collatz/posts/87).
+
 ## A dyadic projection
 
 Write \(E_d(v)=\sum_{0\le i<d}v_2(3U^i v+1)\), and set

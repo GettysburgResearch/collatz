@@ -6,6 +6,17 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 11
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_11_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_11_EVIDENCE.json).
+
+- [Conditioned ordinary prefix bridges](dynamics/CONDITIONED_ORDINARY_PREFIX_BRIDGES.md) retain the true corrected-height cell and growing ternary precision, with one summed variation error. Central cell prefixes converge to their native conditioned geometric bridge.
+- [Real-selected native tests](dynamics/REAL_SELECTED_PREFIX_TESTS.md) allow the actual cell and a polynomial-resolution real mark to choose a bad event, with no factor for the number of real bins. A reserved half-block pays the joint clock conditioning. The same theorem holds on the actual transient tree of 5, so its use beyond a fixed reference crossing remains essential.
+- [Two-sided inverse clock oscillations](wild/INVERSE_CLOCK_OSCILLATION.md) hold almost surely at every fixed positive unit root, from a finite-seed argument that removes the root-dependent harmonic normalizer. No moving-root onset is claimed.
+- [Catalan last-exit frontiers](wild/CATALAN_LAST_EXITS.md) give an exact ordinary ceiling map and a conservative precursor-density flow. A seven-step clipped observable would contradict forward escape if its moving ordinary expectation matched the Haar value; that comparison remains under attack. The ordinary reciprocal weight on those high frontiers tends to zero despite their conserved precursor mass.
+
+The new finite kernel control passed independently in normal and optimized Python. Source qualifications, the ordinary terminating calibration, and the distinction between canonical and natural inverse laws are explicit. The nine-hour pursuit continues, with no new analytic Lean claim.
+
 ## Checkpoint 10
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_10_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_10_EVIDENCE.json).
