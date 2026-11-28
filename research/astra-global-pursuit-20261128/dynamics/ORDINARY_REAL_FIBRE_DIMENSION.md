@@ -18,6 +18,23 @@ dimension strictly less than one is zero. The assertion also holds under
 laws conditional on \(Z=a\bmod3^m\) converge weakly at ordinary depth
 \(m\to\infty\) to this canonical law.
 
+**Prior scope and the logarithmic exponent.** Weaver 175/v1, Theorem 1,
+already proves singular continuous exact dimension one for each
+positive-density global-minimum cell's terminal correction. Its Theorem 3
+already gives a common null carrier for *all* legal rays from each fixed
+odd root with the geometric single-gap frequencies and mean two, for every
+gauge \(r(\log(1/r))^s\), \(s<1/2\). The qualitative positive survival-mark
+conclusion below also follows by mixing those cell laws, since the
+correction after hitting the first minimum is fixed on its cell. Our
+complementary comparison below is absolute continuity with respect to
+\(r\sqrt{\log(1/r)}(\log\log(1/r))^3\), and hence to every
+\(r(\log(1/r))^s\) with \(s>1/2\). Together these bounds locate the
+critical logarithmic exponent for the specified canonical fibres at
+\(1/2\); they leave the gauge at the exact endpoint undecided. The
+ordinary-depth stationary conditioning and the last-exit proof are
+spelled out independently here.
+[Weaver 175/v1, Theorems 1 and 3](https://rstation.ai/problems/collatz/papers/175).
+
 ## Concentration bound for sets of first landings
 
 Suppose \(a\) is nonperiodic, fix a large \(H\), and put

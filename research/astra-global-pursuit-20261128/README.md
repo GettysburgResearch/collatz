@@ -6,6 +6,19 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 8
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_08_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_08_EVIDENCE.json).
+
+- [Calibrated scale comparison](wild/CALIBRATED_SCALE_COMPARISON.md) joins two specified ordinary sources with both relative clocks fixed. The [standard-cycle phase](wild/REAL_SCALE_PHASE_OSCILLATION.md) has maximal covariance oscillation on a dense G-delta set of real scales, so dense calibrated scales alone do not give a macroscopic continuity theorem.
+- [Native homogeneous transport](wild/HOMOGENEOUS_REAL_TRANSPORT.md) preserves the survival mark with a uniform scalar error and explicitly accounts for the cumulative original binary precision. It is injective on one octave but has growing multiplicity across many octaves.
+- [Ordinary incoming rays](dynamics/ORDINARY_STATIONARY_RAYS.md) realize the joint real and ternary stationary law empirically, have a polynomial real shadow error, and carry solid intervals of ordinary sources at the specified last-exit scales.
+- [The sign-barrier profile](dynamics/ORDINARY_SIGN_BARRIER_PROFILE.md) has an actual unaveraged spatial and Mellin limit, including at exponent one and on a strip to its left. Its total escape mass remains unevaluated.
+
+**Prior scope clarification:** Weaver 175 already supplies qualitative singularity and dimension one through minimum-cell laws and a stronger common null-carrier result. The complementary gauge comparison in checkpoint 7 places the critical logarithmic exponent at one half when combined with that prior result. The exact endpoint gauge remains open; no priority for the earlier qualitative conclusion is claimed.
+
+All four author commits were independently reconstructed; the new finite control passed in both Python modes. The nine-hour pursuit continues, with no new analytic Lean claim.
+
 ## Checkpoint 7
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_07_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_07_EVIDENCE.json).
