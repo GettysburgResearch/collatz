@@ -6,6 +6,17 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 14
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_14_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_14_EVIDENCE.json).
+
+- [Every high escape record](wild/EVERY_RECORD_UPPER_FIBRES.md) supports a nearly linear common-clock first-upward fibre after selecting a threshold in any prescribed open interval. [The record flux law](wild/RECORD_FLUX_PROFILE.md) evaluates the actual ordinary count and harmonic gain on every bounded-ratio interval of high records, including intervals containing arbitrarily many tiny gaps.
+- [The inverse meander estimate](dynamics/TRANSLATED_MEANDER_HEAT.md) now has no power loss: its row maximum is `O(1/sqrt(n))` and its total gain is uniformly bounded, independently of the target. [Gain-wall profiles](dynamics/GAIN_WALL_PROFILES.md) are continuous above the critical slope, while the critical wall admits linear finite-depth mass.
+- [Rational critical gain ranges](dynamics/RATIONAL_CRITICAL_GAIN_GAPS.md) grow at least as `n^(1/49)` on every infinite legal inverse word. The compact set of bounded two-sided critical words therefore excludes every rational ternary root; one fixed irrational mechanical address realizes the critical blow-up.
+- [Rational root tangents](arithmetic/RATIONAL_ROOT_TANGENTS.md) separate the exact ordinary-root channel from the recurring signed channels around its actual dyadic dilates. Exactly two reduced offsets in `(-1,0)` at each ternary denominator return to the zero channel. This does not equate a root's value with the shared high-scale average.
+
+Six written arguments were independently reconstructed. The new exact checker passed in normal and optimized Python: 6,560 primitive offsets and 1,920 actual positive lifts. No new analytic Lean compilation is claimed. The nine-hour pursuit continues.
+
 ## Checkpoint 13
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_13_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_13_EVIDENCE.json).

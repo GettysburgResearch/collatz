@@ -62,3 +62,43 @@ Indeed each row is bounded; the sum on \(z>C_0b\) is at most \(3^b\Pr(S_b>(2+C_0
 For the total estimate, exclude \(z>C_1\sqrt{N\log N}\). Up to time \(N\), the chance for the heat walk there to reach \(z/2\) or lower is \(O(N^{-A})\), with \(C_1\) depending on \(A\), by the exponential maximal inequality for its centered geometric increments. This estimate applies uniformly even beyond the Gaussian range by the bound \(C\exp[-c\min(z^2/N,z)]\). For all large \(N\), \(z/2>C_0b\). On paths staying above \(z/2\) the temporal boundary costs exponentially little by the same geometric tail estimate at depth \(b\); the spatial boundary is not reached. The value paid on a crossing is bounded by the absolute row bound. Equation (4) therefore gives \(M_{N,z}\ll_A N^{-A}\) in this tail if \(B\) is large enough. Sum this estimate up to \(C_0N\); beyond it the direct geometric tail is exponentially small in aggregate. The remaining \(O(\sqrt{N\log N})\) rows use the first part of (1) with a smaller \(\eta\). This proves the second estimate.
 
 The bound is subpolynomial at the absorbing side of the inverse clock. Removing the one-sided path constraint allows gains from small positive native ancestors, and the uniform translated interval then need not have the indicated length. The [moving first-up passage](MOVING_FIRST_ASCENT.md) on an escaping spine concerns that other side.
+
+## Keeping the next forward meander removes both power losses
+
+In fact the target-uniform estimates are
+\[
+               \sup_{y,z}M_{n,z}(y)\ll(1+n)^{-1/2},\qquad
+               \sup_y\sum_{z\ge0}M_{n,z}(y)\ll1.                      \tag{6}
+\]
+They follow from a stronger physical estimate for the signed heat forcing
+\(D_{n,z}=M_{n+1,z}-\sum_{e\ge1}p(e)M_{n,z+2-e}\), now at every \(z\ge0\):
+\[
+       |D_{n,z}|\ll_B (1+n)^{-1/2}(1+z)^{-B}\qquad(B>0).             \tag{7}
+\]
+
+Here are the changes to the trit estimate. For \(z\le2\sqrt n\) take \(t=\lfloor c'z\rfloor\) and inspect only \(n,z\) large enough for this to supply the extra trit; constants for bounded \(z\) follow directly from (2). In the comparison for (3), after summing the fine deviations above one coarse residue, the excess coefficient is independent of the higher trits of \(u\). The allowed \(u\) in that class must satisfy an additional simple future test. From surplus \(z'=z+2t-s\le z+2t\) the first \(k=\lfloor c_2n\rfloor\) forward raw moves cannot go below zero. There are at least \(n-t\ge k\) raw moves left in the prescribed suffix. Among the odd representatives of each ternary coarse class in \(AI\), the fraction passing this test is at most
+\[
+            C(1+z+2t)/\sqrt n+O(2^{k+s}/W).
+\]
+Indeed their binary residues are uniform up to the last incomplete period, since the progression has odd ternary modulus and we merely fix its starting binary parity. The \(k\)-bit native test is the usual one-sided fair ballot test. Here \(s\le4t=O(\sqrt n)\), so the rounding error is exponentially small for a small absolute \(c_2\). Retaining this event before the count over \(u\) multiplies the fine-error main bound in (3) by \(C(1+z+2t)/\sqrt n\).
+
+For the discarded \(s>4t\), genuine survival forces \(s\le z+2t\) from \(z'\ge0\). In the original translated interval \(I\), count those prefixes jointly with the same future \(k\)-bit survival test. The comparison with fair bits uses at most \(\lceil z+2t\rceil+k+2\) bits, with exponentially small total error after division by \(W\). On revealing the first \(t\) geometric gaps at their last success, the additional surviving raw stretch from the new odd source costs at most \(C(1+z+2t)/\sqrt n\): that next first odd bit is fixed and its subsequent bits are fresh. The geometric tail for \(s>4t\) still costs \(O(e^{-c_3t})\). The filter-rounding error \(O(2^{4t}/W)\) remains exponentially small. This strengthens the right side of (3) in this range to \(C_B(1+n)^{-1/2}(1+z)(1+t)^{-B}+O(e^{-c_4n})\).
+
+Apply the strengthened estimate to \(z+2-e\) for \(e\le z/2,\ z\le\sqrt n\), taking \(t\) a small multiple of \(z\) uniformly. The omitted \(e>z/2\) use (2) at \(z+2-e\), so their cost is at most \(C(1+z)2^{-z/2}/\sqrt{1+n}\). For \(\sqrt n<z\le C_0n\), increase the power in (4), absorbing the extra factor \(n^{1/2}\). For \(z>C_0n\), the row and its heat convolution are both \(O(e^{-c_5 z})\) for an absolute large \(C_0\): the first is bounded by the geometric tail times \(3^{n+1}\), and the convolution has the identical unrestricted \((n+1)\)-gap tail with prefactor \(3^n\). These observations prove (7).
+
+Let \(P^k(z,w)\) be the \(k\)-step heat kernel of \(2-e\) killed below zero. Counting reversed paths gives
+\[
+     \sum_{z\ge0}P^k(z,w)\le C(1+w)/\sqrt{1+k},\qquad
+     P^k(z,w)\le C(1+w)/(1+k).                                       \tag{8}
+\]
+The sum is the survival probability from \(w\) for increments \(e-2\). Its event implies nonnegativity from \(w\) through the first \(k\) raw fair bits exactly as in (5). For the point bound split the path at half time, use the unrestricted largest point probability on its first half, and use the sum bound over the intermediate sites on the second. There is also the Green bound
+\[
+                        \sum_{k\ge0}P^k(z,w)\le C(1+w).               \tag{9}
+\]
+After first hitting \(w\), count returns there before absorption. At \(w\) one increment has probability \(1/4\) of moving to \(w-1\) or lower. From any \(0\le v\le w-1\), stop on first reaching \(w\) or falling below zero. The upward move is at most one, and the conditional mean depth below zero at the lower exit is bounded by two by memorylessness. Optional stopping for the centered walk yields lower-exit probability at least \((w-v)/(w+2)\). The exit time has finite mean for this finite interval, by a fixed geometric chance of a jump larger than its width. For \(w=0\) there is already a fixed one-step killing chance. The resulting geometric bound on the number of visits proves (9).
+
+Iterating (7) from \(M_{0,z}={\bf1}_{z=0}\) and summing in the final starting coordinate of the backwards heat kernel, (8) bounds the total by a constant times
+\[
+ (1+N)^{-1/2}+\sum_{n<N}[(1+n)(N-n)]^{-1/2}\ll1.
+\]
+The spatial sum of \((1+w)^{1-B}\) is finite. For a single final row, use the point bound in (8) on \(n\le N/2\), at cost \(O(N^{-1/2})\). On \(n>N/2\) factor \(O(N^{-1/2})\) out of (7) and sum the remaining kernel by (9). This proves both estimates (6).
