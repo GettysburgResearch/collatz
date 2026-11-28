@@ -6,6 +6,8 @@
 \]
 A positive integer has a unique admissible word with nonzero leading digit. Its prefixes have nonnegative integer value, and its low digit is \(d_0=[2n]_3\). Eliahou and Verger-Gaugry prove that an odd shortcut step appends a low digit 1. Their Question 4.4 asks for a rule for an even step and its possible bearing on convergence. The elementary carry rule below answers the computational part and gives an all-future constraint on a prefix. The conjecture remains open. No priority claim is made for rational-base transducers in general. [Eliahou and Verger-Gaugry, §§2.1, 3.1, 4](https://arxiv.org/html/2504.13716v1)
 
+An independent concurrent packet gives the same three-state halving table and finite charged-cut reconstruction. Its companion treats finite-word acceptance and the loss of integrality of a formal schedule. These are shared mechanisms. The extinction date and the leading rotation law below are stated with their own proofs. [PR222 finite carries](https://github.com/GettysburgResearch/collatz/blob/00e8330700e200e0b77ca9bd456d70944dba802d/research/astra-global-pursuit-20261128/dynamics/RATIONAL_BASE_CARRIES.md) · [PR222 charged bridges](https://github.com/GettysburgResearch/collatz/blob/00e8330700e200e0b77ca9bd456d70944dba802d/research/astra-global-pursuit-20261128/dynamics/FINITE_CHARGED_BRIDGES.md)
+
 ## One even step
 
 Read the digits from least to most significant. Start a carry \(c=0\). At input digit \(d\), choose \(f=[2(d-2c)]_3\) in \(\{0,1,2\}\), output \(f\) and replace \(c\) by \(c'=(2c+2f-d)/3\). The entry in the table is \((f,c')\).

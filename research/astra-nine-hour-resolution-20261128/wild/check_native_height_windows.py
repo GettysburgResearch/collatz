@@ -86,6 +86,40 @@ def check_rounding():
     return count
 
 
+def binary_exponent(rational):
+    exponent = rational.numerator.bit_length() - rational.denominator.bit_length()
+    if rational < Fraction(2) ** exponent:
+        exponent -= 1
+    return exponent
+
+
+def check_defect_clocks():
+    count = 0
+    for start in range(1, 256, 2):
+        source = start
+        path = []
+        for _ in range(12):
+            target = odd_step(source)
+            gap = ((3 * source + 1) // target).bit_length() - 1
+            path.append((source, target, gap))
+            source = target
+        for terminal in (Fraction(17, 16), Fraction(19, 3), Fraction(1 << 30)):
+            defect = terminal
+            for source, target, gap in reversed(path):
+                previous = ((1 << gap) * defect + 1) / 3
+                before, after = binary_exponent(previous), binary_exponent(defect)
+                clock = gap + after - before
+                assert previous > 1 and clock in (1, 2)
+                for offset in (0, 7):
+                    x = Fraction(source, 1 << (before + offset))
+                    y = Fraction(target, 1 << (after + offset))
+                    assert (1 << clock) * y == 3 * x + Fraction(1, 1 << (before + offset))
+                count += 1
+                defect = previous
+    return count
+
+
 if __name__ == "__main__":
     print(f"{check_rounding()} finite native windows, "
-          f"{check_transports()} compatible prefix transports")
+          f"{check_transports()} compatible prefix transports, "
+          f"{check_defect_clocks()} exact defect clocks")

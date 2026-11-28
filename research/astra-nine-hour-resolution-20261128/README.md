@@ -135,3 +135,27 @@ The [eighth checkpoint review](../../reports/astra-nine-hour-resolution-20261128
 records the coordinator's independent reconstructions, corrected attribution,
 finite replay and dependency scope. All three research agents continue toward
 the full deadline.
+
+## Ninth checkpoint: carrier algebra and native trace support
+
+The [ninth review](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_09_REVIEW.md)
+records the carrier-monoid synchronization theorem, native height windows,
+the full-clock trace cutoff and its corrected backward-ray hypothesis, and
+same-date companion identities. The multivariate polynomial experiment has an
+independent exact checker and a proper-system control; its single bounded
+full-system search returned UNSAT, with no proof of exclusion outside that
+finite search scope. Details and hashes are retained in the
+[experiment receipt](../../reports/astra-nine-hour-resolution-20261128/VECTOR_POLYNOMIAL_CHECKPOINT_09.json).
+
+## Tenth checkpoint: actual defect windows and two global consumers
+
+| Contribution | Statement and present scope |
+|---|---|
+| [Real-cell entrance](analysis/REAL_CELL_ENTRANCE.md) | Every completely invariant measurable event for Chamberland's real extension has a common high-cell density, uniformly at a power rate. Every positive-measure high target receives positive mass from all higher cells. Density-one real absorption would settle the integer conjecture; that absorption is open. |
+| [Native defect windows](wild/NATIVE_DEFECT_DIGIT_WINDOWS.md) | The additive defect produces an exact clock in `{1,2}` at every actual escaping odd root. Every prescribed middle binary word and leading arc occurs in a controlled subsequent window while retaining the actual macroscopic trace. It does not prescribe all lower bits. |
+| [Physical tile rectangles](arithmetic/PHYSICAL_TILE_RECTANGLES.md) | Positive-monoid rectangles are equivalent to legal finite ordinary parity prefixes. The corresponding infinite width bound is not proved. Concurrent PR222 overlap is explicitly attributed. |
+| [Weak natural-weight unit bound](analysis/WEAK_RATIONAL_UNIT_BOUND.md) | A weak natural-weight binary score is bounded on ternary units. A finite lexicographic tuple attains a largest unit value and cannot strictly rank every Collatz edge. This is a new written deduction from pinned outsider-reported Lean statements and Wren's automatic predecessor theorem; it was not compiled in Lean here. |
+
+The [tenth review](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_10_REVIEW.md)
+states the proofs reconstructed, exact finite replays, outside verification
+scope, and PR222 source freeze. The pass continues through the requested end.
