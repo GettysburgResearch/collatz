@@ -6,6 +6,18 @@ This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a c
 
 The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
 
+## Checkpoint 4
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_04_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_04_EVIDENCE.json).
+
+- [Positive rational-base carry code](dynamics/RATIONAL_BASE_CARRIES.md): a three-state halving transducer and nonnegative binary-place charges characterize actual positive ordinary schedules. [Finite accepted bridges](dynamics/FINITE_CHARGED_BRIDGES.md) at bounded gain agree with a simple ordinary orbit except for a bounded terminal segment. The global relative termination remains under attack.
+- [Stopped reciprocal law](wild/STOPPED_DYADIC_RECIPROCAL.md): the least positive binary representative yields a uniform all-scale reciprocal formula and its cutoff crossover. The random cutoff needed by the shifted Mellin moment is retained as an unresolved dependence.
+- [Prescribed-clock inverse fibres](wild/PRESCRIBED_CLOCK_FIBRES.md): separated positive integer inverse trees retain one exact division total and a repeated source residue at every block. Their dimension can approach one, with a physical interval consequence from the same external fixed-total floor.
+- [Exponential ordinary tripling families](arithmetic/EXPONENT_SAMPLED_TRIPLING.md): for a fixed odd part, almost every exponent in every long exponent interval gives a genuine high-rise tripling join. The full limiting excess-clock law includes asynchronous meetings. Earlier rise and favorable-crest formulas are explicitly credited.
+- [Positive gain calibration](dynamics/POSITIVE_GAIN_CALIBRATION.md): polynomially large inverse gain can coexist with bounded gain at the doubled target on a growing ordinary progression. The linear normalized spikes of a fixed escaping spine are outside this construction.
+
+These are reconstructed written arguments with exact finite controls. Earlier local Lean receipts remain separate; this checkpoint adds no analytic Lean claim.
+
 ## Checkpoint 3
 
 [Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_03_REVIEW.md) · [exact replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_03_EVIDENCE.json).

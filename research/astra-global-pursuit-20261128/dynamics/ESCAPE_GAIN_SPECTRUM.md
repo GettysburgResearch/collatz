@@ -164,3 +164,5 @@ ordinary merger in (3).
 A global lower bound on \(G(2y)/G(y)\) restricted to
 \(G(y)/y\ge\epsilon\) and \(y\equiv2\bmod3\), for each fixed \(\epsilon>0\),
 would therefore rule out escape. No such lower bound is used in (1)–(6).
+
+Concurrent PR221 independently derives the locally finite corrected-height minimum and gap in the escaping component. Its balanced same-clock, same-grade classes give an additional extremal interpretation of the same height. Its proof and this packet share that starting point. The all-clock gain stabilization and skipped-sibling summability above use the full ordinary incoming trees. [PR221, `BALANCED_CLASS_EXTREMA.md`, pin cb3fb6a19de26cb55f5564a8907c325a5f00d8b4](https://github.com/GettysburgResearch/collatz/blob/cb3fb6a19de26cb55f5564a8907c325a5f00d8b4/research/astra-nine-hour-resolution-20261128/wild/BALANCED_CLASS_EXTREMA.md).
