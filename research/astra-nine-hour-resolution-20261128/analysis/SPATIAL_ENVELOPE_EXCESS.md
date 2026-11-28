@@ -59,3 +59,14 @@ proves its matching upper estimate.
 
 [Envelope, definitions and proof](https://github.com/x1xhlol/collatz-two-coordinate-obstruction/blob/a7275d5a73814d3d9a400c6fe6577de9542b03a3/paper/positive-stationary-envelope.tex)
 · [Raw occupation and its divergent excess, Section 12](https://github.com/x1xhlol/collatz-two-coordinate-obstruction/blob/a7275d5a73814d3d9a400c6fe6577de9542b03a3/paper/tao-basin-densities.tex)
+
+Sultanow independently treats the raw natural predecessor density \(h(a)\).
+Theorem 3 gives congruence-resolved lower bounds for spatial means of
+\(a h(a)\) on \([1,X]\). Corollary 6(b) proves that the matching upper
+bound excludes escape for \(3x+1\). His ascent contributes at least
+\((2-o(1))X\) in target weights before \(X\), multiplied by the starting
+potential. Equation (1) instead uses the canonical cycle-corrected \(g\),
+adds separate components, and resolves each fixed-ratio shell. The
+upper-bound-to-boundedness implication for raw spatial potential is already
+explicit in that work.
+[Sultanow, *Same Shadows, Different Forests*, v3, Theorem 3, Corollary 6 and Appendix C](https://www.preprints.org/manuscript/202610.2552)

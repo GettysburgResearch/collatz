@@ -51,3 +51,16 @@ The [second checkpoint review](../../reports/astra-nine-hour-resolution-20261128
 pins the independently reconstructed claims. No full proof is asserted. The
 agents continue with the global minimum, coherent orbit phases, and relative
 physical transport, and remain free to replace these routes.
+
+## Third checkpoint: global comparisons and renormalization
+
+| Contribution | Statement and role in the ongoing search |
+|---|---|
+| [All-date inverse gain](wild/MIXED_GAIN_RAYS.md) and [rankwise minima](wild/RANKWISE_MINIMA.md) | A minimum-height escape ray must win every ordinary backward comparison. Exact rank recurrences and fixed-rank residue coverage constrain the full component; a global descent construction is still being sought. |
+| [Certified halving](analysis/CERTIFIED_HALVING.md) | Counted neighboring mergers give a recoded map with an exact fixed delay and sparse expanding branches. Its invariant laws retain substantial mass on exceptional inputs, so spatial sparsity alone is insufficient. |
+| [Harmonic boundary closure](HARMONIC_BOUNDARY_CLOSURE.md) | Finite harmonic adjacent variation of the actual basin label would force pointwise constancy and prove Collatz. The criterion is proved; its required energy estimate is an active target. |
+| [Real-scaled conformal component](arithmetic/REAL_SCALED_CONFORMAL_COMPONENT.md) | The exact real toll is compatible with finite completed-space measures. Simultaneous finite integer copies actually reach one, separating finite tests from the global ordinary condition still required. |
+
+The [third checkpoint review](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_03_REVIEW.md)
+records the independent checks and exact source pins. These remain intermediate
+results in the continuing nine-hour attempt.
