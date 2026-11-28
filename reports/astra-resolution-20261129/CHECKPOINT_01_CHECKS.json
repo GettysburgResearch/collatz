@@ -1,0 +1,29 @@
+{
+  "arithmetic": {
+    "mode": "functions.exec ECMAScript BigInt; no local executor",
+    "source_blob": "eaa3d34c65b1526dc148951660074c7f73ffe8ad",
+    "counts": {
+      "cycles": 2883,
+      "repeatedReducedPhases": 881,
+      "normCoefficients": 14569,
+      "resultantDivisibilities": 531
+    },
+    "success": true
+  },
+  "wild": {
+    "mode": "ECMAScript V8 in functions.exec; no local executor or Lean",
+    "source_blob": "2d595315eeffdc89eee41ed812a4b8c8cbc40a27",
+    "counts": {
+      "cycles": {
+        "allOnes": 8,
+        "zeroCycle": 8,
+        "bothNonzero": 494,
+        "surviveEveryCountedFactor": 92
+      },
+      "testedClockPairs": 320,
+      "testedCosets": 32,
+      "forbiddenRunCopies": 2359288
+    },
+    "success": true
+  }
+}
