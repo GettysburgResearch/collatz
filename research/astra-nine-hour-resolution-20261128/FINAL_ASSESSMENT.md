@@ -169,6 +169,14 @@ the whole component. Thus the subcritical Haar multiplier does not
 contradict these ordinary measures. Weaver's earlier exact critical
 trace and quadratic fixed-root bound are explicitly credited.
 
+One native moving endpoint also retains the entire fixed-grade profile
+when the inverse horizon is shifted. The normalized single-horizon row
+converges to the corresponding grade's reciprocal-height mass, including
+at the critical exponent. Since those masses have different two-ended
+limits, escape forces a linear signed horizon difference on some such
+rows. A suitable ordinary cancellation bound would therefore suffice
+even if unsigned linear spikes were allowed. That cancellation is open.
+
 ## 3. Force an ordinary rational companion or a global finite carry code
 
 Complementary parity offers a full-basin target rather than an escape-only
@@ -284,6 +292,40 @@ away from those tubes does not yet do that.
 
 This direction changes the mathematical setting substantially and has a
 full ordinary consumer, but it has not bypassed the integer channels.
+
+### A late result for the classical entire extension
+
+The final real argument changes from Chamberland's map to the already
+published Letherman--Schleicher--Wood map
+
+`G(x)=F(x)+(1/2-cos(pi x)) sin(pi x)/pi`.
+
+Here every integer is a quadratic critical point and every positive unit
+cell is a full monotone branch. The written
+[almost-everywhere capture theorem](analysis/LSW_REAL_INTEGER_CAPTURE.md)
+shows that almost every `x>=1` eventually tracks one actual positive
+integer orbit, with doubly exponential normalized error. Its proof
+combines a uniformly positive capture probability per cell, inverse
+Schwarzian control after interior transitions or anchor switches, and
+strict endpoint elasticity on persistently aligned histories. The
+remaining compact cell `[1,2]` is handled by an independently replayed
+exact interval certificate.
+
+Consequently the real Julia slice in `[1,infinity)` has one-dimensional
+Lebesgue measure zero. A complex wandering component meeting that
+interval would force an escaping positive integer; the converse direction
+is credited to the original authors. Full almost-everywhere absorption
+there into `{1,2}` is equivalent to full Collatz. Neither absence of
+wandering nor that final absorption is proved.
+
+The [bounded perturbation control](REAL_ABSORPTION_PERTURBATION_CONTROL.md)
+is a useful safeguard for attempts to finish this route. Adding one
+explicit bounded entire function retains full monotone integer cells,
+quadratic trapping disks, the limiting negative log drift, and negative
+high Schwarzian, while changing the integer map so that every positive
+integer escapes. The original binary parity-cylinder property is lost
+by that modification. A closure argument must use the exact original
+arithmetic in addition to the shared real geometry.
 
 ## 5. Find a well-founded certificate outside the excluded natural classes
 

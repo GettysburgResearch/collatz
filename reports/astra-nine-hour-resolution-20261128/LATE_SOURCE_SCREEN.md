@@ -105,3 +105,31 @@ positive-source statement by a random-law assertion. Full local code
 replay, a read primary theorem, an outsider's compilation report, and an
 unread advertised claim remain different evidence categories throughout
 the branch.
+
+## Later concurrent intake, frozen at 20:58 UTC
+
+Immutable PR222 head: `83a740cd368033fff0b98b7bb6dd4196deb9d973`.
+The coordinator read its full checkpoint 15 and 16 reviews and the actual
+`arithmetic/POSITIVE_WIENER_PARITY_FLUX.md`. The other new statements
+below are recorded at the scope of those reviews, not as independently
+reconstructed theorems of this branch.
+
+* Its uniform finite-core expansion retains all finite inverse depths
+  and both clocks. Its all-clock first-upward row localization confines
+  critical rows to records of finitely many genuine escaping seeds,
+  including a simultaneous treatment of all periodic basins. Continuing
+  escape at those seeds remains open.
+* Its positive summable ordinary adjoint exists exactly if escape
+  exists. The generating equation has an exact positive logarithmic
+  radial parity flux. Finite first moment would contradict the positive
+  additive odd term, but the constructed law has only a small positive
+  fractional moment. No necessary radial cancellation upper is given.
+  The forward-only identity retains its actual initial source.
+* Its mechanical ternary address has an exponential fixed-denominator
+  completion lower. The transcendence consequence imports one-place
+  p-adic Roth. No mechanical-word condition for an arbitrary escaping
+  ordinary orbit is claimed.
+
+These interfaces were shared with all active lanes. They supplied no
+complete proof and are credited to the separate PR222 effort. Its
+reported sixteen compiled finite Lean roots were not rebuilt here.

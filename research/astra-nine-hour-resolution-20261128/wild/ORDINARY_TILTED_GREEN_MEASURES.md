@@ -60,3 +60,23 @@ In the normalized bilateral flow the same limiting negative-end real mark \(W\) 
  \sum_{C_b}H(y)^{-s}h_s(y)=J\,\mathbb E[W^{s-1}]>0 .
 \]
 The family of tilts selects the real moments of one existing bilateral mark. Their left-right pairing over the *entire* component diverges, because it adds the same positive mass at each grade. Also \(\mu_s(G_s)=\infty\) already along a native escaping ray by the superlinear peaks. Neither the subcritical Haar mean nor the existence of an ordinary harmonic function supplies a finite spectral contradiction. Whether a nonzero ordinary positive atomic left measure at \(s=2\) can be excluded remains open.
+
+## The single-horizon row retains the whole rank profile
+
+Keep a native odd ray \((y_i)\) indexed by its actual grade \(i\) on \(C\). For each *fixed* grade \(b\in\mathbb Z\) and every complex \(z\) with \(\Re z\ge1\),
+\[
+ \lim_{i\to\infty}\frac{(K_z^{\,i-b}1)(y_i)}{y_i^z}
+       = Z_{C,b}(z),\qquad
+ Z_{C,b}(z)=\sum_{x\in C_b} H(x)^{-z}.                                  \tag{2}
+\]
+This includes the critical edge \(\Re z=1\) because \(m_b=\sum_{C_b}H(x)^{-1}<\infty\). Indeed division by \(H(y_i)^z\) converts the row into the sum over just those grade-\(b\) sources which have joined \(y_i\). These subsets increase to the entire grade. Absolute summability proves the limit, uniformly on compact subsets of the closed half-plane. Replacing \(H(y_i)\) by \(y_i\) costs a factor tending uniformly to one there. The incoming word bijection includes positive odd multiples of three as initial sources.
+
+Equivalently, choose each positive valuation \(e\) independently with probability \((2^s-1)2^{-se}\), for real \(s\ge1\). Condition a length-\((i-b)\) inverse word on its terminal ternary residue matching the actual \(y_i\). On the permitted words its probabilities are proportional to the corresponding branch products \(\Lambda^s\). After identifying each such word by its *ordinary starting source*, the conditional law converges in total variation to \(H(x)^{-s}/Z_{C,b}(s)\) on \(C_b\). This follows from the same increasing subsets by normalizing their sums; it does not assume that a typical independent word survives the conditioning.
+
+In particular the critical row at a *single moving endpoint*, viewed as a function of its horizon shift, has the limit profile \(b\mapsto m_b\). This profile has zero positive-end limit and positive negative-end Cesàro mean by the conserved flow. Consequently at some \(b\)
+\[
+ \lim_{i\to\infty}
+ \frac{\rho_{i-b+1}(y_i)-\rho_{i-b}(y_i)}{y_i}
+ =m_{b-1}-m_b\ne0.
+\]
+Here \(\rho_k=K_1^k 1\) and the numerator is \(K_1^{i-b}u(y_i)\), where \(u(x)=\mathbf1_{x\equiv2\ (3)}-\mathbf1_{x\equiv0\ (3)}\); sum the permitted geometric exponent classes for \(K_1 1\). Thus ruling out a *linear signed horizon difference* on these rows would already exclude escape, even if linear unsigned peaks at moving roots were allowed. The Haar increment bounds alone do not give this normalized ordinary cancellation.

@@ -224,3 +224,18 @@ upper-bound question that it has not settled.
 The [active assessment](FINAL_ASSESSMENT.md) records five full-consumer
 directions and the evidence for this pass. It remains a working document
 until the complete nine-hour interval has elapsed.
+
+## Fifteenth checkpoint: almost-everywhere capture for the classical entire map
+
+The [fifteenth review](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_15_REVIEW.md)
+reconstructs [real integer capture for the LSW map](analysis/LSW_REAL_INTEGER_CAPTURE.md)
+on `[1,infinity)`, including the exact compact-cell calculation and the
+wandering-domain consequence. Capture has not been strengthened to
+absorption into the standard integer basin. The
+[bounded entire perturbation control](REAL_ABSORPTION_PERTURBATION_CONTROL.md)
+shows explicitly why the shared real geometry alone cannot establish it.
+
+The [tilted row note](wild/ORDINARY_TILTED_GREEN_MEASURES.md) also identifies
+the complete fixed-grade profile in one native moving inverse row and
+a signed horizon-difference consumer. The team is still investigating
+the actual ordinary exclusions through the deadline.
