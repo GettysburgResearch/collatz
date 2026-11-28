@@ -159,3 +159,21 @@ finite search scope. Details and hashes are retained in the
 The [tenth review](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_10_REVIEW.md)
 states the proofs reconstructed, exact finite replays, outside verification
 scope, and PR222 source freeze. The pass continues through the requested end.
+
+## Eleventh checkpoint: global support and an additional certificate policy
+
+The [eleventh review](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_11_REVIEW.md)
+records a global finite-union description of
+[heavy ordinary precursor roots](wild/HEAVY_ORDINARY_PRECURSOR_ROOTS.md),
+[two-sided ordinary shadow inequalities](wild/TWO_SIDED_ORDINARY_SHADOWS.md),
+and [reciprocal-defect occupation](arithmetic/RECIPROCAL_DEFECT_CLOCK.md)
+on each actual late physical band. Their conditional escape consequences
+are not exclusions of every escape.
+
+The [reset-and-swap minimum policy](analysis/RESET_SWAP_SELECTOR.md) supplies
+another sufficient full certificate. Its complete affine subclass is excluded
+by an exact induced scalar rank; one genuinely quadratic bounded test returned
+UNSAT, with a separate proper-system control and no general nonlinear claim.
+The [thermodynamic operator review](THERMODYNAMIC_OPERATOR_REVIEW.md) corrects
+a different outside cycle assertion and determines the exact operator norm on
+the proposed power-weight spaces. All three agents remain active.

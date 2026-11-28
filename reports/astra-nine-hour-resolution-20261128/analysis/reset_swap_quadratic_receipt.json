@@ -1,0 +1,31 @@
+{
+  "status": "bounded_unsat_solver_report_only",
+  "started_unix": 1795895654.456768,
+  "upstream_commit": "8a4dfda60f97a6d33ff0a24fdfa7a172d4bec340",
+  "solver_sha256": "fc50b94cbef7550ba5b8e4b3b21724ad10a34834da51f65195225d6f946b92da",
+  "pythonhashseed": "0",
+  "parameters": {
+    "upstream": "/workspace/scratch/921bae088f07/rewriting-collatz-upstream",
+    "solver": "/dev/shm/cadical-ninehour-stable/build/cadical",
+    "output": "/dev/shm/collatz-reset-swap-quadratic",
+    "cnf_root": "/dev/shm/collatz-reset-swap-cnf",
+    "coefficient_bound": 2,
+    "arithmetic_bound": 16,
+    "strict": "even",
+    "seconds": 1200,
+    "seed": 811,
+    "omit_boundary": null,
+    "allow_affine": false
+  },
+  "variables": 157968,
+  "clauses": 2187302,
+  "cnf_sha256": "0978809101b31361ea610e21b57cfefab4b129bd3c7b37ebfabfb48873d4743e",
+  "solver_command": [
+    "/dev/shm/cadical-ninehour-stable/build/cadical",
+    "--seed=811",
+    "--phase=false",
+    "--forcephase=true",
+    "/dev/shm/collatz-reset-swap-cnf/collatz-reset-swap-quadratic.cnf"
+  ],
+  "returncode": 20
+}

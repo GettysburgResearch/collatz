@@ -119,7 +119,46 @@ def check_defect_clocks():
     return count
 
 
+def check_signed_shadows():
+    count = 0
+    for start in range(1, 130, 2):
+        odds = [start]
+        gains = []
+        for _ in range(10):
+            source = odds[-1]
+            target = odd_step(source)
+            gains.append(Fraction(3 * target, 3 * source + 1))
+            odds.append(target)
+        for end, target in enumerate(odds[1:], 1):
+            multiplier = Fraction(1)
+            intercept = Fraction(0)
+            for k in range(1, end + 1):
+                multiplier *= gains[end - k]
+                intercept += multiplier / 3
+                residue = (target - 1) % (3 ** k) + 1
+                source = (residue - intercept) / multiplier
+                assert source.denominator == 1 and source >= 1
+                assert target == multiplier * odds[end - k] + intercept
+                count += 1
+        for bits in range(1, 13):
+            endpoint = start
+            signed = start - ((start + (1 << bits) - 1) >> bits << bits)
+            signed_start = signed
+            odds_seen = 0
+            for _ in range(bits):
+                assert (endpoint - signed) % 2 == 0
+                letter = endpoint % 2
+                endpoint = (3 ** letter * endpoint + letter) // 2
+                signed = (3 ** letter * signed + letter) // 2
+                odds_seen += letter
+            assert signed <= 0
+            assert endpoint - signed == Fraction(3 ** odds_seen, 1 << bits) * (start - signed_start)
+            count += 1
+    return count
+
+
 if __name__ == "__main__":
     print(f"{check_rounding()} finite native windows, "
           f"{check_transports()} compatible prefix transports, "
-          f"{check_defect_clocks()} exact defect clocks")
+          f"{check_defect_clocks()} exact defect clocks, "
+          f"{check_signed_shadows()} signed and positive shadows")
