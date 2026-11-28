@@ -78,3 +78,15 @@ The [fourth checkpoint review](../../reports/astra-nine-hour-resolution-20261128
 also corrects the priority of the boundary criterion and translated signed
 transport. The team is continuing with ordinary arithmetic, positive cycles,
 and mechanisms that use the exact +1 contribution.
+
+## Fifth checkpoint: critical escape mass and whole-cycle geometry
+
+| Contribution | Statement and role in the ongoing search |
+|---|---|
+| [Critical endpoint mass](analysis/ESCAPE_ENDPOINT_MASS.md) | Every escaping component supplies at least an absolute constant times epsilon of ordinary lower density with `-log F <= epsilon`. Its high survival moments are therefore bounded below by a constant divided by p for all sufficiently large p. A component also supplies a natural-density `1/R` lower tail for the ordinary orbit minimum. The existing upper estimates do not contradict these bounds. |
+| [Cycle jump lamination](wild/CYCLE_JUMP_LAMINATION.md) | The actual integer +1 intervals on the dyadic circle are nested or disjoint. Their signed cross-cycle nesting count is exactly the difference of the two clock determinants. A winding split at a nested pair is a geometric comparison, with ordinary divisibility still required. |
+| [Arithmetic cycle surgery](wild/CYCLE_SURGERY_DENOMINATORS.md) | Every distribution of extra halvings closing a near-dyadic ordinary arc has its rational fixed point strictly between its original endpoints. Exact reduced-denominator estimates quantify the cost of all single-site insertions. Two ordinary arcs are checked using exact integer arithmetic. |
+
+The [fifth checkpoint reconstruction](../../reports/astra-nine-hour-resolution-20261128/CHECKPOINT_05_REVIEW.md)
+records the proofs checked and their external inputs. The pass continues toward
+full closure; these statements neither exclude every escape nor every cycle.
