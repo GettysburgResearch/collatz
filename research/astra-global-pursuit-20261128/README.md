@@ -1,10 +1,23 @@
 # Global Collatz pursuit — 28 November 2026
 
-**Active research. No complete proof is claimed.**
+**Nine-hour research interval completed. No complete proof is claimed.**
 
 This pass uses three GPT-6.2 Astra researchers at ultra reasoning effort and a coordinator. Its goal is a complete argument for the shortcut Collatz map on positive ordinary integers, with freedom to replace the current proof architecture when a more promising one appears.
 
-The requested working interval began at 12:31:15 UTC on 28 November 2026 and targets 21:31:15 UTC. This entry records the start, not completion of that interval.
+The requested working interval ran from 12:31:15 UTC to 21:31:15 UTC on 28 November 2026. The first closing clock check was 21:31:45 UTC; final consolidation and publication followed.
+
+Read the [final assessment](../../reports/astra-global-pursuit-20261128/FINAL_ASSESSMENT.md) for the strongest results, their unresolved consumers, priority corrections, and verification levels.
+
+## Checkpoint 19 — completed interval
+
+[Independent reconstruction](../../reports/astra-global-pursuit-20261128/CHECKPOINT_19_REVIEW.md) · [source and replay receipt](../../reports/astra-global-pursuit-20261128/CHECKPOINT_19_EVIDENCE.json).
+
+- [Translated pulse packing](arithmetic/TERNARY_PULSE_ENERGY_BAND.md) puts definite forward-tail Fourier energy in a controlled frequency band. [Endpoint arithmetic](arithmetic/UNBOUNDED_MELLIN_RESONANCE_VALUES.md) forces unbounded running mean-square resonant numerators on every hypothetical escape. Its backward-even-ray calibration shows why a closing upper must retain forward transport.
+- [Actual inverse-ray information](dynamics/ORDINARY_RAY_INFORMATION.md), [harmonic occupation](dynamics/ORDINARY_HARMONIC_OCCUPATION.md), and [near-linear spikes](dynamics/NEAR_LINEAR_ORDINARY_HARMONIC_SPIKES.md) give quantitative pathwise laws, including actual physical decreases. These hold even in the terminating tree of five.
+- [Two-ended exact rows](dynamics/TWO_ENDED_EXACT_ROW_COUPLING.md) retain both macroscopic histories under the missing-middle clock kernel, and prove a counting threshold beyond which that comparison fails in total variation.
+- [Record repetition and spacing](wild/CRITICAL_RECORD_REPETITION.md) constrain arbitrary positive escape records without assuming a mechanical word. The [minimum-law gap](wild/MEAN_MINIMUM_GAP.md) gives a fixed-margin full-conjecture consumer and a finite-source logarithmic consequence of any escape.
+
+The exact finite controls passed in normal and optimized Python. The final written arguments were reconstructed with their stated external inputs, with additional independent lane audits for the main resonance, two-ended, and spike results. Sixteen displayed Lean roots were compiled locally earlier; the analytic results are not claimed as formally verified. Outside formalization claims remain explicitly outside-reported and not rebuilt.
 
 ## Checkpoint 18
 
