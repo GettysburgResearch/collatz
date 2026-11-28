@@ -133,3 +133,44 @@ reconstructed theorems of this branch.
 These interfaces were shared with all active lanes. They supplied no
 complete proof and are credited to the separate PR222 effort. Its
 reported sixteen compiled finite Lean roots were not rebuilt here.
+
+## Final fresh-source screen during the active interval
+
+The primary README of
+[msharpe248/collatz](https://github.com/msharpe248/collatz/blob/main/README.md)
+was opened again. It reports a complete mechanical-itinerary classification,
+selected automatic-word exclusions, and locally compiled Lean for those
+restricted statements. It explicitly retains the lack of mechanical-tail
+coverage for general ordinary sources. Its build was not replayed or added
+as a new dependency.
+
+The primary description of
+[justinalick/collatz-m-cycles-101-lean](https://github.com/justinalick/collatz-m-cycles-101-lean)
+reports a Lean exclusion of cycles with at most 101 local minima, conditional
+on the stated verified range and Rhin bound. It leaves larger cycles and
+escape open. This is an outsider-reported build, not a local verification
+or a full proof adopted in this pass.
+
+PR222 was also refreshed to `099acea33dc9c1709e7f13398cd251ee4936a356`
+(checkpoint 17, 21:13 UTC). Its full review was read. It reports a sharp
+fixed-barrier first-upward row limsup proportional to the largest escaping
+component charge, exact-clock Brownian bridges at fixed roots, and moving
+bridges retaining the native deterministic trunk. Its explicit positive
+near-minus-one calibration prevents unqualified moving-root uniformity.
+These are source-qualified intake statements, not new reconstructions by
+this branch. The same row-vanishing estimate remains unresolved.
+
+Checkpoint 18 was then read at immutable head
+`45e9c88996cc3c944b8a6d894625b9a83f35a4b8` (21:20 UTC). Its review
+retains pointwise positive parity deficits, a centered Mellin combination
+with its source term, and positive logarithmic pulses; no separate
+meromorphic continuation or opposing upper is claimed. It also reports
+physical-record marked rows and persistent moving-root bias even in a
+known terminating tree. The forward mechanical-exponent priority was
+corrected to the outside De Jesus paper. These late statements remain
+at the review-intake level here and were not new local Lean inputs.
+
+The final GitHub metadata read after this pass's nine-hour deadline still
+reported PR222 at the same checkpoint-18 head above, updated at
+21:20:24 UTC. No later completed packet was available in that read.
+This observation is a source cutoff, not a claim about subsequent work.

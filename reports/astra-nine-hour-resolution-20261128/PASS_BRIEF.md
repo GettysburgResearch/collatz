@@ -114,3 +114,21 @@ validation. Record remote head/tree and verify each pushed checkpoint.
   escape excess, conformal pressure, and marked boundary transport saved. All
   five default integrity commands passed on clean commit 8dc0003c70873091e7cd01269995a8f8ce76d572.
   PR221 is the new pass publication; all lanes continue.
+
+## Completion
+
+The full authorized research interval ended at **21:33:06 UTC on
+28 November 2026**, nine hours after its 12:33:06 UTC start
+(14:33:06–23:33:06 Jerusalem). All three GPT-6.2 Astra ultra lanes
+continued through the deadline and then reported their final committed
+results. The coordinator observed completion at 21:33:36 UTC and
+reconstructed the final additions before the closing publication.
+
+Fifteen intermediate checkpoints were pushed during the interval.
+The closing checkpoint contains the
+[final scientific assessment](../../research/astra-nine-hour-resolution-20261128/FINAL_ASSESSMENT.md),
+[final review](FINAL_REVIEW.md), source records and validation receipts.
+No complete Collatz proof or verified counterexample was obtained.
+No new Lean theorem was compiled locally in this pass. Outside-reported
+Lean and the separate PR222 team's local builds remain explicitly labeled
+as not rebuilt here. The branch remains a draft review; it was not merged.

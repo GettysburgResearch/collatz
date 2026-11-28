@@ -1,16 +1,21 @@
 # Nine-hour pursuit of a complete Collatz resolution
 
-**Status: active research; Collatz remains unresolved.** The pass runs from
+**Status: completed full nine-hour pass; Collatz remains unresolved.** The pass ran from
 28 November 2026, **12:33:06 to 21:33:06 UTC** (14:33:06–23:33:06 Jerusalem).
 It builds on PR218 at `960b4252f9a787ab8d25e9e5894cb007d1b08977` and reads the
 wider repository and current outside work. The earlier packet is background,
 not a prescribed list of lemmas for this pass.
 
-Three Astra 6.2 Ultra agents and the coordinator pursue independent approaches,
-exchange substantive discoveries, and may combine around a credible route to
-closure. The user requested the full interval, continued work after intermediate
-failures, and periodic publication. A failed approach or a new reformulation is
-not the completion criterion.
+Three Astra 6.2 Ultra agents and the coordinator pursued independent approaches,
+exchanged substantive discoveries, and redirected effort throughout the full
+interval. Fifteen intermediate checkpoints preserved the work before the closing
+checkpoint. The [final assessment](FINAL_ASSESSMENT.md) gives the scientific
+outcome and five remaining proof mechanisms; the
+[final review](../../reports/astra-nine-hour-resolution-20261128/FINAL_REVIEW.md)
+records reconstruction, provenance, and verification limits.
+
+The numbered entries below preserve the contemporaneous checkpoint record.
+Their references to active work describe those earlier stages.
 
 ## Scientific standard
 
@@ -221,9 +226,8 @@ The signed chart control now has one boundary-density modulus across all
 grades. Each statement retains the positive ordinary realization or
 upper-bound question that it has not settled.
 
-The [active assessment](FINAL_ASSESSMENT.md) records five full-consumer
-directions and the evidence for this pass. It remains a working document
-until the complete nine-hour interval has elapsed.
+The [final assessment](FINAL_ASSESSMENT.md) records five full-consumer
+directions and the evidence for this completed pass.
 
 ## Fifteenth checkpoint: almost-everywhere capture for the classical entire map
 
@@ -239,3 +243,23 @@ The [tilted row note](wild/ORDINARY_TILTED_GREEN_MEASURES.md) also identifies
 the complete fixed-grade profile in one native moving inverse row and
 a signed horizon-difference consumer. The team is still investigating
 the actual ordinary exclusions through the deadline.
+
+## Final additions
+
+The [shadow-radius formula](analysis/LSW_SHADOW_RADIUS_PARITY.md)
+recovers the actual binary parity address in a real ordinary neighborhood.
+The [exact-cylinder perturbation control](arithmetic/EXACT_CYLINDER_PERTURBATION_CONTROL.md)
+preserves any finite set of checked edges and all binary parity cylinders
+while inserting extra positive cycles. The
+[expanding collar model](wild/REAL_EXPANDING_CYCLE_COLLARS.md) retains
+the exact integer dynamics and has an explicit geometric entrance and
+shrinking-width basin crossover. Their proofs and scope are reconstructed
+in the [final review](../../reports/astra-nine-hour-resolution-20261128/FINAL_REVIEW.md).
+
+The [escaping real Julia construction](wild/REAL_ESCAPING_JULIA_DIMENSION.md)
+has full Hausdorff dimension in every high unit cell while remaining
+Lebesgue null. Its final refinement places a dimension-one compact set
+within distance `C/n` on both sides of every high integer and identifies
+the actual nearest Julia distance with its discounted forward parity
+address, up to uniform relative error `O(log(n)/n)`. Exceptional real
+escape still does not establish an integer wandering component.

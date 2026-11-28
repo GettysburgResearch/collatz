@@ -79,3 +79,11 @@ A successful proof for the actual LSW map must therefore retain more of
 its exact positive integer rule than bounded real perturbation estimates
 and the endpoint geometry alone. The original almost-everywhere capture
 theorem remains useful, but does not supply that missing absorption step.
+
+The later [exact-cylinder perturbation construction](arithmetic/EXACT_CYLINDER_PERTURBATION_CONTROL.md)
+strengthens the full-basin calibration. It retains the entire binary
+parity-cylinder bijection, any fixed finite set of checked edges, and
+the standard cycle while inserting any finite list of sufficiently long
+additional positive cycles. It changes the exact odd affine rule above
+the cutoff. This stronger example concerns multiple basins, not a proved
+escaping orbit under a cylinder-preserving perturbation.

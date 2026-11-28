@@ -1,9 +1,9 @@
 # Assessment of the nine-hour complete-resolution attempt
 
-**Working assessment, still being updated during the pass.** The authorized
-interval is 28 November 2026, **12:33:06–21:33:06 UTC**. This document is not
-a completion notice. The three research lanes remain active until the end
-of that interval.
+**Completed nine-hour research pass.** The full authorized interval was
+28 November 2026, **12:33:06–21:33:06 UTC** (14:33:06–23:33:06 Jerusalem).
+All three Astra 6.2 Ultra research lanes worked through the deadline and
+reported their final committed results. Collatz remains unresolved.
 
 ## Mathematical status
 
@@ -326,6 +326,56 @@ high Schwarzian, while changing the integer map so that every positive
 integer escapes. The original binary parity-cylinder property is lost
 by that modification. A closure argument must use the exact original
 arithmetic in addition to the shared real geometry.
+
+The exact arithmetic is visible in the
+[ordinary shadow-radius formula](analysis/LSW_SHADOW_RADIUS_PARITY.md).
+For the specified one-sided quarter-unit shadow event,
+`m r_m = (8/pi^2) 3^(-P(m)) (1+O(log(m)/m))`, where `P(m)` is the
+binary real number whose digits are the actual future parity bits of
+`m`. This is a genuine ordinary geometric observable, with a uniform-site
+loguniform distribution. It does not provide that distribution under
+the weighted occupation of one escaping orbit, or force its address to
+be eventually periodic.
+
+A [stronger entire perturbation](arithmetic/EXACT_CYLINDER_PERTURBATION_CONTROL.md)
+retains every binary parity cylinder, any prescribed finite set of
+checked edges and the standard cycle, yet inserts arbitrary finitely
+many sufficiently long positive cycles. This rules out a full-basin
+conclusion from that collection of shared conditions. It still changes
+the original odd affine rule and does not claim modified escape.
+
+The [piecewise linear collar model](wild/REAL_EXPANDING_CYCLE_COLLARS.md)
+keeps the exact original integer map and makes periodic collar returns
+expanding. Its gap-to-collar entrance is exactly geometric. For shrinking
+collar width, it gives an explicit crossover between the standard-basin
+color and an arbitrary existing basin's natural density. Recurrence of
+the surviving gap chain therefore does not identify the captured basin.
+The construction also shows why a globally conservative full-support
+probability cannot be assumed: the gaps and noncycle collars are transient.
+
+There is also an unconditional
+[dimension-one escaping real Julia set](wild/REAL_ESCAPING_JULIA_DIMENSION.md)
+in every sufficiently high unit cell of the LSW map, obtained by growing
+interior branches. It is Lebesgue null by the capture theorem. Thus
+the size of the exceptional set in Hausdorff dimension does not answer
+the positive-measure integer-wandering question.
+
+The final refinement places a dimension-one compact escaping Julia set
+on **both sides of every sufficiently large integer**, within distance
+`C/n`. Together with the trapping disks, this gives matching upper and
+lower bounds for the one-sided real Julia distances `d_+(n), d_-(n)`.
+Complete invariance and the exact quadratic germ then give
+
+`n d_±(n) = (8/pi^2) 3^(-P(n)) (1+O(log(n)/n))`.
+
+This is the actual nearest real Julia distance, in addition to the earlier
+specified shadow radius. The empirical law over ordinary sites is
+`(8/pi^2) 3^(-U)` for uniform `U` in `[0,1]`. Neither this uniform-site
+law nor the full-dimensional exceptional set determines the fate of one
+ordinary integer. A final companion consequence of capture is a countably
+additive limiting distribution on actual integer components for high real
+unit cells, with positive mass on every existing component. The argument
+does not force this distribution to have just one component.
 
 ## 5. Find a well-founded certificate outside the excluded natural classes
 
