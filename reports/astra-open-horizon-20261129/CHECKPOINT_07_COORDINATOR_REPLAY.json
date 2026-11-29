@@ -1,0 +1,134 @@
+{
+  "scope": "Fresh local Lean compilations/imports and the finite B replay are execution evidence only. Analytic arguments were independently reconstructed as source-qualified written mathematics.",
+  "agent_b": {
+    "source_commit": "bc84ca77eb329deb4258bb7dcf42a8edb7fec6d8",
+    "run_directory": "/tmp/collatz_checkpoint7_b_qzivc1m8",
+    "commands": [
+      {
+        "argv": [
+          "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/tmp/collatz_checkpoint7_b_qzivc1m8/ProtectedArms.olean",
+          "/tmp/collatz_checkpoint7_b_qzivc1m8/ProtectedArms.lean"
+        ],
+        "returncode": 0,
+        "stdout": "'CollatzHorizon.ProtectedArms.lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.ProtectedArms.distinct_lift_cost' depends on axioms: [propext, Quot.sound]\n'CollatzHorizon.ProtectedArms.single_parent' depends on axioms: [propext]\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "python",
+          "-X",
+          "utf8",
+          "-B",
+          "/tmp/collatz_checkpoint7_b_qzivc1m8/check_protected_arms.py"
+        ],
+        "returncode": 0,
+        "stdout": "binary-prefix / ternary endpoint progressions: 2942\nfloor-512 terminating unit, transplanted rooted graphs, replayed paths: (5461, 231, 4425)\nfull shortcut states, protected incidences, longest (k,r,y) by target: (13026, 5153, [(1, (11, 4095, 354293)), (5, (11, 4095, 354293)), (53, (9, 7167, 275561)), (85, (4, 7903, 40013))])\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "/tmp/collatz_checkpoint7_b_qzivc1m8/CheckImport.lean"
+        ],
+        "returncode": 0,
+        "stdout": "CollatzHorizon.ProtectedArms.lift {w : List Bool} {x y : Nat} (p : CollatzHorizon.ProtectedArms.Path w x y) (d : Nat) :\n  CollatzHorizon.ProtectedArms.Path w (x + 2 ^ w.length * d) (y + 3 ^ CollatzHorizon.ProtectedArms.odds w * d)\nCollatzHorizon.ProtectedArms.distinct_lift_cost (t d : Nat) (hd : 0 < d) : 2 ^ t \u2264 2 ^ t * d\nCollatzHorizon.ProtectedArms.single_parent {e b a : Nat} (h : 3 * a + 1 = 2 ^ (e + 1) * b) (hodd : a % 2 = 1) :\n  CollatzHorizon.ProtectedArms.Path (true :: List.replicate e false) a b\n'CollatzHorizon.ProtectedArms.lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.ProtectedArms.distinct_lift_cost' depends on axioms: [propext, Quot.sound]\n'CollatzHorizon.ProtectedArms.single_parent' depends on axioms: [propext]\n",
+        "stderr": ""
+      }
+    ],
+    "files": {
+      "ProtectedArms.lean": "efa756f9d32310f3aacf1bcf373cde1f049edbdbbac967fa57fdfeeee880c324",
+      "check_protected_arms.py": "a30b5452f3d1c24d14215df3a6608fb0c71d11169d5def3c6089da8de72beda8"
+    },
+    "scope": "Independent fresh compilation and fresh .olean import of three finite/algebraic Lean roots, and exact finite Python replay. These checks do not formalize or certify the analytic theorem.",
+    "theorem_review": "The endpoint interval, growing ternary conductor, compact screen, absolute deletions and finite template lift were independently reconstructed against the pinned written sources.",
+    "source_dependencies": [
+      {
+        "sha": "b1515a40078e41c3be2862eaf53b62f1b42dff2e",
+        "path": "research/fixed-floor-shells/CANTOR_COMPLETIONS.md",
+        "sha256": "b9e338c2ab29e1b3b287c5a083aa2c02bc2c6f66e09b137655be80be8ffb5899"
+      },
+      {
+        "sha": "b1515a40078e41c3be2862eaf53b62f1b42dff2e",
+        "path": "research/fixed-floor-shells/QUANTITATIVE_PRESSURE.md",
+        "sha256": "d98a5f12777f32c17961fbd383bd739772b7206eb487a4b28e4bc4d309d5603c"
+      },
+      {
+        "sha": "4f33ecc2de6f0ccf605a68c28da5abea0348e47b",
+        "path": "research/astra-nine-hour-20261128/machinery/ARITHMETIC_PROGRESSION_FLOOR.md",
+        "sha256": "9f9c76c248f75f82f7c3c701b44e4fe6a797bdc67b4b7879303815c83f8d3d95"
+      }
+    ],
+    "local_lean_roots_added": 3,
+    "cumulative_local_finite_algebraic_lean_roots": 44
+  },
+  "agent_c": {
+    "source_commit": "c8b7a762ad13b6dba201ec1d53a04dbb6d7018e4",
+    "run_directory": "/tmp/collatz_checkpoint7_c_bxssbu3_",
+    "sha256": "b7db4b9b7d46795e04d23ce9262764db6cc20ae80896bedda5ba5800f75849d8",
+    "roots": [
+      "realizes",
+      "affine",
+      "intercept_bound",
+      "counted_fusion_deadline",
+      "product_edge_deadline"
+    ],
+    "commands": [
+      {
+        "argv": [
+          "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-o",
+          "/tmp/collatz_checkpoint7_c_bxssbu3_/BalancedProductDeadline.olean",
+          "/tmp/collatz_checkpoint7_c_bxssbu3_/BalancedProductDeadline.lean"
+        ],
+        "returncode": 0,
+        "stdout": "'BalancedProductDeadline.realizes' depends on axioms: [propext, Quot.sound]\n'BalancedProductDeadline.affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BalancedProductDeadline.intercept_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BalancedProductDeadline.counted_fusion_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BalancedProductDeadline.product_edge_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "/tmp/collatz_checkpoint7_c_bxssbu3_/CheckImport.lean"
+        ],
+        "returncode": 0,
+        "stdout": "BalancedProductDeadline.realizes (x t : Nat) :\n  \u2203 q n, BalancedProductDeadline.Trace x (BalancedProductDeadline.iterate x t) t q n\n'BalancedProductDeadline.realizes' depends on axioms: [propext, Quot.sound]\nBalancedProductDeadline.affine {x y t q n : Nat} (h : BalancedProductDeadline.Trace x y t q n) :\n  2 ^ t * y = 3 ^ q * x + n\n'BalancedProductDeadline.affine' depends on axioms: [propext, Classical.choice, Quot.sound]\nBalancedProductDeadline.intercept_bound {x y t q n : Nat} (h : BalancedProductDeadline.Trace x y t q n) :\n  6 * n \u2264 2 ^ t * 3 ^ q\n'BalancedProductDeadline.intercept_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nBalancedProductDeadline.counted_fusion_deadline {x gap y t q n m : Nat} (lo : BalancedProductDeadline.Trace x y t q n)\n  (hi : BalancedProductDeadline.Trace (x + gap) y t q m) : 6 * gap \u2264 2 ^ t\n'BalancedProductDeadline.counted_fusion_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]\nBalancedProductDeadline.product_edge_deadline {x gap p y t q n m : Nat} (hp : 2 * gap + 1 = p)\n  (lo : BalancedProductDeadline.Trace x y t q n) (hi : BalancedProductDeadline.Trace (x + gap) y t q m) :\n  3 * (p - 1) \u2264 2 ^ t\n'BalancedProductDeadline.product_edge_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "local_lean_roots_added": 8,
+  "cumulative_local_finite_algebraic_lean_roots": 49,
+  "additional_source_reviews": [
+    {
+      "sha": "038a764c60db91d4b447ac4bebcbeacf56e50d94",
+      "path": "research/astra-open-horizon-20261129/explorer_a/PAIRED_FIRST_LANDINGS_AT_CUTS.md",
+      "sha256": "288705b5e9d13918fbb632f86186a239afb658ec38dc848fbdcc1c142bb88ddf"
+    },
+    {
+      "sha": "c8b7a762ad13b6dba201ec1d53a04dbb6d7018e4",
+      "path": "research/astra-open-horizon-20261129/explorer_c/NATIVE_PRODUCT_CLOCK_STRIPS.md",
+      "sha256": "d035983fb37b9600d38a00f9526131eebbe4a1c0f71fb23c4e9fd63962e36127"
+    },
+    {
+      "sha": "df768cc753e902553a54333e65e9188cb275a91a",
+      "path": "research/astra-global-pursuit-20261128/dynamics/ORDINARY_INVERSE_SHELLS.md",
+      "sha256": "812bb1a17cd64b3fca5254dda3e8fcafdded269ce0f04513e82648d4533de250"
+    },
+    {
+      "sha": "0410811710af2f7da71522ec67233528048adb9a",
+      "path": "research/upper-bit-mergers/GROWING_ADDITIVE_GAPS.md",
+      "sha256": "af24fd6b80da22fec7d90688b1738b4cd64894323096c80cda6ffcd824db62a2"
+    }
+  ],
+  "primary_external_input_checked": {
+    "url": "https://rstation.ai/problems/collatz/papers/12",
+    "version": "v1",
+    "claim": "Lemma 13 equation (39); exact retained multiplier/offset and central-total floor",
+    "scope": "Opened and read the primary written statement and its assembly explanation. Not locally formalized."
+  }
+}

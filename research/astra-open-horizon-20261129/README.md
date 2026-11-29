@@ -62,6 +62,16 @@ A separate [full-conductor concentration attempt](CONDITIONAL_RESIDUE_ATTEMPT.md
 
 [Independent reconstruction and precise boundary](../../reports/astra-open-horizon-20261129/CHECKPOINT_06_REVIEW.md). These are written analytic theorems with named inputs. The local finite/algebraic Lean count remains **41**. The smoothing-to-convergence bridge is not established, and research continues.
 
+## Checkpoint 7
+
+[Protected expanding arms](explorer_b/TARGETED_LEAST_ANCESTOR_ARMS.md) retain the true least ordinary ancestor at every waypoint, against competitors of unrestricted depth, while subsequently reaching any prescribed fixed odd unit. They occur inside one fixed terminating cone above any chosen floor. This is a stronger finite control; its source may vary with the growing arm.
+
+[Paired first landings](explorer_a/PAIRED_FIRST_LANDINGS_AT_CUTS.md) supply a positive fraction of site-disjoint pairs across two shoulders of almost every ordinary cut, at common targets and exact common clocks. The statement also identifies the first threshold crossing when even states are included. It does not contract all subsidiary crossings of an actual persistent boundary.
+
+[Native product clocks](explorer_c/NATIVE_PRODUCT_CLOCK_STRIPS.md) have an almost-sure forbidden strip on the entire joint tail of independent actual inverse rays. In unbalanced ranges, most long native subblocks preserve both product clocks exactly under the fixed-root law. A necessary counted-fusion deadline isolates the missing balanced range.
+
+[Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_07_REVIEW.md) · [Fresh finite replay and eight locally compiled roots](../../reports/astra-open-horizon-20261129/CHECKPOINT_07_COORDINATOR_REPLAY.json). The cumulative local finite/algebraic Lean count is **49**. The analytic results retain their named written dependencies, and the nine-hour closing search remains active.
+
 ## Research standard
 
 Unless a note declares otherwise, the shortcut map is
