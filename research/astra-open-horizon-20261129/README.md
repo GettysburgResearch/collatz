@@ -44,6 +44,16 @@ A separate [full-conductor concentration attempt](CONDITIONAL_RESIDUE_ATTEMPT.md
 
 [Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_04_REVIEW.md) · [Fresh finite controls and six Lean roots](../../reports/astra-open-horizon-20261129/CHECKPOINT_04_COORDINATOR_REPLAY.json). The cumulative local finite/algebraic root count is **24**. Analytic statements remain source-qualified written mathematics; research continues toward an ordinary integer closure.
 
+## Checkpoint 5
+
+[Native product descent](explorer_b/PRODUCT_ORBIT_DESCENT.md) retains an actual factor while moving down the other factor's own orbit. [Prescribed first passage](explorer_a/PRESCRIBED_PRODUCT_PASSAGE.md) handles the high-digit selection at a chosen ordinary height. [Recurrent affine sections](explorer_b/RECURRENT_PRODUCT_SECTIONS.md) provide exact binary-Haar regeneration for each fixed multiplier, with an explicit ordinary terminal obstruction.
+
+[Native real-fibre windows](explorer_c/NATIVE_REAL_FIBRE_SPIKE_AVOIDANCE.md) have an all-conductor upper even when the coefficient is drawn from the same moving escaping target. [Moving fibre limits](explorer_c/MOVING_REAL_FIBRE_LIMITS.md) distinguish large cyclic components from escaping components. The [joint escape and cycle budget](explorer_c/JOINT_ESCAPE_AND_CYCLE_LOSS_BUDGET.md) extends an existing exact certificate to bound the sum of all escaping-component maximal losses and all additional cycle gaps by 0.0238346007746703. Its numerical source was independently replayed locally; the source's full Lean development and the underlying finite convergence verification remain external.
+
+[Linear mixed-component counting](explorer_a/HAAR_INVERSE_COUNTING.md) adds a genuine positive linear real-height asymptotic and the exact critical charge to the full all-ones mixed graph, while preserving its failure to be one ordinary integer component.
+
+[Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_05_REVIEW.md) · [Seventeen freshly compiled finite/algebraic roots and exact controls](../../reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json). The cumulative local finite/algebraic Lean root count is **41**. No complete Collatz resolution is claimed, and the requested pass remains active.
+
 ## Research standard
 
 Unless a note declares otherwise, the shortcut map is

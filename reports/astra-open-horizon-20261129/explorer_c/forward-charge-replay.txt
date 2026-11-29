@@ -1,0 +1,16 @@
+6318ca06059862e13d8ca0ce14e4aa5b77bef101
+Python 3.12.14
+NumPy 2.3.5
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+In the pinned external checkout's code/ directory, with Python assertions enabled:
+OPENBLAS_NUM_THREADS=1 python -u -c 'from loop_cycle_mass import inverse_checks, grid_check, certificate; inverse_checks(); grid_check(); certificate()'
+
+Observed standard output:
+finite positive charge after endpoint deductions: 9601633043/137438953472
+tail allowance: 321/2097152
+upper bound for the combined logarithmic gap: 10580237664102933069824/443902449389746650087423 0.023834600774670377
+
+In the present repository:
+lean research/astra-open-horizon-20261129/explorer_c/ForwardChargeKernel.lean
+exit code 0, no diagnostics

@@ -1,0 +1,37 @@
+{
+  "scope": "finite exact controls, not an asymptotic frequency test",
+  "two_lift_martingale_prefixes": 635,
+  "holding_congruence_lifts": 19050,
+  "native_trials": {
+    "trials": 1920,
+    "balanced_by_cutoff": 1731,
+    "physical_synchronous_mergers": 410,
+    "with_strict_factor_decrease": 382,
+    "examples": [
+      {
+        "p": 5,
+        "q": "373177876385792249261906516150493888247",
+        "s": 5,
+        "j": 10,
+        "smaller_factor": "314868833200512210314733623001979218209",
+        "common_endpoint": "373599250330685874543360695261137451294"
+      },
+      {
+        "p": 5,
+        "q": "389625631118219142161172470509856726642",
+        "s": 3,
+        "j": 5,
+        "smaller_factor": "146109611669332178310439676441196272491",
+        "common_endpoint": "616399924229995127247167384986296774572"
+      },
+      {
+        "p": 5,
+        "q": "422521140583072927959704379228582403432",
+        "s": 3,
+        "j": 0,
+        "smaller_factor": "52815142572884115994963047403572800429",
+        "common_endpoint": "264075712864420579974815237017864002145"
+      }
+    ]
+  }
+}
