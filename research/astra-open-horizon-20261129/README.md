@@ -72,6 +72,14 @@ A separate [full-conductor concentration attempt](CONDITIONAL_RESIDUE_ATTEMPT.md
 
 [Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_07_REVIEW.md) · [Fresh finite replay and eight locally compiled roots](../../reports/astra-open-horizon-20261129/CHECKPOINT_07_COORDINATOR_REPLAY.json). The cumulative local finite/algebraic Lean count is **49**. The analytic results retain their named written dependencies, and the nine-hour closing search remains active.
 
+## Checkpoint 8
+
+[Balanced factor symmetry](explorer_b/BALANCED_FACTOR_SYMMETRY.md) permits arbitrary separate tests of two ordinary factors of comparable or polynomially separated size. The full two-test theorem uses wide harmonic boxes; fixed ordinary octaves have the separately stated one-factor and multiplicative-test conclusions. A restricted-divisor correlation and a finite symmetric-prime insertion argument provide the new mechanism. The terminal triple and fixed clock-character laws extend to this balanced source range.
+
+[Individual irrational cuts](explorer_a/INDIVIDUAL_IRRATIONAL_CUTS.md) gives linearly many synchronized first-landing pairs at infinitely many cuts of every irrational dyadic address, for arbitrarily large fixed radii. It excludes eventual isolation of such a persistent boundary. A rational-shadow bound explains why analogous linear matching fails at the indicated ternary rational addresses. Recurring subsidiary crossings remain uncontrolled.
+
+[Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_08_REVIEW.md) · [Fresh finite replay and three locally compiled roots](../../reports/astra-open-horizon-20261129/CHECKPOINT_08_COORDINATOR_REPLAY.json). The cumulative selected finite/algebraic Lean count is **52**. These new analytic and dynamical conclusions have written proofs with explicit inputs; a complete ordinary convergence argument is still missing.
+
 ## Research standard
 
 A [statement-level intake of two outside complete-proof claims](../../reports/astra-open-horizon-20261129/EXTERNAL_CLAIM_TRIAGE.md) records why their archived Lean declarations do not supply unconditional universal convergence. Neither external package was rebuilt here. The conclusion follows from their explicit theorem statements and assumptions, without disputing a report that a file compiles.

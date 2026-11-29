@@ -1,0 +1,47 @@
+{
+  "scope": "Fresh coordinator execution of finite algebra and finite exact controls; no formalization of the analytic theorem",
+  "agent_commit": "67ac1a93b9daed1aa732a19965e96fdd36d77679",
+  "fresh_directory": "/tmp/collatz_checkpoint8_b_ssgfr546",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "selected_roots": [
+    "CollatzHorizon.MarkedPrimeSwap.swapTrace",
+    "CollatzHorizon.MarkedPrimeSwap.sameProduct",
+    "CollatzHorizon.MarkedPrimeSwap.shiftedDivisorGate"
+  ],
+  "runs": [
+    {
+      "command": [
+        "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "/tmp/collatz_checkpoint8_b_ssgfr546/MarkedPrimeSwap.olean",
+        "/tmp/collatz_checkpoint8_b_ssgfr546/MarkedPrimeSwap.lean"
+      ],
+      "returncode": 0,
+      "stdout": "'CollatzHorizon.MarkedPrimeSwap.swapTrace' depends on axioms: [propext, Quot.sound]\n'CollatzHorizon.MarkedPrimeSwap.sameProduct' depends on axioms: [propext]\n'CollatzHorizon.MarkedPrimeSwap.shiftedDivisorGate' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+        "-DwarningAsError=true",
+        "/tmp/collatz_checkpoint8_b_ssgfr546/Audit.lean"
+      ],
+      "returncode": 0,
+      "stdout": "CollatzHorizon.MarkedPrimeSwap.swapTrace.{u_1, u_2, u_3} {\u03b9 : Type u_1} {\u03b1 : Type u_2} {\u03b2 : Type u_3} (is : List \u03b9)\n  (xs : List \u03b1) (ys : List \u03b2) (a : \u03b1 \u2192 \u03b9 \u2192 Int) (b : \u03b2 \u2192 \u03b9 \u2192 Int) :\n  (CollatzHorizon.MarkedPrimeSwap.total is fun i =>\n      CollatzHorizon.MarkedPrimeSwap.total is fun j =>\n        (CollatzHorizon.MarkedPrimeSwap.total xs fun x => a x i * a x j) *\n          CollatzHorizon.MarkedPrimeSwap.total ys fun y => b y j * b y i) =\n    CollatzHorizon.MarkedPrimeSwap.total is fun i =>\n      CollatzHorizon.MarkedPrimeSwap.total is fun j =>\n        CollatzHorizon.MarkedPrimeSwap.total xs fun x =>\n          CollatzHorizon.MarkedPrimeSwap.total ys fun y => a x i * b y j * (a x j * b y i)\n'CollatzHorizon.MarkedPrimeSwap.swapTrace' depends on axioms: [propext, Quot.sound]\nCollatzHorizon.MarkedPrimeSwap.sameProduct (s t r u rest : Nat) : s * (r * rest) * (t * u) = s * (u * rest) * (t * r)\n'CollatzHorizon.MarkedPrimeSwap.sameProduct' depends on axioms: [propext]\nCollatzHorizon.MarkedPrimeSwap.shiftedDivisorGate (a b n h : Nat) (ha : a \u2223 n) (hb : b \u2223 n + h) : a.gcd b \u2223 h\n'CollatzHorizon.MarkedPrimeSwap.shiftedDivisorGate' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "-B",
+        "/workspace/scratch/ed4f5fd9f2a6/collatz/research/astra-open-horizon-20261129/explorer_b/check_marked_prime_swap.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"scope\": \"finite exact Gaussian integer insertion and restricted-divisor counts\",\n  \"symmetric_tensor_cases\": 36,\n  \"core_and_mark_states\": 21360,\n  \"nonzero_occupation_cases\": 19680,\n  \"shifted_divisor_correlations\": 205,\n  \"compatible_divisor_pairs\": 73115\n}\n",
+      "stderr": ""
+    }
+  ]
+}
