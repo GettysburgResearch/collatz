@@ -1,0 +1,18 @@
+{
+  "scope": "Clean scientific checkpoint; the receipt itself is added afterward.",
+  "checked_commit": "12d3930d65c4aba9cc905494beca2d2a37c50ed1",
+  "checked_tree": "87380a9fc6c805631dca794e45e27829d3f9c864",
+  "tracked_files": 340,
+  "command": "python -X utf8 -B tools/validate.py",
+  "exit_code": 0,
+  "checks": [
+    "check_integration_state.py",
+    "check_review_integration.py",
+    "check_review_integration.py --self-test",
+    "test_integrity_portability.py",
+    "reports/prepublic-2026-09-05/integration-d/check_followup.py --self-test"
+  ],
+  "result": "PASS checkout validation; not mathematical verification",
+  "local_lean_roots_new": 9,
+  "local_lean_roots_cumulative": 15
+}

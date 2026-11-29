@@ -1,0 +1,5 @@
+'SignedPatternKernel.step_lift' depends on axioms: [propext, Quot.sound]
+'SignedPatternKernel.grade_gap' depends on axioms: [propext, Quot.sound]
+'SignedPatternKernel.grade_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedPatternKernel.run_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedPatternKernel.example_five' does not depend on any axioms

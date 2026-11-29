@@ -1,0 +1,12 @@
+{
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "module": "research/astra-open-horizon-20261129/explorer_b/CongruenceClock.lean",
+  "sha256": "29e387dffb856f36173faa128e9a6cf584c1327472be730e1d4b2fbf00014eb4",
+  "flags": [
+    "-DwarningAsError=true"
+  ],
+  "returncode": 0,
+  "stdout": "'CongruenceClock.exact_letter' depends on axioms: [propext]\n'CongruenceClock.route_shortcut' depends on axioms: [propext]\n'CongruenceClock.no_clock_change' depends on axioms: [propext, Quot.sound]\n'CongruenceClock.three_distinct_choices' depends on axioms: [propext, Quot.sound]\n",
+  "stderr": "",
+  "scope": "native per-letter and list replay, balanced exponent telescoping, finite single-trit permutation. The general modular coverage and positive inverse lifting theorem are written proofs."
+}

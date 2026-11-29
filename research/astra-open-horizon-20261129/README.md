@@ -14,6 +14,16 @@ Base: `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. Other exploratory results reta
 
 A separate [full-conductor concentration attempt](CONDITIONAL_RESIDUE_ATTEMPT.md) records an exact exponential obstruction to an unrestricted ternary-row maximum bound, and the distinction that remains at positive ordinary endpoints.
 
+## Checkpoint 2
+
+[Common clocks and congruences](explorer_b/COMMON_CLOCK_CONGRUENCE.md) gives an elementary construction of actual positive predecessors in every coprime residue class, at one prescribed odd depth and one prescribed shortcut clock. Its simultaneous ternary correction preserves both clocks. The construction raises height and does not yet give descent.
+
+[Signed periodic patterns](explorer_c/SIGNED_PATTERN_TRANSFER.md) transfers complete finite two-speed patterns to both color assignments of any hypothetical nonconstant ordinary component label, on a prescribed binary cylinder. Its quantitative supply uses two explicit external inputs. A genuine finite-defect coloring demonstrates why the patterns alone do not close the conjecture.
+
+[Positive central row spikes](explorer_a/POSITIVE_CENTRAL_ROW_SPIKES.md) strengthens the earlier concentration obstruction: using the source-qualified central joint atom floor, superpolynomially large exact rows occur at small positive endpoints while every source stays inside the median cutoff.
+
+[Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_02_REVIEW.md) · [Nine freshly compiled Lean roots and exact replay](../../reports/astra-open-horizon-20261129/CHECKPOINT_02_COORDINATOR_REPLAY.json). The cumulative local finite/algebraic root count is fifteen; the analytic theorems remain written mathematics.
+
 ## Research standard
 
 Unless a note declares otherwise, the shortcut map is

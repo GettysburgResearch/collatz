@@ -1,0 +1,53 @@
+{
+  "time_utc": "2026-11-29T09:22:17Z",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "scope": "Independent coordinator replay of exact finite controls and fresh Lean roots; analytic and all-depth written theorems are not formalized.",
+  "items": [
+    {
+      "lane": "explorer_b",
+      "source_sha256": "29e387dffb856f36173faa128e9a6cf584c1327472be730e1d4b2fbf00014eb4",
+      "python": [
+        {
+          "optimized": false,
+          "returncode": 0,
+          "stdout_sha256": "47c5c2d9aee441362ef43344ea76a37eee4a752c8b8817f61e82ab5e6d27323b",
+          "reference_equal": true
+        },
+        {
+          "optimized": true,
+          "returncode": 0,
+          "stdout_sha256": "47c5c2d9aee441362ef43344ea76a37eee4a752c8b8817f61e82ab5e6d27323b",
+          "reference_equal": true
+        }
+      ],
+      "fresh_compile_returncode": 0,
+      "fresh_compile_stdout": "'CongruenceClock.exact_letter' depends on axioms: [propext]\n'CongruenceClock.route_shortcut' depends on axioms: [propext]\n'CongruenceClock.no_clock_change' depends on axioms: [propext, Quot.sound]\n'CongruenceClock.three_distinct_choices' depends on axioms: [propext, Quot.sound]\n",
+      "fresh_import_returncode": 0,
+      "fresh_import_stdout": "CongruenceClock.exact_letter (x y t : Nat) (hodd : x % 2 = 1) (hedge : 3 * x + 1 = 2 ^ (t + 1) * y) :\n  CongruenceClock.run (t + 1) x = y\n'CongruenceClock.exact_letter' depends on axioms: [propext]\nCongruenceClock.route_shortcut {w : List Nat} {x z : Nat} (p : CongruenceClock.Route w x z) :\n  CongruenceClock.run (CongruenceClock.rawClock w) x = z\n'CongruenceClock.route_shortcut' depends on axioms: [propext]\nCongruenceClock.no_clock_change (scale : Int) (letters : List (Int \u00d7 Int))\n  (closed : CongruenceClock.terminal 0 letters = 0) :\n  CongruenceClock.shiftedTotal scale 0 letters = CongruenceClock.baseTotal scale letters\n'CongruenceClock.no_clock_change' depends on axioms: [propext, Quot.sound]\nCongruenceClock.three_distinct_choices (t a b : Fin 3) : t \u2260 0 \u2192 \u2203 j, (\u2191a + \u2191t * \u2191j) % 3 = \u2191b\n'CongruenceClock.three_distinct_choices' depends on axioms: [propext, Quot.sound]\n",
+      "root_count": 4
+    },
+    {
+      "lane": "explorer_c",
+      "source_sha256": "f7d6582e8339e43d708b26e1e1efdfa802dd65f76fc4a5e3accf35a6751f46cc",
+      "python": [
+        {
+          "optimized": false,
+          "returncode": 0,
+          "stdout_sha256": "48a7342d90328323852c46b679303876b7256cecd49cb4862cfdad7cb3642ed1",
+          "reference_equal": true
+        },
+        {
+          "optimized": true,
+          "returncode": 0,
+          "stdout_sha256": "48a7342d90328323852c46b679303876b7256cecd49cb4862cfdad7cb3642ed1",
+          "reference_equal": true
+        }
+      ],
+      "fresh_compile_returncode": 0,
+      "fresh_compile_stdout": "'SignedPatternKernel.step_lift' depends on axioms: [propext, Quot.sound]\n'SignedPatternKernel.grade_gap' depends on axioms: [propext, Quot.sound]\n'SignedPatternKernel.grade_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SignedPatternKernel.run_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SignedPatternKernel.example_five' does not depend on any axioms\n",
+      "fresh_import_returncode": 0,
+      "fresh_import_stdout": "SignedPatternKernel.step_lift (x z : Int) :\n  SignedPatternKernel.step (x + 2 * z) = SignedPatternKernel.step x + 3 ^ SignedPatternKernel.oddBit x * z\n'SignedPatternKernel.step_lift' depends on axioms: [propext, Quot.sound]\nSignedPatternKernel.grade_gap (a b s : Nat) (x y : Int) (h : a + s < b) :\n  a + SignedPatternKernel.grade s x < b + SignedPatternKernel.grade s y\n'SignedPatternKernel.grade_gap' depends on axioms: [propext, Quot.sound]\nSignedPatternKernel.grade_lift (k : Nat) (x z : Int) :\n  SignedPatternKernel.grade k (x + 2 ^ k * z) = SignedPatternKernel.grade k x\n'SignedPatternKernel.grade_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\nSignedPatternKernel.run_lift (k : Nat) (x z : Int) :\n  SignedPatternKernel.run k (x + 2 ^ k * z) = SignedPatternKernel.run k x + 3 ^ SignedPatternKernel.grade k x * z\n'SignedPatternKernel.run_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\nSignedPatternKernel.example_five :\n  List.map\n      (fun d =>\n        (SignedPatternKernel.run 159 (SignedPatternKernel.root + d),\n          SignedPatternKernel.grade 159 (SignedPatternKernel.root + d)))\n      [-1, -4, -16, -5, -20] =\n    [(SignedPatternKernel.a, 137), (SignedPatternKernel.a, 137), (SignedPatternKernel.a, 137),\n      (SignedPatternKernel.b, 99), (SignedPatternKernel.b, 99)]\n'SignedPatternKernel.example_five' does not depend on any axioms\n",
+      "root_count": 5
+    }
+  ]
+}
