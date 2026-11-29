@@ -103,3 +103,5 @@ There are at most \(s+1\) such runs, and at most \(s\) native letters consumed i
 In particular the record liminf of \(D_b(N)/\sqrt N\) on an escaping fixed ordinary orbit is at least \(1/\sqrt{\log_2 3}\). Along any subsequence on which \(s/\sqrt N\) stays bounded the logarithmic error divided by \(N\) tends to zero; unbounded ratios need no estimate.
 
 **Finite formal check.** SparseEditBlocks.lean was compiled locally with Lean 4.36.0 and Std. It verifies (2), the vanishing correction on a matched column, and the complete arbitrary-list sparse product identity (3) in recursive form. Its axiom reports contain only propext, Classical.choice, and Quot.sound as applicable. The analytic and asymptotic results are written proofs.
+
+The finite actual-path replay in `check_sparse_edit_blocks.py` tests 31,360 raw alignments and their prefix identities using explicit exceptions, and also passes under Python optimization. QUANTITATIVE_INVERSE_PERIODIC_PIECES.md gives a stronger order for the cycle term.

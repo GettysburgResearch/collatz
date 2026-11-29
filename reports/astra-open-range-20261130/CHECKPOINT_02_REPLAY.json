@@ -1,0 +1,139 @@
+{
+  "schema": "collatz-research-replay/v1",
+  "scope": "Frozen source identity and finite arithmetic checks; no verification of infinite analytic theorems or full Collatz",
+  "base_commit": "c4c3c2a586f7cca1d46d25ef1081d1e61cf51fc9",
+  "sources": [
+    {
+      "path": "research/astra-open-range-20261130/README.md",
+      "sha256": "105a7c487f098f49ff52c6bafbf468f96f9ff380d15adaf8561f34d8f8f1c404",
+      "git_blob": "36c3e59c2d7eaca17b6f8de1ea70ca32fbc47aca"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/SUPERLOG_CYCLE_TREE_SEPARATION.md",
+      "sha256": "9e35fd1bf5f0902424549c387ca29e3d4cde920b3c688613a61fb32345a896b8",
+      "git_blob": "4437e3fd45a1b8620c7ff8ea8e2f00ae500b5936"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/BOUNDED_RUN_SOURCE_COMPARISON.md",
+      "sha256": "9c779f826721bd98abf269e5651e36e68846d2acf0b37f74d9f238c3484f0622",
+      "git_blob": "58cc6c36803cacbfcc33d1cd73b182a8fcd4ba0f"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/QUANTITATIVE_INVERSE_PERIODIC_PIECES.md",
+      "sha256": "c750f09ae8ef21d395edd4572ff5c1d5e7609bde1638dc097f869e91805609dc",
+      "git_blob": "03ee5b38971d09be57c6e4710a8911fada68b684"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/check_periodic_cores.py",
+      "sha256": "eb85a087677c644607b28c2de4e585ed3b53081c6d0f23a6f47e11ed64c79052",
+      "git_blob": "a59e8adc15cc644bea079fa11a6ac5d65dd54527"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/check_sparse_edit_blocks.py",
+      "sha256": "f1f7023c519b2ea899e0786e29bc97db91c35337ff7170b903b160909ad30f38",
+      "git_blob": "02eaca35f3db14793d30dc1942dd16d1c78461c5"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/POLYNOMIAL_DIAGONAL.md",
+      "sha256": "f729e54e4c8e9742fc169abd4abccc76ae96abb11932836f27ff586ea7b2bedc",
+      "git_blob": "a1d143c9accb97278841b812ce8c407b5c5aa951"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/FACTORS_AND_PRODUCT.md",
+      "sha256": "4f3414bc9a4873d00f15bbb9fd1e9f8f3037faadfc9630a2eea779c781d13053",
+      "git_blob": "50fa881a885290fff3e334947c4d639b1196c672"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/MONOMIAL_GRID_ENTROPY.md",
+      "sha256": "a2f2c610261fa7f9d87480f33c7705b6822f43e200b495004212675cc2aed6bd",
+      "git_blob": "3de37721a26ab971393ff3859fcdcbc0c06de5a3"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/ORDINARY_POSTMINIMUM_GRADE.md",
+      "sha256": "3aad2711f95c4c8205f37eb67acfc1c7525eb832d1fd74530a15e671d8aada17",
+      "git_blob": "ebcc3ebe366c7d8c4bb9a3e4f3ebc2f535f03be3"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/TRUE_PREMINIMUM_PAIR_WORDS.md",
+      "sha256": "b386352e3b8138c045ea5085da26e719bce05e7f2ab678e79c6ff72a774e3712",
+      "git_blob": "8574f10a4b093a23b6599b193aa3ad8695435e5d"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/CHARACTERISTIC_TWO_SUPPORT_TEST.md",
+      "sha256": "bacc020c7b604e40616dae03e01f0a82aa3d19c150b2592548aac2973e839a15",
+      "git_blob": "8fe8a946906934a50dedb15748c09ce2a836f3c7"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/POSITIVE_CYCLE_ENERGY_FINGERPRINT.md",
+      "sha256": "67fcfd6951cdd7f488b63d446891e0f96b9820220a9bfd2ae5900fa704af2090",
+      "git_blob": "f00345efef5e3106694748b6ed742774c83472a8"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/SHARP_TRANSLATED_PRODUCT_ENERGY.md",
+      "sha256": "ad0ec2ae29f896b699dacc284b7779199e760b96bec747678105683e6df02feb",
+      "git_blob": "23259176704e5f16fa0c5b24c46d69e80ba44b57"
+    },
+    {
+      "path": "research/astra-open-range-20261130/coordinator/EXTERNAL_MINIMUM_VALUE_MOMENT.md",
+      "sha256": "aff8619ac79ff75cb481f1cafebd466fdb5bdd2a6b3055579ab712e9c5d40687",
+      "git_blob": "f9b31a7a0f0ca51804cac6e1ca0ec65fa78ce43a"
+    },
+    {
+      "path": "reports/astra-open-range-20261130/CHECKPOINT_01_INTEGRITY.json",
+      "sha256": "364182680c0233ad0823f200f50f0fc8f73aed8386fe257a94af72d53b049045",
+      "git_blob": "9d96f4deb676242ca7acbfb5599b16326e5d09a9"
+    },
+    {
+      "path": "reports/astra-open-range-20261130/CHECKPOINT_02_REVIEW.md",
+      "sha256": "bc19f579c48aef157c0cd0284856bb5a85bebae5be9e35398f608998dbec2d8f",
+      "git_blob": "6c2c9a9808de0012eccf7e0d58801684a2ecf440"
+    }
+  ],
+  "lean_new_root_count_this_checkpoint": 0,
+  "lean_new_root_count_cumulative": 14,
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/scratch/947654fc2f19/checkpoint2_frozen/research/astra-open-range-20261130/explorer_a/check_periodic_cores.py"
+      ],
+      "exit_code": 0,
+      "stdout": "8,197 windows; 7,705 noninitial cores; 1,667 multicore windows passed.\nReferences include the positive 1-2 cycle and the signed -5 cycle as a phase-overlap control.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-O",
+        "/workspace/scratch/947654fc2f19/checkpoint2_frozen/research/astra-open-range-20261130/explorer_a/check_periodic_cores.py"
+      ],
+      "exit_code": 0,
+      "stdout": "8,197 windows; 7,705 noninitial cores; 1,667 multicore windows passed.\nReferences include the positive 1-2 cycle and the signed -5 cycle as a phase-overlap control.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "/workspace/scratch/947654fc2f19/checkpoint2_frozen/research/astra-open-range-20261130/explorer_a/check_sparse_edit_blocks.py"
+      ],
+      "exit_code": 0,
+      "stdout": "31,360 ordinary alignments passed all prefix identities.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-O",
+        "/workspace/scratch/947654fc2f19/checkpoint2_frozen/research/astra-open-range-20261130/explorer_a/check_sparse_edit_blocks.py"
+      ],
+      "exit_code": 0,
+      "stdout": "31,360 ordinary alignments passed all prefix identities.\n",
+      "stderr": ""
+    }
+  ],
+  "success": true
+}

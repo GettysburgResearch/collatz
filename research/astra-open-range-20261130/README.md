@@ -4,6 +4,16 @@
 
 Requested interval: 2026-11-29 22:43:10–2026-11-30 07:43:10 UTC, or 30 November 00:43:10–09:43:10 Jerusalem. This interval is the requested work window, not a completion claim. [Research brief](RESEARCH_BRIEF.md) · [Frozen initial source heads](../../reports/astra-open-range-20261130/INITIAL_SOURCE_HEADS.json).
 
+## Checkpoint 2
+
+- [Actual paired words through the first minimum](explorer_b/TRUE_PREMINIMUM_PAIR_WORDS.md) cross the initial input-digit horizon for fixed nonresonant affine pairs, for both ordinary and prime parameters. The prime concentration statement is unconditional. The selected continuation is handled by a union of small affine states before applying the first-landing law.
+- [A finite postminimum grade test](explorer_b/ORDINARY_POSTMINIMUM_GRADE.md) detects the actual fate of an ordinary or prime factor with vanishing error. A positive signal would persist for every nonstandard component. The required zero-signal upper bound remains open.
+- [Quantitative inverse-periodic separation](explorer_a/QUANTITATIVE_INVERSE_PERIODIC_PIECES.md) gives a `log N log log N` lower bound against any disjoint positive cycle. Thus an orbit-dependent `o(log N log log N)` tree-covering bound for every ordinary seed would settle full Collatz. No such covering upper bound is claimed.
+- [Factors and their product](explorer_b/FACTORS_AND_PRODUCT.md) and [monomial grids](explorer_b/MONOMIAL_GRID_ENTROPY.md) have higher-order binary parity-word laws, with precise finite ordinary/prime transfer horizons. The [complete polynomial pair classification](explorer_b/POLYNOMIAL_DIAGONAL.md#the-exceptional-slopes-and-a-complete-pair-classification) separates resonant counted coalescence from independent paired normality.
+- [Sharp translated product energy](explorer_c/SHARP_TRANSLATED_PRODUCT_ENERGY.md) and the [positive-cycle fingerprint](explorer_c/POSITIVE_CYCLE_ENERGY_FINGERPRINT.md) identify exact limiting suprema. Their finite ordinary shadow sources vary with the requested length. The [characteristic-two support equation](explorer_c/CHARACTERISTIC_TWO_SUPPORT_TEST.md) is an exact equivalence with a stated open rigidity step.
+
+[Independent reconstruction of checkpoint 2](../../reports/astra-open-range-20261130/CHECKPOINT_02_REVIEW.md) · [Exact finite replay](../../reports/astra-open-range-20261130/CHECKPOINT_02_REPLAY.json) · [Pinned external minimum-value theorem and verification status](coordinator/EXTERNAL_MINIMUM_VALUE_MOMENT.md).
+
 ## Checkpoint 1
 
 - [Superlogarithmic cycle-to-tree edit separation](explorer_a/SUPERLOG_CYCLE_TREE_SEPARATION.md). A classical Subspace-Theorem argument removes the fixed constant from PR224's closing criterion. Full Collatz is equivalent to an orbit-dependent `O(log N)` edit covering by actual paths to one. The escape half has an elementary record bound with leading constant `1/sqrt(log_2 3)`, without the earlier compression dependency. The covering upper bound is still open.
