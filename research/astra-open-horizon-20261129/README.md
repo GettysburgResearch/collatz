@@ -34,6 +34,16 @@ A separate [full-conductor concentration attempt](CONDITIONAL_RESIDUE_ATTEMPT.md
 
 [Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_03_REVIEW.md) · [Coordinator replay](../../reports/astra-open-horizon-20261129/CHECKPOINT_03_COORDINATOR_REPLAY.json). The cumulative finite/algebraic Lean root count is eighteen; the new asymptotic and all-chart statements are written proofs with explicit external inputs. Genuine finite-defect controls keep their scope distinct from a complete solution.
 
+## Checkpoint 4
+
+[Quantitative cube uniformity](explorer_b/DYADIC_GOWERS_BOUNDS.md) gives an explicit vanishing rate at every fixed Gowers order in both ordinary and logarithmic height. [Exact prime-band erasure](explorer_b/ERASING_PRIME_FACTORS.md) treats the entire large cofactor and the entire selected prime-power part as separate observers, including the actual component-identity law. It forces a positive mismatch frequency under a counterexample; a contrary upper bound is still missing.
+
+[Positive cycle trace](explorer_c/FINITE_TRACE_ON_POSITIVE_CYCLES.md) gives a uniform linear lower bound at every hypothetical positive cycle phase. [Physical tripling windows](explorer_c/PHYSICAL_TRACE_ON_TRIPLING_WINDOWS.md) give complementary averaged upper bounds at genuine integer heights, uniformly over the conductor, every dyadic rescaling, every individual orbit, and the full periodic union.
+
+[Complete mixed-coordinate components](explorer_a/MIXED_ADIC_COMPONENTS.md) satisfy all incoming-edge equations, proper positive height counting, finite power masses and even the exact additive one at arbitrarily large least real height. Their finite tests lift to positive integers, but no single integer supplies all three coordinates. This isolates an integrality requirement that average contraction and real-height positivity do not resolve. [The critical trit identity](explorer_a/SECONDARY_TRIT_MASS.md) is credited to the earlier Weaver and Meinardus sources.
+
+[Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_04_REVIEW.md) · [Fresh finite controls and six Lean roots](../../reports/astra-open-horizon-20261129/CHECKPOINT_04_COORDINATOR_REPLAY.json). The cumulative local finite/algebraic root count is **24**. Analytic statements remain source-qualified written mathematics; research continues toward an ordinary integer closure.
+
 ## Research standard
 
 Unless a note declares otherwise, the shortcut map is

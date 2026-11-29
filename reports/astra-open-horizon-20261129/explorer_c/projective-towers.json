@@ -1,0 +1,97 @@
+{
+  "finite_projective_towers": [
+    {
+      "A": 2,
+      "b": -1,
+      "first_exponent": 2,
+      "exponent_count": 160,
+      "radius": 0,
+      "raw_date": 32,
+      "maximum_kept_valuation": 7,
+      "wholly_good_indices": 93,
+      "good_runs": 67,
+      "maximum_good_run": 3,
+      "high_valuation_indices": 0,
+      "seeds_with_fully_replayed_orbits": 160,
+      "longest_orbit": 1145,
+      "observed_cycles": [
+        [
+          1,
+          2
+        ]
+      ],
+      "maximum_occupied_indices": 3,
+      "maximum_projective_hits_in_a_good_run_after_trim": 1,
+      "occupied_indices_histogram": {
+        "1": 4,
+        "2": 92,
+        "3": 64
+      }
+    },
+    {
+      "A": 1,
+      "b": 2,
+      "first_exponent": 2,
+      "exponent_count": 110,
+      "radius": 2,
+      "raw_date": 40,
+      "maximum_kept_valuation": 8,
+      "wholly_good_indices": 9,
+      "good_runs": 6,
+      "maximum_good_run": 2,
+      "high_valuation_indices": 0,
+      "seeds_with_fully_replayed_orbits": 550,
+      "longest_orbit": 941,
+      "observed_cycles": [
+        [
+          1,
+          2
+        ]
+      ],
+      "maximum_occupied_indices": 6,
+      "maximum_projective_hits_in_a_good_run_after_trim": 2,
+      "occupied_indices_histogram": {
+        "1": 23,
+        "2": 67,
+        "3": 312,
+        "4": 104,
+        "5": 35,
+        "6": 9
+      }
+    },
+    {
+      "A": 2,
+      "b": -5,
+      "first_exponent": 2,
+      "exponent_count": 85,
+      "radius": 4,
+      "raw_date": 48,
+      "maximum_kept_valuation": 6,
+      "wholly_good_indices": 1,
+      "good_runs": 1,
+      "maximum_good_run": 1,
+      "high_valuation_indices": 10,
+      "seeds_with_fully_replayed_orbits": 761,
+      "longest_orbit": 839,
+      "observed_cycles": [
+        [
+          1,
+          2
+        ]
+      ],
+      "maximum_occupied_indices": 9,
+      "maximum_projective_hits_in_a_good_run_after_trim": 1,
+      "occupied_indices_histogram": {
+        "1": 1,
+        "2": 15,
+        "3": 20,
+        "4": 239,
+        "5": 96,
+        "6": 246,
+        "7": 114,
+        "8": 28,
+        "9": 2
+      }
+    }
+  ]
+}

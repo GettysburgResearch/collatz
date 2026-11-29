@@ -1,6 +1,8 @@
 {
   "scope": "exact finite incidence arithmetic and synthetic rectangle control",
   "ordinary_sample_points": 19425,
+  "core_factorization_and_conditional_fiber_checks": 7125,
+  "factor_erasures_preserving_the_exact_core": 4250,
   "product_presentations": 9016,
   "presentations_with_repeated_prime": 884,
   "xor_joint_signed_correlation_after_separate_marginal_cancellation": "-1/2"
