@@ -1,0 +1,27 @@
+{
+  "checkpoint": 12,
+  "scope": "Identity of the reviewed source bytes, not mathematical verification",
+  "entries": [
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/ORDINARY_HARDY_AND_TERNARY_RIESZ.md",
+      "reviewed_agent_commit_local": "8de8e55807df49fda7a9ee52f1cf45ca9ad66d8f",
+      "git_blob": "8bac48bdf14baa6438cac2f5c8aff0ddc80ef68b",
+      "sha256": "3d99b1b5b2fa5d96078205e0703848237742ebb0b055576356ab621423e93415",
+      "comparison": "Exact byte match."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/SignedRiesz.lean",
+      "reviewed_agent_commit_local": "8de8e55807df49fda7a9ee52f1cf45ca9ad66d8f",
+      "git_blob": "96ffd00580f97ebdb1ab31748590f20bda96d27e",
+      "sha256": "6e5704cf320992d003c5b539f3607d183efee6498c4d85009809c4f6c62fe07d",
+      "comparison": "Exact byte match."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/CATALAN_FRONTIER_TERNARY_TESTS.md",
+      "reviewed_agent_commit_local": "8de8e55807df49fda7a9ee52f1cf45ca9ad66d8f",
+      "git_blob": "4fe18dcfde50d28ff4a99787c6ea574d866f23be",
+      "sha256": "1ad55460c71e9aa11d35dbbcbeb2b53ffeeee66c435d04508cdd741d0ff712ab",
+      "comparison": "Exact byte match."
+    }
+  ]
+}

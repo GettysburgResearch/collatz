@@ -1,0 +1,41 @@
+{
+  "scope": "Finite algebraic checks only; no formal proof of the infinite analytic or spectral statements",
+  "source_local_commit": "8de8e55807df49fda7a9ee52f1cf45ca9ad66d8f",
+  "source_path": "research/astra-open-horizon-20261129/explorer_c/SignedRiesz.lean",
+  "source_sha256": "6e5704cf320992d003c5b539f3607d183efee6498c4d85009809c4f6c62fe07d",
+  "source_git_blob": "96ffd00580f97ebdb1ab31748590f20bda96d27e",
+  "fresh_directory": "/tmp/collatz_checkpoint12_c_jhgdaomc",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "roots": [
+    "SignedRiesz.negative_parent_bound",
+    "SignedRiesz.product_bound",
+    "SignedRiesz.opposite_residue_size",
+    "SignedRiesz.odd_corrected_ratio"
+  ],
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "SignedRiesz.olean",
+        "SignedRiesz.lean"
+      ],
+      "returncode": 0,
+      "stdout": "'SignedRiesz.negative_parent_bound' depends on axioms: [propext, Quot.sound]\n'SignedRiesz.product_bound' depends on axioms: [propext, Quot.sound]\n'SignedRiesz.opposite_residue_size' depends on axioms: [propext, Quot.sound]\n'SignedRiesz.odd_corrected_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "returncode": 0,
+      "stdout": "SignedRiesz.negative_parent_bound (u v d : Nat) (hv : 0 < v) (h : 3 * u = 2 ^ (d + 1) * v + 1) : u \u2264 2 ^ d * v\n'SignedRiesz.negative_parent_bound' depends on axioms: [propext, Quot.sound]\nSignedRiesz.product_bound (a k : Nat \u2192 Nat) (h : \u2200 (i : Nat), a (i + 1) \u2264 k i * a i) (n : Nat) :\n  a n \u2264 (List.ofFn fun i => k \u2191i).prod * a 0\n'SignedRiesz.product_bound' depends on axioms: [propext, Quot.sound]\nSignedRiesz.opposite_residue_size (n m d : Nat) (hn : 0 < n) (hd : d \u2223 n + m) (hm : 2 * m \u2264 d) : d \u2264 2 * n\n'SignedRiesz.opposite_residue_size' depends on axioms: [propext, Quot.sound]\nSignedRiesz.odd_corrected_ratio (x y : Nat) (h : 2 * y = 3 * x + 1) : 2 * y - 1 = 3 * x \u2227 2 * y = 3 * x + 1\n'SignedRiesz.odd_corrected_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "agent_reference_byte_match": true,
+  "cumulative_selected_local_roots": 75
+}

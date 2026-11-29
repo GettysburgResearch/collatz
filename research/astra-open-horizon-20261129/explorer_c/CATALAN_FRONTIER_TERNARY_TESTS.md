@@ -137,7 +137,7 @@ stationary Syracuse law. The known \(\rho\in L^p(m_3)\) for
 the probability of \(A_m(a)\) by \(C'_a e^{-c'_a m}\) for
 \(d=m+\lfloor am\rfloor\). This calculation takes place under the iid
 tape, before transporting the bounded bad-event test. [Weaver 9,
-Theorem 16 and prior density results](https://rstation.ai/problems/collatz/papers/9)
+Theorem 8 in §7, crediting El Jaouhari for the sharp integrability threshold; see also the stronger tail estimates in Theorem 16](https://rstation.ai/problems/collatz/papers/9)
 
 Take \(L=\log H\), \(\kappa=1.001\) and last exits \(t(H)\) as in
 PR 222's proof. Use the combined block

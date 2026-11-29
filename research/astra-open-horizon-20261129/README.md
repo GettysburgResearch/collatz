@@ -106,6 +106,12 @@ The [product clock criterion](explorer_b/PRODUCT_CLOCK_SYNCHRONIZATION.md) now h
 
 [Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_11_REVIEW.md) · [Fresh arithmetic replay](../../reports/astra-open-horizon-20261129/CHECKPOINT_11_COORDINATOR_REPLAY.json). The cumulative selected finite/algebraic Lean count is **71**. Work continues on the ordinary arithmetic step required for a complete exclusion.
 
+## Checkpoint 12
+
+[Ordinary analytic boundaries and ternary Riesz measures](explorer_c/ORDINARY_HARDY_AND_TERNARY_RIESZ.md) gives the logarithmic generating series of a hypothetical escaping component a VMOA remainder, while preserving the distinction between fixed moments and a moving rare ensemble. The moving ensemble has a strict ternary bias already at polynomially bounded physical heights. An actual negative integer basin supplies an interval of positive absolutely continuous left eigenmeasures, including the invariant eigenvalue. Their densities have exact weak integrability endpoints, finite values at every positive integer, and a summable positive diagonal. This still does not provide the right supersolution required for ordinary escape exclusion.
+
+[Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_12_REVIEW.md) · [Four freshly compiled finite roots](../../reports/astra-open-horizon-20261129/CHECKPOINT_12_COORDINATOR_REPLAY.json). The cumulative selected finite/algebraic Lean count is **75**. The analytic assertions remain written mathematics with explicit source inputs; no all-orbit conclusion follows.
+
 ## Research standard
 
 A [statement-level intake of two outside complete-proof claims](../../reports/astra-open-horizon-20261129/EXTERNAL_CLAIM_TRIAGE.md) records why their archived Lean declarations do not supply unconditional universal convergence. Neither external package was rebuilt here. The conclusion follows from their explicit theorem statements and assumptions, without disputing a report that a file compiles.
