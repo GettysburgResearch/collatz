@@ -1,0 +1,48 @@
+{
+  "fresh_directory": "/tmp/collatz_checkpoint15_ab__jdu_733",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "initial_attempt_note": "An absolute-path compile from the repository directory exited 1; rerun below from the fresh module directory. No failed output is represented as a successful check.",
+  "roots": [
+    {
+      "source": "research/astra-open-horizon-20261129/explorer_a/SurvivalSpectrum.lean",
+      "sha256": "92943e107df6e353d991d5b322d67ef461fc66cd9dda2a68defc7d7920a3dc98",
+      "root_names": [
+        "OpenHorizon.SurvivalSpectrum.powerUnitUnique",
+        "OpenHorizon.SurvivalSpectrum.triplePowerTimesOdd",
+        "OpenHorizon.SurvivalSpectrum.twoThreeCoordinatesUnique",
+        "OpenHorizon.SurvivalSpectrum.childGapCleared",
+        "OpenHorizon.SurvivalSpectrum.germLabelUnique"
+      ],
+      "compile_stdout": "'OpenHorizon.SurvivalSpectrum.powerUnitUnique' depends on axioms: [propext]\n'OpenHorizon.SurvivalSpectrum.triplePowerTimesOdd' depends on axioms: [propext]\n'OpenHorizon.SurvivalSpectrum.twoThreeCoordinatesUnique' depends on axioms: [propext]\n'OpenHorizon.SurvivalSpectrum.childGapCleared' depends on axioms: [propext, Quot.sound]\n'OpenHorizon.SurvivalSpectrum.germLabelUnique' depends on axioms: [propext, Quot.sound]\n",
+      "compile_stderr": "",
+      "import_stdout": "OpenHorizon.SurvivalSpectrum.powerUnitUnique (p : Nat) (hp : 0 < p) (i k x y : Nat) (hx : x % p \u2260 0) (hy : y % p \u2260 0)\n  (h : p ^ i * x = p ^ k * y) : i = k \u2227 x = y\n'OpenHorizon.SurvivalSpectrum.powerUnitUnique' depends on axioms: [propext]\nOpenHorizon.SurvivalSpectrum.triplePowerTimesOdd (k x : Nat) (hx : x % 2 = 1) : 3 ^ k * x % 2 = 1\n'OpenHorizon.SurvivalSpectrum.triplePowerTimesOdd' depends on axioms: [propext]\nOpenHorizon.SurvivalSpectrum.twoThreeCoordinatesUnique (i k a b x y : Nat) (hx2 : x % 2 = 1) (hy2 : y % 2 = 1)\n  (hx3 : x % 3 \u2260 0) (hy3 : y % 3 \u2260 0) (h : 2 ^ i * (3 ^ a * x) = 2 ^ k * (3 ^ b * y)) : i = k \u2227 a = b \u2227 x = y\n'OpenHorizon.SurvivalSpectrum.twoThreeCoordinatesUnique' depends on axioms: [propext]\nOpenHorizon.SurvivalSpectrum.childGapCleared (x y e : Nat) (h : 3 * x + 1 = 2 ^ e * y) : 2 ^ e * y - 3 * x = 1\n'OpenHorizon.SurvivalSpectrum.childGapCleared' depends on axioms: [propext, Quot.sound]\nOpenHorizon.SurvivalSpectrum.germLabelUnique (e d y z : Nat) (hy : y % 2 = 1) (hz : z % 2 = 1)\n  (h : 2 ^ e * y = 2 ^ d * z) : y = z\n'OpenHorizon.SurvivalSpectrum.germLabelUnique' depends on axioms: [propext, Quot.sound]\n",
+      "import_stderr": ""
+    },
+    {
+      "source": "research/astra-open-horizon-20261129/explorer_b/PrimeClusterClock.lean",
+      "sha256": "0341e665dc135a95c649f513af6b1baefbe6eb78ba7c9d3dbe05762e7c90279e",
+      "root_names": [
+        "CollatzHorizon.PrimeClusterClock.twoOddNumerator",
+        "CollatzHorizon.PrimeClusterClock.countedExtension",
+        "CollatzHorizon.PrimeClusterClock.countedFirstLanding"
+      ],
+      "compile_stdout": "'CollatzHorizon.PrimeClusterClock.twoOddNumerator' depends on axioms: [propext, Quot.sound]\n'CollatzHorizon.PrimeClusterClock.countedExtension' does not depend on any axioms\n'CollatzHorizon.PrimeClusterClock.countedFirstLanding' depends on axioms: [propext, Quot.sound]\n",
+      "compile_stderr": "",
+      "import_stdout": "CollatzHorizon.PrimeClusterClock.twoOddNumerator (x u y a b : Nat) (hx : 3 * x + 1 = a * u) (hu : 3 * u + 1 = b * y) :\n  9 * x + a + 3 = a * b * y\n'CollatzHorizon.PrimeClusterClock.twoOddNumerator' depends on axioms: [propext, Quot.sound]\nCollatzHorizon.PrimeClusterClock.countedExtension {\u03b1 : Type} (step : \u03b1 \u2192 \u03b1) (grade : \u03b1 \u2192 Nat) (s j : Nat) (x y : \u03b1)\n  (hs : CollatzHorizon.PrimeClusterClock.run step grade s x = CollatzHorizon.PrimeClusterClock.run step grade s y) :\n  CollatzHorizon.PrimeClusterClock.run step grade (s + j) x = CollatzHorizon.PrimeClusterClock.run step grade (s + j) y\n'CollatzHorizon.PrimeClusterClock.countedExtension' does not depend on any axioms\nCollatzHorizon.PrimeClusterClock.countedFirstLanding {\u03b1 : Type} (step : \u03b1 \u2192 \u03b1) (grade : \u03b1 \u2192 Nat) (stop : \u03b1 \u2192 Prop)\n  (s t : Nat) (hsle : s \u2264 t) (x y : \u03b1)\n  (hs : CollatzHorizon.PrimeClusterClock.run step grade s x = CollatzHorizon.PrimeClusterClock.run step grade s y)\n  (hy : \u2200 (j : Nat), j < s \u2192 \u00acstop (CollatzHorizon.PrimeClusterClock.run step grade j y).fst)\n  (hx : \u2200 (j : Nat), j < t \u2192 \u00acstop (CollatzHorizon.PrimeClusterClock.run step grade j x).fst)\n  (ht : stop (CollatzHorizon.PrimeClusterClock.run step grade t x).fst) :\n  CollatzHorizon.PrimeClusterClock.run step grade t y = CollatzHorizon.PrimeClusterClock.run step grade t x \u2227\n    stop (CollatzHorizon.PrimeClusterClock.run step grade t y).fst \u2227\n      \u2200 (j : Nat), j < t \u2192 \u00acstop (CollatzHorizon.PrimeClusterClock.run step grade j y).fst\n'CollatzHorizon.PrimeClusterClock.countedFirstLanding' depends on axioms: [propext, Quot.sound]\n",
+      "import_stderr": ""
+    }
+  ],
+  "python": {
+    "source": "research/astra-open-horizon-20261129/explorer_b/check_prime_grandparents.py",
+    "sha256": "90969da47dcc75de52f839a83e8bfe26b6d620837e053d124cf389b5a65a7009",
+    "stdout": "two-step ordinary inverse rows and raw clocks: 1452\ncompatible binary progression lifts and prime-unit densities: 244560\nfinite prime pairs, consecutive pairs, visiting seven, missing seven: (65, 12, 3, 9)\n",
+    "stderr": ""
+  },
+  "selected_roots_this_checkpoint": 8,
+  "cumulative_selected_roots": 88,
+  "agent_log_comparisons": {
+    "a_compile_stdout_byte_equal": true,
+    "b_compile_stdout_present_verbatim": true,
+    "b_python_stdout_present_verbatim": true
+  }
+}

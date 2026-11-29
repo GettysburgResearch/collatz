@@ -1,0 +1,5 @@
+'OpenHorizon.SurvivalSpectrum.powerUnitUnique' depends on axioms: [propext]
+'OpenHorizon.SurvivalSpectrum.triplePowerTimesOdd' depends on axioms: [propext]
+'OpenHorizon.SurvivalSpectrum.twoThreeCoordinatesUnique' depends on axioms: [propext]
+'OpenHorizon.SurvivalSpectrum.childGapCleared' depends on axioms: [propext, Quot.sound]
+'OpenHorizon.SurvivalSpectrum.germLabelUnique' depends on axioms: [propext, Quot.sound]

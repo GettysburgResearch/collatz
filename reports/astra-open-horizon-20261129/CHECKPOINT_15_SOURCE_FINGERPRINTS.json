@@ -1,0 +1,55 @@
+{
+  "checkpoint": 15,
+  "scope": "Identity of the reviewed source bytes, not mathematical verification",
+  "entries": [
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/BOUNDED_PRIME_GRANDPARENTS.md",
+      "reviewed_agent_commit_local": "f3cfb8e484d65b094efb9939f16c4fb6c1bff660",
+      "git_blob": "06397de7e5e60dde962df4633378edf12ced2801",
+      "sha256": "27c048d2da60e53b158259aa118260666ffe7ba4ada5a6084a883c34a15dab63",
+      "comparison": "Exact byte match at the review pin."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/PrimeClusterClock.lean",
+      "reviewed_agent_commit_local": "f3cfb8e484d65b094efb9939f16c4fb6c1bff660",
+      "git_blob": "d6b8ce7a04ecd2d238887e2123da73d7d4d5e7ec",
+      "sha256": "0341e665dc135a95c649f513af6b1baefbe6eb78ba7c9d3dbe05762e7c90279e",
+      "comparison": "Exact byte match at the review pin."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/check_prime_grandparents.py",
+      "reviewed_agent_commit_local": "f3cfb8e484d65b094efb9939f16c4fb6c1bff660",
+      "git_blob": "2c3db98e268b85b74212261fd1c6dc6f5a41ef6d",
+      "sha256": "90969da47dcc75de52f839a83e8bfe26b6d620837e053d124cf389b5a65a7009",
+      "comparison": "Exact byte match at the review pin."
+    },
+    {
+      "path": "reports/astra-open-horizon-20261129/explorer_b/prime-cluster-replay.txt",
+      "reviewed_agent_commit_local": "f3cfb8e484d65b094efb9939f16c4fb6c1bff660",
+      "git_blob": "c356ae8a73acd4618e8c7ca83f510984f5e35af1",
+      "sha256": "2a9d57a969986c478dae00d48df5187a0edc8303bbc515c82f4943fa612a00ca",
+      "comparison": "Exact byte match at the review pin."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_a/ORDINARY_SURVIVAL_SPECTRUM.md",
+      "reviewed_agent_commit_local": "9a63636064b5ff49439aa9b40ed29cd6d78516eb",
+      "git_blob": "899229b9c9959606aa797a0d9840378b8ad11999",
+      "sha256": "fa380837332cedc907693a892a7882d3e703eed0b5287b4b9cf8ba99b5717824",
+      "comparison": "Exact byte match at the review pin."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_a/SurvivalSpectrum.lean",
+      "reviewed_agent_commit_local": "9a63636064b5ff49439aa9b40ed29cd6d78516eb",
+      "git_blob": "a67c3bed749a636f19f8f6b03f251d52941f3793",
+      "sha256": "92943e107df6e353d991d5b322d67ef461fc66cd9dda2a68defc7d7920a3dc98",
+      "comparison": "Exact byte match at the review pin."
+    },
+    {
+      "path": "reports/astra-open-horizon-20261129/explorer_a/survival-spectrum-lean.txt",
+      "reviewed_agent_commit_local": "9a63636064b5ff49439aa9b40ed29cd6d78516eb",
+      "git_blob": "b9ec03f216973ab618b3ede04c50249415a7f885",
+      "sha256": "b3ebf864cc5c9d62ba723a86115b2202aaa48c93deb42e9f1ba470d931c229d4",
+      "comparison": "Exact byte match at the review pin."
+    }
+  ]
+}
