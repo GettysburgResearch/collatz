@@ -98,6 +98,14 @@ The [product clock criterion](explorer_b/PRODUCT_CLOCK_SYNCHRONIZATION.md) now h
 
 [Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_10_REVIEW.md) · [Five freshly compiled finite roots](../../reports/astra-open-horizon-20261129/CHECKPOINT_10_COORDINATOR_REPLAY.json) · [Outside fixed-barrier and leakage inputs](../../reports/astra-open-horizon-20261129/OUTSIDE_FIXED_BARRIER_AND_LEAKAGE.md). The cumulative selected local finite/algebraic Lean count is **64**. External formalization reports and local compilation remain distinct. The search continues toward an actual ordinary-orbit closure.
 
+## Checkpoint 11
+
+[Prime parity transfer](explorer_b/PRIME_PARITY_TRANSFER.md) proves cancellation against primitive dyadic multiplicative characters for parity tests with polynomially many continuation functions. It transfers every fixed vector of block counts on an actual prime octave to the fair odd-source law through any fixed horizon below two thirds of the binary source length. A relative first-descent law reaches 0.6060116 of that length. The proof also gives a Brownian prefix limit and arbitrary separate factor-mark independence on ordinary fixed octaves. These are finite-time results using classical prime-distribution inputs; no complete fate label is substituted for the finite tests.
+
+[Nonperiodic density and siblings](explorer_a/NONPERIODIC_DENSITY_AND_SIBLINGS.md) constructs a full tame mixed component with exact linear real-height and precursor densities, positive mass along its escaping spine, increasing normalized physical-depth excess, and summable relative sibling gains. The signed fixed-point contribution of every nonidentity affine partner is killed by the next isolated defect. This rules out a proposed leakage principle at the level of the completed-coordinate model, while preserving the need for one ordinary integer to supply all coordinates.
+
+[Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_11_REVIEW.md) · [Fresh arithmetic replay](../../reports/astra-open-horizon-20261129/CHECKPOINT_11_COORDINATOR_REPLAY.json). The cumulative selected finite/algebraic Lean count is **71**. Work continues on the ordinary arithmetic step required for a complete exclusion.
+
 ## Research standard
 
 A [statement-level intake of two outside complete-proof claims](../../reports/astra-open-horizon-20261129/EXTERNAL_CLAIM_TRIAGE.md) records why their archived Lean declarations do not supply unconditional universal convergence. Neither external package was rebuilt here. The conclusion follows from their explicit theorem statements and assumptions, without disputing a report that a file compiles.

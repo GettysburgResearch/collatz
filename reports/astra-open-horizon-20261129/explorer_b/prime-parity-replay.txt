@@ -1,0 +1,6 @@
+dyadic levels 2..14, exact affine/character lifts: 16382
+fair odd-source first-descent survivors for t=2..14: [1, 2, 3, 4, 8, 13, 19, 38, 64, 128, 226, 367, 734]
+illustrative prime octave (524288,1048576], t=12, primes=38635, two-block TV=924838/158248960
+'CollatzHorizon.PrimeParitySplit.affineLift' depends on axioms: [propext, Quot.sound]
+'CollatzHorizon.PrimeParitySplit.unitLinearization' depends on axioms: [propext, Quot.sound]
+'CollatzHorizon.PrimeParitySplit.integerDescent' depends on axioms: [propext, Quot.sound]
