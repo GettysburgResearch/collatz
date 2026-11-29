@@ -1,0 +1,69 @@
+{
+  "scope": "Finite critical-record exhaustive edit exclusion, two reflected/radial arithmetic checks, and two binary-mass Lean identities only; no infinite analytic theorem formalized.",
+  "started_utc": "2026-11-29T23:33:14.276380+00:00",
+  "results": [
+    {
+      "source": "research/astra-unbounded-20261130/explorer_a/check_critical_cover.py",
+      "sha256": "338f347eb6bf719488c7983b8376137c24f1a715d173e8beaa5004c9b8408d7e",
+      "argv": [
+        "python",
+        "-B",
+        "research/astra-unbounded-20261130/explorer_a/check_critical_cover.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"word\": \"111010110110101101011101011011010110110110101101011101011011010110101101101011101011010110110110110101101101101010111111\",\n  \"source\": 356384462244515537459985777050470471,\n  \"N\": 120,\n  \"grade\": 78,\n  \"record\": 4403288588302139692167273748046042168,\n  \"first_hit_1\": 727,\n  \"excluded_budget\": 12,\n  \"largest_candidate_source\": 43012,\n  \"target_one_words_checked\": 512962,\n  \"minimum_in_candidate_box\": 28\n}\n",
+      "stderr": ""
+    },
+    {
+      "source": "research/astra-unbounded-20261130/explorer_c/check_reflected_returns.py",
+      "sha256": "0f4d59a84951b77fc9ce378a1299567077c7143f31a0b3ff597197b2806024fb",
+      "argv": [
+        "python",
+        "-B",
+        "research/astra-unbounded-20261130/explorer_c/check_reflected_returns.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"signed_start\": -97,\n  \"signed_even_count\": 13,\n  \"signed_endpoint\": -230,\n  \"raw_grades\": [\n    1,\n    2,\n    3,\n    4,\n    5,\n    5,\n    6,\n    7,\n    7,\n    7,\n    8,\n    9,\n    9\n  ],\n  \"parameter_classes\": 81,\n  \"full_inverse_nodes\": 20979,\n  \"equal_to_source_at_deadline\": 81,\n  \"positive_progression\": \"8192*c-97, c>=2\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "source": "research/astra-unbounded-20261130/explorer_c/check_positive_shells.py",
+      "sha256": "869b62045fd5077eaad38e8d33d76f46126fbc235127a58224f016fdf0ba0de1",
+      "argv": [
+        "python",
+        "-B",
+        "research/astra-unbounded-20261130/explorer_c/check_positive_shells.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"physical_start\": 1749,\n  \"physical_forward_depth\": 12,\n  \"physical_inverse_depth\": 17,\n  \"all_sampled_distinct_gates\": 2313,\n  \"selected_gates\": 30,\n  \"radii\": [\n    0,\n    1,\n    2,\n    3,\n    4\n  ],\n  \"dyadic_exponent_range\": [\n    -6,\n    17\n  ],\n  \"unit_word_rows\": 1890,\n  \"no_unit_vs_one_unit_rows\": [\n    630,\n    1260\n  ],\n  \"conditional_weight_at_p_2_per_eligible_gate_and_length\": \"9/8\",\n  \"eligible_raw_tower_and_incoming_odd_flux_by_trit\": {\n    \"0\": [\n      \"2\",\n      \"0\"\n    ],\n    \"1\": [\n      \"4/3\",\n      \"1\"\n    ],\n    \"2\": [\n      \"2/3\",\n      \"2\"\n    ]\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "source": "research/astra-unbounded-20261130/explorer_b/FactorFateIdentity.lean",
+      "sha256": "3d991efeba504491554bd4eb5c0d27efa032e9d6a88ba04c7d8b3b74b32f1e1c",
+      "runs": [
+        {
+          "argv": [
+            "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+            "-o",
+            "FactorFateIdentity.olean",
+            "FactorFateIdentity.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "'NearEqualFactors.mismatchIndicator' does not depend on any axioms\n'NearEqualFactors.mismatchMass' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+            "Check.lean"
+          ],
+          "exit_code": 0,
+          "stdout": "NearEqualFactors.mismatchIndicator (x y z : Int) (hx : x = 0 \u2228 x = 1) (hy : y = 0 \u2228 y = 1) (hz : z = 0 \u2228 z = 1) :\n  (if x = y \u2227 x \u2260 z then 1 else 0) = x * y + z - x * z - y * z\n'NearEqualFactors.mismatchIndicator' does not depend on any axioms\nNearEqualFactors.mismatchMass (n001 n011 n101 n110 n111 d b : Int) (hZ : n001 + n011 + n101 + n111 = d * b)\n  (hXY : n110 + n111 = b * b) (hXZ : n101 + n111 = b * b) (hYZ : n011 + n111 = b * b) : n001 + n110 = b * (d - b)\n'NearEqualFactors.mismatchMass' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "finished_utc": "2026-11-29T23:33:21.513148+00:00"
+}

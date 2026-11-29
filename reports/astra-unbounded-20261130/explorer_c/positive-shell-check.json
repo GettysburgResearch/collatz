@@ -1,0 +1,38 @@
+{
+  "physical_start": 1749,
+  "physical_forward_depth": 12,
+  "physical_inverse_depth": 17,
+  "all_sampled_distinct_gates": 2313,
+  "selected_gates": 30,
+  "radii": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "dyadic_exponent_range": [
+    -6,
+    17
+  ],
+  "unit_word_rows": 1890,
+  "no_unit_vs_one_unit_rows": [
+    630,
+    1260
+  ],
+  "conditional_weight_at_p_2_per_eligible_gate_and_length": "9/8",
+  "eligible_raw_tower_and_incoming_odd_flux_by_trit": {
+    "0": [
+      "2",
+      "0"
+    ],
+    "1": [
+      "4/3",
+      "1"
+    ],
+    "2": [
+      "2/3",
+      "2"
+    ]
+  }
+}
