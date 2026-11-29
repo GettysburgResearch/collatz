@@ -38,7 +38,7 @@ A separate [full-conductor concentration attempt](CONDITIONAL_RESIDUE_ATTEMPT.md
 
 [Quantitative cube uniformity](explorer_b/DYADIC_GOWERS_BOUNDS.md) gives an explicit vanishing rate at every fixed Gowers order in both ordinary and logarithmic height. [Exact prime-band erasure](explorer_b/ERASING_PRIME_FACTORS.md) treats the entire large cofactor and the entire selected prime-power part as separate observers, including the actual component-identity law. It forces a positive mismatch frequency under a counterexample; a contrary upper bound is still missing.
 
-[Positive cycle trace](explorer_c/FINITE_TRACE_ON_POSITIVE_CYCLES.md) gives a uniform linear lower bound at every hypothetical positive cycle phase. [Physical tripling windows](explorer_c/PHYSICAL_TRACE_ON_TRIPLING_WINDOWS.md) give complementary averaged upper bounds at genuine integer heights, uniformly over the conductor, every dyadic rescaling, every individual orbit, and the full periodic union.
+[Positive cycle trace](explorer_c/FINITE_TRACE_ON_POSITIVE_CYCLES.md) independently replays a weaker version of the finite and limiting cycle floors already proved in PR222, with a newly executed finite Lean check. The prior stronger result is now explicitly credited. [Physical tripling windows](explorer_c/PHYSICAL_TRACE_ON_TRIPLING_WINDOWS.md) give complementary averaged upper bounds at genuine integer heights, uniformly over the conductor, every dyadic rescaling, every individual orbit, and the full periodic union.
 
 [Complete mixed-coordinate components](explorer_a/MIXED_ADIC_COMPONENTS.md) satisfy all incoming-edge equations, proper positive height counting, finite power masses and even the exact additive one at arbitrarily large least real height. Their finite tests lift to positive integers, but no single integer supplies all three coordinates. This isolates an integrality requirement that average contraction and real-height positivity do not resolve. [The critical trit identity](explorer_a/SECONDARY_TRIT_MASS.md) is credited to the earlier Weaver and Meinardus sources.
 
@@ -73,6 +73,8 @@ A separate [full-conductor concentration attempt](CONDITIONAL_RESIDUE_ATTEMPT.md
 [Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_07_REVIEW.md) · [Fresh finite replay and eight locally compiled roots](../../reports/astra-open-horizon-20261129/CHECKPOINT_07_COORDINATOR_REPLAY.json). The cumulative local finite/algebraic Lean count is **49**. The analytic results retain their named written dependencies, and the nine-hour closing search remains active.
 
 ## Research standard
+
+A [statement-level intake of two outside complete-proof claims](../../reports/astra-open-horizon-20261129/EXTERNAL_CLAIM_TRIAGE.md) records why their archived Lean declarations do not supply unconditional universal convergence. Neither external package was rebuilt here. The conclusion follows from their explicit theorem statements and assumptions, without disputing a report that a file compiles.
 
 Unless a note declares otherwise, the shortcut map is
 \[

@@ -48,6 +48,8 @@ The mismatch limit is \(1-\sum_C\mu(C)^2\). Under a counterexample, nearly every
 
 ## A lower bound at positive cycle phases and upper bounds in actual windows
 
+**Attribution correction, 29 November 2026, 12:18 UTC.** The initial review missed the explicit finite and limiting cycle bounds in pinned PR222. Its [finite atom floor](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/FINITE_ATOM_FLOOR.md) proves the stronger constant \(5\alpha/21\), the finite ramp using the cycle maximum, and a finite maximum detecting both escape and additional cycles. Its [stationary-mass note](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/STATIONARY_MASS_AND_MAXIMUM_GAIN.md) explicitly states the limiting bound at every cyclic phase. I have now read both primary repository files. The argument below is an independent, weaker arithmetic replay, not a new cyclic trace floor. The fresh finite Lean execution remains as recorded; execution and novelty are separate.
+
 [The cycle trace note](../../research/astra-open-horizon-20261129/explorer_c/FINITE_TRACE_ON_POSITIVE_CYCLES.md) supplies a uniform linear lower bound at every phase of an ordinary positive odd cycle. At each point of a backward path, choose a different unit incoming edge with exponent at most six. These first-departure families are disjoint. Apply the uniform unit atom floor to their remaining depth. For \(A_j=3^j2^{-D_j}\) and
 \[
 W_j=A_jx_j/a=\prod_{i=1}^j\frac{3x_i}{3x_i+1},
@@ -58,7 +60,7 @@ the exact identity \(W_{j-1}-W_j=A_j/(3a)\) sums the contributions. This gives
 \]
 Unwrapping a cycle makes \(W_k\to0\), so the limiting lower bound is uniform in period, minimum, and cycle multiplier. The finite path balance was freshly compiled in Lean. The all-residue atom floor and limiting argument are written inputs and deductions.
 
-The sibling-sum method is credited to the earlier record-pole proof; this checkpoint specializes it to cycles and derives its global consequence. A sublinear normalized trace along all large positive units is equivalent, under the cited escape characterization, to convergence into a finite family of cycles. It would not identify that family with the standard cycle.
+Both the sibling-sum method and its finite and limiting cyclic specialization are prior. The replay also states a global corollary: a sublinear normalized trace along all large positive units is equivalent, under the cited escape characterization, to convergence into a finite family of cycles. It would not identify that family with the standard cycle.
 
 [The physical tripling-window upper](../../research/astra-open-horizon-20261129/explorer_c/PHYSICAL_TRACE_ON_TRIPLING_WINDOWS.md) works at literal integer heights \(A3^j+b\), including every point of a window. Counted whole-window fusion at a raw date \(t\asymp\log_2K\), and the order of three modulo powers of two, leave few bad exponent indices. On each remaining run all window sites share one endpoint. A nonrepeating trajectory is injective at a fixed forward date; for an eventually periodic trajectory only its final \(t\) transients must be removed. The union of all periodic states is also injective at that date. This proves the occupation bound uniformly for every single orbit and for the entire periodic union.
 
