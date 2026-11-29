@@ -1,0 +1,1 @@
+78 positive relation rows, 112892 numerators, 335 exact gcd atom inversions

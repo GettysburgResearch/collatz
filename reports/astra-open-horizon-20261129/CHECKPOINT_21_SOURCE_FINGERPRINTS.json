@@ -1,0 +1,77 @@
+{
+  "scope": "Exact reviewed scientific source snapshot; excludes the coordinator review and checkout receipt",
+  "files": [
+    {
+      "path": "reports/astra-open-horizon-20261129/explorer_a/GROWING_DIVISOR_CROSS_REVIEW.md",
+      "sha256": "964ee4b54df1b32d6d5ea4252002b22a5ea9f3e46442beadd386b65abd3b5db7"
+    },
+    {
+      "path": "reports/astra-open-horizon-20261129/explorer_b/complete-gcd-law.txt",
+      "sha256": "d29a4c17be8a53c3db1ac4f3a51d6007d5cd2a27f73169e022b527f38046ef21"
+    },
+    {
+      "path": "reports/astra-open-horizon-20261129/explorer_b/entropy-conductors.txt",
+      "sha256": "630c584e8e9b115fb36f98028e0106f7a13af1d6fc584faf33d7b795c0858048"
+    },
+    {
+      "path": "reports/astra-open-horizon-20261129/explorer_b/growing-divisor-mixing.txt",
+      "sha256": "9fc288620940d4681f0a66c9d391824c217dcdf502e5f61de25040aa132e4af6"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_a/BINARY_SUPPORT_OF_CRITICAL_THERMAL_LAWS.md",
+      "sha256": "65ce68208bf83a4e664496325b03690d60211bcdd6499e78380851b2d96370d8"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_a/EXTREMAL_DYADIC_FUSION_CONE.md",
+      "sha256": "0dce425ecbc33201a1402e54c43c92588d3f1a73164df21e647afe6abc2bf938"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_a/MERSENNE_BREAKS_AND_CENTERED_MASS.md",
+      "sha256": "d22f26f625188d4c13105f9f3fcd06045c288f4878722543d682184589e37dc5"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/COMPLETE_RELATION_GCD_LAW.md",
+      "sha256": "21d91c37b03175ef4bdc4c848a747a33b40d83d62eab59a4d62a5da24c39afac"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/ENTROPY_SCALE_PRIME_CONDUCTORS.md",
+      "sha256": "6ed31f1a4e9c02f0a1f44c8910e1100fcf46c038ec4095a85c6253fcf778cbd8"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/FourierCarryPath.lean",
+      "sha256": "dba43ce553fc6058d473a4746fa7ae8dfcd49121b87bd7a9661f72054432b3fa"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/GROWING_DIVISOR_MIXING.md",
+      "sha256": "5ea4897fe7847760b796e4ae72f71cc7b2eca73f8f7d61a7c9103c675d583ff1"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/NumeratorEntropy.lean",
+      "sha256": "36537d1f62af26e3b2046eeb9bc47a3b084c01bee0f720f047b9b9175e51ab00"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/check_complete_gcd.py",
+      "sha256": "c11399da5eca8dffcc55393d81be46f7c5cd47c06f88dccc6f9150eab58e7c97"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/check_entropy_conductors.py",
+      "sha256": "ae5b08ca807031fce31c0819be0b6397b0f2d22cad8463ce13a8c10622ac17f5"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/check_growing_divisor_mixing.py",
+      "sha256": "9626a4001c84a72eb5d6b2f5fae5b11328813f7bd40998bce7d1515df06711b7"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/BINARY_PERIODIC_THERMAL_FIBERS.md",
+      "sha256": "ffadc1a4e62a93f78550621bd15f9cbfc8cf7db413be243ab3eed1b4dfb7f7af"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/STAIRCASE_PARITY_AND_TSCHAKALOFF.md",
+      "sha256": "4891601f45b854255e8559e9befbd26055b6572913b67faa93918017ff5c87f9"
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/THERMAL_PRESSURE_AND_SPINE_SPEED.md",
+      "sha256": "0686713fcb5f3cefc617dac16db730d198978c7d00822c6b551c71181159285e"
+    }
+  ]
+}

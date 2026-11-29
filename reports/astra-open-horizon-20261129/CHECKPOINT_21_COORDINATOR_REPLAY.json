@@ -1,0 +1,33 @@
+{
+  "new_selected_roots": 4,
+  "cumulative_selected_roots": 120,
+  "replays": [
+    {
+      "source": "research/astra-open-horizon-20261129/explorer_b/FourierCarryPath.lean",
+      "sha256": "dba43ce553fc6058d473a4746fa7ae8dfcd49121b87bd7a9661f72054432b3fa",
+      "compiler": "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+      "compile_stdout": "'CollatzHorizon.FourierCarryPath.sameCarries' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.FourierCarryPath.smallEndsNoCarry' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "compile_stderr": "",
+      "import_stdout": "CollatzHorizon.FourierCarryPath.sameCarries (w : List (Nat \u00d7 Int)) (d x y X Y : Int) :\n  CollatzHorizon.FourierCarryPath.Trace d x w X \u2192\n    CollatzHorizon.FourierCarryPath.Trace d y w Y \u2192\n      4 ^ w.length * (x - y) = 3 ^ CollatzHorizon.FourierCarryPath.total w * (X - Y)\n'CollatzHorizon.FourierCarryPath.sameCarries' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzHorizon.FourierCarryPath.smallEndsNoCarry (d x y t : Int) (k : Nat) (hk : k \u2264 2) (hd : 0 < d)\n  (hx : -d < 16 * x \u2227 16 * x < d) (hy : -d < 16 * y \u2227 16 * y < d) (edge : 4 * x = 3 ^ k * y + d * t) : t = 0\n'CollatzHorizon.FourierCarryPath.smallEndsNoCarry' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "import_stderr": "",
+      "finite_checker": "centered carry signatures unique on 2898 count paths, 279612 frequencies\nn=40 k=24 d=25: exact worst relative error 92353/81099486\nn=72 k=45 d=31: exact worst relative error 390960425/758244972194606176\nn=144 k=90 d=77: exact worst relative error 4252185767871339239/13135646603221947351680746714717881980\n",
+      "new_selected_roots": 2,
+      "cumulative_selected_roots": 118,
+      "scope": "Two finite algebraic facts; not a formal proof of the growing-modulus theorem."
+    },
+    {
+      "source": "research/astra-open-horizon-20261129/explorer_b/NumeratorEntropy.lean",
+      "sha256": "36537d1f62af26e3b2046eeb9bc47a3b084c01bee0f720f047b9b9175e51ab00",
+      "compiler": "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+      "compile_stdout": "'CollatzHorizon.NumeratorEntropy.fixedGradeInjective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.NumeratorEntropy.support' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "compile_stderr": "",
+      "import_stdout": "CollatzHorizon.NumeratorEntropy.fixedGradeInjective (u v : List Bool) :\n  u.length = v.length \u2192\n    CollatzHorizon.NumeratorEntropy.ones u = CollatzHorizon.NumeratorEntropy.ones v \u2192\n      CollatzHorizon.NumeratorEntropy.beta u = CollatzHorizon.NumeratorEntropy.beta v \u2192 u = v\n'CollatzHorizon.NumeratorEntropy.fixedGradeInjective' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzHorizon.NumeratorEntropy.support (w : List Bool) :\n  CollatzHorizon.NumeratorEntropy.beta w + 2 ^ w.length \u2264\n    2 ^ CollatzHorizon.NumeratorEntropy.zeros w * 3 ^ CollatzHorizon.NumeratorEntropy.ones w\n'CollatzHorizon.NumeratorEntropy.support' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "import_stderr": "",
+      "finite_checker": "critical-grade localization and five exact logarithmic margins passed\n",
+      "new_selected_roots": 2,
+      "cumulative_selected_roots": 120,
+      "scope": "Two finite numerator facts and five exact scalar bounds; not formal verification of the infinite large-sieve theorem."
+    }
+  ],
+  "complete_gcd_checker": "78 positive relation rows, 112892 numerators, 335 exact gcd atom inversions; independent coordinator replay passed"
+}

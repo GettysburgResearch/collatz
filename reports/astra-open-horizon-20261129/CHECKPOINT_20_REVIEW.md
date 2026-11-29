@@ -2,6 +2,8 @@
 
 ## Status
 
+**Dated priority clarification, 2026-11-29 UTC.** The one-window Mellin lower bound reviewed in section 4 is a weaker independent elementary calculation. PR223 at 665e998be60f4992765bdfd0094eab3230dbe46e, HIGH_CORRECTED_HEIGHT_MOMENTS.md (5), already implies the strictly stronger lower bound p-1+xi for every p>1, using Wren 67's fixed-barrier estimate with xi>1-h_2(log_3 two). Checkpoint 21 records the direct source review. The binary support theorem and its moving-clock consequence do not follow from that comparison and are unaffected. The exact additive-defect telescope also has prior credit to PR223; later pressure and speed deductions retain that credit.
+
 The coordinator read and independently reconstructed all five new written packets: critical thermal averaging, centered critical ordinary families, binary support of thermal laws, separation at every cyclic shift, and early parity from sparse odd powers. Five finite Lean roots and the two bounded exact checkers passed fresh compilation and separate imports. The cumulative selected local root count is 116. None of the analytic theorems below is claimed to be fully formalized locally.
 
 The new thermal normalization is over the entire hypothetical escaping component at each temperature. This is a genuine change from the selected finite samples constructed earlier. Its conclusions nevertheless leave explicitly identified possibilities of infinite defect and nonperiodic profinite support. The cycle and sparse-power results impose restrictions; they do not force absorption.

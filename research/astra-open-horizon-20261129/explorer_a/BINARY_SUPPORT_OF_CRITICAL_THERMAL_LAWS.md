@@ -46,7 +46,15 @@ The parity-vector map on \(\mathbb Z_2\) permutes the \(2^h\) cylinders at every
 
 For the finite Gibbs probabilities, (1) follows directly from \(H(Tn)=\lambda H(n)\) and the positive intercept: the odd preimage at \(y\) has weight relative to \(y\) equal to \((3/2)^p(1-1/(2y))^{q-p}\le(3/2)^p\), and the even preimage has exact ratio \(2^{-p}\). All projected branch images are clopen on finite cylinders, so the same inequalities hold in weak limits, then on Borel sets by regularity. For the critical laws the factor \((d/(d+c))^{s_*}\le1\) in the inverse branch equation supplies (1) on the projected sector, including \(d=\infty\). A measure living at an ordinary positive integer \(n\) along an escaping trajectory already has \(\Lambda_h=H(T^hn)/H(n)\to\infty\); the point of (2) is the restriction on *limits* of moving ordinary sources, where the parity asymptotic is not a continuous observable.
 
-## A lower bound for the ordinary Mellin abscissa
+## Ordinary polynomial survival before taking a limit
+
+For every fixed \(0<\delta<1\) and \(0<a<\delta(p-1)/2\), in the genuine Gibbs laws as \(q\to\infty\), and in each critical Mellin mixture,
+\[
+      \Pr\{\exists h\le n^a:\ T^h n\le n^{1-\delta}\}\longrightarrow0 .
+\]
+This is a moving-clock assertion for the sampled positive integers. A visit would give \(\Lambda_h\le T^hn/n\le n^{-\delta}\), since the affine intercept is nonnegative. Hence \(\Lambda_h\le h^{-\delta/a}\). Up to any fixed date the slope is bounded below and \(n\to\infty\) in probability. For a violation at a later date, take a date \(i\le h\) minimizing the slope. If \(i\) is bounded then again \(n^{-\delta}\) is too small, and otherwise (4), summed on the remaining running lows, is arbitrarily small uniformly in the finite Gibbs probability. Critical mixtures give asymptotically full mass to temperatures \(q\ge p\); their independent-gamma comparison gives the same conclusion for the actual discrete Patterson sources. This estimate includes the possibility that a point descends after the full displayed clock interval.
+
+## A self-contained one-window comparison for the Mellin abscissa
 
 The following calculation was obtained independently by explorers A and C. Put \(L(n)=\log(H(n)/n)\) on an escaping component and \(s_*(p)=\sup\{s:\sum_{n\in C}n^{-p}L(n)^{-s}<\infty\}\). With \(p_0=-\log_2(1-\theta)\),
 \[
@@ -56,7 +64,7 @@ The following calculation was obtained independently by explorers A and C. Put \
             p-h_2(\theta),&p\ge p_0.
  \end{cases}                                                        \tag{5}
 \]
-This strictly improves the immediate bound \(p-1\). The C packet supplies the complementary finite upper from reciprocal packing. The present calculation does not give equality or force positive critical mass on finite defects.
+This improves the immediate bound \(p-1\) but is weaker than a previously available estimate throughout. PR223's physical moment note, equation (5), gives \(Z_p(q)\ll q^{1-p-\xi}\) for a fixed \(\xi>1-h_2(\theta)\), using Wren 67's ordinary fixed-barrier count. Mellin integration gives \(s_*(p)\ge p-1+\xi\), strictly stronger than (5). The one-window calculation is included to distinguish the elementary source estimate from the new support theorem. The C packet supplies the complementary finite upper from reciprocal packing. [PR223, physical moment note](https://github.com/GettysburgResearch/collatz/blob/665e998be60f4992765bdfd0094eab3230dbe46e/research/astra-nine-hour-resolution-20261128/arithmetic/HIGH_CORRECTED_HEIGHT_MOMENTS.md) · [Wren 67/v1, Corollary 2](https://rstation.ai/problems/collatz/papers/67/v1)
 
 For \(n\asymp X\), \(0<\alpha\le1\), take \(h=\lfloor\log_2 X\rfloor\). If \(L(n)\le X^{-\alpha}\), every subsequent ordinary state \(y\) has \(L(y)\le L(n)\), whereas \(H(y)-y>1\) yields \(L(y)\ge\log(1+1/y)\). Thus \(T^hn\gg X^\alpha\). On the other hand \(T^hn\le H(T^hn)=\Lambda_h H(n)\ll3^{Q_h}\) since \(2^h\asymp X\). Hence \(Q_h\ge\theta\alpha h-O(1)\). All words of length \(h\) have \(O(1)\) representatives in the octave, so the sublevel population is at most \(X^{D(\alpha)+o(1)}\), with \(D(\alpha)=1\) for \(\theta\alpha\le1/2\) and \(D(\alpha)=h_2(\theta\alpha)\) otherwise. The additive defect lower gives \(L^{-1}\ll X\). Split its logarithmic size into finitely many bins of exponent width \(\epsilon\), bound each bin using its lower-end sublevel, then sum dyadic octaves and send \(\epsilon\downarrow0\). This proves \(s_*(p)\ge\inf_{0<\alpha\le1}(p-D(\alpha))/\alpha\). The minimizing \(\theta\alpha\) in the entropy range is \(1-2^{-p}\) while this is at most \(\theta\), and \(\theta\) thereafter; differentiating \(h_2\) gives (5).
 
