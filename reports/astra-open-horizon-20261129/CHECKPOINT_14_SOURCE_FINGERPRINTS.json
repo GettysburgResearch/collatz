@@ -1,0 +1,41 @@
+{
+  "checkpoint": 14,
+  "scope": "Identity of the reviewed source bytes, not mathematical verification",
+  "entries": [
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/NEAR_EQUAL_PRIME_PREDECESSORS.md",
+      "reviewed_agent_commit_local": "17302cdb52c0a8440a25b4f7b9da3d858aa27633",
+      "git_blob": "104819cb228dcf527985f3cd26a19734fe8f4186",
+      "sha256": "bb7b294977ae13d0869ec935f8a191f24b9c726dc12b50dd8068ee4291f1a9be",
+      "comparison": "Exact byte match at the link-corrected review pin."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/ROUGH_TWO_FACTOR_PREDECESSORS.md",
+      "reviewed_agent_commit_local": "17302cdb52c0a8440a25b4f7b9da3d858aa27633",
+      "git_blob": "1accb9b681d8e770a1707e73de25faa34b1e317a",
+      "sha256": "713292bea7c2cdbdf3b96413cb2201b3c9ea3b0c34b3ac2e359cf4f6f7e84aa7",
+      "comparison": "Exact byte match at the link-corrected review pin."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/RoughPredecessor.lean",
+      "reviewed_agent_commit_local": "17302cdb52c0a8440a25b4f7b9da3d858aa27633",
+      "git_blob": "137c4d3f0b8475ff0655711684df05f2236bfa5a",
+      "sha256": "6066ad3601aea50feb2fcd63ea46e12a84b4da023ff7db835c0fee9366b43c4f",
+      "comparison": "Exact byte match at the link-corrected review pin."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/ORDINARY_HARDY_AND_TERNARY_RIESZ.md",
+      "reviewed_agent_commit_local": "17302cdb52c0a8440a25b4f7b9da3d858aa27633",
+      "git_blob": "cf0ca2d0877f3b46c77a8c8e0aa5200b13ec7937",
+      "sha256": "e0da27f2b0cc13a877c3396c6adbe157b07766b0452d81cdd41e70bc1799953b",
+      "comparison": "Exact byte match at the link-corrected review pin."
+    },
+    {
+      "path": "reports/astra-open-horizon-20261129/explorer_c/LARGE_SIEVE_CROSS_REVIEW.md",
+      "reviewed_agent_commit_local": "17302cdb52c0a8440a25b4f7b9da3d858aa27633",
+      "git_blob": "c62c147fd8b9646abf447c2df9d86810ad6098dc",
+      "sha256": "5ec9855ba98c6f45567b86131874848f380f962b5ffb99eea1d2489f8b75e618",
+      "comparison": "Exact byte match at the link-corrected review pin."
+    }
+  ]
+}

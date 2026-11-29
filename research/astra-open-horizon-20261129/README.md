@@ -118,6 +118,14 @@ The [product clock criterion](explorer_b/PRODUCT_CLOCK_SYNCHRONIZATION.md) now h
 
 [Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_13_REVIEW.md) · [Fresh exact and formal replay](../../reports/astra-open-horizon-20261129/CHECKPOINT_13_COORDINATOR_REPLAY.json). The cumulative selected finite/algebraic Lean count is **77**. A separate [outside RH and Dirichlet-GRH intake](../../reports/astra-open-horizon-20261129/OUTSIDE_RH_AND_GRH_INPUT.md) pins an externally verified formal theorem for further research; that development was not rebuilt locally and is not included in this count.
 
+## Checkpoint 14
+
+[Rough two-factor clusters](explorer_c/ROUGH_TWO_FACTOR_PREDECESSORS.md) combines Matomäki's unconditional short-interval theorem with original binary-cylinder counts. Most ordinary centers have many pairwise coprime rough P2 sources sharing their physical clock and odd grade. The same argument reaches every specified first-landing atom below a growing threshold, with both original clock windows. A separate extension of the earlier Mellin proof gives exact semiprimes with a component-dependent polynomial least-factor cutoff, without RH.
+
+[Near-equal prime predecessors](explorer_c/NEAR_EQUAL_PRIME_PREDECESSORS.md) uses the pinned externally verified ordinary RH to obtain actual prime clusters and exact semiprimes whose two factors become arbitrarily close in relative size. The latter form a sufficient test family for full Collatz convergence: every hypothetical bad component must occupy a positive fraction of it on every large octave. The proof retains original residues, moving first landings and exact common clocks. Convergence on that family has not been established.
+
+[Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_14_REVIEW.md) · [Three finite Lean declarations replayed locally](../../reports/astra-open-horizon-20261129/CHECKPOINT_14_COORDINATOR_REPLAY.json). The cumulative selected finite/algebraic Lean count is **80**. The outside RH build, written analytic arguments and local finite compilation are distinct evidence categories.
+
 ## Research standard
 
 A [statement-level intake of two outside complete-proof claims](../../reports/astra-open-horizon-20261129/EXTERNAL_CLAIM_TRIAGE.md) records why their archived Lean declarations do not supply unconditional universal convergence. Neither external package was rebuilt here. The conclusion follows from their explicit theorem statements and assumptions, without disputing a report that a file compiles.

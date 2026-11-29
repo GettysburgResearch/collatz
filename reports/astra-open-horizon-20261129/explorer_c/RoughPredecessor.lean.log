@@ -1,0 +1,3 @@
+'RoughPredecessor.counted_merger_persists' does not depend on any axioms
+'RoughPredecessor.no_large_common_divisor' depends on axioms: [propext, Quot.sound]
+'RoughPredecessor.folded_images_disjoint' depends on axioms: [propext, Quot.sound]
