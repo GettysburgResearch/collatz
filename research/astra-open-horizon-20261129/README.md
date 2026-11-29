@@ -80,6 +80,16 @@ A separate [full-conductor concentration attempt](CONDITIONAL_RESIDUE_ATTEMPT.md
 
 [Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_08_REVIEW.md) · [Fresh finite replay and three locally compiled roots](../../reports/astra-open-horizon-20261129/CHECKPOINT_08_COORDINATOR_REPLAY.json). The cumulative selected finite/algebraic Lean count is **52**. These new analytic and dynamical conclusions have written proofs with explicit inputs; a complete ordinary convergence argument is still missing.
 
+## Checkpoint 9
+
+[Product clock synchronization](explorer_b/PRODUCT_CLOCK_SYNCHRONIZATION.md) proves the joint diffusive clock law on the balanced source boxes, using uniform moving branch twists. It gives two tests using finite ordinary iteration with limiting frequencies \(b^2c/2\) and \(b^2(b+c)/2\), where \(b\) is the standard basin mass and \(c\) the mass of all additional cyclic basins. The first would detect an additional positive cycle through its limiting frequency; no positive frequency has been established.
+
+[Balanced pooled rectangles](explorer_c/BALANCED_RECTANGLE_AND_CLOCK_AUDIT.md) produce exact counted mergers on actual inverse-ray samples at comparable factor depths. The merger compares pooled products and leaves the individual product labels unresolved. The accompanying chart calculation identifies why a fixed finite rational alphabet cannot freely iterate the two-input identity.
+
+[Discrete terminal characters](explorer_a/DISCRETE_CHARACTERS_OF_TERMINAL_MARKS.md) retain the full ordinary source residues beside the independent real terminal triple. An explicit prime-valuation character keeps its exact multiplicative relation at every finite source, while remaining nonmeasurable for each positive-minimum limiting correction law. This resolves a potential misuse of weak convergence in an arithmetic closing argument.
+
+[Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_09_REVIEW.md) · [Fresh replay and seven locally compiled roots](../../reports/astra-open-horizon-20261129/CHECKPOINT_09_COORDINATOR_REPLAY.json). The cumulative selected finite/algebraic Lean count is **59**. The infinite theorems retain their written and external dependencies. Work continues on an actual convergence or exclusion argument.
+
 ## Research standard
 
 A [statement-level intake of two outside complete-proof claims](../../reports/astra-open-horizon-20261129/EXTERNAL_CLAIM_TRIAGE.md) records why their archived Lean declarations do not supply unconditional universal convergence. Neither external package was rebuilt here. The conclusion follows from their explicit theorem statements and assumptions, without disputing a report that a file compiles.

@@ -19,7 +19,7 @@ Here \(s_1,s_2,s_3\) denote the real coordinates under the three copies. In part
 
 ## 1. The small factor can consist entirely of ordinary integers
 
-Here are the changes to the arbitrary-weight rectangle proof at [44dea398, §§1–4](https://github.com/GettysburgResearch/collatz/blob/44dea398/research/astra-open-horizon-20261129/explorer_b/MULTIPLICATIVE_UNIFORMITY.md). Write \(Y=PQ\), \(L=\log Y\). First restrict \(p\) to odd integers. Let \(F\) be a bounded function of modulus at most one meeting two requirements on scales comparable to \(Y\).
+Here are the changes to the arbitrary-weight rectangle proof at [44dea398, §§1–4](https://github.com/GettysburgResearch/collatz/blob/0fdfe90e5183338fea86d80f8f05497b3900846f/research/astra-open-horizon-20261129/explorer_b/MULTIPLICATIVE_UNIFORMITY.md). Write \(Y=PQ\), \(L=\log Y\). First restrict \(p\) to odd integers. Let \(F\) be a bounded function of modulus at most one meeting two requirements on scales comparable to \(Y\).
 
 * With a smooth compactly supported cutoff equal to one on \([0.9,4.1]\), the logarithmic Fourier transform of
   \(W(x)=\chi(x/Y)(x/Y)F(\lfloor x\rfloor)\) has supremum \(o(1)\). Use support in \((1/2,5)\).

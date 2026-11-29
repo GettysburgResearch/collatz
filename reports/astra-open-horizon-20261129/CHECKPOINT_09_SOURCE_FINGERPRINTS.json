@@ -1,0 +1,67 @@
+{
+  "scope": "Exact local reviewed principal-file fingerprints; publication-link repairs preserve cited source blobs",
+  "reviewed_sources": [
+    {
+      "local_agent_commit": "aa48a1e18582615064452ad9d4735064e082f895",
+      "path": "research/astra-open-horizon-20261129/explorer_b/PRODUCT_CLOCK_SYNCHRONIZATION.md",
+      "git_blob": "a01f174c20c19fd0b10241095097a3dcb94202bb",
+      "sha256": "12d01d1d1735ae2a8f3bb257abc75732e55e72dbfe2ec7e3f299696b8614db04"
+    },
+    {
+      "local_agent_commit": "6294378af8933006d8d1f311b61c25dee8a29b7c",
+      "path": "research/astra-open-horizon-20261129/explorer_c/BALANCED_RECTANGLE_AND_CLOCK_AUDIT.md",
+      "git_blob": "1076f2d13dbeeb336fa74cbc6aad7f330afe5f2b",
+      "sha256": "bc94a720d845a83c260e27e8c025625ce9dd4fdc065343b7b69c65df06f74658"
+    },
+    {
+      "local_agent_commit": "6ffed7d6553d30e7078f1e24373b593cd1e772de",
+      "path": "research/astra-open-horizon-20261129/explorer_a/DISCRETE_CHARACTERS_OF_TERMINAL_MARKS.md",
+      "git_blob": "e0859ff779bc64c88523ac988337f6cb5e59bc73",
+      "sha256": "777884c8a7a4a733551ce0fb343020fa4674b0290cce07b9aec0364472a6e725"
+    }
+  ],
+  "publication_link_repairs": [
+    {
+      "consumer": "research/astra-open-horizon-20261129/explorer_b/PRODUCT_CLOCK_SYNCHRONIZATION.md",
+      "local_source": "451637e5",
+      "path": "research/astra-open-horizon-20261129/explorer_c/JOINT_ESCAPE_AND_CYCLE_LOSS_BUDGET.md",
+      "git_blob": "92905a12912d39206c3b70c0f2a121b5d0670b63",
+      "published_commit": "0fdfe90e5183338fea86d80f8f05497b3900846f"
+    },
+    {
+      "consumer": "research/astra-open-horizon-20261129/explorer_b/BALANCED_FACTOR_SYMMETRY.md",
+      "local_source": "e2dfcf9008d5c4876293c8930f51ecbc9df8d8ed",
+      "path": "research/astra-open-horizon-20261129/explorer_a/PRODUCT_TERMINAL_CLOCK_SPECTRUM.md",
+      "git_blob": "7057857ea91fe0558c74d04a1decc1b008d66056",
+      "published_commit": "0fdfe90e5183338fea86d80f8f05497b3900846f"
+    },
+    {
+      "consumer": "research/astra-open-horizon-20261129/explorer_b/BALANCED_FACTOR_SYMMETRY.md",
+      "local_source": "e2dfcf9008d5c4876293c8930f51ecbc9df8d8ed",
+      "path": "research/astra-open-horizon-20261129/explorer_a/PRODUCT_TERMINAL_CLOCK_SPECTRUM.md",
+      "git_blob": "7057857ea91fe0558c74d04a1decc1b008d66056",
+      "published_commit": "0fdfe90e5183338fea86d80f8f05497b3900846f"
+    },
+    {
+      "consumer": "research/astra-open-horizon-20261129/explorer_a/DISCRETE_CHARACTERS_OF_TERMINAL_MARKS.md",
+      "local_source": "e2dfcf9008d5c4876293c8930f51ecbc9df8d8ed",
+      "path": "research/astra-open-horizon-20261129/explorer_a/PRODUCT_TERMINAL_CLOCK_SPECTRUM.md",
+      "git_blob": "7057857ea91fe0558c74d04a1decc1b008d66056",
+      "published_commit": "0fdfe90e5183338fea86d80f8f05497b3900846f"
+    },
+    {
+      "consumer": "research/astra-open-horizon-20261129/explorer_a/DISCRETE_CHARACTERS_OF_TERMINAL_MARKS.md",
+      "local_source": "608c4b21a071e4cb281c8445999432654957d2cd",
+      "path": "research/astra-open-horizon-20261129/explorer_c/TWO_TERMINAL_CORRECTIONS_SMOOTH.md",
+      "git_blob": "12041b500f207d0a398ab0963be51da28cd6d87b",
+      "published_commit": "0fdfe90e5183338fea86d80f8f05497b3900846f"
+    },
+    {
+      "consumer": "research/astra-open-horizon-20261129/explorer_a/PRODUCT_TERMINAL_CLOCK_SPECTRUM.md",
+      "local_source": "44dea398",
+      "path": "research/astra-open-horizon-20261129/explorer_b/MULTIPLICATIVE_UNIFORMITY.md",
+      "git_blob": "d57e6ce1cf18b0f2ef42dd526081097c3e2fd173",
+      "published_commit": "0fdfe90e5183338fea86d80f8f05497b3900846f"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'CollatzHorizon.ProductLapClock.lapEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzHorizon.ProductLapClock.standardPhaseGate' depends on axioms: [propext, Quot.sound]
+'CollatzHorizon.ProductLapClock.hitsBetween' depends on axioms: [propext, Quot.sound]
+abstract additional-lap schedule words 4694
+cleared clock identities 288010 signed phase feasibility cases 46940
+ordinary pairs 1 <= p <= q <= 500 {'endpoint_1': 7182, 'endpoint_2': 7858, 'negative': 52057, 'pairs': 125250, 'witness': 15040}
+first matched witness with product endpoint 2 (5, 7)

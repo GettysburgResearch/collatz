@@ -1,6 +1,6 @@
 # Checkpoint 8: balanced factors and individual irrational cuts
 
-**Coordinator reconstruction, 29 November 2026. Source-qualified written results; the nine-hour pass remains active and Collatz remains unresolved.** The reviewed agent snapshots are [B, 67ac1a93b9daed1aa732a19965e96fdd36d77679](https://github.com/GettysburgResearch/collatz/commit/67ac1a93b9daed1aa732a19965e96fdd36d77679) and [A, 2f089486947f6ebfefb4cc95c6289810bff2879b](https://github.com/GettysburgResearch/collatz/commit/2f089486947f6ebfefb4cc95c6289810bff2879b). This review does not extend to later continuations.
+**Coordinator reconstruction, 29 November 2026. Source-qualified written results; the nine-hour pass remains active and Collatz remains unresolved.** The reviewed agent snapshots are B local commit 67ac1a93b9daed1aa732a19965e96fdd36d77679 and A local commit 2f089486947f6ebfefb4cc95c6289810bff2879b. This review does not extend to later continuations. These are local review identifiers; the corresponding published snapshot is [checkpoint 8](https://github.com/GettysburgResearch/collatz/tree/0fdfe90e5183338fea86d80f8f05497b3900846f). API publication preserves the tree but uses different commit ancestry.
 
 ## Arbitrary separate observers of balanced ordinary factors
 

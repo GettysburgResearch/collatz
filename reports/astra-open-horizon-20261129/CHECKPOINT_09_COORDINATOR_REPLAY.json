@@ -1,0 +1,91 @@
+{
+  "scope": "Fresh compilation and separate import of seven finite algebraic roots; analytic limiting and inverse-law arguments are not formalized here",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "agent_commits": [
+    "aa48a1e18582615064452ad9d4735064e082f895",
+    "6294378af8933006d8d1f311b61c25dee8a29b7c"
+  ],
+  "modules": [
+    {
+      "module": "ProductLapClock",
+      "source_sha256": "05e6b6ecd5366e4752a5a27df72d83228723a5e86baae50a410e88a468c17ad3",
+      "fresh_directory": "/tmp/collatz_checkpoint9_b_1gvz7c1g",
+      "selected_roots": [
+        "CollatzHorizon.ProductLapClock.lapEquation",
+        "CollatzHorizon.ProductLapClock.standardPhaseGate",
+        "CollatzHorizon.ProductLapClock.hitsBetween"
+      ],
+      "runs": [
+        {
+          "command": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "-o",
+            "/tmp/collatz_checkpoint9_b_1gvz7c1g/ProductLapClock.olean",
+            "/tmp/collatz_checkpoint9_b_1gvz7c1g/ProductLapClock.lean"
+          ],
+          "returncode": 0,
+          "stdout": "'CollatzHorizon.ProductLapClock.lapEquation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.ProductLapClock.standardPhaseGate' depends on axioms: [propext, Quot.sound]\n'CollatzHorizon.ProductLapClock.hitsBetween' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "/tmp/collatz_checkpoint9_b_1gvz7c1g/Audit.lean"
+          ],
+          "returncode": 0,
+          "stdout": "CollatzHorizon.ProductLapClock.lapEquation (dt dk u k r kr h l : Int) :\n  dt + u * h + r = 2 * l \u2227 dk + k * h + kr = l \u2194 (2 * k - u) * h = dt - 2 * dk + r - 2 * kr \u2227 l = dk + k * h + kr\n'CollatzHorizon.ProductLapClock.lapEquation' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzHorizon.ProductLapClock.standardPhaseGate (dt dk r kr h l : Int) (ht : dt + 2 * h + r = 2 * l)\n  (hk : dk + h + kr = l) : dt - 2 * dk = 2 * kr - r\n'CollatzHorizon.ProductLapClock.standardPhaseGate' depends on axioms: [propext, Quot.sound]\nCollatzHorizon.ProductLapClock.hitsBetween (w : Nat \u2192 Int) (n : Nat) (hstep : \u2200 (j : Nat), j < n \u2192 w (j + 1) \u2264 w j + 1)\n  (z : Int) (h0 : w 0 \u2264 z) (hn : z \u2264 w n) : \u2203 j, j \u2264 n \u2227 w j = z\n'CollatzHorizon.ProductLapClock.hitsBetween' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "module": "BalancedRectangle",
+      "source_sha256": "5b2efd1f94e29fba3a18b87cf5ed344b7eaba3041e9b317904f371832978d070",
+      "fresh_directory": "/tmp/collatz_checkpoint9_c_gu7w8m7z",
+      "selected_roots": [
+        "BalancedRectangle.star_factor",
+        "BalancedRectangle.rectangle",
+        "BalancedRectangle.odd_coset_difference",
+        "BalancedRectangle.holding_center"
+      ],
+      "runs": [
+        {
+          "command": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "-o",
+            "/tmp/collatz_checkpoint9_c_gu7w8m7z/BalancedRectangle.olean",
+            "/tmp/collatz_checkpoint9_c_gu7w8m7z/BalancedRectangle.lean"
+          ],
+          "returncode": 0,
+          "stdout": "'BalancedRectangle.star_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BalancedRectangle.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BalancedRectangle.odd_coset_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BalancedRectangle.holding_center' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "/tmp/collatz_checkpoint9_c_gu7w8m7z/Audit.lean"
+          ],
+          "returncode": 0,
+          "stdout": "BalancedRectangle.star_factor (x y : Int) : 3 * BalancedRectangle.star x y + 1 = (3 * x + 1) * (3 * y + 1)\n'BalancedRectangle.star_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\nBalancedRectangle.rectangle (x y h k : Int) :\n  BalancedRectangle.star x y * BalancedRectangle.star (x + h) (y + k) + h * k =\n    BalancedRectangle.star x (y + k) * BalancedRectangle.star (x + h) y\n'BalancedRectangle.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]\nBalancedRectangle.odd_coset_difference (u w v : Int) :\n  \u2203 j,\n    BalancedRectangle.pool (1 + 2 * u) (1 + 2 * v) - BalancedRectangle.pool (1 + 2 * w) (1 + 2 * v) =\n      4 * (u - w) * (2 * j + 1)\n'BalancedRectangle.odd_coset_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\nBalancedRectangle.holding_center (x m p : Int) (h : 3 * m = p - 1) : 3 * (p * x + m) + 1 = p * (3 * x + 1)\n'BalancedRectangle.holding_center' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "finite_replay": {
+    "command": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "/workspace/scratch/ed4f5fd9f2a6/collatz_b/research/astra-open-horizon-20261129/explorer_b/check_product_lap_clock.py"
+    ],
+    "returncode": 0,
+    "stdout": "abstract additional-lap schedule words 4694\ncleared clock identities 288010 signed phase feasibility cases 46940\nordinary pairs 1 <= p <= q <= 500 {'endpoint_1': 7182, 'endpoint_2': 7858, 'negative': 52057, 'pairs': 125250, 'witness': 15040}\nfirst matched witness with product endpoint 2 (5, 7)\n",
+    "stderr": ""
+  }
+}
