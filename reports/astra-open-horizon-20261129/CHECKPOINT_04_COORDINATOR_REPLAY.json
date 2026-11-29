@@ -1,0 +1,65 @@
+{
+  "time_utc": "2026-11-29T10:23:06Z",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "scope": "Independent coordinator replay of finite controls and six fresh algebraic Lean roots. Analytic and asymptotic statements remain written mathematics with named external inputs.",
+  "python": [
+    {
+      "lane": "explorer_b",
+      "checker": "check_multiplicative_incidence.py",
+      "source_sha256": "1f4012b1e947c5367e252c813a2d680a745426780825f562c89f3a98ca4defc1",
+      "executions": [
+        {
+          "optimized": false,
+          "returncode": 0,
+          "reference_equal": true,
+          "stdout_sha256": "5e35071c64d887e082779443895b79947fb83ea1aac118384adc989ab96c349e"
+        },
+        {
+          "optimized": true,
+          "returncode": 0,
+          "reference_equal": true,
+          "stdout_sha256": "5e35071c64d887e082779443895b79947fb83ea1aac118384adc989ab96c349e"
+        }
+      ]
+    },
+    {
+      "lane": "explorer_c",
+      "checker": "check_projective_tower.py",
+      "source_sha256": "bfb931fecc632514de7620fdd936d4548fb2cdc5cc08ac6d794d098e61ade52a",
+      "executions": [
+        {
+          "optimized": false,
+          "returncode": 0,
+          "reference_equal": true,
+          "stdout_sha256": "99aeac268a1e8a669900334d5468d957d3c720e4470e82546594dfe1312ecbce"
+        },
+        {
+          "optimized": true,
+          "returncode": 0,
+          "reference_equal": true,
+          "stdout_sha256": "99aeac268a1e8a669900334d5468d957d3c720e4470e82546594dfe1312ecbce"
+        }
+      ]
+    }
+  ],
+  "lean": [
+    {
+      "module": "CubeRank",
+      "root_count": 1,
+      "source_sha256": "38e080714d60c77d89416f25eff85f3c17f8f2d30a84dddba83ac5b4c9a5d8cb",
+      "fresh_compile_returncode": 0,
+      "fresh_compile_stdout": "'CollatzHorizon.CubeRank.cubeTripleMinor' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "fresh_import_returncode": 0,
+      "fresh_import_stdout": "CollatzHorizon.CubeRank.cubeTripleMinor {\u03b9 : Type} (a b c : \u03b9 \u2192 Bool) (hab : a \u2260 b) (hca : c \u2260 a) (hcb : c \u2260 b) :\n  \u2203 i j,\n    CollatzHorizon.CubeRank.det (a i) (b i) (c i) (a j) (b j) (c j) = 1 \u2228\n      CollatzHorizon.CubeRank.det (a i) (b i) (c i) (a j) (b j) (c j) = -1\n'CollatzHorizon.CubeRank.cubeTripleMinor' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "module": "PositiveTraceKernel",
+      "root_count": 5,
+      "source_sha256": "7252db0f41b56d54c216118f3f97efc9625931c52292ed3d51c210a5bcffa59f",
+      "fresh_compile_returncode": 0,
+      "fresh_compile_stdout": "'PositiveTraceKernel.extend_balances' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PositiveTraceKernel.path_balances' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PositiveTraceKernel.standard_example' does not depend on any axioms\n'PositiveTraceKernel.negative_shadow' depends on axioms: [propext]\n",
+      "fresh_import_returncode": 0,
+      "fresh_import_stdout": "PositiveTraceKernel.initial_balances (a : Nat) : PositiveTraceKernel.balances PositiveTraceKernel.initial a a\n'PositiveTraceKernel.initial_balances' depends on axioms: [propext]\nPositiveTraceKernel.extend_balances (r : PositiveTraceKernel.Trace) (a x y e : Nat) (edge : 2 ^ e * x = 3 * y + 1)\n  (balance : PositiveTraceKernel.balances r a x) : PositiveTraceKernel.balances (PositiveTraceKernel.extend r e) a y\n'PositiveTraceKernel.extend_balances' depends on axioms: [propext, Classical.choice, Quot.sound]\nPositiveTraceKernel.path_balances (path : List (Nat \u00d7 Nat)) (r : PositiveTraceKernel.Trace) (a x : Nat)\n  (edges : PositiveTraceKernel.legal x path) (balance : PositiveTraceKernel.balances r a x) :\n  PositiveTraceKernel.balances (PositiveTraceKernel.accumulate r path) a (PositiveTraceKernel.finish x path)\n'PositiveTraceKernel.path_balances' depends on axioms: [propext, Classical.choice, Quot.sound]\nPositiveTraceKernel.standard_example :\n  PositiveTraceKernel.accumulate PositiveTraceKernel.initial (List.replicate 5 (1, 2)) =\n    { gainNum := 243, gainDen := 1024, tollNum := 781 }\n'PositiveTraceKernel.standard_example' does not depend on any axioms\nPositiveTraceKernel.negative_shadow :\n  PositiveTraceKernel.legal 485 [(323, 1), (215, 1), (143, 1), (95, 1)] \u2227\n    PositiveTraceKernel.accumulate PositiveTraceKernel.initial [(323, 1), (215, 1), (143, 1), (95, 1)] =\n      { gainNum := 81, gainDen := 16, tollNum := 65 }\n'PositiveTraceKernel.negative_shadow' depends on axioms: [propext]\n"
+    }
+  ]
+}

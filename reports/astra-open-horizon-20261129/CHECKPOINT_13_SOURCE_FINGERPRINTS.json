@@ -1,0 +1,27 @@
+{
+  "checkpoint": 13,
+  "scope": "Identity of the reviewed source bytes, not mathematical verification",
+  "entries": [
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/LARGE_SIEVE_PREDECESSORS.md",
+      "reviewed_agent_commit_local": "cc852bb55e78109ae3694599e98f12bc0326e348",
+      "git_blob": "b51a143b0c959070f0328519c4afe962a540d1dd",
+      "sha256": "012d9a2d5f7154f5d6c9f371810de6cbb470aee431ffb79885e9c73033b24eed",
+      "comparison": "Exact byte match."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/SievePredecessors.lean",
+      "reviewed_agent_commit_local": "cc852bb55e78109ae3694599e98f12bc0326e348",
+      "git_blob": "caf01622b6444cdcd914e84df4cedf4a3138996b",
+      "sha256": "4b0dc9f8df54f36f0e24fe657bb24294b271ab66e655986ae2e46cc06a4325b2",
+      "comparison": "Exact byte match."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/check_sieve_predecessors.py",
+      "reviewed_agent_commit_local": "cc852bb55e78109ae3694599e98f12bc0326e348",
+      "git_blob": "c413c2cf26c763127a6dd3e2b8be73cdbe15ada2",
+      "sha256": "fa25316d9dfc16d057e3040a16af5789f75af1748cfd5911917c092bd1be3749",
+      "comparison": "Exact byte match."
+    }
+  ]
+}

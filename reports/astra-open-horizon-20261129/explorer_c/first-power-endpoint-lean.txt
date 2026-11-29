@@ -1,0 +1,6 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'FirstPowerEndpoint.scaled_odd_toll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPowerEndpoint.reflected_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPowerEndpoint.row_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPowerEndpoint.residual_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstPowerEndpoint.cylinder_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]

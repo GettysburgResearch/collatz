@@ -1,0 +1,4 @@
+'PositiveTraceKernel.extend_balances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveTraceKernel.path_balances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveTraceKernel.standard_example' does not depend on any axioms
+'PositiveTraceKernel.negative_shadow' depends on axioms: [propext]

@@ -1,0 +1,12 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'CollatzHorizon.MarkedPrimeSwap.swapTrace' depends on axioms: [propext, Quot.sound]
+'CollatzHorizon.MarkedPrimeSwap.sameProduct' depends on axioms: [propext]
+'CollatzHorizon.MarkedPrimeSwap.shiftedDivisorGate' depends on axioms: [propext, Quot.sound]
+{
+  "scope": "finite exact Gaussian integer insertion and restricted-divisor counts",
+  "symmetric_tensor_cases": 36,
+  "core_and_mark_states": 21360,
+  "nonzero_occupation_cases": 19680,
+  "shifted_divisor_correlations": 205,
+  "compatible_divisor_pairs": 73115
+}

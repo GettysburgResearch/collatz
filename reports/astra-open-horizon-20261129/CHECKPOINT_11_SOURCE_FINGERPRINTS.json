@@ -1,0 +1,41 @@
+{
+  "checkpoint": 11,
+  "scope": "Identity of the reviewed source bytes, not mathematical verification",
+  "entries": [
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_a/NONPERIODIC_DENSITY_AND_SIBLINGS.md",
+      "reviewed_agent_commit_local": "59f5632bfb3f0453ca9e0e74ba3e31589e21e307",
+      "git_blob": "37a979bc5c5e1cbacc4b3fc18e9749b23045cc76",
+      "sha256": "45da202d47e11c6bd0ab1a0a114d7c3d497185f80680180526d4fb02d2b415ed",
+      "comparison": "Exact byte match."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_a/SignedShadow.lean",
+      "reviewed_agent_commit_local": "59f5632bfb3f0453ca9e0e74ba3e31589e21e307",
+      "git_blob": "4f6a40c6b5fdbefb4d658cdb229fe9941ea8ec9d",
+      "sha256": "9de5c279eec460df62ac7c703267512aa607e389b04f059415d634453edde8ea",
+      "comparison": "Exact byte match."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/PRIME_PARITY_TRANSFER.md",
+      "reviewed_agent_commit_local": "8ae0eeb6a6441c3b14e2ee05d79b9bff86111c0b",
+      "git_blob": "7b5604d7a3ff76cad51f3b449f5b2096902c4027",
+      "sha256": "47831c28f5c60c36860b0c7606ebbd30bcf3ef1d3e7ab5f526d4b9d622773487",
+      "comparison": "Exact byte match."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/PrimeParitySplit.lean",
+      "reviewed_agent_commit_local": "8ae0eeb6a6441c3b14e2ee05d79b9bff86111c0b",
+      "git_blob": "a9682739453380157376e385ce56392a990457c7",
+      "sha256": "8ffaba983c942bad0b6f732f2d1daf39ba66008f36fa16ded3999c5eba4ca4b0",
+      "comparison": "Exact byte match."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/check_prime_parity_split.py",
+      "reviewed_agent_commit_local": "8ae0eeb6a6441c3b14e2ee05d79b9bff86111c0b",
+      "git_blob": "e998fa2dfa7ba8a7e20c284f5167f892dde97170",
+      "sha256": "a74bf3092752a6bfc240038abbf8b66fe6ad3602b6079830efe723c790ed442a",
+      "comparison": "Exact byte match."
+    }
+  ]
+}

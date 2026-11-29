@@ -1,0 +1,229 @@
+{
+  "scope": "Exact finite full-word histogram census. No asymptotic concentration conclusion. Independent Python uses actual ordinary source trajectories rather than the odd-position expansion.",
+  "cpp_rows": [
+    {
+      "h": 4,
+      "q": 2,
+      "modulus": 9,
+      "words": 6,
+      "occupied": 4,
+      "max_count": 2,
+      "argmax": 2,
+      "max_density": 3,
+      "density_l2_squared": 2.5,
+      "seconds": 3.2129e-05
+    },
+    {
+      "h": 6,
+      "q": 3,
+      "modulus": 27,
+      "words": 20,
+      "occupied": 11,
+      "max_count": 3,
+      "argmax": 8,
+      "max_density": 4.05,
+      "density_l2_squared": 2.835,
+      "seconds": 2.974e-06
+    },
+    {
+      "h": 8,
+      "q": 4,
+      "modulus": 81,
+      "words": 70,
+      "occupied": 34,
+      "max_count": 4,
+      "argmax": 14,
+      "max_density": 4.62857,
+      "density_l2_squared": 2.94245,
+      "seconds": 3.575e-06
+    },
+    {
+      "h": 10,
+      "q": 5,
+      "modulus": 243,
+      "words": 252,
+      "occupied": 104,
+      "max_count": 5,
+      "argmax": 47,
+      "max_density": 4.82143,
+      "density_l2_squared": 3.01531,
+      "seconds": 4.547e-06
+    },
+    {
+      "h": 12,
+      "q": 6,
+      "modulus": 729,
+      "words": 924,
+      "occupied": 324,
+      "max_count": 8,
+      "argmax": 26,
+      "max_density": 6.31169,
+      "density_l2_squared": 3.12511,
+      "seconds": 8.984e-06
+    },
+    {
+      "h": 14,
+      "q": 7,
+      "modulus": 2187,
+      "words": 3432,
+      "occupied": 1011,
+      "max_count": 12,
+      "argmax": 302,
+      "max_density": 7.64685,
+      "density_l2_squared": 3.26269,
+      "seconds": 2.635e-05
+    },
+    {
+      "h": 16,
+      "q": 8,
+      "modulus": 6561,
+      "words": 12870,
+      "occupied": 3157,
+      "max_count": 18,
+      "argmax": 2504,
+      "max_density": 9.17622,
+      "density_l2_squared": 3.39005,
+      "seconds": 0.000114543
+    },
+    {
+      "h": 18,
+      "q": 9,
+      "modulus": 19683,
+      "words": 48620,
+      "occupied": 9856,
+      "max_count": 26,
+      "argmax": 8315,
+      "max_density": 10.5257,
+      "density_l2_squared": 3.50906,
+      "seconds": 0.000321485
+    },
+    {
+      "h": 20,
+      "q": 10,
+      "modulus": 59049,
+      "words": 184756,
+      "occupied": 30732,
+      "max_count": 38,
+      "argmax": 33260,
+      "max_density": 12.145,
+      "density_l2_squared": 3.62506,
+      "seconds": 0.00177725
+    },
+    {
+      "h": 22,
+      "q": 11,
+      "modulus": 177147,
+      "words": 705432,
+      "occupied": 95625,
+      "max_count": 56,
+      "argmax": 58925,
+      "max_density": 14.0626,
+      "density_l2_squared": 3.73818,
+      "seconds": 0.00733006
+    },
+    {
+      "h": 24,
+      "q": 12,
+      "modulus": 531441,
+      "words": 2704156,
+      "occupied": 296924,
+      "max_count": 83,
+      "argmax": 160370,
+      "max_density": 16.3118,
+      "density_l2_squared": 3.84822,
+      "seconds": 0.0213033
+    },
+    {
+      "h": 26,
+      "q": 13,
+      "modulus": 1594323,
+      "words": 10400600,
+      "occupied": 919076,
+      "max_count": 124,
+      "argmax": 1035869,
+      "max_density": 19.0081,
+      "density_l2_squared": 3.9553,
+      "seconds": 0.0967614
+    },
+    {
+      "h": 28,
+      "q": 14,
+      "modulus": 4782969,
+      "words": 40116600,
+      "occupied": 2836446,
+      "max_count": 186,
+      "argmax": 164594,
+      "max_density": 22.1762,
+      "density_l2_squared": 4.05966,
+      "seconds": 0.555067
+    },
+    {
+      "h": 30,
+      "q": 15,
+      "modulus": 14348907,
+      "words": 155117520,
+      "occupied": 8723620,
+      "max_count": 274,
+      "argmax": 6948917,
+      "max_density": 25.3459,
+      "density_l2_squared": 4.16148,
+      "seconds": 3.5179
+    },
+    {
+      "h": 32,
+      "q": 16,
+      "modulus": 43046721,
+      "words": 601080390,
+      "occupied": 26734660,
+      "max_count": 407,
+      "argmax": 33403136,
+      "max_density": 29.1475,
+      "density_l2_squared": 4.26095,
+      "seconds": 15.5383
+    }
+  ],
+  "independent_native_replay": [
+    {
+      "h": 4,
+      "q": 2,
+      "all_native_sources": 16,
+      "match": true
+    },
+    {
+      "h": 6,
+      "q": 3,
+      "all_native_sources": 64,
+      "match": true
+    },
+    {
+      "h": 8,
+      "q": 4,
+      "all_native_sources": 256,
+      "match": true
+    },
+    {
+      "h": 10,
+      "q": 5,
+      "all_native_sources": 1024,
+      "match": true
+    },
+    {
+      "h": 12,
+      "q": 6,
+      "all_native_sources": 4096,
+      "match": true
+    },
+    {
+      "h": 14,
+      "q": 7,
+      "all_native_sources": 16384,
+      "match": true
+    },
+    {
+      "h": 16,
+      "q": 8,
+      "all_native_sources": 65536,
+      "match": true
+    }
+  ]
+}

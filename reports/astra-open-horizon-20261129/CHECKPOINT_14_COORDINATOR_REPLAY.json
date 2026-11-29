@@ -1,0 +1,40 @@
+{
+  "scope": "Three finite clock, grade, and divisibility statements only; the new infinite analytic and Collatz transfer arguments are written proofs",
+  "source_local_commit": "17302cdb52c0a8440a25b4f7b9da3d858aa27633",
+  "source_path": "research/astra-open-horizon-20261129/explorer_c/RoughPredecessor.lean",
+  "source_sha256": "6066ad3601aea50feb2fcd63ea46e12a84b4da023ff7db835c0fee9366b43c4f",
+  "source_git_blob": "137c4d3f0b8475ff0655711684df05f2236bfa5a",
+  "fresh_directory": "/tmp/collatz_checkpoint14_c_whf23bge",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "roots": [
+    "RoughPredecessor.counted_merger_persists",
+    "RoughPredecessor.no_large_common_divisor",
+    "RoughPredecessor.folded_images_disjoint"
+  ],
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "RoughPredecessor.olean",
+        "RoughPredecessor.lean"
+      ],
+      "returncode": 0,
+      "stdout": "'RoughPredecessor.counted_merger_persists' does not depend on any axioms\n'RoughPredecessor.no_large_common_divisor' depends on axioms: [propext, Quot.sound]\n'RoughPredecessor.folded_images_disjoint' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "returncode": 0,
+      "stdout": "RoughPredecessor.counted_merger_persists (T : Nat \u2192 Nat) (x y t k : Nat)\n  (hs : RoughPredecessor.endpoint T t x = RoughPredecessor.endpoint T t y)\n  (hg : RoughPredecessor.grade T t x = RoughPredecessor.grade T t y) :\n  RoughPredecessor.endpoint T (t + k) x = RoughPredecessor.endpoint T (t + k) y \u2227\n    RoughPredecessor.grade T (t + k) x = RoughPredecessor.grade T (t + k) y\n'RoughPredecessor.counted_merger_persists' does not depend on any axioms\nRoughPredecessor.no_large_common_divisor {a b d H : Nat} (hab : a < b) (hs : b - a \u2264 H) (hH : H < d) (ha : d \u2223 a)\n  (hb : d \u2223 b) : False\n'RoughPredecessor.no_large_common_divisor' depends on axioms: [propext, Quot.sound]\nRoughPredecessor.folded_images_disjoint (u v : Nat) (hv : v % 2 = 1) : 2 * u \u2260 v\n'RoughPredecessor.folded_images_disjoint' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "agent_reference_byte_match": true,
+  "cumulative_selected_local_roots": 80
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "Clean complete-checkout validation, not mathematical verification",
+  "command": "python -X utf8 -B tools/validate.py",
+  "checkout": "/workspace/scratch/ed4f5fd9f2a6/verify_checkpoint_06",
+  "commit": "e04cd1b0c940db8bc1fb823e0c0900a4ffc25d7b",
+  "tree": "0e3fe06bef3d02092f3c782ba2c38ed909455617",
+  "tracked_files": 394,
+  "returncode": 0,
+  "checks": [
+    "tools/check_integration_state.py",
+    "tools/check_review_integration.py",
+    "tools/check_review_integration.py --self-test",
+    "tools/test_integrity_portability.py",
+    "reports/prepublic-2026-09-05/integration-d/check_followup.py --self-test"
+  ],
+  "result": "PASS checkout validation; not mathematical verification",
+  "receipt_note": "This receipt is added in the following commit and therefore is not part of the validated source tree above."
+}

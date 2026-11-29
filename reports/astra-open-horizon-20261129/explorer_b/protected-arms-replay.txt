@@ -1,0 +1,14 @@
+$ /workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+$ /workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean research/astra-open-horizon-20261129/explorer_b/ProtectedArms.lean
+'CollatzHorizon.ProtectedArms.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzHorizon.ProtectedArms.distinct_lift_cost' depends on axioms: [propext, Quot.sound]
+'CollatzHorizon.ProtectedArms.single_parent' depends on axioms: [propext]
+
+$ python -X utf8 -B research/astra-open-horizon-20261129/explorer_b/check_protected_arms.py
+binary-prefix / ternary endpoint progressions: 2942
+floor-512 terminating unit, transplanted rooted graphs, replayed paths: (5461, 231, 4425)
+full shortcut states, protected incidences, longest (k,r,y) by target: (13026, 5153, [(1, (11, 4095, 354293)), (5, (11, 4095, 354293)), (53, (9, 7167, 275561)), (85, (4, 7903, 40013))])
+
+The Python layer exhausts smaller starts through 8192 to the known standard cycle when checking its reported waypoint minima. The prefix AP population and tree transplants check the displayed finite instances. The source-qualified asymptotic population, clocks, unrestricted growing-arm statement and arbitrarily high floor are written proofs.

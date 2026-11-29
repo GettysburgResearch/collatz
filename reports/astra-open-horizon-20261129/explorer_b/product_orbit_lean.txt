@@ -1,0 +1,4 @@
+'CollatzHorizon.ProductOrbit.twice_step' depends on axioms: [propext, Quot.sound]
+'CollatzHorizon.ProductOrbit.physical_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzHorizon.ProductOrbit.equal_grade_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzHorizon.ProductOrbit.same_component_of_sync' does not depend on any axioms

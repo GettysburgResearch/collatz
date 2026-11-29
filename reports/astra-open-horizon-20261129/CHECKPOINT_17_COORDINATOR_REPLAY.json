@@ -1,0 +1,22 @@
+{
+  "fresh_directory": "/tmp/collatz_checkpoint17_a_jy9fzjsh",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "source": "research/astra-open-horizon-20261129/explorer_a/DyadicPrefixRays.lean",
+  "sha256": "b584f8fbb2a4e6a1ccac4d8e8f9cb8be454ca6eb8cee957d3b0b3b15999ccf65",
+  "root_names": [
+    "OpenHorizon.DyadicPrefixRays.traceDouble",
+    "OpenHorizon.DyadicPrefixRays.traceTower",
+    "OpenHorizon.DyadicPrefixRays.oddThirdRay",
+    "OpenHorizon.DyadicPrefixRays.evenThirdRay",
+    "OpenHorizon.DyadicPrefixRays.thirdRay",
+    "OpenHorizon.DyadicPrefixRays.thirdRayEdge"
+  ],
+  "compile_stdout": "'OpenHorizon.DyadicPrefixRays.traceDouble' depends on axioms: [propext]\n'OpenHorizon.DyadicPrefixRays.traceTower' depends on axioms: [propext]\n'OpenHorizon.DyadicPrefixRays.oddThirdRay' depends on axioms: [propext, Quot.sound]\n'OpenHorizon.DyadicPrefixRays.evenThirdRay' depends on axioms: [propext, Quot.sound]\n'OpenHorizon.DyadicPrefixRays.thirdRay' depends on axioms: [propext, Quot.sound]\n'OpenHorizon.DyadicPrefixRays.thirdRayEdge' depends on axioms: [propext, Quot.sound]\n",
+  "compile_stderr": "",
+  "import_stdout": "OpenHorizon.DyadicPrefixRays.traceDouble (t n : Nat) :\n  OpenHorizon.DyadicPrefixRays.trace (t + 1) (2 * n) = OpenHorizon.DyadicPrefixRays.trace t n\n'OpenHorizon.DyadicPrefixRays.traceDouble' depends on axioms: [propext]\nOpenHorizon.DyadicPrefixRays.traceTower (t a : Nat) : OpenHorizon.DyadicPrefixRays.trace t (2 ^ t * a) = (a, 0)\n'OpenHorizon.DyadicPrefixRays.traceTower' depends on axioms: [propext]\nOpenHorizon.DyadicPrefixRays.oddThirdRay (t a n : Nat) (hn : 3 * n + 1 = 2 ^ (t + 1) * a) :\n  OpenHorizon.DyadicPrefixRays.trace (t + 1) n = (a, 1)\n'OpenHorizon.DyadicPrefixRays.oddThirdRay' depends on axioms: [propext, Quot.sound]\nOpenHorizon.DyadicPrefixRays.evenThirdRay (t a n : Nat) (hn : 3 * n + 2 = 2 ^ (t + 2) * a) :\n  OpenHorizon.DyadicPrefixRays.trace (t + 2) n = (a, 1)\n'OpenHorizon.DyadicPrefixRays.evenThirdRay' depends on axioms: [propext, Quot.sound]\nOpenHorizon.DyadicPrefixRays.thirdRay (t a n : Nat) (h : 3 * n + 1 = 2 ^ (t + 2) * a \u2228 3 * n + 2 = 2 ^ (t + 2) * a) :\n  OpenHorizon.DyadicPrefixRays.trace (t + 2) n = (a, 1)\n'OpenHorizon.DyadicPrefixRays.thirdRay' depends on axioms: [propext, Quot.sound]\nOpenHorizon.DyadicPrefixRays.thirdRayEdge (t a n m : Nat)\n  (hn : 3 * n + 1 = 2 ^ (t + 2) * a \u2228 3 * n + 2 = 2 ^ (t + 2) * a)\n  (hm : 3 * m + 1 = 2 ^ (t + 3) * a \u2228 3 * m + 2 = 2 ^ (t + 3) * a) :\n  OpenHorizon.DyadicPrefixRays.trace (t + 3) (2 * n) = OpenHorizon.DyadicPrefixRays.trace (t + 3) m\n'OpenHorizon.DyadicPrefixRays.thirdRayEdge' depends on axioms: [propext, Quot.sound]\n",
+  "import_stderr": "",
+  "agent_stdout_byte_equal": true,
+  "selected_roots_this_checkpoint": 6,
+  "cumulative_selected_roots": 99,
+  "scope": "Finite exact third-denominator witness arithmetic, not the infinite classification or counting proofs."
+}

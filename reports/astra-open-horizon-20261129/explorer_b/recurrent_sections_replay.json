@@ -1,0 +1,85 @@
+{
+  "scope": "finite directed paths replayed on two ordinary positive lifts each",
+  "multipliers": 85,
+  "least_multiplier": 5,
+  "largest_multiplier": 257,
+  "strip_offsets": 11093,
+  "two_arm_lift_checks": 22186,
+  "enumerated_reverse_states": 372358,
+  "maximum_certificate_length": 28,
+  "all_certificate_tuples_sha256": "65781fb20b43d8579b096a0b3eb9ed7419678a0094533fc96423574dbf496327",
+  "small_certificates": [
+    {
+      "p": 5,
+      "minus_initial_offset": 0,
+      "base_word": "",
+      "product_word": ""
+    },
+    {
+      "p": 5,
+      "minus_initial_offset": 1,
+      "base_word": "1000",
+      "product_word": "0001"
+    },
+    {
+      "p": 5,
+      "minus_initial_offset": 2,
+      "base_word": "01000",
+      "product_word": "00001"
+    },
+    {
+      "p": 5,
+      "minus_initial_offset": 3,
+      "base_word": "011100000",
+      "product_word": "110000001"
+    },
+    {
+      "p": 5,
+      "minus_initial_offset": 4,
+      "base_word": "001000",
+      "product_word": "000001"
+    },
+    {
+      "p": 7,
+      "minus_initial_offset": 0,
+      "base_word": "",
+      "product_word": ""
+    },
+    {
+      "p": 7,
+      "minus_initial_offset": 1,
+      "base_word": "101010000",
+      "product_word": "011000001"
+    },
+    {
+      "p": 7,
+      "minus_initial_offset": 2,
+      "base_word": "1010000",
+      "product_word": "1000001"
+    },
+    {
+      "p": 7,
+      "minus_initial_offset": 3,
+      "base_word": "10000",
+      "product_word": "00001"
+    },
+    {
+      "p": 7,
+      "minus_initial_offset": 4,
+      "base_word": "01010000",
+      "product_word": "01000001"
+    },
+    {
+      "p": 7,
+      "minus_initial_offset": 5,
+      "base_word": "0110010000",
+      "product_word": "1000100001"
+    },
+    {
+      "p": 7,
+      "minus_initial_offset": 6,
+      "base_word": "010000",
+      "product_word": "000001"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "Coordinator fresh compilation and separate import/type/axiom audit of the finite kernels only. The infinite analytic theorem is a source-qualified written proof.",
+  "utc": "2026-11-29T09:12:33Z",
+  "source_sha256": "ab0db1469a535fd2c489adea326756d2a71324425c27fac06fb9fbefb73aca65",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "compile": {
+    "command": [
+      "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+      "-DwarningAsError=true",
+      "-o",
+      "CountedFusion.olean",
+      "CountedFusion.lean"
+    ],
+    "exit": 0,
+    "stdout": "'OpenHorizon.CountedFusion.lift' depends on axioms: [propext, Quot.sound]\n'OpenHorizon.CountedFusion.counted_fusion_cylinder' depends on axioms: [propext, Quot.sound]\n'OpenHorizon.CountedFusion.common_deadline' depends on axioms: [propext]\n'OpenHorizon.CountedFusion.visits_after_fusion' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": ""
+  },
+  "audit": {
+    "command": [
+      "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+      "-DwarningAsError=true",
+      "Audit.lean"
+    ],
+    "exit": 0,
+    "stdout": "OpenHorizon.CountedFusion.step_lift (n k : Nat) :\n  OpenHorizon.CountedFusion.shortcut (n + 2 * k) = OpenHorizon.CountedFusion.shortcut n + 3 ^ (n % 2) * k\n'OpenHorizon.CountedFusion.step_lift' depends on axioms: [propext, Quot.sound]\nOpenHorizon.CountedFusion.lift (t n k : Nat) :\n  OpenHorizon.CountedFusion.state t (n + 2 ^ t * k) =\n      OpenHorizon.CountedFusion.state t n + 3 ^ OpenHorizon.CountedFusion.oddCount t n * k \u2227\n    OpenHorizon.CountedFusion.oddCount t (n + 2 ^ t * k) = OpenHorizon.CountedFusion.oddCount t n\n'OpenHorizon.CountedFusion.lift' depends on axioms: [propext, Quot.sound]\nOpenHorizon.CountedFusion.counted_fusion_cylinder (t x y k : Nat)\n  (s : OpenHorizon.CountedFusion.state t x = OpenHorizon.CountedFusion.state t y)\n  (g : OpenHorizon.CountedFusion.oddCount t x = OpenHorizon.CountedFusion.oddCount t y) :\n  OpenHorizon.CountedFusion.state t (x + 2 ^ t * k) = OpenHorizon.CountedFusion.state t (y + 2 ^ t * k)\n'OpenHorizon.CountedFusion.counted_fusion_cylinder' depends on axioms: [propext, Quot.sound]\nOpenHorizon.CountedFusion.state_add (t u n : Nat) :\n  OpenHorizon.CountedFusion.state (t + u) n = OpenHorizon.CountedFusion.state u (OpenHorizon.CountedFusion.state t n)\n'OpenHorizon.CountedFusion.state_add' depends on axioms: [propext]\nOpenHorizon.CountedFusion.common_deadline {t x y : Nat}\n  (h : OpenHorizon.CountedFusion.state t x = OpenHorizon.CountedFusion.state t y) (u : Nat) :\n  OpenHorizon.CountedFusion.state (t + u) x = OpenHorizon.CountedFusion.state (t + u) y\n'OpenHorizon.CountedFusion.common_deadline' depends on axioms: [propext]\nOpenHorizon.CountedFusion.visits_after_fusion {t x y z : Nat}\n  (h : OpenHorizon.CountedFusion.state t x = OpenHorizon.CountedFusion.state t y)\n  (beforeX : \u2200 (i : Nat), i < t \u2192 OpenHorizon.CountedFusion.state i x \u2260 z)\n  (beforeY : \u2200 (i : Nat), i < t \u2192 OpenHorizon.CountedFusion.state i y \u2260 z) (u : Nat) :\n  OpenHorizon.CountedFusion.visitsBy x z (t + u) \u2194 OpenHorizon.CountedFusion.visitsBy y z (t + u)\n'OpenHorizon.CountedFusion.visits_after_fusion' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": ""
+  },
+  "normal": {
+    "exit": 0,
+    "stdout": "{\"actual_distinct_marks\": 5074, \"actual_same_marks_on_failed_cylinders\": 6548, \"adversarial_weight_vectors\": 192, \"balanced_lifted_pairs\": 528, \"squarefree_product_instances\": 2430, \"weighted_ternary_or_larger_multipliers\": 128}\n",
+    "stderr": ""
+  },
+  "optimized": {
+    "exit": 0,
+    "stdout": "{\"actual_distinct_marks\": 5074, \"actual_same_marks_on_failed_cylinders\": 6548, \"adversarial_weight_vectors\": 192, \"balanced_lifted_pairs\": 528, \"squarefree_product_instances\": 2430, \"weighted_ternary_or_larger_multipliers\": 128}\n",
+    "stderr": ""
+  }
+}

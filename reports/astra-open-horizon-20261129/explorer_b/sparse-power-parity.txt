@@ -1,0 +1,4 @@
+17982 exact moving residuals; 17969 full common prefixes; 445 forced-rise endpoints
+'CollatzHorizon.SparsePowerParity.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzHorizon.SparsePowerParity.interceptBound' depends on axioms: [propext, Quot.sound]
+'CollatzHorizon.SparsePowerParity.sparseResidual' depends on axioms: [propext, Classical.choice, Quot.sound]

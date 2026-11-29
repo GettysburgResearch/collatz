@@ -1,0 +1,16 @@
+Local finite verification, 2026-11-29
+
+/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean research/astra-open-horizon-20261129/explorer_b/PrimeClusterClock.lean
+'CollatzHorizon.PrimeClusterClock.twoOddNumerator' depends on axioms: [propext, Quot.sound]
+'CollatzHorizon.PrimeClusterClock.countedExtension' does not depend on any axioms
+'CollatzHorizon.PrimeClusterClock.countedFirstLanding' depends on axioms: [propext, Quot.sound]
+
+python -X utf8 -B research/astra-open-horizon-20261129/explorer_b/check_prime_grandparents.py
+two-step ordinary inverse rows and raw clocks: 1452
+compatible binary progression lifts and prime-unit densities: 244560
+finite prime pairs, consecutive pairs, visiting seven, missing seven: (65, 12, 3, 9)
+
+The finite checks cover the exact two-odd inverse words, elementary CRT and totient multipliers used in the sieve, and actual prime and trajectory examples. They neither instantiate the asymptotic multidimensional sieve nor formally prove the distribution or convergence statements. Dirichlet GRH is an externally kernel-checked input, documented separately at https://math.mit.edu/~drew/shortgrh/ .

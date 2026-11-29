@@ -1,0 +1,42 @@
+{
+  "scope": "Exact reviewed files and primary arithmetic source scan; hashes are not mathematical certification",
+  "files": [
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/ALL_CONDUCTOR_SIGNED_STRESS.md",
+      "sha256": "64ac3944dd0e865229d27dcdaef85aeeadb14366e0b772d562b90ad17743b785",
+      "bytes": 6719
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/SYNCHRONIZED_SIGNED_GIBBS.md",
+      "sha256": "ef4a9763dfba564d5fec31f993109c7975958621bafe7471ba9844da786b965e",
+      "bytes": 7580
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/STAIRCASE_PARITY_AND_TSCHAKALOFF.md",
+      "sha256": "5a8943d358e26a4117db20c1683313c3d1030084c00ea84e8265d32fcb6e000c",
+      "bytes": 11633
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/StaircaseAffine.lean",
+      "sha256": "20f994688d2e2cbb88c0e6f2aadf8378ec195f611d7555a0b37a4fb04cd11151",
+      "bytes": 1694
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/check_staircase_affine.py",
+      "sha256": "1f90869b8c0e148e7aebaa5cead230ea3b55c0bc4f69b31f13e6e1624542006c",
+      "bytes": 2808
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/TRUE_COMPONENT_SIGNED_SAMPLES.md",
+      "sha256": "0ca04aa732992602885469d6911e5af67710bc20d38bd2d273f4fc1742344b7c",
+      "bytes": 8508
+    }
+  ],
+  "external_source": {
+    "url": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN365956996_0065/PPN365956996_0065.pdf",
+    "sha256": "33d6870dba004ac09023ab8356466a5e3ef36bfd9db9e94d08cd6cded8b60ab2",
+    "bytes": 31648479,
+    "coordinator_visual_review": "printed pages 199, 200, 201; PDF pages 202, 203, 204; statement and function definition only, not full proof",
+    "formal_status": "External published theorem; not locally formalized or rebuilt"
+  }
+}

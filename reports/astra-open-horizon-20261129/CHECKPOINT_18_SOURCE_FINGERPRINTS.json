@@ -1,0 +1,50 @@
+{
+  "scope": "Reviewed exact checkpoint 18 source files; hashes are not mathematical certification",
+  "files": [
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/PRIMES_ON_ALMOST_EVERY_INVERSE_RAY.md",
+      "sha256": "63583bfdac9b4cfd9ef35193dd5657dbe811f90a388e11fd63a67f58beba5317",
+      "bytes": 17508
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/PrimeRaySwap.lean",
+      "sha256": "054234baa13f3c9fb59dd67e1bae7bdab73391f1a13247c7d60700e986755af5",
+      "bytes": 1380
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/check_prime_ray.py",
+      "sha256": "842f84652fd1a5245e200bcf26e413ee389e8d95b5d1acf637e87e409da15e98",
+      "bytes": 3652
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/SPACING_OF_PRIMES_ON_ORDINARY_RAYS.md",
+      "sha256": "06e91956cc31ad3d76b38028c25ce189a218da7d683772413dc5e82b38a029fd",
+      "bytes": 12766
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/PrimeVisitColumns.lean",
+      "sha256": "da23ac9792b5ec655617d19ac4db7c666770e9b911cc4ec6f543059d6ec81a06",
+      "bytes": 1943
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/check_prime_visit_columns.py",
+      "sha256": "2352919405cb6ff33d471b4caad7334ca489ce77152f04b85d117ac1981fdc57",
+      "bytes": 2234
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_a/PRIME_QUOTIENT_CHAINS_ON_ONE_RAY.md",
+      "sha256": "f69709925ee881a0960d7cee03ad6d03d3be932547a07996071fc85e7c8d2cf7",
+      "bytes": 15278
+    },
+    {
+      "path": "reports/astra-open-horizon-20261129/explorer_c/PRIME_RAY_CROSS_REVIEW.md",
+      "sha256": "34ef93c7cd31df1c01650d0535b7907e21cd8f0e8ccc6adbdcdf5e74913887e2",
+      "bytes": 4375
+    },
+    {
+      "path": "reports/astra-open-horizon-20261129/explorer_a/PRIME_SPACING_CROSS_REVIEW.md",
+      "sha256": "339c4a4437629b6d847255439cbadbd35af9dfc1221044ec586045d48886ad8f",
+      "bytes": 3053
+    }
+  ]
+}

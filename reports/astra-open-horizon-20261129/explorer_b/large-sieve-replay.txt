@@ -1,0 +1,4 @@
+native sources / progression readouts: (10395, 1152)
+certified lower bound for 10^8 * normalized sieve margin: 6038007
+'CollatzHorizon.SievePredecessors.rowLedger' depends on axioms: [propext, Quot.sound]
+'CollatzHorizon.SievePredecessors.vectorLower' depends on axioms: [propext, Quot.sound]

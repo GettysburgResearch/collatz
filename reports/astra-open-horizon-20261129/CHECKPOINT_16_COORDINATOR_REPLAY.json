@@ -1,0 +1,45 @@
+{
+  "fresh_directory": "/tmp/collatz_checkpoint16_bc_l8falfo0",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "roots": [
+    {
+      "source": "research/astra-open-horizon-20261129/explorer_b/PrimePhaseForms.lean",
+      "sha256": "694f41d4a3a75782735903f16dc04be3fc6bf7f6b2905e8db0c384ed89bbdd60",
+      "names": [
+        "CollatzHorizon.PrimePhaseForms.phaseLift",
+        "CollatzHorizon.PrimePhaseForms.determinant",
+        "CollatzHorizon.PrimePhaseForms.differentAboveIntercept"
+      ],
+      "compile_stdout": "'CollatzHorizon.PrimePhaseForms.phaseLift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.PrimePhaseForms.determinant' depends on axioms: [propext]\n'CollatzHorizon.PrimePhaseForms.differentAboveIntercept' depends on axioms: [propext, Quot.sound]\n",
+      "compile_stderr": "",
+      "import_stdout": "CollatzHorizon.PrimePhaseForms.phaseLift (u D A a b C t : Nat) (edge : D * b = A * a + C) :\n  D * (b + u * A * t) = A * (a + u * D * t) + C\n'CollatzHorizon.PrimePhaseForms.phaseLift' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzHorizon.PrimePhaseForms.determinant (u D A a b C : Nat) (edge : D * b = A * a + C) :\n  u * D * b = u * A * a + u * C\n'CollatzHorizon.PrimePhaseForms.determinant' depends on axioms: [propext]\nCollatzHorizon.PrimePhaseForms.differentAboveIntercept (D A C x y : Nat) (positive : 0 < C) (edge : D * y = A * x + C)\n  (large : C < x) : x \u2260 y\n'CollatzHorizon.PrimePhaseForms.differentAboveIntercept' depends on axioms: [propext, Quot.sound]\n",
+      "import_stderr": ""
+    },
+    {
+      "source": "research/astra-open-horizon-20261129/explorer_c/CenteredLadder.lean",
+      "sha256": "75ff0232e903c2c759a5f4ab102ffdf7babf0f3bc032be7565159c80e66725c4",
+      "names": [
+        "CenteredLadder.shifted_even",
+        "CenteredLadder.shifted_ladder"
+      ],
+      "compile_stdout": "'CenteredLadder.shifted_even' depends on axioms: [propext]\n'CenteredLadder.shifted_ladder' depends on axioms: [propext]\n",
+      "compile_stderr": "",
+      "import_stdout": "CenteredLadder.shifted_even (m : Nat) : CenteredLadder.shifted (2 * m) = 3 * m\n'CenteredLadder.shifted_even' depends on axioms: [propext]\nCenteredLadder.shifted_ladder (k m : Nat) : CenteredLadder.iter CenteredLadder.shifted k (2 ^ k * m) = 3 ^ k * m\n'CenteredLadder.shifted_ladder' depends on axioms: [propext]\n",
+      "import_stderr": ""
+    }
+  ],
+  "python": {
+    "source": "research/astra-open-horizon-20261129/explorer_b/check_prime_phases.py",
+    "sha256": "3e4f0a4b132dc06756ebe70b11b232895341e852cb8ef932e8726dca6f851578",
+    "stdout": "affine phase tuples 254 pair identities 16890\nprotected prime-start pairs with common first-hit clocks 12\nprotected starts with multiple on-path primes 71\nsample target and prime starts (5, [3967, 4159])\nsample original and on-path primes (127, [127, 191, 431, 647, 971])\n",
+    "stderr": "",
+    "assertions_enabled": true
+  },
+  "agent_log_comparisons": {
+    "b_compile_stdout_present": true,
+    "b_python_stdout_present": true,
+    "c_compile_stdout_byte_equal": true
+  },
+  "selected_roots_this_checkpoint": 5,
+  "cumulative_selected_roots": 93
+}

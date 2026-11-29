@@ -1,0 +1,96 @@
+{
+  "scope": "Finite checks only, not verification of infinite mathematical statements",
+  "a": {
+    "scope": "Finite rational affine inequality for arbitrary finite lists only; operator convergence and mixed-component density remain written source-qualified mathematics",
+    "source_local_commit": "59f5632bfb3f0453ca9e0e74ba3e31589e21e307",
+    "source_path": "research/astra-open-horizon-20261129/explorer_a/SignedShadow.lean",
+    "source_sha256": "9de5c279eec460df62ac7c703267512aa607e389b04f059415d634453edde8ea",
+    "source_git_blob": "4f6a40c6b5fdbefb4d658cdb229fe9941ea8ec9d",
+    "fresh_directory": "/tmp/collatz_checkpoint11_a_3sl2ulli",
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "roots": [
+      "OpenHorizon.SignedShadow.ceilingAtLeastOne",
+      "OpenHorizon.SignedShadow.stepBelow",
+      "OpenHorizon.SignedShadow.advanceBelow",
+      "OpenHorizon.SignedShadow.defectObstruction"
+    ],
+    "checks": [
+      {
+        "command": [
+          "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-o",
+          "SignedShadow.olean",
+          "SignedShadow.lean"
+        ],
+        "returncode": 0,
+        "stdout": "'OpenHorizon.SignedShadow.ceilingAtLeastOne' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OpenHorizon.SignedShadow.stepBelow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OpenHorizon.SignedShadow.advanceBelow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OpenHorizon.SignedShadow.defectObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "Audit.lean"
+        ],
+        "returncode": 0,
+        "stdout": "OpenHorizon.SignedShadow.ceilingAtLeastOne (n : Nat) : 1 \u2264 OpenHorizon.SignedShadow.ceiling n\n'OpenHorizon.SignedShadow.ceilingAtLeastOne' depends on axioms: [propext, Classical.choice, Quot.sound]\nOpenHorizon.SignedShadow.stepBelow {y m : Rat} (hy : y < m) (hm : 1 \u2264 m) (w : OpenHorizon.SignedShadow.GapWeight) :\n  OpenHorizon.SignedShadow.step w y < 3 / 2 * m\n'OpenHorizon.SignedShadow.stepBelow' depends on axioms: [propext, Classical.choice, Quot.sound]\nOpenHorizon.SignedShadow.advanceBelow (ws : List OpenHorizon.SignedShadow.GapWeight) (n : Nat) (y : Rat)\n  (hy : y < OpenHorizon.SignedShadow.ceiling n) :\n  OpenHorizon.SignedShadow.advance ws y < OpenHorizon.SignedShadow.ceiling (n + ws.length)\n'OpenHorizon.SignedShadow.advanceBelow' depends on axioms: [propext, Classical.choice, Quot.sound]\nOpenHorizon.SignedShadow.defectObstruction (first : OpenHorizon.SignedShadow.GapWeight)\n  (rest : List OpenHorizon.SignedShadow.GapWeight) (target : Rat)\n  (ht : OpenHorizon.SignedShadow.ceiling rest.length \u2264 target) :\n  OpenHorizon.SignedShadow.advance (first :: rest) 0 \u2260 target\n'OpenHorizon.SignedShadow.defectObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    ],
+    "cumulative_selected_local_roots": 68
+  },
+  "b": {
+    "scope": "Finite affine lift, dyadic group identity and integer descent only; number-theory estimates and asymptotics remain written mathematics",
+    "source_local_commit": "8ae0eeb6a6441c3b14e2ee05d79b9bff86111c0b",
+    "source_path": "research/astra-open-horizon-20261129/explorer_b/PrimeParitySplit.lean",
+    "source_sha256": "8ffaba983c942bad0b6f732f2d1daf39ba66008f36fa16ded3999c5eba4ca4b0",
+    "source_git_blob": "a9682739453380157376e385ce56392a990457c7",
+    "fresh_directory": "/tmp/collatz_checkpoint11_b_tjarkg8m",
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "roots": [
+      "CollatzHorizon.PrimeParitySplit.affineLift",
+      "CollatzHorizon.PrimeParitySplit.unitLinearization",
+      "CollatzHorizon.PrimeParitySplit.integerDescent"
+    ],
+    "checks": [
+      {
+        "command": [
+          "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-o",
+          "PrimeParitySplit.olean",
+          "PrimeParitySplit.lean"
+        ],
+        "returncode": 0,
+        "stdout": "'CollatzHorizon.PrimeParitySplit.affineLift' depends on axioms: [propext, Quot.sound]\n'CollatzHorizon.PrimeParitySplit.unitLinearization' depends on axioms: [propext, Quot.sound]\n'CollatzHorizon.PrimeParitySplit.integerDescent' depends on axioms: [propext, Quot.sound]\n",
+        "stderr": ""
+      },
+      {
+        "command": [
+          "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "Audit.lean"
+        ],
+        "returncode": 0,
+        "stdout": "CollatzHorizon.PrimeParitySplit.affineLift (s c j : Nat) :\n  CollatzHorizon.PrimeParitySplit.endpoint s (c + 2 ^ s * j) =\n      CollatzHorizon.PrimeParitySplit.endpoint s c + 3 ^ CollatzHorizon.PrimeParitySplit.grade s c * j \u2227\n    CollatzHorizon.PrimeParitySplit.grade s (c + 2 ^ s * j) = CollatzHorizon.PrimeParitySplit.grade s c\n'CollatzHorizon.PrimeParitySplit.affineLift' depends on axioms: [propext, Quot.sound]\nCollatzHorizon.PrimeParitySplit.unitLinearization (r s a b : Nat) (hrs : r \u2264 s) :\n  (1 + 2 ^ s * a) * (1 + 2 ^ s * b) = 1 + 2 ^ s * (a + b) + 2 ^ (s + r) * (2 ^ (s - r) * a * b)\n'CollatzHorizon.PrimeParitySplit.unitLinearization' depends on axioms: [propext, Quot.sound]\nCollatzHorizon.PrimeParitySplit.integerDescent (n q d A y : Nat) (h : d * y = q * n + A) (hA : A < n) (hq : q < d) :\n  y < n\n'CollatzHorizon.PrimeParitySplit.integerDescent' depends on axioms: [propext, Quot.sound]\n",
+        "stderr": ""
+      }
+    ],
+    "python": {
+      "command": [
+        "python",
+        "-B",
+        "check_prime_parity_split.py"
+      ],
+      "returncode": 0,
+      "stdout": "dyadic levels 2..14, exact affine/character lifts: 16382\nfair odd-source first-descent survivors for t=2..14: [1, 2, 3, 4, 8, 13, 19, 38, 64, 128, 226, 367, 734]\nillustrative prime octave (524288,1048576], t=12, primes=38635, two-block TV=924838/158248960\n",
+      "stderr": "",
+      "source_sha256": "a74bf3092752a6bfc240038abbf8b66fe6ad3602b6079830efe723c790ed442a",
+      "optimized_mode": "not executed; assertions are part of this exploratory checker"
+    },
+    "cumulative_selected_local_roots": 71,
+    "agent_reference_combined_byte_match": true
+  },
+  "cumulative_selected_local_roots": 71
+}

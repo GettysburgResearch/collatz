@@ -1,0 +1,102 @@
+{
+  "started_utc": "2026-11-29T16:27:13.858221+00:00",
+  "scope": "Fresh isolated finite Lean companions and exact Python regressions only; not the analytic or infinite research proofs.",
+  "modules": [
+    {
+      "module": "PrimeRaySwap",
+      "source_sha256": "054234baa13f3c9fb59dd67e1bae7bdab73391f1a13247c7d60700e986755af5",
+      "temporary_directory": "/tmp/collatz_checkpoint18_PrimeRaySwap_2wu_sqr1",
+      "roots": [
+        "CollatzHorizon.PrimeRaySwap.gradeAppend",
+        "CollatzHorizon.PrimeRaySwap.prefixDifference",
+        "CollatzHorizon.PrimeRaySwap.swapDifference"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "-o",
+            "PrimeRaySwap.olean",
+            "PrimeRaySwap.lean"
+          ],
+          "returncode": 0,
+          "stdout": "'CollatzHorizon.PrimeRaySwap.gradeAppend' depends on axioms: [propext, Quot.sound]\n'CollatzHorizon.PrimeRaySwap.prefixDifference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.PrimeRaySwap.swapDifference' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "Audit.lean"
+          ],
+          "returncode": 0,
+          "stdout": "CollatzHorizon.PrimeRaySwap.gradeAppend (u v : List Bool) :\n  CollatzHorizon.PrimeRaySwap.grade (u ++ v) = CollatzHorizon.PrimeRaySwap.grade u + CollatzHorizon.PrimeRaySwap.grade v\n'CollatzHorizon.PrimeRaySwap.gradeAppend' depends on axioms: [propext, Quot.sound]\nCollatzHorizon.PrimeRaySwap.prefixDifference (u a b : List Bool)\n  (h : CollatzHorizon.PrimeRaySwap.grade a = CollatzHorizon.PrimeRaySwap.grade b) (d : Nat)\n  (hd : CollatzHorizon.PrimeRaySwap.intercept a = CollatzHorizon.PrimeRaySwap.intercept b + d) :\n  CollatzHorizon.PrimeRaySwap.intercept (u ++ a) = CollatzHorizon.PrimeRaySwap.intercept (u ++ b) + 2 ^ u.length * d\n'CollatzHorizon.PrimeRaySwap.prefixDifference' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzHorizon.PrimeRaySwap.swapDifference (u v : List Bool) :\n  CollatzHorizon.PrimeRaySwap.intercept (u ++ false :: true :: v) =\n    CollatzHorizon.PrimeRaySwap.intercept (u ++ true :: false :: v) +\n      2 ^ u.length * 3 ^ CollatzHorizon.PrimeRaySwap.grade v\n'CollatzHorizon.PrimeRaySwap.swapDifference' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "python",
+            "-X",
+            "utf8",
+            "-B",
+            "/workspace/scratch/ed4f5fd9f2a6/collatz_b/research/astra-open-horizon-20261129/explorer_b/check_prime_ray.py"
+          ],
+          "returncode": 0,
+          "stdout": "affine forms 8190 exact pair swaps 10923 local root counts 20475\nordinary empirical ordered-pair cancellations 120 first-cut cylinders 12\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "module": "PrimeVisitColumns",
+      "source_sha256": "da23ac9792b5ec655617d19ac4db7c666770e9b911cc4ec6f543059d6ec81a06",
+      "temporary_directory": "/tmp/collatz_checkpoint18_PrimeVisitColumns_0u42_u59",
+      "roots": [
+        "CollatzHorizon.PrimeVisitColumns.splice",
+        "CollatzHorizon.PrimeVisitColumns.localDeterminant",
+        "CollatzHorizon.PrimeVisitColumns.startsOddNonzero"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "-o",
+            "PrimeVisitColumns.olean",
+            "PrimeVisitColumns.lean"
+          ],
+          "returncode": 0,
+          "stdout": "'CollatzHorizon.PrimeVisitColumns.splice' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.PrimeVisitColumns.localDeterminant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.PrimeVisitColumns.startsOddNonzero' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "Audit.lean"
+          ],
+          "returncode": 0,
+          "stdout": "CollatzHorizon.PrimeVisitColumns.splice (a b : CollatzHorizon.PrimeVisitColumns.Segment) (x y z : Nat)\n  (h : CollatzHorizon.PrimeVisitColumns.relates a x y) (h' : CollatzHorizon.PrimeVisitColumns.relates b y z) :\n  CollatzHorizon.PrimeVisitColumns.relates (CollatzHorizon.PrimeVisitColumns.followedBy a b) x z\n'CollatzHorizon.PrimeVisitColumns.splice' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzHorizon.PrimeVisitColumns.localDeterminant (a : CollatzHorizon.PrimeVisitColumns.Segment) (D x y : Nat)\n  (h : CollatzHorizon.PrimeVisitColumns.relates a x y) : D * a.q * y = D * a.g * x + D * a.c\n'CollatzHorizon.PrimeVisitColumns.localDeterminant' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzHorizon.PrimeVisitColumns.startsOddNonzero (w : List Bool) :\n  0 < (CollatzHorizon.PrimeVisitColumns.fromWord (true :: w)).c\n'CollatzHorizon.PrimeVisitColumns.startsOddNonzero' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "python",
+            "-X",
+            "utf8",
+            "-B",
+            "/workspace/scratch/ed4f5fd9f2a6/collatz_b/research/astra-open-horizon-20261129/explorer_b/check_prime_visit_columns.py"
+          ],
+          "returncode": 0,
+          "stdout": "positive two-date determinants 11520\nlocal coincidence equivalences 46080\nthree-date local sieve profiles 61440\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "finished_utc": "2026-11-29T16:27:18.139705+00:00",
+  "success": true,
+  "new_selected_roots": 6,
+  "cumulative_selected_roots": 105
+}

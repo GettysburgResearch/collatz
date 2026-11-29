@@ -1,0 +1,1214 @@
+{
+  "scope": "Unique selected named finite/algebraic theorem roots printed by coordinator fresh compile/import receipts. This does not certify infinite analytic conclusions or imported outside projects.",
+  "compiler": "Lean 4.36.0",
+  "count": 133,
+  "roots": {
+    "BalancedProductDeadline.affine": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_07_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "BalancedProductDeadline.counted_fusion_deadline": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_07_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "BalancedProductDeadline.intercept_bound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_07_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "BalancedProductDeadline.product_edge_deadline": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_07_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "BalancedProductDeadline.realizes": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_07_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "BalancedRectangle.holding_center": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_09_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "BalancedRectangle.odd_coset_difference": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_09_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "BalancedRectangle.rectangle": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_09_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "BalancedRectangle.star_factor": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_09_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CatalanSeparator.catalan_generating_root": {
+      "axioms": [],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_10_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CatalanSeparator.chernoff_decay": {
+      "axioms": [],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_10_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CatalanSeparator.finite_cost_count": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_10_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CatalanSeparator.negative_five": {
+      "axioms": [],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_10_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CatalanSeparator.real_budget_comparison": {
+      "axioms": [],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_10_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CenteredLadder.shifted_even": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_16_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CenteredLadder.shifted_ladder": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_16_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.CubeRank.cubeTripleMinor": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_04_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.Dilates.affineIndexInjective": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_03_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.Dilates.alignFirst": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_03_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.Dilates.alignSecond": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_03_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.FourierCarryPath.sameCarries": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_21_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.FourierCarryPath.smallEndsNoCarry": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_21_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.MarkedPrimeSwap.sameProduct": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_08_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.MarkedPrimeSwap.shiftedDivisorGate": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_08_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.MarkedPrimeSwap.swapTrace": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_08_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.NumeratorEntropy.fixedGradeInjective": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_21_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.NumeratorEntropy.support": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_21_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.OrdinaryEditCap.editedBack": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.OrdinaryEditCap.matchedOddBack": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimeClusterClock.countedExtension": {
+      "axioms": [],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_15_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimeClusterClock.countedFirstLanding": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_15_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimeClusterClock.twoOddNumerator": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_15_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimeParitySplit.affineLift": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_11_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimeParitySplit.integerDescent": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_11_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimeParitySplit.unitLinearization": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_11_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimePhaseForms.determinant": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_16_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimePhaseForms.differentAboveIntercept": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_16_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimePhaseForms.phaseLift": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_16_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimeRaySwap.gradeAppend": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_18_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimeRaySwap.prefixDifference": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_18_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimeRaySwap.swapDifference": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_18_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimeVisitColumns.localDeterminant": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_18_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimeVisitColumns.splice": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_18_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.PrimeVisitColumns.startsOddNonzero": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_18_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.ProductLapClock.hitsBetween": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_09_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.ProductLapClock.lapEquation": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_09_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.ProductLapClock.standardPhaseGate": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_09_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.ProductOrbit.equal_grade_offset": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.ProductOrbit.physical_affine": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.ProductOrbit.same_component_of_sync": {
+      "axioms": [],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.ProductOrbit.twice_step": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.ProtectedArms.distinct_lift_cost": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_07_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.ProtectedArms.lift": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_07_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.ProtectedArms.single_parent": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_07_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.ShiftHeightCap.capStep": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_20_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.ShiftHeightCap.propagate": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_20_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.SievePredecessors.rowLedger": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_13_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.SievePredecessors.vectorLower": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_13_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.SignedPeriodicCaps.negativePositiveCap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.SignedPeriodicCaps.negativeReverseCap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.SparsePowerParity.affine": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_20_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.SparsePowerParity.interceptBound": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_20_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CollatzHorizon.SparsePowerParity.sparseResidual": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_20_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CongruenceClock.exact_letter": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_02_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CongruenceClock.no_clock_change": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_02_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CongruenceClock.route_shortcut": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_02_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "CongruenceClock.three_distinct_choices": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_02_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "FirstPowerEndpoint.cylinder_cancellation": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "FirstPowerEndpoint.reflected_overlap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "FirstPowerEndpoint.residual_mass": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "FirstPowerEndpoint.row_multiplicity": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "FirstPowerEndpoint.scaled_odd_toll": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "ForwardChargeKernel.covers_endpoint_growth": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "ForwardChargeKernel.every_prefix_bounds_positive_credit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "ForwardChargeKernel.futureMin_le_at": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "ForwardChargeKernel.futureMin_le_start": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "ForwardChargeKernel.nonnegative": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "ForwardChargeKernel.nonunit_charge": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "ForwardChargeKernel.nonunit_residue": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "ForwardChargeKernel.sample": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "ForwardChargeKernel.telescopes": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.CountedFusion.common_deadline": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_01_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.CountedFusion.counted_fusion_cylinder": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_01_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.CountedFusion.lift": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_01_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.CountedFusion.state_add": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_01_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.CountedFusion.step_lift": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_01_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.CountedFusion.visits_after_fusion": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_01_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.DyadicPrefixRays.evenThirdRay": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_17_COORDINATOR_REPLAY.json",
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.DyadicPrefixRays.oddThirdRay": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_17_COORDINATOR_REPLAY.json",
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.DyadicPrefixRays.thirdRay": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_17_COORDINATOR_REPLAY.json",
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.DyadicPrefixRays.thirdRayEdge": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_17_COORDINATOR_REPLAY.json",
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.DyadicPrefixRays.traceDouble": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_17_COORDINATOR_REPLAY.json",
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.DyadicPrefixRays.traceTower": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_17_COORDINATOR_REPLAY.json",
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.MersenneBreaks.pairLeft": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.MersenneBreaks.pairRight": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.MersenneBreaks.shiftLadder": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.MersenneBreaks.traceAfter": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.PartnerCone.reversedTwoOneOne": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.PartnerCone.singleOne": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.PartnerCone.temporaryTie": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.PartnerCone.transferBound": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.SignedShadow.advanceBelow": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_11_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.SignedShadow.ceilingAtLeastOne": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_11_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.SignedShadow.defectObstruction": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_11_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.SignedShadow.stepBelow": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_11_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.SurvivalSpectrum.childGapCleared": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_15_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.SurvivalSpectrum.germLabelUnique": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_15_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.SurvivalSpectrum.powerUnitUnique": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_15_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.SurvivalSpectrum.triplePowerTimesOdd": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_15_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "OpenHorizon.SurvivalSpectrum.twoThreeCoordinatesUnique": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_15_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "PositiveTraceKernel.extend_balances": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_04_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "PositiveTraceKernel.initial_balances": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_04_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "PositiveTraceKernel.negative_shadow": {
+      "axioms": [
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_04_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "PositiveTraceKernel.path_balances": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_04_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "PositiveTraceKernel.standard_example": {
+      "axioms": [],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_04_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "RoughPredecessor.counted_merger_persists": {
+      "axioms": [],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_14_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "RoughPredecessor.folded_images_disjoint": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_14_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "RoughPredecessor.no_large_common_divisor": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_14_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "SignedPatternKernel.example_five": {
+      "axioms": [],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_02_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "SignedPatternKernel.grade_gap": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_02_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "SignedPatternKernel.grade_lift": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_02_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "SignedPatternKernel.run_lift": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_02_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "SignedPatternKernel.step_lift": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_02_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "SignedRiesz.negative_parent_bound": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_12_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "SignedRiesz.odd_corrected_ratio": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_12_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "SignedRiesz.opposite_residue_size": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_12_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "SignedRiesz.product_bound": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_12_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "StaircaseAffine.bridge_in_centered_coordinates": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_19_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "StaircaseAffine.finite_telescope": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_19_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "StaircaseAffine.lifted_first_hit_difference": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_19_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "StaircaseAffine.power_about_fixed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_19_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "StaircaseAffine.suffix_valuation_separation": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_19_COORDINATOR_REPLAY.json"
+      ]
+    },
+    "StaircaseAffine.universal_irrationality_certificates": {
+      "axioms": [],
+      "receipts": [
+        "reports/astra-open-horizon-20261129/CHECKPOINT_19_COORDINATOR_REPLAY.json"
+      ]
+    }
+  }
+}

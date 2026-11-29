@@ -1,0 +1,59 @@
+{
+  "started_utc": "2026-11-29T16:27:13.858221+00:00",
+  "scope": "Fresh isolated finite Lean companions and exact Python regressions only; not the analytic or infinite research proofs.",
+  "modules": [
+    {
+      "module": "StaircaseAffine",
+      "source_sha256": "20f994688d2e2cbb88c0e6f2aadf8378ec195f611d7555a0b37a4fb04cd11151",
+      "temporary_directory": "/tmp/collatz_checkpoint18_StaircaseAffine_j9uzs0od",
+      "roots": [
+        "StaircaseAffine.power_about_fixed",
+        "StaircaseAffine.bridge_in_centered_coordinates",
+        "StaircaseAffine.suffix_valuation_separation",
+        "StaircaseAffine.finite_telescope",
+        "StaircaseAffine.universal_irrationality_certificates",
+        "StaircaseAffine.lifted_first_hit_difference"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "-o",
+            "StaircaseAffine.olean",
+            "StaircaseAffine.lean"
+          ],
+          "returncode": 0,
+          "stdout": "'StaircaseAffine.power_about_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StaircaseAffine.bridge_in_centered_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StaircaseAffine.suffix_valuation_separation' depends on axioms: [propext, Quot.sound]\n'StaircaseAffine.finite_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]\n'StaircaseAffine.universal_irrationality_certificates' does not depend on any axioms\n'StaircaseAffine.lifted_first_hit_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "Audit.lean"
+          ],
+          "returncode": 0,
+          "stdout": "StaircaseAffine.power_about_fixed (slope offset center x : Rat) (fixed : slope * center + offset = center) (n : Nat) :\n  StaircaseAffine.iterateAffine slope offset n x = center + slope ^ n * (x - center)\n'StaircaseAffine.power_about_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]\nStaircaseAffine.bridge_in_centered_coordinates (d b c c' t x : Rat) :\n  d * (c + t * x) + b - c' = d * t * x + (d * c + b - c')\n'StaircaseAffine.bridge_in_centered_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\nStaircaseAffine.suffix_valuation_separation (L i j : Nat) (ij : i < j) (jl : j < L) : \u00acL \u2223 j - i\n'StaircaseAffine.suffix_valuation_separation' depends on axioms: [propext, Quot.sound]\nStaircaseAffine.finite_telescope (u incr : Nat \u2192 Rat) (step : \u2200 (n : Nat), u (n + 1) = u n + incr n) (n : Nat) :\n  u n = u 0 + (List.ofFn fun i => incr \u2191i).sum\n'StaircaseAffine.finite_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]\nStaircaseAffine.universal_irrationality_certificates :\n  3 ^ 200 < 2 ^ 317 \u2227 5 * 72 ^ 2 < 161 ^ 2 \u2227 73861 * 200 < (48 * 200 - 1) * 1539\n'StaircaseAffine.universal_irrationality_certificates' does not depend on any axioms\nStaircaseAffine.lifted_first_hit_difference (a \u03b2 t h y d : Rat) (source : a * t = y - \u03b2) (corrected : a * h = y + d) :\n  a * (h - t) = \u03b2 + d\n'StaircaseAffine.lifted_first_hit_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "python",
+            "-X",
+            "utf8",
+            "-B",
+            "/workspace/scratch/ed4f5fd9f2a6/collatz_c/research/astra-open-horizon-20261129/explorer_c/check_staircase_affine.py"
+          ],
+          "returncode": 0,
+          "stdout": "templates=1021 exact_truncated_rows=3063 exponent49_certificates=3\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "finished_utc": "2026-11-29T16:27:18.139705+00:00",
+  "success": true,
+  "new_selected_roots": 6,
+  "cumulative_selected_roots": 111
+}

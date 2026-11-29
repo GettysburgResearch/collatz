@@ -1,0 +1,6 @@
+centered carry signatures unique on 2898 count paths, 279612 frequencies
+n=40 k=24 d=25: exact worst relative error 92353/81099486
+n=72 k=45 d=31: exact worst relative error 390960425/758244972194606176
+n=144 k=90 d=77: exact worst relative error 4252185767871339239/13135646603221947351680746714717881980
+'CollatzHorizon.FourierCarryPath.sameCarries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzHorizon.FourierCarryPath.smallEndsNoCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
