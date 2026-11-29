@@ -1,0 +1,67 @@
+# Checkpoint 18: prime content of one actual ordinary inverse ray
+
+## Status and scope
+
+This checkpoint contains source-qualified written proofs, six newly replayed finite Lean roots, exact finite Python checks, and independent cross-reviews. It does not prove Collatz. In particular, statements about almost every path under a fixed-root inverse law are not statements about the isolated forward trajectory of an arbitrary positive integer.
+
+The coordinator read the complete prime recurrence, prime spacing, and fixed-multiplier quotient-chain packets and reconstructed the steps described below. Explorer C independently reviewed the recurrence proof; explorer A independently reviewed the spacing proof. The imported precursor densities, inverse-shell laws, and prime-sampling inputs retain their existing written-source status. RH and Dirichlet GRH are used only where identified and remain externally kernel-attested inputs; their Lean packages were not built locally.
+
+## 1. A uniform prime-pair sieve at growing shortcut dates
+
+The recurrence argument needs a bound uniform in the actual return date, rather than a separate fixed-polynomial estimate whose constant can grow with that date. For an odd source in a dyadic interval of size Y, a length-t binary row has the two forms 2^t m+r and 3^j m+b, with cleared determinant B=2^t b-3^j r. Its first bit is odd, so j is positive, the second form is a ternary unit, and 0<B<3^t. At primes other than two and three the root count is two unless that prime divides B. At two and three it is one. The source interval on the row has length comparable to Y/2^t. For t at most 0.51 log_2 Y this retains a fixed positive power of Y.
+
+The uniform upper sieve therefore costs a singular product over primes dividing B. Its average over binary rows is bounded independently of t. The important point is the independent swap mechanism: condition on totals in disjoint pairs of parity bits. Every mixed pair has two equally likely orientations, and reversing it changes the full cleared intercept by a power of two times a power of three. Once the pair totals are fixed, those coefficients are fixed and are units modulo every integer coprime to six.
+
+Fourier inversion and Holder's inequality bound the largest residue atom of the conditional sum by C(1/d+1/sqrt(h)), where h is the number of mixed pairs. Each multiplication by a swap coefficient permutes the Fourier frequencies modulo d. Averaging h gives C(1/d+1/sqrt(t+1)). Expand the small-prime singular product into squarefree divisor tests. The 1/d contribution has a convergent Euler product; the second contribution is O(log(t)/sqrt(t)) for the two-form problem. Primes larger than t squared contribute a bounded factor because the nonzero integer B has logarithm O(t). Conditioning on the first bit being odd costs at most two. This proves the uniform O(Y/log(Y)^2) pair count.
+
+The same argument gives every fixed moment of a fixed-dimensional singular product. The error becomes a fixed power of log(t) divided by sqrt(t), still uniformly bounded. For several observed dates the determinant of each pair is a two-three unit times the local subword intercept. Holder requires only the fair marginal law of each subword, not independence of overlapping intervals. A fixed-dimensional upper sieve consequently bounds r prime observations at any prescribed admissible dates by O_r(Y/log(Y)^r).
+
+For clarity about the sieve uniformity, the row remainder at squarefree d is at most r to the number of prime factors of d. A level equal to the square root of the row length has a power-saving total remainder. The upper dimension condition follows from at most r roots at every sufficiently large prime, with the finitely many small primes absorbed into an r-dependent constant. Local covers contribute no large prime tuple. Thus growing form coefficients do not create an unrecorded date-dependent constant.
+
+## 2. Recurrence under the physical path law
+
+For a nonperiodic odd unit root a, the true inverse-ray cylinder through v has probability d(v)/d(a). The reciprocal density floor is d(v) at least c_0/v. On a narrow logarithmic height band [H,H^gamma), retain the FS-016 regular targets and weight a selected prime v by 1/(v d(v)).
+
+For each fixed cylinder through u, the expectation is exactly a reciprocal prime sum over true ordinary precursors of u, divided by d(a). Fixed-target prime sampling and partial summation make it tend to the cylinder probability times log(gamma), or log(gamma)/phi(l) for a prescribed reduced class. The fixed-class argument uses the corresponding Dirichlet GRH short-window estimate. Removing the power-sparse exceptional target set changes the reciprocal sum by o(1).
+
+For two selected sites on one ray, orient the pair by the actual forward relation from its outward member v to its inward member w. Their joint cylinder probability is d(v)/d(a). It cancels the outward density in the two weights, leaving an upper bound 1/(c_0 d(a) v). FS-016 is used as a statement about exceptional targets, uniformly over all moderate predecessors of each retained target. Its cutoff exceeds the chosen band width. Hence the actual first return occurs among O(log Y) dates when v lies in an octave of size Y, and the uniform pair sieve applies. Summing those dates costs O(1/log Y) after the reciprocal v weight. Summing the source octaves across the band costs O(1). One must not insert a second independent sum over target octaves; the sieve already counts all eligible target states.
+
+The band variables are uniformly bounded in L2. Their cylinder-tested limits extend to every fixed measurable event by density of cylinder functions, so the variables converge weakly in L2 to the constant. Cesaro averages over adjacent disjoint logarithmic bands have the same weak limit. On a positive-probability event of a strict pointwise limsup deficit, truncate the averages at a fixed cap, use reverse Fatou, and then remove the cap using the uniform L2 bound. This would contradict the event-tested weak limit. No independence of successive bands is asserted or needed.
+
+Converting physical height to odd depth by the pinned inverse-shell last-exit law yields an almost-sure limsup lower bound c_0 log N, with the factor 1/phi(l) when a reduced class is imposed. This is a limsup assertion, not a uniform asymptotic. It holds on one sampled infinite ordinary ray. Equivalence of the two fixed-root path laws transfers null events to the canonical law; a periodic root is handled after its almost surely finite cycle segment.
+
+The first strict outward prime cut is an antichain whose precursor densities sum to d(a). The forward-density corollary is stated separately for each fixed required prime count. The periodic-basin passage uses W12 Theorem 17 to dominate finite unions of residual parent cones uniformly in source height, and only then lets the tail density go to zero. Countably many fixed-K density-one assertions do not say that one finite terminating forward orbit contains infinitely many primes.
+
+## 3. Upper counts and separation without RH
+
+The multi-date sieve also controls every prime state, including the targets omitted in the lower-bound argument. Its use here is different: transfer a nonnegative bounded test of the actual first-passage segment between two physical thresholds from natural sources to the rooted inverse path. The conditioning on the fixed root can be dropped in an upper bound. The pinned smooth first-passage comparison brings the source down to a moderate height, where the whole segment lies in a short exposed parity prefix except with exponentially small probability.
+
+There are O(log H) possible dates in that prefix. Expanding each fixed moment and applying the multi-date sieve gives bounded moments for prime counts in a physical shell. An r-tuple within raw span h has probability O_r((h/log H)^(r-1)), with arbitrarily small logarithmic transfer error. The shell duration cutoff is harmless almost surely by the existing clock concentration.
+
+Minkowski and Markov bounds on dyadically indexed sums of shells, followed by Borel-Cantelli with sufficiently high fixed moment, give P(N) bounded by a random constant times log N times (log log N)^eta for every eta>0. Two interlaced grids of logarithmic heights ensure that any sufficiently short late interval is contained in one full shell. Their boundary gaps are proportional to the current depth. Summable close-tuple probabilities then show that every r-prime tuple starting at depth n has span growing faster than n/[log n (log log n)^(1+eta)]^(1/(r-1)).
+
+The global clock error is of order sqrt(n log log n), which is smaller than every displayed spacing scale for fixed r. This justifies conversion between raw and odd dates, even for intervals selected after seeing the path. The r=2 bound also forces eventual increasing physical sizes of successive prime states. Prescribed finite prime clusters at arbitrarily high starts, proved in earlier packets, are compatible with this typical-ray spacing result.
+
+The upper results use no RH. Combined with the externally supported recurrence lower bound, they give the stated limsup logarithmic exponent of the prime count. They do not give a limit for the count divided by log N.
+
+## 4. Divisibility chains with prescribed factor trajectories
+
+For a fixed odd multiplier D prime to three, select states Dp with p prime. The cylinder expectation follows from fixed-multiplier prime sampling, with the reciprocal factor 1/D. In a two-date sieve, simultaneous divisibility by D imposes one parameter class when compatible, and changes the determinant from B to B/D. Its singular product is bounded by the old one. Thus the same L2 recurrence proof applies.
+
+Intersect the probability-one statements over all fixed D and all fixed reduced classes. On the resulting single event, one may choose D to be any already visited vertex. Infinitely many later states are that vertex times a fresh prime, and their actual forward segment returns to the full earlier vertex. Repeating this gives a nested chain on the same ray, with no resampling and no moving-root uniformity assumption.
+
+The marked semiprime extension uses primes with the smaller one in a subpower band exp((log n)^alpha) to exp((log n)^beta), where 2/3<alpha<beta<1. The weighted semiprime rectangle, with its fixed finite-defect target mark, permits the two individual factors to visit independently specified fixed unit targets. Its first moment has an extra log log n. Divide each path weight by log log n to obtain a bounded L2 band variable.
+
+In the pair sieve remove the smaller primes d and e from the two states. If they differ, their two congruences impose one class modulo de and the quotient-form determinant remains B, or B/D after the fixed multiplier is removed. The small factors are subpolynomial, so the remaining parameter interval still has polynomial length. If d=e, compatibility forces that prime to divide the nonzero determinant; its reciprocal divisor sum is negligible uniformly because every such prime exceeds exp((log H)^alpha). Thus the two weights cancel the two log log factors in the pair bound.
+
+Cesaro averaging with coefficients proportional to the band index gives the exact limsup lower constant c_0(beta-alpha)d(b)d(c)/(2D) for counts normalized by (log N)^2. The factor one half comes from summing the band indices. A countable intersection then permits adaptive nested returns whose quotient consists of two fresh primes, each visiting any prescribed fixed unit target. This includes two standard-component factors multiplying an escaping retained vertex, conditional on such a vertex existing. It provides no product-closure theorem for Collatz and no bound on the first eligible quotient from a moving vertex.
+
+## Local verification and source gates
+
+The coordinator freshly copied, compiled and separately imported PrimeRaySwap and PrimeVisitColumns under Lean 4.36.0, with warnings treated as errors. Six selected theorem roots are recorded with their exact axiom footprints. This brings the cumulative selected local root count to 105. These are finite algebraic statements; none encodes the sieve, prime asymptotic, inverse law, or almost-sure theorem.
+
+The exact Python replays reproduced 8,190 affine forms, 10,923 swaps, 20,475 local root counts, 120 empirical pair cancellations and 12 first-cut cylinders; the multi-date checker reproduced 11,520 positive determinants, 46,080 modular coincidence equivalences and 61,440 three-date sieve profiles. Source fingerprints and complete execution results accompany this review.
+
+Primary dependencies are cited in the packets, with especially important roles for the pinned FS-016 quantitative target theorem, PR222 ordinary inverse-shell law, W12 Theorem 17, Paper 233 prime sampling, and the earlier moving-frequency semiprime rectangle. The coordinator reread the FS-016 argument, W12's no-height-restriction domination, and the inverse-shell passage scope. The Ford PDF endpoint failed direct retrieval during this review; the sieve uniformity above was reconstructed from its elementary root-count and standard upper-sieve ingredients, not claimed as a fresh page-by-page verification of that PDF.
+
+The remaining gap is mathematical and explicit: the fixed-root ray law does not control a single escaping forward trunk. Repeated multiplicative returns and abundant prime predecessors do not by themselves close that gap.

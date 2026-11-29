@@ -1,0 +1,13 @@
+$ /workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+$ /workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean research/astra-open-horizon-20261129/explorer_c/StaircaseAffine.lean
+'StaircaseAffine.power_about_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseAffine.bridge_in_centered_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseAffine.suffix_valuation_separation' depends on axioms: [propext, Quot.sound]
+'StaircaseAffine.finite_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StaircaseAffine.universal_irrationality_certificates' does not depend on any axioms
+'StaircaseAffine.lifted_first_hit_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ python research/astra-open-horizon-20261129/explorer_c/check_staircase_affine.py
+templates=1021 exact_truncated_rows=3063 exponent49_certificates=3
