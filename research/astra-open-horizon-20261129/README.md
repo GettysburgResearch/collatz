@@ -1,10 +1,10 @@
 # Open-horizon Collatz research pass
 
-**Status: final audit of the nine-hour pass; Collatz remains unresolved.**
+**Status: the nine-hour pass is complete; Collatz remains unresolved.**
 
 Start with the [final handoff](FINAL_HANDOFF.md) for the strongest results, verification scope, and remaining barriers.
 
-Requested interval: **29 November 2026, 08:54:25–17:54:25 UTC** (**10:54:25–19:54:25 Jerusalem**). Three independent GPT-6.2 Astra agents at ultra reasoning effort and the coordinator are pursuing a complete argument, with freedom to choose and change approaches.
+Requested interval: **29 November 2026, 08:54:25–17:54:25 UTC** (**10:54:25–19:54:25 Jerusalem**). Three independent GPT-6.2 Astra agents at ultra reasoning effort and the coordinator pursued a complete argument, with freedom to choose and change approaches.
 
 Base: `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. Other exploratory results retain their exact source and review scope. [Frozen source intake](../../reports/astra-open-horizon-20261129/SOURCE_INTAKE.md).
 

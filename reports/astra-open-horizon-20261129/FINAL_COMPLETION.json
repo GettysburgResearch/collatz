@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "start_utc": "2026-11-29T08:54:25+00:00",
+  "requested_end_utc": "2026-11-29T17:54:25+00:00",
+  "completed_at_utc": "2026-11-29T17:54:40.771678+00:00",
+  "elapsed_seconds": 32415.771678,
+  "user_timezone": "Asia/Jerusalem",
+  "scientific_checkpoints": 22,
+  "research_agents": 3,
+  "requested_agent_model": "GPT-6.2 Astra",
+  "requested_agent_reasoning": "ultra",
+  "local_unique_selected_lean_roots": 133,
+  "lean_version": "4.36.0",
+  "outside_lean_policy": "Externally reported formalizations were used only with explicit provenance; RH/Dirichlet-GRH and the full outside loss-budget package were not rebuilt locally.",
+  "published_scientific_checkpoint": "47750c69e00f9e087a8aa8471cd0561476a4e7ed",
+  "published_scientific_tree": "330f6a25f266166e01c47e3603325594d1f33fc0",
+  "verified_scientific_checkout": "7298ba7eae06bc5e078f4b960bd9224d92cd5e89",
+  "verified_scientific_tree": "b56f567fc916ada5a93c373408fe2d2ecb43262c",
+  "result": "No complete Collatz proof or verified counterexample. Written source-qualified partial theorems, independent reviews, controls, and precise remaining implications are preserved.",
+  "closing_checkout_receipt": "FINAL_CHECKOUT_VALIDATION.json",
+  "final_publication_identity": "Recorded in PR224 metadata and coordinator RUN_STATE.json; cannot self-reference the commit containing this record."
+}

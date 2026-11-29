@@ -1,9 +1,11 @@
 {
-  "scope": "Final checkpoint sources and written reviews before checkout validation.",
+  "scope": "Final checkpoint and closing source/review fingerprints before final checkout validation. Validation receipts identify their checked trees.",
   "baseline_local": "9f1a8b0325f1a4e421a06e79a6df2ae66727e95f",
   "sha256": {
     "reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json": "2fd94fe68fbdb459ecb03a5ccb399dce9f9a9729c3efea8b8c00718f12449343",
     "reports/astra-open-horizon-20261129/CHECKPOINT_22_REVIEW.md": "db2f88365eb14ac3dbb7d2a93c04bdf46b9db488a624a8537f22f0ed2d09f8d7",
+    "reports/astra-open-horizon-20261129/FINAL_AUDIT.md": "fccb0ea0bed4faef3cea36607d8d60134ceeb57aa0e2145960464f8ea9c565e8",
+    "reports/astra-open-horizon-20261129/FINAL_COMPLETION.json": "b520a72850c71cb9f5246b0feff654f7d912560386c3dde3c843ffc63a3d40a3",
     "reports/astra-open-horizon-20261129/LOCAL_FORMAL_VERIFICATION_INDEX.json": "2f68febcb77a97063ae22106fb9b6449c8d112f7259a1e27973cec08e09b2dea",
     "reports/astra-open-horizon-20261129/explorer_a/CRITICAL_THERMAL_CROSS_REVIEW.md": "0d940299aa8295bcee7e8bb16412c5f57ba6a1d7b76ecd54b3777febd45d719a",
     "reports/astra-open-horizon-20261129/explorer_a/GROWING_DIVISOR_CROSS_REVIEW.md": "4c60576b42f4abe88711dfe9af67894fd51d8e708de97b9695cbffb93107ec6c",
@@ -16,8 +18,8 @@
     "reports/astra-open-horizon-20261129/explorer_c/ORDINARY_EDIT_TREE_CROSS_REVIEW.md": "772a0605be61c432a98cbe09e50f300bc9f950b3ba2480259be13f5fd0870ed0",
     "reports/astra-open-horizon-20261129/explorer_c/RIESZ_ENDPOINT_CROSS_REVIEW.md": "dcbcb36d01a9ba3eaec1a59fa2275592a230044e58ea6287934df6121887c41f",
     "reports/astra-open-horizon-20261129/explorer_c/first-power-endpoint-lean.txt": "848e3d2d08fa69c4d437468d0bc9275eaf544c328dcf6cb0a0d74a9cd914b420",
-    "research/astra-open-horizon-20261129/FINAL_HANDOFF.md": "39bf6bbc24b033aab785dc9958322a2c66e12c1a3b8e364ff2dd0859b97c8a8f",
-    "research/astra-open-horizon-20261129/README.md": "b4dff9285fb119d36507774689b8a9529c8b569362e3c775dfa91fdc956121cc",
+    "research/astra-open-horizon-20261129/FINAL_HANDOFF.md": "4f7e511ef86f413222666adfafcfa2483ddb4d4850992cb4d4206c302f997f09",
+    "research/astra-open-horizon-20261129/README.md": "5d4d26cb4c4b28d603de531dbd29a652c142e47725b875887d5c2d7c11d12034",
     "research/astra-open-horizon-20261129/explorer_a/MERSENNE_BREAKS_AND_CENTERED_MASS.md": "d5df8499b400246cc0cfd8b7b77ef34170edf07fd069d94db4c5553a5fd6b087",
     "research/astra-open-horizon-20261129/explorer_a/MersenneBreaks.lean": "8f2728480fdcbb48e08039d72299015112408dd47d8c67077732ee8ab0bbb80f",
     "research/astra-open-horizon-20261129/explorer_a/RIESZ_CONTROLS_AT_THE_HAAR_ENDPOINT.md": "7f52b464212850ffb91d98bf807a5e0fd52a4044c7e8c80becb0060a832a8f15",
