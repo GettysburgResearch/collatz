@@ -1,0 +1,27 @@
+{
+  "scope": "Coordinator reconstruction of written analytic arguments; no analytic formal verification claimed",
+  "checkpoint": 6,
+  "new_lean_roots": 0,
+  "cumulative_locally_compiled_finite_or_algebraic_lean_roots": 41,
+  "files": {
+    "research/astra-open-horizon-20261129/explorer_a/PRODUCT_TERMINAL_CLOCK_SPECTRUM.md": "d27750b5b745e2f9198cc45f966d1b85ab377f62a2f268accd0e55b2e1fb3fca",
+    "research/astra-open-horizon-20261129/explorer_c/TWO_TERMINAL_CORRECTIONS_SMOOTH.md": "2b3d2389de1463027fc63dec975fd8c70408d3e86ad255eafa0a03e224803260"
+  },
+  "review": "CHECKPOINT_06_REVIEW.md",
+  "independent_checks": [
+    "Ordinary odd-factor Gram estimate and Ford/Bellotti shifted sum domain",
+    "Separated frequency large-value cover and smoothed long-factor mean square",
+    "Mellin unsmoothing with binary-class product multiplicities",
+    "Branch-twisted high frequencies and nonresonant rotation profiles",
+    "Finite first-landing approximation and proper minimum-law order of limits",
+    "Exact two-clock resonance formula and conditional finite-modulus equidistribution",
+    "Hausdorff-gauge localization and logarithmic Fourier square energy",
+    "Countable local L2 versus full absolute continuity",
+    "Periodic and nonperiodic canonical/natural-law transfers",
+    "All-clock projective separation via Lebesgue Borel-Cantelli and inverse-ray fluctuations",
+    "Distinct dependency for compact closed correction support, beyond singularity of a measure"
+  ],
+  "primary_source_opened": "https://www.cambridge.org/core/journals/bulletin-of-the-australian-mathematical-society/article/vinogradov-integral-and-its-applications/68B5ACFB506D193277258B04504C1E8C",
+  "external_status": "Prior analytic manuscript inputs remain source-qualified. No new full external Lean development was compiled for this checkpoint.",
+  "required_repository_validation": "Recorded in CHECKPOINT_06_CHECKOUT.json after a fresh complete detached checkout"
+}

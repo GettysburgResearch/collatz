@@ -54,6 +54,14 @@ A separate [full-conductor concentration attempt](CONDITIONAL_RESIDUE_ATTEMPT.md
 
 [Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_05_REVIEW.md) · [Seventeen freshly compiled finite/algebraic roots and exact controls](../../reports/astra-open-horizon-20261129/CHECKPOINT_05_COORDINATOR_REPLAY.json). The cumulative local finite/algebraic Lean root count is **41**. No complete Collatz resolution is claimed, and the requested pass remains active.
 
+## Checkpoint 6
+
+[Independent terminal corrections](explorer_c/TWO_TERMINAL_CORRECTIONS_SMOOTH.md) have absolutely continuous sums and differences, even though the individual laws are singular. The proof combines the complementary logarithmic Hausdorff gauge and Fourier decay on the same ordinary-source coordinate; it asserts countably localized \(L^2\), not a global \(L^2\) bound. It also separates independent actual inverse paths at every pair of comparable-height clocks.
+
+[The full product clock spectrum](explorer_a/PRODUCT_TERMINAL_CLOCK_SPECTRUM.md) makes the terminal pairs of two independent ordinary factors and their product asymptotically independent. Their two clock differences become jointly uniform modulo every fixed integer, while their distinguished irrational projection retains an absolutely continuous terminal convolution law. Thus every bounded list of clock differences loses all mass in this family, including when all three sources have minimum one.
+
+[Independent reconstruction and precise boundary](../../reports/astra-open-horizon-20261129/CHECKPOINT_06_REVIEW.md). These are written analytic theorems with named inputs. The local finite/algebraic Lean count remains **41**. The smoothing-to-convergence bridge is not established, and research continues.
+
 ## Research standard
 
 Unless a note declares otherwise, the shortcut map is
