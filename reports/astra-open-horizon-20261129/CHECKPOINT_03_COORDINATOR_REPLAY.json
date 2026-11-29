@@ -1,0 +1,73 @@
+{
+  "time_utc": "2026-11-29T09:47:41Z",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "scope": "Independent coordinator replay of finite arithmetic and three fresh Lean roots. Analytic, asymptotic and mixed-chart theorems remain written proofs with named external inputs.",
+  "python": [
+    {
+      "lane": "explorer_b",
+      "checker": "check_dilate_alignment.py",
+      "source_sha256": "f4c4f5384610c372e2239a180a918927ee465e6ec1f80a4365a2b8645ff0eeb1",
+      "executions": [
+        {
+          "optimized": false,
+          "returncode": 0,
+          "reference_equal": true,
+          "stdout_sha256": "bb3b59d4f5787fd047d02f455a9a72cb00d26be0774826181f23378cc39fb5e4"
+        },
+        {
+          "optimized": true,
+          "returncode": 0,
+          "reference_equal": true,
+          "stdout_sha256": "bb3b59d4f5787fd047d02f455a9a72cb00d26be0774826181f23378cc39fb5e4"
+        }
+      ]
+    },
+    {
+      "lane": "explorer_b",
+      "checker": "check_multiplicative_incidence.py",
+      "source_sha256": "62b8f171827c4f20555760826af00beb8222405b4d20162c13543e7254047acd",
+      "executions": [
+        {
+          "optimized": false,
+          "returncode": 0,
+          "reference_equal": true,
+          "stdout_sha256": "99eb2f3df65240635c7d37899a1d71de0c634c95a0e2a9402c7d146df7e4e5bc"
+        },
+        {
+          "optimized": true,
+          "returncode": 0,
+          "reference_equal": true,
+          "stdout_sha256": "99eb2f3df65240635c7d37899a1d71de0c634c95a0e2a9402c7d146df7e4e5bc"
+        }
+      ]
+    },
+    {
+      "lane": "explorer_c",
+      "checker": "check_mixed_tangent.py",
+      "source_sha256": "8493be51cf868f12884cf8ebd9fc3a04678acd0ab07568ca52447b4378b2e8c8",
+      "executions": [
+        {
+          "optimized": false,
+          "returncode": 0,
+          "reference_equal": true,
+          "stdout_sha256": "2ad3ccc7686beddb3bc710b85e0000823356e397ee5b06fb49a44f5e0b128f67"
+        },
+        {
+          "optimized": true,
+          "returncode": 0,
+          "reference_equal": true,
+          "stdout_sha256": "2ad3ccc7686beddb3bc710b85e0000823356e397ee5b06fb49a44f5e0b128f67"
+        }
+      ]
+    }
+  ],
+  "lean": {
+    "module": "DilateAlignment",
+    "root_count": 3,
+    "source_sha256": "0adbccf9a9cd78bd5116d249d52a837aae9fa943e3ac88fd1462bfc8d5b8167e",
+    "fresh_compile_returncode": 0,
+    "fresh_compile_stdout": "",
+    "fresh_import_returncode": 0,
+    "fresh_import_stdout": "CollatzHorizon.Dilates.alignFirst (p q b c m : Int) :\n  p * ((p - q) * m + b - c) + (p * c - q * b) = (p - q) * (p * m + b)\n'CollatzHorizon.Dilates.alignFirst' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzHorizon.Dilates.alignSecond (p q b c m : Int) :\n  q * ((p - q) * m + b - c) + (p * c - q * b) = (p - q) * (q * m + c)\n'CollatzHorizon.Dilates.alignSecond' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzHorizon.Dilates.affineIndexInjective (p q b c : Int) (hpq : p > q) :\n  Function.Injective fun m => (p - q) * m + b - c\n'CollatzHorizon.Dilates.affineIndexInjective' depends on axioms: [propext, Quot.sound]\n"
+  }
+}

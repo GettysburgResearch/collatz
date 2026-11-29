@@ -24,6 +24,16 @@ A separate [full-conductor concentration attempt](CONDITIONAL_RESIDUE_ATTEMPT.md
 
 [Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_02_REVIEW.md) · [Nine freshly compiled Lean roots and exact replay](../../reports/astra-open-horizon-20261129/CHECKPOINT_02_COORDINATOR_REPLAY.json). The cumulative local finite/algebraic root count is fifteen; the analytic theorems remain written mathematics.
 
+## Checkpoint 3
+
+[Two-factor rectangle mixing and multiplicative uniformity](explorer_b/MULTIPLICATIVE_UNIFORMITY.md) allow arbitrary separate weights on both factors, and then remove the small-prime divisor multiplicity to obtain orthogonality to every bounded multiplicative function on ordinary integers. The native moving-frequency theorem is an essential named input. Under a counterexample, a positive proportion of ordinary sources in every large octave have many factorizations whose two factor orbits both miss the product's orbit. No contrary upper bound has been obtained.
+
+[Higher-order additive uniformity](explorer_b/NILSEQUENCE_UNIFORMITY.md) gives every fixed-order interval Gowers norm and uniform polynomial-nilsequence orthogonality for the centered actual component marks. [Separate-factor harmonic obstruction](explorer_a/BOTH_PRIME_ORBITS.md) and [decidable finite clocks](explorer_a/FINITE_FACTOR_DISCREPANCY.md) record the complementary factor laws and their precise missing vanishing assertion.
+
+[Mixed binary and ternary tangents](explorer_c/MIXED_CHART_TANGENTS.md) realize complete finite signed-speed patterns on rational charts at independently prescribed local coordinates. The construction rebuilds ordinary native branches after the CRT restriction and demonstrates rough negative-side limits.
+
+[Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_03_REVIEW.md) · [Coordinator replay](../../reports/astra-open-horizon-20261129/CHECKPOINT_03_COORDINATOR_REPLAY.json). The cumulative finite/algebraic Lean root count is eighteen; the new asymptotic and all-chart statements are written proofs with explicit external inputs. Genuine finite-defect controls keep their scope distinct from a complete solution.
+
 ## Research standard
 
 Unless a note declares otherwise, the shortcut map is

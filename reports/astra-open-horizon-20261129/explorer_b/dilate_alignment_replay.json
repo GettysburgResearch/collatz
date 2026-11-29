@@ -1,0 +1,6 @@
+{
+  "source": "finite affine and floor arithmetic only",
+  "floor_and_pair_alignment_comparisons": 8064,
+  "arithmetic_progression_memberships": 48384,
+  "progression_shape_checks": 8064
+}
