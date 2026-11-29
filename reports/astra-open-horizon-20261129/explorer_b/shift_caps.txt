@@ -1,0 +1,4 @@
+exact entropy comparison and both integer thresholds passed
+periods 2..14: 2046 primitive positive rational cycles, 24177 shifts, 1303 order-two shifts
+'CollatzHorizon.ShiftHeightCap.capStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzHorizon.ShiftHeightCap.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]

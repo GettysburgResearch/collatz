@@ -1,0 +1,106 @@
+{
+  "scope": "Five selected finite algebraic roots and exact bounded replays; not analytic proof verification",
+  "new_selected_roots": 5,
+  "cumulative_selected_roots": 116,
+  "modules": [
+    {
+      "scope": "Finite shifted-height cap algebra and rational-cycle enumeration only, not the analytic cycle theorem",
+      "started_utc": "2026-11-29T16:55:42.645052+00:00",
+      "temporary_directory": "/tmp/collatz_checkpoint20_shift_2yih9ynt",
+      "module": "ShiftHeightCap",
+      "source_sha256": "f446db497fbf43fff7be0c3b7c63007950fbb9e74617d66a70aadf0e0ad88aa3",
+      "roots": [
+        "CollatzHorizon.ShiftHeightCap.capStep",
+        "CollatzHorizon.ShiftHeightCap.propagate"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "-o",
+            "ShiftHeightCap.olean",
+            "ShiftHeightCap.lean"
+          ],
+          "returncode": 0,
+          "stdout": "'CollatzHorizon.ShiftHeightCap.capStep' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.ShiftHeightCap.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "Audit.lean"
+          ],
+          "returncode": 0,
+          "stdout": "CollatzHorizon.ShiftHeightCap.capStep (d x y k : Nat) (yb xb : Bool) (hy : d \u2264 y) (hk : 1 \u2264 k) (bound : y \u2264 k * x) :\n  CollatzHorizon.ShiftHeightCap.edge d y yb \u2264\n    k * 3 ^ CollatzHorizon.ShiftHeightCap.cost yb xb * CollatzHorizon.ShiftHeightCap.edge d x xb\n'CollatzHorizon.ShiftHeightCap.capStep' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzHorizon.ShiftHeightCap.propagate {d x y X Y : Nat} {w : List (Bool \u00d7 Bool)}\n  (tr : CollatzHorizon.ShiftHeightCap.Trace d x y w X Y) (k : Nat) (hk : 1 \u2264 k) (hb : y \u2264 k * x) :\n  Y \u2264 k * 3 ^ CollatzHorizon.ShiftHeightCap.costSum w * X\n'CollatzHorizon.ShiftHeightCap.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "python",
+            "-X",
+            "utf8",
+            "-B",
+            "/workspace/scratch/ed4f5fd9f2a6/collatz_b/research/astra-open-horizon-20261129/explorer_b/check_shift_caps.py"
+          ],
+          "returncode": 0,
+          "stdout": "exact entropy comparison and both integer thresholds passed\nperiods 2..14: 2046 primitive positive rational cycles, 24177 shifts, 1303 order-two shifts\n",
+          "stderr": ""
+        }
+      ],
+      "success": true,
+      "finished_utc": "2026-11-29T16:55:44.226175+00:00"
+    },
+    {
+      "scope": "Finite cleared affine traces and exact rational anchor agreements only, not external Diophantine bounds",
+      "started_utc": "2026-11-29T16:56:31.082308+00:00",
+      "temporary_directory": "/tmp/collatz_checkpoint20_sparse_zj2skvbq",
+      "module": "SparsePowerParity",
+      "source_sha256": "8956fcdf2e8f7730a9db5d8b9588dad275c3169f11a25af3cdeaa4f1b35275ab",
+      "roots": [
+        "CollatzHorizon.SparsePowerParity.affine",
+        "CollatzHorizon.SparsePowerParity.interceptBound",
+        "CollatzHorizon.SparsePowerParity.sparseResidual"
+      ],
+      "commands": [
+        {
+          "argv": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "-o",
+            "SparsePowerParity.olean",
+            "SparsePowerParity.lean"
+          ],
+          "returncode": 0,
+          "stdout": "'CollatzHorizon.SparsePowerParity.affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.SparsePowerParity.interceptBound' depends on axioms: [propext, Quot.sound]\n'CollatzHorizon.SparsePowerParity.sparseResidual' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "Audit.lean"
+          ],
+          "returncode": 0,
+          "stdout": "CollatzHorizon.SparsePowerParity.affine {n : Int} {t q D : Nat} {x : Int}\n  (w : CollatzHorizon.SparsePowerParity.ClearedTrace n t q D x) : 2 ^ t * x = 3 ^ q * n + \u2191D\n'CollatzHorizon.SparsePowerParity.affine' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzHorizon.SparsePowerParity.interceptBound {n : Int} {t q D : Nat} {x : Int}\n  (w : CollatzHorizon.SparsePowerParity.ClearedTrace n t q D x) : D + 2 ^ t \u2264 3 ^ t\n'CollatzHorizon.SparsePowerParity.interceptBound' depends on axioms: [propext, Quot.sound]\nCollatzHorizon.SparsePowerParity.sparseResidual {A g B : Int} {k t q D : Nat} {x : Int}\n  (w : CollatzHorizon.SparsePowerParity.ClearedTrace (A * g ^ k + B) t q D x) (d p : Int) :\n  2 ^ t * (d * x - p) = d * 3 ^ q * A * g ^ k + (d * (3 ^ q * B + \u2191D) - 2 ^ t * p)\n'CollatzHorizon.SparsePowerParity.sparseResidual' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "argv": [
+            "python",
+            "-X",
+            "utf8",
+            "-B",
+            "/workspace/scratch/ed4f5fd9f2a6/collatz_b/research/astra-open-horizon-20261129/explorer_b/check_sparse_power_parity.py"
+          ],
+          "returncode": 0,
+          "stdout": "17982 exact moving residuals; 17969 full common prefixes; 445 forced-rise endpoints\n",
+          "stderr": ""
+        }
+      ],
+      "success": true,
+      "finished_utc": "2026-11-29T16:56:31.839679+00:00"
+    }
+  ]
+}

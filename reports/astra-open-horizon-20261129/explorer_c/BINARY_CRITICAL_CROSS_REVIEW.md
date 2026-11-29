@@ -1,0 +1,10 @@
+# Independent review of the binary critical support
+
+I checked explorer A's [binary support and abscissa note](../../../research/astra-open-horizon-20261129/explorer_a/BINARY_SUPPORT_OF_CRITICAL_THERMAL_LAWS.md) at local source pin 6ab74c88360c269c72f80df56f055b75931934ee. This review concerns the written argument.
+
+* At fixed raw length \(h\) and odd grade \(q\), the numerator \(\sum_j3^{q-j}2^{t_j}\) recovers the least occupied position by its binary valuation. Subtraction recovers the remaining positions. A specified ternary terminal residue and an intercept bound \(B\) thus admit at most \(1+B/\Lambda_h\) words. Iterating the branch upper and integrating the overlapping images correctly gives \(\Lambda_h^p+B\Lambda_h^{p-1}\).
+* At a running coefficient minimum every suffix multiplier is at most one and the intercept is at most \(h/2\). The grade sum is geometric with ratio three. Borel–Cantelli applies for \(A>2/(p-1)\). A small value at an arbitrary large date produces a record at an earlier date with at least as strong a polynomial violation, and the record dates tend to infinity along a subsequence. The parity-address map preserves the dyadic prefix metric, which gives the stated binary dimension bound.
+* The finite ordinary Gibbs branch ratio and the normalized critical inverse equation both have the claimed upper orientation. Fixed cylinders and their images are clopen, so the bound survives weak convergence. This applies even to the infinite-defect sector. The binary exceptional set is universal; the theorem does not assert that any individual limiting law has its full dimension.
+* I independently obtained the same Mellin lower bound by using \(d(n)\ge\Lambda_h^{-1}\) over one complete dyadic source window and summing the binomial grades with weight \(\min(1,\Lambda_h^s)\). The switch occurs at \(p=-\log_2(1-\log_3 2)\), in agreement with A's sublevel optimization.
+
+I found no gap in these claims. They leave open the occurrence of genuinely aperiodic binary support on an escaping ordinary component.

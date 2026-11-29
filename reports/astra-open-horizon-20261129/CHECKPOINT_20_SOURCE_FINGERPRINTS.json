@@ -1,0 +1,50 @@
+{
+  "scope": "Exact reviewed sources, not certification of external analytic inputs",
+  "files": [
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/ALL_SHIFT_SEPARATION.md",
+      "sha256": "6c4b9b22923a0fdd4a5c72486c64b588bbfda55a4280f39111084cc6f85a10e1",
+      "bytes": 7507
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/ShiftHeightCap.lean",
+      "sha256": "f446db497fbf43fff7be0c3b7c63007950fbb9e74617d66a70aadf0e0ad88aa3",
+      "bytes": 2024
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/check_shift_caps.py",
+      "sha256": "ff1a5b98356187e23f66c90b142dd9d5ac35c3dcf385132396434aa611a9a4ff",
+      "bytes": 2276
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/SPARSE_POWER_PARITY.md",
+      "sha256": "bccdc1b7efca82ca0495d04758a0f9e8979d04df3dac9bfd5577e35c85b7545d",
+      "bytes": 8311
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/SparsePowerParity.lean",
+      "sha256": "8956fcdf2e8f7730a9db5d8b9588dad275c3169f11a25af3cdeaa4f1b35275ab",
+      "bytes": 1415
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/check_sparse_power_parity.py",
+      "sha256": "bc083bd54612d3d61ccc8acc592d9312c10eaca561cc690d16fe18fffa02cc0d",
+      "bytes": 2036
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/CRITICAL_THERMAL_DIAGONAL.md",
+      "sha256": "1052b59203b0c5c7a14a52a307c9ad0c0e49a1873d0d64eda4fdad56c81c60d6",
+      "bytes": 10591
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/CENTERED_CRITICAL_ORDINARY_FAMILIES.md",
+      "sha256": "ca7ad8128cc1ad278e77588dbfe0cd9f00f1794befdf57c6b87900cd11f4b9ea",
+      "bytes": 7580
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_a/BINARY_SUPPORT_OF_CRITICAL_THERMAL_LAWS.md",
+      "sha256": "1d12296e3974a5adf97a9e9721416288ab6f58946d79d2fed2ab9fa477504aa9",
+      "bytes": 8125
+    }
+  ]
+}
