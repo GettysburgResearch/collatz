@@ -90,6 +90,14 @@ A separate [full-conductor concentration attempt](CONDITIONAL_RESIDUE_ATTEMPT.md
 
 [Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_09_REVIEW.md) · [Fresh replay and seven locally compiled roots](../../reports/astra-open-horizon-20261129/CHECKPOINT_09_COORDINATOR_REPLAY.json). The cumulative selected finite/algebraic Lean count is **59**. The infinite theorems retain their written and external dependencies. Work continues on an actual convergence or exclusion argument.
 
+## Checkpoint 10
+
+[Catalan frontier ternary tests](explorer_c/CATALAN_FRONTIER_TERNARY_TESTS.md) give a universal family of finite rare-cylinder tests which a hypothetical escaping trunk must satisfy on a positive fraction of levels. Every positive empirical trit limit assigns at least 0.213357 of its mass to a specified Haar-null union. Typical actual inverse rays eventually avoid the same tests at growing precision, including every competing short history. Their negative imbalance levels have the complete fair Catalan word law on mesoscopic intervals. The moving-root passage clock retains an initial trunk before its Brownian regime; no equality of the two end laws is asserted.
+
+The [product clock criterion](explorer_b/PRODUCT_CLOCK_SYNCHRONIZATION.md) now has a deterministic interpretation: a nonpositive aggregate odd-count defect, when all factor endpoints equal one, forces the product endpoint onto a positive cycle. This uses the externally written finite-path four-thirds bound. [Complete cross-date column tests](explorer_b/REFINEMENT_COLUMN_CONTROL.md) retain one genuine infinite signed boundary control. The [real/binary source gate](explorer_b/REAL_BINARY_SOURCE_GATE.md) credits the prior identification of an unsupported transfer between completions and supplies an illustrative bounded-digit control.
+
+[Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_10_REVIEW.md) · [Five freshly compiled finite roots](../../reports/astra-open-horizon-20261129/CHECKPOINT_10_COORDINATOR_REPLAY.json) · [Outside fixed-barrier and leakage inputs](../../reports/astra-open-horizon-20261129/OUTSIDE_FIXED_BARRIER_AND_LEAKAGE.md). The cumulative selected local finite/algebraic Lean count is **64**. External formalization reports and local compilation remain distinct. The search continues toward an actual ordinary-orbit closure.
+
 ## Research standard
 
 A [statement-level intake of two outside complete-proof claims](../../reports/astra-open-horizon-20261129/EXTERNAL_CLAIM_TRIAGE.md) records why their archived Lean declarations do not supply unconditional universal convergence. Neither external package was rebuilt here. The conclusion follows from their explicit theorem statements and assumptions, without disputing a report that a file compiles.

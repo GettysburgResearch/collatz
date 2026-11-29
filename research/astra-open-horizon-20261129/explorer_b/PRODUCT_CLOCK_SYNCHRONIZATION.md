@@ -87,3 +87,13 @@ eventually, since every positive cycle has \(\alpha K<U\), including \(1,2\). Fo
 ## Verification
 
 The [local Lean kernel](ProductLapClock.lean) proves the equivalence of the two integral clock constraints with their cleared lap equation, the fixed-grade necessity on the standard cycle, and a discrete crossing lemma for the phase walk. The [finite replay](check_product_lap_clock.py) checks these arithmetic identities on abstract lap schedules and tests the two ordinary clocks directly for a finite positive-integer range. Neither finite verification checks the number-theoretic limiting arguments, the analytic source inputs, or the existence of an additional ordinary cycle. [Receipt](../../../reports/astra-open-horizon-20261129/explorer_b/product-lap-clock-replay.txt)
+
+## A finite cyclicity certificate from the four-thirds residue bound
+
+There is a stronger pointwise conclusion for both finite tests. Whenever either test succeeds, its product endpoint \(T^{s+t}(pq)\) is already cyclic. This conclusion also applies to any number of positive factors \(a_1,\ldots,a_r\) with prescribed dates \(s_i\) satisfying \(T^{s_i}a_i=1\). Put \(n=\prod_i a_i,\ s=\sum_i s_i,\ J=Q_s(n)-\sum_i Q_{s_i}(a_i)\). If \(J\le0\), then \(T^sn\) is cyclic.
+
+Indeed a nonperiodic endpoint \(y=T^sn\) forces every departed product state to be distinct and greater than one. Departure from \(1\) would already put the product on the standard cycle. The finite-path residue bound of Nikzad, Frinkle and Bagherzadeh gives \(\exp C_s(n)<4/3\) for exactly these hypotheses. Subtracting the finite multiplicative identities gives
+\[
+  y=3^J\exp\!\left(C_s(n)-\sum_i C_{s_i}(a_i)\right)<(4/3)3^J.
+\]
+For \(J\le0\) this yields \(y=1\) or an impossible positive height below one. Either contradicts a nonperiodic endpoint. The finite tests use the genuine endpoint equality of all factors and the positive product identity. Verification in this packet is a written deduction from the cited external bound. Its published finite computations have not been independently replayed here. The limiting formulas (1) and (2) retain their separate proofs above. [Nikzad, Frinkle and Bagherzadeh, *On Bounds for Reciprocal Sums and Residues in Collatz Orbits, and Their Consequences*, Theorem 2.22, printed pp. 35–36](https://hexagonmath.org/pdf/2611.00033v1)

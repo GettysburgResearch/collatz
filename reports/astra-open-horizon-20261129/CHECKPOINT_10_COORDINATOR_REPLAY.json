@@ -1,0 +1,47 @@
+{
+  "scope": "Finite arithmetic Lean roots only; the analytic and Brownian conclusions remain source-qualified written mathematics",
+  "source_local_commit": "f863fdb591912c9ba5af622f99b4a5526037e347",
+  "source_path": "research/astra-open-horizon-20261129/explorer_c/CatalanSeparator.lean",
+  "source_sha256": "21ad2e71fed8e74408369d6708e0439f0cfb3a6175b7910d42c6554ef9fe3c14",
+  "source_git_blob": "8d2d010baf68a6f12990e19f6c0da23d8c1a8cf7",
+  "fresh_directory": "/tmp/collatz_checkpoint10_c_ix8whx48",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "roots": [
+    "CatalanSeparator.catalan_generating_root",
+    "CatalanSeparator.chernoff_decay",
+    "CatalanSeparator.real_budget_comparison",
+    "CatalanSeparator.finite_cost_count",
+    "CatalanSeparator.negative_five"
+  ],
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "CatalanSeparator.olean",
+        "CatalanSeparator.lean"
+      ],
+      "returncode": 0,
+      "stdout": "'CatalanSeparator.catalan_generating_root' does not depend on any axioms\n'CatalanSeparator.chernoff_decay' does not depend on any axioms\n'CatalanSeparator.real_budget_comparison' does not depend on any axioms\n'CatalanSeparator.finite_cost_count' depends on axioms: [propext, Quot.sound]\n'CatalanSeparator.negative_five' does not depend on any axioms\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "returncode": 0,
+      "stdout": "CatalanSeparator.catalan_generating_root : 3 * 6 * 11 * 108 = 11 ^ 2 * 108 + 3 * 77 * 6 ^ 2\n'CatalanSeparator.catalan_generating_root' does not depend on any axioms\nCatalanSeparator.chernoff_decay : 6 ^ 4 * 108 ^ 7 < 11 ^ 4 * 77 ^ 7\n'CatalanSeparator.chernoff_decay' does not depend on any axioms\nCatalanSeparator.real_budget_comparison : 3 ^ 241 < 2 ^ 382\n'CatalanSeparator.real_budget_comparison' does not depend on any axioms\nCatalanSeparator.finite_cost_count (k : Nat) (xs : List Nat) : (k + 1) * CatalanSeparator.above k xs \u2264 xs.sum\n'CatalanSeparator.finite_cost_count' depends on axioms: [propext, Quot.sound]\nCatalanSeparator.negative_five : 9 * -5 + 5 = 8 * -5 \u2227 -5 % 3 = 1\n'CatalanSeparator.negative_five' does not depend on any axioms\n",
+      "stderr": ""
+    }
+  ],
+  "numerical_diagnostics_not_formal": {
+    "gamma": "1.4094208396532090045824043308124364561686709210076",
+    "a_star": "1.7916906393511078501764932691028862121137113202086",
+    "forced_mass": "0.21335703346440686307250774934120203691862822194185",
+    "dimension_at_7_over_4": "0.99534432682461446870701866786738847199587867300034"
+  },
+  "cumulative_selected_local_roots": 64
+}

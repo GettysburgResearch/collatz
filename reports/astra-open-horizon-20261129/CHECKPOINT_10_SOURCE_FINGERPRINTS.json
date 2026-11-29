@@ -1,0 +1,52 @@
+{
+  "checkpoint": 10,
+  "created_utc": "2026-11-29T13:59:00Z",
+  "scope": "Reviewed source identity, not a formal verification of analytic proofs. Agent commit IDs are local shared-object identifiers; published repository ancestry differs. Use relative source links in CHECKPOINT_10_REVIEW.md.",
+  "entries": [
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/CATALAN_FRONTIER_TERNARY_TESTS.md",
+      "reviewed_agent_commit_local": "f863fdb591912c9ba5af622f99b4a5526037e347",
+      "reviewed_source_git_blob": "02943954b9e5859bd9029b3f42c28677a58174d1",
+      "published_content_git_blob": "02943954b9e5859bd9029b3f42c28677a58174d1",
+      "reviewed_source_sha256": "13b732c5bdc13a2f253a384e547ac4c7c272e6ef48f32811bc30a65ad7daea5c",
+      "published_content_sha256": "13b732c5bdc13a2f253a384e547ac4c7c272e6ef48f32811bc30a65ad7daea5c",
+      "comparison": "Exact byte match."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_c/CatalanSeparator.lean",
+      "reviewed_agent_commit_local": "f863fdb591912c9ba5af622f99b4a5526037e347",
+      "reviewed_source_git_blob": "8d2d010baf68a6f12990e19f6c0da23d8c1a8cf7",
+      "published_content_git_blob": "8d2d010baf68a6f12990e19f6c0da23d8c1a8cf7",
+      "reviewed_source_sha256": "21ad2e71fed8e74408369d6708e0439f0cfb3a6175b7910d42c6554ef9fe3c14",
+      "published_content_sha256": "21ad2e71fed8e74408369d6708e0439f0cfb3a6175b7910d42c6554ef9fe3c14",
+      "comparison": "Exact byte match."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/REFINEMENT_COLUMN_CONTROL.md",
+      "reviewed_agent_commit_local": "a5076c5f9f57e8474eca922020cd3149b64b4623",
+      "reviewed_source_git_blob": "243c7b60be7202662d03c5f2e6db07da352bf155",
+      "published_content_git_blob": "243c7b60be7202662d03c5f2e6db07da352bf155",
+      "reviewed_source_sha256": "0ab7fb8b28d27360b712aa61d9d2d1d86cd898dcbe24880e5c34f236172ed812",
+      "published_content_sha256": "0ab7fb8b28d27360b712aa61d9d2d1d86cd898dcbe24880e5c34f236172ed812",
+      "comparison": "Exact byte match."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/PRODUCT_CLOCK_SYNCHRONIZATION.md",
+      "reviewed_agent_commit_local": "a5076c5f9f57e8474eca922020cd3149b64b4623",
+      "reviewed_source_git_blob": "bd611518e530c716727e5931b661d73f90324fc1",
+      "published_content_git_blob": "cca3d5ac2c8fb861d27dd32cc6290cd2cf519944",
+      "reviewed_source_sha256": "d592f0a526ac736c7d7b9a21f570d84d1d416ee517a368fd5258e8e9e7d8d028",
+      "published_content_sha256": "1c4fc590b612292ee433cfb674e40191ba129354059e9e4b4f896214c911663a",
+      "comparison": "Only change is the checkpoint-9 correction from a local unpublished commit reference to the corresponding immutable published checkpoint-8 source URL. Mathematical text is identical."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_b/REAL_BINARY_SOURCE_GATE.md",
+      "reviewed_agent_commit_local": "52a717ce29e3ff5bdd864f0e94e3ed627bc520c7",
+      "reviewed_source_git_blob": "8e87164202fcb1532317e6a387ac576c6e78dc90",
+      "published_content_git_blob": "8e87164202fcb1532317e6a387ac576c6e78dc90",
+      "reviewed_source_sha256": "435e105eef22c4ec7369784495d43de04c55012cf63a6541d9c12af5ddc07b5f",
+      "published_content_sha256": "435e105eef22c4ec7369784495d43de04c55012cf63a6541d9c12af5ddc07b5f",
+      "comparison": "Exact byte match."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+'CatalanSeparator.catalan_generating_root' does not depend on any axioms
+'CatalanSeparator.chernoff_decay' does not depend on any axioms
+'CatalanSeparator.real_budget_comparison' does not depend on any axioms
+'CatalanSeparator.finite_cost_count' depends on axioms: [propext, Quot.sound]
+'CatalanSeparator.negative_five' does not depend on any axioms
