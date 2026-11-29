@@ -1,0 +1,48 @@
+{
+  "checkpoint": 17,
+  "scope": "Identity of the reviewed source bytes, not mathematical verification",
+  "entries": [
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_a/DYADIC_PREFIX_FUSION_RAYS.md",
+      "reviewed_agent_commit_local": "eb3342f07f99dee46c3da0c3e1e9a949b1c59c06",
+      "git_blob": "98c3f21ac8ce42dd10465ab1604fdb18f40af603",
+      "sha256": "05409f83ea97f781e2bf193bd6f1decf30e12a1a59b1d4774b672da6049b0e74",
+      "comparison": "Exact byte match at the review pin."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_a/DyadicPrefixRays.lean",
+      "reviewed_agent_commit_local": "eb3342f07f99dee46c3da0c3e1e9a949b1c59c06",
+      "git_blob": "625f3dc06dad31c2743d925f1a5054b051824016",
+      "sha256": "b584f8fbb2a4e6a1ccac4d8e8f9cb8be454ca6eb8cee957d3b0b3b15999ccf65",
+      "comparison": "Exact byte match at the review pin."
+    },
+    {
+      "path": "reports/astra-open-horizon-20261129/explorer_a/dyadic-prefix-lean.txt",
+      "reviewed_agent_commit_local": "eb3342f07f99dee46c3da0c3e1e9a949b1c59c06",
+      "git_blob": "bf45706f0f2dc8c0d7be76270c22f30a294a8147",
+      "sha256": "c27632449fa9caf2eb027ea65e4c7d6e7420492f604ffd4f55de1c3e0c2cf629",
+      "comparison": "Exact byte match at the review pin."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_a/FIXED_DYADIC_ANCHOR_RETURNS.md",
+      "reviewed_agent_commit_local": "b6df3b8a33595a172bc8f99785ab237bfa0e8a2f",
+      "git_blob": "c39bc29ae2189d1eed825dadf5aac7facbaf2743",
+      "sha256": "21307105a87f9369c11a57b65acc9bcbf28388f05591a242d025fd666d4b744e",
+      "comparison": "Exact byte match at the review pin."
+    },
+    {
+      "path": "research/astra-open-horizon-20261129/explorer_a/LOCAL_SPECTRUM_COUNTS_AND_SPARSE_CUTS.md",
+      "reviewed_agent_commit_local": "b6df3b8a33595a172bc8f99785ab237bfa0e8a2f",
+      "git_blob": "395e77c340e296e6456b7d0a9a359a3bfcf374d4",
+      "sha256": "ebc589973967e46e5fb7e6ddd00aec0b924bd1e13e8f0b7b9073d76ca92dedac",
+      "comparison": "Exact byte match at the review pin."
+    },
+    {
+      "path": "reports/astra-open-horizon-20261129/explorer_c/DYADIC_PREFIX_RAY_CROSS_REVIEW.md",
+      "reviewed_agent_commit_local": "43814630538c6028760e77270414ff1136f133e1",
+      "git_blob": "c7c17c77a4fcc861a314bab0687e46116d180ecb",
+      "sha256": "433d2feefa6f2b2706e386d884d750d58fa72acb9ae11d8cc489b9c05d871a03",
+      "comparison": "Exact byte match at the review pin."
+    }
+  ]
+}

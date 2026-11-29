@@ -1,0 +1,6 @@
+'OpenHorizon.DyadicPrefixRays.traceDouble' depends on axioms: [propext]
+'OpenHorizon.DyadicPrefixRays.traceTower' depends on axioms: [propext]
+'OpenHorizon.DyadicPrefixRays.oddThirdRay' depends on axioms: [propext, Quot.sound]
+'OpenHorizon.DyadicPrefixRays.evenThirdRay' depends on axioms: [propext, Quot.sound]
+'OpenHorizon.DyadicPrefixRays.thirdRay' depends on axioms: [propext, Quot.sound]
+'OpenHorizon.DyadicPrefixRays.thirdRayEdge' depends on axioms: [propext, Quot.sound]
