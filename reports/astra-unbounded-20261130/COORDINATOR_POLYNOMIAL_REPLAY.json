@@ -1,0 +1,64 @@
+{
+  "scope": "finite integer polynomial identities and bounded replay, not the asymptotic polynomial or prime-table theorems",
+  "started_utc": "2026-11-29T22:56:19.222928+00:00",
+  "files": {
+    "PolynomialFusion.lean": "ddb689e9fb7f46142d78b0a46d416f4cf2be7aeb6f371420138bc53a7e57b8a3",
+    "check_polynomial_fusion.py": "dd99bf884561930176428f634639d7ba98e9f48fd99fb38879bef33b8dd3fcc8",
+    "POLYNOMIAL_FUSION.md": "6a1c7161fb052a18de720964945dd62496758ce30ee7f90234404279ed392521",
+    "CONSECUTIVE_PRIME_PRODUCT_TABLES.md": "e3b35988e39a7be22f58320d4cff78bf9c257d8f169b42eb6b1b58e114aec231"
+  },
+  "runs": [
+    {
+      "argv": [
+        "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+        "-o",
+        "PolynomialFusion.olean",
+        "PolynomialFusion.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Collatz.Unbounded.PolynomialFusion.polynomialSecant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Collatz.Unbounded.PolynomialFusion.oddSecant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Collatz.Unbounded.PolynomialFusion.taylor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Collatz.Unbounded.PolynomialFusion.criticalExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Collatz.Unbounded.PolynomialFusion.midpointSquare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Collatz.Unbounded.PolynomialFusion.equalSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+        "Check.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "Collatz.Unbounded.PolynomialFusion.polynomialSecant (cs : List Int) (x y : Int) :\n  Collatz.Unbounded.PolynomialFusion.eval cs x - Collatz.Unbounded.PolynomialFusion.eval cs y =\n    (x - y) * Collatz.Unbounded.PolynomialFusion.secant cs x y\n'Collatz.Unbounded.PolynomialFusion.polynomialSecant' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatz.Unbounded.PolynomialFusion.oddSecant (cs : List Int) (k x y : Int) :\n  (2 * k + 1) * x + 2 * Collatz.Unbounded.PolynomialFusion.eval cs x -\n      ((2 * k + 1) * y + 2 * Collatz.Unbounded.PolynomialFusion.eval cs y) =\n    (x - y) * (2 * (k + Collatz.Unbounded.PolynomialFusion.secant cs x y) + 1)\n'Collatz.Unbounded.PolynomialFusion.oddSecant' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatz.Unbounded.PolynomialFusion.taylor (cs : List Int) (r h : Int) :\n  Collatz.Unbounded.PolynomialFusion.eval cs (r + h) =\n    Collatz.Unbounded.PolynomialFusion.eval cs r + h * Collatz.Unbounded.PolynomialFusion.deriv cs r +\n      h ^ 2 * Collatz.Unbounded.PolynomialFusion.remainder cs r h\n'Collatz.Unbounded.PolynomialFusion.taylor' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatz.Unbounded.PolynomialFusion.criticalExpansion (cs : List Int) (r s c u : Int)\n  (derivative : Collatz.Unbounded.PolynomialFusion.deriv cs r = s * c) :\n  Collatz.Unbounded.PolynomialFusion.eval cs (r + 2 * s * u) =\n    Collatz.Unbounded.PolynomialFusion.eval cs r +\n      2 * s ^ 2 * (c * u + 2 * u ^ 2 * Collatz.Unbounded.PolynomialFusion.remainder cs r (2 * s * u))\n'Collatz.Unbounded.PolynomialFusion.criticalExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatz.Unbounded.PolynomialFusion.midpointSquare (p a b : Int) :\n  (p + a + b) ^ 2 = (p + 2 * a) * (p + 2 * b) + (a - b) ^ 2\n'Collatz.Unbounded.PolynomialFusion.midpointSquare' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatz.Unbounded.PolynomialFusion.equalSum (p a b c d : Int) (heq : a + b = c + d) :\n  (p + a) * (p + b) - (p + c) * (p + d) = a * b - c * d\n'Collatz.Unbounded.PolynomialFusion.equalSum' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "/workspace/scratch/33e8dff2e732/collatz/research/astra-unbounded-20261130/explorer_b/check_polynomial_fusion.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"binary\": {\n    \"absorbed_two_lift_trials\": 1373,\n    \"high_bits_checked\": 2816,\n    \"polynomials\": 6,\n    \"strata\": 44,\n    \"tail_congruences\": 48,\n    \"two_lift_trials\": 9216\n  },\n  \"prime_sample\": {\n    \"adjacent_pairs\": 1500,\n    \"counted_midpoint_mergers\": {\n      \"10\": 27,\n      \"30\": 139,\n      \"70\": 293\n    },\n    \"first_prime\": 100003,\n    \"last_prime\": 117563\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python",
+        "-O",
+        "-B",
+        "/workspace/scratch/33e8dff2e732/collatz/research/astra-unbounded-20261130/explorer_b/check_polynomial_fusion.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"binary\": {\n    \"absorbed_two_lift_trials\": 1373,\n    \"high_bits_checked\": 2816,\n    \"polynomials\": 6,\n    \"strata\": 44,\n    \"tail_congruences\": 48,\n    \"two_lift_trials\": 9216\n  },\n  \"prime_sample\": {\n    \"adjacent_pairs\": 1500,\n    \"counted_midpoint_mergers\": {\n      \"10\": 27,\n      \"30\": 139,\n      \"70\": 293\n    },\n    \"first_prime\": 100003,\n    \"last_prime\": 117563\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "replay_outputs_identical": true,
+  "finished_utc": "2026-11-29T22:56:20.417171+00:00"
+}

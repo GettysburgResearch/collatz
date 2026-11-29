@@ -4,6 +4,16 @@
 
 This pass starts from main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a` and reads the unmerged frontier at frozen commits. Its purpose is to pursue complete ordinary-integer convergence, with independent mathematical exploration and changes of direction when warranted. A theorem conditional on an unproved covering or recurrence assertion is not a proof of Collatz.
 
+## Checkpoint 1
+
+- [Two-ended periodic edit rigidity](explorer_a/TWO_ENDED_PERIODIC_EDIT_RIGIDITY.md): a fixed nonstandard positive cycle is superlogarithmically edit-separated from the entire ordinary inverse tree of one. Combined with the escape bound, this allows an arbitrary source-dependent coefficient in a logarithmic covering criterion. Construction of those covers remains open.
+- [Elementary record certificate](ELEMENTARY_RECORD_EDIT_CERTIFICATE.md): an explicit finite integer test recovers PR224's same square-root record coefficient without its outside interval-compression input. This is a simplified proof route, not a new coefficient.
+- [Polynomial coalescence](explorer_b/POLYNOMIAL_FUSION.md): the existing oriented binary absorption estimate extends to arbitrary integral polynomials, with a uniform bound that retains critical derivative strata and moving lower coefficients.
+- [Consecutive-prime product tables](explorer_b/CONSECUTIVE_PRIME_PRODUCT_TABLES.md): on almost every sufficiently high short block of consecutive primes, bounded-degree products coalesce at early common clocks precisely according to their nonconstant polynomial coefficients. This is an RH-free sampled-family theorem; it does not identify their eventual components.
+
+[Coordinator reconstruction and evidence](../../reports/astra-unbounded-20261130/CHECKPOINT_01_REVIEW.md).
+Nine finite algebraic Lean roots were freshly compiled and independently imported. The infinite results remain written arguments with their exact inputs stated.
+
 The map throughout is the shortcut map
 
 \[

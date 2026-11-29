@@ -1,0 +1,55 @@
+{
+  "scope": "finite edited affine telescopes and exact dual products; not the Subspace Theorem or its asymptotic application",
+  "started_utc": "2026-11-29T23:02:42.616230+00:00",
+  "files": {
+    "TWO_ENDED_PERIODIC_EDIT_RIGIDITY.md": "04af1b4bdab5a4ca90dc20a389b4d12738c52eb45f34c14a9dc12d990572ad20",
+    "PeriodicEditTelescope.lean": "005d8b8089cb2c6dcf946e6f49be476521a011cfe9cb348b1073a4327fff55d4",
+    "check_periodic_edits.py": "27ae442f12aab43a824d77f2b5d8174aade39b8413ad6bba18399886c28d4ee2"
+  },
+  "runs": [
+    {
+      "argv": [
+        "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+        "-o",
+        "PeriodicEditTelescope.olean",
+        "PeriodicEditTelescope.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'Collatz.Unbounded.PeriodicEdit.columnDifference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Collatz.Unbounded.PeriodicEdit.composeDifferences' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Collatz.Unbounded.PeriodicEdit.fullTelescope' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+        "Check.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "Collatz.Unbounded.PeriodicEdit.columnDifference (two three den y y' phase phase' z : Int)\n  (step : two * y' = three * y + z) :\n  two * (den * y' - phase') = three * (den * y - phase) + (three * phase + den * z - two * phase')\n'Collatz.Unbounded.PeriodicEdit.columnDifference' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatz.Unbounded.PeriodicEdit.composeDifferences (two\u2081 two\u2082 three\u2081 three\u2082 d\u2080 d\u2081 d\u2082 c\u2081 c\u2082 : Int)\n  (first : two\u2081 * d\u2081 = three\u2081 * d\u2080 + c\u2081) (next : two\u2082 * d\u2082 = three\u2082 * d\u2081 + c\u2082) :\n  two\u2081 * two\u2082 * d\u2082 = three\u2082 * three\u2081 * d\u2080 + three\u2082 * c\u2081 + two\u2081 * c\u2082\n'Collatz.Unbounded.PeriodicEdit.composeDifferences' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatz.Unbounded.PeriodicEdit.fullTelescope {blocks : List Collatz.Unbounded.PeriodicEdit.Block} {d e : Int}\n  (path : Collatz.Unbounded.PeriodicEdit.Connects blocks d e) :\n  (Collatz.Unbounded.PeriodicEdit.scales blocks).fst * e =\n    (Collatz.Unbounded.PeriodicEdit.scales blocks).snd * d + Collatz.Unbounded.PeriodicEdit.defectSum blocks\n'Collatz.Unbounded.PeriodicEdit.fullTelescope' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "/workspace/scratch/33e8dff2e732/collatz/research/astra-unbounded-20261130/explorer_a/check_periodic_edits.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"alignments\": 7776,\n  \"dual_products\": 6797,\n  \"nonzero_group_defects\": 7266,\n  \"zero_group_defects\": 510\n}\n",
+      "stderr": "",
+      "expected": "pass"
+    },
+    {
+      "argv": [
+        "python",
+        "-O",
+        "-B",
+        "/workspace/scratch/33e8dff2e732/collatz/research/astra-unbounded-20261130/explorer_a/check_periodic_edits.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "Use normal Python so exact assertions execute.\n",
+      "expected": "reject optimized mode before checks"
+    }
+  ],
+  "finished_utc": "2026-11-29T23:02:46.566470+00:00"
+}

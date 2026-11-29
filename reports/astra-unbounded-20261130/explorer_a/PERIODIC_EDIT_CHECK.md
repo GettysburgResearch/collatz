@@ -1,0 +1,7 @@
+# Exact checks for the periodic edit telescope
+
+The written theorem is in [TWO_ENDED_PERIODIC_EDIT_RIGIDITY.md](../../../research/astra-unbounded-20261130/explorer_a/TWO_ENDED_PERIODIC_EDIT_RIGIDITY.md). Its Subspace Theorem step and global asymptotic conclusion are written mathematics.
+
+Local Lean 4.36.0 with Std checked [PeriodicEditTelescope.lean](../../../research/astra-unbounded-20261130/explorer_a/PeriodicEditTelescope.lean). The three roots in namespace Collatz.Unbounded.PeriodicEdit were columnDifference, composeDifferences and fullTelescope. The last is proved by induction on a list of arbitrary affine blocks. The compiler printed precisely propext, Classical.choice and Quot.sound for each of the three roots. Compilation exited successfully.
+
+[check_periodic_edits.py](../../../research/astra-unbounded-20261130/explorer_a/check_periodic_edits.py) replayed 7,776 alignments of five columns. Each column advances both arms, advances the ordinary arm only, or advances the reference only. There were eight positive starting integers at each of four rational or integer reference phases. The exact two- and three-adic absolute-value products were checked in 6,797 alignments with nonzero endpoints and at least one nonzero individual defect. Grouping all five columns produced a zero net defect in 510 cases and a nonzero defect in 7,266. These controls check equations (4)–(7) on their stated finite range. They impose no sampling model for an escaping integer or a hypothetical additional cycle.
