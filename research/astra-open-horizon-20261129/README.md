@@ -1,6 +1,8 @@
 # Open-horizon Collatz research pass
 
-**Status: active research; Collatz remains unresolved.**
+**Status: final audit of the nine-hour pass; Collatz remains unresolved.**
+
+Start with the [final handoff](FINAL_HANDOFF.md) for the strongest results, verification scope, and remaining barriers.
 
 Requested interval: **29 November 2026, 08:54:25–17:54:25 UTC** (**10:54:25–19:54:25 Jerusalem**). Three independent GPT-6.2 Astra agents at ultra reasoning effort and the coordinator are pursuing a complete argument, with freedom to choose and change approaches.
 
@@ -138,3 +140,9 @@ The aim is to prove every positive integer reaches 1, or produce a verified coun
 
 The agent directories denote ownership, not a predetermined mathematical agenda. Research continues after intermediate results; the remaining work must establish an actual dynamical closure, rather than only a new equivalent criterion.
 
+
+## Checkpoint 22
+
+The final scientific checkpoint proves square-root edit separation of escaping ordinary prefixes from the entire actual inverse tree at record dates, and a logarithmic cycle-side bound giving an exact quantitative covering criterion for full convergence. The required upper covering estimate remains open. The physical critical endpoint has bounded-defect mass O(p−1) and full profinite Haar limit; explicit signed and continuous controls identify the reciprocal binary horizon. The ordinary positive height law differs from the continuous Riesz control at that horizon and has a distinct exact large-window overlap exponent. Prior Haar uniqueness is explicitly credited to PR193 and PR215.
+
+[Coordinator reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_22_REVIEW.md) · [Replay](../../reports/astra-open-horizon-20261129/CHECKPOINT_22_COORDINATOR_REPLAY.json) · [133 unique finite/algebraic Lean roots](../../reports/astra-open-horizon-20261129/LOCAL_FORMAL_VERIFICATION_INDEX.json). All infinite conclusions retain their written source gates. No complete proof or counterexample is claimed.

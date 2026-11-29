@@ -1,0 +1,80 @@
+{
+  "scope": "Coordinator fresh compilation and independent import/type/axiom audits of selected finite kernels only; written analytic conclusions are not formalized.",
+  "new_selected_roots": 13,
+  "cumulative_selected_roots": 133,
+  "replays": [
+    {
+      "compiler": "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+      "compilations": [
+        {
+          "module": "DyadicPrefixRays",
+          "sha256": "b584f8fbb2a4e6a1ccac4d8e8f9cb8be454ca6eb8cee957d3b0b3b15999ccf65",
+          "stdout": "'OpenHorizon.DyadicPrefixRays.traceDouble' depends on axioms: [propext]\n'OpenHorizon.DyadicPrefixRays.traceTower' depends on axioms: [propext]\n'OpenHorizon.DyadicPrefixRays.oddThirdRay' depends on axioms: [propext, Quot.sound]\n'OpenHorizon.DyadicPrefixRays.evenThirdRay' depends on axioms: [propext, Quot.sound]\n'OpenHorizon.DyadicPrefixRays.thirdRay' depends on axioms: [propext, Quot.sound]\n'OpenHorizon.DyadicPrefixRays.thirdRayEdge' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "module": "MersenneBreaks",
+          "sha256": "8f2728480fdcbb48e08039d72299015112408dd47d8c67077732ee8ab0bbb80f",
+          "stdout": "'OpenHorizon.MersenneBreaks.traceAfter' depends on axioms: [propext]\n'OpenHorizon.MersenneBreaks.pairLeft' depends on axioms: [propext, Quot.sound]\n'OpenHorizon.MersenneBreaks.pairRight' depends on axioms: [propext, Quot.sound]\n'OpenHorizon.MersenneBreaks.shiftLadder' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": ""
+        }
+      ],
+      "new_selected_roots": 4,
+      "cumulative_selected_roots": 124,
+      "import_stdout": "OpenHorizon.MersenneBreaks.traceAfter (t x : Nat) :\n  OpenHorizon.DyadicPrefixRays.trace (t + 1) x =\n    (OpenHorizon.DyadicPrefixRays.step (OpenHorizon.DyadicPrefixRays.trace t x).fst,\n      (OpenHorizon.DyadicPrefixRays.trace t x).snd + (OpenHorizon.DyadicPrefixRays.trace t x).fst % 2)\n'OpenHorizon.MersenneBreaks.traceAfter' depends on axioms: [propext]\nOpenHorizon.MersenneBreaks.pairLeft (t d : Nat) (hd : 0 < d) :\n  OpenHorizon.DyadicPrefixRays.trace (t + 2) (4 * d - 2) =\n    OpenHorizon.MersenneBreaks.extra\u271d (OpenHorizon.DyadicPrefixRays.trace (t + 1) (6 * d - 2))\n'OpenHorizon.MersenneBreaks.pairLeft' depends on axioms: [propext, Quot.sound]\nOpenHorizon.MersenneBreaks.pairRight (t d : Nat) (hd : 0 < d) :\n  OpenHorizon.DyadicPrefixRays.trace (t + 2) (4 * d - 1) =\n    OpenHorizon.MersenneBreaks.extra\u271d (OpenHorizon.DyadicPrefixRays.trace (t + 1) (6 * d - 1))\n'OpenHorizon.MersenneBreaks.pairRight' depends on axioms: [propext, Quot.sound]\nOpenHorizon.MersenneBreaks.shiftLadder (d : Nat) (hd : 0 < d) :\n  OpenHorizon.MersenneBreaks.fused (4 * d - 2) (4 * d - 1) \u2194 OpenHorizon.MersenneBreaks.fused (6 * d - 2) (6 * d - 1)\n'OpenHorizon.MersenneBreaks.shiftLadder' depends on axioms: [propext, Quot.sound]\n",
+      "import_stderr": "",
+      "scope": "Four native trace/fusion roots; imported dependency recompiled but not counted again. No formal verification of the infinite thermal or sparsity theorems."
+    },
+    {
+      "new_selected_roots": 7,
+      "cumulative_selected_roots": 131,
+      "replays": [
+        {
+          "source": "research/astra-open-horizon-20261129/explorer_c/FirstPowerEndpoint.lean",
+          "sha256": "21b4362f3a6279afc68bc7e7651d422ca5ae02bfd13bf1e20de0c41f003bb29b",
+          "compiler": "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+          "compile_stdout": "'FirstPowerEndpoint.scaled_odd_toll' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FirstPowerEndpoint.reflected_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FirstPowerEndpoint.row_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FirstPowerEndpoint.residual_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FirstPowerEndpoint.cylinder_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "compile_stderr": "",
+          "import_stdout": "FirstPowerEndpoint.scaled_odd_toll (inverse nextInverse cost d nextD : Rat) (grade : 3 * nextInverse = cost * inverse)\n  (step : 3 * d = 1 + cost * nextD) : 3 * (inverse * d - nextInverse * nextD) = inverse\n'FirstPowerEndpoint.scaled_odd_toll' depends on axioms: [propext, Classical.choice, Quot.sound]\nFirstPowerEndpoint.reflected_overlap (marked : Nat \u2192 Bool) (left : Nat \u2192 Rat) (charge : Rat)\n  (spend : \u2200 (n : Nat), (left (n + 1) + if marked n = true then charge else 0) \u2264 left n) (n : Nat) :\n  \u2191(FirstPowerEndpoint.markedCount marked n) * charge + left n \u2264 left 0\n'FirstPowerEndpoint.reflected_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]\nFirstPowerEndpoint.row_multiplicity (marked : Nat \u2192 Bool) (left : Nat \u2192 Rat) (cap : Rat) (bounded : left 0 \u2264 6 * cap)\n  (nonneg : \u2200 (n : Nat), 0 \u2264 left n) (spend : \u2200 (n : Nat), (left (n + 1) + if marked n = true then 1 else 0) \u2264 left n)\n  (n : Nat) : \u2191(FirstPowerEndpoint.markedCount marked n) \u2264 6 * cap\n'FirstPowerEndpoint.row_multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]\nFirstPowerEndpoint.residual_mass (mass : Nat \u2192 Rat) (fraction : Rat)\n  (remove : \u2200 (n : Nat), mass (n + 1) = mass n - fraction * mass n) (n : Nat) : mass n = (1 - fraction) ^ n * mass 0\n'FirstPowerEndpoint.residual_mass' depends on axioms: [propext, Classical.choice, Quot.sound]\nFirstPowerEndpoint.cylinder_cancellation (binarySize ternarySlope modulus source target : Rat)\n  (transport : binarySize * source = ternarySlope * target) (image : modulus * ternarySlope * target = 1) :\n  binarySize * modulus * source = 1\n'FirstPowerEndpoint.cylinder_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "import_stderr": "",
+          "selected_roots": [
+            "FirstPowerEndpoint.scaled_odd_toll",
+            "FirstPowerEndpoint.reflected_overlap",
+            "FirstPowerEndpoint.row_multiplicity",
+            "FirstPowerEndpoint.residual_mass",
+            "FirstPowerEndpoint.cylinder_cancellation"
+          ]
+        },
+        {
+          "source": "research/astra-open-horizon-20261129/explorer_b/SignedPeriodicCaps.lean",
+          "sha256": "78526e8caa22e93cef601ba557a73f7aefb3691e4f68241262665f8b1e137125",
+          "compiler": "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+          "compile_stdout": "'CollatzHorizon.SignedPeriodicCaps.negativeReverseCap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.SignedPeriodicCaps.negativePositiveCap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "compile_stderr": "",
+          "import_stdout": "CollatzHorizon.SignedPeriodicCaps.negativeReverseCap (d x y k : Nat) (yb xb : Bool) (hd : d \u2264 x) (hk : 1 \u2264 k)\n  (hb : y \u2264 k * x) :\n  CollatzHorizon.SignedPeriodicCaps.negReverse d y yb \u2264\n    k * CollatzHorizon.SignedPeriodicCaps.backCost yb xb * CollatzHorizon.SignedPeriodicCaps.negReverse d x xb\n'CollatzHorizon.SignedPeriodicCaps.negativeReverseCap' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzHorizon.SignedPeriodicCaps.negativePositiveCap (d x y k : Nat) (yb xb : Bool) (hb : y \u2264 k * x) :\n  CollatzHorizon.SignedPeriodicCaps.negFwd d y yb \u2264\n    k * CollatzHorizon.SignedPeriodicCaps.fwdCost yb xb * CollatzHorizon.SignedPeriodicCaps.posFwd d x xb\n'CollatzHorizon.SignedPeriodicCaps.negativePositiveCap' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "import_stderr": "",
+          "selected_roots": [
+            "CollatzHorizon.SignedPeriodicCaps.negativeReverseCap",
+            "CollatzHorizon.SignedPeriodicCaps.negativePositiveCap"
+          ]
+        }
+      ],
+      "scope": "Five finite endpoint identities and two signed cap inequalities; not the infinite endpoint or signed word theorem."
+    },
+    {
+      "source": "research/astra-open-horizon-20261129/explorer_b/OrdinaryEditCap.lean",
+      "sha256": "9106b399b8f740ef79fb66f121cbe827658cf2f29fa4051a76b4b9e6ff1c60d0",
+      "compiler": "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+      "compile_stdout": "'CollatzHorizon.OrdinaryEditCap.matchedOddBack' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.OrdinaryEditCap.editedBack' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "compile_stderr": "",
+      "import_stdout": "CollatzHorizon.OrdinaryEditCap.matchedOddBack (a b d u u' v v' : Nat) (hba : b \u2264 a) (hu : 2 * u' = 3 * u + 1)\n  (hv : 3 * v \u2264 2 * v' + d) (hcap : b * v' \u2264 a * d * u') : 3 * b * v \u2264 a * d * (3 * u + 2)\n'CollatzHorizon.OrdinaryEditCap.matchedOddBack' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzHorizon.OrdinaryEditCap.editedBack (a b d u u' v v' : Nat) (hba : b \u2264 a) (hu' : 1 \u2264 u') (hu : u' \u2264 2 * u)\n  (hcap : b * v' \u2264 a * d * u') (hv : v \u2264 2 * v' \u2228 3 * v \u2264 2 * v' + d) : b * v \u2264 4 * a * d * u\n'CollatzHorizon.OrdinaryEditCap.editedBack' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "import_stderr": "",
+      "selected_roots": [
+        "CollatzHorizon.OrdinaryEditCap.matchedOddBack",
+        "CollatzHorizon.OrdinaryEditCap.editedBack"
+      ],
+      "scope": "Two finite denominator-cleared backwards inequalities; not the analytic orbit or edit-distance theorems."
+    }
+  ],
+  "finite_python_control": "4378 native prefix gcds, 260 actual-return one-bit identities, 73656 two-arc transpositions independently passed."
+}

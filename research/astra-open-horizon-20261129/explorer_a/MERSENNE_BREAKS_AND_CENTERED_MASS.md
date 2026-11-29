@@ -40,3 +40,5 @@ In the exponent-drop case fix \(0<\rho<\gamma\). Take failed children of unbound
 Every displayed defect is at most \(n^{-\rho/2}\), and every parent edge fails by the exact ladder invariance. When \(\gamma=0\) one still obtains arbitrarily long such segments with uniformly vanishing \(D\), by keeping the shorter of half the binary rise length and half the logarithmic defect depth.
 
 The exponent-density bound is compatible with the thermal conclusion: a centered weight can concentrate on a thin set of grade levels. A failed counted edge can also have endpoints in the same ordinary component. Neither phenomenon supplies a contradiction.
+
+[Lean kernel](MersenneBreaks.lean) checks the two exact traces and the unrestricted equivalence, extending early witnesses before cancelling the shared odd count. It imports the previously checked [raw trace](DyadicPrefixRays.lean). Four named arithmetic roots compile and import locally with Lean 4.36.0 and Std. The exponent-density and thermal conclusions remain written proofs. [Local receipt](../../../reports/astra-open-horizon-20261129/explorer_a/mersenne-breaks-lean.txt)
