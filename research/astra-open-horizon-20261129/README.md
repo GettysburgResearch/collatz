@@ -112,6 +112,12 @@ The [product clock criterion](explorer_b/PRODUCT_CLOCK_SYNCHRONIZATION.md) now h
 
 [Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_12_REVIEW.md) · [Four freshly compiled finite roots](../../reports/astra-open-horizon-20261129/CHECKPOINT_12_COORDINATOR_REPLAY.json). The cumulative selected finite/algebraic Lean count is **75**. The analytic assertions remain written mathematics with explicit source inputs; no all-orbit conclusion follows.
 
+## Checkpoint 13
+
+[A square-root level for actual predecessor marks](explorer_b/LARGE_SIEVE_PREDECESSORS.md) gives arbitrary logarithmic savings after removing the exact small-prime part of each source modulus. Two additive large-sieve bounds apply to a physical source-row identity with completely arbitrary bounded endpoint marks. A separated small-prime sieve then forces every positive-density true component to contain many integers with at most three prime factors, all of polynomial size. This theorem is independent of RH and does not replace its exact small-prime reference by an unsupported centered average.
+
+[Independent reconstruction](../../reports/astra-open-horizon-20261129/CHECKPOINT_13_REVIEW.md) · [Fresh exact and formal replay](../../reports/astra-open-horizon-20261129/CHECKPOINT_13_COORDINATOR_REPLAY.json). The cumulative selected finite/algebraic Lean count is **77**. A separate [outside RH and Dirichlet-GRH intake](../../reports/astra-open-horizon-20261129/OUTSIDE_RH_AND_GRH_INPUT.md) pins an externally verified formal theorem for further research; that development was not rebuilt locally and is not included in this count.
+
 ## Research standard
 
 A [statement-level intake of two outside complete-proof claims](../../reports/astra-open-horizon-20261129/EXTERNAL_CLAIM_TRIAGE.md) records why their archived Lean declarations do not supply unconditional universal convergence. Neither external package was rebuilt here. The conclusion follows from their explicit theorem statements and assumptions, without disputing a report that a file compiles.

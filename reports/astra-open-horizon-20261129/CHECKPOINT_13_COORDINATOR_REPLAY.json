@@ -1,0 +1,51 @@
+{
+  "scope": "Exact finite source rows, a rational interval certificate for the Richert margin, and two finite algebraic Lean declarations only",
+  "source_local_commit": "cc852bb55e78109ae3694599e98f12bc0326e348",
+  "source_path": "research/astra-open-horizon-20261129/explorer_b/SievePredecessors.lean",
+  "source_sha256": "4b0dc9f8df54f36f0e24fe657bb24294b271ab66e655986ae2e46cc06a4325b2",
+  "source_git_blob": "caf01622b6444cdcd914e84df4cedf4a3138996b",
+  "fresh_directory": "/tmp/collatz_checkpoint13_b_56su8_ur",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "roots": [
+    "CollatzHorizon.SievePredecessors.rowLedger",
+    "CollatzHorizon.SievePredecessors.vectorLower"
+  ],
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+        "-DwarningAsError=true",
+        "-o",
+        "SievePredecessors.olean",
+        "SievePredecessors.lean"
+      ],
+      "returncode": 0,
+      "stdout": "'CollatzHorizon.SievePredecessors.rowLedger' depends on axioms: [propext, Quot.sound]\n'CollatzHorizon.SievePredecessors.vectorLower' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/1bbc9d29c28c/tools/lean-4.36.0-linux/bin/lean",
+        "-DwarningAsError=true",
+        "Audit.lean"
+      ],
+      "returncode": 0,
+      "stdout": "CollatzHorizon.SievePredecessors.rowLedger (slope q b0 z y0 b j : Int) (hbase : slope * y0 = b0 + q * b) :\n  slope * (y0 + q * j) = q * (b + slope * j - z) + (b0 + q * z)\n'CollatzHorizon.SievePredecessors.rowLedger' depends on axioms: [propext, Quot.sound]\nCollatzHorizon.SievePredecessors.vectorLower (u0 u1 l0 l1 i0 i1 : Int) (hl0 : l0 \u2264 i0) (hl1 : l1 \u2264 i1) (hu0 : i0 \u2264 u0)\n  (hu1 : i1 \u2264 u1) (hp0 : 0 \u2264 u0) (hp1 : 0 \u2264 u1) : l0 * u1 + u0 * l1 - u0 * u1 \u2264 i0 * i1\n'CollatzHorizon.SievePredecessors.vectorLower' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "python": {
+    "command": [
+      "python",
+      "-B",
+      "check_sieve_predecessors.py"
+    ],
+    "returncode": 0,
+    "stdout": "native sources / progression readouts: (10395, 1152)\ncertified lower bound for 10^8 * normalized sieve margin: 6038007\n",
+    "stderr": "",
+    "source_sha256": "fa25316d9dfc16d057e3040a16af5789f75af1748cfd5911917c092bd1be3749",
+    "optimized_mode": "not executed; the assertions are the finite checks"
+  },
+  "agent_reference_combined_byte_match": true,
+  "cumulative_selected_local_roots": 77
+}
