@@ -1,0 +1,9 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'CollatzHorizon.PrimePhaseForms.phaseLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzHorizon.PrimePhaseForms.determinant' depends on axioms: [propext]
+'CollatzHorizon.PrimePhaseForms.differentAboveIntercept' depends on axioms: [propext, Quot.sound]
+affine phase tuples 254 pair identities 16890
+protected prime-start pairs with common first-hit clocks 12
+protected starts with multiple on-path primes 71
+sample target and prime starts (5, [3967, 4159])
+sample original and on-path primes (127, [127, 191, 431, 647, 971])

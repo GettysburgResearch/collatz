@@ -1,0 +1,2 @@
+'CenteredLadder.shifted_even' depends on axioms: [propext]
+'CenteredLadder.shifted_ladder' depends on axioms: [propext]
