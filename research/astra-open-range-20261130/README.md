@@ -4,6 +4,15 @@
 
 Requested interval: 2026-11-29 22:43:10–2026-11-30 07:43:10 UTC, or 30 November 00:43:10–09:43:10 Jerusalem. This interval is the requested work window, not a completion claim. [Research brief](RESEARCH_BRIEF.md) · [Frozen initial source heads](../../reports/astra-open-range-20261130/INITIAL_SOURCE_HEADS.json).
 
+## Checkpoint 4
+
+- [Two critical traces of finite parity words](explorer_a/CRITICAL_HARMONIC_WORD_TRACE.md) give a linear escape detector and a quadratic coefficient whose explicit upper endpoint is equivalent to full Collatz. The direct lower bound needed to reach that endpoint is open; the formula keeps the actual positive representatives of every word.
+- [A rational-base drive language](explorer_c/RATIONAL_BASE_DRIVE_LANGUAGE.md) is context-free for a fixed ordinary source exactly when that source eventually cycles. Its wrong-parity branches have an exact finite half-step budget. A separate pruned version detects convergence to one. The required fixed-source grammar or bounded-half proof remains open; a single uniform grammar is proved impossible even on powers of two.
+- [The ternary incoming maximum](explorer_c/TERNARY_MAXIMUM_AND_RATIONAL_LEBESGUE_VALUES.md) has a complete rational pole list and differentiation at every rational nonpole. [Its expanding-prefix spectrum](explorer_c/DIMENSION_OF_TERNARY_EXPANDING_PREFIXES.md) has an exact Hausdorff dimension and a sharp second-moment threshold, with the actual ternary overlaps controlled. These fixed-phase results do not supply the moving ordinary bound.
+- [Crossing heights recover the survival factor](explorer_b/CROSSING_CORRECTION.md). A separate [historical permutation and reset factorization](explorer_b/PERMUTATION_AND_RESET.md) gives an exact circulation of tripling defects on actual permutation orbits, together with the finite-edge correction that prevents a false invariance argument.
+
+[Checkpoint 4 proof review](../../reports/astra-open-range-20261130/CHECKPOINT_04_REVIEW.md) · [Frozen replay and ten fresh Lean roots](../../reports/astra-open-range-20261130/CHECKPOINT_04_REPLAY.json) · [Complete-tree validation of checkpoint 3](../../reports/astra-open-range-20261130/CHECKPOINT_03_INTEGRITY.json).
+
 ## Checkpoint 3
 
 - [A first crossing of exactly equal affine slopes](explorer_b/RESONANT_FIRST_CROSSING.md) gives two finite tests at deterministic clocks: one detects escape, and a lower threshold detects every nonstandard fate, with vanishing ordinary and prime sampling error. Both tests are exponentially rare in the full binary residue model. Transferring that rare-event bound to the original sparse ordinary interval is the explicit unresolved step.
@@ -31,4 +40,4 @@ Requested interval: 2026-11-29 22:43:10–2026-11-30 07:43:10 UTC, or 30 Novembe
 
 [Independent coordinator reconstruction](../../reports/astra-open-range-20261130/CHECKPOINT_01_REVIEW.md) · [Exact finite replay record](../../reports/astra-open-range-20261130/CHECKPOINT_01_REPLAY.json).
 
-Twenty-three new finite/algebraic Lean roots have now been freshly compiled by the coordinator. Exact Python controls have also been replayed in normal and optimized modes. The full written theorems, outside analytic inputs, and external RH/GRH verification remain separate evidence categories. New rounds continue after these checkpoints.
+Thirty-three new finite/algebraic Lean roots have now been freshly compiled by the coordinator. Exact Python controls have also been replayed in normal and optimized modes. The full written theorems, outside analytic inputs, and external RH/GRH verification remain separate evidence categories. New rounds continue after these checkpoints.

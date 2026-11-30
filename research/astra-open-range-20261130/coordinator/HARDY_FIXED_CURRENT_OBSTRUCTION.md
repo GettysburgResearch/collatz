@@ -142,6 +142,14 @@ Consequently `a` vanishes away from periodic points. On each finite cycle, the e
 
 It follows, in particular, that an entire fixed function of `P` has coefficients supported on cycles, since its coefficients are absolutely summable. Deciding that the standard cycle is the only possible support remains precisely the cycle problem. The new signed currents do not create a Collatz counterexample; they expose the gap between the Hardy and absolutely summable formulations.
 
+### Positivity gives a stronger endpoint
+
+Explorer C supplied the following refinement after independently reviewing the construction. For any deterministic map of a countable set, every **nonnegative** fixed vector in `c_0` is supported on finite cycles. Here `c_0` means that for every positive threshold only finitely many coordinates exceed it. In particular the nonnegative fixed cone in every `ell^p`, with finite positive `p`, consists only of cycle-supported vectors.
+
+Indeed `Pa=a>=0` gives `a_(Tn)>=a_n`. If the forward orbit of `n` is infinite and injective, a positive value at `n` would persist at infinitely many distinct coordinates, contrary to `c_0`. On a finite cycle the same inequalities force equality of all cycle coefficients. At each cycle vertex the contribution of its cycle predecessor already equals its full coefficient, so every other incoming coefficient is zero. Working backwards along any finite path entering that cycle shows that all strictly preperiodic coefficients are also zero. These exhaust the nonperiodic points of any deterministic countable system. Conversely, cycle-constant nonnegative vectors satisfying the chosen sequence-space condition are fixed.
+
+This positivity observation requires no summability of total mass and is separate from the signed `ell^1` result above. It also explains why the explicit `ell^2` currents must use cancellation. It supplies no classification of the possible cycles and therefore does not by itself settle either part of Collatz.
+
 ## 6. Verification and research consequence
 
 The companion [exact replay](check_hardy_currents.py) checks the modular two-child selection, genuine raw trajectories, the finite residual formula, summability bounds, and disjoint current supports. It uses exact rational arithmetic and raises explicit errors rather than relying on Python assertions. Finite replay validates those interfaces; the infinite geometric-series and `ell^1` arguments above are written proofs.

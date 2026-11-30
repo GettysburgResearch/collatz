@@ -1,0 +1,129 @@
+{
+  "checkpoint": 4,
+  "completed_at_utc": "2026-11-30 00:35:26 UTC",
+  "scope": "Finite arithmetic, word, carry and physical inverse interfaces only; all analytic and infinite-language theorems remain written proofs.",
+  "lean": {
+    "version": "4.36.0",
+    "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "options": [
+      "warningAsError=true",
+      "autoImplicit=false"
+    ],
+    "new_roots": 10,
+    "cumulative_new_roots": 33,
+    "prior_PR224_roots_recompiled_separately": 2
+  },
+  "frozen_files": [
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/CRITICAL_HARMONIC_WORD_TRACE.md",
+      "sha256": "72c06e7b47c7d19a7756b08739e0259d1fd7f096555035517c401a392433b5a7"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/check_critical_word_trace.py",
+      "sha256": "178dd554751ea18642effa0a91164867cb5bc87a60ae23331896743083f028c7"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/check_ordinary_green.py",
+      "sha256": "d5a2758f5f81db64df735bc508ea95ee2ec0a5bbcb98671880977828d70e882e"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/CROSSING_CORRECTION.md",
+      "sha256": "767928b57c35dee2699c2dfe20e0236fa08e4552bb8a49a2a2f20af985367f52"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/PERMUTATION_AND_RESET.md",
+      "sha256": "ff5fc32ebf8c583ebde89eed4eebdcd310012290f8efd9525f452b8793494022"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/PermutationReset.lean",
+      "sha256": "ca098550bd66ba91abf8a07df8f3804a5b9a63bbf0d2ffff147364e00c356587"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/check_crossing_and_reset.py",
+      "sha256": "fe9789660dbb507b581c4bb8b2a9ce9e82145176dbc21c5d80af186f5d467f25"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/TERNARY_MAXIMUM_AND_RATIONAL_LEBESGUE_VALUES.md",
+      "sha256": "71817bbdb5ed0bf2653b6696835ac44bed1473c7a7d718c0025d27780459fea9"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/DIMENSION_OF_TERNARY_EXPANDING_PREFIXES.md",
+      "sha256": "80c1e11216e93c5d8c483572505a312a998fc4ef6bb9b99144c791ba387a19ac"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/RATIONAL_BASE_DRIVE_LANGUAGE.md",
+      "sha256": "db960df0b206f2782fa5b5ae75865ae8ee871a2389eda87db2df4d1578b9e751"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/RationalBaseDrive.lean",
+      "sha256": "883469725cac277404b077c1cd256bb33c0fc11a4b8d18e495ccaefbf51ee402"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/check_rational_base_language.py",
+      "sha256": "fb100fa0da787e191b1ccec8f6617743e277c86a75785fbeb8611f6b445bccb7"
+    },
+    {
+      "path": "research/astra-open-range-20261130/coordinator/HARDY_FIXED_CURRENT_OBSTRUCTION.md",
+      "sha256": "b9e69c9657ad3d6a5563d17716fb7943e6d2822698d559fbc736117a0756c5d7"
+    },
+    {
+      "path": "reports/astra-open-range-20261130/CHECKPOINT_03_INTEGRITY.json",
+      "sha256": "a6b1f54ec7458afcd5d65906645be0128e258a11dcfa687274e3c146ff06c7a3"
+    }
+  ],
+  "results": [
+    {
+      "name": "lean_permutation",
+      "exit_code": 0,
+      "output": "'PermutationReset.inverse_identities' depends on axioms: [propext, Quot.sound]\n'PermutationReset.odd_map_factorization' depends on axioms: [propext, Quot.sound]\n'PermutationReset.safe_odd_three_evens' depends on axioms: [propext, Quot.sound]\n'PermutationReset.hole_label' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "name": "lean_rational_base",
+      "exit_code": 0,
+      "output": "'RationalBaseDrive.one_resets' does not depend on any axioms\n'RationalBaseDrive.carry_balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RationalBaseDrive.whole_word_balance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RationalBaseDrive.successful_halving' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RationalBaseDrive.rejected_overshoots' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RationalBaseDrive.prepend_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "name": "word_trace_normal",
+      "exit_code": 0,
+      "output": "checked 8191 words through depth 12, including both endpoint lifts and loss products\n"
+    },
+    {
+      "name": "word_trace_optimized",
+      "exit_code": 0,
+      "output": "checked 8191 words through depth 12, including both endpoint lifts and loss products\n"
+    },
+    {
+      "name": "ordinary_green_normal",
+      "exit_code": 0,
+      "output": "physical inverse paths 923, loss visits 22800, cycle visits 1056\n"
+    },
+    {
+      "name": "ordinary_green_optimized",
+      "exit_code": 0,
+      "output": "physical inverse paths 923, loss visits 22800, cycle visits 1056\n"
+    },
+    {
+      "name": "crossing_reset_normal",
+      "exit_code": 0,
+      "output": "binary pair prefixes=349524, first-positive-record checks=33098\npermutation/reset inputs=20000, safe odd inputs=625\nmarked permutation edges=3600\n"
+    },
+    {
+      "name": "crossing_reset_optimized",
+      "exit_code": 0,
+      "output": "binary pair prefixes=349524, first-positive-record checks=33098\npermutation/reset inputs=20000, safe odd inputs=625\nmarked permutation edges=3600\n"
+    },
+    {
+      "name": "rational_base_normal",
+      "exit_code": 0,
+      "output": "carry entries 9 finite words 1093 run-capping comparisons 5000 all-spacing lower checks 320 exact half-budget cases 230\nn=1 A_n(N) at N=0,4,...,24 [1, 7, 21, 43, 73, 111, 157]\nn=3 A_n(N) at N=0,4,...,24 [1, 9, 42, 100, 182, 288, 418]\nn=7 A_n(N) at N=0,4,...,24 [1, 11, 61, 240, 674, 1484, 2798]\nn=27 A_n(N) at N=0,4,...,24 [1, 16, 116, 604, 2339, 7532, 21622]\n"
+    },
+    {
+      "name": "rational_base_optimized",
+      "exit_code": 0,
+      "output": "carry entries 9 finite words 1093 run-capping comparisons 5000 all-spacing lower checks 320 exact half-budget cases 230\nn=1 A_n(N) at N=0,4,...,24 [1, 7, 21, 43, 73, 111, 157]\nn=3 A_n(N) at N=0,4,...,24 [1, 9, 42, 100, 182, 288, 418]\nn=7 A_n(N) at N=0,4,...,24 [1, 11, 61, 240, 674, 1484, 2798]\nn=27 A_n(N) at N=0,4,...,24 [1, 16, 116, 604, 2339, 7532, 21622]\n"
+    }
+  ],
+  "optimization_outputs_identical": true,
+  "independent_review": "Coordinator reconstructed all checkpoint analytic and language arguments. Explorer C supplied the positive c0 refinement of the coordinator's Hardy note; it was independently reconstructed by the coordinator.",
+  "external_formalization": "No external Lean project was rebuilt in this checkpoint. Prior outside-only verification qualifications remain in force."
+}
