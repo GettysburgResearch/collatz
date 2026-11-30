@@ -18,7 +18,7 @@ These sources are retained as prior work rather than relabeled as discoveries of
 
 ## Research packet
 
-The first checkpoint contains the following written results and exact finite tools. None supplies the missing universal upper bound.
+The checkpoints contain the following written results and exact finite tools. None supplies the missing universal upper bound.
 
 | Result | Scope and status |
 |---|---|
@@ -30,7 +30,28 @@ The first checkpoint contains the following written results and exact finite too
 | [The standard phase requires indels](explorer_c/STANDARD_PHASE_REQUIRES_INDELS.md) | PROPOSED elementary control example: the fixed seed 1 needs only one Levenshtein edit at odd dates, while substitution-only variants have logarithmic or linear costs. |
 | [Exact edit automaton](coordinator/EXACT_EDIT_AUTOMATON.md) | PROPOSED complete bounded-budget search against all comparison depths, with no imposed height cutoff. Its graph has at most `b*3^s*(N+1)^2` states at a simple native height record. |
 
-The accompanying four Lean modules check narrowly identified finite algebraic or inequality kernels with Lean 4.36.0 and Std. They do not formalize the full asymptotic statements or the external routing and quantitative Subspace Theorems. Independent finite replays and exact source pins are recorded in the reports. The three explorers retain autonomy to select further approaches; the objective remains a constructive ordinary cover or another complete argument reaching the stated goal.
+### Finite closing targets and constructive tools
+
+The strongest new finite target is [two dates force an actual descent](explorer_c/TWO_DATES_FORCE_A_PHYSICAL_DESCENT.md). For an edit budget `s`, a horizon `H=O((s+1)(s+log x))` is explicit. Covers of the native word at `H` and at its highest point through `H`, each costing at most `s`, force the actual seed to hit 1 or fall below itself. This includes both hypothetical escape and nonstandard cycles and does not assume that the native segment is simple. Taking `s=C log x` asks for only two affirmative finite queries per seed, at lengths `O_C(log² x)`. **Their uniform affirmative answer is OPEN.**
+
+| Result | Scope and status |
+|---|---|
+| [All-date forward parity jumps](explorer_c/ALL_DATE_FORWARD_PARITY_JUMPS.md) | PROPOSED exact bounded-budget search with no comparator height truncation. A longest match is computed from a 2-adic valuation. At every simple date of a fixed ordinary source, logarithmic budgets give a polynomial arithmetic bound, with constants depending on that source. Decidability of the queries does not establish that their answers are positive. |
+| [Capped constructive prefix covers](explorer_c/CAPPED_CONSTRUCTIVE_PREFIX_COVERS.md) | PROPOSED exact dynamic program in a finite physical inverse tree and an elementary formula for the standard two-cycle. Every returned distance is a genuine unrestricted upper bound. The reported larger finite samples are EMPIRICAL upper certificates, not a universal bound or an exact computation of the unrestricted distance. |
+| [Optimal suffix sources](explorer_a/OPTIMAL_SUFFIX_SOURCES_AND_FIXED_WIDTH_FAILURE.md) | PROPOSED exact suffix recurrence and explicit families requiring unboundedly many optimal boundary sources. A fixed-width pruning rule fails across changing, exponentially large positive sources; this does not rule out a method using one fixed small native seed. |
+| [Exact cost of replacing boundary sources](explorer_a/UNIFORM_REPLACEMENT_OF_BOUNDARY_SOURCES.md) | PROPOSED exact directed-language cost in terms of a forward encounter and an inverse cut. Every finite threshold has a finite decision. For a ternary unit `b`, the cost of replacing its whole inverse language by the language of 1 equals the actual first hitting time of 1, including infinity. This is a characterization, not a proof that the time is finite. |
+| [Bounded-cofactor extraction](explorer_a/BOUNDED_COFACTOR_ORDINARY_EXTRACTION.md) | SOURCE-QUALIFIED consequence of the previously proved closed null ordinary real fibre: a positive density supply of bounded-cofactor, bounded-surplus routes to shrinking ordinary residues would force an actual hit. The required positive supply is OPEN; balanced inverse routing alone does not give it. |
+
+### Ordinary distributions and the fixed-source distinction
+
+| Result | Scope and status |
+|---|---|
+| [Ordinary clock transition](explorer_b/ORDINARY_EDIT_CLOCK_TRANSITION.md) | SOURCE-QUALIFIED changing-source laws: before the typical stopping clock most words require a linear-in-`log X` edit budget. Later laws separate actual convergence, a fixed escape component and a nonstandard cycle. Their ordinary-density conclusions do not control every fixed integer. |
+| [Critical clock populations](explorer_b/CRITICAL_CLOCK_EDIT_POPULATIONS.md) | SOURCE-QUALIFIED positive ordinary populations of both already terminated sources and still-distant terminating sources in the central clock window. An exact first-entry precursor kernel preserves the physical starting integer and clock. |
+| [Sparse clocks at first hit](explorer_b/SPARSE_CLOCKS_AT_AN_ORDINARY_FIRST_HIT.md) | SOURCE-QUALIFIED random-cut anti-concentration for a growing target set with a sparse list of clocks attached to each target. Together with the cheap-date count, it gives stronger ordinary-density separation. The external localized conditional density estimate is identified explicitly. |
+| [Gaussian critical edit cover](explorer_c/GAUSSIAN_CRITICAL_EDIT_COVER.md) | SOURCE-QUALIFIED critical-window law for edit radii below the stated logarithmic threshold. A weaker fixed-radius equivalence uses only Inselmann's 2024 height approximation. These compare growing ensembles of ordinary sources, not the one-source upper bound needed for Collatz. |
+
+The six Lean modules check narrowly identified finite algebraic or inequality kernels with Lean 4.36.0 and Std. They do not formalize the full asymptotic statements or the external routing, ordinary-distribution and quantitative Subspace Theorems. Independent finite replays and exact source pins are recorded in the reports. The three explorers retain autonomy to select further approaches; the objective remains a constructive ordinary cover or another complete argument reaching the stated goal. Current effort is concentrated on that missing positive mechanism.
 
 The [execution log](../../reports/edit-cover-20261130/RUN_LOG.md) records actual elapsed work and publication checkpoints. Repository integrity checks verify their stated software and preservation scope; they do not certify the unformalized infinite mathematics.
 

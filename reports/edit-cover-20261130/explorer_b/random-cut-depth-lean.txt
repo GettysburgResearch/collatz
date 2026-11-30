@@ -1,0 +1,3 @@
+'CollatzEditCover.RandomCutDepth.shell_of_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzEditCover.RandomCutDepth.depths_at_most_one_apart' depends on axioms: [propext, Quot.sound]
+'CollatzEditCover.RandomCutDepth.shell_of_affine' depends on axioms: [propext, Classical.choice, Quot.sound]

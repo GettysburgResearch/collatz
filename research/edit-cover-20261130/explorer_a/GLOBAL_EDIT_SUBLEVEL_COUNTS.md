@@ -9,7 +9,7 @@ If the fixed ordinary source \(x\) escapes, then, for every nonnegative integer 
  (S+1)\left[1+\log_2(Kx)+\tfrac32\alpha S\right].
  \quad}                                                               \tag{1}
 \]
-Here \(K\) is the absolute simple-path multiplicative correction from the [elementary packing proof](CHEAP_DATES_FORCE_STANDARD_BASIN_PEAKS.md). In particular, every positive quantile of the distances up through \(X\) has order at least \(\sqrt X\), with a constant depending on that quantile. This controls the number of exceptionally cheap dates anywhere on the orbit. The earlier [PR224 result](https://github.com/GettysburgResearch/collatz/blob/897d387afab16df2479220f5c77ec4cd2d6c1cd8/research/astra-open-horizon-20261129/explorer_b/ORDINARY_EDIT_DISTANCE_TO_INVERSE_TREES.md) controlled the running maximum and the individual distances at height records.
+Here \(K\) is the absolute simple-path multiplicative correction from the [elementary packing proof](CHEAP_DATES_FORCE_STANDARD_BASIN_PEAKS.md). In particular, every positive quantile of the distances up through \(X\) has order at least \(\sqrt X\), with a constant depending on that quantile. This controls the number of exceptionally cheap dates anywhere on the orbit. The earlier [PR224 result](https://github.com/GettysburgResearch/collatz/blob/897d387afab16df2479220f5c77ec4cd2d6c1cd8/research/astra-open-horizon-20261129/explorer_b/ORDINARY_EDIT_DISTANCE_TO_INVERSE_TREES.md) gave an all-date logarithmic lower bound and a square-root lower bound at height records, hence also for the running maximum.
 
 ## A finite bound with the actual native correction
 
@@ -50,7 +50,7 @@ For escape, (1) gives \(\sum_{t\ge0}(1+D(t))^{-p}<\infty\) for all \(p>2\), by d
  =(1-q)\sum_{S\ge0}q^S\#\{t:D(t)\le S\}
  \le \frac{1+\log_2(Kx)}{1-q}+\frac{3\alpha q}{(1-q)^2}.                \tag{6}
 \]
-The equality is the geometric tail identity and Tonelli's theorem for nonnegative sums.
+The equality is the geometric tail identity and Tonelli's theorem for nonnegative sums. For comparison, PR224's all-date escape lower bound already gives geometric-weight summability whenever $q<1/\alpha$, in particular at $q=1/2$. Its earlier elementary cycle coefficient also suffices at $q=1/2$. The quadratic count extends escape summability to every $q<1$ and supplies the polynomial-weight estimate and the sparse schedules below.
 
 Fix \(A>0\). On an escaping orbit at most \(O_{A,x}(\ln^2(X+2))\) dates \(t\le X\) satisfy \(D(t)\le A\ln(t+2)\), by (1). Furthermore, \(D\) is 1-Lipschitz in the native clock by prefix insertion or deletion. Hence distinct cheap dates in \([\sqrt X,X]\) separated pairwise by at least \(3\lceil\ln(X+2)\rceil\) have disjoint integer neighborhoods of radius \(\lfloor\ln(X+2)\rfloor\). All points of all these neighborhoods satisfy \(D\le (A+1)\ln(X+2)+1\). The unrestricted, all-dates count (1) bounds the number of these separated cheap dates by \(O_{A,x}(\ln(X+2))\).
 
