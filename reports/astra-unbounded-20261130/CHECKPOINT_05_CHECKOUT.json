@@ -1,0 +1,33 @@
+{
+  "validated_commit": "36252cdadceb27917b13a7e69e67efbb2d33c23f",
+  "validated_tree": "b0c8f8ae1d50b0d068c9cdf76dc2545b4a628f22",
+  "tracked_files": 413,
+  "clean_checkout_at_validation": true,
+  "command": "python -X utf8 -B tools/validate.py",
+  "exit_code": 0,
+  "scope": "repository integrity, not mathematical verification",
+  "checks": [
+    {
+      "command": "tools/check_integration_state.py",
+      "status": "PASS"
+    },
+    {
+      "command": "tools/check_review_integration.py",
+      "status": "PASS"
+    },
+    {
+      "command": "tools/check_review_integration.py --self-test",
+      "status": "PASS"
+    },
+    {
+      "command": "tools/test_integrity_portability.py",
+      "status": "PASS"
+    },
+    {
+      "command": "reports/prepublic-2026-09-05/integration-d/check_followup.py --self-test",
+      "status": "PASS"
+    }
+  ],
+  "recorded_utc": "2026-11-30T01:40:53.580090+00:00",
+  "receipt_only_addition_after_validation": true
+}

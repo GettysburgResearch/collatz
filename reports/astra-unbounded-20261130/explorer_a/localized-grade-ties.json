@@ -1,0 +1,7 @@
+{
+  "delegates_with_future_tie": 35278,
+  "distinct_delegates_at_pruning": 80342,
+  "initial_integral_replacements": 104751,
+  "prefix_experiments": 927,
+  "rational_offset_updates": 193126
+}

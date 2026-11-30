@@ -4,6 +4,15 @@
 
 This pass starts from main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a` and reads the unmerged frontier at frozen commits. Its purpose is to pursue complete ordinary-integer convergence, with independent mathematical exploration and changes of direction when warranted. A theorem conditional on an unproved covering or recurrence assertion is not a proof of Collatz.
 
+## Checkpoint 5
+
+- [Bounded periodic shadows on actual addresses](explorer_c/BOUNDED_PERIODIC_SHADOWS_ON_ACTUAL_ADDRESSES.md): whenever two signed rational controls are certified to enter nonzero cycles, a finite repetition of the corresponding boundary word is forbidden after every mismatching ordinary prefix. The bound is uniform in that prefix. Every allowed primitive period through length 24 is certified; uniformly recurrent aperiodic addresses remain possible.
+- [Rational cuts force positive rational escape](explorer_c/RATIONAL_PERSISTENT_CUTS_FORCE_RATIONAL_ESCAPE.md): a rational persistent boundary with odd denominator other than one or three would force a genuine positive rational escape on an entire side of its finite control list. The proof uses actual positive integer lifts and a deterministic merger-cylinder construction credited to Weaver 81. It does not assume rational boundedness.
+- [A linear range of grade ties](explorer_a/LOCALIZED_LINEAR_GRADE_TIES.md): all arms of grade at most `h` and sufficiently small exponential offset that tie the native grade in the central window fuse by `h`, with failure `O_epsilon(h^(-1/2+epsilon))`, transported to actual first landings and natural inverse rays. Existence of a tie for a specified escaping comparison remains open.
+- [Wandering clock phases and profile inversion](explorer_c/WANDERING_CLOCK_PHASE_AND_PROFILE_INVERSION.md): the full first-minimum ray and an arbitrary unknown integer clock are recoverable from the shifted phase. The resulting mutually singular carriers give an exact variation norm for signed mixtures of the observable clock profiles. These carriers are compatible with a single standard basin.
+
+[Fifth coordinator reconstruction](../../reports/astra-unbounded-20261130/CHECKPOINT_05_REVIEW.md) and [finite execution receipt](../../reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_05_REPLAY.json). No new Lean claim is made at this checkpoint; the cumulative count and the separate native-axiom qualification below are unchanged.
+
 ## Checkpoint 4
 
 - [The real boundary determines the ray](explorer_a/REAL_BOUNDARY_DETERMINES_THE_RAY.md): under the stated passage, synchronization and every-target clock inputs, either terminal clock phase determines the entire sampled first-minimum inverse ray and its minimum almost surely. Distinct minimum laws are mutually singular. A [stable raw-clock argument](explorer_a/STABLE_CLOCK_ON_AN_ORDINARY_INVERSE_RAY.md) makes the comparison valid even after restricting to a path-dependent ordering event. This does not show that nonstandard minimum cells have zero mass.
