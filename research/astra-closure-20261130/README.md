@@ -44,6 +44,14 @@ The [ordinary fusion rectangles](explorer_b/ORDINARY_FUSION_RECTANGLES_IN_EVERY_
 
 [Ternary spikes from one positive spine](explorer_a/TERNARY_SPIKES_FROM_A_POSITIVE_SPINE.md) reconstructs the proposed route from integer trace bounds to escape exclusion, with prior equivalences credited. A height-sized trace can be confined to a ternary cylinder much deeper than the integer's logarithmic height. One ordinary prefix and all unrestricted continuations of it obey summable subcritical \(L^p\) bounds. Existing stationary integrability therefore does not rule out that contribution. A bound on the total trace at the specified positive integers remains missing.
 
+## The growing cycle denominator
+
+[Convex block digits](explorer_c/CONVEX_DIGITS_FOR_CYCLE_BLOCKS.md) exclude two classes of native cycle words using an entire growing divisor of the period determinant. A localized interval of projected valuation discrepancies forces a large surviving denominator. So does one repeated block anywhere in a partition with equal raw lengths and odd counts. Coprime clocks and diffuse words remain outside these exclusions.
+
+The complementary [consecutive-phase family](explorer_b/CONSECUTIVE_PHASES_CANCEL_THE_WHOLE_PLUS_FACTOR.md) constructs primitive positive rational cycles with \(x\to x+1\to x\) at two equal half clocks. The whole factor \(2^s+3^u\) cancels. The real minimum can grow without bound, any fixed finite list of local integrality tests can hold, and exponentially many examples meet the stated shift and window conditions simultaneously. Integer realization still requires the remaining factor \(2^s-3^u\).
+
+[The guarded-ensemble theorem](explorer_c/GUARDED_SWAP_MINIMUM.md) handles that remaining factor for every member of the explicit long-run ensemble: its reduced denominator satisfies \(\log_2q>0.74s\) on sufficiently late rows. The proof uses divisibility and a real height bound at the same minimum cut. It does not cover all orders of the two cells or all native cycle words. A [separate fixed-local construction](explorer_b/LOCAL_INTEGRALITY_AND_ALL_ROTATIONS_AT_THE_CRITICAL_SLOPE.md) also records the limits of testing finitely many primes and the quoted all-rotation conditions.
+
 ## Verification and evidence levels
 
 The first continuation checkpoint has **19 locally compiled supporting Lean statements in four Std-only modules**, using the restored official Lean 4.36.0 release and explicit axiom printouts. The finite example at 167 and the Boolean zero-pair statement are axiom-free; the other roots use only standard Lean axioms. These roots cover elementary arithmetic and word identities, not the infinite theorems.
@@ -55,3 +63,5 @@ Outside formalizations—including the predecessor-density and canonical station
 [First continuation review and source inventory](../../reports/astra-closure-20261130/CHECKPOINT_01_REVIEW.md) records exact claims and evidence. Further work is directed at proving a universal ordinary premise or finding a different complete argument, with freedom to move the team to a stronger approach.
 
 [Second checkpoint review](../../reports/astra-closure-20261130/CHECKPOINT_02_REVIEW.md) records the ordinary-rectangle reconstruction and the [priority corrections](../../reports/astra-closure-20261130/PRIORITY_CORRECTIONS.md). In particular, the native boundary and signed variation mechanisms have substantial earlier antecedents, and the period-twelve rational replay is smaller than earlier censuses. These attributions are part of the current mathematical status.
+
+[Third checkpoint review](../../reports/astra-closure-20261130/CHECKPOINT_03_REVIEW.md) records the cycle-denominator deductions, four independent pairs of finite replays and six additional locally compiled Lean roots. The continuation now has **25 audited Lean roots across six modules**. The new formal roots cover the ordinary affine cells and a [self-contained refutation of a false outside axiom](coordinator/OUTSIDE_CLOSURE_CLAIM_CHECK.md), not the infinite cycle exclusions or full Collatz.

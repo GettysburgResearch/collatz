@@ -1,0 +1,118 @@
+{
+  "schema": "collatz-continuation-replay/v1",
+  "scope": "Root executions and written-proof review at continuation checkpoint three; not a proof of Collatz",
+  "source_base": "fdcc4131e5e98845874141b7964d1d3ea716383f",
+  "ordinary_cycle_word": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "2d404e",
+        "wall_time_seconds": 0.000038488,
+        "exit_code": 0,
+        "original_token_count": 92,
+        "output": "length, weight, common factor 5820 3672 12\nseed, word SHA256 2 5e095f6e24ea8ef6326db205f910d842f5fa38b76c31fab441ceee6fbe4383be\ndenominator bits and residues mod 5, 7 5812 2 0\nfloor of minimum 118\nleast nonzero-shift Hamming distance 2592\nmultiplicity, least and greatest window weights [(2, 1807, 1865), (3, 1196, 1265), (4, 895, 959), (6, 586, 649), (12, 284, 336)]\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "d38338",
+        "wall_time_seconds": 0.003132781,
+        "exit_code": 0,
+        "original_token_count": 92,
+        "output": "length, weight, common factor 5820 3672 12\nseed, word SHA256 2 5e095f6e24ea8ef6326db205f910d842f5fa38b76c31fab441ceee6fbe4383be\ndenominator bits and residues mod 5, 7 5812 2 0\nfloor of minimum 118\nleast nonzero-shift Hamming distance 2592\nmultiplicity, least and greatest window weights [(2, 1807, 1865), (3, 1196, 1265), (4, 895, 959), (6, 586, 649), (12, 284, 336)]\n"
+      }
+    }
+  ],
+  "convex_cycle_blocks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "337d24",
+        "wall_time_seconds": 0.294706052,
+        "exit_code": 0,
+        "original_token_count": 76,
+        "output": "abstract lists: 6192\nequal-grade partitions: 9061\nidentical block comparisons: 1527\nprimitive positive necklaces: 3787\nprojected windows excluding complete cancellation: 518\nproper projected windows: 1314\nsharp abstract lists: 12\nsmall gap exponents: 254\ntwo-sided comparisons: 14419\nworked examples: 2\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "c8ce09",
+        "wall_time_seconds": 0.391705311,
+        "exit_code": 0,
+        "original_token_count": 76,
+        "output": "abstract lists: 6192\nequal-grade partitions: 9061\nidentical block comparisons: 1527\nprimitive positive necklaces: 3787\nprojected windows excluding complete cancellation: 518\nproper projected windows: 1314\nsharp abstract lists: 12\nsmall gap exponents: 254\ntwo-sided comparisons: 14419\nworked examples: 2\n"
+      }
+    }
+  ],
+  "plus_factor_cycles": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "bfea2b",
+        "wall_time_seconds": 1.616550876,
+        "exit_code": 0,
+        "original_token_count": 65,
+        "output": "raw period, grade 41824 26388\nword SHA256 (ASCII zeroes and ones) ac23d373e1505586d52569750eda577f2fc455660debe7b2fa0c7b467d14afb1\nminus factor bits, plus factor bits 20904 20913\nreduced denominator bits, mod 5 and 7 20904 2 3\nleast cyclic shift distance 580\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "668d3b",
+        "wall_time_seconds": 1.578016248,
+        "exit_code": 0,
+        "original_token_count": 65,
+        "output": "raw period, grade 41824 26388\nword SHA256 (ASCII zeroes and ones) ac23d373e1505586d52569750eda577f2fc455660debe7b2fa0c7b467d14afb1\nminus factor bits, plus factor bits 20904 20913\nreduced denominator bits, mod 5 and 7 20904 2 3\nleast cyclic shift distance 580\n"
+      }
+    }
+  ],
+  "swap_cell_lean": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "5eb3ca",
+      "wall_time_seconds": 3.130965328,
+      "exit_code": 0,
+      "original_token_count": 76,
+      "output": "'SwapCells.word_lift' depends on axioms: [propext, Quot.sound]\n'SwapCells.first_roots' does not depend on any axioms\n'SwapCells.second_roots' does not depend on any axioms\n'SwapCells.stay_cell' depends on axioms: [propext, Quot.sound]\n'SwapCells.exchange_cell' depends on axioms: [propext, Quot.sound]\n"
+    }
+  },
+  "outside_axiom_refutation": {
+    "command": "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean -DwarningAsError=true research/astra-closure-20261130/coordinator/BoundedClockCounterexample.lean",
+    "exit_code": 0,
+    "stdout": "'BoundedClockCounterexample.bounded_clock_axiom_is_false' depends on axioms: [propext, Quot.sound]\n",
+    "tool_wall_seconds": 4.548565324,
+    "source_sha256": "62aa77b7d14544ef8c220b815187ede81cc2d4cd21a71f7f71b2067d767c7ce5",
+    "scope": "One self-contained universal negation of the false outside bounded-clock axiom, using a kernel-evaluated finite witness; the outside Mathlib project was not compiled"
+  },
+  "previous_roots": {
+    "count": 19,
+    "receipt": "CHECKPOINT_01_REPLAY.json",
+    "rerun": false
+  },
+  "new_audited_lean_roots": 6,
+  "total_continuation_audited_lean_roots": 25,
+  "guarded_minus_factor": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "36eeee",
+        "wall_time_seconds": 0.736136585,
+        "exit_code": 0,
+        "original_token_count": 42,
+        "output": "positive guarded short orders: 1532\nleading IE, half length 20912, E-run 1303, denominator bits 20901\nleading EI, half length 20912, E-run 1303, denominator bits 20904\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "e21a32",
+        "wall_time_seconds": 0.911499545,
+        "exit_code": 0,
+        "original_token_count": 42,
+        "output": "positive guarded short orders: 1532\nleading IE, half length 20912, E-run 1303, denominator bits 20901\nleading EI, half length 20912, E-run 1303, denominator bits 20904\n"
+      }
+    }
+  ]
+}

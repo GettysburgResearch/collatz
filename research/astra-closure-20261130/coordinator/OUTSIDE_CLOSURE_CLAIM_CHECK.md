@@ -17,3 +17,7 @@ For \(i<100\) this state is odd, its next state is even, and the following divis
 An independent Python integer loop executed all 200 prefixes and checked these counts. At lengths 88, 89, 141, 142 and 200 the pairs were respectively (44,44), (45,44), (71,70), (71,71) and (100,100); there were no witnesses. The induction above supplies the mathematical explanation rather than relying on the finite execution alone.
 
 This does not dispute that Lean can compile deductions from the declared axiom. It shows that the axiom cannot be imported as a true statement about the positive integers. No assertion about the truth or falsity of Collatz follows from this counterexample, and this outside file is not used as a proof input in the continuation.
+
+## Local formal refutation added in the third checkpoint
+
+[BoundedClockCounterexample.lean](BoundedClockCounterexample.lean) defines the unshortened map and odd-count recursion independently, then proves the negation of the outside axiom's full quantified statement. Its finite witness is evaluated by `decide +kernel`, and its arbitrary bounded witness is reduced to that finite domain. The coordinator compiled it with the official Lean 4.36.0 executable and warnings treated as errors. The audited theorem depends only on `propext` and `Quot.sound`. No custom axiom or imported outside project is used. This verifies the refutation of that stated axiom, not the Collatz conjecture.
