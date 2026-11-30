@@ -1,0 +1,105 @@
+{
+  "checkpoint": 6,
+  "completed_at_utc": "2026-11-30 01:57:52 UTC",
+  "scope": "Finite signed word arithmetic and rational-base script domains only. Square clocks, target transfer, infinite-language and analytic results remain source-qualified written proofs.",
+  "lean": {
+    "version": "4.36.0",
+    "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "options": [
+      "warningAsError=true",
+      "autoImplicit=false"
+    ],
+    "new_roots": 4,
+    "cumulative_new_roots": 37,
+    "prior_PR224_roots_recompiled_separately": 2
+  },
+  "frozen_files": [
+    {
+      "path": "research/astra-open-range-20261130/coordinator/check_fixed_drive_domains.py",
+      "sha256": "39f7f8b7195a7685234558f92c4ceb2b35fe3b36b36ef12633b2e33a719fc03b"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/ALL_ARM_POSITIVE_COMPONENT_SUPPLY.md",
+      "sha256": "c336aee3fe31c104439a0756c62d2df64f33f01bf7a35e1648ca8fe71d06b50f"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/CriticalWordTrace.lean",
+      "sha256": "3ffe1c09a94de089995ee69527ffa1733220e16dec74c6fb96db13b5c8069d94"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/HISTORICAL_SCOPE_AND_WORKLOG.md",
+      "sha256": "93b35f341efa571c82db2443788a8fb93f6521c33da2d4f4720eeed046739735"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/PARITY_HARMONIC_FOURIER_TEST.md",
+      "sha256": "d890d715efc245546890e6145522c5d09b38a98fe667d8376ec644e1d3f00dec"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/SUBGAUSSIAN_GRADE_SCAN.md",
+      "sha256": "cc3c4d518e60ee6c89f3174ec2574285c059b613166198140cbe48af92a2ee22"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/POLYNOMIAL_DIAGONAL.md",
+      "sha256": "aeb2fed4547bd98830418a60cc411115360aeda2aa49cf3bd3461e952a3a6d7f"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/PRIME_SQUARE_DESCENT.md",
+      "sha256": "e15c9828dd5be0f5190c2d5ca467cd91b59a4d7b3e9d5ce48cc49260d81c4614"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/PRIME_SQUARE_FIXED_TARGETS.md",
+      "sha256": "71632adb38c2c700853f6eefc861e4ab1b7e7a7a58c72ca87cf5546faea00677"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/SQUARE_GRADE_AND_MINIMUM.md",
+      "sha256": "62a87b96d8aa79d58b1463255cb5be557bb6aca985f4a1a378d7229da5c75388"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/DIFFUSIVE_TOWERS_AND_ALL_INTERCEPTS.md",
+      "sha256": "8cdc1ef71af8a8e29911c3057e41141b3bd65724f166e4a6173a5511caa6f774"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/FIXED_DRIVE_DOMAINS_AND_UNIFORM_GRAMMARS.md",
+      "sha256": "c3fb739313691a769ad211c7774afcc644929bf8e5cb5117dd1983a5ffdd4aa8"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/THREE_ARM_PROGRESSION_TRANSFER.md",
+      "sha256": "94f93f9c2c40a4a46a2639cffdd9d37a3992cd6e410c7671c2dfb42832248d5b"
+    },
+    {
+      "path": "research/astra-open-range-20261130/README.md",
+      "sha256": "fd549d41ebe83b8c83cb2e95c79f095b6a4d825127e0e9a7de065f555945ea17"
+    },
+    {
+      "path": "reports/astra-open-range-20261130/CHECKPOINT_06_REVIEW.md",
+      "sha256": "98c911cc5e184becb273f72f5bdca513def676876c39965a83f2d76de9f8ec1c"
+    },
+    {
+      "path": "reports/astra-open-range-20261130/CHECKPOINT_05_INTEGRITY.json",
+      "sha256": "da83e31526e0dea58d5fb3ad8ea3dcf3ec117b34ebefb07de7a12abad1185382"
+    }
+  ],
+  "results": [
+    {
+      "name": "lean_critical_word",
+      "exit_code": 0,
+      "output": "'CollatzOpenRange.CriticalWordTrace.lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzOpenRange.CriticalWordTrace.preservesPositive' depends on axioms: [propext, Quot.sound]\n'CollatzOpenRange.CriticalWordTrace.preservesNonpositive' depends on axioms: [propext, Quot.sound]\n'CollatzOpenRange.CriticalWordTrace.noWrap' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "name": "fixed_domains_normal",
+      "exit_code": 0,
+      "output": "{\"accepted_outputs\": 7123, \"constructed_domain_points\": 13797, \"digest\": \"01e2b94a9a1f8e46a6613dc5a86ee6059dafec4eb58021d530198e7bafe28951\", \"domain_comparisons\": 124173, \"erasure_controls\": 4692, \"represented_inputs\": 243, \"scope\": \"finite exact domain and output checks only\", \"scripts\": 511}\n"
+    },
+    {
+      "name": "fixed_domains_optimized",
+      "exit_code": 0,
+      "output": "{\"accepted_outputs\": 7123, \"constructed_domain_points\": 13797, \"digest\": \"01e2b94a9a1f8e46a6613dc5a86ee6059dafec4eb58021d530198e7bafe28951\", \"domain_comparisons\": 124173, \"erasure_controls\": 4692, \"represented_inputs\": 243, \"scope\": \"finite exact domain and output checks only\", \"scripts\": 511}\n"
+    }
+  ],
+  "optimization_outputs_identical": true,
+  "independent_review": "Coordinator reconstructed every new argument; explorers A and C additionally independently audited B's complete fixed-target prime-square proof. Primary scalar/progression, Brun-Titchmarsh, Guth-Maynard, Ogden and Fourier statements inspected.",
+  "external_formalization": "Mazur predecessor density at assembled pin c290ac229b379d2b51026d3e86140496870d6f39 is reported Lean-checked by ProofAtlas, not rebuilt locally. Other outside-only verification qualifications remain in their pinned notes. No full prime-square theorem or Collatz proof was locally formalized.",
+  "prior_validated_tree": "146b2e8234f6afefde01ffb4e8ada311260939fc",
+  "prior_local_validation_commit": "489aa94d6d3cc33e82ebcd122c7bbf650fd584d8",
+  "prior_published_equivalent_commit": "ca59d1801ec29f73c86c17d1f2a8e0a25087a1a1"
+}
