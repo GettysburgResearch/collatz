@@ -1,0 +1,3079 @@
+{
+  "scope": "all tracked working blobs and filesystem modes, not mathematical verification",
+  "commit": "b90258534bfd2859e3493c1e1bd433eaa26cc1e0",
+  "tree": "7098bdc5eb284ebf83ecbb38659760cc3dbab104",
+  "count": 614,
+  "success": true,
+  "files": [
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "blob": "ec9dddcee73229cb54e3ffc526d1a26972e24fea"
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "mode": "100644",
+      "blob": "f4937a55cbe58b7d98c90f853fa798a5bc2560fc"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/contributor-access.md",
+      "mode": "100644",
+      "blob": "8b5ecb62924277d99e6e16cea2b01281368160b2"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/integrator-access.md",
+      "mode": "100644",
+      "blob": "e915a7d4ecaaaea74457311496a314275cdd4262"
+    },
+    {
+      "path": ".github/workflows/validate-repository.yml",
+      "mode": "100644",
+      "blob": "1b18d6ca29cf579a7222e3cc9d690fa935de5c2c"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "blob": "93c42f69113b4da67e1ca0a1bf4480a05892ebc3"
+    },
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "blob": "638d19a3adabf5e83dd1113473ffb3632f92553b"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "blob": "0d3a2b0856c72d803997e648d1a7b784d8af60df"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "blob": "747949576aede4ed87ee5bfc6aa0870d11baca4f"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "blob": "f238d85aeacee6bf264526a7a7e1f4aea1aaccf6"
+    },
+    {
+      "path": "STATE.md",
+      "mode": "100644",
+      "blob": "331d3d21418eacd73cc02ddb67e5d7158e20d7e7"
+    },
+    {
+      "path": "archive/README.md",
+      "mode": "100644",
+      "blob": "0eaabd26f924070fca88bce82f3be676dab2851a"
+    },
+    {
+      "path": "archive/research-2026-09-05/README.md",
+      "mode": "100644",
+      "blob": "3d709bb64ac2cbc61939ea22b54382ee58dd414e"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr87-README.md",
+      "mode": "100644",
+      "blob": "c89500728862c588d1263f12a36f209170e8c256"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr88-source/CLAIM_MATRIX.md",
+      "mode": "100644",
+      "blob": "5f0a0a22054b3fb5bae54fe82f444d5d114f0def"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr88-source/NOTICE.md",
+      "mode": "100644",
+      "blob": "06734bcd3c4fbb6e4da8b463848d03bccef8df7c"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr88-source/README.md",
+      "mode": "100644",
+      "blob": "04f942017b24243211cad9df8fe10d9c4f3d9a24"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr88-source/check_fixed_height_attack.py",
+      "mode": "100755",
+      "blob": "bc2c9874e1126756260d7ec6b79bc929609a34f2"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr88-source/check_import.py",
+      "mode": "100755",
+      "blob": "fa29f909cdbe3ef18007cb1cf8de750eef1276d7"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr88-source/fixed-height-check-report.json",
+      "mode": "100644",
+      "blob": "247cee3eb8a44f91031e0148dbf84b5d1fb2c6b0"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr88-source/fixed-height-forward-power-saving.md",
+      "mode": "100644",
+      "blob": "1a85cd98b063bf0ac76343c9da507c4f6a8b707a"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr88-source/local-check-report.json",
+      "mode": "100644",
+      "blob": "e6c68cad5532404a772805d16b1ce02f35b8dde8"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr88-source/natural-density-log-time.md",
+      "mode": "100644",
+      "blob": "98adb136abffead492ceff9ccca528a241ffa690"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr88-source/papers/README.md",
+      "mode": "100644",
+      "blob": "cd8279d2bbfda0727d218fa887618fb6721c7872"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr88-source/predecessor-x090.md",
+      "mode": "100644",
+      "blob": "b70186f065c7e142587d10860dda6ea636fe9acd"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr88-source/sources.json",
+      "mode": "100644",
+      "blob": "fd5328680e4f792c9f931488d115a1fd2b67bae1"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr88-source/synthesis-and-roadmap.md",
+      "mode": "100644",
+      "blob": "21cf3d2d2c00e0f7a3e763da58adc0cf4f429389"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr90-README.md",
+      "mode": "100644",
+      "blob": "8930c5d605ff9ed17011d7e4d84df9fe8b410cf6"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr91-README.md",
+      "mode": "100644",
+      "blob": "43468e4d9e43beb526cc87fb0d3abae56b0970fb"
+    },
+    {
+      "path": "archive/research-2026-09-05/pr92-README.md",
+      "mode": "100644",
+      "blob": "f41fd7a3127c225c4667f07d33d2f760d763e609"
+    },
+    {
+      "path": "archive/research-2026-09-05/spectrum-experiment-README.md",
+      "mode": "100644",
+      "blob": "caa3fae2c95ceb7bbf6e067df2e8fceebf66dadd"
+    },
+    {
+      "path": "archive/reviewer-d-2026-09-05/README.md",
+      "mode": "100644",
+      "blob": "2feac4d98bb90a672b3956298453f006984d7ad7"
+    },
+    {
+      "path": "archive/reviewer-d-2026-09-05/pre-correction/claims/lemmas/L-0041-six-branch-root-cap-recurrence.md",
+      "mode": "100644",
+      "blob": "6b10d8818a0465ac047be34ba2cd7e6b0fb79a2f"
+    },
+    {
+      "path": "archive/reviewer-d-2026-09-05/pre-correction/claims/lemmas/L-0042-syndetic-integral-algebraic-branches.md",
+      "mode": "100644",
+      "blob": "df11cdfa5b16d276e3f18845cf6af9d7ce646c14"
+    },
+    {
+      "path": "archive/reviewer-d-2026-09-05/pre-correction/claims/theorems/T-0046-two-sided-cap-root-overlap.md",
+      "mode": "100644",
+      "blob": "58b390b2da759333e4996003b552b959a48f7ca2"
+    },
+    {
+      "path": "archive/reviewer-d-2026-09-05/pre-correction/research/RESULTS_CATALOG.md",
+      "mode": "100644",
+      "blob": "660e040b5125d776872f7631246ac4a9986ccda8"
+    },
+    {
+      "path": "archive/reviewer-d-2026-09-05/pre-correction/research/integrated/factor-complexity/README.md",
+      "mode": "100644",
+      "blob": "fea936f9f202c26b9f11191b6aea83cee7047d49"
+    },
+    {
+      "path": "archive/reviewer-d-2026-09-05/pre-correction/research/integrated/ordinary-extraction/README.md",
+      "mode": "100644",
+      "blob": "4a3346e6eac6f6697ce5783a4bf8272ac84011e2"
+    },
+    {
+      "path": "archive/reviewer-d-2026-09-05/pre-correction/research/integrated/periodic-tails/README.md",
+      "mode": "100644",
+      "blob": "53e499f679bc990196e0e4b3a9e07a9ddacbbeca"
+    },
+    {
+      "path": "claims/CANONICAL.md",
+      "mode": "100644",
+      "blob": "0c323d8c36e30a874895e292f8fe6323efc138ee"
+    },
+    {
+      "path": "claims/README.md",
+      "mode": "100644",
+      "blob": "548037276b7262f31eaa6db524b426bcb731c539"
+    },
+    {
+      "path": "claims/aliases.json",
+      "mode": "100644",
+      "blob": "d395128d565221aee266f34d67e99036f52c324e"
+    },
+    {
+      "path": "claims/followups/reviewer-d-2026-09-05.json",
+      "mode": "100644",
+      "blob": "77a896fd24b9691c447d929384d031e13ffd3d77"
+    },
+    {
+      "path": "claims/lemmas/L-0041-six-branch-root-cap-recurrence.md",
+      "mode": "100644",
+      "blob": "9fe31e016bc56edd209acce83a7299bb8d728602"
+    },
+    {
+      "path": "claims/lemmas/L-0042-syndetic-integral-algebraic-branches.md",
+      "mode": "100644",
+      "blob": "b4c2ccd08653a3bf0e9b677157ee47656a96c5cc"
+    },
+    {
+      "path": "claims/registry.json",
+      "mode": "100644",
+      "blob": "e6e2d83d4a6d07f2c0a2b659c8862c92d5a30c65"
+    },
+    {
+      "path": "claims/registry/canonical-1.json",
+      "mode": "100644",
+      "blob": "317e0d2e39995b6605dc20cd55672d75c4758f04"
+    },
+    {
+      "path": "claims/registry/canonical-2.json",
+      "mode": "100644",
+      "blob": "091d6876fa4d5f3b90c01b73c3211c46e164e40c"
+    },
+    {
+      "path": "claims/registry/roadmap.json",
+      "mode": "100644",
+      "blob": "746e039adfcfed300347003df109505ef4e841e8"
+    },
+    {
+      "path": "claims/reviewed-2026-09-05.json",
+      "mode": "100644",
+      "blob": "ff5c2a5937f8f62935707b1c8ec67116f8b8c942"
+    },
+    {
+      "path": "claims/theorems/T-0046-two-sided-cap-root-overlap.md",
+      "mode": "100644",
+      "blob": "9597debab4492f95bc524c000f84f52fc11bca44"
+    },
+    {
+      "path": "docs/INTEGRATION_PRACTICE.md",
+      "mode": "100644",
+      "blob": "820af708d6dea7829e05ff5f16aa4e6bb2738585"
+    },
+    {
+      "path": "docs/PHONE.md",
+      "mode": "100644",
+      "blob": "e4f84580d4ac246158226c587838529db75c784f"
+    },
+    {
+      "path": "docs/PUBLIC_RELEASE_GATES.md",
+      "mode": "100644",
+      "blob": "eb198119ad3e44fd5cc0f44167e71d0a6b801830"
+    },
+    {
+      "path": "docs/REPLAY_POLICY.md",
+      "mode": "100644",
+      "blob": "11ecd5a9d0ec66ef9a97e80592aea82b128ae475"
+    },
+    {
+      "path": "docs/RESEARCH_MAP.md",
+      "mode": "100644",
+      "blob": "d9127b7da910783fc937c8d68ba545651f7acf43"
+    },
+    {
+      "path": "docs/REVIEWING.md",
+      "mode": "100644",
+      "blob": "6da08ed46ef0dc8024213539966a5fc1b9fb86e1"
+    },
+    {
+      "path": "docs/SECURITY_REVIEW_2026-09-05.md",
+      "mode": "100644",
+      "blob": "51185f1581076a685d74c8dbcad887a9943a515e"
+    },
+    {
+      "path": "docs/integration/2026-08-01/HANDOFF.md",
+      "mode": "100644",
+      "blob": "1b6e8b0856c5ea246c936161ae914ec6d0168be9"
+    },
+    {
+      "path": "docs/integration/2026-08-01/INTEGRATION_REPORT.md",
+      "mode": "100644",
+      "blob": "44f8d90f0b85893ca3b1fab019518a19628cf930"
+    },
+    {
+      "path": "docs/integration/2026-08-01/POST_CUTOFF.md",
+      "mode": "100644",
+      "blob": "66670ca56e560b59567ff5d759651b130853884b"
+    },
+    {
+      "path": "docs/integration/2026-08-01/REVIEW_COVERAGE.md",
+      "mode": "100644",
+      "blob": "152064188e7e1a8c5dd77d6e60e2b0d64d7d2c1e"
+    },
+    {
+      "path": "docs/integration/2026-08-01/SNAPSHOT.md",
+      "mode": "100644",
+      "blob": "a01a73c0166933c45e727faa3b787369e5c157da"
+    },
+    {
+      "path": "docs/integration/2026-08-01/STATE.md",
+      "mode": "100644",
+      "blob": "438fee71826528e16330bb736d1ff330819093ce"
+    },
+    {
+      "path": "docs/integration/2026-08-01/STRATEGIC_OUTLOOK.md",
+      "mode": "100644",
+      "blob": "b7af5953ef5da84127d3b09c6b6ac0e5d21d7743"
+    },
+    {
+      "path": "docs/integration/2026-08-01/open-prs.json",
+      "mode": "100644",
+      "blob": "0804635ef055f30a5761e5ae9359f68f9c02568f"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/NEXT_WAVES.md",
+      "mode": "100644",
+      "blob": "cef3ba90f81cb56a97260fd2ab5c03ad62b08abf"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/OWNER_DECISIONS.md",
+      "mode": "100644",
+      "blob": "500da9d3f61f2b5859f00114ee7b03f17c52baba"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/PROMOTION_AUDIT.md",
+      "mode": "100644",
+      "blob": "01cd22ba8e13602464c06d9f3e48aad00f015829"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/PROOF_IMPORT_PLAN.md",
+      "mode": "100644",
+      "blob": "611c55309fa664ef24a5c735e0f39f39ac11aa31"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/PR_LIFECYCLE.md",
+      "mode": "100644",
+      "blob": "2f357793b5371c52fcd0cfd50d481cc980b60fd9"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/README.md",
+      "mode": "100644",
+      "blob": "b15378596697b6eff174067a042c57d415ba535f"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/SC_FC_BRIDGE.md",
+      "mode": "100644",
+      "blob": "a9f306ee3d7428119847c9fc746448bdc4a50366"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle.json",
+      "mode": "100644",
+      "blob": "df2c47d03ef5737a5d4a8f6a661665dc721558b9"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/A-03-20.md",
+      "mode": "100644",
+      "blob": "b7bdeb320f8d73388b21af13de77e071c0fd25c8"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/B-32-50.md",
+      "mode": "100644",
+      "blob": "c87744e38d512c70022eedc5c9fdaa1a6e14ef3f"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/C-51-64.md",
+      "mode": "100644",
+      "blob": "50f90840340feffd169de85e99dac362e5a43456"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/D-65-74.md",
+      "mode": "100644",
+      "blob": "eff20ae95943972f482bc9e43b4463d48ea033e9"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/E-76-83.md",
+      "mode": "100644",
+      "blob": "d61c40f0693796d5c57bb060ff7aaa99459931db"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/records-A1-03-11.json",
+      "mode": "100644",
+      "blob": "223782efe80aec4011b854dfd20bd225b73376ca"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/records-A2-12-20.json",
+      "mode": "100644",
+      "blob": "d7562d90d957c308574530205bebaecd4ebe4a6e"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/records-B1-32-38.json",
+      "mode": "100644",
+      "blob": "11fd366a743be009329052dcd38181acb79edf46"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/records-B2-42-50.json",
+      "mode": "100644",
+      "blob": "5c9708a3f6b0a2273b1ff86d14e762207613a6d6"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/records-C1-51-57.json",
+      "mode": "100644",
+      "blob": "8e46f0ec382502c03cd7f514c84a32433fa6a954"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/records-C2-60-64.json",
+      "mode": "100644",
+      "blob": "da305e0a0ef4a2fe70b7db0e0194e1057643dfb8"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/records-D1-65-69.json",
+      "mode": "100644",
+      "blob": "149ed9c7d745859fcba7b67b7f6a7a4c62b49604"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/records-D2-70-74.json",
+      "mode": "100644",
+      "blob": "0d6e3efd6048458d214cb28f3b099e5d4fde7731"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/records-E1-76-79.json",
+      "mode": "100644",
+      "blob": "5fd6d345efcd166bd6711c8e499fe639f8b728af"
+    },
+    {
+      "path": "docs/integration/2026-08-02-lifecycle/pr-lifecycle/records-E2-80-83.json",
+      "mode": "100644",
+      "blob": "8f3a470407aeaa1b831c2bc848e1d6bdea1e064c"
+    },
+    {
+      "path": "docs/integration/CURRENT.md",
+      "mode": "100644",
+      "blob": "f15bab38446d604b18c53dd9e0d3e9541a282e4e"
+    },
+    {
+      "path": "experiments/X-AS7-001-shadow-frontier/README.md",
+      "mode": "100644",
+      "blob": "4b3bf4bb6f5dbf6374e15c0baacb7da5e37667b0"
+    },
+    {
+      "path": "experiments/X-AS7-001-shadow-frontier/results/canonical.json",
+      "mode": "100644",
+      "blob": "2de3d356bf4a122446758c813fcdcf6eee44ba3d"
+    },
+    {
+      "path": "experiments/X-AS7-001-shadow-frontier/run.py",
+      "mode": "100644",
+      "blob": "9f1318704200f802a6cd558b31c8feccc09695c2"
+    },
+    {
+      "path": "experiments/X-AS7-001-shadow-frontier/verify.py",
+      "mode": "100644",
+      "blob": "b72587d8ffdbf94b73953b02c0d0f33e703ab275"
+    },
+    {
+      "path": "experiments/X-ASTRA-001-critical-mass/README.md",
+      "mode": "100644",
+      "blob": "11021fd6db395a48ea3bee14eb81c00c4aade303"
+    },
+    {
+      "path": "experiments/X-ASTRA-001-critical-mass/results/canonical.json",
+      "mode": "100644",
+      "blob": "849018b109c64f11f6cb0be717d0786024f82fda"
+    },
+    {
+      "path": "experiments/X-ASTRA-001-critical-mass/run.py",
+      "mode": "100644",
+      "blob": "41ec4609baebc6dcd67a454c0e0378b73e18a9a3"
+    },
+    {
+      "path": "experiments/X-ASTRA-001-critical-mass/verify.py",
+      "mode": "100644",
+      "blob": "8fe7c73e24e9ec6cbab6f7c6cdcc6d9f9dffb413"
+    },
+    {
+      "path": "experiments/X-ASTRA-002-transport-closure/README.md",
+      "mode": "100644",
+      "blob": "91946d6a472dc23bb24e3acf981e26c5d0c080d1"
+    },
+    {
+      "path": "experiments/X-ASTRA-002-transport-closure/results/canonical.json",
+      "mode": "100644",
+      "blob": "3b8d441110a3647f19113a28c624436f88a65247"
+    },
+    {
+      "path": "experiments/X-ASTRA-002-transport-closure/run.py",
+      "mode": "100644",
+      "blob": "cd692164799a69b18bc98b0d6dc65cf35dfed28d"
+    },
+    {
+      "path": "experiments/X-ASTRA-002-transport-closure/verify.py",
+      "mode": "100644",
+      "blob": "e49cfba8262efc1a5fab86be66766a3f048d4888"
+    },
+    {
+      "path": "experiments/X-ASTRA-003-run-renewal/README.md",
+      "mode": "100644",
+      "blob": "4eeabb3fffbf5a3f78e11041ad4e54d918732009"
+    },
+    {
+      "path": "experiments/X-ASTRA-003-run-renewal/_verify_source.py",
+      "mode": "100644",
+      "blob": "02efa0c9e4e8f3eba85aeec87462b4ed65b49c86"
+    },
+    {
+      "path": "experiments/X-ASTRA-003-run-renewal/results/canonical.json",
+      "mode": "100644",
+      "blob": "2fb3d907ffbbf9834425eb23ff332cbb214ff767"
+    },
+    {
+      "path": "experiments/X-ASTRA-003-run-renewal/run.py",
+      "mode": "100644",
+      "blob": "f042fe319b72e820290947536983071f9ef8318d"
+    },
+    {
+      "path": "experiments/X-ASTRA-003-run-renewal/verify.py",
+      "mode": "100644",
+      "blob": "4d330c3c59d468538e38f7ecbbecaf8697115b10"
+    },
+    {
+      "path": "experiments/X-ASTRA-004-minimum-rank/README.md",
+      "mode": "100644",
+      "blob": "19f115586d2aa16b61e5286a0aaf7e1986b34a58"
+    },
+    {
+      "path": "experiments/X-ASTRA-004-minimum-rank/results/canonical.json",
+      "mode": "100644",
+      "blob": "0da7f17a8a6f2db9bf7155f959beb73968c88fa4"
+    },
+    {
+      "path": "experiments/X-ASTRA-004-minimum-rank/run.py",
+      "mode": "100644",
+      "blob": "688e3664339f44514c9d6224152a43ec581915ba"
+    },
+    {
+      "path": "experiments/X-ASTRA-004-minimum-rank/verify.py",
+      "mode": "100644",
+      "blob": "80395bf0c2b5a3ef1026ce92c0c9f6b6f774138f"
+    },
+    {
+      "path": "experiments/X-ASTRA-005-remainder-cancellation/README.md",
+      "mode": "100644",
+      "blob": "3679dc752292293415582dfe0e508a3c548797e9"
+    },
+    {
+      "path": "experiments/X-ASTRA-005-remainder-cancellation/results/canonical.json",
+      "mode": "100644",
+      "blob": "e1de356a720c5d3ef23ff40df70cd47ffd0792e3"
+    },
+    {
+      "path": "experiments/X-ASTRA-005-remainder-cancellation/run.py",
+      "mode": "100644",
+      "blob": "a58c90491ee860c5eea176123dd453e5d8579948"
+    },
+    {
+      "path": "experiments/X-ASTRA-005-remainder-cancellation/verify.py",
+      "mode": "100644",
+      "blob": "276df22891734d5f4ef16aeff6e901bf5c0c9804"
+    },
+    {
+      "path": "experiments/X-ASTRA-006-boundary-fan/README.md",
+      "mode": "100644",
+      "blob": "64461b50b84087df9cb7d6619286a1673b1cdebd"
+    },
+    {
+      "path": "experiments/X-ASTRA-006-boundary-fan/results/canonical.json",
+      "mode": "100644",
+      "blob": "d77fb4ebe1b8062e8edf39041e61e50776d40a4d"
+    },
+    {
+      "path": "experiments/X-ASTRA-006-boundary-fan/run.py",
+      "mode": "100644",
+      "blob": "225eb546e385d6562eec1d57cc9c3fc6fb6dbe96"
+    },
+    {
+      "path": "experiments/X-ASTRA-006-boundary-fan/verify.py",
+      "mode": "100644",
+      "blob": "82dc3b185ee4df58f0db9a357fefbfc8cf715516"
+    },
+    {
+      "path": "experiments/X-ASTRA-006-clock-defect/README.md",
+      "mode": "100644",
+      "blob": "747d097c47961f2a6962c81fc1ba281ddf2f5c19"
+    },
+    {
+      "path": "experiments/X-ASTRA-006-clock-defect/results/canonical.json",
+      "mode": "100644",
+      "blob": "2436c75fd49ff9116b0c407615a1eacf49c61d99"
+    },
+    {
+      "path": "experiments/X-ASTRA-006-clock-defect/run.py",
+      "mode": "100644",
+      "blob": "2033280268db7979cf1a51f25a166d2c35f43450"
+    },
+    {
+      "path": "experiments/X-ASTRA-006-clock-defect/verify.py",
+      "mode": "100644",
+      "blob": "801941c5bbf6eed071f201494b9fdfed5dede582"
+    },
+    {
+      "path": "experiments/X-ASTRA3-001-three-routes/README.md",
+      "mode": "100644",
+      "blob": "9f57c8ea8f9c7cb0a81845cfab9a0f1f1d88dfb2"
+    },
+    {
+      "path": "experiments/X-ASTRA3-001-three-routes/results/canonical.json",
+      "mode": "100644",
+      "blob": "1c47e33f873ef03e7d57827f89776a9d0dfc04dd"
+    },
+    {
+      "path": "experiments/X-ASTRA3-001-three-routes/run.py",
+      "mode": "100644",
+      "blob": "abf88dace9d95bf618ed841be609803c48242512"
+    },
+    {
+      "path": "experiments/X-ASTRA3-001-three-routes/test_verifier.py",
+      "mode": "100644",
+      "blob": "56b0269b99b35c3f997f1c673e0a7c0faf9e6d70"
+    },
+    {
+      "path": "experiments/X-ASTRA3-001-three-routes/verify.py",
+      "mode": "100644",
+      "blob": "f74e1412816c4a1a2fdae25fce8be7977fb36778"
+    },
+    {
+      "path": "experiments/X-ASTRA3-002-three-routes/README.md",
+      "mode": "100644",
+      "blob": "7289b87e318b2800575cd2510488b751a18004e7"
+    },
+    {
+      "path": "experiments/X-ASTRA3-002-three-routes/_verify_source.py",
+      "mode": "100644",
+      "blob": "c4170d7d17df5d416d17742933b103aec3d3c2db"
+    },
+    {
+      "path": "experiments/X-ASTRA3-002-three-routes/results/canonical.json",
+      "mode": "100644",
+      "blob": "e9414d25f920927832b0c9fa64810273514382c5"
+    },
+    {
+      "path": "experiments/X-ASTRA3-002-three-routes/run.py",
+      "mode": "100644",
+      "blob": "37d6d9028121f52ec822a07bb543b694e442995b"
+    },
+    {
+      "path": "experiments/X-ASTRA3-002-three-routes/verify.py",
+      "mode": "100644",
+      "blob": "c9f2ee8ead22820938aaf9f7b7ab6b2671c67634"
+    },
+    {
+      "path": "experiments/X-ASTRA3-003-boundary-records-shadow/README.md",
+      "mode": "100644",
+      "blob": "79cb570f54890f1099c5b89ddef9c1298970d0ec"
+    },
+    {
+      "path": "experiments/X-ASTRA3-003-boundary-records-shadow/results/canonical.json",
+      "mode": "100644",
+      "blob": "4f3ec0bb63684c6153071c3577ee03c885c3c1aa"
+    },
+    {
+      "path": "experiments/X-ASTRA3-003-boundary-records-shadow/run.py",
+      "mode": "100644",
+      "blob": "43825b1e353bbecbc4d3ea43fa8d0e947359a245"
+    },
+    {
+      "path": "experiments/X-ASTRA3-003-boundary-records-shadow/verify.py",
+      "mode": "100644",
+      "blob": "611add15d9ebb135921888617b310288a5097829"
+    },
+    {
+      "path": "experiments/X-ASTRA3-004-moving-ghost/README.md",
+      "mode": "100644",
+      "blob": "6d8854187622fff1eba1e570f2ab932da2162d1e"
+    },
+    {
+      "path": "experiments/X-ASTRA3-004-moving-ghost/results/canonical.json",
+      "mode": "100644",
+      "blob": "b74a338ab748ed5a5a57ee0544249f4e6df71c85"
+    },
+    {
+      "path": "experiments/X-ASTRA3-004-moving-ghost/run.py",
+      "mode": "100644",
+      "blob": "1980b08f79c014586000152733da18cbb883b8a7"
+    },
+    {
+      "path": "experiments/X-ASTRA3-004-moving-ghost/verify.py",
+      "mode": "100644",
+      "blob": "753b02895ebe1725ec775c98f9fda30bfe606cdb"
+    },
+    {
+      "path": "experiments/X-ASTRA3-005-rank-budget/README.md",
+      "mode": "100644",
+      "blob": "7a3b568ff0ef4ee1db56d9591dc483ad5e545c95"
+    },
+    {
+      "path": "experiments/X-ASTRA3-005-rank-budget/results/canonical.json",
+      "mode": "100644",
+      "blob": "33b9aa2326a72e701c86566becfe2bf485df575f"
+    },
+    {
+      "path": "experiments/X-ASTRA3-005-rank-budget/run.py",
+      "mode": "100644",
+      "blob": "4d3e782ef1a796dff48d48626bc151124e7443c0"
+    },
+    {
+      "path": "experiments/X-ASTRA3-005-rank-budget/verify.py",
+      "mode": "100644",
+      "blob": "d87e438bac13f7b7c6ad0aec77625d8d4c923c86"
+    },
+    {
+      "path": "experiments/X-ASTRA3-005-spectrum-switch/README.md",
+      "mode": "100644",
+      "blob": "3d38a1821a2123b46a64b5143c1513a019281492"
+    },
+    {
+      "path": "experiments/X-ASTRA3-005-spectrum-switch/results/canonical.json",
+      "mode": "100644",
+      "blob": "c5f7c40aee8a0bfe5eadbfd4a62c21a5bd94f605"
+    },
+    {
+      "path": "experiments/X-ASTRA3-005-spectrum-switch/run.py",
+      "mode": "100644",
+      "blob": "d9e026fbb2967cb555b370ed5ad53077bcd2a219"
+    },
+    {
+      "path": "experiments/X-ASTRA3-005-spectrum-switch/verify.py",
+      "mode": "100644",
+      "blob": "72f5460184c745b1251b8a21bff42f9e88d2518a"
+    },
+    {
+      "path": "experiments/X-ATR-001-three-routes/results/canonical.json",
+      "mode": "100644",
+      "blob": "25dbae406b3714c9332c2fe36ac6f8df2b68a246"
+    },
+    {
+      "path": "experiments/X-ATR-001-three-routes/run.py",
+      "mode": "100644",
+      "blob": "9e0d0386d7f248095e1bb91ccbbaed76579ffb46"
+    },
+    {
+      "path": "experiments/X-ATR-001-three-routes/verify.py",
+      "mode": "100644",
+      "blob": "c410f5d4846b71f1a5b1a01df9e2c8ffbe88fda7"
+    },
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_01_BLOBS.json",
+      "mode": "100644",
+      "blob": "c3026f1aad02374a42437793b94d37c330e3008a"
+    },
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_01_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "d38850713d4a89e6152a5e3e22fbc94138cfd51f"
+    },
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_01_REPLAY.json",
+      "mode": "100644",
+      "blob": "909ff25b2d7eeca05378f6eaee3bdeb1e9d02c36"
+    },
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_01_REVIEW.md",
+      "mode": "100644",
+      "blob": "23f0ca7c3ac48bbce9cb266a7d5cf7c9137203a0"
+    },
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_02_REVIEW.md",
+      "mode": "100644",
+      "blob": "e50cc4c5e225cf19dbc20f8e9de95f39783c107f"
+    },
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_02_SOURCES.json",
+      "mode": "100644",
+      "blob": "5624c9926df33e58e9b6ebf101099ab5ea5499e0"
+    },
+    {
+      "path": "reports/astra-closure-20261130/PRIORITY_CORRECTIONS.md",
+      "mode": "100644",
+      "blob": "ba7e2d43dbb93791ef1cbddf67ab80217d934366"
+    },
+    {
+      "path": "reports/astra-closure-20261130/coordinator/native_language_34.json",
+      "mode": "100644",
+      "blob": "679f4476a66c8b6c5e68c90c38a526d4933205fa"
+    },
+    {
+      "path": "reports/astra-closure-20261130/coordinator/rational_boundary_census.json",
+      "mode": "100644",
+      "blob": "8edea5359f252657f84463dbc56a0081335b3f8d"
+    },
+    {
+      "path": "reports/astra-closure-20261130/explorer_a/hereditary_interface_certificate.json",
+      "mode": "100644",
+      "blob": "551dad0fa3da28d3d687887c3be7e64e5764074a"
+    },
+    {
+      "path": "reports/astra-closure-20261130/explorer_a/hereditary_tripling_lean.txt",
+      "mode": "100644",
+      "blob": "add0052f1cab5eefb4f861019ecc19c90ed3ae55"
+    },
+    {
+      "path": "reports/astra-closure-20261130/explorer_b/fixed_clock_lean.txt",
+      "mode": "100644",
+      "blob": "e5b26c8ac3d50b6aa02e362f0fcd5548e89a500b"
+    },
+    {
+      "path": "reports/astra-closure-20261130/explorer_b/rational_boundary_lean.txt",
+      "mode": "100644",
+      "blob": "80040a956f5be6500b3bfc1a8b31747265f01603"
+    },
+    {
+      "path": "reports/astra-closure-20261130/explorer_c/CRITICAL_PRESSURE_CHECKS.md",
+      "mode": "100644",
+      "blob": "35cef996cc119fce5fc91824e29fceba742a7412"
+    },
+    {
+      "path": "reports/astra-critical-mass-01/2026-09-05-boundary-fan.md",
+      "mode": "100644",
+      "blob": "76d2c0aa31ae63f21c1f4a6d2240faf5c7a265a5"
+    },
+    {
+      "path": "reports/astra-critical-mass-01/2026-09-05-shadow-frontier.md",
+      "mode": "100644",
+      "blob": "9b149a9f186643e071a8345fc05aef926f31ee45"
+    },
+    {
+      "path": "reports/astra-three-route-01/2026-09-05-three-route-pass.md",
+      "mode": "100644",
+      "blob": "388fcd23bf6ebe3057513006c8bf67cfe792466b"
+    },
+    {
+      "path": "reports/astra-three-routes-01/2026-09-05-three-route-pass.md",
+      "mode": "100644",
+      "blob": "326334fc1b4c1d647f6279a5ffbfbee2e8b1bddb"
+    },
+    {
+      "path": "reports/astra-three-routes-02/2026-09-05-all-three-continuation.md",
+      "mode": "100644",
+      "blob": "d6210f58a51800101826e09df28fc14dc3af2899"
+    },
+    {
+      "path": "reports/astra-three-routes-03/2026-09-05-third-all-route-pass.md",
+      "mode": "100644",
+      "blob": "ca4d289bf8dd661abc3565555ffd4468886d0802"
+    },
+    {
+      "path": "reports/astra-three-routes-04/2026-09-05-moving-rank-pass.md",
+      "mode": "100644",
+      "blob": "6e98e71101216b0d0b76d0bf854c113f5ba8e5f6"
+    },
+    {
+      "path": "reports/astra-three-routes-05/2026-09-05-end-to-end-attempt.md",
+      "mode": "100644",
+      "blob": "9e6132506d6403217d6c36df4f1571cdadde95a5"
+    },
+    {
+      "path": "reports/astra-three-routes-05/2026-09-05-end-to-end-rank-budget.md",
+      "mode": "100644",
+      "blob": "d031f6138aad18f07c52cc11caa6ea6ddd573e9a"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_01_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "4d2eca3a10d4f182edb09b4d567e4d21a7f54164"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_01_REVIEW.md",
+      "mode": "100644",
+      "blob": "efa0f851423b8697c96be9641b41b760f352d53e"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_02_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "4a35594adcc0064dd676145ac6545f589a6a7330"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_02_REVIEW.md",
+      "mode": "100644",
+      "blob": "25217b31f7fd952e29fcc4b37d6371e742fe9968"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_03_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "01946f96ce8b669493001b1f4694e7b0df077c24"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_03_REVIEW.md",
+      "mode": "100644",
+      "blob": "fe02b747bf3f5076383347bba45915eeecdd2ca5"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_04_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "553c69e41471d25388847e72a3a6a3532d5bb9c7"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_04_REVIEW.md",
+      "mode": "100644",
+      "blob": "0cbf226a206b3533931d3b3db9dafeafbf348ae3"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_05_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "0840cdd6050346211a7810f9d982bc8bea695392"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_05_REVIEW.md",
+      "mode": "100644",
+      "blob": "ef391d718af4ed5541665122acb75ffaea80ddea"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_06_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "a9838a919447d28d681c06e9527a8fe92e1b0e9a"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_06_REVIEW.md",
+      "mode": "100644",
+      "blob": "0ec4b507cede904e58478f71bef2a3beef2206cc"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_07_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "4341e3056aa741c0be19fbd1ff98526b1bff81c0"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_07_REVIEW.md",
+      "mode": "100644",
+      "blob": "7b05fbfba231fa5cc7c232f68924cf34676bec9e"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_08_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "2a9e9282de80b13a98482496ce6a50d75cd5bfaa"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_08_REVIEW.md",
+      "mode": "100644",
+      "blob": "4b666d39ebeebc1dd9781edf2127f6fd82e370dd"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_09_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "712966691f22c13ee22f7ea0b569e14af057391a"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_09_REVIEW.md",
+      "mode": "100644",
+      "blob": "301c823ff960833065f9ee34e942545266c67205"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_10_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "6a85a4ed6fbba28a212fb5a2e01788f7bc3068ec"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_10_REVIEW.md",
+      "mode": "100644",
+      "blob": "70fdbee077703e2751be50a97727576e8fe54228"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_11_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "ce460dab39f9829965dd42cc858edd3f43aa030b"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_11_REVIEW.md",
+      "mode": "100644",
+      "blob": "149bb14cf0056def9b4ca985a6116033707e61f3"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_12_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "f7fb161f5f1d64ed04778c0c2b6514f7f262dc64"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_12_REVIEW.md",
+      "mode": "100644",
+      "blob": "6ab9ebc0480aee1f98e5b13b1925791792733782"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_13_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "f069cfbdd3fe1ccc8bc6c566b1ab31582d3b7e2a"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_13_REVIEW.md",
+      "mode": "100644",
+      "blob": "f40b99306de70279eaee91d3d5ce1d19cd22290b"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_14_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "bb1c9030f97cf642a9935afc4816cf74f62bbd91"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_14_REVIEW.md",
+      "mode": "100644",
+      "blob": "c932c9f48898b72ff69452c970f795aee087d37e"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_15_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "50119901c7734e1d97ce4c72919dad29056154c6"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_15_REVIEW.md",
+      "mode": "100644",
+      "blob": "1b542f1b8863bf1c0700f0a9cad0c26c71e13221"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_16_CHECKOUT.json",
+      "mode": "100644",
+      "blob": "ceac7df9cc9e8547e9f2f0ff0e18a6c4171c3aa0"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/CHECKPOINT_16_REVIEW.md",
+      "mode": "100644",
+      "blob": "d04db132cc81fead990c4522e24d6e2a87a214ee"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_02_REPLAY.json",
+      "mode": "100644",
+      "blob": "c10019ba3b35c2a57ba53984290356f4437e779b"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_03_REPLAY.json",
+      "mode": "100644",
+      "blob": "87ab3eb5697904c20573c66b8a55b4253ab102da"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_04_REPLAY.json",
+      "mode": "100644",
+      "blob": "e81699d2dcbaad997ebb649ee814937e6a37d6fd"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_05_REPLAY.json",
+      "mode": "100644",
+      "blob": "4be9b65e4dc6fb5f7695e4597b829d96ac0bdf71"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_06_REPLAY.json",
+      "mode": "100644",
+      "blob": "a28b15beb52b187504bc6f80ea39940eb69f57ad"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_07_REPLAY.json",
+      "mode": "100644",
+      "blob": "23a38d199469be56c20014a05b3f1202b882ee1f"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_08_REPLAY.json",
+      "mode": "100644",
+      "blob": "98ab1f188b202f039770481d31cb4242bc0add25"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_09_REPLAY.json",
+      "mode": "100644",
+      "blob": "ed9f5f98ca22ed1791b8e06ea821e0bb0e2a648b"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_10_REPLAY.json",
+      "mode": "100644",
+      "blob": "8632b5074f82b4b26ed57a5a94cbf2e3223eb38c"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_11_REPLAY.json",
+      "mode": "100644",
+      "blob": "607baff113500267656011b585a7a7009e390b38"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_12_REPLAY.json",
+      "mode": "100644",
+      "blob": "9b9d13ac403b247de1558133245d476631cbc919"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_13_REPLAY.json",
+      "mode": "100644",
+      "blob": "350ac23078d604f8bd832bfaa7be8e2b5c3275eb"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_14_REPLAY.json",
+      "mode": "100644",
+      "blob": "105e51c567670762ada1f6a35954531a3266f9f1"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_15_REPLAY.json",
+      "mode": "100644",
+      "blob": "86d8f264d0b5416a84b398e2d4cd7343dba48905"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_CHECKPOINT_16_REPLAY.json",
+      "mode": "100644",
+      "blob": "c867434bf4421ceeeab9293148da55f193605597"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_MIXED_REPLAY.json",
+      "mode": "100644",
+      "blob": "d4bef808f2da1d22b3443dcf3b294dd3ae082fcf"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_PERIODIC_EDIT_REPLAY.json",
+      "mode": "100644",
+      "blob": "de9cf59163d9d8e42e7b98ad54df55806c877217"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/COORDINATOR_POLYNOMIAL_REPLAY.json",
+      "mode": "100644",
+      "blob": "5dec5ecc497e5ef4d1171fbb59a0e2d45dd371fe"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/FINAL_CRITERIA_REVIEW.md",
+      "mode": "100644",
+      "blob": "2601bbbe2d2620b884a1584914276fce0a7a6b6f"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/FINAL_EXECUTION_RECORD.json",
+      "mode": "100644",
+      "blob": "390f8195df58212b0fce76359148a8cda402b96e"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/MIXED_COMPONENT_REVIEW.md",
+      "mode": "100644",
+      "blob": "73dd1dccb7c5b22388b986bb80477127362fd376"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/PARALLEL_SQUARE_CRITERION_LOCAL_REPLAY.json",
+      "mode": "100644",
+      "blob": "60e7c7db70636fb3fe3d7f49ac589b1dd581d015"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/PRIORITY_AUDIT.md",
+      "mode": "100644",
+      "blob": "1b8183309637a1d4de9fd896efebe6459e285984"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/SESSION_START.json",
+      "mode": "100644",
+      "blob": "37fd84c211171d131be974743182f2a0a154b3b0"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_a/CRITICAL_RECORD_CHECK.md",
+      "mode": "100644",
+      "blob": "8318daa262e2f7f512b2623557db5bed3b0cf5f5"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_a/PERIODIC_EDIT_CHECK.md",
+      "mode": "100644",
+      "blob": "b37a7a5763ff896db0c4ea5d6f111fd344fe472f"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_a/boundary-alignment-lean.txt",
+      "mode": "100644",
+      "blob": "ca01234e6b5346951799b0fc640ee85711c8a07b"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_a/boundary-alignment.json",
+      "mode": "100644",
+      "blob": "fb3c77e98767860c52f194f4c23ef691a6f35710"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_a/critical-calendars.json",
+      "mode": "100644",
+      "blob": "83f92c9ec2343be0bb0d5830ac8f2f6bca029ee2"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_a/family-fusion.json",
+      "mode": "100644",
+      "blob": "184083aa6c323b907970b3eb6b6f0cf496ba8242"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_a/inverse-boundary-decoder.json",
+      "mode": "100644",
+      "blob": "536987e3f4462374de9f234dbcee14f093bb3608"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_a/landing-perturbations.json",
+      "mode": "100644",
+      "blob": "e7765cb131082fa3ef19cff75e8ab21e3d8a823f"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_a/localized-grade-ties.json",
+      "mode": "100644",
+      "blob": "a1eb29d79450b0d8611694ae4e425587424d9abc"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_a/rational-multiplier-rigidity.json",
+      "mode": "100644",
+      "blob": "bf87ec8af634e47a95ff4a57105647d6dfd66c8c"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_a/stationary-affine-cells.json",
+      "mode": "100644",
+      "blob": "cd248a9b98a6261f69c37067df1d357445c92a8e"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_a/ternary-poles.json",
+      "mode": "100644",
+      "blob": "1a3639d36519125228ea9733843780454c98784d"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_b/CONSECUTIVE_PRODUCT_REPLAY.md",
+      "mode": "100644",
+      "blob": "39c52719af558e86edf78251d3fd1f65cd8e48cc"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_b/DIVISOR_COFACTOR_REPLAY.md",
+      "mode": "100644",
+      "blob": "587422a6ddff8ba216e26a62881d4f4594cd5183"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_b/FACTOR_FATE_REPLAY.md",
+      "mode": "100644",
+      "blob": "0b9212845907a5c3f70d5b0324d6ed9e953bedb4"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_b/MOVING_ROWS_REPLAY.md",
+      "mode": "100644",
+      "blob": "7c485fe46ae360f1e37542a897a24aaa7f791797"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_b/PADDED_LANDING_REPLAY.md",
+      "mode": "100644",
+      "blob": "24611affd48b54f12b9fee25f30f6b046bc41c91"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_b/POLYNOMIAL_REPLAY.md",
+      "mode": "100644",
+      "blob": "105f293d77b0ef91e4f84e97bbdb6e5a1c8f561b"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_b/RESIDUE_BLOCKS_REPLAY.md",
+      "mode": "100644",
+      "blob": "39c79f7ea3d8cc6f8aae75544b365e62804f6bee"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_b/SCHEDULED_PATH_REPLAY.md",
+      "mode": "100644",
+      "blob": "0e8d3b9cb2d9d0733ce08519faf8ee725244f265"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_b/TERMINAL_DONOR_REPLAY.md",
+      "mode": "100644",
+      "blob": "85d8564d024fb08859ac31e5f3a3026f510c085c"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/COFINAL_SIGNED_REPLAY.md",
+      "mode": "100644",
+      "blob": "258c9a6e2f36841f0dd88a12bee62f1e40baafb8"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/INDEPENDENT_GRADE_REPLAY.md",
+      "mode": "100644",
+      "blob": "9aca19b63bc4b6187e8962155a63cb88b256bdc8"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/OPPOSITE_GRADE_SUMSET_REPLAY.md",
+      "mode": "100644",
+      "blob": "2eb1f338122516cbe5a67cd61a5455b3dd718e18"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/ORDINARY_SCHUR_REPLAY.md",
+      "mode": "100644",
+      "blob": "d9c541b65fe8cbea5126657c721aa986f0bedb11"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/SIGNED_ZERO_LANDING_REPLAY.md",
+      "mode": "100644",
+      "blob": "e4130c54bb84383e032992a1ef75fb5cb8ca7287"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/SQUARE_GRADE_CALENDAR_REPLAY.md",
+      "mode": "100644",
+      "blob": "ef2f592a4c5d1187e99bc56b48624593f6a217ab"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/SYNCHRONOUS_POSITIVE_PAIR_REPLAY.md",
+      "mode": "100644",
+      "blob": "39220095773817ab2592d747bab1810795c4bac6"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/TWO_SIDED_SUM_REPLAY.md",
+      "mode": "100644",
+      "blob": "1d91e6ad7a15487afc7cf38f2e9685cc506e7f4c"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/TWO_TARGET_TEMPLATE_REPLAY.md",
+      "mode": "100644",
+      "blob": "9ff91cc2f12d449f11546272f9729218c44c83a1"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/anchored-tripling-check.json",
+      "mode": "100644",
+      "blob": "41e93b2cbfec19157309970b53e2e62035becb58"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/mixed-component-check.json",
+      "mode": "100644",
+      "blob": "6498a7591bc14427dc7081b2a81ed2c74d6deb18"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/mixed-component-lean.txt",
+      "mode": "100644",
+      "blob": "ce81a8aff397195dc9874b2b150e7e722e8029d1"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/periodic-repetition.json",
+      "mode": "100644",
+      "blob": "bbb3a0dfcf2429455b505b96f238353ae2dd8a93"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/physical-row-edges.json",
+      "mode": "100644",
+      "blob": "0d4f14c6e19f6362c66f6d99e524abcee49c3893"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/positive-shell-check.json",
+      "mode": "100644",
+      "blob": "161df26de3a10a2b3c16991c368b23debffbd4d2"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/product-grade-obstructions.json",
+      "mode": "100644",
+      "blob": "b5fcef1ee7d3683f7f69091ec536a35bd2b2d5be"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/rational-boundary-certificates.json",
+      "mode": "100644",
+      "blob": "7922736ee94a3ae29e6eeb9f30a9c1137131f447"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/rational-boundary-replay.json",
+      "mode": "100644",
+      "blob": "8f2e95344d1bb5d4079742dbf07e2a2fd567d70d"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/reflected-return-check.json",
+      "mode": "100644",
+      "blob": "9bb604ac7775da7161f6f110b33a657da13508d0"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/signed-corner-forcing.json",
+      "mode": "100644",
+      "blob": "4d7e1937675a926aa8c6856d09b0829eeba1ca4f"
+    },
+    {
+      "path": "reports/astra-unbounded-20261130/explorer_c/signed-corner-lean.txt",
+      "mode": "100644",
+      "blob": "8c1bab23b29f4d5ab05a5e1311f8c3844c9d65d9"
+    },
+    {
+      "path": "reports/gpt56-fixed-height-01/2026-09-03-fixed-height-power-saving-attack.md",
+      "mode": "100644",
+      "blob": "78238819930c126260fcf50066a7ff75e9623e01"
+    },
+    {
+      "path": "reports/gpt56-positive-entropy-01/2026-08-01-prepublic-pr35-pr37-pr38-pr42-review.md",
+      "mode": "100644",
+      "blob": "4a0640e6d61d62a98d63e80307bb281de56352b7"
+    },
+    {
+      "path": "reports/gpt56-positive-entropy-01/prepublic_review_35_37_38_42_checks.py",
+      "mode": "100644",
+      "blob": "1fafc323c2ba871562d333614ab9f0098a806528"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/integration-d/README.md",
+      "mode": "100644",
+      "blob": "ddd47f5849b00cc64d42007bda73945a32b9560c"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/integration-d/check_followup.py",
+      "mode": "100644",
+      "blob": "57120f7168948b90a9981d06d0effcf5f7e0cb30"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/integration-d/logs/final_checks-normal.txt",
+      "mode": "100644",
+      "blob": "1c9e8445e0e32ad3c65eb86a6842a7280caf4d9c"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/integration-d/logs/final_checks-optimized.txt",
+      "mode": "100644",
+      "blob": "1c9e8445e0e32ad3c65eb86a6842a7280caf4d9c"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/integration-d/logs/followup-normal.txt",
+      "mode": "100644",
+      "blob": "a9fe864a8bdf71e87b7bd1c91d1cceea360d970d"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/integration-d/logs/followup-optimized.txt",
+      "mode": "100644",
+      "blob": "a9fe864a8bdf71e87b7bd1c91d1cceea360d970d"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/integration-d/logs/targeted_checks-normal.txt",
+      "mode": "100644",
+      "blob": "8e57999c1c88726ac83c178f3b44bc68079ac8fc"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/integration-d/logs/targeted_checks-optimized.txt",
+      "mode": "100644",
+      "blob": "8e57999c1c88726ac83c178f3b44bc68079ac8fc"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/integration-d/validation.json",
+      "mode": "100644",
+      "blob": "42b83b9bbdaa936f5bed805d2950fbd6fc8be115"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/integration/README.md",
+      "mode": "100644",
+      "blob": "b09db16b0395fce445a36d7b37aa1ecfa0f7a7ec"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/integration/validation.json",
+      "mode": "100644",
+      "blob": "fca8e2901c15770e89de4f6db7e40a80ff7cb83f"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-a/ACTION_MAP.md",
+      "mode": "100644",
+      "blob": "5d625f9e776b110d9e88d6da280570ccb8eca61f"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-a/CLAIM_MATRIX.md",
+      "mode": "100644",
+      "blob": "4dadbf83d163b79266650874e751106f7cb9e39b"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-a/EVIDENCE.md",
+      "mode": "100644",
+      "blob": "f6e0a69adab6af2175f91d8ea99f65f59af18b65"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-a/INVENTORY.md",
+      "mode": "100644",
+      "blob": "db0f0160df90a89cba2bee8a60e774235a2c7946"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-a/README.md",
+      "mode": "100644",
+      "blob": "7a1024513bbddd22f4d198e2e6cba4b3d1f26b2e"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-a/exact-results.json",
+      "mode": "100644",
+      "blob": "9d5d21a16719ef53f4bb57ee149b847272634f74"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-a/file-inventory.csv",
+      "mode": "100644",
+      "blob": "5271b6b6317176aebc23198a3720c6a1cd3e7d37"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-a/frozen-state.json",
+      "mode": "100644",
+      "blob": "a7ec709df7317433d6f7a8e1d85bdfe4516aa922"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-a/reviewer_a_exact.py",
+      "mode": "100644",
+      "blob": "e6693e59c0db275d4c7297555168017804201210"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/CLAIM_MATRIX.csv",
+      "mode": "100644",
+      "blob": "6f6b0e192453e00ae3a48befca7de445e7bed051"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/CLAIM_MATRIX.md",
+      "mode": "100644",
+      "blob": "8d8a60b1e49fa29afc0046d7942e81408e200b9f"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/DEPENDENCIES.md",
+      "mode": "100644",
+      "blob": "5b96e52e23875166ef0655b3470b647277b07dfd"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/FILE_MANIFEST.json",
+      "mode": "100644",
+      "blob": "20a03229dc5a025c0495965bc8ed282659c97ca4"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/INTEGRATION_CHECKLIST.md",
+      "mode": "100644",
+      "blob": "89b0262f6927fbb9168966d9d5f7e9b2d20d9379"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/INVENTORY.json",
+      "mode": "100644",
+      "blob": "d029e9f17c4b3e29ffce028ec67d1adebd301092"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/INVENTORY.md",
+      "mode": "100644",
+      "blob": "84ccee7388b4ab9118439da5f526e687ee11ac85"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/PUBLICATION.md",
+      "mode": "100644",
+      "blob": "b7185ded2a194ddc104ec8aaf1f8afa4b3e794b4"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/README.md",
+      "mode": "100644",
+      "blob": "6a5f98713fe6f5580a196d3e0e18e2488941b823"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/REVIEW.md",
+      "mode": "100644",
+      "blob": "777e1af95c2557a3317f430d8bef449b5a0287a3"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/VALIDATION.md",
+      "mode": "100644",
+      "blob": "0166d98f44dfb5442c63709dd628fe196bec9b87"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/logs/git-access.txt",
+      "mode": "100644",
+      "blob": "aa9319e888f9fc84edacfeb825af2c61f9fa7d50"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/logs/pr91-final-generator.txt",
+      "mode": "100644",
+      "blob": "96519b4ee4d2d656d23ce9387f114fbdac6a55c7"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/logs/pr91-final-verifier.txt",
+      "mode": "100644",
+      "blob": "80b0b3016e4abe24b6230f88f57d6de734713adb"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/logs/pr91-tamper-tests.txt",
+      "mode": "100644",
+      "blob": "d4f1329deda937f230ae1d8b8058fbb691e053a4"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/logs/rank-budget-optimized.txt",
+      "mode": "100644",
+      "blob": "5b68db0b4fc18174d9d73110b4dd0aedbb5485e0"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/logs/rank-budget-replay.txt",
+      "mode": "100644",
+      "blob": "06991e7a9c167c122e7ca389077651857c86308f"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/logs/review-local-validation.txt",
+      "mode": "100644",
+      "blob": "7fb70efd3212971ba1304c162d5feb2f07f9b915"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/logs/spectrum-optimized.txt",
+      "mode": "100644",
+      "blob": "9e0c2a2e0117eb96d8214c653e6c7bd7e3c8e7b7"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/logs/spectrum-switch-replay.txt",
+      "mode": "100644",
+      "blob": "365a848d96dfed0d2e7e73883818e61c6f331006"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/logs/targeted-checks.txt",
+      "mode": "100644",
+      "blob": "e3907c9d753025c106a85549a16ae4909135d6fa"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/logs/targeted-optimized.txt",
+      "mode": "100644",
+      "blob": "e3907c9d753025c106a85549a16ae4909135d6fa"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/targeted-checks.json",
+      "mode": "100644",
+      "blob": "55b9fd1083a097a1ed1c50647696cd289a8deac7"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/targeted_checks.py",
+      "mode": "100644",
+      "blob": "137433fcf0e7de4b9763040f8ab9cb41a1150b2f"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-b/validate_review.py",
+      "mode": "100644",
+      "blob": "e483188340f81972cfbb126aff624bce2d735edf"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-d/CLAIM_MATRIX.md",
+      "mode": "100644",
+      "blob": "173619929f78c81fe156a316542bed86e94b6777"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-d/FINAL_HANDOFF.md",
+      "mode": "100644",
+      "blob": "894ab0dde5914550ac7a8681dfe9749ae3e8b886"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-d/PROOF_AUDIT.md",
+      "mode": "100644",
+      "blob": "c36f4620e60b69f3f7d23e714de5549397687ad8"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-d/README.md",
+      "mode": "100644",
+      "blob": "4ed7cbd1a5368b22601a23aa8dec4727cfcd8616"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-d/SOURCES_AND_VALIDATION.md",
+      "mode": "100644",
+      "blob": "835660335a8507d02e7d5f1a9358005a17233480"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-d/checks.json",
+      "mode": "100644",
+      "blob": "84b9e2de73b9a598724d956a458ea7a2996b9dea"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-d/final_checks.json",
+      "mode": "100644",
+      "blob": "edd83e61beaea9f24f80649a052e8cab42f0a3bc"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-d/final_checks.py",
+      "mode": "100644",
+      "blob": "44a35afafb6cb30327a6180b554e6f11b44f944a"
+    },
+    {
+      "path": "reports/prepublic-2026-09-05/reviewer-d/targeted_checks.py",
+      "mode": "100644",
+      "blob": "37f605c074e0796479adc2e7097fa5770b3f0f69"
+    },
+    {
+      "path": "reports/readiness-2026-09-06/README.md",
+      "mode": "100644",
+      "blob": "304f465d8cb384131e9c24489f69497bdef296fe"
+    },
+    {
+      "path": "reports/readiness-2026-09-06/validation.json",
+      "mode": "100644",
+      "blob": "dc1b2d5db6b247331bb0e27ffe8ea51048c267c6"
+    },
+    {
+      "path": "reports/scientific-synthesis-2026-09-06/CONSERVATION_AUDIT.md",
+      "mode": "100644",
+      "blob": "af01c5c50e973ba258e3d6f8ebcb7a7d48e174b1"
+    },
+    {
+      "path": "reports/scientific-synthesis-2026-09-06/README.md",
+      "mode": "100644",
+      "blob": "6ca6cedbad068fcb7e9069e6999c3b9a7507a72c"
+    },
+    {
+      "path": "reports/scientific-synthesis-2026-09-06/check_residue_share.py",
+      "mode": "100644",
+      "blob": "9b4423feece74f4312e57b72482132fa6fac8eff"
+    },
+    {
+      "path": "reports/scientific-synthesis-2026-09-06/residue-share-check.json",
+      "mode": "100644",
+      "blob": "664ecf739a774e867a4e951b0ed73344140b600d"
+    },
+    {
+      "path": "reports/scientific-synthesis-2026-09-06/validation.json",
+      "mode": "100644",
+      "blob": "98d1480a62c476bbacec7a574d0667ed45936eac"
+    },
+    {
+      "path": "research/README.md",
+      "mode": "100644",
+      "blob": "405da610085b78dbeb8b47432ea0a0a801cbb89c"
+    },
+    {
+      "path": "research/RESULTS_CATALOG.md",
+      "mode": "100644",
+      "blob": "c66f0decec04c330c47e62f85bf723074e7a0c81"
+    },
+    {
+      "path": "research/astra-closure-20261130/README.md",
+      "mode": "100644",
+      "blob": "0497b6d86b91f0a4ec0c472fa65a68a83267b614"
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/OUTSIDE_CLOSURE_CLAIM_CHECK.md",
+      "mode": "100644",
+      "blob": "fa81e5ec4860d106fdf5c2d6b524749b523e1cc6"
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/RATIONAL_HEREDITARY_CUTS_AND_ORDINARY_FUSION.md",
+      "mode": "100644",
+      "blob": "223ec078722e0e78855b0b0a091fd46ef84d2985"
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/check_rational_boundary_tails.py",
+      "mode": "100644",
+      "blob": "9b374d35df7accacf8485f32dea5e068205e1dd6"
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/probe_boundary_language.cpp",
+      "mode": "100644",
+      "blob": "5e05825a8da94daa2b0f0ef963040e103dfe4a28"
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/probe_periodic_boundary_tails.py",
+      "mode": "100644",
+      "blob": "af19c8fa5bd00e9422e10d7e13bf8c84fbef5420"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/CORNER_OR_LOCALIZED_TRIPLING_DEFECT.md",
+      "mode": "100644",
+      "blob": "62af222920276bc61ee20451adfb27a676fc416e"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/HEREDITARY_COMPONENT_BOUNDARIES.md",
+      "mode": "100644",
+      "blob": "f0e1b8e6bb1ba6a26492b36bc845a6bd62378279"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/HereditaryTripling.lean",
+      "mode": "100644",
+      "blob": "e01ec7eb668cacb643823cc41819624f953e93e9"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/ONE_SIDED_TRIPLING_OF_HEREDITARY_CUTS.md",
+      "mode": "100644",
+      "blob": "b6b7f96c872eef1a1a3a950ee52b6b180d8df287"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/SIGNED_OBSTRUCTION_TO_NATIVE_BIRTH_SUMMABILITY.md",
+      "mode": "100644",
+      "blob": "73a9213da8deeb594a42e1b0d6d16e5a304d7947"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/TERNARY_SPIKES_FROM_A_POSITIVE_SPINE.md",
+      "mode": "100644",
+      "blob": "b67c2de77cbccfc219cc72c72fb7cbc5da5f782d"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/check_hereditary_interfaces.py",
+      "mode": "100644",
+      "blob": "47e2f45c03fae281112c7f19ae81dc14112b1208"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/DETERMINISTIC_PRIME_SQUARE_TEST.md",
+      "mode": "100644",
+      "blob": "76963c3faca44429530f04ef9972b5375fe29d6c"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/FixedClock.lean",
+      "mode": "100644",
+      "blob": "207745eeb91ae4be9ba2eab362532767a5a6b7ed"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/NEIGHBOR_PRIME_PRODUCT_TEST.md",
+      "mode": "100644",
+      "blob": "b726520a7dba43174c9914a0efbd87dbb49c12ea"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/ORDINARY_FUSION_RECTANGLES_IN_EVERY_REAL_DIRECTION.md",
+      "mode": "100644",
+      "blob": "e317724f64c322cd4efa903771f01d0e0b543a3c"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/RATIONAL_DENOMINATORS_AND_NORMAL_GRADE_ROWS.md",
+      "mode": "100644",
+      "blob": "fcdd5b0e678802feaf9c3c68bf53f6730090e72d"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/RationalBoundary.lean",
+      "mode": "100644",
+      "blob": "d1e9ca3f642d84f1a0a40e6736247535ebf3e8e6"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/CRITICAL_ORDINARY_PRESSURE.md",
+      "mode": "100644",
+      "blob": "19b288dff28cbc8056f1d9aabc05e32b48d86813"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/ENTROPY_COST_OF_A_TWO_ARM_GRADE_BRIDGE.md",
+      "mode": "100644",
+      "blob": "d394f7f2ff4b509df1e4f0407bc5cc67145a11c1"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/EvenCarry.lean",
+      "mode": "100644",
+      "blob": "1097bfd9df078314093ff648698bd0f1abb0732e"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/FIXED_TOTAL_RESET_MARKERS.md",
+      "mode": "100644",
+      "blob": "e1674a6e2639061bc04ebea64a89fa4efa9cd3a9"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/MEAN_PARITY_IN_A_FIXED_DIFFUSIVE_WINDOW.md",
+      "mode": "100644",
+      "blob": "75c85f7d8a0bca40976d83163544ecc22448c580"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/POLYNOMIAL_PRESSURE_ACROSS_THE_CRITICAL_WINDOW.md",
+      "mode": "100644",
+      "blob": "fef2322c28828a373d630de6be6c1c7f6e036151"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/UNIFORM_HIGH_TARGET_VISITING_CLOCKS.md",
+      "mode": "100644",
+      "blob": "934c4f9bf3eb555c96f6e388a5e5f1fa2bf22e98"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/UNIVERSAL_TERMINAL_CARRY_REPAIR.md",
+      "mode": "100644",
+      "blob": "d5b8eb0511aea793e1fbeee88bc9d67497982665"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/check_even_continuation.py",
+      "mode": "100644",
+      "blob": "037ae4f9a5fc3b443b326ea83282a5a181898c73"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/check_terminal_intercepts.py",
+      "mode": "100644",
+      "blob": "9415cbf605296fb9f58c81aaac046c3e374f3865"
+    },
+    {
+      "path": "research/astra-critical-mass/ATTEMPT.md",
+      "mode": "100644",
+      "blob": "62ae3dd847cad1ee61e78ab848e0fc527892a19c"
+    },
+    {
+      "path": "research/astra-critical-mass/BOUNDARY_FAN.md",
+      "mode": "100644",
+      "blob": "e9647cabda1ed5281f5ac3ac4e81edb70b561380"
+    },
+    {
+      "path": "research/astra-critical-mass/CLOCK_DEFECT.md",
+      "mode": "100644",
+      "blob": "3832ed3d090787ac58fea460acf8f1e9e547bfc4"
+    },
+    {
+      "path": "research/astra-critical-mass/CONTINUATION.md",
+      "mode": "100644",
+      "blob": "508c6c2cfd058dcc419d6e267d84be2c07630b1d"
+    },
+    {
+      "path": "research/astra-critical-mass/FIRST_PASSAGE.md",
+      "mode": "100644",
+      "blob": "5cf5a296f2b51011fdba951d6ebab472b5ba2c3e"
+    },
+    {
+      "path": "research/astra-critical-mass/INVERSE_SHADOW_FRONTIER.md",
+      "mode": "100644",
+      "blob": "ac38112f418b35250e610b42941c75c55a033544"
+    },
+    {
+      "path": "research/astra-critical-mass/MINIMUM_RANK.md",
+      "mode": "100644",
+      "blob": "1a75069e1e080f7b2cef072274f792f3ae14f3be"
+    },
+    {
+      "path": "research/astra-critical-mass/PROOF.md",
+      "mode": "100644",
+      "blob": "fbd1fdb4f7d5c5e6a00391d5b6807bc4940ac61c"
+    },
+    {
+      "path": "research/astra-critical-mass/README.md",
+      "mode": "100644",
+      "blob": "c46b532e6b3c2becc0c62a767c4223cf5e7cf6ba"
+    },
+    {
+      "path": "research/astra-critical-mass/REMAINDER_CANCELLATION.md",
+      "mode": "100644",
+      "blob": "4e39b854e797a629448e584fbd5d302bfc395c94"
+    },
+    {
+      "path": "research/astra-critical-mass/RUN_RENEWAL.md",
+      "mode": "100644",
+      "blob": "e9165803628f8876d79eb11fead2df401996820f"
+    },
+    {
+      "path": "research/astra-critical-mass/SOURCES.md",
+      "mode": "100644",
+      "blob": "9b6f1a5dd1f05eb182df15477c3d2e3bb01493d8"
+    },
+    {
+      "path": "research/astra-three-routes/ATTEMPT.md",
+      "mode": "100644",
+      "blob": "590c213804b1e5e0073f50f7a6c409824c8bf6f1"
+    },
+    {
+      "path": "research/astra-three-routes/CARRY_NORMALIZATION.md",
+      "mode": "100644",
+      "blob": "8f89a228f0ef7abc65255b279be226c9d2c0f128"
+    },
+    {
+      "path": "research/astra-three-routes/CLAIM_MATRIX.md",
+      "mode": "100644",
+      "blob": "8896da725881852850e4b842376074db7bf288b0"
+    },
+    {
+      "path": "research/astra-three-routes/PASS5_SPECTRUM_SWITCH_IMPORT.md",
+      "mode": "100644",
+      "blob": "971840052f51968c433aec309278b03ebe1ab1ab"
+    },
+    {
+      "path": "research/astra-three-routes/README.md",
+      "mode": "100644",
+      "blob": "1505d85245bc3fd29b7eb16cb5a10b9cc393fc6d"
+    },
+    {
+      "path": "research/astra-three-routes/ROUTE1_MELLIN.md",
+      "mode": "100644",
+      "blob": "b27b8ea98f0c749ef64051f74fe67366e60a51cb"
+    },
+    {
+      "path": "research/astra-three-routes/ROUTE2_RETURN_ECHO.md",
+      "mode": "100644",
+      "blob": "c185192ccbc565013dd086927a59247622c70211"
+    },
+    {
+      "path": "research/astra-three-routes/ROUTE3_RANKS.md",
+      "mode": "100644",
+      "blob": "36f75b3bf06b00a9bdb08d9a3691fd800f93c251"
+    },
+    {
+      "path": "research/astra-three-routes/ROUTE_1_TRANSFER.md",
+      "mode": "100644",
+      "blob": "e16be2277b2a95c96d00525cc6fc47a33e17c3b7"
+    },
+    {
+      "path": "research/astra-three-routes/ROUTE_2_SOURCE_HEIGHT.md",
+      "mode": "100644",
+      "blob": "0c1ca808c60758e9938413dca6b2d23d70818f24"
+    },
+    {
+      "path": "research/astra-three-routes/ROUTE_3_RANK_CERTIFICATES.md",
+      "mode": "100644",
+      "blob": "a7c56c9086f0903d0ef6b6db612c7d994d836a1d"
+    },
+    {
+      "path": "research/astra-three-routes/SOURCES.md",
+      "mode": "100644",
+      "blob": "d80e47233101190c1d6dc2e29ffa403910d16c44"
+    },
+    {
+      "path": "research/astra-three-routes/SOURCES_AND_STATUS.md",
+      "mode": "100644",
+      "blob": "5cbbccb34754989fa8237a7573f61501de659585"
+    },
+    {
+      "path": "research/astra-three-routes/pass2/NONLINEAR_PROFILE_RANKS.md",
+      "mode": "100644",
+      "blob": "92c874140aadc49bcecc2f33c449d59ffc7d79ae"
+    },
+    {
+      "path": "research/astra-three-routes/pass2/ORBIT_MELLIN.md",
+      "mode": "100644",
+      "blob": "16c943601ce791afb1bbd5f02f3a9ea88ef38520"
+    },
+    {
+      "path": "research/astra-three-routes/pass2/README.md",
+      "mode": "100644",
+      "blob": "c8ebe2bdc10947db8e2a2329d9b251987c603d13"
+    },
+    {
+      "path": "research/astra-three-routes/pass2/SC_TAIL_AND_ECHO.md",
+      "mode": "100644",
+      "blob": "c388be4b4aa6b9293fcf1c973742c8e6648c0375"
+    },
+    {
+      "path": "research/astra-three-routes/pass2/SOURCES_AND_REVIEW.md",
+      "mode": "100644",
+      "blob": "65bb816a0f12506dc254e8405d2e366cd1ce2a9d"
+    },
+    {
+      "path": "research/astra-three-routes/pass3/BOUNDARY_CHARGE.md",
+      "mode": "100644",
+      "blob": "88b3503a25f6be110ff61cf7ec0e3fc210d3822d"
+    },
+    {
+      "path": "research/astra-three-routes/pass3/FINITE_RECORDS.md",
+      "mode": "100644",
+      "blob": "163a88adb1a110d6c0a1d76c0eb84905c91670d0"
+    },
+    {
+      "path": "research/astra-three-routes/pass3/JOINT_ARITHMETIC_RANKS.md",
+      "mode": "100644",
+      "blob": "62f8fbe56c5b8cd96e1cab57bea50258cb74fd1d"
+    },
+    {
+      "path": "research/astra-three-routes/pass3/README.md",
+      "mode": "100644",
+      "blob": "41014e0ee60a1b0801d90baf51941a126cb1e758"
+    },
+    {
+      "path": "research/astra-three-routes/pass3/SOURCES_AND_REVIEW.md",
+      "mode": "100644",
+      "blob": "adbdae57c4fd916006cee63392fb95e631621ba4"
+    },
+    {
+      "path": "research/astra-three-routes/pass4/MOVING_GHOST_RANK.md",
+      "mode": "100644",
+      "blob": "a3557d28e1369507e5c503020fd383cb8f08f5b1"
+    },
+    {
+      "path": "research/astra-three-routes/pass4/README.md",
+      "mode": "100644",
+      "blob": "239885bb09c5b9ed1b4a87e49e2b0d9f9adbe457"
+    },
+    {
+      "path": "research/astra-three-routes/pass4/RENEWAL_MASS.md",
+      "mode": "100644",
+      "blob": "89c9734349216d87f89a4ec819fcb081d7a57811"
+    },
+    {
+      "path": "research/astra-three-routes/pass4/RESONANT_SOURCE_FAN.md",
+      "mode": "100644",
+      "blob": "17b4bc5b608888480707757e2091cce02f57f44a"
+    },
+    {
+      "path": "research/astra-three-routes/pass4/SOURCES_AND_REVIEW.md",
+      "mode": "100644",
+      "blob": "e4a52721d9f4bdfa70dc7bdff564180d3f7f29f4"
+    },
+    {
+      "path": "research/astra-three-routes/pass5-spectrum-switch/ATTEMPT_AND_SOURCES.md",
+      "mode": "100644",
+      "blob": "e757ac26cffa6756a638507713b26f353359e4d9"
+    },
+    {
+      "path": "research/astra-three-routes/pass5-spectrum-switch/INDUCED_MASS.md",
+      "mode": "100644",
+      "blob": "443c6383a3b2a517b69780a7a79ef1dc7aa27a57"
+    },
+    {
+      "path": "research/astra-three-routes/pass5-spectrum-switch/PLATEAUS_AND_SOURCES.md",
+      "mode": "100644",
+      "blob": "eb725b4efd23efa95ea215abde12c12e9c2fabbb"
+    },
+    {
+      "path": "research/astra-three-routes/pass5-spectrum-switch/RANK_SPECTRUM.md",
+      "mode": "100644",
+      "blob": "7ec3871312f6717430fbda3fac28954036801ba2"
+    },
+    {
+      "path": "research/astra-three-routes/pass5-spectrum-switch/README.md",
+      "mode": "100644",
+      "blob": "879330a3b55b1ed7439e272416bd9a2afde122f1"
+    },
+    {
+      "path": "research/astra-three-routes/pass5-spectrum-switch/SWITCH_REPAYMENT.md",
+      "mode": "100644",
+      "blob": "c26f46f75ef7432098a1ca9f14867f5acde11064"
+    },
+    {
+      "path": "research/astra-three-routes/pass5/MERGING_BARRIERS.md",
+      "mode": "100644",
+      "blob": "f0607a8120fb055d5670c94276c312224f4304d2"
+    },
+    {
+      "path": "research/astra-three-routes/pass5/RANK_MOMENTS.md",
+      "mode": "100644",
+      "blob": "d703ba2ff3a9207665fb80263499c7a3a5635f51"
+    },
+    {
+      "path": "research/astra-three-routes/pass5/README.md",
+      "mode": "100644",
+      "blob": "8efa85b050df1d1a3ccf4ee3ec48f82d61127dc0"
+    },
+    {
+      "path": "research/astra-three-routes/pass5/SOURCES_AND_REVIEW.md",
+      "mode": "100644",
+      "blob": "ff18234b17659c8cef13066c0246b8640fc5b7cb"
+    },
+    {
+      "path": "research/astra-three-routes/pass5/UNSAFE_REPAYMENT.md",
+      "mode": "100644",
+      "blob": "9df73b7d054083f0f95ac29c793b092703f5368c"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/ADAPTIVE_SURVIVAL_WINDOW.md",
+      "mode": "100644",
+      "blob": "d80ba8f3a280f5dc47580e73cd75075bfd6c148d"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/ELEMENTARY_RECORD_EDIT_CERTIFICATE.md",
+      "mode": "100644",
+      "blob": "7ae71270b8acb4e0e0eaf0a9a2f730ebbd490205"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/FINAL_HANDOFF.md",
+      "mode": "100644",
+      "blob": "4c2e334a6223bfb0650c76aa79dec8b8c7f16c03"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/README.md",
+      "mode": "100644",
+      "blob": "38d13fa5afb8bc86d4befb94ea8c18b949c36592"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/check_adaptive_survival_window.py",
+      "mode": "100644",
+      "blob": "5c9df4d1743b130ce821b6c63d0c59fc592446e4"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/BoundaryAlignment.lean",
+      "mode": "100644",
+      "blob": "8b084f4de06f1d831a132dac3df70157750203f5"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/CONVERGENT_RECORDS_FAR_FROM_THE_TREE.md",
+      "mode": "100644",
+      "blob": "90d27b1ce1b90eb6238fea81a37093dc3b3bcf21"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/CRITICAL_CALENDARS_AT_A_FIXED_REAL_SOURCE.md",
+      "mode": "100644",
+      "blob": "a9b40c4f6567c6bd1e6fe2eeea896217cb5187fd"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/ESCAPING_FORWARD_RECORD_PHASES.md",
+      "mode": "100644",
+      "blob": "ffb10b16a25dbe084efe6075f94d6804fd58664f"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/EXACT_SUMS_ON_PRESELECTED_ORDINARY_RAYS.md",
+      "mode": "100644",
+      "blob": "009d8124f616959669d686e723387216aa080489"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/FINAL_FRONTIER.md",
+      "mode": "100644",
+      "blob": "67388e6ca2ea6ed1a9654a7fe5c68cd4f847623c"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/FINITE_POSTERIOR_OF_AN_ORDINARY_INVERSE_RAY.md",
+      "mode": "100644",
+      "blob": "58bd0c5012d695ae86dbbf04b756670ade0b50e6"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/FINITE_POWER_DICTIONARIES_AND_BOUNDED_RETURNS.md",
+      "mode": "100644",
+      "blob": "f53c236ac32c17ec6f0bfcb346cd760f57bfb290"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/FIXED_BASE_DYADIC_POWERS_AND_FERMAT_COFACTORS.md",
+      "mode": "100644",
+      "blob": "de1cf3a2e7a47a1b4d26d96628518fa586ffca8f"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/FLAT_CIRCLE_MARKS_WITH_CONSTANT_POWER_PROCESS.md",
+      "mode": "100644",
+      "blob": "ba60567c6baab6c751f4a19aa3f6fe2e27709c3e"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/HAAR_PHASES_ON_THE_ENTIRE_FORWARD_ORBIT.md",
+      "mode": "100644",
+      "blob": "a2e06d440968d8b42d4a6e28b54bd6b255137533"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/LOCALIZED_LINEAR_GRADE_TIES.md",
+      "mode": "100644",
+      "blob": "14e507294d0c6408c32bef04176849a3a09aa233"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/METRIC_APPROXIMATION_BY_FINITE_ORDINARY_ROWS.md",
+      "mode": "100644",
+      "blob": "d9f93632ae05f5de5a3aaeda4814fa95690b4531"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/NONLINEAR_FOURIER_DECAY_OF_ORDINARY_RESIDUALS.md",
+      "mode": "100644",
+      "blob": "aae56915d193e80882dde49190991ba7c514f375"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/ORDINARY_COMPONENTS_IN_STATIONARY_TANGENTS.md",
+      "mode": "100644",
+      "blob": "8a46a2b0560d4802844eee63e611fa7fa4315c08"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/ORDINARY_TEST_FOR_REAL_FIBRE_OVERLAP.md",
+      "mode": "100644",
+      "blob": "673df9dc19aefd210b3c9a1d82ab3448f5e781ae"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/PLATEAUX_OF_RECIPROCAL_POWER_LANDINGS.md",
+      "mode": "100644",
+      "blob": "47373e85486f2c9a05ca054ed562b8bebb98dacc"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/PRIME_SUMMANDS_WITH_PRESCRIBED_TRAJECTORIES_AT_EVERY_TOTAL.md",
+      "mode": "100644",
+      "blob": "e95573e93642a45d9d242389cd43f1f65d6d16ad"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/PRODUCTS_ON_TWO_FIXED_RAYS_REQUIRE_CLOCK_SEPARATION.md",
+      "mode": "100644",
+      "blob": "c7c2717b85f95f4cf93f5068c13ead05832ee590"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/PeriodicEditTelescope.lean",
+      "mode": "100644",
+      "blob": "86ac66e8125de169348e7be35f9e9f916aacb50c"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/RATIONAL_MULTIPLIER_RIGIDITY.md",
+      "mode": "100644",
+      "blob": "6b0e72034724b0a26da0fbb65b797d43381caee2"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/REAL_BOUNDARY_DETERMINES_THE_RAY.md",
+      "mode": "100644",
+      "blob": "76c597c9e141973434eac21381d94b29c03b18a7"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/REPEATED_PERTURBATIONS_AT_TRUE_FIRST_LANDINGS.md",
+      "mode": "100644",
+      "blob": "d7a750c6e53a809f94de197a5e0b0fccae867b2d"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/RESIDUE_SELECTED_TERMINAL_MELLIN.md",
+      "mode": "100644",
+      "blob": "b48daaea55a577495311e8018cfb8cb27bc56259"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/SHARP_SIMULTANEOUS_COUNTED_FUSION.md",
+      "mode": "100644",
+      "blob": "50b1d32ecaa168bdfed0627f1604dc2082dc60b3"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/STABLE_CLOCK_ON_AN_ORDINARY_INVERSE_RAY.md",
+      "mode": "100644",
+      "blob": "79f4d86c5f35147517198108234bd011abf0180b"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/STATIONARY_SOLENOID_DECODER.md",
+      "mode": "100644",
+      "blob": "bba1c70b30461c58b05ce96cfcf0aedfb16a7fe0"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/TERNARY_POLES_AND_ORDINARY_GREEN_KERNEL.md",
+      "mode": "100644",
+      "blob": "ab8dc8f5a8c0439e668202473fcaa8bb6b2e29de"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/THREE_PRESCRIBED_TARGETS_ON_BALANCED_PRIMES.md",
+      "mode": "100644",
+      "blob": "abf8149b2274aa0927f7fd579bb1f4a01b846d39"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/TWO_ENDED_PERIODIC_EDIT_RIGIDITY.md",
+      "mode": "100644",
+      "blob": "45084928205fe755db3b6be59f2b0b9cf5352114"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_boundary_alignment.py",
+      "mode": "100644",
+      "blob": "cbb80c2198cc3b911e2aab0f4d4006ecad8c04f5"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_critical_calendars.py",
+      "mode": "100644",
+      "blob": "9daf7c672ae2a88ef3e752573d22528a79d3eb8b"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_critical_cover.py",
+      "mode": "100644",
+      "blob": "63d06996c107e2e38afd5877712065a19ddc4f0f"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_family_fusion.py",
+      "mode": "100644",
+      "blob": "92614aca711dd31085d9539eb57214a50c32affa"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_inverse_boundary_decoder.py",
+      "mode": "100644",
+      "blob": "bee11cfd967b9fc3e7752897af4cc79f62cb43bd"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_landing_perturbations.py",
+      "mode": "100644",
+      "blob": "1fc95ad5ee414c853f5464ac05882d1e4dbc682e"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_localized_grade_ties.py",
+      "mode": "100644",
+      "blob": "c89c270077e546ef1d5c3968fc974de741ddea52"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_periodic_edits.py",
+      "mode": "100644",
+      "blob": "118c0e49deb073768ab6dded648312b39b482d16"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_power_dictionaries.py",
+      "mode": "100644",
+      "blob": "44ef06db2169c6361e1ef1e64d02bf57fa0d3a6f"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_rational_multiplier_rigidity.py",
+      "mode": "100644",
+      "blob": "0f631ebcef392e9efdec7b62c2179e4dadcd162b"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_reciprocal_power_pilots.py",
+      "mode": "100644",
+      "blob": "d2e6c708bfa9b9ce6ea515f872245c7a924223eb"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_stationary_affine_cells.py",
+      "mode": "100644",
+      "blob": "40a5e5b1a5eacc410312b6363169abd0a0f42bd9"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_ternary_poles.py",
+      "mode": "100644",
+      "blob": "b26bfe3c7eb0e35602ec869df403d373c193db4c"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/ALL_POWERS_OF_THE_SAME_PRIME.md",
+      "mode": "100644",
+      "blob": "bd317dbcbd72c33974931a906c3bc72f1e52274c"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/BALANCED_FACTORS_AT_THE_TRUE_PRODUCT_CUT.md",
+      "mode": "100644",
+      "blob": "8ad4151d276faf1a037d829aef69747c8398b5be"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/COFACTORS_RETURN_TO_THE_INDEPENDENT_PRODUCT_RAY.md",
+      "mode": "100644",
+      "blob": "873aebcad0af49099b23eefab5b427b1a585c4f3"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/CONSECUTIVE_PRIME_PRODUCT_TABLES.md",
+      "mode": "100644",
+      "blob": "aaa6c244e6a2b7e4f1ca00d2233ae222dc2fd4d3"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/CONSECUTIVE_PRIME_PRODUCT_TARGETS.md",
+      "mode": "100644",
+      "blob": "9f21b4ca68f786e6fc1fc37768f73480cd129114"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/ConsecutiveProduct.lean",
+      "mode": "100644",
+      "blob": "fac5746db8d9ba38d9a0ddb157ee73d289404e44"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/DEEP_NATIVE_DESCENT_OF_CONSECUTIVE_PRIME_PRODUCTS.md",
+      "mode": "100644",
+      "blob": "f11ed1aa40a9d03d4cb89e8c62ac05e8fd870a66"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/DIVISOR_SCALE_ON_TWO_INDEPENDENT_INVERSE_RAYS.md",
+      "mode": "100644",
+      "blob": "41eb058f9d0f6f17235021c42e3543351ff95d26"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/DivisorCofactor.lean",
+      "mode": "100644",
+      "blob": "24df35de3408db88c8bcc4a14b9fea5a20dd71a7"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/EXACT_PRIME_SQUARE_MINIMUM_CYCLES.md",
+      "mode": "100644",
+      "blob": "d26d0d9d123548149a5adadbcf5f4bf8279f9dd5"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/FACTORIZATIONS_OF_ONE_ORDINARY_INTEGER.md",
+      "mode": "100644",
+      "blob": "16cec7a9b00dc22520ea4d1f658a95785c52cd92"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/FACTORIZING_A_FIXED_NATURAL_PRODUCT_RAY.md",
+      "mode": "100644",
+      "blob": "cb246d10691a321d0a970caa4bed69efcc304d9e"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/FINAL_FRONTIER.md",
+      "mode": "100644",
+      "blob": "da0b61dcfe0680eee8662fa95a6aaa39932c88ac"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/FINITE_CLOCK_CERTIFICATES_ON_PRIMES_AND_SQUARES.md",
+      "mode": "100644",
+      "blob": "b9da7299ab56a1e0dfff667dbb0425c58b5b12ac"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/FIRST_LANDING_WITH_THE_TRUE_COFACTOR_AT_TWO.md",
+      "mode": "100644",
+      "blob": "a26d89f12751755b981153cc1a4da8523d46ddca"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/FactorFateIdentity.lean",
+      "mode": "100644",
+      "blob": "10d7c355f02787754e8be53e9cdd01888ad4c8c8"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/LACUNARITY_OF_NESTED_PRODUCT_RAYS.md",
+      "mode": "100644",
+      "blob": "a44cb0932534a5eb691ced5d415572b8f9f83827"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/MANY_SMOOTH_DIVISOR_SWITCHES.md",
+      "mode": "100644",
+      "blob": "864203f212a336056fb07941b40c54cd989fbdb4"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/MOVING_PRODUCT_TARGETS_ON_FIXED_FACTOR_RAYS.md",
+      "mode": "100644",
+      "blob": "8eee8bb09ea57eacf27b08d9c4ed3273a380aaa4"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/NEAR_EQUAL_FACTOR_FATES.md",
+      "mode": "100644",
+      "blob": "6d374ebf421d282893302777f251b5ef3e3b5ee9"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/ONE_PRIME_AND_A_DIFFERENT_DEGREE_POWER.md",
+      "mode": "100644",
+      "blob": "771a4508c2f415299843034bd7d2d75335f576cf"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/POLYNOMIAL_FUSION.md",
+      "mode": "100644",
+      "blob": "b2751c8ff49d85070f624d0304a46be34ca619ba"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/POLYNOMIAL_VALUES_AT_PRIMES_REACH_MOVING_TARGETS.md",
+      "mode": "100644",
+      "blob": "aab349da56471c897f0ab1436dea74fa0fd3df9c"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/PRESCRIBED_SYMMETRIC_PRIME_PRODUCT_TABLES.md",
+      "mode": "100644",
+      "blob": "7d15570ed00889b717f4278d4e6da2d280a648ba"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/PRIME_DONORS_AT_THE_TERMINAL_LANDING.md",
+      "mode": "100644",
+      "blob": "65151bfbaeb027c254d53962464e8b6556add4dc"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/PRIME_TRIPLES_WITH_FOUR_PRESCRIBED_DESTINATIONS.md",
+      "mode": "100644",
+      "blob": "ffde37be64774a37b61e1ece90aa1456eaa403e6"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/PRODUCTS_ON_TWO_INDEPENDENT_ORDINARY_INVERSE_RAYS.md",
+      "mode": "100644",
+      "blob": "e93ca286257bf46d026a58a1f056888885bc57dc"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/PRODUCT_RAYS_ARE_RESIDUAL_AND_NULL.md",
+      "mode": "100644",
+      "blob": "37ab37c23bc32ce4b41d39d8a2b9418ce644e645"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/PROFINITE_COFACTOR_SHADOWS_AND_POWER_ROWS.md",
+      "mode": "100644",
+      "blob": "7b8e46a279b755998877938b7690d38f3ff7b162"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/PaddedLanding.lean",
+      "mode": "100644",
+      "blob": "74a387634a6a0a963edec96488e194355b603139"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/PolynomialFusion.lean",
+      "mode": "100644",
+      "blob": "923406d67853b4d4f3ace5d396a57277e97c789f"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/ROUNDED_COFACTOR_TRANSPORT.md",
+      "mode": "100644",
+      "blob": "2fc7d654da127931d366aa39bc78000358fd12d8"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/ResidueBlocks.lean",
+      "mode": "100644",
+      "blob": "5c6fa54a045fe3bc2997c6028bea7d157681af31"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/RoundedCofactor.lean",
+      "mode": "100644",
+      "blob": "6fce65349849bb1024e671be2104a610884836e7"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/SPARSE_AFFINE_PRODUCT_SCHEDULES.md",
+      "mode": "100644",
+      "blob": "f5a0d6e13cdbda5c9e4f852eca328fe7cfd7378c"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/SQUARE_RELATION_BEFORE_SMALL_LANDINGS.md",
+      "mode": "100644",
+      "blob": "f14502f992a0927826dbbf881dfdb3d63a090bdd"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/ScheduledPath.lean",
+      "mode": "100644",
+      "blob": "bc98c5a2f7c4d28f9e61f2f336d8d686e7d08d36"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/THREE_FACTOR_UNIFORM_MOVING_TARGETS.md",
+      "mode": "100644",
+      "blob": "fd60629c4bcf96d4a0ee923e7ae3779e6d1d25e8"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/TIME_WEIGHTED_NATIVE_MELLIN_TRANSFER.md",
+      "mode": "100644",
+      "blob": "58965c044d8b117e25116f56202c507d96814419"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/WHOLE_PRODUCT_GRADE_PATHS_ON_ONE_INTEGER.md",
+      "mode": "100644",
+      "blob": "93f257c44e3bdf7185cddab8b47e2c637250bca7"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/check_consecutive_products.py",
+      "mode": "100644",
+      "blob": "418b41ca82f971113ffbde286a6952454cff87df"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/check_divisor_cofactors.py",
+      "mode": "100644",
+      "blob": "c9ae4737b6070fdf275636bb983dcac682dd2c92"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/check_moving_product_rows.py",
+      "mode": "100644",
+      "blob": "03eeb89adfef4e36f602b184e2c8abacbeb2eeac"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/check_padded_landings.py",
+      "mode": "100644",
+      "blob": "cf1846ccae9f2160cfbda10d9f3983a7181d8b38"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/check_polynomial_fusion.py",
+      "mode": "100644",
+      "blob": "90c61001d2d6ae642c54e5bae920f143b7409299"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/check_prime_square_clock_certificate.py",
+      "mode": "100644",
+      "blob": "c0b8cc932df9f83a44ca539eda1c7dee72a58c6e"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/check_prime_terminal_landings.py",
+      "mode": "100644",
+      "blob": "62f628febe17a1773283f0beba7e9a4ba1f1f683"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/check_residue_blocks.py",
+      "mode": "100644",
+      "blob": "869e6395bee326f7032b1e078ebe93c3de70e374"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/check_scheduled_paths.py",
+      "mode": "100644",
+      "blob": "ed2d93bbc72b44314bc267741645444a32a195e0"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/ALGEBRAIC_IRRATIONAL_SOURCES_HAVE_SUPERLINEAR_PARITY_COMPLEXITY.md",
+      "mode": "100644",
+      "blob": "87c18f0717cb7c909ae8c86c3056cfda2eda3b77"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/ANCHORED_TRIPLING_CLOCK_SEPARATION.md",
+      "mode": "100644",
+      "blob": "2a8fbf4f45334ad522526f418335f5451f316930"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/ARBITRARY_SIGNED_PREFIX_AND_ORDINARY_LANDING.md",
+      "mode": "100644",
+      "blob": "7668e026640e16fe474a18a9f971d79dff3ab0ff"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/ATOMIC_MIXED_COMPONENTS.md",
+      "mode": "100644",
+      "blob": "8cd3e5e81187d177c61cf445cd12ec7ba4072696"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/BINARY_CYLINDERS_ON_ORDINARY_SCHUR_TRIPLES.md",
+      "mode": "100644",
+      "blob": "4d1bf52ba46b0e11f53e5a84b470ddcec5b3bdfc"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/BOUNDED_PERIODIC_SHADOWS_ON_ACTUAL_ADDRESSES.md",
+      "mode": "100644",
+      "blob": "e0b9d8de1e70dcbe3b49f08c2433a208f77adbe7"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/CornerCover.lean",
+      "mode": "100644",
+      "blob": "d672ab9fa19f127c90c35322d4ec0253bed3379c"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/DIRECTED_GRADE_CALENDARS_FOR_A_SOURCE_AND_ITS_SQUARE.md",
+      "mode": "100644",
+      "blob": "37a0c26896212a5580c12172e697f42a0aaca17b"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/EVERY_ODD_INTEGER_IS_A_SIGNED_ZERO_PRODUCT_LANDING.md",
+      "mode": "100644",
+      "blob": "3aaa32611ddfafc7526661e275a847e2ec88f894"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/EXACT_DATE_RETURN_RATE_RECOGNIZES_THE_ORDINARY_FATE.md",
+      "mode": "100644",
+      "blob": "bc3301dce8a4e050e86caecd1371bc5ec27c7825"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/EXACT_REAL_FIBRE_AND_ORDINARY_DIAGONAL.md",
+      "mode": "100644",
+      "blob": "61e8b4c00c0583a290174d015f8e1b4a545e0fbb"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/FINAL_FRONTIER.md",
+      "mode": "100644",
+      "blob": "60ef5ecbd9515bf2ac0279fe906c0f477a753453"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/FINITE_HEIGHT_COST_OF_MOVING_AN_ACTUAL_FACTOR.md",
+      "mode": "100644",
+      "blob": "92dcbabe67a047db13f589517d12f3db562c0089"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/INDEPENDENT_OPPOSITE_GRADE_CALENDARS.md",
+      "mode": "100644",
+      "blob": "fd2b99f2a49e8ccf4bbfce4c5efd349fa9b49734"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/LOW_LOCAL_COMPLEXITY_FORCES_AN_ACTUAL_ORDINARY_REPEAT.md",
+      "mode": "100644",
+      "blob": "1b8c30c57006f38f73eb255315b7030ed426b376"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/MixedComponent.lean",
+      "mode": "100644",
+      "blob": "a441d23852af183dc69578a88c55e31d711e1491"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/ONE_SHARP_LIFT_OPTIMIZES_REAL_SIZE_AND_TIME.md",
+      "mode": "100644",
+      "blob": "c754b6344d2f9586dd0c3ea0ed71866002e61f58"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/OPPOSITE_SUPERCRITICAL_GRADES_IN_EVERY_BINARY_CYLINDER.md",
+      "mode": "100644",
+      "blob": "06cdeb64c903d052a0634209ccfa116af29d0a29"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/OPTIMAL_ORDER_FOR_SIGNED_PREFIX_COMPLETION.md",
+      "mode": "100644",
+      "blob": "c0aa566973272afd63b19500f5a56e112e84727f"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/ORDINARY_REFLECTED_RETURNS.md",
+      "mode": "100644",
+      "blob": "32e6f4669f4bc30d8e7111531fe4182bfa20f662"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/ORDINARY_SCHUR_TRIPLES_WITH_SYNCHRONIZED_FIRST_LANDINGS.md",
+      "mode": "100644",
+      "blob": "6854df539cec7427986eb85d1b06913d62b892bd"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/ORDINARY_TANGENT_AT_A_ZERO_CONTROL.md",
+      "mode": "100644",
+      "blob": "a8677f6c4ae3747f409372ac4a7b5585e968ec7b"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/PHYSICAL_EDGE_OF_EVERY_EXTENDED_ROW.md",
+      "mode": "100644",
+      "blob": "edac7869215cdd656fa1b1f08c4d22b04397e63a"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/POLYNOMIAL_ODD_COUNT_IN_A_PRODUCT_AND_ITS_FACTORS.md",
+      "mode": "100644",
+      "blob": "07700c01e20de42ae38a40f5835005edfabfc17e"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/POSITIVE_BINARY_RADIAL_RECONSTRUCTION.md",
+      "mode": "100644",
+      "blob": "4cc405fd86f62418d27bae7c8a11c9d587a3f248"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/RATIONAL_PERSISTENT_CUTS_FORCE_RATIONAL_ESCAPE.md",
+      "mode": "100644",
+      "blob": "fe622ffb18d6dbb7be1fd894beab4d5624c68054"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/REAL_COST_OF_SHARP_SIGNED_LANDINGS.md",
+      "mode": "100644",
+      "blob": "b61b77aeefca79ab12383e6bafd3a1be6aa94678"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/RECURRENT_EXACT_ADDITION_ON_TWO_HAAR_STARTS.md",
+      "mode": "100644",
+      "blob": "e32c4d57cbf08f458f8c42e701941f9529b5ad66"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/SHARP_SIGNED_ZERO_DEADLINE_AT_ORDINARY_ENTRANCE.md",
+      "mode": "100644",
+      "blob": "820da22c751a802802ce0da57aff066cee35ba02"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/SIGNED_PHASE_COVER_OF_POSITIVE_CORNERS.md",
+      "mode": "100644",
+      "blob": "01349343b10a387ffd6a7b2da1a86ba929e5e546"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/SPARSE_MOVING_TRIPLE_TARGETS_AND_ORDINARY_DESCENT.md",
+      "mode": "100644",
+      "blob": "e80384dbe534ad6b74fdfcb865eae07704a5d1f0"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/SPARSE_ODD_DEPARTURES_IN_A_SHIFTED_PRODUCT_GRID.md",
+      "mode": "100644",
+      "blob": "62c5eb63c1e1b65c0d5016ea22dff6b9913e76bb"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/SUBLINEAR_SIGNED_COMPLETIONS_ON_MOST_BINARY_PREFIXES.md",
+      "mode": "100644",
+      "blob": "cef4cf6d776e163f7cbae26fd625cd52d1b06db9"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/SYNCHRONOUS_POSITIVE_PAIRS_AT_EVERY_REAL_BINARY_POINT.md",
+      "mode": "100644",
+      "blob": "6e8b57cb2438033fa8c4feb3f715daeaf650705a"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/SchurCarryKernel.lean",
+      "mode": "100644",
+      "blob": "6e7b5f11cda04709152bf4900f8dfa3f22a930f1"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/SignedLanding.lean",
+      "mode": "100644",
+      "blob": "8c2eb4afbfd36b5675750d87e7e5d847d8c89038"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/TRIPLING_FAILURES_ON_EACH_NONDYADIC_CUT.md",
+      "mode": "100644",
+      "blob": "103acb67239bcdf663940eecce47ccf6b3fdd5c9"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/TWO_INDEPENDENT_TARGETS_AT_ALL_FINITE_PLACES.md",
+      "mode": "100644",
+      "blob": "37866ab9da6a07caac03ea5990906b5545c35eac"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/TWO_SIDED_ORDINARY_SUM_STEERING.md",
+      "mode": "100644",
+      "blob": "0bf5ccc56b1faa3b0914b89afd91cf7463aeb7bc"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/WANDERING_CLOCK_PHASE_AND_PROFILE_INVERSION.md",
+      "mode": "100644",
+      "blob": "10d7937b87817781fffa81a7f43b5978d08ce800"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/WELL_ORDERED_ORDINARY_RANK_SPECTRUM.md",
+      "mode": "100644",
+      "blob": "c4fad4528ffb3c80cb8c1140199df539521a67dc"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_anchored_tripling.py",
+      "mode": "100644",
+      "blob": "0fc1633ad2e794473fc28f30e388a5abba78d006"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_cofinal_signed_landings.py",
+      "mode": "100644",
+      "blob": "6530e3ca478b25c68b3c2292ba1fa80cb6c63a4c"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_fixed_sum_cycle_repair.py",
+      "mode": "100644",
+      "blob": "9a83992f8869c2579f78c7df15bc9afcf3e523be"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_independent_grade_blocks.py",
+      "mode": "100644",
+      "blob": "245615958d358d33ba111acb0d7bf59a034a94e2"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_mixed_components.py",
+      "mode": "100644",
+      "blob": "e4243902ad066f88a135c6ac29fb178ab049f794"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_opposite_grade_sumset.py",
+      "mode": "100644",
+      "blob": "e7df9c291d2062cb8ac3710be354d6fe4768d2c6"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_ordinary_schur_triples.py",
+      "mode": "100644",
+      "blob": "35417c1fca5c018931058ca95d0ed0abed91e58d"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_periodic_repetition.py",
+      "mode": "100644",
+      "blob": "d155542625cd37090c47c04483911a45c8c98196"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_physical_row_edges.py",
+      "mode": "100644",
+      "blob": "5a7aa6821d4b0f8c6043b57c843f84b2a77b6c8a"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_positive_shells.py",
+      "mode": "100644",
+      "blob": "8d6fad1483ecf8a7dcf8f369adc012679e0c8811"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_product_grade_obstructions.py",
+      "mode": "100644",
+      "blob": "b397a989275d6dab4e2c3bf2304f162f73e08569"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_rational_boundary_cycles.py",
+      "mode": "100644",
+      "blob": "0e50b63fd90bf20c442eab40509e0f3404b28801"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_reflected_returns.py",
+      "mode": "100644",
+      "blob": "91912c37012cb28240b3a09a5852707549a608a5"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_signed_corner_forcing.py",
+      "mode": "100644",
+      "blob": "5583b256930519823306ae69cacd8043a6a709bf"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_signed_zero_landing.py",
+      "mode": "100644",
+      "blob": "51b348fe0e5bc04ade69bf589951436da87fe474"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_square_grade_calendars.py",
+      "mode": "100644",
+      "blob": "c375db1f2886d5f7254d5e5f296a9f3e6e462664"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_synchronous_positive_pairs.py",
+      "mode": "100644",
+      "blob": "31f59280a8489f62a9ec145609786b46a645736d"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_two_sided_sum_steering.cpp",
+      "mode": "100644",
+      "blob": "cfab9d0a7802e2d3ad41eb2e78e3f434c1981835"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_two_target_local_templates.py",
+      "mode": "100644",
+      "blob": "634c3a58e73da315c371d44a1ec47af2505053f0"
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/verify_rational_boundary_cycles.py",
+      "mode": "100644",
+      "blob": "52c47f5d541d1fcfccd056e55d8f4354ef3793b3"
+    },
+    {
+      "path": "research/external/README.md",
+      "mode": "100644",
+      "blob": "069f0bf6a7632b140d2585f4e5a8d9ee27e1f976"
+    },
+    {
+      "path": "research/external/mazur-2026/CLAIM_MATRIX.md",
+      "mode": "100644",
+      "blob": "2216044170b3ad6071ae52d244184d043a20f1a9"
+    },
+    {
+      "path": "research/external/mazur-2026/NOTICE.md",
+      "mode": "100644",
+      "blob": "06734bcd3c4fbb6e4da8b463848d03bccef8df7c"
+    },
+    {
+      "path": "research/external/mazur-2026/README.md",
+      "mode": "100644",
+      "blob": "e3db8e207ecd8088ce2396787670b0c0a4303e2f"
+    },
+    {
+      "path": "research/external/mazur-2026/check_fixed_height_attack.py",
+      "mode": "100755",
+      "blob": "231348567e09083d637996e260919cd9f50536dc"
+    },
+    {
+      "path": "research/external/mazur-2026/check_fixed_height_forward.py",
+      "mode": "100644",
+      "blob": "77e4494d703c9c70d66e2695b8fcf1cc2dff2292"
+    },
+    {
+      "path": "research/external/mazur-2026/check_import.py",
+      "mode": "100755",
+      "blob": "fa29f909cdbe3ef18007cb1cf8de750eef1276d7"
+    },
+    {
+      "path": "research/external/mazur-2026/fixed-height-check-report.json",
+      "mode": "100644",
+      "blob": "ca7460e32080e3cfb5a14540c10f271b25bd5bf3"
+    },
+    {
+      "path": "research/external/mazur-2026/fixed-height-forward-check-report.json",
+      "mode": "100644",
+      "blob": "247cee3eb8a44f91031e0148dbf84b5d1fb2c6b0"
+    },
+    {
+      "path": "research/external/mazur-2026/fixed-height-forward-power-saving.md",
+      "mode": "100644",
+      "blob": "1a85cd98b063bf0ac76343c9da507c4f6a8b707a"
+    },
+    {
+      "path": "research/external/mazur-2026/fixed-height-power-saving-attack.md",
+      "mode": "100644",
+      "blob": "737e47be1cf1f938eb7359d89d9e42da9ae02630"
+    },
+    {
+      "path": "research/external/mazur-2026/local-check-report.json",
+      "mode": "100644",
+      "blob": "e6c68cad5532404a772805d16b1ce02f35b8dde8"
+    },
+    {
+      "path": "research/external/mazur-2026/natural-density-log-time.md",
+      "mode": "100644",
+      "blob": "98adb136abffead492ceff9ccca528a241ffa690"
+    },
+    {
+      "path": "research/external/mazur-2026/papers/README.md",
+      "mode": "100644",
+      "blob": "cd8279d2bbfda0727d218fa887618fb6721c7872"
+    },
+    {
+      "path": "research/external/mazur-2026/predecessor-x090.md",
+      "mode": "100644",
+      "blob": "b70186f065c7e142587d10860dda6ea636fe9acd"
+    },
+    {
+      "path": "research/external/mazur-2026/sources.json",
+      "mode": "100644",
+      "blob": "fd5328680e4f792c9f931488d115a1fd2b67bae1"
+    },
+    {
+      "path": "research/external/mazur-2026/synthesis-and-roadmap.md",
+      "mode": "100644",
+      "blob": "21cf3d2d2c00e0f7a3e763da58adc0cf4f429389"
+    },
+    {
+      "path": "research/integrated/CONVENTIONS.md",
+      "mode": "100644",
+      "blob": "e8bf7a1d7287d10d2457de32f158b0137b14c7c6"
+    },
+    {
+      "path": "research/integrated/ERRATA.md",
+      "mode": "100644",
+      "blob": "e9b3e919a894170c88149e173fc20b846e6dba8f"
+    },
+    {
+      "path": "research/integrated/README.md",
+      "mode": "100644",
+      "blob": "45df5ea2e42c6a233193bfe6b5cd7f4b72559046"
+    },
+    {
+      "path": "research/integrated/coefficient-stopping/README.md",
+      "mode": "100644",
+      "blob": "8c598a7f87b0c2d18ee8395fdffae432b02530ac"
+    },
+    {
+      "path": "research/integrated/completion-ghost/README.md",
+      "mode": "100644",
+      "blob": "e5c0dea09291d1258a67fa7b3413b507e606e513"
+    },
+    {
+      "path": "research/integrated/exceptional-mass/README.md",
+      "mode": "100644",
+      "blob": "08ceff7af5e45fbfcbd71b660fa3bfd04d558873"
+    },
+    {
+      "path": "research/integrated/factor-complexity/README.md",
+      "mode": "100644",
+      "blob": "72dcf5448e309540ad1c7f8ff589256c8c06b1da"
+    },
+    {
+      "path": "research/integrated/finite-safety-automata/README.md",
+      "mode": "100644",
+      "blob": "6e37079a23906137e7060a60ad9ec3a4b43759eb"
+    },
+    {
+      "path": "research/integrated/orbitwise-boundaries/README.md",
+      "mode": "100644",
+      "blob": "eddf7d9e592518438b214d45ea619df733aa250c"
+    },
+    {
+      "path": "research/integrated/ordinary-extraction/README.md",
+      "mode": "100644",
+      "blob": "dd1fb06b9d7af6ecabeff006845d6b8f4f9e4274"
+    },
+    {
+      "path": "research/integrated/periodic-tails/README.md",
+      "mode": "100644",
+      "blob": "da768ee39de2ff03e241e867be0c37a3a766d60c"
+    },
+    {
+      "path": "research/integrated/rank-merging/README.md",
+      "mode": "100644",
+      "blob": "997d387fec6f9ec9bd651d25ee51d4a26d723923"
+    },
+    {
+      "path": "research/integrated/renewal-transport/README.md",
+      "mode": "100644",
+      "blob": "5b0f7cc6b55ed9a7af5fe6aaf253cb6f4a73fa36"
+    },
+    {
+      "path": "research/integrated/six-branch-rigidity/README.md",
+      "mode": "100644",
+      "blob": "e3545c0173e6eac77f3c93572d4621b883150c22"
+    },
+    {
+      "path": "research/open-obligations/README.md",
+      "mode": "100644",
+      "blob": "80b45736205b07e84837cf3f5feb1c1d3d6fff35"
+    },
+    {
+      "path": "tools/check_integration_state.py",
+      "mode": "100755",
+      "blob": "3df5f1c51c6cbd841e10a6e7091677738918cfce"
+    },
+    {
+      "path": "tools/check_review_integration.py",
+      "mode": "100644",
+      "blob": "166b1ad092a9904e156fa0d625e97b801e75138c"
+    },
+    {
+      "path": "tools/test_integrity_portability.py",
+      "mode": "100644",
+      "blob": "b74d3656b2ab33b268a88cde8d36d30bc7f34aba"
+    },
+    {
+      "path": "tools/test_validation_driver.py",
+      "mode": "100644",
+      "blob": "6d4ecd8509f702c2fe51563eaff136475b8dcfb4"
+    },
+    {
+      "path": "tools/validate.py",
+      "mode": "100644",
+      "blob": "69987b65ffb37c6a70fdeb62f2650e463205515c"
+    }
+  ]
+}

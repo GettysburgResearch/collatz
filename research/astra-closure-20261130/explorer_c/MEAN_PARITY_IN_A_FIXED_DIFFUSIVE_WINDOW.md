@@ -17,6 +17,8 @@ Then
 \]
 If every positive integer converges, \(A_X\to1/2\). Consequently **full convergence is equivalent to \(\liminf A_X\le1/2\)**, including for the concrete interval from \(\mu L-2\sqrt L\) to \(\mu L-\sqrt L\) up to rounding. This test uses one ordinary mean of finitely many actual raw parities; it neither finds a minimum nor counts carry pairs. An independent upper bound for that mean is open.
 
+[An earlier signed first-moment theorem](https://github.com/GettysburgResearch/collatz/blob/aea80e35b6fc23cc909252a23e1ef5c945e1ca7e/research/astra-full-proof-20261128/mass/MODERATE_PARITY_AT_ONE.md) already detects positive bad mass in the mean total grade at a single late deadline. It uses a shift growing faster than the square root of log source size times log log source size. The observable here is the grade increment on a fixed diffusive window.
+
 The earlier [PR225 postminimum grade theorem](https://github.com/GettysburgResearch/collatz/blob/def68702d650c69f778c8e043defcf243273691f/research/astra-open-range-20261130/explorer_b/ORDINARY_POSTMINIMUM_GRADE.md) detects individual basin membership in probability on a strip whose length divided by \(\sqrt L\) tends to infinity, including factor comparisons. Here the strip has a fixed diffusive width and can lie entirely on the precritical side. Such a strip cannot generally classify every individual source; weak Gaussian passage and the decreasing integration weight produce the *unconditioned mean* lower bound instead.
 
 ## The random first minimum and its deterministic continuation

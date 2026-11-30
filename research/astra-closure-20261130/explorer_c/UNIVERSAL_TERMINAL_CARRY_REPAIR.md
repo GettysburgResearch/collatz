@@ -12,6 +12,8 @@ Conversely, whenever \(E>0\),
 \]
 In particular, on **every** sequence of positive ordinary sources, fixed or moving, with \(N\to\infty\), \(p_w(N)\ge e^{-o(N)}\) if and only if \(d=o(N)\) and \(|\log E|=o(N)\), with \(E>0\) eventually. More generally for \(\log(2+N)\le s=o(N)\), a floor \(e^{-O(s)}\) is equivalent to \(|d|=O(\sqrt{Ns})\) and \(|\log E|=O(s)\). This includes polynomial pressure by taking \(s=\log(2+N)\). No terminal binary pattern or knowledge of a prior genuine return is required.
 
+The exact integer representation of the fixed-total probability and its good/bad exponential-rate test come from [PR226](../../astra-unbounded-20261130/explorer_c/EXACT_DATE_RETURN_RATE_RECOGNIZES_THE_ORDINARY_FATE.md). Its [two-sided steering theorem](../../astra-unbounded-20261130/explorer_c/TWO_SIDED_ORDINARY_SUM_STEERING.md) already solves the reverse integer-sum congruence for the 22/14 block. The single-arm ordinary inverse analogue has a [sharp moderate-deviation theorem](https://github.com/GettysburgResearch/collatz/blob/d444e332d111115daa650c58a917dd46dacd4c1e/research/astra-nine-hour-20261128/machinery/phase4/SHARP_MODERATE_DEVIATIONS.md). For (1), the sum of the two arm intercepts must attain the specified real value exactly at the specified integral endpoint. The smaller high-block ceiling, the five intermediate congruence covers and the contiguous 15/7 sum interval below supply that step.
+
 ## A fixed arithmetic gluing interval
 
 At an earlier equal-grade frontier the two free arms have an integer sum \(M\). A prescribed \(r\)-step suffix with both grades \(k\) and carry sum \(D\) produces sum \(z\) exactly when

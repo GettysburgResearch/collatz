@@ -1,4 +1,6 @@
-# Periodic boundary words face an additional ordinary-integer obstruction
+# Independent reconstruction of the ordinary rational-boundary obstruction
+
+**Priority correction after continuation checkpoint one.** This is an independent reconstruction of a previously proved repository theorem, with a smaller finite census. [PR182, full two-phase argument](https://github.com/GettysburgResearch/collatz/blob/4f226f3b278ffe4559110a6ca952ff4a7c56ceba/research/high-variance-closure-20261124/ordinary-arithmetic/PERIODIC_BOUNDARIES.md) already aligns independent grade calendars and obtains an ordinary affine merger. [The later whole-side rational-escape theorem and period-36 census](https://github.com/GettysburgResearch/collatz/blob/79051a1af320d1a81721fac334bc94061f13a171/research/astra-second-pursuit-20261129/a/RATIONAL_PERSISTENT_BOUNDARIES.md) are stronger than the same-phase hypothesis and period-twelve census here. The [previous PR226 reconstruction](../../astra-unbounded-20261130/explorer_c/RATIONAL_PERSISTENT_CUTS_FORCE_RATIONAL_ESCAPE.md) already recorded both priorities. Our mathematical deductions and exact replays remain valid; they are not a new theorem or an improved exclusion range.
 
 **SOURCE-QUALIFIED written theorem.** Use the shortcut map on integers and on rationals of odd denominator. On a rational numerator with fixed positive odd denominator \(q\), the numerator map is
 \[

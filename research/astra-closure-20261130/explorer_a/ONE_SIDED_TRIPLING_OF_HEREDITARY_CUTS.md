@@ -1,5 +1,7 @@
 # Exact left endpoint transport at every scale of a tripled cut
 
+**Priority.** Exact oriented tripling at every input zero, the explicit digits between such transfers, and failure of perpetual tripled persistence outside a terminal case were proved in PR182 and PR221. PR182 also gives inverse tripling at every third zero and explicit births between selected levels. The direct formulas below record the left endpoint's color at every sufficiently late scale and identify the other endpoint through the odd right anchor throughout each run. The one-sided isolation of bounded native grades is a separate arithmetic observation. [PR182, Sections 1–5](https://github.com/GettysburgResearch/collatz/blob/a30402b7849c437edf245974d9f436d1f105e08e/research/high-variance-closure-20261124/BOUNDARY_RAYS.md) · [PR221, exact ternary transport](https://github.com/GettysburgResearch/collatz/blob/665e998be60f4992765bdfd0094eab3230dbe46e/research/astra-nine-hour-resolution-20261128/wild/DYADIC_BOUNDARY_ADDRESSES.md).
+
 **Written theorem.** Let an adjacent interval with opposite binary component marks have hereditary cut \(x\), as constructed in [the refinement theorem](HEREDITARY_COMPONENT_BOUNDARIES.md). Assume \(x\) is nondyadic, let \(n_j=\lfloor 2^j x\rfloor\), and call its original left and right endpoint marks \(L,R\). For **every sufficiently large** \(j\),
 \[
                         f(\lfloor 2^j(3x)\rfloor)=L .
