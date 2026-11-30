@@ -1,0 +1,77 @@
+{
+  "checked_at_utc": "2026-11-30 05:48:11 UTC",
+  "signed_landing": {
+    "source_commit": "d2274246fa004092bcbb3e3023bdf89fae1ee038",
+    "path": "research/astra-unbounded-20261130/explorer_c/SignedLanding.lean",
+    "sha256": "e820b16cc9ae2b81f2ac63bfe824d16f355f1fa4f3c071d90e8b12d25bc8a395",
+    "git_blob": "8c2eb4afbfd36b5675750d87e7e5d847d8c89038",
+    "compiler": "Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "fresh_environment": true,
+    "build_command": "lean -DwarningAsError=true -o SignedLanding.olean SignedLanding.lean",
+    "initial_build": {
+      "chunk_id": "be9a96",
+      "wall_time_seconds": 1.001080773,
+      "session_id": 35013,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "completed_build": {
+      "chunk_id": "143083",
+      "wall_time_seconds": 0.000023956,
+      "exit_code": 0,
+      "original_token_count": 86,
+      "output": "'SignedLanding.everyOdd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SignedLanding.clearPositive' depends on axioms: [propext, Quot.sound]\n'SignedLanding.collatzIffSignedProducts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SignedLanding.everyOddRaw' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "independent_import_source": "import SignedLanding\n#print axioms SignedLanding.everyOddRaw\n#print axioms SignedLanding.clearPositive\n#print axioms SignedLanding.collatzIffSignedProducts\n",
+    "independent_import_command": "LEAN_PATH=<fresh-directory> lean -DwarningAsError=true -o Audit.olean Audit.lean",
+    "independent_import": {
+      "chunk_id": "dab31f",
+      "wall_time_seconds": 0.273600219,
+      "exit_code": 0,
+      "original_token_count": 65,
+      "output": "'SignedLanding.everyOddRaw' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SignedLanding.clearPositive' depends on axioms: [propext, Quot.sound]\n'SignedLanding.collatzIffSignedProducts' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    "selected_roots": 3,
+    "source_scan": {
+      "patterns": [
+        "sorry",
+        "axiom",
+        "native_decide",
+        "unsafe"
+      ],
+      "matches": 0,
+      "rg_exit_code": 1
+    },
+    "qualification": "Three universal conditional/landing roots, not a proof of the unproved signed-product convergence premise."
+  },
+  "opposite_grade_sumset": {
+    "source_commit": "204865b78f7600dc3e01503647dd623f71e8ccaf",
+    "path": "research/astra-unbounded-20261130/explorer_c/check_opposite_grade_sumset.py",
+    "normal_command": "python -B research/astra-unbounded-20261130/explorer_c/check_opposite_grade_sumset.py",
+    "optimized_command": "python -O -B research/astra-unbounded-20261130/explorer_c/check_opposite_grade_sumset.py",
+    "normal": {
+      "chunk_id": "5c247a",
+      "wall_time_seconds": 0.226164992,
+      "exit_code": 0,
+      "original_token_count": 73,
+      "output": "2048 residue sums, ordered splits with equal grade >=7 in 11 raw steps.\nSmallest count 10, largest 124, total 139272.\nResidues attaining the minimum: [1107, 1563, 1791].\nIndividual grade frequencies: {0: 1, 1: 11, 2: 55, 3: 165, 4: 330, 5: 462, 6: 462, 7: 330, 8: 165, 9: 55, 10: 11, 11: 1}.\n"
+    },
+    "optimized": {
+      "chunk_id": "0af6e3",
+      "wall_time_seconds": 0.271152896,
+      "exit_code": 0,
+      "original_token_count": 73,
+      "output": "2048 residue sums, ordered splits with equal grade >=7 in 11 raw steps.\nSmallest count 10, largest 124, total 139272.\nResidues attaining the minimum: [1107, 1563, 1791].\nIndividual grade frequencies: {0: 1, 1: 11, 2: 55, 3: 165, 4: 330, 5: 462, 6: 462, 7: 330, 8: 165, 9: 55, 10: 11, 11: 1}.\n"
+    },
+    "identical_outputs": true,
+    "qualification": "Exhaustive finite 2048-residue certificate, supporting a written infinite binary construction. No ordinary-integer membership certified."
+  },
+  "counts": {
+    "previous_finite_standard_axiom_roots": 51,
+    "new_packet_universal_standard_axiom_roots": 3,
+    "parallel_universal_standard_axiom_roots_rebuilt": 3,
+    "separately_disclosed_native_cover": 1
+  },
+  "parallel_square_receipt": "PARALLEL_SQUARE_CRITERION_LOCAL_REPLAY.json",
+  "analytic_status": "Written proofs reconstructed by coordinator with named earlier inputs; no Lean claim for infinite analytic results."
+}
