@@ -6,6 +6,15 @@ Requested interval: 2026-11-29 22:43:10–2026-11-30 07:43:10 UTC, or 30 Novembe
 
 **Priority audit:** the [all-branch review](../../reports/astra-open-range-20261130/PRIORITY_AUDIT.md) found earlier versions of several central mechanisms. The signed Hardy obstruction, extremal switch and calibrated-past constructions are reconstructions of existing results. The Green component spectrum, harmonic traces, rational-base carry kernel, ternary entropy value and slope moment threshold also have direct predecessors. The notes distinguish these from the present refinements and unresolved closing steps. Formal root counts record fresh local checks, not counts of new mathematical ideas.
 
+## Checkpoint 8: first-arrival obstruction and arithmetic inverse trees
+
+- [First landing versus the full ancestor cone](explorer_c/FIRST_LANDING_VERSUS_FULL_CONE.md) proves that a universal normalized first-arrival lower bound is false, even on plentiful targets with actual paths to one. The limiting first-arrival mass can be smaller than full ancestor density by any prescribed logarithmic factor. A comparison specific to future-tail minima remains open.
+- [Consecutive prime grandparents without GRH](explorer_c/BOUNDED_PRIME_GRANDPARENTS_WITHOUT_GRH.md) gives arbitrarily long fixed-length runs of consecutive ordinary primes, in bounded diameter, sharing exactly two odd transitions to a common grandchild that reaches a prescribed growing target. The bound is uniform in that target up to a small power of the source height.
+- [Prime-square recurrent inverse rays](explorer_b/INVERSE_RAYS_THROUGH_PRIME_SQUARES.md) exist at every positive odd ternary-unit root. Their controlled real residual set has Hausdorff dimension exactly one half, although canonical-almost every inverse ray visits only finitely many squares.
+- [The target-uniform supply](explorer_c/TARGET_UNIFORM_PRIME_PREDECESSORS.md) now explicitly preserves first arrival without a preceding dip and completes the equivalence with a decidable finite semiprime-mismatch test. The zero-mismatch closing premise is still open.
+
+The [checkpoint 8 independent review](../../reports/astra-open-range-20261130/CHECKPOINT_08_REVIEW.md) records the proof reconstruction and primary-source checks. The [global-closure worklog](coordinator/GLOBAL_CLOSURE_WORKLOG.md) records attempted rigidity, dimension, and relative-mass routes and their unresolved ordinary steps. [Complete-tree validation of checkpoint 7](../../reports/astra-open-range-20261130/CHECKPOINT_07_INTEGRITY.json). The pass continues.
+
 ## Checkpoint 7: uniform prime supply without RH
 
 - [Uniform polynomial bounds for prime and prime-square predecessors](explorer_c/TARGET_UNIFORM_PRIME_PREDECESSORS.md): every positive target \(y\) coprime to three has both kinds of predecessor, with prime parameter at most \(C(1+y)^A\) for absolute constants. The quantitative supply is uniform for \(y\) up to a small power of the prime octave. No RH or GRH enters; the inverse-word floor is an explicitly cited written input.
