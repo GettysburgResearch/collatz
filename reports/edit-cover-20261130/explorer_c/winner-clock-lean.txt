@@ -1,0 +1,21 @@
+Lean 4.36.0, x86_64-unknown-linux-gnu, local compile and fresh import.
+Source SHA256 c632a0349dee60c45d3c35001fbee8933cc4e103ad3358fdb36ccdb1c96aed01
+The finite 625-state local inequality uses Lean's decide and imports Std.
+
+lean -o /tmp/WinnerClock.olean research/edit-cover-20261130/explorer_c/WinnerClock.lean
+Exit 0, no compiler output.
+
+Fresh file:
+import WinnerClock
+#print axioms WinnerClock.total_bound
+#check WinnerClock.total_bound
+
+LEAN_PATH=/tmp lean /tmp/check_winner_clock_c.lean
+Exit 0.
+'WinnerClock.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+WinnerClock.total_bound {u : WinnerClock.State} {es : List WinnerClock.Letter} {total : Int}
+  (h : WinnerClock.Run 0 es total u) : total ≤ 3 * Int.ofNat es.length + 3
+
+Scope: the local finite potential and telescoping of all allowed increment strings.
+The three actual ordinary inverse replacements and the implication for optimizer
+clocks are separate written arguments.

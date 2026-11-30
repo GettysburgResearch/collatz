@@ -39,7 +39,7 @@ def replay():
             optimum = optimal_offset(z, q)
             source, total, beta = inverse_word(z, optimum[1])
             require(beta == optimum[0], "score and physical word disagree")
-            require(total <= q * (q + 9) // 2, "proved total-clock cap failed")
+            require(total <= min(4 * q - 2, 3 * q + 2), "proved total-clock cap failed")
             require(counted_path(source, total) == (z, q), "raw replay failed")
             independent = brute(z, q, q + 4)
             require(optimum == independent, "residue DP disagrees with ordinary inverse tree")
@@ -54,6 +54,7 @@ def replay():
         "scope": "fixed-depth exact finite replay; no universal witness assertion",
         "positive_roots_checked": checked,
         "largest_odd_depth_in_complete_residue_checks": 4,
+        "proved_total_clock_cap": "min(4q-2,3q+2)",
         "non_greedy_control": {"terminal": 19, "depth": 4, "beta": "85/256", "word": [4, 1, 2, 1]},
         "standard_protected_depths": 6,
         "physical_witnesses": witnesses,

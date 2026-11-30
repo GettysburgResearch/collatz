@@ -1,0 +1,2 @@
+'CollatzEditCover.NativeScalarCrossing.two_native_bits_remain' depends on axioms: [propext, Quot.sound]
+'CollatzEditCover.NativeScalarCrossing.floor_candidate' depends on axioms: [propext, Quot.sound]

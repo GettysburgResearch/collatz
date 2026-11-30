@@ -1,6 +1,6 @@
 """Exact all-clock normalized-offset optimization at a fixed odd depth.
 
-The e <= q+4 cutoff is proved in EXACT_NORMALIZED_OFFSET_OPTIMIZER.md.
+The first-gap and total-clock cutoffs are proved in EXACT_NORMALIZED_OFFSET_OPTIMIZER.md.
 It is not a guessed truncation of the positive inverse tree.
 """
 
@@ -28,7 +28,7 @@ def _optimal(q, residue):
         return None
     modulus = 3 ** (q - 1)
     best = None
-    for e in range(1, q + 5):
+    for e in range(1, min(q + 4, 3 * q - 1) + 1):
         numerator = (1 << e) * residue - 1
         if numerator % 3:
             continue
@@ -43,6 +43,7 @@ def _optimal(q, residue):
         elif score == best[0]:
             require(word == best[1], "distinct normalized maximizers")
     require(best is not None, "unit inverse path was lost")
+    require(sum(best[1]) <= min(4 * q - 2, 3 * q + 2), "proved linear total-clock cap failed")
     return best
 
 

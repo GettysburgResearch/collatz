@@ -2,6 +2,7 @@
   "scope": "fixed-depth exact finite replay; no universal witness assertion",
   "positive_roots_checked": 80,
   "largest_odd_depth_in_complete_residue_checks": 4,
+  "proved_total_clock_cap": "min(4q-2,3q+2)",
   "non_greedy_control": {
     "terminal": 19,
     "depth": 4,

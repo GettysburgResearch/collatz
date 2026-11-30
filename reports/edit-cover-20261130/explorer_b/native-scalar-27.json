@@ -1,0 +1,33 @@
+{
+  "source": 27,
+  "searched_through_odd_depth": 40,
+  "maximum_native_clock": 66,
+  "actual_scalar_candidates_tested": 149,
+  "comparison_shortcut_steps": 5734,
+  "earliest_witness": {
+    "odd_depth": 40,
+    "native_raw_clock": 66,
+    "terminal": 5,
+    "grade_difference": 12,
+    "initial_even_steps": 12,
+    "affine_comparison_source": 14348288,
+    "affine_gap": 619,
+    "added_unit_exponents": [
+      1,
+      2,
+      1,
+      3,
+      4,
+      4,
+      4,
+      4,
+      2,
+      1,
+      3,
+      2
+    ],
+    "aligned_raw_clock": 85,
+    "upper": 14155776,
+    "lower": 14148305
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "finite_constant_real_tails": [
+    {
+      "depth": 1,
+      "clock_limit": 16,
+      "tail": 3,
+      "words": 16,
+      "positive_pairs": 1,
+      "canonical_hits": 1,
+      "occupied_roots": 1,
+      "canonical_gain_sum": "3/4"
+    },
+    {
+      "depth": 1,
+      "clock_limit": 16,
+      "tail": 32,
+      "words": 16,
+      "positive_pairs": 16,
+      "canonical_hits": 5,
+      "occupied_roots": 12,
+      "canonical_gain_sum": "183/64"
+    },
+    {
+      "depth": 1,
+      "clock_limit": 16,
+      "tail": 101,
+      "words": 16,
+      "positive_pairs": 50,
+      "canonical_hits": 7,
+      "occupied_roots": 38,
+      "canonical_gain_sum": "759/256"
+    },
+    {
+      "depth": 2,
+      "clock_limit": 16,
+      "tail": 3,
+      "words": 120,
+      "positive_pairs": 1,
+      "canonical_hits": 1,
+      "occupied_roots": 1,
+      "canonical_gain_sum": "9/16"
+    },
+    {
+      "depth": 2,
+      "clock_limit": 16,
+      "tail": 32,
+      "words": 120,
+      "positive_pairs": 16,
+      "canonical_hits": 11,
+      "occupied_roots": 10,
+      "canonical_gain_sum": "1791/256"
+    },
+    {
+      "depth": 2,
+      "clock_limit": 16,
+      "tail": 101,
+      "words": 120,
+      "positive_pairs": 50,
+      "canonical_hits": 20,
+      "occupied_roots": 31,
+      "canonical_gain_sum": "8343/1024"
+    },
+    {
+      "depth": 3,
+      "clock_limit": 16,
+      "tail": 3,
+      "words": 560,
+      "positive_pairs": 1,
+      "canonical_hits": 1,
+      "occupied_roots": 1,
+      "canonical_gain_sum": "27/64"
+    },
+    {
+      "depth": 3,
+      "clock_limit": 16,
+      "tail": 32,
+      "words": 560,
+      "positive_pairs": 16,
+      "canonical_hits": 15,
+      "occupied_roots": 8,
+      "canonical_gain_sum": "11907/1024"
+    },
+    {
+      "depth": 3,
+      "clock_limit": 16,
+      "tail": 101,
+      "words": 560,
+      "positive_pairs": 50,
+      "canonical_hits": 37,
+      "occupied_roots": 25,
+      "canonical_gain_sum": "77085/4096"
+    },
+    {
+      "depth": 4,
+      "clock_limit": 16,
+      "tail": 3,
+      "words": 1820,
+      "positive_pairs": 1,
+      "canonical_hits": 1,
+      "occupied_roots": 1,
+      "canonical_gain_sum": "81/256"
+    },
+    {
+      "depth": 4,
+      "clock_limit": 16,
+      "tail": 32,
+      "words": 1820,
+      "positive_pairs": 16,
+      "canonical_hits": 16,
+      "occupied_roots": 6,
+      "canonical_gain_sum": "49167/4096"
+    },
+    {
+      "depth": 4,
+      "clock_limit": 16,
+      "tail": 101,
+      "words": 1820,
+      "positive_pairs": 50,
+      "canonical_hits": 47,
+      "occupied_roots": 21,
+      "canonical_gain_sum": "503901/16384"
+    },
+    {
+      "depth": 5,
+      "clock_limit": 16,
+      "tail": 3,
+      "words": 4368,
+      "positive_pairs": 1,
+      "canonical_hits": 1,
+      "occupied_roots": 1,
+      "canonical_gain_sum": "243/1024"
+    },
+    {
+      "depth": 5,
+      "clock_limit": 16,
+      "tail": 32,
+      "words": 4368,
+      "positive_pairs": 16,
+      "canonical_hits": 16,
+      "occupied_roots": 5,
+      "canonical_gain_sum": "156735/16384"
+    },
+    {
+      "depth": 5,
+      "clock_limit": 16,
+      "tail": 101,
+      "words": 4368,
+      "positive_pairs": 50,
+      "canonical_hits": 50,
+      "occupied_roots": 17,
+      "canonical_gain_sum": "2389419/65536"
+    }
+  ]
+}
