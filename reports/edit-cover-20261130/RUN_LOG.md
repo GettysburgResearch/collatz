@@ -11,3 +11,12 @@
 - New publication uses a research branch based on main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. Prior PRs remain unmodified.
 
 The interrupted earlier attempt is not counted toward this restarted research window. No unseen automatic review outcome or its cause is asserted here.
+
+## First scientific checkpoint
+
+- Scientific snapshot: `a42c79dd6b844be8fabc22db28d7407967bf72c9`.
+- Independent clean-checkout integrity/regression validation, six finite executions, and four fresh Lean builds/imports all completed successfully.
+- Receipt preparation clock: **2026-11-30 10:52:49 UTC**; the requested nine-hour pass is still in progress.
+- See [checkpoint review](CHECKPOINT_01_REVIEW.md) for claim boundaries and precise local versus external verification.
+
+- First remote checkpoint: draft [PR227](https://github.com/GettysburgResearch/collatz/pull/227), published 10:56:12 UTC at `80c62ff9aa5750c4d269770166ab03ae37bc9b55`. The Git tree equals the independently checked local snapshot. Remote ref was re-read after creation.

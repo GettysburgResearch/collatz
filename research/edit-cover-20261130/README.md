@@ -33,3 +33,5 @@ The first checkpoint contains the following written results and exact finite too
 The accompanying four Lean modules check narrowly identified finite algebraic or inequality kernels with Lean 4.36.0 and Std. They do not formalize the full asymptotic statements or the external routing and quantitative Subspace Theorems. Independent finite replays and exact source pins are recorded in the reports. The three explorers retain autonomy to select further approaches; the objective remains a constructive ordinary cover or another complete argument reaching the stated goal.
 
 The [execution log](../../reports/edit-cover-20261130/RUN_LOG.md) records actual elapsed work and publication checkpoints. Repository integrity checks verify their stated software and preservation scope; they do not certify the unformalized infinite mathematics.
+
+[First independent review and replay](../../reports/edit-cover-20261130/CHECKPOINT_01_REVIEW.md) pins the scientific snapshot and distinguishes the written theorems, finite executions and eleven locally imported Lean roots.
