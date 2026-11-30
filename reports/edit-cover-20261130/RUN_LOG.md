@@ -60,3 +60,9 @@ Receipt clock: 2026-11-30T15:35:50.084943+00:00. The target remains 19:11:05 UTC
 Scientific snapshot `ea2b672815f8a7e5377b3b1a71ff035a908e0b39`, tree `8683f1cdd17f46c1dc28344b4d8a44ca119312b5`, contains attained fixed-grade extrema, the protected-source classification of every positive component, the critical positive atomic eigenmeasure equivalence, and the exact all-clock normalized-offset optimizer. The coordinator independently reconstructed the written proofs; Explorer B separately checked the optimizer and its finite replay. Normal and optimized checks agreed on all 80 tested terminal classes and the explicit actual witnesses.
 
 A fresh Lean module and separate import passed four selected roots, bringing the cumulative local scope to eleven modules and thirty roots. Clean-tree default validation passed. Receipt clock: 2026-11-30T16:23:55.496082+00:00. The target remains 19:11:05 UTC. The universal positive counted witness and the original edit upper cover remain open; the agents continue pursuing the elementwise construction.
+
+## Checkpoint 8 — polynomial native comparison and fixed-root extrema
+
+Scientific snapshot `34c5fe6882e8957292a82768b2cb53ee29663b68`, tree `e1273c7084ca80528557a66f5c9e5224a96283c4`, adds the exact polynomial native scalar decision, global inverse clock bounds, a fixed ordinary inverse core, and the one-sided joint overshoot identity. The coordinator reconstructed each written proof. Four independent normal/optimized finite replays matched the frozen reports. Two fresh Lean modules and four separate imported roots passed, bringing the local total to thirteen modules and thirty-four selected roots. Default clean-tree validation passed.
+
+Receipt clock: 2026-11-30T17:03:42.155015+00:00. The target remains 19:11:05 UTC. Universal witness supply and the edit upper bound remain open. The new physical winner transition is being pursued further; later algorithmic improvements are not counted as part of this snapshot.

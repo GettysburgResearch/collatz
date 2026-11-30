@@ -1,0 +1,70 @@
+{
+  "scientific_commit": "34c5fe6882e8957292a82768b2cb53ee29663b68",
+  "utc": "2026-11-30T16:51:28.332115+00:00",
+  "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "modules": [
+    {
+      "source": "research/edit-cover-20261130/explorer_b/NativeScalarCrossing.lean",
+      "sha256": "bfb684de330135ffdfe76a74801528fe834fa271462cfad8714c9a0831f3c362",
+      "fresh_directory": true,
+      "roots": [
+        "two_native_bits_remain",
+        "floor_candidate"
+      ],
+      "build": {
+        "command": [
+          "/workspace/scratch/cfb91a180be7/tooling/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-o",
+          "NativeScalarCrossing.olean",
+          "NativeScalarCrossing.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'CollatzEditCover.NativeScalarCrossing.two_native_bits_remain' depends on axioms: [propext, Quot.sound]\n'CollatzEditCover.NativeScalarCrossing.floor_candidate' depends on axioms: [propext, Quot.sound]\n",
+        "stderr": ""
+      },
+      "separate_import": {
+        "command": [
+          "/workspace/scratch/cfb91a180be7/tooling/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "CollatzEditCover.NativeScalarCrossing.two_native_bits_remain {A E translated outer G : Nat}\n  (identity : 2 ^ E * translated = 2 ^ A * outer + G) (positive : 0 < G) (crossing : 3 * G < 2 ^ A) : E + 2 \u2264 A\n'CollatzEditCover.NativeScalarCrossing.two_native_bits_remain' depends on axioms: [propext, Quot.sound]\nCollatzEditCover.NativeScalarCrossing.floor_candidate {translated outer scale gap : Nat}\n  (identity : translated = outer * scale + gap) (positive : 0 < gap) (small : 3 * gap < scale) :\n  translated / scale = outer \u2227 outer * scale < translated\n'CollatzEditCover.NativeScalarCrossing.floor_candidate' depends on axioms: [propext, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    {
+      "source": "research/edit-cover-20261130/explorer_c/WinnerClock.lean",
+      "sha256": "c632a0349dee60c45d3c35001fbee8933cc4e103ad3358fdb36ccdb1c96aed01",
+      "fresh_directory": true,
+      "roots": [
+        "telescope",
+        "total_bound"
+      ],
+      "build": {
+        "command": [
+          "/workspace/scratch/cfb91a180be7/tooling/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-o",
+          "WinnerClock.olean",
+          "WinnerClock.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "separate_import": {
+        "command": [
+          "/workspace/scratch/cfb91a180be7/tooling/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "WinnerClock.telescope {s u : WinnerClock.State} {es : List WinnerClock.Letter} {total : Int}\n  (h : WinnerClock.Run s es total u) :\n  total + Int.ofNat (WinnerClock.reserve u) \u2264 3 * Int.ofNat es.length + Int.ofNat (WinnerClock.reserve s)\n'WinnerClock.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]\nWinnerClock.total_bound {u : WinnerClock.State} {es : List WinnerClock.Letter} {total : Int}\n  (h : WinnerClock.Run 0 es total u) : total \u2264 3 * Int.ofNat es.length + 3\n'WinnerClock.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "scope": "Four selected finite roots; cumulative thirteen modules and thirty-four selected imported roots. Written trajectory and optimizer proofs are not fully formalized."
+}
