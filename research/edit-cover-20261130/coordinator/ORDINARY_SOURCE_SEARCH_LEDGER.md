@@ -59,3 +59,49 @@ An attempted connection is through the edit series `F_q(x)=sum_N q^D_x(N)`. The 
 The two-date theorem is useful because it states the needed positive statement without a moving-source limit: for each sufficiently large `x`, construct two actual terminating comparison words of budget `C log x`, at the explicit final date and at the maximum through that date. Their lengths are `O_C(log² x)`. A successful construction would be finite and would force actual native descent by induction on `x`.
 
 The exact algorithms make these queries decidable and return physical witnesses when the answer is affirmative. They do not show that every answer is affirmative. The ongoing work is directed at this construction, source-aware arithmetic invariants, and the original more permissive orbitwise asymptotic cover, with freedom to change approach if a stronger mechanism emerges.
+
+## One balanced block followed by a fast block cannot match a nonstandard cycle
+
+One attempted route used a balanced inverse block from 1 to supply ternary freedom, then a run of exponent-one odd inverses to recover the native grade density. This specific arrangement has a decisive loss. From any fixed positive terminal `c`, a balanced block with `B` odds and `2B` raw clocks has actual outer source `z<=c(4/3)^B`. An additional run of `k` exponent-one inverses is integral only if `3^k` divides `z+1`, since its outer source is `(2/3)^k(z+1)-1`. Consequently
+
+`k <= B log_3(4/3)+O_c(1)`.
+
+Its combined raw-clock/odd-grade ratio is therefore at least
+
+`(2B+k)/(B+k) >= 1 + (log_2 3)/2 - o(1) = 1.79248... - o(1)`.
+
+In contrast a nonstandard positive cycle has odd minimum at least three. Its exact product identity bounds its own ratio above by `log_2(10/3)=1.73696...`. The gap is linear in a long repeated word, so this arrangement cannot yield the required sublinear edit cover of that word. This excludes one proposed use of the balanced atom; it does not exclude more general interlacing, extra inverse grades, or another constructive method.
+
+## Macroscopic counted-sibling gaps also occur in the standard basin
+
+The possible bounded-width frontier suggested excluding a large gap around the dyadic multiples of an ordinary source. The following standard-basin control shows why that gap alone is insufficient.
+
+For a standard-basin input `n`, let `t,q` be its raw time and odd count at its first visit to 1, and set `J(n)=t-2q`. Equality of this integer label is exactly counted fusion in the standard basin: any difference of the first-hit clocks can be filled by whole two-step, one-odd laps. Pure dyadics have `n/2^J=1`. Reading a nontrivial first-hit path backward from 1, its first departure from the inverse self-loop has exponent at least four, giving normalized source at least `5/4`. Each subsequent odd inverse at an odd state `u>=3` multiplies that normalized source by
+
+`(4/3)(1-1/(2^e u)) >= 10/9 > 1`.
+
+Initial source doublings do not change the normalized value. Thus every distinct counted sibling of `2^j` is at least `(5/4)2^j`, and none is smaller than `2^j`. For `j>=2` the bound is attained by `5*2^(j-2)`. A macroscopic isolation statement can therefore be fully compatible with convergence. The finite corrected-height ceiling in an escaping component is additional structure, but an argument using that ceiling is still needed.
+
+## Keeping the actual weighted analytic operator
+
+For a candidate ordinary atomic weight `mu(n)=lambda^g(n)/H(n)` in an escaping component, the exact identities are
+
+`mu(2n)=mu(n)/2`, and `mu(n)=3 mu((3n+1)/2)/(2 lambda)` for odd `n`.
+
+If its full coefficient sum is finite and `G(z)=sum_(n>=1) mu(n) z^n`, then with a primitive cube root `omega`,
+
+`2 lambda G(z) = lambda G(z^2) + z^(-1/3) sum_(j=0)^2 omega^j G(omega^j z^(2/3))`.
+
+The root-of-unity sum is interpreted by its integer power series, so the expression is single-valued in the disk. This is not the unweighted coefficient operator `a_n -> a_(Tn)`. The latter's Hardy-space fixed-point statement in [Neklyudov, arXiv:2106.11859v9](https://arxiv.org/pdf/2106.11859), and the linear dynamics in [Behani, arXiv:2303.03203](https://arxiv.org/pdf/2303.03203), do not immediately exclude this candidate. Multiplying the coefficients by `n` removes their exact decay along dyadic multiples but also loses square summability. No valid operator or function-space transfer closing this route has been established.
+
+## What a positive smooth rectangle still needs
+
+The parallel continuation gives [ordinary fusion rectangles in every positive real direction](https://github.com/GettysburgResearch/collatz/blob/5ae5e18d3f4056c878953afe1aea5c5820d71eb3/research/astra-closure-20261130/explorer_b/ORDINARY_FUSION_RECTANGLES_IN_EVERY_REAL_DIRECTION.md). Its affine counted-fusion argument also preserves prescribed height and grade offsets when the successful integers lie in one escaping component. On the whole positive semigroup orbit, Furstenberg's theorem supplies the required finite cylinder.
+
+The least height at grade `i` is instead `2^p_i 3^i h_0`, with decreasing `p_i`. This is a selected path through the exponent lattice. Full semigroup density does not establish the same cylinder visit on that path; even the special choice `p_i=-i` becomes the real multiplication-by-`3/2` orbit. A bounded absolute frontier width would be useful if successful cylinders could be forced on these actual labels. The current mixed-residue construction has a dyadic margin, and the frontier has zero margin. That missing transition has not been supplied by the rectangle theorem.
+
+## Reading the parallel cycle and carry continuation
+
+At 15:08 UTC the coordinator fetched PR226 at `5ae5e18d3f4056c878953afe1aea5c5820d71eb3` and shared its new source tree with all three explorers. Its [universal two-arm carry repair](https://github.com/GettysburgResearch/collatz/blob/5ae5e18d3f4056c878953afe1aea5c5820d71eb3/research/astra-closure-20261130/explorer_c/UNIVERSAL_TERMINAL_CARRY_REPAIR.md) reduces its additive split pressure to the actual native grade displacement and logarithmic intercept. The fixed positive native statistics are not bounded by the repair itself.
+
+Its [full determinant distribution](https://github.com/GettysburgResearch/collatz/blob/5ae5e18d3f4056c878953afe1aea5c5820d71eb3/research/astra-closure-20261130/explorer_d/WHOLE_DETERMINANT_GCD_LAW.md) controls the whole reduced-denominator law of fixed-weight rational cycle words, with stretched-exponential absolute error. The mass of one primitive integer cycle is exponentially smaller than that error. Repeating a known word produces repeated periods, and rotating it produces its own phases; neither operation amplifies one possible cycle into many distinct primitive integer cycles. The [sparse actual-period theorem](https://github.com/GettysburgResearch/collatz/blob/5ae5e18d3f4056c878953afe1aea5c5820d71eb3/research/astra-closure-20261130/explorer_d/ORDINARY_LEAST_PERIODS_IN_TRANSLATED_INTERVALS.md) likewise permits an isolated additional period. These are potentially useful interfaces, with their pointwise arithmetic gap retained.
