@@ -1,0 +1,38 @@
+{
+  "width": 13,
+  "allowed_factor_counts": [
+    2,
+    4,
+    7,
+    11,
+    17,
+    25,
+    37,
+    53,
+    77,
+    109,
+    157,
+    220,
+    313
+  ],
+  "extension_steps": 240,
+  "maximum_extensions": 913216745954718122916264986247941255,
+  "maximizing_states": [
+    "0000000000000"
+  ],
+  "comparison_power_of_two": 1329227995784915872903807060280344576,
+  "three_step_ordinary_witnesses": {
+    "4": [
+      1,
+      2
+    ],
+    "5": [
+      1,
+      2
+    ],
+    "14": [
+      2,
+      17
+    ]
+  }
+}

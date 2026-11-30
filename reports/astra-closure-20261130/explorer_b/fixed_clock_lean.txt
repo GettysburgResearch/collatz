@@ -1,0 +1,6 @@
+'FixedClock.step_positive' depends on axioms: [propext, Quot.sound]
+'FixedClock.observed_positive' depends on axioms: [propext, Quot.sound]
+'FixedClock.observed_antitone_one' depends on axioms: [propext, Quot.sound]
+'FixedClock.obstruction' depends on axioms: [propext, Quot.sound]
+'FixedClock.square_height_implies_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedClock.example_167' does not depend on any axioms
