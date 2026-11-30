@@ -1,0 +1,84 @@
+{
+  "schema": "collatz-research-frozen-replay/v1",
+  "checkpoint": 7,
+  "created_utc": "2026-11-30T02:55:00.141634+00:00",
+  "prior_published_head": "5114d248f2016236417183c5ee9ba790fe7dfbae",
+  "scope": "Exact finite square-chirp identities and code checks; not the written analytic limits or a proof of Collatz.",
+  "local_lean_root_count_unchanged": 37,
+  "separate_prior_pr224_roots": 2,
+  "source_files": [
+    {
+      "path": "research/astra-open-range-20261130/coordinator/UNCONDITIONAL_PRIMES_ON_INVERSE_RAYS.md",
+      "sha256": "4a74aa010c2ab8f935f742e2598c7df392e85df8ab8f4cf49453b469d37a1cf8",
+      "bytes": 14416
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/LOCAL_TERNARY_PROGRESSION_LAWS.md",
+      "sha256": "c9392e0dda9b411e2b954d59fb17d0c1f1a148bf4ce8155d2312406dc4bfc7eb",
+      "bytes": 10286
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/SIZE_BIASED_POWER_PROGRESSION.md",
+      "sha256": "738774a462f65b2185d5d1ef259e72f72b8054e876bcdb1bf4033f84d9de2b80",
+      "bytes": 8734
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/SPARSE_QUADRATIC_PROBES.md",
+      "sha256": "75ebcd555a3a3d0fc7f313d547ad4f40efc8a6e16ffa8ebeda4eb589c6a27980",
+      "bytes": 7295
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/ACTUAL_MINIMUM_CLOCKS_ON_SQUARES.md",
+      "sha256": "56c94d259fd10bf424ba9879885079d517d6822af26e2059f2a1699bfe0edab6",
+      "bytes": 9257
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/LINEAR_PRIME_PREDECESSORS.md",
+      "sha256": "225c45f375be352cedddf307784d07a7ac4fc212e95852297a8f5573671234b0",
+      "bytes": 9473
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/POWER_LENGTH_INTERVALS_AND_COMPONENTS.md",
+      "sha256": "4156cff518291c2fe69c3a05c54de546f61e7604c718f14751e90ee9febf6d9f",
+      "bytes": 10385
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/SQUARE_HARMONIC_PARITY_AND_CHIRPS.md",
+      "sha256": "fe34061ae55c909c73ba73c289a1abbc91bdbbf57fdfe552b1ddafee2fab9d53",
+      "bytes": 10036
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/TARGET_UNIFORM_PRIME_PREDECESSORS.md",
+      "sha256": "5ac103ed9d623d434d8f32f798ea185bbacebc5fee9bb59f41df55375ec5c401",
+      "bytes": 13419
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/check_square_chirps.py",
+      "sha256": "0a7b6de2538df471bae79e3676876298011f7e92f9913834233edc126bbe3e11",
+      "bytes": 2939
+    }
+  ],
+  "checks": [
+    {
+      "argv": [
+        "python3",
+        "/workspace/scratch/947654fc2f19/checkpoint7_frozen/research/astra-open-range-20261130/explorer_c/check_square_chirps.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Checked dates 3 through 7 for all odd chirps, all short aliases, and both edited parity codes through depth 8.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "-O",
+        "/workspace/scratch/947654fc2f19/checkpoint7_frozen/research/astra-open-range-20261130/explorer_c/check_square_chirps.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Checked dates 3 through 7 for all odd chirps, all short aliases, and both edited parity codes through depth 8.\n",
+      "stderr": ""
+    }
+  ],
+  "outside_formalization": "Mazur predecessor positivity is externally reported as compiled; not locally rebuilt. All new infinite statements are written proofs.",
+  "success": true
+}

@@ -1,0 +1,16 @@
+{
+  "source_pr": 224,
+  "source_commit": "897d387afab16df2479220f5c77ec4cd2d6c1cd8",
+  "source_path": "/workspace/scratch/947654fc2f19/prior224/research/astra-open-horizon-20261129/explorer_b/OrdinaryEditCap.lean",
+  "sha256": "9106b399b8f740ef79fb66f121cbe827658cf2f29fa4051a76b4b9e6ff1c60d0",
+  "command": [
+    "/workspace/scratch/947654fc2f19/toolchain/lean-4.36.0-linux/bin/lean",
+    "-DwarningAsError=true",
+    "-DautoImplicit=false",
+    "/workspace/scratch/947654fc2f19/prior224/research/astra-open-horizon-20261129/explorer_b/OrdinaryEditCap.lean"
+  ],
+  "exit_code": 0,
+  "stdout": "'CollatzHorizon.OrdinaryEditCap.matchedOddBack' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzHorizon.OrdinaryEditCap.editedBack' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "scope": "Two finite arithmetic cap inequalities only. No full edit-distance theorem is formalized by this run."
+}

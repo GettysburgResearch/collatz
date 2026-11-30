@@ -1,0 +1,286 @@
+{
+  "retrieved_utc": "2026-11-29T22:43:27Z",
+  "note": "35 most recently updated open PRs, retrieved through GitHub connector; source pins, not scientific acceptance.",
+  "pull_requests": [
+    {
+      "number": 224,
+      "title": "Research: nine-hour open Collatz proof pursuit",
+      "branch": "research/astra-open-horizon-20261129",
+      "sha": "897d387afab16df2479220f5c77ec4cd2d6c1cd8",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/224",
+      "updated_at": "2026-11-29T17:55:11Z"
+    },
+    {
+      "number": 223,
+      "title": "Research: second sustained nine-hour Collatz resolution attempt",
+      "branch": "research/astra-resolution-20261129",
+      "sha": "665e998be60f4992765bdfd0094eab3230dbe46e",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/223",
+      "updated_at": "2026-11-28T22:43:19Z"
+    },
+    {
+      "number": 222,
+      "title": "Research: sustained global Collatz proof pursuit",
+      "branch": "research/astra-global-pursuit-20261128",
+      "sha": "df768cc753e902553a54333e65e9188cb275a91a",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/222",
+      "updated_at": "2026-11-28T22:26:47Z"
+    },
+    {
+      "number": 221,
+      "title": "Research: completed nine-hour Collatz proof pursuit",
+      "branch": "research/astra-nine-hour-resolution-20261128",
+      "sha": "eaa4ecb79f44e35d3258530e13f746b5cce1d2f6",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/221",
+      "updated_at": "2026-11-28T21:36:11Z"
+    },
+    {
+      "number": 220,
+      "title": "First passage below the factors of the semiprimes in #217",
+      "branch": "research/semiprime-factor-clocks-20261128",
+      "sha": "330dc8f7f1f7e970ad52b2835bf151cc71e44030",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/220",
+      "updated_at": "2026-11-28T10:20:51Z"
+    },
+    {
+      "number": 219,
+      "title": "Research: independent nine-hour attacks on global Collatz obstructions",
+      "branch": "research/astra-wild-nine-hour-20261128",
+      "sha": "b1f2276c45218b0a05a6c4c0e413fec1e4e4dd46",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/219",
+      "updated_at": "2026-11-28T10:56:10Z"
+    },
+    {
+      "number": 218,
+      "title": "Research: direct attacks on the remaining global Collatz steps",
+      "branch": "research/astra-full-proof-20261128",
+      "sha": "960b4252f9a787ab8d25e9e5894cb007d1b08977",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/218",
+      "updated_at": "2026-11-28T12:04:40Z"
+    },
+    {
+      "number": 217,
+      "title": "Proof pass: median collision threshold and an RH-free semiprime sufficiency theorem",
+      "branch": "research/astra-collision-factor-bridge-20261128",
+      "sha": "3d700eaf6aac6617cab81b59cbeb8f75c5d38aaf",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/217",
+      "updated_at": "2026-11-28T11:52:21Z"
+    },
+    {
+      "number": 216,
+      "title": "Lower bounds for widely separated first meetings at the median Collatz clock",
+      "branch": "research/median-merger-lower-20261128",
+      "sha": "4c0cca18493762e286b1ed81ff5404435400faf6",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/216",
+      "updated_at": "2026-11-28T10:36:33Z"
+    },
+    {
+      "number": 215,
+      "title": "Nine-hour frontier pass: critical ordinary parity, complete returns, and mixed congruence ancestors",
+      "branch": "research/astra-nine-hour-20261128",
+      "sha": "4f33ecc2de6f0ccf605a68c28da5abea0348e47b",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/215",
+      "updated_at": "2026-11-28T05:38:57Z"
+    },
+    {
+      "number": 214,
+      "title": "Research: minimum-time frontier, sharp cycle spectra and formal native clocks",
+      "branch": "research/astra-critical-rigidity-20261128",
+      "sha": "504d29d399efa941a62006d1ea4635385ce6bb5f",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/214",
+      "updated_at": "2026-11-28T08:00:38Z"
+    },
+    {
+      "number": 213,
+      "title": "Research: native extinction, critical clocks and global cycle rigidity",
+      "branch": "research/astra-diagonal-frontier-20261127",
+      "sha": "cbf7843dc5a6412dd26eca9495b1327db9d40f33",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/213",
+      "updated_at": "2026-11-28T06:30:26Z"
+    },
+    {
+      "number": 212,
+      "title": "Collatz: independent clocks, position certificates and inverse-cost spectrum",
+      "branch": "research/astra-infinite-descent-20261127",
+      "sha": "36c64bdf5d3e7f13a0bd949a01c3a9d6371681ed",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/212",
+      "updated_at": "2026-11-28T05:51:00Z"
+    },
+    {
+      "number": 211,
+      "title": "Research: full denominator census, complete merger laws and source variance",
+      "branch": "research/astra-reciprocal-rigidity-20261127",
+      "sha": "4b44cded44af5bb7c3ce67fb16a70c898ad505d5",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/211",
+      "updated_at": "2026-11-27T18:12:18Z"
+    },
+    {
+      "number": 210,
+      "title": "Critical-record rational rigidity and a three-place Subspace Theorem attack",
+      "branch": "research/critical-record-rational-rigidity-20261125",
+      "sha": "592328fecf8ea2cf41736294856d95f890a1ba98",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/210",
+      "updated_at": "2026-11-25T17:15:26Z"
+    },
+    {
+      "number": 209,
+      "title": "Lean: exact 1024-clock descent and simultaneous 116-rank coverage",
+      "branch": "research/astra-ultra-closure-20261125",
+      "sha": "2d0230aa52d85732dbc85b5df20e30108dc1396f",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/209",
+      "updated_at": "2026-11-25T08:03:31Z"
+    },
+    {
+      "number": 208,
+      "title": "Research: OpenAI machinery, actual tower mergers, and clock bounds",
+      "branch": "research/openai-machinery-20261125",
+      "sha": "72635b2a3af2f5b6cbf4eeff7ce1c89b6e6a5f7f",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/208",
+      "updated_at": "2026-11-25T07:57:00Z"
+    },
+    {
+      "number": 207,
+      "title": "Collatz: diffusive aggregate exact rows and near-diagonal cycle discrimination",
+      "branch": "research/diffusive-central-row-closure-20261124",
+      "sha": "b56c4dc2c28a184cf55638bb80c49a9d4662fc81",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/207",
+      "updated_at": "2026-11-24T17:52:18Z"
+    },
+    {
+      "number": 206,
+      "title": "Prove sharp Collatz pair and triple clocks and strengthen fixed-source tests",
+      "branch": "research/lean-clock-packing-20261124",
+      "sha": "6bcf4f0b32d15678ab6775bdcc6e20d83736512d",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/206",
+      "updated_at": "2026-11-27T14:54:14Z"
+    },
+    {
+      "number": 205,
+      "title": "Collatz: sub-square-root ordinary excursion, companion entropy and inverse-law limits",
+      "branch": "research/astra-fixed-target-closure-20261124",
+      "sha": "32d722c5d5597846da5dad842c8ea15742abc176",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/205",
+      "updated_at": "2026-11-24T15:09:45Z"
+    },
+    {
+      "number": 204,
+      "title": "Collatz: fixed-target paired rows at exponent 1/5 and full-denominator screening limits",
+      "branch": "research/astra-joint-closure-20261124",
+      "sha": "5d4698b692ec102b44cf77a59930a2a80b4104fd",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/204",
+      "updated_at": "2026-11-24T14:50:32Z"
+    },
+    {
+      "number": 203,
+      "title": "Mixed-adic basin density and phase-marked critical blocks from a fixed-target inverse depth bank",
+      "branch": "research/mixed-adic-basin-density-20261124",
+      "sha": "3f2c89f12b057b8bb8655bd6fc794c772aa8b65d",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/203",
+      "updated_at": "2026-11-24T15:10:41Z"
+    },
+    {
+      "number": 202,
+      "title": "Long synchronized basin blocks from near-linear fixed-clock modular routing",
+      "branch": "research/synchronized-long-basin-blocks-20261124",
+      "sha": "3b10b24d12d4b349cb20f4cbc83086c8a09f807e",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/202",
+      "updated_at": "2026-11-24T15:10:39Z"
+    },
+    {
+      "number": 201,
+      "title": "Collatz: fixed sources, denominator packing and critical paired paths",
+      "branch": "gpt62/killed-green-head-closure-20261124",
+      "sha": "dac732467c6ed5307d1b78eaa8534653aeeb7a4c",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/201",
+      "updated_at": "2026-11-27T13:04:44Z"
+    },
+    {
+      "number": 200,
+      "title": "Collatz: joint gate moments, ordinary currents, and exact proof boundaries",
+      "branch": "research/gpt62-regularity-rigidity-20261124",
+      "sha": "eb91086951b66923787f696801f0c3ca52a0077d",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/200",
+      "updated_at": "2026-11-27T04:36:54Z"
+    },
+    {
+      "number": 199,
+      "title": "Optimal sparse critical ancestor sections and a joint first-passage closure criterion",
+      "branch": "research/optimal-critical-ancestors-20261124",
+      "sha": "d868f8e8405c08b8c501236853bea495ca593824",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/199",
+      "updated_at": "2026-11-24T07:10:44Z"
+    },
+    {
+      "number": 198,
+      "title": "Collatz: minimum-arc bounds, merger costs, and ten-module Lean audit",
+      "branch": "research/astra-frontier-audit-20261124",
+      "sha": "c76acf99ba3fb05e7cc07ca7db7e467954c2d950",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/198",
+      "updated_at": "2026-11-24T04:33:32Z"
+    },
+    {
+      "number": 197,
+      "title": "Collatz: ordinary wall exclusions, all-source clocks, and fixed-source bridge tests",
+      "branch": "research/ayh-resource-reset-20261124",
+      "sha": "1f0f496fbea37792439feada6106eaaff596bcd1",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/197",
+      "updated_at": "2026-11-26T21:42:55Z"
+    },
+    {
+      "number": 196,
+      "title": "Collatz: orbit separation, cycle denominators, ordinary mergers, and Lean audit",
+      "branch": "research/astra-orbit-cycle-audit-20261124",
+      "sha": "27d03cfe902660e06604eb55bb28ca3d2754ff48",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/196",
+      "updated_at": "2026-11-24T04:32:50Z"
+    },
+    {
+      "number": 195,
+      "title": "Collatz: actual witness minima and original-law clock limits",
+      "branch": "research/astra-global-closure-20261124",
+      "sha": "3fa7ef4a0011b35447a70f587b400878d5ea8ebe",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/195",
+      "updated_at": "2026-11-27T01:49:29Z"
+    },
+    {
+      "number": 194,
+      "title": "Collatz: bounded carry births, binary substitution rigidity, and verified finite kernels",
+      "branch": "research/astra-independent-audit-20261124",
+      "sha": "b1bf1f151a2da8936f80d229f132d0b7539ba42c",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/194",
+      "updated_at": "2026-11-24T04:16:49Z"
+    },
+    {
+      "number": 193,
+      "title": "Collatz: exact rank midpoint order and ordinary ancestor geometry",
+      "branch": "research/astra-universal-descent-20261124",
+      "sha": "100ba857239a180840930765047d65ede92abeec",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/193",
+      "updated_at": "2026-11-27T14:31:13Z"
+    },
+    {
+      "number": 192,
+      "title": "Collatz: complete denominators, marked ordinary traces and original-source descent",
+      "branch": "research/astra-central-closure-20261124",
+      "sha": "ae48a04cca29abe5fc8273bcda45e7eee0874896",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/192",
+      "updated_at": "2026-11-27T04:21:49Z"
+    },
+    {
+      "number": 191,
+      "title": "Collatz: two-sided full-denominator packing, noncoprime norm, and smaller scalar shadow",
+      "branch": "research/two-sided-cycle-packing-and-noncoprime-norm-20261124",
+      "sha": "37b3916633cd32a0c173b20bb18ec3a7ec290a63",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/191",
+      "updated_at": "2026-11-24T03:33:36Z"
+    },
+    {
+      "number": 190,
+      "title": "Collatz: p-adic Mahler rigidity for binary uniform and primitive substitution scripts",
+      "branch": "research/gpt62-mahler-physical-scripts-20261124",
+      "sha": "ba58227c5a047ff3859a148a5fdaac4fd1451e4c",
+      "url": "https://github.com/GettysburgResearch/collatz/pull/190",
+      "updated_at": "2026-11-24T03:32:38Z"
+    }
+  ]
+}

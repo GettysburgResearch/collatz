@@ -1,0 +1,36 @@
+{
+  "scope": "Two finite exact certificates; the asymptotic deductions remain written proofs. No new Lean roots.",
+  "finished_utc": "2026-11-30T06:02:16.984009+00:00",
+  "checks": [
+    {
+      "path": "research/astra-open-range-20261130/coordinator/check_rational_mixed_sign_floor.py",
+      "sha256": "08cea7b390039aa3aa398ebde7119346575e2dd5c4f023014bd7ea0846f3e865",
+      "bytes": 3629,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-X",
+        "utf8",
+        "-B",
+        "/workspace/scratch/947654fc2f19/checkpoint12_replays/check_rational_mixed_sign_floor.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"arms\": [\n    {\n      \"cycle_grade\": 17,\n      \"cycle_minimum_numerator\": 548440271,\n      \"maximum_prefix_deficit\": 0,\n      \"multiplier\": 1,\n      \"period\": 27,\n      \"preperiod\": 0\n    },\n    {\n      \"cycle_grade\": 17,\n      \"cycle_minimum_numerator\": 323347459,\n      \"maximum_prefix_deficit\": 47561,\n      \"multiplier\": -1,\n      \"period\": 27,\n      \"preperiod\": 13397\n    },\n    {\n      \"cycle_grade\": 17,\n      \"cycle_minimum_numerator\": 323347459,\n      \"maximum_prefix_deficit\": 47588,\n      \"multiplier\": -3,\n      \"period\": 27,\n      \"preperiod\": 13370\n    },\n    {\n      \"cycle_grade\": 34,\n      \"cycle_minimum_numerator\": 136290115,\n      \"maximum_prefix_deficit\": 1208,\n      \"multiplier\": -5,\n      \"period\": 54,\n      \"preperiod\": 251\n    },\n    {\n      \"cycle_grade\": 34,\n      \"cycle_minimum_numerator\": 105092803,\n      \"maximum_prefix_deficit\": 95767,\n      \"multiplier\": -7,\n      \"period\": 54,\n      \"preperiod\": 25756\n    },\n    {\n      \"cycle_grade\": 17,\n      \"cycle_minimum_numerator\": 323347459,\n      \"maximum_prefix_deficit\": 47615,\n      \"multiplier\": -9,\n      \"period\": 27,\n      \"preperiod\": 13370\n    },\n    {\n      \"cycle_grade\": 85,\n      \"cycle_minimum_numerator\": 49448387,\n      \"maximum_prefix_deficit\": 52317,\n      \"multiplier\": -11,\n      \"period\": 135,\n      \"preperiod\": 15015\n    },\n    {\n      \"cycle_grade\": 34,\n      \"cycle_minimum_numerator\": 135699139,\n      \"maximum_prefix_deficit\": 3061,\n      \"multiplier\": -13,\n      \"period\": 54,\n      \"preperiod\": 907\n    },\n    {\n      \"cycle_grade\": 34,\n      \"cycle_minimum_numerator\": 136290115,\n      \"maximum_prefix_deficit\": 1235,\n      \"multiplier\": -15,\n      \"period\": 54,\n      \"preperiod\": 278\n    },\n    {\n      \"cycle_grade\": 34,\n      \"cycle_minimum_numerator\": 131951107,\n      \"maximum_prefix_deficit\": 5982,\n      \"multiplier\": -17,\n      \"period\": 54,\n      \"preperiod\": 1530\n    },\n    {\n      \"cycle_grade\": 17,\n      \"cycle_minimum_numerator\": 352506659,\n      \"maximum_prefix_deficit\": 7542,\n      \"multiplier\": -19,\n      \"period\": 27,\n      \"preperiod\": 2460\n    },\n    {\n      \"cycle_grade\": 34,\n      \"cycle_minimum_numerator\": 105092803,\n      \"maximum_prefix_deficit\": 95794,\n      \"multiplier\": -21,\n      \"period\": 54,\n      \"preperiod\": 25783\n    },\n    {\n      \"cycle_grade\": 68,\n      \"cycle_minimum_numerator\": 74745283,\n      \"maximum_prefix_deficit\": 3235,\n      \"multiplier\": -23,\n      \"period\": 108,\n      \"preperiod\": 1030\n    },\n    {\n      \"cycle_grade\": 85,\n      \"cycle_minimum_numerator\": 33502915,\n      \"maximum_prefix_deficit\": 895,\n      \"multiplier\": -25,\n      \"period\": 135,\n      \"preperiod\": 232\n    },\n    {\n      \"cycle_grade\": 17,\n      \"cycle_minimum_numerator\": 323347459,\n      \"maximum_prefix_deficit\": 47642,\n      \"multiplier\": -27,\n      \"period\": 27,\n      \"preperiod\": 13424\n    },\n    {\n      \"cycle_grade\": 34,\n      \"cycle_minimum_numerator\": 128680771,\n      \"maximum_prefix_deficit\": 18239,\n      \"multiplier\": -29,\n      \"period\": 54,\n      \"preperiod\": 4963\n    },\n    {\n      \"cycle_grade\": 68,\n      \"cycle_minimum_numerator\": 74745283,\n      \"maximum_prefix_deficit\": 8392,\n      \"multiplier\": -31,\n      \"period\": 108,\n      \"preperiod\": 2569\n    }\n  ],\n  \"base\": [\n    548440271,\n    5077565\n  ],\n  \"grade_ratio\": [\n    17,\n    27\n  ],\n  \"scope\": \"Seventeen exact rational orbits and a uniform prefix certificate.\",\n  \"success\": true,\n  \"transcript_sha256\": \"ac4505abacf7789aafbbecdaa9c90b691b31c0b3fd5d32c6ee2816f67e85c385\",\n  \"uniform_prefix_deficit\": 95794\n}\n",
+      "stderr": ""
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/check_power_arm_tangencies.py",
+      "sha256": "70e86a7f8185a57d58779faadb3a16c8324ec870a1d3fe33336b66fd067b3365",
+      "bytes": 5164,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-X",
+        "utf8",
+        "-B",
+        "/workspace/scratch/947654fc2f19/checkpoint12_replays/check_power_arm_tangencies.py"
+      ],
+      "exit_code": 0,
+      "stdout": "aligned lifts=14880; collision ceilings=150; tangent endpoints=5456; simultaneous prefixes=4; certified lifts=20\n",
+      "stderr": ""
+    }
+  ]
+}

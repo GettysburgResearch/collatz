@@ -1,0 +1,96 @@
+{
+  "checkpoint": 3,
+  "completed_at_utc": "2026-11-29 23:59:34 UTC",
+  "scope": "Finite arithmetic and raw-flow interfaces only; analytic theorems remain written proofs.",
+  "lean": {
+    "version": "4.36.0",
+    "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "options": [
+      "warningAsError=true",
+      "autoImplicit=false"
+    ],
+    "new_roots": 9,
+    "cumulative_new_roots": 23,
+    "prior_PR224_roots_recompiled_separately": 2
+  },
+  "frozen_files": [
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/ORDINARY_TERNARY_GREEN_DIAGONAL.md",
+      "sha256": "6953d4e5732c648e684e0c21bb86341350960ccb08e03bf1916d451fdbbf7a03"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/RESONANT_FIRST_CROSSING.md",
+      "sha256": "3b8570f2e109ef4a3a8e94f1b6ac73a1d03f466bfe146d3fc0156b7646cffab0"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/ResonantCrossing.lean",
+      "sha256": "aafa165e91b1546fbf4f6a02958dce9e5e4764b21e345c5d9842e4224720335b"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/EXTREMAL_ORDINARY_SITES_AT_CONSECUTIVE_DATES.md",
+      "sha256": "19a2156934bcac7debcf5e407db09a25afc0f5bc46990c579ac57e5c8b32d410"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/ExtremalDates.lean",
+      "sha256": "032172ee4fc8a01160b07d4274aaae69fa98a4145c57f6c627f932ef6bbb84ba"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/INCOMING_EXTREMAL_HEIGHT_AND_CALIBRATED_SPINE.md",
+      "sha256": "574098124f047079074dd9edadc21a6c467859d16ed8a0cdda3e93114f17920f"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/check_extremal_switch.py",
+      "sha256": "1f6f732595fed1a6b6d876e1bde99150367dd401f79d35b68b136e72b0150f81"
+    },
+    {
+      "path": "research/astra-open-range-20261130/coordinator/EXTERNAL_MINIMUM_VALUE_MOMENT.md",
+      "sha256": "32f28ac24d1bcff639796f257f55c92e1df4d9faf487eed0ab67bf79d6102ad5"
+    },
+    {
+      "path": "research/astra-open-range-20261130/coordinator/HARDY_FIXED_CURRENT_OBSTRUCTION.md",
+      "sha256": "f2c241ee4c1decf791ca7a10f9678ca4f9cf28ec5f7dce99ca6edc8d92003db9"
+    },
+    {
+      "path": "research/astra-open-range-20261130/coordinator/check_hardy_currents.py",
+      "sha256": "95465b5cadc1293f94a76d78a96006883413c66c37d66142e280419565c0b034"
+    },
+    {
+      "path": "reports/astra-open-range-20261130/CHECKPOINT_02_INTEGRITY.json",
+      "sha256": "0abd448f479e417d2c16ac8c10663f566f83241d07fa0c0ac0afebcae1822581"
+    }
+  ],
+  "results": [
+    {
+      "name": "lean_crossing",
+      "exit_code": 0,
+      "output": "'ResonantCrossing.step_even' depends on axioms: [propext, Quot.sound]\n'ResonantCrossing.step_odd' depends on axioms: [propext, Quot.sound]\n'ResonantCrossing.offset_identities' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ResonantCrossing.retained_sign' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ResonantCrossing.first_equal_slope' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "name": "lean_extremal",
+      "exit_code": 0,
+      "output": "'ExtremalDates.short_unit_inverse' depends on axioms: [propext, Quot.sound]\n'ExtremalDates.native_numerator' depends on axioms: [propext, Quot.sound]\n'ExtremalDates.switch_digit' depends on axioms: [propext, Quot.sound]\n'ExtremalDates.switch_partner_gap' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "name": "switch_normal",
+      "exit_code": 0,
+      "output": "target 19, four-step source 59, three-step source 709\ntarget 505, four-step source 1595, three-step source 19141\ntarget 5851, four-step source 18491, three-step source 221893\ntarget 30637, four-step source 96827, three-step source 1161925\n"
+    },
+    {
+      "name": "switch_optimized",
+      "exit_code": 0,
+      "output": "target 19, four-step source 59, three-step source 709\ntarget 505, four-step source 1595, three-step source 19141\ntarget 5851, four-step source 18491, three-step source 221893\ntarget 30637, four-step source 96827, three-step source 1161925\n"
+    },
+    {
+      "name": "hardy_normal",
+      "exit_code": 0,
+      "output": "{\n  \"current_cases\": 14,\n  \"disjoint_current_roots\": [\n    5,\n    1813,\n    77365,\n    825229,\n    8802445,\n    375570997,\n    4006090637,\n    341853067717\n  ],\n  \"records\": [\n    {\n      \"depth\": 1,\n      \"nonzero_raw_vertices\": 6,\n      \"odd_vertices\": 3,\n      \"residual_square_norm\": \"2\",\n      \"root\": 1,\n      \"square_norm\": \"6\"\n    },\n    {\n      \"depth\": 2,\n      \"nonzero_raw_vertices\": 21,\n      \"odd_vertices\": 7,\n      \"residual_square_norm\": \"1\",\n      \"root\": 1,\n      \"square_norm\": \"15\"\n    },\n    {\n      \"depth\": 3,\n      \"nonzero_raw_vertices\": 55,\n      \"odd_vertices\": 15,\n      \"residual_square_norm\": \"1/2\",\n      \"root\": 1,\n      \"square_norm\": \"41/2\"\n    },\n    {\n      \"depth\": 5,\n      \"nonzero_raw_vertices\": 237,\n      \"odd_vertices\": 63,\n      \"residual_square_norm\": \"1/8\",\n      \"root\": 1,\n      \"square_norm\": \"3021/128\"\n    },\n    {\n      \"depth\": 8,\n      \"nonzero_raw_vertices\": 2001,\n      \"odd_vertices\": 511,\n      \"residual_square_norm\": \"1/64\",\n      \"root\": 1,\n      \"square_norm\": \"201357/8192\"\n    },\n    {\n      \"depth\": 12,\n      \"nonzero_raw_vertices\": 32099,\n      \"odd_vertices\": 8191,\n      \"residual_square_norm\": \"1/1024\",\n      \"root\": 1,\n      \"square_norm\": \"51811987/2097152\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 997,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 5,\n      \"square_norm\": \"46511/2048\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 989,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 1813,\n      \"square_norm\": \"47041/2048\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 993,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 77365,\n      \"square_norm\": \"12225/512\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 985,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 825229,\n      \"square_norm\": \"49949/2048\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 1007,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 8802445,\n      \"square_norm\": \"9913/512\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 1003,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 375570997,\n      \"square_norm\": \"10421/512\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 989,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 4006090637,\n      \"square_norm\": \"12079/512\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 1007,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 341853067717,\n      \"square_norm\": \"39421/2048\"\n    }\n  ],\n  \"scope\": \"exact finite raw-flow interfaces; infinite proof remains written\",\n  \"sha256\": \"0bae036cb03be6b91f73540d199e8cfb09d0eac7240a849427662b4ec1f03884\",\n  \"status\": \"passed\",\n  \"two_child_cases\": 3334\n}\n"
+    },
+    {
+      "name": "hardy_optimized",
+      "exit_code": 0,
+      "output": "{\n  \"current_cases\": 14,\n  \"disjoint_current_roots\": [\n    5,\n    1813,\n    77365,\n    825229,\n    8802445,\n    375570997,\n    4006090637,\n    341853067717\n  ],\n  \"records\": [\n    {\n      \"depth\": 1,\n      \"nonzero_raw_vertices\": 6,\n      \"odd_vertices\": 3,\n      \"residual_square_norm\": \"2\",\n      \"root\": 1,\n      \"square_norm\": \"6\"\n    },\n    {\n      \"depth\": 2,\n      \"nonzero_raw_vertices\": 21,\n      \"odd_vertices\": 7,\n      \"residual_square_norm\": \"1\",\n      \"root\": 1,\n      \"square_norm\": \"15\"\n    },\n    {\n      \"depth\": 3,\n      \"nonzero_raw_vertices\": 55,\n      \"odd_vertices\": 15,\n      \"residual_square_norm\": \"1/2\",\n      \"root\": 1,\n      \"square_norm\": \"41/2\"\n    },\n    {\n      \"depth\": 5,\n      \"nonzero_raw_vertices\": 237,\n      \"odd_vertices\": 63,\n      \"residual_square_norm\": \"1/8\",\n      \"root\": 1,\n      \"square_norm\": \"3021/128\"\n    },\n    {\n      \"depth\": 8,\n      \"nonzero_raw_vertices\": 2001,\n      \"odd_vertices\": 511,\n      \"residual_square_norm\": \"1/64\",\n      \"root\": 1,\n      \"square_norm\": \"201357/8192\"\n    },\n    {\n      \"depth\": 12,\n      \"nonzero_raw_vertices\": 32099,\n      \"odd_vertices\": 8191,\n      \"residual_square_norm\": \"1/1024\",\n      \"root\": 1,\n      \"square_norm\": \"51811987/2097152\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 997,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 5,\n      \"square_norm\": \"46511/2048\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 989,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 1813,\n      \"square_norm\": \"47041/2048\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 993,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 77365,\n      \"square_norm\": \"12225/512\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 985,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 825229,\n      \"square_norm\": \"49949/2048\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 1007,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 8802445,\n      \"square_norm\": \"9913/512\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 1003,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 375570997,\n      \"square_norm\": \"10421/512\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 989,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 4006090637,\n      \"square_norm\": \"12079/512\"\n    },\n    {\n      \"depth\": 7,\n      \"nonzero_raw_vertices\": 1007,\n      \"odd_vertices\": 255,\n      \"residual_square_norm\": \"1/32\",\n      \"root\": 341853067717,\n      \"square_norm\": \"39421/2048\"\n    }\n  ],\n  \"scope\": \"exact finite raw-flow interfaces; infinite proof remains written\",\n  \"sha256\": \"0bae036cb03be6b91f73540d199e8cfb09d0eac7240a849427662b4ec1f03884\",\n  \"status\": \"passed\",\n  \"two_child_cases\": 3334\n}\n"
+    }
+  ],
+  "optimization_outputs_identical": true,
+  "independent_review": "Coordinator reconstructed the A/B/C written arguments; explorer C independently reconstructed the coordinator's Hardy-current obstruction."
+}

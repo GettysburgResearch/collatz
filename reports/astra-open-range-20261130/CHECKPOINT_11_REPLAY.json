@@ -1,0 +1,72 @@
+{
+  "started_utc": "2026-11-30 04:46:02 UTC",
+  "files": {
+    "SquareCompatibility.lean": {
+      "sha256": "d53d63b45499632c984a8c61e108472cfffc1e563a905de97c144a1a6ac9953b",
+      "bytes": 5561,
+      "path": "research/astra-open-range-20261130/explorer_b/SquareCompatibility.lean",
+      "git_blob": "0a1cf23d9c16baddef61841e42205fe02cf633fd"
+    },
+    "FullSquareCriterion.lean": {
+      "sha256": "95370e72f09afc2a15e8701e6583b687ec541653687e086004f8d0cf32c7dd02",
+      "bytes": 12453,
+      "path": "research/astra-open-range-20261130/explorer_b/FullSquareCriterion.lean",
+      "git_blob": "ecb48c517efada53f0f6f33dec59b3379485d010"
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/947654fc2f19/toolchain/lean-4.36.0-linux/bin/lean",
+        "-o",
+        "/workspace/scratch/947654fc2f19/full_square_checked/SquareCompatibility.olean",
+        "/workspace/scratch/947654fc2f19/full_square_checked/SquareCompatibility.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SquareCompatibility.four_segments' does not depend on any axioms\n'SquareCompatibility.square_pair_meets' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SquareCompatibility.square_to_guarded_tripling' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/947654fc2f19/toolchain/lean-4.36.0-linux/bin/lean",
+        "/workspace/scratch/947654fc2f19/full_square_checked/FullSquareCriterion.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'FullSquareCriterion.square_implies_tripling' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FullSquareCriterion.tripling_implies_constant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FullSquareCriterion.positive_collatz_iff_square_compatibility' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "finished_utc": "2026-11-30 04:46:08 UTC",
+  "scope": "Complete universal conditional square criterion, plus finite rational charge verifier. No proof of the open square premise.",
+  "selected_new_lean_roots": 3,
+  "selected_cumulative_local_roots": 43,
+  "separate_pr224_roots": 2,
+  "rational_charge": {
+    "files": {
+      "RATIONAL_SQUARE_CHARGES.md": {
+        "path": "research/astra-open-range-20261130/explorer_c/RATIONAL_SQUARE_CHARGES.md",
+        "sha256": "42f2346ac6d61d0397673fe9b0bf874ad6ce838bfb5dd8a694f2ac51a925b730",
+        "bytes": 5668,
+        "git_blob": "52b0415af4a2fb259c39820e1791ff6f69ed1146"
+      },
+      "check_rational_square_charges.py": {
+        "path": "research/astra-open-range-20261130/explorer_c/check_rational_square_charges.py",
+        "sha256": "c5858f33fa4821b764143f5b2c244e95b4990ae9adc95a35e91b67b28565babd",
+        "bytes": 7480,
+        "git_blob": "b5485730b18107c806749aedab4402b482b5e4a3"
+      }
+    },
+    "checked_utc": "2026-11-30 04:48:44 UTC",
+    "command": {
+      "exit_code": 0,
+      "stdout": "162 rational words checked, all 243 square-unit residues cover weights 10 and 14\n",
+      "stderr": ""
+    }
+  },
+  "independent_written_reviews": [
+    "coordinator",
+    "explorer_a",
+    "explorer_c"
+  ]
+}

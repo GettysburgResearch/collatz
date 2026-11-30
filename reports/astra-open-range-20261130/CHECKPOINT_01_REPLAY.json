@@ -1,0 +1,150 @@
+{
+  "verification_scope": "Compiled selected finite kernels from the exact staged snapshots; full written theorems are not formally verified. Finite controls replayed with normal and optimized Python and compared byte for byte.",
+  "compiler_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "records": [
+    {
+      "path": "reports/astra-open-range-20261130/INITIAL_SOURCE_HEADS.json",
+      "sha256": "dc17c54b94f13110e99b3537d9d7f2036a47b3b30ff97b8bb006d6406327c05b",
+      "git_blob": "6c22243c7f812ae9ee6bcf03d6ff60e25c224127"
+    },
+    {
+      "path": "reports/astra-open-range-20261130/PR224_EDIT_KERNEL_REPLAY.json",
+      "sha256": "8de0d5e0bf20a7abd652c6234089e33f2716358fcf5ab67703f44137c94f3a08",
+      "git_blob": "24267452f59e042358951002f3e2b4dabebaba31"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/SUPERLOG_CYCLE_TREE_SEPARATION.md",
+      "sha256": "6db18146098b76b35ffc914535c5d70826dc2a0d03292d6614e8b1d0e0100aff",
+      "git_blob": "d23155cddd195c35916d286df67676e5c5014aad"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_a/SparseEditBlocks.lean",
+      "sha256": "5f3e738a5f1536e16eda4f9043ceeded277554af66495644f05f35c3a0abf0a8",
+      "git_blob": "4fa94ed759603bea1dc62f95a97d2da6ef24f15d",
+      "lean": {
+        "command": [
+          "/workspace/scratch/947654fc2f19/toolchain/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-DautoImplicit=false",
+          "/workspace/scratch/947654fc2f19/checkpoint1_frozen/research/astra-open-range-20261130/explorer_a/SparseEditBlocks.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'CollatzOpenRange.SparseEditBlocks.differenceColumn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzOpenRange.SparseEditBlocks.matchedCorrection' depends on axioms: [propext, Quot.sound]\n'CollatzOpenRange.SparseEditBlocks.sparseIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/AFFINE_JOINT_NORMALITY.md",
+      "sha256": "518a800259970176469e17cd8563e5d0380b4d11df50c7ced2d923cac32106a0",
+      "git_blob": "59a82948d5111b7a3ac6f7d439a26ceb1de07cc5"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/JointParity.lean",
+      "sha256": "f60d2ff934172692a11dbb44c5d9d1d6a236c61b99232bd3d838688e04690641",
+      "git_blob": "2c006d0c09d8810cdeb416189e90ff4b654001df",
+      "lean": {
+        "command": [
+          "/workspace/scratch/947654fc2f19/toolchain/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-DautoImplicit=false",
+          "/workspace/scratch/947654fc2f19/checkpoint1_frozen/research/astra-open-range-20261130/explorer_b/JointParity.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'JointParity.step_lift' depends on axioms: [propext, Quot.sound]\n'JointParity.prefix_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JointParity.affine_pair_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JointParity.square_clock_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JointParity.quadratic_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'JointParity.odd_quadratic_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/POLYNOMIAL_DIAGONAL.md",
+      "sha256": "358dc35d3e6e9f8dd31b2f810f3e9e813b8ec2817c7c57451d2dadaec8b30254",
+      "git_blob": "dc2ff0b7d485ce1a23662ffbe6a9a94872edf58a"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_b/check_joint_parity.py",
+      "sha256": "9773e59c86f3d646adbd91f8a3e2341445ec831a39b9c66a2e4f1775f8029735",
+      "git_blob": "03912b212be326507149b45b76ae023d189cd0fa",
+      "finite_checks": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "/workspace/scratch/947654fc2f19/checkpoint1_frozen/research/astra-open-range-20261130/explorer_b/check_joint_parity.py"
+          ],
+          "exit_code": 0,
+          "stdout": "cells=8032 ordinary_or_signed_lifts=59968 exact_character_histograms=507936 digest=21b76e127da5fc67b3678a33e4d7afd02b9bdefbd1fd55a446325134299a9156\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python3",
+            "-O",
+            "-B",
+            "/workspace/scratch/947654fc2f19/checkpoint1_frozen/research/astra-open-range-20261130/explorer_b/check_joint_parity.py"
+          ],
+          "exit_code": 0,
+          "stdout": "cells=8032 ordinary_or_signed_lifts=59968 exact_character_histograms=507936 digest=21b76e127da5fc67b3678a33e4d7afd02b9bdefbd1fd55a446325134299a9156\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/ALGEBRAIC_HEIGHT_AND_SMOOTH_PARTS.md",
+      "sha256": "fd94bca0c3485b21e6f5ca043d01392e0ceaf12be602553693cb62f17fc371d6",
+      "git_blob": "19b039c74725dd561533b4d3d1adbb566af31688"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/REAL_DEFECT_ATOMS_ON_ONE_ESCAPE.md",
+      "sha256": "a9a2a1f597d8f5dfc7ea88c9d25a1e9fc40f44940899604fdf0ee1ddf55731ab",
+      "git_blob": "695ca327676a79c1bfc414a5cd614b6ec1744337"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/TRANSLATED_COSETS_AND_SIGNED_CYCLES.md",
+      "sha256": "7028d54d61ccedca89e51343dfbaaf115b62ebfa734959187fef674c0b6c8a11",
+      "git_blob": "9e1fe0804c5c478aac4f308bf71676fad1e08ea7"
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/TranslatedCoset.lean",
+      "sha256": "9f0506bec650bba5b2ef4256eca2a192c0304a48e7004b84dde1785a161dd274",
+      "git_blob": "23a7c7453d6f17ea01097a68179b6da20c60eba7",
+      "lean": {
+        "command": [
+          "/workspace/scratch/947654fc2f19/toolchain/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-DautoImplicit=false",
+          "/workspace/scratch/947654fc2f19/checkpoint1_frozen/research/astra-open-range-20261130/explorer_c/TranslatedCoset.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'TranslatedCoset.translated_word' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TranslatedCoset.separated_terms' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TranslatedCoset.resonant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TranslatedCoset.cancel_distinguished_forces_rise' depends on axioms: [propext, Classical.choice, Quot.sound]\n'TranslatedCoset.unit_interval_edge' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "stderr": ""
+      }
+    },
+    {
+      "path": "research/astra-open-range-20261130/explorer_c/check_translated_cosets.py",
+      "sha256": "9f2b92fa2d69457f2f72b609e0db131024a8a622e8309469114240ca32cb443c",
+      "git_blob": "8d87a5c90b3a587589db3fae7a6ef7d0314980bb",
+      "finite_checks": [
+        {
+          "command": [
+            "python3",
+            "-B",
+            "/workspace/scratch/947654fc2f19/checkpoint1_frozen/research/astra-open-range-20261130/explorer_c/check_translated_cosets.py"
+          ],
+          "exit_code": 0,
+          "stdout": "signed resonant words by odd length: {1: 1, 2: 3, 3: 4, 4: 15, 5: 21, 6: 78, 7: 274}\nfour-period positive lifts: 396\ntranslated identities: 64800\nbounded-total cancellation candidates: 17754\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "python3",
+            "-O",
+            "-B",
+            "/workspace/scratch/947654fc2f19/checkpoint1_frozen/research/astra-open-range-20261130/explorer_c/check_translated_cosets.py"
+          ],
+          "exit_code": 0,
+          "stdout": "signed resonant words by odd length: {1: 1, 2: 3, 3: 4, 4: 15, 5: 21, 6: 78, 7: 274}\nfour-period positive lifts: 396\ntranslated identities: 64800\nbounded-total cancellation candidates: 17754\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ]
+}
