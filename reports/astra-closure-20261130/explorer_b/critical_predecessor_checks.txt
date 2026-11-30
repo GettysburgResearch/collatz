@@ -1,0 +1,13 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'PositivePredecessors.inverse_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositivePredecessors.gap_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositivePredecessors.paths_upper' depends on axioms: [propext, Quot.sound]
+'PositivePredecessors.endpoint_gap' depends on axioms: [propext, Quot.sound]
+Python, normal:
+Inverse paths through depth 12 at 34 targets: 4459
+Positive determinant, nonzero-grade lifts through length 12: 19233; returns: 12
+Positive lifts to three prescribed targets, two heights each through length 8: 3012
+Python, optimized:
+Inverse paths through depth 12 at 34 targets: 4459
+Positive determinant, nonzero-grade lifts through length 12: 19233; returns: 12
+Positive lifts to three prescribed targets, two heights each through length 8: 3012

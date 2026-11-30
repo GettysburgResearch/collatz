@@ -1,6 +1,6 @@
 # Every order in the guarded swap ensemble retains an exponential denominator
 
-Use the two ordinary cells and the count rows in [the consecutive-phase construction](https://github.com/GettysburgResearch/collatz/blob/451bb252f04ab2072dc26294f535588a4f67c75e/research/astra-closure-20261130/explorer_b/CONSECUTIVE_PHASES_CANCEL_THE_WHOLE_PLUS_FACTOR.md). Both sorted arms begin at \(z,z+1\). The new smaller input after a cell is
+Use the two ordinary cells and the count rows in [the consecutive-phase construction](https://github.com/GettysburgResearch/collatz/blob/48305b9d8f6695ce89b0d5781b2a2b1ff2950d90/research/astra-closure-20261130/explorer_b/CONSECUTIVE_PHASES_CANCEL_THE_WHOLE_PLUS_FACTOR.md). Both sorted arms begin at \(z,z+1\). The new smaller input after a cell is
 \[
  I(z)=(3z+1)/4,\qquad E(z)=(6561z+12994)/4096 .
 \]
