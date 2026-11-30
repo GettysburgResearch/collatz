@@ -33,5 +33,10 @@
         "largest_boundary_floor": 5187424
       }
     ]
+  },
+  "fixed_source_limit": {
+    "lifted_pairs": 128,
+    "longest_native_prefix": 256,
+    "extra_steps": 3
   }
 }

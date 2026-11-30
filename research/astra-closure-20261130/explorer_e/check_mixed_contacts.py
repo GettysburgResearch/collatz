@@ -79,6 +79,25 @@ def check_crt():
     return {"pairs": cases, "raw_arm_ticks": ticks, "largest_seam_bits": largest_bits}
 
 
+def check_fixed_source_limit():
+    for r in range(1, 129):
+        length = 2 * r
+        lift = 1 if r % 2 else 3
+        source = 1 + (lift << length)
+        endpoints = []
+        for root, start in ((1, source), (2, source + 1)):
+            native, native_word = trace(Fraction(root), length)
+            reached, lifted_word = trace(Fraction(start), length)
+            require(native == root and native_word == lifted_word, "ordinary native prefix")
+            require(sum(lifted_word) == r and reached == root + 3**r * lift, "prefix endpoint")
+            terminal, suffix = trace(reached, 3)
+            require(sum(suffix) == 1, "absorbed physical count")
+            endpoints.append(terminal)
+        require(endpoints[0] == endpoints[1], "three-tick lifted merger")
+    require(ordinary_trace(1, 1) == 2 and ordinary_trace(2, 1) == 1, "fixed pair swaps")
+    return {"lifted_pairs": 128, "longest_native_prefix": 256, "extra_steps": 3}
+
+
 def log_guard(s, base):
     exponent = 0
     while base**(2 * (exponent + 1)) <= s**3:
@@ -140,4 +159,4 @@ def check_ensemble():
 
 if __name__ == "__main__":
     print(json.dumps({"reference_cases": check_references(), "positive_crt": check_crt(),
-                      "finite_row": check_ensemble()}, indent=2))
+                      "finite_row": check_ensemble(), "fixed_source_limit": check_fixed_source_limit()}, indent=2))

@@ -1,8 +1,8 @@
 # Continuation toward a complete positive Collatz argument
 
-**ACTIVE RESEARCH. Collatz remains open.** This continuation began on 30 November 2026 at 11:34:37 UTC, after the completed nine-hour pass in [PR226](https://github.com/GettysburgResearch/collatz/pull/226). The frozen starting head was 659b2cd58306ef98ba78571a73402f7da55d4107. GPT-6.2 Astra agents with ultra reasoning are working autonomously, with fresh explorers joining as completed assignments free capacity and the coordinator reconstructing arguments and connecting approaches. The current user objective is a complete proof; the sufficient premises below have not been established universally.
+**CLOSING HANDOFF. No complete proof was obtained.** This continuation began on 30 November 2026 at 11:34:37 UTC, after the completed nine-hour pass in [PR226](https://github.com/GettysburgResearch/collatz/pull/226). The frozen starting head was 659b2cd58306ef98ba78571a73402f7da55d4107. GPT-6.2 Astra agents with ultra reasoning pursued autonomous directions, with repeated reignition and fresh explorers while the coordinator reconstructed arguments and connected approaches. The closing review clock was 15:57:38 UTC; final verification and publication followed. The user objective was a complete proof. The sufficient premises below remain unproved. Start with the [closing handoff](FINAL_HANDOFF.md).
 
-The [previous handoff](../astra-unbounded-20261130/FINAL_HANDOFF.md) retains its own timing, source pins and verification scope. This directory records the continuation separately. The parallel [edit-cover PR227](https://github.com/GettysburgResearch/collatz/pull/227) is being read and credited, not modified.
+The [previous handoff](../astra-unbounded-20261130/FINAL_HANDOFF.md) retains its own timing, source pins and verification scope. This directory records the continuation separately. The parallel [edit-cover PR227](https://github.com/GettysburgResearch/collatz/pull/227) was read and credited without modification.
 
 ## A completed arithmetic module
 
@@ -68,6 +68,12 @@ The [algebraic state-contact theorem](explorer_d/ZERO_ORDERED_CONTACT_DENSITY_WI
 
 [Mixed contacts at one ordinary phase](explorer_e/MIXED_CONTACTS_AT_AN_ORDINARY_PHASE.md) bound simultaneous binary future and ternary past shadowing against independently moving rational references, with an explicit cost for their determinant and the physical height. The bound is a uniform application of the classical p-adic Subspace Theorem. It also gives a polynomial denominator lower bound in a logarithmic-guard cell family whose two separate size tests permit denominator one; the earlier qualitative exclusion of that family is credited. No universal incidence of violating contacts is known.
 
+## Closing group and signed Fourier checks
+
+The [group-lift argument](explorer_d/GROUP_LIFT_AT_THE_STANDARD_COMPONENT.md) preserves the actual ordinary components. A slope-weight identity already obstructs the proposed copied generator at the positive source one. Leaving the slope free exposes the missing positive-child induction; the multiplicative semigroup theorem does not supply that ordinary path.
+
+The [rare-grade Fourier profile](explorer_f/THE_TWO_SIDES_OF_A_RARE_GRADE_EVENT.md) has jump equal to the density of the basin of one. The jump survives arbitrary choices of high source bits, but the fixed-block limiting equations admit every amplitude. A rational-center sign shortcut fails even at the standard source one. The [fixed-source absorber amendment](explorer_e/MIXED_CONTACTS_AT_AN_ORDINARY_PHASE.md#the-fixed-source-limit-of-a-linear-absorber) independently shows why a constant three-tick extension on changing positive lifts cannot be transferred to a synchronized merger at their ordinary limit.
+
 ## Verification and evidence levels
 
 The first continuation checkpoint has **19 locally compiled supporting Lean statements in four Std-only modules**, using the restored official Lean 4.36.0 release and explicit axiom printouts. The finite example at 167 and the Boolean zero-pair statement are axiom-free; the other roots use only standard Lean axioms. These roots cover elementary arithmetic and word identities, not the infinite theorems.
@@ -76,7 +82,7 @@ The coordinator rebuilt the hereditary path certificate, all periodic rational h
 
 Outside formalizations—including the predecessor-density and canonical stationary-trace packages—retain their authors' verification claims. They were not rebuilt locally in this continuation. The Leen and Shaik analytic inputs, classical dynamical results, and stated source-qualified deductions have not been promoted to local kernel proofs.
 
-[First continuation review and source inventory](../../reports/astra-closure-20261130/CHECKPOINT_01_REVIEW.md) records exact claims and evidence. Further work is directed at proving a universal ordinary premise or finding a different complete argument, with freedom to move the team to a stronger approach.
+[First continuation review and source inventory](../../reports/astra-closure-20261130/CHECKPOINT_01_REVIEW.md) records exact claims and evidence. The universal ordinary premises and alternative complete arguments remained the objective throughout the continuation; none was completed.
 
 [Second checkpoint review](../../reports/astra-closure-20261130/CHECKPOINT_02_REVIEW.md) records the ordinary-rectangle reconstruction and the [priority corrections](../../reports/astra-closure-20261130/PRIORITY_CORRECTIONS.md). In particular, the native boundary and signed variation mechanisms have substantial earlier antecedents, and the period-twelve rational replay is smaller than earlier censuses. These attributions are part of the current mathematical status.
 
@@ -85,3 +91,5 @@ Outside formalizations—including the predecessor-density and canonical station
 [Fourth checkpoint review](../../reports/astra-closure-20261130/CHECKPOINT_04_REVIEW.md) reconstructs the full-determinant distribution, period-set bounds and ordinary meeting estimates. Independent normal and optimized replays agree on 108,706 rooted words, 11,093 balanced translation words, 4,459 inverse paths and 19,233 ordinary lifts. Four additional supporting Lean roots bring the local total to **29 across seven modules**. The outside fixed-modulus and irrationality results retain their authors' Lean verification claims; neither package was rebuilt here. The ordinary escape and exceptional integer-cycle implications remain open.
 
 [Fifth checkpoint review](../../reports/astra-closure-20261130/CHECKPOINT_05_REVIEW.md) independently reconstructs positive minimization over all competing clocks, the algebraic two-clock contact theorem and the mixed-place inequality. Normal and optimized replays agree on 445 unrestricted prefix minima, 2,464 rational reference configurations and 644 positive CRT pairs. No new Lean claim is made. The reported sources, fixed-predictor restriction and missing universal contact supply remain explicit.
+
+[Sixth checkpoint review](../../reports/astra-closure-20261130/CHECKPOINT_06_REVIEW.md) reconstructs the group lift, the fixed-source absorber amendment and the signed rare-grade profile. New finite normal/optimized runs agree. No additional Lean root or full-proof conclusion is claimed. The [closing handoff](FINAL_HANDOFF.md) gathers the strongest results and the surviving universal obligations.
