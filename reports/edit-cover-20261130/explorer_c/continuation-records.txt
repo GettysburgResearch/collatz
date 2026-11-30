@@ -1,0 +1,4 @@
+Independent physical table comparisons 2186
+Certified all ordinary starts through 243
+Standard half-degree at depths one through nine [2, 2, 2, 2, 2, 2, 2, 2, 2]
+Physical false-suffix extractions {'even_extraction': 1626, 'even_terminal': 1526, 'odd_extraction': 1683, 'odd_terminal': 1783, 'total': 3309}
