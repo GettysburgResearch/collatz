@@ -1,0 +1,21 @@
+Lean 4.36.0, x86_64-unknown-linux-gnu, local compile and fresh import.
+The source imports Std. No external mathematical library is used.
+Source SHA256 394a8d69180af8d475bd4d6dd9f96495bdcaed3cf79af33f1e538ead83f04f29
+
+lean -o /tmp/ProtectedTower.olean research/edit-cover-20261130/explorer_c/ProtectedTower.lean
+Exit 0, no compiler output.
+
+Fresh file:
+import ProtectedTower
+#print axioms ProtectedTower.standard_descent
+#check ProtectedTower.standard_descent
+
+LEAN_PATH=/tmp lean /tmp/check_protected_tower_c.lean
+Exit 0.
+'ProtectedTower.standard_descent' depends on axioms: [propext, Quot.sound]
+ProtectedTower.standard_descent {x y t q : Nat} (hx : 1 < x) (edge : 2 * y = 3 * x + 1)
+  (tail : ProtectedTower.Path y t q 1) :
+  ∃ j a L Q, 2 ^ a < 2 ^ j * x ∧ ProtectedTower.Path (2 ^ a) L Q 1 ∧ ProtectedTower.Path (2 ^ j * x) L Q 1
+
+Scope: the positive standard-source witness and its ordinary clock/grade paths.
+The cycle and escaping-component classifications are written mathematics.
