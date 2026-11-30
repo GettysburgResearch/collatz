@@ -1,6 +1,6 @@
 # An ordinary inverse-log-power population in every preceding unit-square gap
 
-**Source-qualified written theorem.** For every sufficiently large odd positive integer \(m\) prime to three, at least
+**Source-qualified written theorem.** For every sufficiently large positive integer \(m\) prime to three, at least
 \[
                       c\,m/(\log m)^C                                             \tag{1}
 \]
@@ -13,7 +13,7 @@ Here \(T(x)=x/2\) for even \(x\), \(T(x)=(3x+1)/2\) for odd \(x\), and \(Q_t\) c
 
 ## Root rows and one additional portion of the square trajectory
 
-Fix the absolute bounded-carry constant \(F\ge1\) for the [PR215 central physical inverse row, (4)–(5)](https://github.com/GettysburgResearch/collatz/blob/8a50018b6a861e810b18512fdd59aaf45214bba1/research/astra-nine-hour-20261128/machinery/ARITHMETIC_PROGRESSION_FLOOR.md). As in the earlier gap argument, fix \(d_0\) with \(2^{-d_0}(1+3F)\le1/2\) and choose \(d_0\le d\le d_0+5\) so that \(2^dm\equiv4,7\bmod9\). The odd unit \(m'=(2^dm-1)/3\) reaches \(m\) in \(d\) steps with exactly one odd departure. Set
+Fix the absolute bounded-carry constant \(F\ge1\) for the [PR215 central physical inverse row, (4)–(5)](https://github.com/GettysburgResearch/collatz/blob/8a50018b6a861e810b18512fdd59aaf45214bba1/research/astra-nine-hour-20261128/machinery/ARITHMETIC_PROGRESSION_FLOOR.md). As in the earlier gap argument, fix \(d_0\) with \(2^{-d_0}(1+3F)\le1/2\) and choose \(d_0\le d\le d_0+5\) so that \(2^dm\equiv4,7\bmod9\). The odd unit \(m'=(2^dm-1)/3\) reaches \(m\) in \(d\) steps with exactly one odd departure, whether \(m\) is even or odd. The first step gives \(2^{d-1}m\) and the remaining \(d-1\) steps halve this to \(m\). This extends the odd-root formulation of checkpoint 15 to all positive ternary units. A root divisible by three has only power-of-two multiples as ancestors, since every odd departure is a ternary unit. Set
 \[
  q=\lceil40\log m'\rceil,\qquad r=(3/4)^q,\qquad
  s=2q+d,\quad e=q+1,\quad \lambda=3\cdot2^{-d}r,\quad K=\sqrt{q\log q}.

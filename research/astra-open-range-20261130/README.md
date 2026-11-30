@@ -6,6 +6,14 @@ Requested interval: 2026-11-29 22:43:10–2026-11-30 07:43:10 UTC, or 30 Novembe
 
 **Priority audit:** the [all-branch review](../../reports/astra-open-range-20261130/PRIORITY_AUDIT.md) found earlier versions of several central mechanisms. The signed Hardy obstruction, extremal switch and calibrated-past constructions are reconstructions of existing results. The Green component spectrum, harmonic traces, rational-base carry kernel, ternary entropy value and slope moment threshold also have direct predecessors. The notes distinguish these from the present refinements and unresolved closing steps. Formal root counts record fresh local checks, not counts of new mathematical ideas.
 
+## Checkpoint 16: rare pure windows and one shared inverse carry
+
+- [Forcing a superdiffusive affine family](explorer_a/FORCED_SUPERDIFFUSIVE_FUSION.md) gives actual common state-and-grade fusion on at least \(Y\exp[-(\log Y)^{1/2+o(1)}]\) ordinary inputs. It yields windows at every fixed power length with any prescribed inverse-logarithmic impurity, at a correspondingly rare supply of locations. The proof forces mixed moves toward resonance and then fuses the remaining states; it does not assume a growing-particle Brownian limit.
+- [Signed arms at one common carry](explorer_b/COMMON_CARRY_SIGNED_ARMS.md) couples both grade signs and all sublinear pilot lengths on the same genuine inverse row. The smooth square centers agree up to \(o(1)\). The remaining square-root-logarithmic grade error does not imply an exact zero-grade arm.
+- The [ordinary square-gap population](explorer_a/ODD_UNIT_POPULATION_IN_EVERY_SQUARE_GAP.md) now covers even as well as odd roots prime to three. Its bounded final inverse graft works in both cases.
+
+The missing step is still a comparison at the same ordinary root: the rare pure windows have no proved alignment with an opposite-component root's own gap. [Checkpoint 16 independent reconstruction](../../reports/astra-open-range-20261130/CHECKPOINT_16_REVIEW.md) · [Complete-tree validation of checkpoint 15](../../reports/astra-open-range-20261130/CHECKPOINT_15_INTEGRITY.json). No new Lean roots are claimed. The pass remains active.
+
 ## Checkpoint 15: ordinary incidence inside every preceding square gap
 
 - [Every large eligible root has an ordinary population in its preceding square gap](explorer_a/ODD_UNIT_POPULATION_IN_EVERY_SQUARE_GAP.md): at least \(c\,m/(\log m)^C\) odd positive ternary units \(W\) in \(((m-1)^2,m^2)\) share an actual forward state with the square of a genuine ancestor of \(m\). One common set of clocks and grades works across the population. A second true inverse row at the observed excess grade removes the earlier dyadic sparsity.
