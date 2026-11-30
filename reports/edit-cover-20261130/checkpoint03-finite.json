@@ -1,0 +1,58 @@
+{
+  "schema": "collatz-research-independent-finite-replay-v1",
+  "snapshot_commit": "9c5cd80bc36f04f2929c213acd4a159c6f9809d5",
+  "recorded_at_utc": "2026-11-30T12:31:59.014634+00:00",
+  "source_was_clean": true,
+  "executions": [
+    {
+      "command": [
+        "python3",
+        "-X",
+        "utf8",
+        "-B",
+        "-O",
+        "research/edit-cover-20261130/explorer_a/check_sparse_suffix_routing.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.913,
+      "stdout": "{\n  \"checks\": {\n    \"one_substitution_ordinary_replays\": 7140,\n    \"insertion_identities\": 2737\n  },\n  \"all_unit_targets_minimal_suffix_lengths_by_grade\": {\n    \"1\": [\n      6,\n      8,\n      10,\n      13\n    ],\n    \"2\": [\n      18,\n      15,\n      17,\n      19\n    ],\n    \"3\": [\n      54,\n      30,\n      24,\n      25\n    ],\n    \"4\": [\n      162,\n      56,\n      41,\n      33\n    ],\n    \"5\": [\n      486,\n      135,\n      62,\n      42\n    ],\n    \"6\": [\n      1458,\n      199,\n      90,\n      57\n    ]\n  },\n  \"suffix_grades_in_order\": [\n    1,\n    2,\n    3,\n    4\n  ]\n}\n",
+      "stderr": "",
+      "source_sha256": "d72daab2e6df7ec7a7488b962e19cfc22dfc4c2b702a2b71921732e5a894c5bc"
+    },
+    {
+      "command": [
+        "python3",
+        "-X",
+        "utf8",
+        "-B",
+        "-O",
+        "research/edit-cover-20261130/explorer_b/check_third_root_refresh.py",
+        "--max-precision",
+        "6"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.471,
+      "stdout": "{\n  \"exhaustive_crosschecks\": 135,\n  \"rows\": [\n    {\n      \"residue_digits\": 1,\n      \"target\": 0,\n      \"depth\": 1,\n      \"units\": 6,\n      \"least_complete_gap_cap\": 6,\n      \"uncovered_at_preceding_cap\": 1,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 2,\n      \"target\": 3,\n      \"depth\": 1,\n      \"units\": 18,\n      \"least_complete_gap_cap\": 18,\n      \"uncovered_at_preceding_cap\": 1,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 2,\n      \"target\": 0,\n      \"depth\": 1,\n      \"units\": 18,\n      \"least_complete_gap_cap\": 18,\n      \"uncovered_at_preceding_cap\": 1,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 2,\n      \"target\": 0,\n      \"depth\": 2,\n      \"units\": 54,\n      \"least_complete_gap_cap\": 12,\n      \"uncovered_at_preceding_cap\": 1,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 3,\n      \"target\": 9,\n      \"depth\": 2,\n      \"units\": 162,\n      \"least_complete_gap_cap\": 24,\n      \"uncovered_at_preceding_cap\": 1,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 3,\n      \"target\": 0,\n      \"depth\": 2,\n      \"units\": 162,\n      \"least_complete_gap_cap\": 28,\n      \"uncovered_at_preceding_cap\": 1,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 3,\n      \"target\": 0,\n      \"depth\": 3,\n      \"units\": 486,\n      \"least_complete_gap_cap\": 12,\n      \"uncovered_at_preceding_cap\": 3,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 4,\n      \"target\": 27,\n      \"depth\": 3,\n      \"units\": 1458,\n      \"least_complete_gap_cap\": 22,\n      \"uncovered_at_preceding_cap\": 1,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 4,\n      \"target\": 0,\n      \"depth\": 3,\n      \"units\": 1458,\n      \"least_complete_gap_cap\": 21,\n      \"uncovered_at_preceding_cap\": 2,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 4,\n      \"target\": 0,\n      \"depth\": 4,\n      \"units\": 4374,\n      \"least_complete_gap_cap\": 14,\n      \"uncovered_at_preceding_cap\": 3,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 5,\n      \"target\": 81,\n      \"depth\": 4,\n      \"units\": 13122,\n      \"least_complete_gap_cap\": 20,\n      \"uncovered_at_preceding_cap\": 1,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 5,\n      \"target\": 0,\n      \"depth\": 4,\n      \"units\": 13122,\n      \"least_complete_gap_cap\": 18,\n      \"uncovered_at_preceding_cap\": 15,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 5,\n      \"target\": 0,\n      \"depth\": 5,\n      \"units\": 39366,\n      \"least_complete_gap_cap\": 14,\n      \"uncovered_at_preceding_cap\": 1,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 6,\n      \"target\": 243,\n      \"depth\": 5,\n      \"units\": 118098,\n      \"least_complete_gap_cap\": 18,\n      \"uncovered_at_preceding_cap\": 1,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 6,\n      \"target\": 0,\n      \"depth\": 5,\n      \"units\": 118098,\n      \"least_complete_gap_cap\": 17,\n      \"uncovered_at_preceding_cap\": 26,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 6,\n      \"target\": 0,\n      \"depth\": 6,\n      \"units\": 354294,\n      \"least_complete_gap_cap\": 13,\n      \"uncovered_at_preceding_cap\": 50,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 7,\n      \"target\": 729,\n      \"depth\": 6,\n      \"units\": 1062882,\n      \"least_complete_gap_cap\": 16,\n      \"uncovered_at_preceding_cap\": 32,\n      \"physical_pairs\": 20\n    },\n    {\n      \"residue_digits\": 7,\n      \"target\": 0,\n      \"depth\": 6,\n      \"units\": 1062882,\n      \"least_complete_gap_cap\": 16,\n      \"uncovered_at_preceding_cap\": 31,\n      \"physical_pairs\": 20\n    }\n  ]\n}\n",
+      "stderr": "",
+      "source_sha256": "47a28b74174d9fb7cf4ffc0205e616a2cd3619d7ecb83f79c515ea6bbabf0ffa"
+    },
+    {
+      "command": [
+        "python3",
+        "-X",
+        "utf8",
+        "-B",
+        "-O",
+        "research/edit-cover-20261130/explorer_b/check_third_root_refresh.py",
+        "--max-precision",
+        "1000000"
+      ],
+      "exit_code": 2,
+      "stdout": "",
+      "stderr": "usage: check_third_root_refresh.py [-h] [--max-precision MAX_PRECISION]\n                                   [--max-cap MAX_CAP]\ncheck_third_root_refresh.py: error: 2m+1 exceeds 19, the largest signed int32 ternary exponent\n",
+      "expected_exit_code": 2,
+      "purpose": "Reject unsupported integer width before allocation"
+    }
+  ],
+  "source_remains_clean": true
+}

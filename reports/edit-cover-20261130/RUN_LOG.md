@@ -28,3 +28,11 @@ The interrupted earlier attempt is not counted toward this restarted research wi
 - Replay clock: **2026-11-30 11:41:46 UTC**. The requested nine-hour pass remains in progress.
 - The finite two-date descent test is a new sufficient target. Its uniform positive cover hypotheses remain OPEN.
 - See [second independent review](CHECKPOINT_02_REVIEW.md) for proof reconstructions and exact source and verification boundaries.
+
+## Third scientific checkpoint
+
+- Published source: `9c5cd80bc36f04f2929c213acd4a159c6f9809d5`, tree `572a0ce6614c8f603eaaf9f78a832de1bf871896`.
+- Constructive sparse suffix routing and paired ordinary inverse rays were independently reconstructed. Both retain explicitly stated source freedom; universal native covering remains OPEN.
+- Two optimized finite replays, a fresh Lean build/import of three selected roots, and clean-checkout validation passed. The integer-width rejection was also verified.
+- Replay clock: **2026-11-30 12:32:00 UTC**. The nine-hour pass is still in progress.
+- See [third review](CHECKPOINT_03_REVIEW.md).
