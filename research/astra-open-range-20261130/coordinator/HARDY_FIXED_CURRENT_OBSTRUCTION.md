@@ -1,6 +1,8 @@
 # The Hardy fixed space is already infinite inside the standard basin
 
-**Written theorem; independently reconstructed by explorer C in this pass.** For the shortcut map
+**Independent reconstruction of prior project work; not a new Hardy-space obstruction.** A broader history audit after checkpoint 4 located [PR162, 20 November, CAF-001--006](https://github.com/GettysburgResearch/collatz/blob/2279da37ac612dbe049777354cdedb3c0aa03282/research/creative-closure-20261120/analytic_flow.md). That note already constructs the same branching signed currents, their disjoint supports and exact leaf residual, proves infinite Hardy multiplicity and failure of Fredholmness, and classifies the nonnegative finite-`p` fixed cone. It also proves a disk of eigenvalues, sharper norm bounds and further coercivity statements absent here. The present construction is a replay with a different bounded-exponent tree, an explicit all-`p>1` summability statement, and the general signed `ell^1` endpoint argument. Explorer C independently reconstructed it in this pass. No priority over PR162 is claimed.
+
+For the shortcut map
 
 \[
 T(n)=\begin{cases}n/2&n\text{ even},\\(3n+1)/2&n\text{ odd},\end{cases}
@@ -22,7 +24,7 @@ The contrasting endpoint is exact: all `ell^1` fixed vectors are summable linear
 
 Neklyudov relates cycle polynomials to fixed points of `P`, uses its Hardy adjoint to bound the number of cycles by a kernel-dimension difference, and constructs other fixed functions on larger analytic spaces. [Neklyudov, arXiv:2106.11859v9, sections 2 and 4](https://arxiv.org/pdf/2106.11859). Béhani proves strong dynamics on weighted Bergman spaces under conditions on their weights; those conditions need not hold for the constant weight defining Hardy `H^2`. [Béhani, arXiv:2303.03203v1, Theorems 1.1–1.2](https://arxiv.org/pdf/2303.03203).
 
-The explicit construction here addresses the unweighted coefficient space directly. The primary papers were read, but the literature search does not establish global novelty. No external formal proof is used, and no Lean verification of this argument is claimed.
+The explicit construction here addresses the unweighted coefficient space directly, as the cited November 20 note already did. The initial main-tree search missed that unmerged research branch; this priority correction supersedes any impression in checkpoints 3--4 that the obstruction was first obtained in this pass. No external formal proof is used, and no Lean verification of this argument is claimed.
 
 ## 1. Two bounded-length genuine predecessors at every odd unit
 
@@ -144,7 +146,7 @@ It follows, in particular, that an entire fixed function of `P` has coefficients
 
 ### Positivity gives a stronger endpoint
 
-Explorer C supplied the following refinement after independently reviewing the construction. For any deterministic map of a countable set, every **nonnegative** fixed vector in `c_0` is supported on finite cycles. Here `c_0` means that for every positive threshold only finitely many coordinates exceed it. In particular the nonnegative fixed cone in every `ell^p`, with finite positive `p`, consists only of cycle-supported vectors.
+Explorer C independently supplied the following `c_0` formulation after reviewing the construction. The same proof and its finite-`p` consequence were already in PR162, CAF-004. For any deterministic map of a countable set, every **nonnegative** fixed vector in `c_0` is supported on finite cycles. Here `c_0` means that for every positive threshold only finitely many coordinates exceed it. In particular the nonnegative fixed cone in every `ell^p`, with finite positive `p`, consists only of cycle-supported vectors.
 
 Indeed `Pa=a>=0` gives `a_(Tn)>=a_n`. If the forward orbit of `n` is infinite and injective, a positive value at `n` would persist at infinitely many distinct coordinates, contrary to `c_0`. On a finite cycle the same inequalities force equality of all cycle coefficients. At each cycle vertex the contribution of its cycle predecessor already equals its full coefficient, so every other incoming coefficient is zero. Working backwards along any finite path entering that cycle shows that all strictly preperiodic coefficients are also zero. These exhaust the nonperiodic points of any deterministic countable system. Conversely, cycle-constant nonnegative vectors satisfying the chosen sequence-space condition are fixed.
 
@@ -156,4 +158,4 @@ The companion [exact replay](check_hardy_currents.py) checks the modular two-chi
 
 Explorer C independently checked the full argument, including the overlapping even trunks, the antichain supports, the bound 60, the finite residual, and the absolute-summability endpoint. That is a separate mathematical reconstruction within this research pass, not external human review or a formalization of the infinite theorem.
 
-This investigation was an attempt to make a global operator bound concrete. It instead gives an explicit obstruction entirely inside paths already known to terminate. A useful continuation of an operator attack must distinguish these signed currents, for example by a justified positivity or absolute-summability condition that still captures every possible counterexample. Neither simply computing more Hardy eigenvectors nor asserting that they must be cycle polynomials meets that requirement.
+This investigation attempted to make a global operator bound concrete and independently recovered an obstruction already established inside paths known to terminate. Its value here is verification and clarification, not a new closing advance. A useful continuation of an operator attack must distinguish these signed currents, for example by a justified positivity or absolute-summability condition that still captures every possible counterexample. Neither simply computing more Hardy eigenvectors nor asserting that they must be cycle polynomials meets that requirement.

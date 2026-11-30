@@ -1,5 +1,7 @@
 # Checkpoint 2: native clocks, periodic inverse complexity, and exact product structure
 
+**Subsequent attribution review:** the independent native-clock Brownian mechanism is prior work; this checkpoint's actual first-minimum transfer is separately scoped. See [the all-branch priority audit](PRIORITY_AUDIT.md) and the amended paired-normality note. A verified reconstruction is not itself a claim of first discovery.
+
 **Status: independent written reconstruction of the frozen sources identified in CHECKPOINT_02_REPLAY.json. Collatz remains OPEN.** The coordinator checked the mathematical interfaces below against the actual source statements. The infinite conclusions have not been formalized in Lean in this pass. The three Astra 6.2 Ultra researchers continue working after this checkpoint.
 
 ## 1. Actual paired words through the first global minimum

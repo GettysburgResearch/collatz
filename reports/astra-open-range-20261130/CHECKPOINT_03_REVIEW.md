@@ -1,5 +1,9 @@
 # Checkpoint 3: actual sources, rare crossings, and operator boundary
 
+**Broader priority correction:** PR222 already proves the extremal native-edge/switch transport and the unique calibrated bi-infinite past. The Green first-arrival component spectrum and summable component weights also have direct predecessors. These are reconstructions here; the ordinary moment estimate, explicit surplus controls and clock-specific identities must be assessed separately. [Pinned all-branch audit](PRIORITY_AUDIT.md).
+
+**Priority correction after checkpoint 4:** the Hardy-current obstruction below was already proved, in stronger form, in [PR162, CAF-001--006](https://github.com/GettysburgResearch/collatz/blob/2279da37ac612dbe049777354cdedb3c0aa03282/research/creative-closure-20261120/analytic_flow.md). This pass independently reconstructed and replayed it. The earlier source includes the binary tree, signed currents, disjoint supports, exact leaf residual, positive fixed cone, an eigenvalue disk and non-Fredholm conclusion. The fresh replay remains valid, but the mathematical obstruction is not new to this pass. The coordinator note now states the correction prominently.
+
 **Collatz remains open. The nine-hour pass is continuing.** This checkpoint contains independently reconstructed written arguments and finite arithmetic checks. None of its infinite theorems has been formalized in Lean. The exact files and replay output are in [CHECKPOINT_03_REPLAY.json](CHECKPOINT_03_REPLAY.json).
 
 ## Resonant first crossing

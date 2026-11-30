@@ -1,5 +1,7 @@
 # Two critical traces of finite ordinary parity permutations
 
+**Priority correction:** the component-spectrum and harmonic-renormalization mechanisms have direct earlier project sources. The [all-branch priority audit](../../../reports/astra-open-range-20261130/PRIORITY_AUDIT.md) separates the current clock-specific formulas from those prior results.
+
 **Proposed written theorem, 2026-11-30.** Both observables below sum over every fair binary word at one finite raw shortcut depth. The first has a limiting linear slope that detects positive escape. The second has a limiting quadratic coefficient that attains its explicit upper endpoint exactly when every positive source reaches 1. Directly estimating either coefficient from its finite word law remains OPEN.
 
 Use natural logarithms. Put \(\chi=\log 2-\tfrac12\log3>0\). For a word \(w\) of length \(t\), let \(q\) be its number of ones, \(M=3^q\), and \(u\in[1,2^t]\) its least positive binary source. The binary parity bijection makes \(u\) uniform when \(w\) is fair. Let \(v\) be the least positive member of the ternary output class modulo \(M\) of this word. Set

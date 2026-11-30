@@ -2,6 +2,8 @@
 
 **Source-qualified written result, conditional on one positive escaping component.** Write \(Ux=(3x+1)/2^{e(x)}\) on odd integers. In the component \(C\), retain the odd sites prime to three. Mark them by an integer date \(J\) with \(J(Ux)=J(x)+1\), the actual corrected height \(H(x)\), and \(F(x)=x/H(x)\). In particular \(H(Ux)=3H(x)/2^{e(x)}\). Forward orbits in the same component have a common future. At every date \(j\), the minimum survival \(f_j=\min_{J(x)=j}F(x)\) is attained at a unique genuine positive integer \(x_j\).
 
+**Priority.** PR222 established the native edge and integer switch formulas (1)–(2), the native exponent bound four, and all-grade reciprocal summability (3), even for more general thresholds in the transport formula. They are reconstructed here to examine the height-layer surplus in (4)–(5) and the explicit finite switch in the residue of 19. The four local Lean roots check finite ingredients of this prior transport. [Existing threshold transport, PR222](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/arithmetic/DYADIC_SUCCESSOR_TRANSPORT.md)
+
 These integer extremizers either follow an actual short-valuation odd edge, or jump past six times the old source. More precisely there exists a unique \(k_j\in\mathbb Z\) satisfying
 \[
  H(x_{j+1})=3\,2^{-k_j}H(x_j),\qquad

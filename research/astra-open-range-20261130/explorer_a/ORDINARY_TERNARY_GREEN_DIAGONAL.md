@@ -1,5 +1,7 @@
 # The positive integer diagonal of the Haar-contracting inverse Green function
 
+**Priority correction:** the component-spectrum and harmonic-renormalization mechanisms have direct earlier project sources. The [all-branch priority audit](../../../reports/astra-open-range-20261130/PRIORITY_AUDIT.md) separates the current clock-specific formulas from those prior results.
+
 **PROPOSED written reduction, 2026-11-30.** The affine inverse kernel has a finite Haar resolvent and finite values at every ordinary positive integer. Its potential, after a first-visit normalization, has an explicit discrete spectrum of limiting *physical* values. The nonzero values are exactly the total corrected source weights of escaping ordinary components. Closing the corresponding pointwise bound remains OPEN.
 
 For the shortcut map let \(q_t(x)\) count its odd departures through \(t\) steps and let \(a_t(x)=3^{q_t(x)}2^{-t}\). For \(s>1\) define the canonical extended-nonnegative function on \(\mathbb Z_3\)

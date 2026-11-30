@@ -14,6 +14,8 @@ For \(v<\log(3/2)\), the same supremal dimension is obtained using a *single com
 \]
 Here \(H_2\) is entropy in bits. The ternary target map need not inject raw words into residues. The lower bound handles its actual overlaps by real control of a complete finite block.
 
+**Prior ternary results.** The project previously constructed at every fixed expanding slope an alphabet with a constant fraction of all compositions in distinct ternary cylinders and the same entropy lower function. That argument proves an exceptional-translate dimension theorem. The all-prefix coefficient-record set already has the critical dimension in (2), as does the set of bounded subunit multiplier codes. Both are subsets of the cumulative pole set. The matching upper and lower estimates below are phrased for the complete exponent level sets and the maximum of cumulative intercepts. The entropy value and the use of a bounded normalized real intercept to handle ternary collisions are prior. [Fixed-slope alphabets](https://github.com/GettysburgResearch/collatz/blob/d047ed354be36b04cd7fc6d9b22b111106248d26/research/critical-orbit-mellin/SHIFT_ESCAPE_DIMENSION.md) · [Record limit set](https://github.com/GettysburgResearch/collatz/blob/c3047f5f080b95c6a0297effebaf200aa681d295/research/profinite-orbit-averages/RECORD_LIMITS.md) · [Balanced ternary addresses](https://github.com/GettysburgResearch/collatz/blob/0e4b428211b0bce432efc7d9d19ff4ea552248ec/research/astra-global-20261128/escape/LANDING_PROFILE_SPIKES.md)
+
 ## Upper bounds
 
 A word of \(k\) letters, total exponent \(t\), has \(J_w=3^k/2^t\) and is legal only on one residue modulo \(3^k\). For every \(\epsilon>0\), a point in (1) therefore belongs infinitely often to a union of at most
@@ -43,6 +45,8 @@ Concatenate arbitrary representatives. Each block contracts ternary distance by 
 The similar entropy value in [PR224's binary thermal-support theorem](https://github.com/GettysburgResearch/collatz/blob/897d387afab16df2479220f5c77ec4cd2d6c1cd8/research/astra-open-horizon-20261129/explorer_a/BINARY_SUPPORT_OF_CRITICAL_THERMAL_LAWS.md) there comes from a parity isometry on \(\mathbb Z_2\). Equations (1)–(3) concern the separate ternary image, where the finite-block collision bound matters. None of the ordinary positive integers belongs to the pole set: every true inverse word ending at positive odd \(y\) has \(B_w<y\). A prescribed escaping forward orbit would consist of finite but growing near-pole values, not of poles. Its exclusion is still open.
 
 ## Exact Haar moment threshold
+
+The earlier least-predecessor tail theorem already proves the upper weak-square bound and the lower tail of order \(R^{-2}/\sqrt{\log R}\) for the unrestricted slope maximum. It includes the geometric-bridge argument, integer numerator injectivity and conditional suffix estimate used below. Requiring the final source to be a ternary unit changes that maximum by at most a factor \(3/2\), since a final edge into a nonunit may be dropped. The cumulative observable \(B\) inherits the lower bound from slopes and has a separate upper moment estimate. [Previous sharp slope moment threshold](https://github.com/GettysburgResearch/collatz/blob/311ce9a2908bb3102a3664e2f3c6e4326f2c03f1/research/critical-orbit-mellin/MINIMUM_TAIL.md)
 
 The same block compression gives the borderline divergence that the elementary \(p<2\) upper estimate leaves open. Let \(m\) be ternary Haar probability. For all sufficiently large \(R\),
 \[

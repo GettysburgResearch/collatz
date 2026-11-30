@@ -7,6 +7,8 @@
 \]
 Include the path of length zero. These quantities use predecessors of \(y\) only. The analytic input is uniform simple-trajectory reciprocal packing: the sum of \(1/n\) over the sites above \(M\) on any finite simple positive odd path is \(O(M^{-\sigma})\), for an absolute \(\sigma>0\). We also use the underlying uniform bound \(O(X^{1-\delta})\), \(\delta>0\), for distinct sites of one forward orbit in \([X,2X]\). Both hold for finite initial portions and for one copy of a cycle. [Uniform simple-segment packing and the reciprocal consequence](https://github.com/GettysburgResearch/collatz/blob/3d700eaf6aac6617cab81b59cbeb8f75c5d38aaf/research/astra-collision-factor-bridge-20261128/arithmetic/CRITICAL_GRADE_TAIL.md)
 
+**Priority.** PR222 already proved (1)–(3) below, including the same Bellman infimum, attainment on an infinite ordinary ray, unique late native minimizer, sibling separation and bi-infinite calibrated path. Those statements and their reconstruction appear here for the global ordinary moment estimate (4). [Existing ancestral extremum and two-sided path, PR222](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/arithmetic/INFINITE_ANCESTRAL_EXTREMUM.md)
+
 1. At a periodic \(y\), \(a(y)=0\). For every nonperiodic \(y\), including preperiodic \(y\), \(c_0y\le a(y)<y\) for an absolute \(c_0>0\). The minimum in the one-step equation
 \[
               a(y)=\min_{e:u=(2^ey-1)/3\ {\rm odd\ unit}}

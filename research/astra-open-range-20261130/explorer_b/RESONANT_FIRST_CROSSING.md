@@ -1,5 +1,7 @@
 # A native first crossing separates escape from every positive cycle
 
+**Prior work.** The critical native-binary-clock first slope resonance and subsequent physical equal-state fusion for $r=O(\sqrt{\log X})$ are in [Coalescing grade paths, commit 36c64bd](https://github.com/GettysburgResearch/collatz/blob/36c64bdf5d3e7f13a0bd949a01c3a9d6371681ed/research/astra-global-20261128/cycles/COALESCING_GRADE_PATHS.md), with the earlier scalar first-fusion law cited there. The present event has $r/\sqrt{\log X}\to\infty$ and is measured at, or beyond, the actual minimum clocks. The ordinary and Haar probabilities then differ on any positive-mass escaping part.
+
 **SOURCE-QUALIFIED written theorem.** Take $q$ uniformly from the integers, or from the primes, of $(X,2X]$. Let $L=\log X$ and take integers $\sqrt L=o(r)$, $r=o(L)$. Put $P=3^r$,
 $$
  D_t=Q_t(q)-Q_t(Pq),\qquad

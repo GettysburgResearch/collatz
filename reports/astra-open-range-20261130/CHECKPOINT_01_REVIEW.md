@@ -1,5 +1,7 @@
 # Checkpoint 1: independent coordinator reconstruction
 
+**Subsequent attribution review:** the native independent Brownian law has a stronger finite-family predecessor; fixed-shift rational-coset bounds and signed-cycle occupation also have prior versions. The precise distinctions and pinned sources are recorded in [the priority audit](PRIORITY_AUDIT.md) and the amended research notes. This does not retract the finite replay or assert novelty for every reconstructed mechanism.
+
 The three researchers are GPT-6.2 Astra at ultra reasoning. The coordinator reconstructed the arguments below from their displayed identities, rather than accepting the authors' conclusions. The exact staged source bytes and finite replay commands are identified by SHA-256 and Git blob in [the replay record](CHECKPOINT_01_REPLAY.json). These verdicts apply to those versions only.
 
 **Collatz remains OPEN.** The written analytic theorems below are not Lean formalizations. A substantive positive result here can coexist with an unproved global closing implication.
