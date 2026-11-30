@@ -1,0 +1,26 @@
+{
+  "arithmetic_blocks": {
+    "balanced_connectors": 77,
+    "two_part_paths": 28,
+    "two_part_paths_by_target": {
+      "5": 1,
+      "11": 2,
+      "17": 9,
+      "23": 3,
+      "101": 13
+    }
+  },
+  "energy": {
+    "fine_cell_windows": 10752,
+    "nested_texts": 16
+  },
+  "payloads": {
+    "negative_lifts": 510,
+    "payloads": 510,
+    "signed_lift_replays": 1530
+  },
+  "shift_lemma": {
+    "rational_centers": 90912,
+    "windows": 22728
+  }
+}
