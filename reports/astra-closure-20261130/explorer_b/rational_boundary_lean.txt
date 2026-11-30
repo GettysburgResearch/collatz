@@ -1,0 +1,5 @@
+'RationalBoundary.middle_third' depends on axioms: [propext, Quot.sound]
+'RationalBoundary.negative_progress' depends on axioms: [propext, Quot.sound]
+'RationalBoundary.crossing_size' depends on axioms: [propext, Quot.sound]
+'RationalBoundary.reaches_nonnegative' depends on axioms: [propext, Quot.sound]
+'RationalBoundary.triple_zero_pair' does not depend on any axioms

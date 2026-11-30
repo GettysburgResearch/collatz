@@ -1,0 +1,24 @@
+{
+  "signed_start": -97,
+  "signed_even_count": 13,
+  "signed_endpoint": -230,
+  "raw_grades": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    5,
+    6,
+    7,
+    7,
+    7,
+    8,
+    9,
+    9
+  ],
+  "parameter_classes": 81,
+  "full_inverse_nodes": 20979,
+  "equal_to_source_at_deadline": 81,
+  "positive_progression": "8192*c-97, c>=2"
+}

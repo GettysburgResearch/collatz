@@ -1,0 +1,107 @@
+{
+  "schema": "collatz-continuation-source-inventory/v1",
+  "parent_published_commit": "fdcc4131e5e98845874141b7964d1d3ea716383f",
+  "scope": "new written cycle-denominator arguments, four finite checkers, two Lean modules and explicit evidence; not a proof of Collatz",
+  "source_files": [
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_03_REPLAY.json",
+      "bytes": 5729,
+      "sha256": "5c8b4133bf41e18c985b52cc952f0519a79907286efbd31c95a83cd96461ef69"
+    },
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_03_REVIEW.md",
+      "bytes": 6784,
+      "sha256": "f700cd9d52e6777333ece6d74edecaa18b35bda15f0a7e64ff7f9fb000b15578"
+    },
+    {
+      "path": "reports/astra-closure-20261130/explorer_c/CONVEX_CYCLE_BLOCK_CHECKS.md",
+      "bytes": 1862,
+      "sha256": "09b5e61e264c91227a2dcdc90b4bfe5c4c711722da42ffae9e848cbdf98e9b58"
+    },
+    {
+      "path": "reports/astra-closure-20261130/explorer_c/GUARDED_SWAP_MINIMUM_CHECKS.md",
+      "bytes": 1259,
+      "sha256": "030faa121ac12fa447f68e7fd728b855a1d8dba4c09d987879b0214618e4520b"
+    },
+    {
+      "path": "research/astra-closure-20261130/README.md",
+      "bytes": 12519,
+      "sha256": "b9386028e9fa188ee8c671120513e85a3607fea25ef150daca0f6d313b3469dd"
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/BoundedClockCounterexample.lean",
+      "bytes": 1295,
+      "sha256": "62aa77b7d14544ef8c220b815187ede81cc2d4cd21a71f7f71b2067d767c7ce5"
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/OUTSIDE_CLOSURE_CLAIM_CHECK.md",
+      "bytes": 2826,
+      "sha256": "57e9dc4330973e10538f29658802c9580cd61282462e1ffb37918a9577f6420b"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/CONSECUTIVE_PHASES_CANCEL_THE_WHOLE_PLUS_FACTOR.md",
+      "bytes": 13114,
+      "sha256": "36367b16cac9eb42ad189a9c88c668f172bee9fca2412ad68469749e3042c189"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/LOCAL_INTEGRALITY_AND_ALL_ROTATIONS_AT_THE_CRITICAL_SLOPE.md",
+      "bytes": 10447,
+      "sha256": "34cfe6038470e6c2e5cd9a6cf882aea239f1b4e89f43043eb075edee10cb5dae"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/SwapCells.lean",
+      "bytes": 2346,
+      "sha256": "3f9ae649f7a2fb3ccb47a67d45a42af5b0f3b660bf00eac260917702a8b40d25"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/check_plus_swap_cells.py",
+      "bytes": 4361,
+      "sha256": "fcb219a3f20adafb314043b89c9753108289e14912bbf5d1698c9fbea590ef0d"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/check_rational_cycle_windows.py",
+      "bytes": 2927,
+      "sha256": "9f37312b6dd170273a2c654d5a7621e73ef66328d3638d9724d9de352bdb698c"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/CONVEX_DIGITS_FOR_CYCLE_BLOCKS.md",
+      "bytes": 10070,
+      "sha256": "3d9605f8a96b776422794d73c0d8bdd16c2e783ce074f6a0ef0d820b688e8a90"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/GUARDED_SWAP_MINIMUM.md",
+      "bytes": 4308,
+      "sha256": "71dcc5e28f46b06bd9e455fb3d0b01aa7b4dafdc3cab41b6703de9ef6e0d68a7"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/check_convex_cycle_blocks.py",
+      "bytes": 5955,
+      "sha256": "0298a54ece8134809ac2bfdb1b816b217ab3823b7402dac93ddb13e20c59d867"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/check_guarded_swap_minimum.py",
+      "bytes": 2566,
+      "sha256": "1b3dbeceda35af9d2a9307531f727c2aad09873839a24e1425b1c2c5d2d4b468"
+    }
+  ],
+  "imported_agent_sources": [
+    {
+      "agent": "closure_b",
+      "commits": [
+        "8a934954e93eb310387f8b5b4e030fbc6c99551b",
+        "db5636225f5fc673f82fb20e87d9fb8aa17bf5a0",
+        "451bb252f04ab2072dc26294f535588a4f67c75e",
+        "664511cfa399aecd07514329c44327ef19596bfc"
+      ]
+    },
+    {
+      "agent": "closure_c",
+      "commits": [
+        "11e80091b5d4fda21b6147cd832692e1b9b7a72c",
+        "029b0170857b021fc49ead170bac559aa681c664"
+      ]
+    }
+  ],
+  "review": "Coordinator reconstructed the written proofs at these source bytes; exact scope and exclusions in CHECKPOINT_03_REVIEW.md. Six additional local Lean roots and four normal/optimized replay pairs are recorded in CHECKPOINT_03_REPLAY.json. No infinite theorem was compiled in Lean.",
+  "mathematical_status": "No universal cycle exclusion or escape exclusion; full Collatz remains unproved."
+}

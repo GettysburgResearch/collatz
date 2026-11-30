@@ -1,0 +1,5 @@
+'MixedComponent.lastOddLedger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedComponent.oddInverseDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedComponent.evenInverseDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedComponent.distinctWordWeightSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedComponent.lastOddFirstEntryWeight' depends on axioms: [propext, Classical.choice, Quot.sound]

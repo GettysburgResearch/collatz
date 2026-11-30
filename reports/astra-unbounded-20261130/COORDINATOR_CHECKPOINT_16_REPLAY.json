@@ -1,0 +1,209 @@
+{
+  "checkpoint": 16,
+  "programs": [
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_ordinary_schur_triples.py",
+      "sha256": "e3fcc517df9b9cc2346b6ad138d31bdac6330df9cf763f1fcb99d41a211b260b",
+      "git_blob": "35417c1fca5c018931058ca95d0ed0abed91e58d",
+      "source_commit": "7f10145e17c08ae69cc1eb70ae3db9ffa8c7e23b",
+      "runs": [
+        {
+          "configuration": "normal",
+          "command": [
+            "python",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_c/check_ordinary_schur_triples.py"
+          ],
+          "exit_code": 0,
+          "stdout": "fully evaluated ordinary strict Schur triples: 900\nadditional triples with no common even dilation: 450\nexact eleven-tick additive displacement resets: 19\n",
+          "output_chunk": "a1d0f6"
+        },
+        {
+          "configuration": "optimized",
+          "command": [
+            "python",
+            "-O",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_c/check_ordinary_schur_triples.py"
+          ],
+          "exit_code": 0,
+          "stdout": "fully evaluated ordinary strict Schur triples: 900\nadditional triples with no common even dilation: 450\nexact eleven-tick additive displacement resets: 19\n",
+          "output_chunk": "c0c8f0"
+        }
+      ],
+      "identical_outputs": true
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_power_dictionaries.py",
+      "sha256": "eb5f9131b2692589c69ea25fa1eab4c1e09942f59388d20e54e2da70b6cc9357",
+      "git_blob": "44ef06db2169c6361e1ef1e64d02bf57fa0d3a6f",
+      "source_commit": "989332806722b76e38dabe5a9710270306e7e4d5",
+      "runs": [
+        {
+          "configuration": "normal",
+          "command": [
+            "python",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_a/check_power_dictionaries.py"
+          ],
+          "exit_code": 0,
+          "stdout": "native tower prefix identities: 540\npositive polynomial paired dates: [(2, 8874), (4, 8439), (8, 8847), (16, 9427), (32, 9666)]\npositive input pairs (arrival, last odd above 1): [(18, [(56103, 341), (77700, 5)]), (56, [(58262, 5), (78348, 85)])]\n",
+          "output_chunk": "341ff5"
+        },
+        {
+          "configuration": "optimized",
+          "command": [
+            "python",
+            "-O",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_a/check_power_dictionaries.py"
+          ],
+          "exit_code": 0,
+          "stdout": "native tower prefix identities: 540\npositive polynomial paired dates: [(2, 8874), (4, 8439), (8, 8847), (16, 9427), (32, 9666)]\npositive input pairs (arrival, last odd above 1): [(18, [(56103, 341), (77700, 5)]), (56, [(58262, 5), (78348, 85)])]\n",
+          "output_chunk": "537974"
+        }
+      ],
+      "identical_outputs": true
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_reciprocal_power_pilots.py",
+      "sha256": "070a875e9d41e65a2778739877c42c32558f78f329aeb7eee6ef8b4959abebc7",
+      "git_blob": "d2e6c708bfa9b9ce6ea515f872245c7a924223eb",
+      "source_commit": "6fe43e556d1b0b8c79979b182705c8b4898601b7",
+      "runs": [
+        {
+          "configuration": "normal",
+          "command": [
+            "python",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_a/check_reciprocal_power_pilots.py"
+          ],
+          "exit_code": 0,
+          "stdout": "degrees checked: 519\nlargest first integer, degree, clearing clock: (880, 254, 525)\ndegree 131072 first integer and clearing clock: (22, 261565)\n",
+          "output_chunk": "45c5b1"
+        },
+        {
+          "configuration": "optimized",
+          "command": [
+            "python",
+            "-O",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_a/check_reciprocal_power_pilots.py"
+          ],
+          "exit_code": 0,
+          "stdout": "degrees checked: 519\nlargest first integer, degree, clearing clock: (880, 254, 525)\ndegree 131072 first integer and clearing clock: (22, 261565)\n",
+          "output_chunk": "be5f16"
+        }
+      ],
+      "identical_outputs": true
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_b/check_prime_square_clock_certificate.py",
+      "sha256": "e32f645ea62f23ada64db6ae5f808b49803a57f8b8941dc75e1e88dac8360430",
+      "git_blob": "c0b8cc932df9f83a44ca539eda1c7dee72a58c6e",
+      "source_commit": "d92a5dc6326e3bb17b48ae6727c63f5372195a2e",
+      "runs": [
+        {
+          "configuration": "normal",
+          "command": [
+            "python",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_b/check_prime_square_clock_certificate.py"
+          ],
+          "exit_code": 0,
+          "stdout": "p=167 root=(5, 40, 22) square=(91, 59, 32) ratio=531441/2097152\n",
+          "stderr": "",
+          "seconds": 0.036050935996172484
+        },
+        {
+          "configuration": "optimized",
+          "command": [
+            "python",
+            "-O",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_b/check_prime_square_clock_certificate.py"
+          ],
+          "exit_code": 0,
+          "stdout": "p=167 root=(5, 40, 22) square=(91, 59, 32) ratio=531441/2097152\n",
+          "stderr": "",
+          "seconds": 0.11762706300214631
+        }
+      ],
+      "identical_outputs": true
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_fixed_sum_cycle_repair.py",
+      "sha256": "ac148f0e036bfb14142f00fcf6ed5d357f35d1a2a66c4a152b81f25db177d48f",
+      "git_blob": "9a83992f8869c2579f78c7df15bc9afcf3e523be",
+      "source_commit": "15f7fa146e3d31821dd4bfe72b0a4d22ff783ae7",
+      "runs": [
+        {
+          "configuration": "normal",
+          "command": [
+            "python",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_c/check_fixed_sum_cycle_repair.py"
+          ],
+          "exit_code": 0,
+          "stdout": "target 1: 65 starts, maximum ten-tick blocks 4\ntarget 2: 65 starts, maximum ten-tick blocks 3\npadding 2 to 2, t=2, g=1: ((0,), (0,))\npadding 2 to 1, t=1, g=0: ((), ())\npadding 1 to 2, t=11, g=6: ((1, 3, 4, 5, 6, 9), (0, 1, 2, 3, 5, 7))\n",
+          "stderr": "",
+          "seconds": 0.04980221000005258
+        },
+        {
+          "configuration": "optimized",
+          "command": [
+            "python",
+            "-O",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_c/check_fixed_sum_cycle_repair.py"
+          ],
+          "exit_code": 0,
+          "stdout": "target 1: 65 starts, maximum ten-tick blocks 4\ntarget 2: 65 starts, maximum ten-tick blocks 3\npadding 2 to 2, t=2, g=1: ((0,), (0,))\npadding 2 to 1, t=1, g=0: ((), ())\npadding 1 to 2, t=11, g=6: ((1, 3, 4, 5, 6, 9), (0, 1, 2, 3, 5, 7))\n",
+          "stderr": "",
+          "seconds": 0.05328988099790877
+        }
+      ],
+      "identical_outputs": true
+    }
+  ],
+  "schur_lean": {
+    "source_commit": "ec7a538398e071f38df914e2bc76b9a6cbf5f8ba",
+    "path": "research/astra-unbounded-20261130/explorer_c/SchurCarryKernel.lean",
+    "sha256": "c5ca86931ce0be7df7138946d10199ed2c737c3e9ab7e1a920ca1bfb259a9c1d",
+    "git_blob": "6e7b5f11cda04709152bf4900f8dfa3f22a930f1",
+    "compiler": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "fresh_directory": "/workspace/scratch/33e8dff2e732/checkpoint16-replay/schur-lean",
+    "build_command": [
+      "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+      "-DwarningAsError=true",
+      "-o",
+      "SchurCarryKernel.olean",
+      "SchurCarryKernel.lean"
+    ],
+    "build_exit_code": 0,
+    "build_stdout": "'SchurCarry.traceOfEquation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SchurCarry.twoOddSum' depends on axioms: [propext, Quot.sound]\n'SchurCarry.swapResidue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SchurCarry.resetValues' does not depend on any axioms\n'SchurCarry.resetEquations' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "build_stderr": "",
+    "independent_import_source": "import SchurCarryKernel\n#print axioms SchurCarry.traceOfEquation\n#print axioms SchurCarry.twoOddSum\n#print axioms SchurCarry.swapResidue\n#print axioms SchurCarry.resetValues\n#print axioms SchurCarry.resetEquations\n",
+    "independent_import_command": [
+      "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+      "-DwarningAsError=true",
+      "-o",
+      "Audit.olean",
+      "Audit.lean"
+    ],
+    "independent_import_exit_code": 0,
+    "independent_import_stdout": "'SchurCarry.traceOfEquation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SchurCarry.twoOddSum' depends on axioms: [propext, Quot.sound]\n'SchurCarry.swapResidue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SchurCarry.resetValues' does not depend on any axioms\n'SchurCarry.resetEquations' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "independent_import_stderr": "",
+    "seconds": 2.2591486609962885,
+    "selected_roots": 5,
+    "source_scan_matches": [],
+    "scope": "Native finite-word sufficiency, universal two-odd carry identity, mod-nine orientation, nineteen explicit displacement resets and their four-odd tapes. Full infinite synthesis and physical-window theorem are written, not formalized here."
+  },
+  "counts": {
+    "supporting_arithmetic_standard_axiom_roots": 60,
+    "packet_universal_signed_roots": 3,
+    "parallel_universal_square_roots_rebuilt": 3,
+    "separately_disclosed_native_cover": 1
+  },
+  "scope": "The finite programs and five named Schur arithmetic roots were independently executed in this pass. All infinite analytic, prime, density, approximation, and full ordinary synthesis results remain written arguments with stated dependencies. No proof of Collatz."
+}

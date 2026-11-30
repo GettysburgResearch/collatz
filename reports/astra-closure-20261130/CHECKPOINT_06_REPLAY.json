@@ -1,0 +1,96 @@
+{
+  "schema": "collatz-continuation-closing-replay/v1",
+  "observed_utc": "2026-11-30 15:57:38 UTC",
+  "scope": "Independent finite arithmetic replays. These executions do not verify the analytic limit, outside input theorems, or the Collatz conjecture.",
+  "finite_interfaces": {
+    "program": "research/astra-closure-20261130/coordinator/check_final_interfaces.py",
+    "normal_argv": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "research/astra-closure-20261130/coordinator/check_final_interfaces.py"
+    ],
+    "optimized_argv": [
+      "python",
+      "-X",
+      "utf8",
+      "-O",
+      "-B",
+      "research/astra-closure-20261130/coordinator/check_final_interfaces.py"
+    ],
+    "normal": {
+      "chunk_id": "914687",
+      "wall_time_seconds": 0.214114977,
+      "exit_code": 0,
+      "original_token_count": 99,
+      "output": "{\n  \"scope\": \"finite arithmetic only; no Collatz proof\",\n  \"group\": {\n    \"generator_instances\": 12288,\n    \"verified_physical_sources\": 3243,\n    \"height_one_minus_height_two\": 1\n  },\n  \"prefix_projection\": {\n    \"depths\": [\n      1,\n      10\n    ],\n    \"conditional_prefix_rows\": 4082\n  },\n  \"rational_centers\": {\n    \"rational_center_pairs\": 1536,\n    \"standard_source_deadlines\": 96\n  }\n}\n"
+    },
+    "optimized": {
+      "chunk_id": "1dd715",
+      "wall_time_seconds": 0.323643756,
+      "exit_code": 0,
+      "original_token_count": 99,
+      "output": "{\n  \"scope\": \"finite arithmetic only; no Collatz proof\",\n  \"group\": {\n    \"generator_instances\": 12288,\n    \"verified_physical_sources\": 3243,\n    \"height_one_minus_height_two\": 1\n  },\n  \"prefix_projection\": {\n    \"depths\": [\n      1,\n      10\n    ],\n    \"conditional_prefix_rows\": 4082\n  },\n  \"rational_centers\": {\n    \"rational_center_pairs\": 1536,\n    \"standard_source_deadlines\": 96\n  }\n}\n"
+    },
+    "byte_identical_stdout": true,
+    "result": {
+      "scope": "finite arithmetic only; no Collatz proof",
+      "group": {
+        "generator_instances": 12288,
+        "verified_physical_sources": 3243,
+        "height_one_minus_height_two": 1
+      },
+      "prefix_projection": {
+        "depths": [
+          1,
+          10
+        ],
+        "conditional_prefix_rows": 4082
+      },
+      "rational_centers": {
+        "rational_center_pairs": 1536,
+        "standard_source_deadlines": 96
+      }
+    }
+  },
+  "mixed_contacts": {
+    "program": "research/astra-closure-20261130/explorer_e/check_mixed_contacts.py",
+    "normal_argv": [
+      "python",
+      "-X",
+      "utf8",
+      "-B",
+      "research/astra-closure-20261130/explorer_e/check_mixed_contacts.py"
+    ],
+    "optimized_argv": [
+      "python",
+      "-X",
+      "utf8",
+      "-O",
+      "-B",
+      "research/astra-closure-20261130/explorer_e/check_mixed_contacts.py"
+    ],
+    "normal": {
+      "chunk_id": "7bf29e",
+      "wall_time_seconds": 0.252732214,
+      "exit_code": 0,
+      "original_token_count": 234,
+      "output": "{\n  \"reference_cases\": 2464,\n  \"positive_crt\": {\n    \"pairs\": 644,\n    \"raw_arm_ticks\": 222824,\n    \"largest_seam_bits\": 322\n  },\n  \"finite_row\": {\n    \"half_ticks\": 20912,\n    \"outer_e\": 1,\n    \"outer_i\": 13,\n    \"independent_middle_pairs\": 1367,\n    \"rows\": [\n      {\n        \"order\": 0,\n        \"denominator_bits\": 20904,\n        \"seam_floor\": 110898,\n        \"least_boundary_floor\": 85643,\n        \"largest_boundary_floor\": 4667988\n      },\n      {\n        \"order\": 1,\n        \"denominator_bits\": 20904,\n        \"seam_floor\": 147782,\n        \"least_boundary_floor\": 85595,\n        \"largest_boundary_floor\": 6220526\n      },\n      {\n        \"order\": 2,\n        \"denominator_bits\": 20904,\n        \"seam_floor\": 123239,\n        \"least_boundary_floor\": 73498,\n        \"largest_boundary_floor\": 5187424\n      }\n    ]\n  },\n  \"fixed_source_limit\": {\n    \"lifted_pairs\": 128,\n    \"longest_native_prefix\": 256,\n    \"extra_steps\": 3\n  }\n}\n"
+    },
+    "optimized": {
+      "chunk_id": "53c33b",
+      "wall_time_seconds": 0.362647904,
+      "exit_code": 0,
+      "original_token_count": 234,
+      "output": "{\n  \"reference_cases\": 2464,\n  \"positive_crt\": {\n    \"pairs\": 644,\n    \"raw_arm_ticks\": 222824,\n    \"largest_seam_bits\": 322\n  },\n  \"finite_row\": {\n    \"half_ticks\": 20912,\n    \"outer_e\": 1,\n    \"outer_i\": 13,\n    \"independent_middle_pairs\": 1367,\n    \"rows\": [\n      {\n        \"order\": 0,\n        \"denominator_bits\": 20904,\n        \"seam_floor\": 110898,\n        \"least_boundary_floor\": 85643,\n        \"largest_boundary_floor\": 4667988\n      },\n      {\n        \"order\": 1,\n        \"denominator_bits\": 20904,\n        \"seam_floor\": 147782,\n        \"least_boundary_floor\": 85595,\n        \"largest_boundary_floor\": 6220526\n      },\n      {\n        \"order\": 2,\n        \"denominator_bits\": 20904,\n        \"seam_floor\": 123239,\n        \"least_boundary_floor\": 73498,\n        \"largest_boundary_floor\": 5187424\n      }\n    ]\n  },\n  \"fixed_source_limit\": {\n    \"lifted_pairs\": 128,\n    \"longest_native_prefix\": 256,\n    \"extra_steps\": 3\n  }\n}\n"
+    },
+    "byte_identical": true
+  },
+  "local_lean": {
+    "new_roots": 0,
+    "total_continuation_roots": 29,
+    "modules": 7,
+    "scope": "Earlier observed local builds remain unchanged; no analytic closing theorem is formalized here."
+  }
+}

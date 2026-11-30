@@ -1,0 +1,96 @@
+{
+  "schema": "collatz-continuation-source-inventory/v1",
+  "parent_published_commit": "48305b9d8f6695ce89b0d5781b2a2b1ff2950d90",
+  "scope": "whole-determinant distribution, actual least periods, ordinary meeting counts, reviewed source links and observed finite/Lean execution; not a Collatz proof",
+  "source_files": [
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_04_REPLAY.json",
+      "bytes": 3869,
+      "sha256": "ef4dda72918cb13c28ceececc93d81d1c0c6b6648b5d0a1ef215f20aaec2c932"
+    },
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_04_REVIEW.md",
+      "bytes": 14239,
+      "sha256": "f82f7d9adcd6e62c215df8d7f3c4e2c9267cd86414d9a64b4de3bd2fbdcd70f4"
+    },
+    {
+      "path": "reports/astra-closure-20261130/explorer_b/POSITIVE_GRID_AND_MOVING_ROOT_REVIEW.md",
+      "bytes": 4793,
+      "sha256": "7cea3e2b041a25b34c2cd975791a1bd4ba9408fdcb10c8dc07b323dea8313214"
+    },
+    {
+      "path": "reports/astra-closure-20261130/explorer_b/critical_predecessor_checks.txt",
+      "bytes": 917,
+      "sha256": "cd48748ed8cc30b28ff8d43de5f9b809324ab3b3b03d2805b6bee073ac607d70"
+    },
+    {
+      "path": "reports/astra-closure-20261130/explorer_d/whole_determinant_gcd.json",
+      "bytes": 528,
+      "sha256": "34e45fcee194df104585b66a2fd010beb1a88d146f803054198ec79660dcc121"
+    },
+    {
+      "path": "research/astra-closure-20261130/README.md",
+      "bytes": 15312,
+      "sha256": "974d774cc61a9620094ec8fdf48f40c4a0f23c0bf9f266f8c814bb59de364e62"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/CONSECUTIVE_PHASES_CANCEL_THE_WHOLE_PLUS_FACTOR.md",
+      "bytes": 13114,
+      "sha256": "8af90648c6446d16969e76db1b855d4e194df92a31f0d255402a582aea647f77"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/POSITIVE_PREDECESSORS_ON_CRITICAL_WORD_ROWS.md",
+      "bytes": 9670,
+      "sha256": "d852f5ecf85af094d3eb9c11f607f1fa35b9ac3321fa7bde8c18b95b8f67fbc5"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/PositivePredecessors.lean",
+      "bytes": 2554,
+      "sha256": "1eb58fdb8b2ad9ffb9143db904c144a47e3ce0406e20ce7f205a45f3b2d0b5fb"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/check_critical_predecessors.py",
+      "bytes": 6365,
+      "sha256": "5752940d6b3bc0dee01bca3f49aebb81d10dd4b5f229e3aae610318c50a39379"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/CONVEX_DIGITS_FOR_CYCLE_BLOCKS.md",
+      "bytes": 10070,
+      "sha256": "8302e0f19dab1a33cd6fd026bf5cdeb1e1c10d0285b1de7a86b06f86aed16d90"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/GUARDED_SWAP_MINIMUM.md",
+      "bytes": 4308,
+      "sha256": "f004b5b73007bbdb09f3b7886eff030f96204162871ef6af1535b7cbfa26103d"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_d/ORDINARY_LEAST_PERIODS_IN_TRANSLATED_INTERVALS.md",
+      "bytes": 7205,
+      "sha256": "2fa15425fb313b73b5bb7804fefb0477a2ae7ea9f8e04c0c2bbcac75893cf496"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_d/WHOLE_DETERMINANT_GCD_LAW.md",
+      "bytes": 12535,
+      "sha256": "2de586bcae6ce9a250c684ddbea4fd70895c38f14ac88f339bf29fc71e3da661"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_d/check_whole_determinant_gcd.py",
+      "bytes": 5739,
+      "sha256": "637a44e76525f0e04b65f151fa8340bf02f285517f48b9864638a3a0f2603f09"
+    }
+  ],
+  "imported_local_agent_commits": [
+    "126eefea8d4b0182112a24ec301aeba9dec3f348",
+    "9ea0c34736eb3ee62e59daedff9ddcbd5d6a282e",
+    "865c88f52996b609ecac8621c92f2a4805738b30",
+    "23694da603c92cb430febc165703f1b336b29c0d"
+  ],
+  "independent_review": "CHECKPOINT_04_REVIEW.md reconstructs each written argument at the listed source scope. CHECKPOINT_04_REPLAY.json records the root executions. All inherited scripts and Lean sources outside the new predecessor module are unchanged. Cross-link repairs change only URLs.",
+  "lean_scope": {
+    "new_local_roots": 4,
+    "continuation_total": 29,
+    "modules": 7,
+    "outside_builds_replayed": false
+  },
+  "mathematical_status": "No universal cycle exclusion or escape exclusion. A single integer counterexample is not excluded by the population laws."
+}

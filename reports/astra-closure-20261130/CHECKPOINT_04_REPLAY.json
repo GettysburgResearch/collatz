@@ -1,0 +1,65 @@
+{
+  "schema": "collatz-continuation-replay/v1",
+  "scope": "Coordinator execution of the full-determinant finite checker; bounded exact identities, not an infinite probability theorem or Collatz proof",
+  "source_commit": "126eefea8d4b0182112a24ec301aeba9dec3f348",
+  "runs": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "543593",
+        "wall_time_seconds": 0.569738432,
+        "exit_code": 0,
+        "original_token_count": 132,
+        "output": "{\n  \"largest_sample_row\": {\n    \"determinant\": 111389,\n    \"length\": 17,\n    \"minimum_phases\": 1430,\n    \"minimum_prefix_injections\": 128,\n    \"total_variation\": \"157323/31857254\",\n    \"weight\": 9,\n    \"words\": 24310\n  },\n  \"length_limit\": 17,\n  \"minimum_phases\": 6967,\n  \"minimum_prefix_injections\": 308,\n  \"row_condition\": \"3^k < 2^s <= (s+1)3^k\",\n  \"rows\": 31,\n  \"translation_actions\": {\n    \"balanced_translation_words\": 11093,\n    \"maximum_observed_word_length\": 48,\n    \"modulus_upper_bound\": 257\n  },\n  \"words\": 108706\n}\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "4697d8",
+        "wall_time_seconds": 0.724627832,
+        "exit_code": 0,
+        "original_token_count": 132,
+        "output": "{\n  \"largest_sample_row\": {\n    \"determinant\": 111389,\n    \"length\": 17,\n    \"minimum_phases\": 1430,\n    \"minimum_prefix_injections\": 128,\n    \"total_variation\": \"157323/31857254\",\n    \"weight\": 9,\n    \"words\": 24310\n  },\n  \"length_limit\": 17,\n  \"minimum_phases\": 6967,\n  \"minimum_prefix_injections\": 308,\n  \"row_condition\": \"3^k < 2^s <= (s+1)3^k\",\n  \"rows\": 31,\n  \"translation_actions\": {\n    \"balanced_translation_words\": 11093,\n    \"maximum_observed_word_length\": 48,\n    \"modulus_upper_bound\": 257\n  },\n  \"words\": 108706\n}\n"
+      }
+    }
+  ],
+  "normal_optimized_outputs_identical": true,
+  "locally_compiled_lean_roots_added": 4,
+  "continuation_audited_lean_roots_retained": 29,
+  "outside_lean_claims": "Paper245 reports its fixed-modulus theorem in Lean; Chudnovsky2610.28079 Theorem11.1 reports the rational logarithm-ratio bound. Neither outside build was replayed locally.",
+  "positive_predecessor_source_commit": "23694da603c92cb430febc165703f1b336b29c0d",
+  "positive_predecessor_runs": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "2bb010",
+        "wall_time_seconds": 0.084970832,
+        "exit_code": 0,
+        "original_token_count": 54,
+        "output": "Inverse paths through depth 12 at 34 targets: 4459\nPositive determinant, nonzero-grade lifts through length 12: 19233; returns: 12\nPositive lifts to three prescribed targets, two heights each through length 8: 3012\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "0bdfa8",
+        "wall_time_seconds": 0.12321639,
+        "exit_code": 0,
+        "original_token_count": 54,
+        "output": "Inverse paths through depth 12 at 34 targets: 4459\nPositive determinant, nonzero-grade lifts through length 12: 19233; returns: 12\nPositive lifts to three prescribed targets, two heights each through length 8: 3012\n"
+      }
+    }
+  ],
+  "positive_predecessor_outputs_identical": true,
+  "positive_predecessor_lean": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "07f50c",
+      "wall_time_seconds": 1.518876458,
+      "exit_code": 0,
+      "original_token_count": 87,
+      "output": "'PositivePredecessors.inverse_branches' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PositivePredecessors.gap_residue' depends on axioms: [propext, Classical.choice, Quot.sound]\n'PositivePredecessors.paths_upper' depends on axioms: [propext, Quot.sound]\n'PositivePredecessors.endpoint_gap' depends on axioms: [propext, Quot.sound]\n"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "collatz-continuation-source-inventory/v1",
+  "parent_published_commit": "9862c86dc1bbc350457cfb703ab38c33b9c4e658",
+  "scope": "Closing group lift, fixed-source absorber and rare-grade Fourier interfaces; written proofs and finite arithmetic; no full Collatz proof",
+  "source_files": [
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_06_REPLAY.json",
+      "bytes": 5514,
+      "sha256": "0d42fcf71dbbf759c587fc1d46c951fe7499974978b34c1fe488d0fe19206ce9"
+    },
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_06_REVIEW.md",
+      "bytes": 10652,
+      "sha256": "c53da48514444613bd196638e187fc49d966484fbd13eff0b637c340f54abf04"
+    },
+    {
+      "path": "reports/astra-closure-20261130/explorer_e/mixed_contacts.json",
+      "bytes": 933,
+      "sha256": "33b21702f66856f48b82301c35447325a59eba35c66ed982692d7667806abd3d"
+    },
+    {
+      "path": "research/astra-closure-20261130/FINAL_HANDOFF.md",
+      "bytes": 14641,
+      "sha256": "f3b43549d1526d394191fa7c7c66161f4129ce395a14076fda139ec57eaf6814"
+    },
+    {
+      "path": "research/astra-closure-20261130/README.md",
+      "bytes": 19386,
+      "sha256": "eb0cf06ef1db28ae246c20d1a84c26bc17f81f4b219574f2469af4e47aae7b94"
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/check_final_interfaces.py",
+      "bytes": 4562,
+      "sha256": "a300dbf9085bfd0ae835960c61d4700c78ac87fb2406c1c65eaaea0fba301098"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_d/GROUP_LIFT_AT_THE_STANDARD_COMPONENT.md",
+      "bytes": 5955,
+      "sha256": "5741167d53c83f1a4dc88a35cc290e95de61107c2f982dbfc9e7f8679af683c8"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_e/MIXED_CONTACTS_AT_AN_ORDINARY_PHASE.md",
+      "bytes": 13772,
+      "sha256": "0d20c77c47706c1d4ec3452ee497d15d3fae6cb37e3175eeaf524441fe410329"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_e/check_mixed_contacts.py",
+      "bytes": 6624,
+      "sha256": "2f6bc3d2b6b8da9694efb1c13b5db26431fa1d7367a11aa3c41843335e99e1b6"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_f/THE_TWO_SIDES_OF_A_RARE_GRADE_EVENT.md",
+      "bytes": 8134,
+      "sha256": "d86f1aa643166c022e52c4993570edde7fce72d56c44a1623a1e0116c0ced9ec"
+    }
+  ],
+  "local_agent_commits": [
+    "025f722eb36de562f8893ac972e87fda59404a02",
+    "8b3c928d652d49176cb177b7c86c414a68fe1730",
+    "1e8af9bb44af41d93e01da2ebdc31e3986bbabb0"
+  ],
+  "local_lean": {
+    "new_roots": 0,
+    "total_continuation_roots": 29,
+    "modules": 7
+  },
+  "external_inputs": [
+    {
+      "source": "https://doi.org/10.5281/zenodo.23269488",
+      "scope": "Leen v2 natural-density, first-minimum clock and progression interfaces retained from resident reconstruction. Direct DOI and Zenodo retrieval were unavailable in the closing review. No local proof or formal build of these inputs is claimed."
+    },
+    {
+      "source": "https://www.proofatlas.ai/proofs/artifact.collatz.predecessors_positive_lower_density.v001.html",
+      "scope": "Primary formalization record retrieved: positive lower density for predecessors of each fixed positive target coprime to three; reported successful outside Lean build, not rebuilt locally."
+    }
+  ],
+  "attribution_sources": [
+    {
+      "source": "https://stefan-kohl.github.io/articles/collatzgroups.pdf",
+      "scope": "Primary group definition and transitivity equivalence retrieved."
+    },
+    {
+      "source": "https://arxiv.org/html/math/0411140v2",
+      "scope": "Primary readable Applegate-Lagarias semigroup theorem and modified-iteration construction retrieved after garbled PDF extraction."
+    },
+    {
+      "source": "https://rstation.ai/problems/collatz/papers/81",
+      "scope": "Primary v2 linear absorber and exact-residue scope retrieved; /v2 path unavailable."
+    }
+  ],
+  "timing": {
+    "continuation_started_utc": "2026-11-30T11:34:37Z",
+    "closing_review_clock_utc": "2026-11-30T15:57:38Z",
+    "seconds_to_closing_review_clock": 15781,
+    "note": "The previously completed nine-hour pass is a separate interval. Final validation and publication occur after this closing review clock."
+  }
+}

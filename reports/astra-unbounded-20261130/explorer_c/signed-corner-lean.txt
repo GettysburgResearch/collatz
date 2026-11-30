@@ -1,0 +1,3 @@
+'CornerCover.finiteSignedCornerCover' depends on axioms: [propext,
+ Quot.sound,
+ finiteSignedCornerCover._native.native_decide.ax_1_1]

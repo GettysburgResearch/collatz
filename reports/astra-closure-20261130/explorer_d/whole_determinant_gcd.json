@@ -1,0 +1,22 @@
+{
+  "largest_sample_row": {
+    "determinant": 111389,
+    "length": 17,
+    "minimum_phases": 1430,
+    "minimum_prefix_injections": 128,
+    "total_variation": "157323/31857254",
+    "weight": 9,
+    "words": 24310
+  },
+  "length_limit": 17,
+  "minimum_phases": 6967,
+  "minimum_prefix_injections": 308,
+  "row_condition": "3^k < 2^s <= (s+1)3^k",
+  "rows": 31,
+  "translation_actions": {
+    "balanced_translation_words": 11093,
+    "maximum_observed_word_length": 48,
+    "modulus_upper_bound": 257
+  },
+  "words": 108706
+}

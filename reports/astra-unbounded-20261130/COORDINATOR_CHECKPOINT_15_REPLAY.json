@@ -1,0 +1,108 @@
+{
+  "checkpoint": 15,
+  "programs": [
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_synchronous_positive_pairs.py",
+      "source_commit": "964d928663a1d654d55facd0c513ad9eb5b70413",
+      "sha256": "96e11551ece7df4fd65fde4e5c68a13b74ed75efe08ebe9769c55cd5b05fbc27",
+      "git_blob": "31f59280a8489f62a9ec145609786b46a645736d",
+      "runs": [
+        {
+          "configuration": "normal",
+          "command": [
+            "python",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_c/check_synchronous_positive_pairs.py"
+          ],
+          "exit_code": 0,
+          "stdout": "512 targets, certified asymmetric seeds: 8172\n10 nearest-lattice positive brackets at center 1, target 3; max precision 19\nadditional exact bracket: t=1, s=22, k=13, delta=106/1594323\nadditional exact bracket: t=3, s=20, k=12, delta=904/531441\nadditional exact bracket: t=5, s=22, k=13, delta=3616/1594323\nadditional exact bracket: t=7, s=22, k=13, delta=23168/1594323\n",
+          "output_chunk": "a03d40"
+        },
+        {
+          "configuration": "optimized",
+          "command": [
+            "python",
+            "-O",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_c/check_synchronous_positive_pairs.py"
+          ],
+          "exit_code": 0,
+          "stdout": "512 targets, certified asymmetric seeds: 8172\n10 nearest-lattice positive brackets at center 1, target 3; max precision 19\nadditional exact bracket: t=1, s=22, k=13, delta=106/1594323\nadditional exact bracket: t=3, s=20, k=12, delta=904/531441\nadditional exact bracket: t=5, s=22, k=13, delta=3616/1594323\nadditional exact bracket: t=7, s=22, k=13, delta=23168/1594323\n",
+          "output_chunk": "a880d7"
+        }
+      ],
+      "identical_outputs": true
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_c/check_two_target_local_templates.py",
+      "source_commit": "58f75a84d5018adac76a4d8842d509e7ad965515",
+      "sha256": "baae0af5af42c82cea3455d3c8bc5c6189246c1a35026118cd992e27a2d564e8",
+      "git_blob": "634c3a58e73da315c371d44a1ec47af2505053f0",
+      "runs": [
+        {
+          "configuration": "normal",
+          "command": [
+            "python",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_c/check_two_target_local_templates.py"
+          ],
+          "exit_code": 0,
+          "stdout": "compressed synchronized two-target templates: 384\nmaximum exact grade: 92\nmaximum binary length of a stored odd-date gap: 152\nauxiliary unit-subset-sum moduli: 67\n",
+          "output_chunk": "8a1f0a"
+        },
+        {
+          "configuration": "optimized",
+          "command": [
+            "python",
+            "-O",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_c/check_two_target_local_templates.py"
+          ],
+          "exit_code": 0,
+          "stdout": "compressed synchronized two-target templates: 384\nmaximum exact grade: 92\nmaximum binary length of a stored odd-date gap: 152\nauxiliary unit-subset-sum moduli: 67\n",
+          "output_chunk": "8be49e"
+        }
+      ],
+      "identical_outputs": true
+    },
+    {
+      "path": "research/astra-unbounded-20261130/explorer_a/check_power_dictionaries.py",
+      "source_commit": "b152eec0",
+      "sha256": "d6cf2e22b6e71f245399f544415a73fca7e410abe76407cb32ad232484756cb4",
+      "git_blob": "ba0952228ae9e8d7ad58139cfc599b95d7a19b5c",
+      "runs": [
+        {
+          "configuration": "normal",
+          "command": [
+            "python",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_a/check_power_dictionaries.py"
+          ],
+          "exit_code": 0,
+          "stdout": "native tower prefix identities: 540\npositive polynomial paired dates: [(2, 8874), (4, 8439), (8, 8847), (16, 9427), (32, 9666)]\n",
+          "output_chunk": "2b560b"
+        },
+        {
+          "configuration": "optimized",
+          "command": [
+            "python",
+            "-O",
+            "-B",
+            "research/astra-unbounded-20261130/explorer_a/check_power_dictionaries.py"
+          ],
+          "exit_code": 0,
+          "stdout": "native tower prefix identities: 540\npositive polynomial paired dates: [(2, 8874), (4, 8439), (8, 8847), (16, 9427), (32, 9666)]\n",
+          "output_chunk": "c54ebd"
+        }
+      ],
+      "identical_outputs": true
+    }
+  ],
+  "verification_scope": "Independent finite arithmetic replay from the integrated repository after full source inspection. Each program uses explicit checks active under Python optimization. No infinite density, recurrence, prime, or Collatz conclusion is proved by these finite executions. The compressed two-target program checks enormous odd dates symbolically, not by running their full raw paths.",
+  "lean_counts": {
+    "finite_support_standard_axiom_roots": 55,
+    "packet_universal_signed_roots": 3,
+    "parallel_universal_square_roots_rebuilt": 3,
+    "separately_disclosed_native_cover": 1
+  }
+}

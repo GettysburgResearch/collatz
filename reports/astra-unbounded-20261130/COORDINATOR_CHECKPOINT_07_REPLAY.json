@@ -1,0 +1,125 @@
+{
+  "base_checkpoint": "71bccab00240a3d105d77c5fec6ce1ba124fded2",
+  "science_head": "7560a9672718e8ffd07e4874e01b4e110cff4ee4",
+  "finite": {
+    "critical_calendars": {
+      "source": "research/astra-unbounded-20261130/explorer_a/check_critical_calendars.py",
+      "source_sha256": "eb9e62d90889e9fccfeb3c552572fbda66c9322620d81ce847e005ceacb9a4bb",
+      "runs": [
+        {
+          "command": [
+            "python",
+            "-X",
+            "utf8",
+            "-B",
+            "/workspace/scratch/33e8dff2e732/collatz/research/astra-unbounded-20261130/explorer_a/check_critical_calendars.py"
+          ],
+          "mode": "normal",
+          "exit_code": 0,
+          "seconds": 0.5582539749993884,
+          "stdout": "{\n  \"aligned_candidates\": 27886,\n  \"counted_suffix_certificates\": 5708,\n  \"frozen_ternary_residues\": 3840,\n  \"higher_odd_count_certificates\": 1456,\n  \"shorter_arm_certificates\": 1890\n}\n",
+          "stderr": "",
+          "stdout_sha256": "99fbd7a4ad9c256e3acdb79c19660ca4c6de5c9af859ae05007c0c3ed9cf4a3c"
+        },
+        {
+          "command": [
+            "python",
+            "-X",
+            "utf8",
+            "-B",
+            "-O",
+            "/workspace/scratch/33e8dff2e732/collatz/research/astra-unbounded-20261130/explorer_a/check_critical_calendars.py"
+          ],
+          "mode": "optimized",
+          "exit_code": 0,
+          "seconds": 0.4566516189988761,
+          "stdout": "{\n  \"aligned_candidates\": 27886,\n  \"counted_suffix_certificates\": 5708,\n  \"frozen_ternary_residues\": 3840,\n  \"higher_odd_count_certificates\": 1456,\n  \"shorter_arm_certificates\": 1890\n}\n",
+          "stderr": "",
+          "stdout_sha256": "99fbd7a4ad9c256e3acdb79c19660ca4c6de5c9af859ae05007c0c3ed9cf4a3c"
+        }
+      ],
+      "identical_stdout": true
+    },
+    "padded_landings": {
+      "source": "research/astra-unbounded-20261130/explorer_b/check_padded_landings.py",
+      "source_sha256": "37e1ace100fd4b4d9d7ec408d4be7b7cc264abf6ce531069907e3540e000a678",
+      "runs": [
+        {
+          "command": [
+            "python",
+            "-X",
+            "utf8",
+            "-B",
+            "/workspace/scratch/33e8dff2e732/collatz/research/astra-unbounded-20261130/explorer_b/check_padded_landings.py"
+          ],
+          "mode": "normal",
+          "exit_code": 0,
+          "seconds": 0.17245892199935042,
+          "stdout": "actual grade-matched first landings: 96\npositive ternary allocations on both factors: 2\nlargest raw landing date: 47\nlargest landing ratio to its factor: 239/120\n",
+          "stderr": "",
+          "stdout_sha256": "c6a728504d58ba99410f1543df7807ad3288a1d58a715b7659bae2e164b44ab2"
+        },
+        {
+          "command": [
+            "python",
+            "-X",
+            "utf8",
+            "-B",
+            "-O",
+            "/workspace/scratch/33e8dff2e732/collatz/research/astra-unbounded-20261130/explorer_b/check_padded_landings.py"
+          ],
+          "mode": "optimized",
+          "exit_code": 0,
+          "seconds": 0.23367314699862618,
+          "stdout": "actual grade-matched first landings: 96\npositive ternary allocations on both factors: 2\nlargest raw landing date: 47\nlargest landing ratio to its factor: 239/120\n",
+          "stderr": "",
+          "stdout_sha256": "c6a728504d58ba99410f1543df7807ad3288a1d58a715b7659bae2e164b44ab2"
+        }
+      ],
+      "identical_stdout": true
+    }
+  },
+  "lean": {
+    "PaddedLanding": {
+      "source": "research/astra-unbounded-20261130/explorer_b/PaddedLanding.lean",
+      "source_sha256": "1a378d1a3282b88160d5ac35486e14904cd1c06a516e3567e56af075826a7e43",
+      "roots": [
+        "evenHead",
+        "dyadicPadding",
+        "distributedPadding",
+        "evenRunCap"
+      ],
+      "runs": [
+        {
+          "label": "compile",
+          "command": [
+            "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+            "-o",
+            "PaddedLanding.olean",
+            "PaddedLanding.lean"
+          ],
+          "exit_code": 0,
+          "seconds": 3.1304993570010993,
+          "stdout": "'PaddedLanding.evenHead' depends on axioms: [propext, Quot.sound]\n'PaddedLanding.dyadicPadding' depends on axioms: [propext, Quot.sound]\n'PaddedLanding.distributedPadding' depends on axioms: [propext]\n'PaddedLanding.evenRunCap' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "label": "independent_import",
+          "command": [
+            "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+            "Audit.lean"
+          ],
+          "exit_code": 0,
+          "seconds": 0.34345066500100074,
+          "stdout": "'PaddedLanding.evenHead' depends on axioms: [propext, Quot.sound]\n'PaddedLanding.dyadicPadding' depends on axioms: [propext, Quot.sound]\n'PaddedLanding.distributedPadding' depends on axioms: [propext]\n'PaddedLanding.evenRunCap' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": ""
+        }
+      ]
+    }
+  },
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "new_standard_axiom_roots": 4,
+  "cumulative_standard_axiom_roots": 46,
+  "separate_prior_native_cover_roots": 1,
+  "status": "Finite checks only; analytic and infinite arguments remain source-qualified written proofs."
+}

@@ -1,0 +1,15 @@
+{
+  "length_limit": 7,
+  "signed_roots": 15,
+  "root_word_rows": 1905,
+  "eligible_unit_classes": 1397,
+  "first_entry_sums_before_unit_normalization_at_p_2": {
+    "1": "3/4",
+    "2": "3/4",
+    "3": "3/4",
+    "4": "3/4",
+    "5": "3/4",
+    "6": "3/4",
+    "7": "3/4"
+  }
+}

@@ -1,0 +1,5 @@
+'HereditaryTripling.oddLeft' depends on axioms: [propext, Quot.sound]
+'HereditaryTripling.zeroOne' depends on axioms: [propext, Quot.sound]
+'HereditaryTripling.floorColor' depends on axioms: [propext, Quot.sound]
+'HereditaryTripling.carryStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HereditaryTripling.rightRun' depends on axioms: [propext, Quot.sound]

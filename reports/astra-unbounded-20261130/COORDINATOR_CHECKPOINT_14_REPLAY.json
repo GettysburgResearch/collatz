@@ -1,0 +1,60 @@
+{
+  "source_commit": "ff76ee5ce70084cd600a74adaffb1989bd42b42a",
+  "sha256": "4037172cb5ad7bbb0ab1fd7b411dc66c89e497463cca0baf7cd5564cb9406858",
+  "git_blob": "cfab9d0a7802e2d3ad41eb2e78e3f434c1981835",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "runs": [
+    {
+      "configuration": "release",
+      "build_command": [
+        "g++",
+        "-std=c++17",
+        "-O3",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/workspace/scratch/33e8dff2e732/checkpoint14-replay/check_two_sided_sum_steering.cpp",
+        "-o",
+        "/workspace/scratch/33e8dff2e732/checkpoint14-replay/sum_release"
+      ],
+      "build_exit_code": 0,
+      "build_stdout": "",
+      "build_stderr": "",
+      "execution_exit_code": 0,
+      "execution_stdout": "Complete pair-word cross-check matched at all grades through eight ticks.\nHigh 22/14, all 4782969 reverse residues covered in [6q,16q), minimum 1.\nAll 4194304 starts at each of 94 interval sizes have an output run one longer.\nLow 11/6, all 729 reverse residues covered in [0,24q).\n",
+      "execution_stderr": "",
+      "build_and_run_seconds": 10.996404981000524
+    },
+    {
+      "configuration": "ubsan",
+      "build_command": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=undefined",
+        "/workspace/scratch/33e8dff2e732/checkpoint14-replay/check_two_sided_sum_steering.cpp",
+        "-o",
+        "/workspace/scratch/33e8dff2e732/checkpoint14-replay/sum_ubsan"
+      ],
+      "build_exit_code": 0,
+      "build_stdout": "",
+      "build_stderr": "",
+      "execution_exit_code": 0,
+      "execution_stdout": "Complete pair-word cross-check matched at all grades through eight ticks.\nHigh 22/14, all 4782969 reverse residues covered in [6q,16q), minimum 1.\nAll 4194304 starts at each of 94 interval sizes have an output run one longer.\nLow 11/6, all 729 reverse residues covered in [0,24q).\n",
+      "execution_stderr": "",
+      "build_and_run_seconds": 12.417701854996267
+    }
+  ],
+  "identical_outputs": true,
+  "verification_scope": "Exact finite ordinary carry-sum and interval coverage, with complete small-word cross-check. Infinite steering and real-fibre consequences are written deductions, not Lean-verified.",
+  "counts": {
+    "finite_support_standard_axiom_roots": 55,
+    "packet_universal_signed_roots": 3,
+    "parallel_universal_square_roots_rebuilt": 3,
+    "separately_disclosed_native_cover": 1
+  }
+}

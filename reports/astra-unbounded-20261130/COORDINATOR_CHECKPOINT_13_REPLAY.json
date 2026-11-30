@@ -1,0 +1,172 @@
+{
+  "checked_at_utc": "2026-11-30 06:12 UTC",
+  "source_commits": {
+    "b_residue_and_divisor": "536a637b577da899716e2131c4b43de8f0d6bbd2",
+    "b_fixed_product_ray": "a5e220be536b7c9a43ff55dc5869a20765753b68",
+    "a_prime_sums": [
+      "7e50343104122871ff746643c4cfdb4b4620c673",
+      "4f1275c1f8df7957fd6e7beb48ba722778aa2829",
+      "9cfe3bcf6e3e18d76a13396f29148a1eff4846c9"
+    ],
+    "c_joint_and_independent": "ba2b3148d0b1647fa8c085f80246c615f3c969f2",
+    "c_square_calendar": "4010adf87986a66dfedff1443ebbe79536efc227"
+  },
+  "file_hashes": {
+    "research/astra-unbounded-20261130/explorer_b/ResidueBlocks.lean": {
+      "sha256": "02e65ba986f9ef5680be43812cb4867fc5f686b7ba8831cad2e5b28b8a4077cf",
+      "git_blob": "5c6fa54a045fe3bc2997c6028bea7d157681af31"
+    },
+    "research/astra-unbounded-20261130/explorer_b/check_residue_blocks.py": {
+      "sha256": "fe6140e7cd41b353e9a3d83a3188f85c9b488228fa88f05238913cd21968b944",
+      "git_blob": "869e6395bee326f7032b1e078ebe93c3de70e374"
+    },
+    "research/astra-unbounded-20261130/explorer_c/check_cofinal_signed_landings.py": {
+      "sha256": "2566e171f380d935096d37026c8b1dbaf1c934c30109889e16df8c99cc29e450",
+      "git_blob": "6530e3ca478b25c68b3c2292ba1fa80cb6c63a4c"
+    },
+    "research/astra-unbounded-20261130/explorer_c/check_independent_grade_blocks.py": {
+      "sha256": "b51578b62baae0c0f236b55cc1e097acb82c0d51a40b187b274d0e19bc2edf86",
+      "git_blob": "245615958d358d33ba111acb0d7bf59a034a94e2"
+    },
+    "research/astra-unbounded-20261130/explorer_c/check_square_grade_calendars.py": {
+      "sha256": "d35fe1e4b4ccc713f1035ea034a51ca5de36f65895c01a364afa9878b46c5312",
+      "git_blob": "c375db1f2886d5f7254d5e5f296a9f3e6e462664"
+    },
+    "research/astra-unbounded-20261130/explorer_c/check_opposite_grade_sumset.py": {
+      "sha256": "48638f59b7ef0a946ff5bb6a9384108de447cd706016d08624b6b927e9e2e303",
+      "git_blob": "e7df9c291d2062cb8ac3710be354d6fe4768d2c6"
+    },
+    "research/astra-unbounded-20261130/explorer_c/check_signed_zero_landing.py": {
+      "sha256": "3bcb12b3a09e2579d233df714bcd279394adb5d7842af2e57f9c8be1a1e234a0",
+      "git_blob": "51b348fe0e5bc04ade69bf589951436da87fe474"
+    }
+  },
+  "lean": {
+    "compiler": "Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "fresh_environment": true,
+    "source": "research/astra-unbounded-20261130/explorer_b/ResidueBlocks.lean",
+    "build_command": "lean -DwarningAsError=true -o ResidueBlocks.olean ResidueBlocks.lean",
+    "initial_build": {
+      "chunk_id": "5b8738",
+      "wall_time_seconds": 1.001585765,
+      "session_id": 6753,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "completed_build": {
+      "chunk_id": "b5971d",
+      "wall_time_seconds": 0.000021372,
+      "exit_code": 0,
+      "original_token_count": 97,
+      "output": "'Collatz.Unbounded.ResidueBlocks.oddPowThree' depends on axioms: [propext, Quot.sound]\n'Collatz.Unbounded.ResidueBlocks.gradeNumeratorInject' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Collatz.Unbounded.ResidueBlocks.numeratorRange' depends on axioms: [propext, Quot.sound]\n'Collatz.Unbounded.ResidueBlocks.ternaryTranslation' depends on axioms: [propext, Quot.sound]\n"
+    },
+    "independent_import_source": "import ResidueBlocks\n#print axioms Collatz.Unbounded.ResidueBlocks.oddPowThree\n#print axioms Collatz.Unbounded.ResidueBlocks.gradeNumeratorInject\n#print axioms Collatz.Unbounded.ResidueBlocks.numeratorRange\n#print axioms Collatz.Unbounded.ResidueBlocks.ternaryTranslation\n",
+    "independent_import_command": "LEAN_PATH=<fresh-directory> lean -DwarningAsError=true -o Audit.olean Audit.lean",
+    "independent_import": {
+      "chunk_id": "848d65",
+      "wall_time_seconds": 0.264107471,
+      "exit_code": 0,
+      "original_token_count": 97,
+      "output": "'Collatz.Unbounded.ResidueBlocks.oddPowThree' depends on axioms: [propext, Quot.sound]\n'Collatz.Unbounded.ResidueBlocks.gradeNumeratorInject' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Collatz.Unbounded.ResidueBlocks.numeratorRange' depends on axioms: [propext, Quot.sound]\n'Collatz.Unbounded.ResidueBlocks.ternaryTranslation' depends on axioms: [propext, Quot.sound]\n"
+    },
+    "new_roots": 4,
+    "source_scan": {
+      "chunk_id": "36aa20",
+      "wall_time_seconds": 0.00002671,
+      "exit_code": 1,
+      "original_token_count": 0,
+      "output": ""
+    },
+    "qualification": "Four universal arithmetic roots supporting finite/modular constructions; no formalization of the full spectral, probabilistic, or prime theorems."
+  },
+  "python_runs": [
+    {
+      "path": "explorer_b/check_residue_blocks.py",
+      "arguments": [],
+      "normal": {
+        "chunk_id": "2872d2",
+        "wall_time_seconds": 0.002182342,
+        "exit_code": 0,
+        "original_token_count": 31,
+        "output": "native words 16383, two-step modular comparisons 8007, short modular transition rows 159, full physical progressions 1016\n"
+      },
+      "optimized": {
+        "chunk_id": "2b0b57",
+        "wall_time_seconds": 0.064711387,
+        "exit_code": 0,
+        "original_token_count": 31,
+        "output": "native words 16383, two-step modular comparisons 8007, short modular transition rows 159, full physical progressions 1016\n"
+      },
+      "identical_outputs": true
+    },
+    {
+      "path": "explorer_c/check_independent_grade_blocks.py",
+      "arguments": [],
+      "normal": {
+        "chunk_id": "c54a79",
+        "wall_time_seconds": 0.000007362,
+        "exit_code": 0,
+        "original_token_count": 74,
+        "output": "512 odd scales, 2048 sums, 16 ordered grade pairs:\n16777216 simultaneous nonempty residue cells.\ngrade 4, minimum with grades 4,5,6,7: 8 21 32 17\ngrade 5, minimum with grades 4,5,6,7: 21 24 54 33\ngrade 6, minimum with grades 4,5,6,7: 32 54 50 30\ngrade 7, minimum with grades 4,5,6,7: 17 33 30 8\n"
+      },
+      "optimized": {
+        "chunk_id": "207c72",
+        "wall_time_seconds": 0.000014773,
+        "exit_code": 0,
+        "original_token_count": 74,
+        "output": "512 odd scales, 2048 sums, 16 ordered grade pairs:\n16777216 simultaneous nonempty residue cells.\ngrade 4, minimum with grades 4,5,6,7: 8 21 32 17\ngrade 5, minimum with grades 4,5,6,7: 21 24 54 33\ngrade 6, minimum with grades 4,5,6,7: 32 54 50 30\ngrade 7, minimum with grades 4,5,6,7: 17 33 30 8\n"
+      },
+      "identical_outputs": true
+    },
+    {
+      "path": "explorer_c/check_cofinal_signed_landings.py",
+      "arguments": [
+        "--method",
+        "joint",
+        "--max-prefix",
+        "10"
+      ],
+      "normal": {
+        "chunk_id": "a6ec9b",
+        "wall_time_seconds": 0.498187942,
+        "exit_code": 0,
+        "original_token_count": 144,
+        "output": "10235 exhaustive prefix/target completions through 10 bits.\n2047 further completions to target 27 at one common raw date per horizon.\nhorizon  32: target 27 on 200 sampled prefixes, extra raw ticks p50=25, p90=39, max=54\nhorizon  64: target 27 on 200 sampled prefixes, extra raw ticks p50=29, p90=47, max=75\nhorizon 128: target 27 on 200 sampled prefixes, extra raw ticks p50=35, p90=67, max=134\nhorizon 256: target 27 on 200 sampled prefixes, extra raw ticks p50=43, p90=93, max=137\nhorizon 512: target 27 on 200 sampled prefixes, extra raw ticks p50=50, p90=118, max=194\n"
+      },
+      "optimized": {
+        "chunk_id": "f3e272",
+        "wall_time_seconds": 0.00001968,
+        "exit_code": 0,
+        "original_token_count": 144,
+        "output": "10235 exhaustive prefix/target completions through 10 bits.\n2047 further completions to target 27 at one common raw date per horizon.\nhorizon  32: target 27 on 200 sampled prefixes, extra raw ticks p50=25, p90=39, max=54\nhorizon  64: target 27 on 200 sampled prefixes, extra raw ticks p50=29, p90=47, max=75\nhorizon 128: target 27 on 200 sampled prefixes, extra raw ticks p50=35, p90=67, max=134\nhorizon 256: target 27 on 200 sampled prefixes, extra raw ticks p50=43, p90=93, max=137\nhorizon 512: target 27 on 200 sampled prefixes, extra raw ticks p50=50, p90=118, max=194\n"
+      },
+      "identical_outputs": true
+    },
+    {
+      "path": "explorer_c/check_square_grade_calendars.py",
+      "arguments": [],
+      "normal": {
+        "chunk_id": "b9de17",
+        "wall_time_seconds": 0.000014161,
+        "exit_code": 0,
+        "original_token_count": 104,
+        "output": "direction -1, coset 1, initial exponent 1, net exponent -256, minimum splits 10.\ndirection -1, coset 5, initial exponent 0, net exponent -256, minimum splits 39.\ndirection +1, coset 1, initial exponent 1, net exponent +256, minimum splits 5.\ndirection +1, coset 5, initial exponent 0, net exponent +256, minimum splits 31.\n1,409,024 exact intercept tests; high multiplier >1, all positive sites through 18 reach 1.\n"
+      },
+      "optimized": {
+        "chunk_id": "c84176",
+        "wall_time_seconds": 0.000014572,
+        "exit_code": 0,
+        "original_token_count": 104,
+        "output": "direction -1, coset 1, initial exponent 1, net exponent -256, minimum splits 10.\ndirection -1, coset 5, initial exponent 0, net exponent -256, minimum splits 39.\ndirection +1, coset 1, initial exponent 1, net exponent +256, minimum splits 5.\ndirection +1, coset 5, initial exponent 0, net exponent +256, minimum splits 31.\n1,409,024 exact intercept tests; high multiplier >1, all positive sites through 18 reach 1.\n"
+      },
+      "identical_outputs": true
+    }
+  ],
+  "counts": {
+    "standard_finite_support_roots": 55,
+    "packet_universal_signed_roots": 3,
+    "parallel_universal_square_roots_locally_rebuilt": 3,
+    "separately_disclosed_native_cover": 1
+  },
+  "analytic_status": "Written proofs reconstructed by coordinator with named prior inputs. The infinite bounded real padding and binary calendars are written deductions from exact finite certificates; ordinary-integer membership is not established."
+}

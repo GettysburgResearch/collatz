@@ -1,0 +1,238 @@
+{
+  "base_checkpoint": "8e6b867ee30c9512fc9be6852175d770d8d6242e",
+  "cumulative_standard_axiom_roots": 35,
+  "new_standard_axiom_roots": 0,
+  "receipts": {
+    "a_localized.receipt": {
+      "command": [
+        "python",
+        "research/astra-unbounded-20261130/explorer_a/check_localized_grade_ties.py"
+      ],
+      "elapsed_seconds": 2.673,
+      "exit_code": 0,
+      "label": "a_localized",
+      "result": {
+        "delegates_with_future_tie": 35278,
+        "distinct_delegates_at_pruning": 80342,
+        "initial_integral_replacements": 104751,
+        "prefix_experiments": 927,
+        "rational_offset_updates": 193126
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6bb8827dd11f7e149951bdf3567aba77cdf2cedf9a9800985405fd2781daa603",
+      "stored_json_matches": true
+    },
+    "a_localized_optimized.receipt": {
+      "command": [
+        "python",
+        "-O",
+        "research/astra-unbounded-20261130/explorer_a/check_localized_grade_ties.py"
+      ],
+      "elapsed_seconds": 1.766,
+      "exit_code": 0,
+      "label": "a_localized_optimized",
+      "result": {
+        "delegates_with_future_tie": 35278,
+        "distinct_delegates_at_pruning": 80342,
+        "initial_integral_replacements": 104751,
+        "prefix_experiments": 927,
+        "rational_offset_updates": 193126
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6bb8827dd11f7e149951bdf3567aba77cdf2cedf9a9800985405fd2781daa603",
+      "stored_json_matches": true
+    },
+    "c_periodic_repetition.receipt": {
+      "command": [
+        "python",
+        "research/astra-unbounded-20261130/explorer_c/check_periodic_repetition.py"
+      ],
+      "elapsed_seconds": 0.036,
+      "exit_code": 0,
+      "label": "c_periodic_repetition",
+      "result": {
+        "coset_depth": 5,
+        "cylinders": [
+          [
+            0,
+            2528,
+            14,
+            38,
+            5
+          ],
+          [
+            2,
+            66,
+            9,
+            11,
+            4
+          ],
+          [
+            4,
+            420,
+            13,
+            38,
+            6
+          ],
+          [
+            6,
+            998,
+            11,
+            119,
+            5
+          ],
+          [
+            8,
+            1896,
+            12,
+            38,
+            4
+          ],
+          [
+            10,
+            45578,
+            17,
+            254,
+            6
+          ],
+          [
+            12,
+            51916,
+            16,
+            578,
+            6
+          ],
+          [
+            14,
+            46,
+            6,
+            20,
+            3
+          ],
+          [
+            16,
+            91696,
+            19,
+            128,
+            6
+          ],
+          [
+            18,
+            1074,
+            11,
+            128,
+            5
+          ],
+          [
+            20,
+            18676,
+            15,
+            416,
+            6
+          ],
+          [
+            22,
+            118,
+            8,
+            38,
+            4
+          ],
+          [
+            24,
+            5208,
+            13,
+            155,
+            5
+          ],
+          [
+            26,
+            3514,
+            12,
+            209,
+            5
+          ],
+          [
+            28,
+            29756,
+            17,
+            497,
+            7
+          ],
+          [
+            30,
+            30,
+            7,
+            20,
+            4
+          ]
+        ],
+        "fields": [
+          "initial_mod_32",
+          "residue",
+          "depth",
+          "terminal",
+          "effective_grade"
+        ],
+        "maximum_binary_depth": 19,
+        "maximum_bracket_depth": 1179580,
+        "maximum_power_index": 16383,
+        "sufficient_complete_periods": 294895
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "cd91a304a849349541e57c4a7f87edda2a401ebee800ed59a08cc9227fe31900",
+      "stored_json_matches": true
+    },
+    "c_rational_replay.receipt": {
+      "command": [
+        "python",
+        "research/astra-unbounded-20261130/explorer_c/verify_rational_boundary_cycles.py",
+        "reports/astra-unbounded-20261130/explorer_c/rational-boundary-certificates.json"
+      ],
+      "elapsed_seconds": 10.193,
+      "exit_code": 0,
+      "label": "c_rational_replay",
+      "result": {
+        "complete_periods": [
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24
+        ],
+        "largest_entry": 1589,
+        "largest_raw_cycle": 5698,
+        "primitive_cycles": 745,
+        "rational_controls": 1490
+      },
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "1547ccbe0a7b894aa79d155360eb0797d7c76f64c4e64e138abc56d054b35f0b",
+      "stored_json_matches": true
+    }
+  },
+  "reviewed_science_head_before_coordinator_report": "9c2b4218a80561ef533e45fd98dd3bd5d92249e6",
+  "separate_prior_native_cover_roots": 1,
+  "source_sha256": {
+    "reports/astra-unbounded-20261130/CHECKPOINT_05_REVIEW.md": "10815a8ca10466aab004a86b215cbf0a427ecf2095a520abe166d7511d7459fc",
+    "reports/astra-unbounded-20261130/explorer_a/localized-grade-ties.json": "6bb8827dd11f7e149951bdf3567aba77cdf2cedf9a9800985405fd2781daa603",
+    "reports/astra-unbounded-20261130/explorer_c/periodic-repetition.json": "cd91a304a849349541e57c4a7f87edda2a401ebee800ed59a08cc9227fe31900",
+    "reports/astra-unbounded-20261130/explorer_c/rational-boundary-certificates.json": "9e4c85cd3ced79a34c50f690e3e2ec8392bb2fbaa9edc1e6ed82401f37dd8bae",
+    "reports/astra-unbounded-20261130/explorer_c/rational-boundary-replay.json": "1547ccbe0a7b894aa79d155360eb0797d7c76f64c4e64e138abc56d054b35f0b",
+    "research/astra-unbounded-20261130/README.md": "a9bbe8302f5c5c9403871e204c12273107e1753e01daf7533a6a9fa92ab0307e",
+    "research/astra-unbounded-20261130/explorer_a/LOCALIZED_LINEAR_GRADE_TIES.md": "acd32edaaffff11f7d2d3494c2180b4ae295f8d84b5e1bc8096131194c44888e",
+    "research/astra-unbounded-20261130/explorer_a/check_localized_grade_ties.py": "6289877b246970f0e9b10c59ed31ce721f4eb18e5f814f0abe553c5c6958c772",
+    "research/astra-unbounded-20261130/explorer_c/BOUNDED_PERIODIC_SHADOWS_ON_ACTUAL_ADDRESSES.md": "f7d25ee32330358e9ba138f94fce37ada84ed341f18129e6fcf605882d706c26",
+    "research/astra-unbounded-20261130/explorer_c/RATIONAL_PERSISTENT_CUTS_FORCE_RATIONAL_ESCAPE.md": "23c353ecf61a5c30adf837a40cb2e3eb446f5ab18c2471e831cf23aed7f7decc",
+    "research/astra-unbounded-20261130/explorer_c/WANDERING_CLOCK_PHASE_AND_PROFILE_INVERSION.md": "03ff1c2b7a585683e45848087bf938837db7c3e62af33838cf0510d6428520a1",
+    "research/astra-unbounded-20261130/explorer_c/check_periodic_repetition.py": "9c33098d1de1177ead43feb89376b858094d5127de5d4e0092a67bf8ee42d548",
+    "research/astra-unbounded-20261130/explorer_c/check_rational_boundary_cycles.py": "87429e9b6adade856122553607a1ac199a353c9d4d6e6035f24ac3c078dc6a29",
+    "research/astra-unbounded-20261130/explorer_c/verify_rational_boundary_cycles.py": "9469badd776757319a02df32492ab1b2c67267b07695770277900136e7b58167"
+  },
+  "status": "finite checks passed; infinite results remain written and source-qualified",
+  "utc": "2026-11-30T01:40:42.973994+00:00"
+}

@@ -1,0 +1,421 @@
+{
+  "science_sources": [
+    {
+      "path": "research/astra-closure-20261130/README.md",
+      "bytes": 8963,
+      "sha256": "55aebbed6d45f3210a6804ee6d9e394bf61d61e094e371adc9976640a4bd623a"
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/RATIONAL_HEREDITARY_CUTS_AND_ORDINARY_FUSION.md",
+      "bytes": 9317,
+      "sha256": "fbe3e1a8da908b8637160659f81df4f728f8e02f855d24f8689d689607fbeaa2"
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/check_rational_boundary_tails.py",
+      "bytes": 3917,
+      "sha256": "b8bdff1e9d2f261f86af2592848d7be8c8dbe7b10371290844eb468e9c6167fa"
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/probe_boundary_language.cpp",
+      "bytes": 1716,
+      "sha256": "a0a2af5608d882c73c479c0c19ec83f850513f3fcfa40ac27bdf044bc2ed95de"
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/probe_periodic_boundary_tails.py",
+      "bytes": 3174,
+      "sha256": "5a221267df3fb65033d8ee6331137ce7277698d2ad4fd0f9f97290604d66e31c"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/CORNER_OR_LOCALIZED_TRIPLING_DEFECT.md",
+      "bytes": 6594,
+      "sha256": "437e45dfb9ff4a68740fffea2d74e15cd2ffc0fb890a721a779c424f837d2dbc"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/HEREDITARY_COMPONENT_BOUNDARIES.md",
+      "bytes": 9122,
+      "sha256": "48f1fed5e8a340434bb5965e831accfe56d39fa378cd327cfc72910f9213a141"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/HereditaryTripling.lean",
+      "bytes": 2384,
+      "sha256": "8715dad32a44fe2b2f454cf8e7bf46da8502614937038a926d023b4c41f5cb9a"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/ONE_SIDED_TRIPLING_OF_HEREDITARY_CUTS.md",
+      "bytes": 6143,
+      "sha256": "6308fc2423e215f82ac0c56778376d324de23ed77375d284050c998120090641"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/SIGNED_OBSTRUCTION_TO_NATIVE_BIRTH_SUMMABILITY.md",
+      "bytes": 6733,
+      "sha256": "a9b9d4cf7415e242cbdab6de88d99d238afe9e6ed408907fb484f53660dbdd97"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/TERNARY_SPIKES_FROM_A_POSITIVE_SPINE.md",
+      "bytes": 7239,
+      "sha256": "a60b126e3132914bb1eede5b15eb111d602e267467c8080ff9f93f5d5892b4cd"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/check_hereditary_interfaces.py",
+      "bytes": 2086,
+      "sha256": "53b61d7dcb9c9855a7c59065faba792116ba782015a7bb57b75ab34b2f1b4ea2"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/DETERMINISTIC_PRIME_SQUARE_TEST.md",
+      "bytes": 7419,
+      "sha256": "334a768b20b6686e08d12e3411d49143994b117c58dd62ae49d331a2f32f3fa8"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/FixedClock.lean",
+      "bytes": 1718,
+      "sha256": "f8dcaeb501059239e936613bc58e33ba29ec3619acecb1ef5b74676856f8311d"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/NEIGHBOR_PRIME_PRODUCT_TEST.md",
+      "bytes": 12132,
+      "sha256": "7eba003789a785fb5c76d7c96f9b6c48cbc1de7ad39c0b1450fcce3c564a6a9d"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/RATIONAL_DENOMINATORS_AND_NORMAL_GRADE_ROWS.md",
+      "bytes": 11982,
+      "sha256": "60f2a3d3d067b2d32c8ecd4dae7464210a928c161a1b9d4f8d6d30f47af1bce3"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/RationalBoundary.lean",
+      "bytes": 2199,
+      "sha256": "967a7dace537bcb552fca0eed078cadea16c710389a85424e78bd0ad289b8edd"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/CRITICAL_ORDINARY_PRESSURE.md",
+      "bytes": 9018,
+      "sha256": "bc3166cab3a3ecbb80f7ebd5b9f4a544954bd8f2380eebbb2bb10f124cb430cb"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/ENTROPY_COST_OF_A_TWO_ARM_GRADE_BRIDGE.md",
+      "bytes": 5720,
+      "sha256": "9d6e80c5cf8d21f3a15f21b7c801df2ede2dd962b63c1dbce11906d600bc9f30"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/EvenCarry.lean",
+      "bytes": 939,
+      "sha256": "89ebc02268c1cc108b89d73dd84a8bce90c8b7771b98cf375644a3b08b700bd5"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/FIXED_TOTAL_RESET_MARKERS.md",
+      "bytes": 7390,
+      "sha256": "ad62b3bcf2fbc6bde643bc0078195f7979e5250fd5a91b2bc5ab18eb13b16cd9"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/MEAN_PARITY_IN_A_FIXED_DIFFUSIVE_WINDOW.md",
+      "bytes": 7064,
+      "sha256": "195166dc8d126f3ee6255f0d0a604ca00569c0189fab69344167f274537b2b07"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/POLYNOMIAL_PRESSURE_ACROSS_THE_CRITICAL_WINDOW.md",
+      "bytes": 7038,
+      "sha256": "8ee2ca2ef1e3b56a210da141fdbda916130f02e918ffe47ad4c722d895531b06"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/UNIFORM_HIGH_TARGET_VISITING_CLOCKS.md",
+      "bytes": 7312,
+      "sha256": "e9a629c21359209a804b3fbdca23f1486031323c151f059f691b38f2248f5ba7"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/UNIVERSAL_TERMINAL_CARRY_REPAIR.md",
+      "bytes": 8116,
+      "sha256": "4bcb80dc3ee25519446afaa62b4a9f163bf80b38337aac82f5c039feab51999d"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/check_even_continuation.py",
+      "bytes": 1799,
+      "sha256": "da41b06cf318f48a44ff680cf4ad2e413d30d13ba10d36a5379c7814c5b3c8a4"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/check_terminal_intercepts.py",
+      "bytes": 3658,
+      "sha256": "7ca3e2e4e936a67a75311238e556ec307407a8da7ef438a32cabb3209014f8b0"
+    }
+  ],
+  "toolchain": {
+    "source": "https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-linux.tar.zst",
+    "official_asset_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+    "download_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+    "download_bytes": 607649028,
+    "compiler": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "binary": "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+    "seconds": 57.69621120000011
+  },
+  "local_import_head": "d76e09d2ff502be2b9eba5f912929988e0e88b9b",
+  "terminal_carry_stdout": "Base 15/7 covers every carry sum from 19456 through 98304.\nCovered every terminal mod 59049 from 12/4 through 15/4.\nCovered every terminal mod 59049 from 15/4 through 20/4.\nCovered every terminal mod 59049 from 20/4 through 27/4.\nCovered every terminal mod 59049 from 27/4 through 33/4.\nCovered every terminal mod 59049 from 33/4 through 36/4.\nAll 4782969 reverse high residues have a representative at most 8.8 times 2^22.\n",
+  "rational_report_sha256": "76b466e62263c9fd54d71968f043595365495a3faeff5b9d46e0b2e52e378449",
+  "native_language": {
+    "scope": "finite neighbor-merger forbidden language",
+    "levels": [
+      {
+        "depth": 1,
+        "survivors": 2
+      },
+      {
+        "depth": 2,
+        "survivors": 4
+      },
+      {
+        "depth": 3,
+        "survivors": 7
+      },
+      {
+        "depth": 4,
+        "survivors": 11
+      },
+      {
+        "depth": 5,
+        "survivors": 17
+      },
+      {
+        "depth": 6,
+        "survivors": 25
+      },
+      {
+        "depth": 7,
+        "survivors": 37
+      },
+      {
+        "depth": 8,
+        "survivors": 53
+      },
+      {
+        "depth": 9,
+        "survivors": 77
+      },
+      {
+        "depth": 10,
+        "survivors": 109
+      },
+      {
+        "depth": 11,
+        "survivors": 157
+      },
+      {
+        "depth": 12,
+        "survivors": 220
+      },
+      {
+        "depth": 13,
+        "survivors": 313
+      },
+      {
+        "depth": 14,
+        "survivors": 435
+      },
+      {
+        "depth": 15,
+        "survivors": 615
+      },
+      {
+        "depth": 16,
+        "survivors": 850
+      },
+      {
+        "depth": 17,
+        "survivors": 1193
+      },
+      {
+        "depth": 18,
+        "survivors": 1640
+      },
+      {
+        "depth": 19,
+        "survivors": 2294
+      },
+      {
+        "depth": 20,
+        "survivors": 3136
+      },
+      {
+        "depth": 21,
+        "survivors": 4352
+      },
+      {
+        "depth": 22,
+        "survivors": 5910
+      },
+      {
+        "depth": 23,
+        "survivors": 8155
+      },
+      {
+        "depth": 24,
+        "survivors": 11012
+      },
+      {
+        "depth": 25,
+        "survivors": 15105
+      },
+      {
+        "depth": 26,
+        "survivors": 20312
+      },
+      {
+        "depth": 27,
+        "survivors": 27741
+      },
+      {
+        "depth": 28,
+        "survivors": 37148
+      },
+      {
+        "depth": 29,
+        "survivors": 50510
+      },
+      {
+        "depth": 30,
+        "survivors": 67373
+      },
+      {
+        "depth": 31,
+        "survivors": 91271
+      },
+      {
+        "depth": 32,
+        "survivors": 121374
+      },
+      {
+        "depth": 33,
+        "survivors": 163936
+      },
+      {
+        "depth": 34,
+        "survivors": 217390
+      }
+    ]
+  },
+  "hereditary_certificate": {
+    "width": 13,
+    "allowed_factor_counts": [
+      2,
+      4,
+      7,
+      11,
+      17,
+      25,
+      37,
+      53,
+      77,
+      109,
+      157,
+      220,
+      313
+    ],
+    "extension_steps": 240,
+    "maximum_extensions": 9.13216745954718e+35,
+    "maximizing_states": [
+      "0000000000000"
+    ],
+    "comparison_power_of_two": 1.329227995784916e+36,
+    "three_step_ordinary_witnesses": {
+      "4": [
+        1,
+        2
+      ],
+      "5": [
+        1,
+        2
+      ],
+      "14": [
+        2,
+        17
+      ]
+    }
+  },
+  "observed_at": {
+    "current_time": "2026-11-30 12:54:21 UTC"
+  },
+  "scope": "Coordinator actual local executions; infinite source-qualified proofs are not kernel verified.",
+  "lean": [
+    {
+      "path": "explorer_a/HereditaryTripling.lean",
+      "roots": 5,
+      "chunk_id": "f4e301",
+      "wall_time_seconds": 0.000017627,
+      "exit_code": 0,
+      "original_token_count": 94,
+      "output": "'HereditaryTripling.oddLeft' depends on axioms: [propext, Quot.sound]\n'HereditaryTripling.zeroOne' depends on axioms: [propext, Quot.sound]\n'HereditaryTripling.floorColor' depends on axioms: [propext, Quot.sound]\n'HereditaryTripling.carryStep' depends on axioms: [propext, Classical.choice, Quot.sound]\n'HereditaryTripling.rightRun' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "path": "explorer_b/FixedClock.lean",
+      "roots": 6,
+      "chunk_id": "d640eb",
+      "wall_time_seconds": 0.000015293,
+      "exit_code": 0,
+      "original_token_count": 109,
+      "output": "'FixedClock.step_positive' depends on axioms: [propext, Quot.sound]\n'FixedClock.observed_positive' depends on axioms: [propext, Quot.sound]\n'FixedClock.observed_antitone_one' depends on axioms: [propext, Quot.sound]\n'FixedClock.obstruction' depends on axioms: [propext, Quot.sound]\n'FixedClock.square_height_implies_pass' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FixedClock.example_167' does not depend on any axioms\n"
+    },
+    {
+      "path": "explorer_c/EvenCarry.lean",
+      "roots": 3,
+      "chunk_id": "1c9b7a",
+      "wall_time_seconds": 0.000018478,
+      "exit_code": 0,
+      "original_token_count": 45,
+      "output": "'EvenCarry.appendEvenGrade' depends on axioms: [propext]\n'EvenCarry.appendEvenCarry' depends on axioms: [propext]\n'EvenCarry.evenTotalContinuation' depends on axioms: [propext]\n"
+    },
+    {
+      "path": "explorer_b/RationalBoundary.lean",
+      "roots": 5,
+      "exit_code": 0,
+      "output": "'RationalBoundary.middle_third' depends on axioms: [propext, Quot.sound]\n'RationalBoundary.negative_progress' depends on axioms: [propext, Quot.sound]\n'RationalBoundary.crossing_size' depends on axioms: [propext, Quot.sound]\n'RationalBoundary.reaches_nonnegative' depends on axioms: [propext, Quot.sound]\n'RationalBoundary.triple_zero_pair' does not depend on any axioms\n"
+    }
+  ],
+  "finite_replays": [
+    {
+      "program": "explorer_a/check_hereditary_interfaces.py",
+      "modes": [
+        "normal",
+        "optimized"
+      ],
+      "outputs_identical": true,
+      "canonical_report_identical": true,
+      "exit_code": 0
+    },
+    {
+      "program": "coordinator/check_rational_boundary_tails.py",
+      "modes": [
+        "normal",
+        "optimized"
+      ],
+      "outputs_identical": true,
+      "exit_code": 0
+    },
+    {
+      "program": "explorer_c/check_even_continuation.py",
+      "modes": [
+        "normal",
+        "optimized"
+      ],
+      "chunk_id": "05806a",
+      "wall_time_seconds": 0.942552092,
+      "exit_code": 0,
+      "original_token_count": 69,
+      "output": "Matched 24573 signed and positive lifts through durations 1..13.\nAt total 2 the one- and two-tick matched residues modulo 4 are disjoint.\nMatched 24573 signed and positive lifts through durations 1..13.\nAt total 2 the one- and two-tick matched residues modulo 4 are disjoint.\n"
+    },
+    {
+      "program": "explorer_c/check_terminal_intercepts.py",
+      "modes": [
+        "normal",
+        "optimized"
+      ],
+      "outputs_identical": true,
+      "chunk_id": "92ec6d",
+      "wall_time_seconds": 0.000015012,
+      "exit_code": 0,
+      "original_token_count": 106,
+      "output": "Base 15/7 covers every carry sum from 19456 through 98304.\nCovered every terminal mod 59049 from 12/4 through 15/4.\nCovered every terminal mod 59049 from 15/4 through 20/4.\nCovered every terminal mod 59049 from 20/4 through 27/4.\nCovered every terminal mod 59049 from 27/4 through 33/4.\nCovered every terminal mod 59049 from 33/4 through 36/4.\nAll 4782969 reverse high residues have a representative at most 8.8 times 2^22.\n"
+    },
+    {
+      "program": "coordinator/probe_boundary_language.cpp",
+      "compile": "g++ -std=c++17 -O2",
+      "maximum_depth": 34,
+      "exit_code": 0
+    }
+  ]
+}

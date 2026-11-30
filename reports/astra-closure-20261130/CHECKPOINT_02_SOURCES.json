@@ -1,0 +1,94 @@
+{
+  "schema": "collatz-continuation-source-inventory/v1",
+  "parent_published_commit": "30d4bca1b1b6cc29bdae3d071656d001ae2aa492",
+  "scope": "prose changes and one written theorem; no local Lean or finite checker source changed",
+  "source_files": [
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_01_REVIEW.md",
+      "sha256": "6f0f765705ea1bbbc0ee29fd12dcdbf6c43448a3042375a9e8864ed919875023",
+      "bytes": 8533
+    },
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_02_REVIEW.md",
+      "sha256": "c4ba2f7d4572c220512d3a1094f24ea021cce50b51456f38ddc428ff7708408c",
+      "bytes": 4003
+    },
+    {
+      "path": "reports/astra-closure-20261130/PRIORITY_CORRECTIONS.md",
+      "sha256": "9d5f8783a01138fa957a21b5dcf8f56c7701ab9de657d23eaabd490ee12c34b1",
+      "bytes": 4606
+    },
+    {
+      "path": "research/astra-closure-20261130/README.md",
+      "sha256": "4cafe343b12773e0e20a737368f186a65d3d1f3ee8da2af48987ba671acf8706",
+      "bytes": 10475
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/OUTSIDE_CLOSURE_CLAIM_CHECK.md",
+      "sha256": "c02e1d11a7327e8c537601efefedff9a2d209eaa9cd1c3fa99f3b708ebab108d",
+      "bytes": 2140
+    },
+    {
+      "path": "research/astra-closure-20261130/coordinator/RATIONAL_HEREDITARY_CUTS_AND_ORDINARY_FUSION.md",
+      "sha256": "76df737cb3d1a4c960d951beaded96f1ced8bf4b0d832b34ebdc554f0cc32e7e",
+      "bytes": 10373
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/CORNER_OR_LOCALIZED_TRIPLING_DEFECT.md",
+      "sha256": "1871592a5480f8a2e952849eed8181f2ae06e277ff8569474fb6163e1cf01be3",
+      "bytes": 7814
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/HEREDITARY_COMPONENT_BOUNDARIES.md",
+      "sha256": "acd834faccabf65f015b2ba4f4af5db12f17571cae7cad42e2391b2e395b3baf",
+      "bytes": 10510
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/ONE_SIDED_TRIPLING_OF_HEREDITARY_CUTS.md",
+      "sha256": "c6051be40cb0f7c63b5dc8becdf93785f80acae32f1506b1c6e75cff8ceb77da",
+      "bytes": 7091
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_a/SIGNED_OBSTRUCTION_TO_NATIVE_BIRTH_SUMMABILITY.md",
+      "sha256": "affdfd7d245879f475b06b385856c58f561e570553e38ffdcc04c32d7a9800f0",
+      "bytes": 7669
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/ORDINARY_FUSION_RECTANGLES_IN_EVERY_REAL_DIRECTION.md",
+      "sha256": "bb543a99c6c1f1dd0d7cbc6c96950d52c8510f2ef30756b33fe93440556cff16",
+      "bytes": 4548
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_b/RATIONAL_DENOMINATORS_AND_NORMAL_GRADE_ROWS.md",
+      "sha256": "b2ff3f91795b4d24364ee64da929e9ea1e860f20bf08650ec506217945dc7525",
+      "bytes": 12577
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/ENTROPY_COST_OF_A_TWO_ARM_GRADE_BRIDGE.md",
+      "sha256": "a9e9641c90863998c91ff67f21deaced2a8101f2185b3a5694e75d4a0d018234",
+      "bytes": 6453
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/MEAN_PARITY_IN_A_FIXED_DIFFUSIVE_WINDOW.md",
+      "sha256": "781a41d4a750d43d7e3c4ea0c898270e4bd91d19a9479c1fc5240e2e4f7a7500",
+      "bytes": 7520
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/POLYNOMIAL_PRESSURE_ACROSS_THE_CRITICAL_WINDOW.md",
+      "sha256": "4899cd6a89fc17e4e1fe6ebca999b82b89ab20dc87fe68eb1b4786bcbf81cee6",
+      "bytes": 7729
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/UNIVERSAL_TERMINAL_CARRY_REPAIR.md",
+      "sha256": "b15a7646c919c8c3fc43e7993f9684070a14a8c441031f2dcf33eeb2976221b6",
+      "bytes": 9032
+    }
+  ],
+  "new_local_execution": {
+    "kind": "Python integer audit of external bounded-clock axiom",
+    "n": 1267650600228229401496703205375,
+    "prefixes": 200,
+    "found_certificate_witnesses": 0
+  },
+  "mathematical_status": "no complete Collatz proof"
+}

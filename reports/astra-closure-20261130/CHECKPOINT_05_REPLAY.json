@@ -1,0 +1,44 @@
+{
+  "checkpoint": 5,
+  "scope": "Finite arithmetic only; infinite statements are written proofs, not Lean theorems.",
+  "positive_minimizers": {
+    "source_commit": "d9cba7f9fe4bcdd750642ac1b6da08befc4010e6",
+    "normal": {
+      "chunk_id": "2cf638",
+      "wall_time_seconds": 0.000016996,
+      "exit_code": 0,
+      "original_token_count": 144,
+      "output": "elementary (horizon, maximal source, first clock, grade): [(1, 1, 1, 1), (2, 3, 2, 2), (3, 7, 3, 3), (4, 15, 4, 4), (5, 27, 8, 7), (6, 63, 6, 6), (7, 127, 7, 7), (8, 255, 8, 8), (9, 447, 31, 23), (10, 1023, 10, 10), (11, 1819, 14, 13), (12, 4095, 12, 12), (13, 4255, 39, 30), (14, 16383, 14, 14), (15, 32767, 15, 15)]\nstrict improvements over the all-odd competitor: 4\nfixed-tree (terminal, clock group, horizon, endpoint) rows: 133\ndistinct sampled winning endpoints: 79\ndistinct full-prefix unrestricted minima replayed: 445\nlargest rigorously exhausted source bound: 32767\n"
+    },
+    "optimized": {
+      "chunk_id": "d7c2b8",
+      "wall_time_seconds": 0.000022514,
+      "exit_code": 0,
+      "original_token_count": 144,
+      "output": "elementary (horizon, maximal source, first clock, grade): [(1, 1, 1, 1), (2, 3, 2, 2), (3, 7, 3, 3), (4, 15, 4, 4), (5, 27, 8, 7), (6, 63, 6, 6), (7, 127, 7, 7), (8, 255, 8, 8), (9, 447, 31, 23), (10, 1023, 10, 10), (11, 1819, 14, 13), (12, 4095, 12, 12), (13, 4255, 39, 30), (14, 16383, 14, 14), (15, 32767, 15, 15)]\nstrict improvements over the all-odd competitor: 4\nfixed-tree (terminal, clock group, horizon, endpoint) rows: 133\ndistinct sampled winning endpoints: 79\ndistinct full-prefix unrestricted minima replayed: 445\nlargest rigorously exhausted source bound: 32767\n"
+    }
+  },
+  "mixed_contacts": {
+    "source_commit": "7628570e37a1aab935d582108e429b53ff89a7a0",
+    "normal": {
+      "chunk_id": "98af7f",
+      "wall_time_seconds": 0.160094352,
+      "exit_code": 0,
+      "original_token_count": 206,
+      "output": "{\n  \"reference_cases\": 2464,\n  \"positive_crt\": {\n    \"pairs\": 644,\n    \"raw_arm_ticks\": 222824,\n    \"largest_seam_bits\": 322\n  },\n  \"finite_row\": {\n    \"half_ticks\": 20912,\n    \"outer_e\": 1,\n    \"outer_i\": 13,\n    \"independent_middle_pairs\": 1367,\n    \"rows\": [\n      {\n        \"order\": 0,\n        \"denominator_bits\": 20904,\n        \"seam_floor\": 110898,\n        \"least_boundary_floor\": 85643,\n        \"largest_boundary_floor\": 4667988\n      },\n      {\n        \"order\": 1,\n        \"denominator_bits\": 20904,\n        \"seam_floor\": 147782,\n        \"least_boundary_floor\": 85595,\n        \"largest_boundary_floor\": 6220526\n      },\n      {\n        \"order\": 2,\n        \"denominator_bits\": 20904,\n        \"seam_floor\": 123239,\n        \"least_boundary_floor\": 73498,\n        \"largest_boundary_floor\": 5187424\n      }\n    ]\n  }\n}\n"
+    },
+    "optimized": {
+      "chunk_id": "16565c",
+      "wall_time_seconds": 0.234004518,
+      "exit_code": 0,
+      "original_token_count": 206,
+      "output": "{\n  \"reference_cases\": 2464,\n  \"positive_crt\": {\n    \"pairs\": 644,\n    \"raw_arm_ticks\": 222824,\n    \"largest_seam_bits\": 322\n  },\n  \"finite_row\": {\n    \"half_ticks\": 20912,\n    \"outer_e\": 1,\n    \"outer_i\": 13,\n    \"independent_middle_pairs\": 1367,\n    \"rows\": [\n      {\n        \"order\": 0,\n        \"denominator_bits\": 20904,\n        \"seam_floor\": 110898,\n        \"least_boundary_floor\": 85643,\n        \"largest_boundary_floor\": 4667988\n      },\n      {\n        \"order\": 1,\n        \"denominator_bits\": 20904,\n        \"seam_floor\": 147782,\n        \"least_boundary_floor\": 85595,\n        \"largest_boundary_floor\": 6220526\n      },\n      {\n        \"order\": 2,\n        \"denominator_bits\": 20904,\n        \"seam_floor\": 123239,\n        \"least_boundary_floor\": 73498,\n        \"largest_boundary_floor\": 5187424\n      }\n    ]\n  }\n}\n"
+    }
+  },
+  "local_lean": {
+    "new_roots": 0,
+    "continuation_roots": 29,
+    "modules": 7,
+    "scope": "The existing 29 roots retain their earlier observed build receipts. No new Lean run was needed for this checkpoint."
+  }
+}
