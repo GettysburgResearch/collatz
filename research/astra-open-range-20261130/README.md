@@ -6,6 +6,13 @@ Requested interval: 2026-11-29 22:43:10–2026-11-30 07:43:10 UTC, or 30 Novembe
 
 **Priority audit:** the [all-branch review](../../reports/astra-open-range-20261130/PRIORITY_AUDIT.md) found earlier versions of several central mechanisms. The signed Hardy obstruction, extremal switch and calibrated-past constructions are reconstructions of existing results. The Green component spectrum, harmonic traces, rational-base carry kernel, ternary entropy value and slope moment threshold also have direct predecessors. The notes distinguish these from the present refinements and unresolved closing steps. Formal root counts record fresh local checks, not counts of new mathematical ideas.
 
+## Checkpoint 11: the full universal square criterion compiles in Lean
+
+- [The complete universal equivalence](explorer_b/FULL_SQUARE_CRITERION.md) is now [locally kernel-checked](explorer_b/FullSquareCriterion.lean): every positive integer reaches one if and only if every positive integer and its square have the same convergence status. The literal final statement has no outside analytic or descent premise. The square-compatibility premise itself remains **OPEN**.
+- [A finite quadratic charge](explorer_c/RATIONAL_SQUARE_CHARGES.md) turns each odd tripling failure at a multiple of nine into a square failure at one of finitely many positive polynomials of degree at most two. Its standalone exact verifier rechecks 162 rational witnesses and all 243 relevant residue graphs. The resulting frequency consequence is weaker than the prior directed analytic estimate; the finite comparison is independent of that estimate.
+
+All four researchers reconstructed the full equivalence, and the coordinator independently rebuilt both Lean modules in a fresh directory. The three new root reports use only standard Lean axioms. There are now 43 selected local Lean root checks, plus the two separately counted PR224 roots. [Checkpoint 11 review](../../reports/astra-open-range-20261130/CHECKPOINT_11_REVIEW.md) · [Exact local replay](../../reports/astra-open-range-20261130/CHECKPOINT_11_REPLAY.json) · [Complete-tree validation of checkpoint 10](../../reports/astra-open-range-20261130/CHECKPOINT_10_INTEGRITY.json). The pass continues.
+
 ## Checkpoint 10: exact square compatibility is sufficient
 
 - [Square compatibility forces full convergence](explorer_b/SQUARE_COMPATIBILITY_RIGIDITY.md): equality of the basin-of-one indicators of \(n\) and \(n^2\) is a complete criterion, and three explicit arithmetic families suffice. The new polynomial square collision and its transfer to guarded tripling are [locally checked in Lean](explorer_b/SquareCompatibility.lean); the final composition uses PR146's independently replayed finite stabilized descent.
@@ -89,4 +96,4 @@ All four researchers reviewed the completed fixed-target argument. The main resu
 
 [Independent coordinator reconstruction](../../reports/astra-open-range-20261130/CHECKPOINT_01_REVIEW.md) · [Exact finite replay record](../../reports/astra-open-range-20261130/CHECKPOINT_01_REPLAY.json).
 
-Forty selected finite/algebraic Lean roots have now been freshly compiled by the coordinator, plus two separately counted PR224 roots. Exact Python controls have also been replayed at their recorded scopes. The full written theorems, outside analytic inputs, and external formal verification remain separate evidence categories. New rounds continue after these checkpoints.
+Forty-three selected Lean roots have now been freshly compiled by the coordinator, including the full conditional square criterion, plus two separately counted PR224 roots. Exact Python controls have also been replayed at their recorded scopes. The full written theorems, outside analytic inputs, and external formal verification remain separate evidence categories. New rounds continue after these checkpoints.
