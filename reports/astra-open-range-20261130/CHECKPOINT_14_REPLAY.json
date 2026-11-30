@@ -1,0 +1,50 @@
+{
+  "checkpoint": 14,
+  "scope": "Exact finite coefficient/row certificates and their Lean consequences; not the analytic measure or Collatz conclusions.",
+  "completed_utc": "2026-11-30T06:49:10.952051+00:00",
+  "lean": {
+    "command": [
+      "/workspace/scratch/947654fc2f19/toolchain/lean-4.36.0-linux/bin/lean",
+      "-DwarningAsError=true",
+      "/workspace/scratch/947654fc2f19/absolute_carry_checked/AbsoluteCarryWeights.lean"
+    ],
+    "source_sha256": "e7c1a35b45511572eed1a5409523d74c5bd2c173a683c3e219565cc818f21670",
+    "exit_code": 0,
+    "stdout": "'Collatz.AbsoluteCarryWeights.coefficientCertificate' does not depend on any axioms\n'Collatz.AbsoluteCarryWeights.rowCertificate' depends on axioms: [propext]\n'Collatz.AbsoluteCarryWeights.everyUnitRow' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "completed_utc": "2026-11-30T06:37:25.989352+00:00"
+  },
+  "python_sha256": "7b358de5b40e14d120bd1cbf703bff8725a9bb0a946c67d786dd58d4d41a4d27",
+  "python_checks": [
+    {
+      "command": [
+        "python3",
+        "-X",
+        "utf8",
+        "-B",
+        "/workspace/scratch/947654fc2f19/checkpoint14_replays/check_absolute_carry_weights.py"
+      ],
+      "exit_code": 0,
+      "stdout": "162 unit rows mod 243, 32 candidate macroblocks\nminimum exact lower amplification 197389949/195500000 at residue 161\nrow digest sha256 c1f44122e1286facd1de9bfb7cd5819278ffa5ceb7cec734562d5cf9cda6381e\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python3",
+        "-X",
+        "utf8",
+        "-B",
+        "-O",
+        "/workspace/scratch/947654fc2f19/checkpoint14_replays/check_absolute_carry_weights.py"
+      ],
+      "exit_code": 0,
+      "stdout": "162 unit rows mod 243, 32 candidate macroblocks\nminimum exact lower amplification 197389949/195500000 at residue 161\nrow digest sha256 c1f44122e1286facd1de9bfb7cd5819278ffa5ceb7cec734562d5cf9cda6381e\n",
+      "stderr": ""
+    }
+  ],
+  "optimization_outputs_identical": true,
+  "selected_new_lean_roots": 3,
+  "selected_cumulative_local_roots": 46,
+  "separate_pr224_roots": 2,
+  "external_analytic_input": "The stronger near-length construction uses the pinned PR215 fixed-total atom floor and Paper 48/v2 selected bounded-real assembly; no outside Lean project was rebuilt."
+}
