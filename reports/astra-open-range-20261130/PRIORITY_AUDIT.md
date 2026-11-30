@@ -18,10 +18,14 @@ The index is a discovery aid, not an exhaustive priority certificate. Claims des
 | Historical permutation and reset | `792f8ac0fa8a80a6fc9acc91d7cafebc8695aa41`, `research/astra-diagonal-20261127/arithmetic/PERMUTATION_COLUMNS.md`, already recovers the odd map through gate folds and proves invariant-mark gate balance. The one-edge odd-part reset, signed segment correction and explicit safe congruence calculation are the particular deductions here. |
 | Translated cosets and signed occupation | `bf1acce5dfcedf037b581cff5611b2360002caee`, `research/multiplicative-rank/AFFINE_RETURNS.md`, treats fixed rational translations and bounded gaps; `e652373d76ca19b6125c4868e6d99b0e8e8fbfaf`, `research/unconventional-20261126/operator/REGULAR_OCCUPATION.md`, classifies signed-cycle atoms in adic record occupation. Uniform moving real cosets and the real defect in physical odd time are separately scoped here. |
 
+## Final-window source attribution
+
+The later finite-forcing work also reuses [Lean Assurance Lab Paper 212, the prescribed-class translation argument](https://rstation.ai/problems/collatz/papers/212), which already gives finite ordinary fusion words and explicit equal-slope contraction, and [Paper 225, mixed-count steering](https://rstation.ai/problems/collatz/papers/225/v1). The present notes separate those prior mechanisms from the uniform linear cost to resonance, the nearest-grade-pair carry reset, the subquadratic whole-rectangle exponent, and the stretched-exponential purity deduction. These statements remain subject to the same non-exhaustive priority qualification.
+
 ## Evidence boundary
 
 The 33 finite/algebraic Lean roots in checkpoints 1–4 were freshly compiled by the coordinator under official Lean 4.36.0 and Std. This counts checked declarations, not discoveries. The complete analytic, geometric and infinite-language conclusions remain written arguments with named outside inputs. Existing qualifications on external-only formal verification remain in force.
 
 The fourth checkpoint's complete clean-tree regression run passed at local commit `4c605699acc46f33a91638378a948fb05ea05c18`, tree `8d969edfd4b2be8d6ecc0ba8bb7a8d03115b2d2a`. The published commit `51285f8716e0c2cffcbace2f323b8a9abd810a3c` has that exact tree. The original receipt is retained as `CHECKPOINT_04_INTEGRITY.json` without replacing the checked local identifier.
 
-The researchers are continuing the closing attempts. This audit retires duplicate novelty claims; it does not supply an upper bound for tree covering, an ordinary rare-event transfer theorem, or a bound on the forward orbit of every integer.
+The completed pass is summarized in the final handoff. This audit retires duplicate novelty claims; it does not supply an upper bound for tree covering, an ordinary rare-event transfer theorem, or a bound on the forward orbit of every integer.
