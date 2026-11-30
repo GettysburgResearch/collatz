@@ -1,0 +1,9 @@
+{
+  "aligned_raw_vertices": 24032,
+  "cylinders": 4096,
+  "exact_dyadic_ternary_calibrations": 2062,
+  "original_affine_arms": 212992,
+  "retained_delegates": 150016,
+  "small_horizon_exceptions": 3957,
+  "stopped_ties": 49088
+}

@@ -1,0 +1,247 @@
+{
+  "checked_targets": [
+    1,
+    5,
+    7,
+    31
+  ],
+  "scanned_raw_offsets": [
+    4,
+    13
+  ],
+  "scan_radius": "max(8,2^(N-1)) around floor(2^N y/3^q), positive sources",
+  "finite_membership_method": "observed first visits to 1 and the complete (2,1) lap lattice",
+  "searched_standard_trajectories": 162567,
+  "tested_source_dates": 236205,
+  "standard_root_single_clock_decisions": 48795,
+  "rows": [
+    {
+      "target": 1,
+      "odd_offset": 0,
+      "tested_source_dates": 16378,
+      "exact_row_members": 10,
+      "all_time_members": 60,
+      "one_odd_formula_checks": 0,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "1/4",
+        "raw_offset": 4,
+        "source": 20,
+        "first_delay": 1
+      }
+    },
+    {
+      "target": 1,
+      "odd_offset": 1,
+      "tested_source_dates": 13635,
+      "exact_row_members": 40,
+      "all_time_members": 306,
+      "one_odd_formula_checks": 40,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "1/24",
+        "raw_offset": 4,
+        "source": 6,
+        "first_delay": 1
+      }
+    },
+    {
+      "target": 1,
+      "odd_offset": 2,
+      "tested_source_dates": 9998,
+      "exact_row_members": 65,
+      "all_time_members": 706,
+      "one_odd_formula_checks": 0,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "25/1152",
+        "raw_offset": 7,
+        "source": 17,
+        "first_delay": 1
+      }
+    },
+    {
+      "target": 1,
+      "odd_offset": 3,
+      "tested_source_dates": 8784,
+      "exact_row_members": 60,
+      "all_time_members": 782,
+      "one_odd_formula_checks": 0,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "41/6912",
+        "raw_offset": 8,
+        "source": 11,
+        "first_delay": 1
+      }
+    },
+    {
+      "target": 5,
+      "odd_offset": 0,
+      "tested_source_dates": 16378,
+      "exact_row_members": 10,
+      "all_time_members": 50,
+      "one_odd_formula_checks": 0,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "1/4",
+        "raw_offset": 4,
+        "source": 84,
+        "first_delay": 1
+      }
+    },
+    {
+      "target": 5,
+      "odd_offset": 1,
+      "tested_source_dates": 16378,
+      "exact_row_members": 45,
+      "all_time_members": 159,
+      "one_odd_formula_checks": 45,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "19/192",
+        "raw_offset": 6,
+        "source": 113,
+        "first_delay": 1
+      }
+    },
+    {
+      "target": 5,
+      "odd_offset": 2,
+      "tested_source_dates": 16377,
+      "exact_row_members": 51,
+      "all_time_members": 487,
+      "one_odd_formula_checks": 0,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "35/1152",
+        "raw_offset": 7,
+        "source": 75,
+        "first_delay": 1
+      }
+    },
+    {
+      "target": 5,
+      "odd_offset": 3,
+      "tested_source_dates": 11209,
+      "exact_row_members": 45,
+      "all_time_members": 779,
+      "one_odd_formula_checks": 0,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "587/55296",
+        "raw_offset": 11,
+        "source": 401,
+        "first_delay": 1
+      }
+    },
+    {
+      "target": 7,
+      "odd_offset": 0,
+      "tested_source_dates": 16378,
+      "exact_row_members": 10,
+      "all_time_members": 60,
+      "one_odd_formula_checks": 0,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "1/4",
+        "raw_offset": 4,
+        "source": 116,
+        "first_delay": 1
+      }
+    },
+    {
+      "target": 7,
+      "odd_offset": 1,
+      "tested_source_dates": 16378,
+      "exact_row_members": 40,
+      "all_time_members": 611,
+      "one_odd_formula_checks": 40,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "1/24",
+        "raw_offset": 4,
+        "source": 38,
+        "first_delay": 1
+      }
+    },
+    {
+      "target": 7,
+      "odd_offset": 2,
+      "tested_source_dates": 16378,
+      "exact_row_members": 39,
+      "all_time_members": 986,
+      "one_odd_formula_checks": 0,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "1/288",
+        "raw_offset": 5,
+        "source": 25,
+        "first_delay": 1
+      }
+    },
+    {
+      "target": 7,
+      "odd_offset": 3,
+      "tested_source_dates": 12422,
+      "exact_row_members": 28,
+      "all_time_members": 1036,
+      "one_odd_formula_checks": 0,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "7/13824",
+        "raw_offset": 9,
+        "source": 133,
+        "first_delay": 1
+      }
+    },
+    {
+      "target": 31,
+      "odd_offset": 0,
+      "tested_source_dates": 16378,
+      "exact_row_members": 10,
+      "all_time_members": 314,
+      "one_odd_formula_checks": 0,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "49/2048",
+        "raw_offset": 11,
+        "source": 63537,
+        "first_delay": 61
+      }
+    },
+    {
+      "target": 31,
+      "odd_offset": 1,
+      "tested_source_dates": 16378,
+      "exact_row_members": 40,
+      "all_time_members": 923,
+      "one_odd_formula_checks": 40,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "49/6144",
+        "raw_offset": 11,
+        "source": 21179,
+        "first_delay": 61
+      }
+    },
+    {
+      "target": 31,
+      "odd_offset": 2,
+      "tested_source_dates": 16378,
+      "exact_row_members": 56,
+      "all_time_members": 482,
+      "one_odd_formula_checks": 0,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "95/36864",
+        "raw_offset": 12,
+        "source": 14119,
+        "first_delay": 61
+      }
+    },
+    {
+      "target": 31,
+      "odd_offset": 3,
+      "tested_source_dates": 16378,
+      "exact_row_members": 44,
+      "all_time_members": 682,
+      "one_odd_formula_checks": 0,
+      "nearest_delayed_in_scanned_intervals": {
+        "normalized_distance": "1/3456",
+        "raw_offset": 7,
+        "source": 147,
+        "first_delay": 1
+      }
+    }
+  ],
+  "rigidly_delayed_inverse_constructions": 280,
+  "largest_verified_first_delay": 32,
+  "largest_constructed_source_bits": 59,
+  "explicit_strip_constant_claimed_from_finite_data": false
+}

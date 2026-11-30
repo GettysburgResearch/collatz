@@ -1,0 +1,228 @@
+{
+  "base_checkpoint": "62013b764bdf22a30ede2dc8c9b22d3be654d53c",
+  "cumulative_standard_axiom_roots": 35,
+  "external_computations_not_replayed": [
+    "Nikzad-Frinkle-Bagherzadeh finite record inputs",
+    "Barina published convergence floor",
+    "Leen every-target central limit theorem and deeper analytic dependencies",
+    "ShortGRH external RH formalization"
+  ],
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "new_standard_axiom_roots": 13,
+  "receipts": {
+    "a-alignment-receipt.json": [
+      {
+        "counts": {
+          "aligned_raw_vertices": 24032,
+          "cylinders": 4096,
+          "exact_dyadic_ternary_calibrations": 2062,
+          "original_affine_arms": 212992,
+          "retained_delegates": 150016,
+          "small_horizon_exceptions": 3957,
+          "stopped_ties": 49088
+        },
+        "exit_code": 0,
+        "mode": "normal",
+        "seconds": 1.5675092470009986,
+        "stdout_sha256": "47cce27abdcb6e4f74bcb997068a6d06402652b96e05afb417403d2e8fa6e6b0",
+        "stored_json_matches": true
+      },
+      {
+        "counts": {
+          "aligned_raw_vertices": 24032,
+          "cylinders": 4096,
+          "exact_dyadic_ternary_calibrations": 2062,
+          "original_affine_arms": 212992,
+          "retained_delegates": 150016,
+          "small_horizon_exceptions": 3957,
+          "stopped_ties": 49088
+        },
+        "exit_code": 0,
+        "mode": "optimized",
+        "seconds": 1.6148285389990633,
+        "stdout_sha256": "47cce27abdcb6e4f74bcb997068a6d06402652b96e05afb417403d2e8fa6e6b0",
+        "stored_json_matches": true
+      }
+    ],
+    "a-boundary-receipt.json": [
+      {
+        "exit_code": 0,
+        "mode": "normal",
+        "seconds": 0.3753901880008925,
+        "stdout_sha256": "09196d60d54bcc70eaf924951fbe1f99b34f9864d17b02a4f9b948fd25ddf1af",
+        "stored_json_matches": true,
+        "summary": {
+          "actual_high_counted_mergers": 1522,
+          "candidates": 3360,
+          "common_prefix_checks": 1522,
+          "exact_center": 1120,
+          "negative_grade": 1120,
+          "positive_grade": 1120,
+          "rays": 280
+        }
+      },
+      {
+        "exit_code": 0,
+        "mode": "optimized",
+        "seconds": 0.255500907998794,
+        "stdout_sha256": "09196d60d54bcc70eaf924951fbe1f99b34f9864d17b02a4f9b948fd25ddf1af",
+        "stored_json_matches": true,
+        "summary": {
+          "actual_high_counted_mergers": 1522,
+          "candidates": 3360,
+          "common_prefix_checks": 1522,
+          "exact_center": 1120,
+          "negative_grade": 1120,
+          "positive_grade": 1120,
+          "rays": 280
+        }
+      }
+    ],
+    "b-terminal-receipt.json": [
+      {
+        "exit_code": 0,
+        "mode": "normal",
+        "seconds": 0.2766252869987511,
+        "stdout_sha256": "7481e3e467813e2357ee947a474ce43004480f0bfd877c6ebb681d2a0d4cacd4",
+        "stored_json_matches": null,
+        "summary": {
+          "beyond_cofactor_binary_length": 624,
+          "clock_N_plus_one": 224,
+          "equal_grades": 109,
+          "exact_prime_programs": 624,
+          "ledger_sha256": "09380b8999ab3aeb1c583b5ef1deb54dfd20f4bd74e2090ce621c2316d91c10e",
+          "surplus_certificates": 63
+        }
+      },
+      {
+        "exit_code": 0,
+        "mode": "optimized",
+        "seconds": 0.2005309859996487,
+        "stdout_sha256": "7481e3e467813e2357ee947a474ce43004480f0bfd877c6ebb681d2a0d4cacd4",
+        "stored_json_matches": null,
+        "summary": {
+          "beyond_cofactor_binary_length": 624,
+          "clock_N_plus_one": 224,
+          "equal_grades": 109,
+          "exact_prime_programs": 624,
+          "ledger_sha256": "09380b8999ab3aeb1c583b5ef1deb54dfd20f4bd74e2090ce621c2316d91c10e",
+          "surplus_certificates": 63
+        }
+      }
+    ],
+    "boundary-lean-receipt.json": {
+      "commands": [
+        {
+          "exit_code": 0,
+          "label": "boundary_compile",
+          "seconds": 0.6627093129991408,
+          "stderr": "",
+          "stdout": "'BoundaryAlignment.inwardEquality' does not depend on any axioms\n'BoundaryAlignment.leadAfterSuffix' depends on axioms: [propext, Quot.sound]\n'BoundaryAlignment.ordinaryPhaseHasNoLap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BoundaryAlignment.shortcutPhaseAtRoot' depends on axioms: [propext]\n"
+        },
+        {
+          "exit_code": 0,
+          "label": "boundary_import",
+          "seconds": 0.31259502099965175,
+          "stderr": "",
+          "stdout": "'BoundaryAlignment.inwardEquality' does not depend on any axioms\n'BoundaryAlignment.leadAfterSuffix' depends on axioms: [propext, Quot.sound]\n'BoundaryAlignment.ordinaryPhaseHasNoLap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BoundaryAlignment.shortcutPhaseAtRoot' depends on axioms: [propext]\n"
+        }
+      ],
+      "new_roots": [
+        "inwardEquality",
+        "leadAfterSuffix",
+        "ordinaryPhaseHasNoLap",
+        "shortcutPhaseAtRoot"
+      ],
+      "source_sha256": "3c5333e53fdc5263bb935d5a60c32a8c2a9840dc2027b7223ba57c968d219416"
+    },
+    "c-anchored-receipt.json": [
+      {
+        "exit_code": 0,
+        "mode": "normal",
+        "seconds": 0.14069630700032576,
+        "stdout_sha256": "1b27ad73148b812840da31a266372ab0d5810794c0ebcc3bff16580b1aadfa1d",
+        "stored_json_matches": true,
+        "summary": {
+          "number_of_rows": 55,
+          "number_of_towers": 5
+        }
+      }
+    ],
+    "c-physical-receipt.json": [
+      {
+        "exit_code": 0,
+        "mode": "normal",
+        "seconds": 1.2770634919997974,
+        "stdout_sha256": "7c6952e4656ff0e7ef3d45a89d7427106a6221f7496a80754a3ce97b3158a0e5",
+        "stored_json_matches": true,
+        "summary": {
+          "explicit_strip_constant_claimed_from_finite_data": false,
+          "finite_membership_method": "observed first visits to 1 and the complete (2,1) lap lattice",
+          "largest_constructed_source_bits": 59,
+          "largest_verified_first_delay": 32,
+          "rigidly_delayed_inverse_constructions": 280,
+          "scan_radius": "max(8,2^(N-1)) around floor(2^N y/3^q), positive sources",
+          "searched_standard_trajectories": 162567,
+          "standard_root_single_clock_decisions": 48795,
+          "tested_source_dates": 236205
+        }
+      }
+    ],
+    "lean-receipt.json": {
+      "commands": [
+        {
+          "exit_code": 0,
+          "label": "compile",
+          "seconds": 1.0024411499998678,
+          "stderr": "",
+          "stdout": "'RoundedCofactor.quotientLift' depends on axioms: [propext, Quot.sound]\n'RoundedCofactor.remainderLift' depends on axioms: [propext]\n'RoundedCofactor.standardRun' depends on axioms: [propext]\n'RoundedCofactor.terminalInterval' depends on axioms: [propext]\n'RoundedCofactor.positiveRun' depends on axioms: [propext, Quot.sound]\n'RoundedCofactor.noZeroQuotient' depends on axioms: [propext, Quot.sound]\n'RoundedCofactor.twoDateWindow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RoundedCofactor.highDeparture' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RoundedCofactor.highPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RoundedCofactor.visitsCertifiedFloor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RoundedCofactor.escapeGapNumeral' does not depend on any axioms\n'RoundedCofactor.powerSwap' depends on axioms: [propext]\n'RoundedCofactor.surplusPower' depends on axioms: [propext]\n'RoundedCofactor.straightPrefix' depends on axioms: [propext, Quot.sound]\n'RoundedCofactor.surplusForcesOne' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+        },
+        {
+          "exit_code": 0,
+          "label": "independent_import",
+          "seconds": 0.32301343499966606,
+          "stderr": "",
+          "stdout": "'RoundedCofactor.twoDateWindow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RoundedCofactor.highDeparture' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RoundedCofactor.highPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RoundedCofactor.visitsCertifiedFloor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'RoundedCofactor.escapeGapNumeral' does not depend on any axioms\n'RoundedCofactor.powerSwap' depends on axioms: [propext]\n'RoundedCofactor.surplusPower' depends on axioms: [propext]\n'RoundedCofactor.straightPrefix' depends on axioms: [propext, Quot.sound]\n'RoundedCofactor.surplusForcesOne' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+        }
+      ],
+      "new_roots": [
+        "twoDateWindow",
+        "highDeparture",
+        "highPrefix",
+        "visitsCertifiedFloor",
+        "escapeGapNumeral",
+        "powerSwap",
+        "surplusPower",
+        "straightPrefix",
+        "surplusForcesOne"
+      ],
+      "source_sha256": "354bbfdd355f70cd4c734aaa63c2e5d9546acadb0ba3921804225dcc389103a9"
+    }
+  },
+  "reviewed_science_head_before_coordinator_report": "e50b2ef2ee225055e31bb2d8ae63ba2cadd3bf99",
+  "separate_prior_native_cover_roots": 1,
+  "source_sha256": {
+    "reports/astra-unbounded-20261130/explorer_a/boundary-alignment-lean.txt": "325fb2b99838af26b05c549719c06474eaca322a10de719b9f2d871125adb7d7",
+    "reports/astra-unbounded-20261130/explorer_a/boundary-alignment.json": "47cce27abdcb6e4f74bcb997068a6d06402652b96e05afb417403d2e8fa6e6b0",
+    "reports/astra-unbounded-20261130/explorer_a/inverse-boundary-decoder.json": "09196d60d54bcc70eaf924951fbe1f99b34f9864d17b02a4f9b948fd25ddf1af",
+    "reports/astra-unbounded-20261130/explorer_b/TERMINAL_DONOR_REPLAY.md": "2fcb3dabb9d8ccee0e4656c0d334b87ea1df017974b75f3f68fad444ff9c7585",
+    "reports/astra-unbounded-20261130/explorer_c/anchored-tripling-check.json": "1b27ad73148b812840da31a266372ab0d5810794c0ebcc3bff16580b1aadfa1d",
+    "reports/astra-unbounded-20261130/explorer_c/physical-row-edges.json": "7c6952e4656ff0e7ef3d45a89d7427106a6221f7496a80754a3ce97b3158a0e5",
+    "research/astra-unbounded-20261130/explorer_a/BoundaryAlignment.lean": "3c5333e53fdc5263bb935d5a60c32a8c2a9840dc2027b7223ba57c968d219416",
+    "research/astra-unbounded-20261130/explorer_a/FINITE_POSTERIOR_OF_AN_ORDINARY_INVERSE_RAY.md": "994b67e89a37932def9759893e8e5188cf9a6a1a2c44ac6f8a4853da9006b0b9",
+    "research/astra-unbounded-20261130/explorer_a/REAL_BOUNDARY_DETERMINES_THE_RAY.md": "7e3151a2ea592621d90a52216239b736653b2f3eeef4b2cd00a3c6683df84831",
+    "research/astra-unbounded-20261130/explorer_a/STABLE_CLOCK_ON_AN_ORDINARY_INVERSE_RAY.md": "9a0ac52f228626497d07c9f00988a45c0ea4f1c43cd0251322cf88aae10adc2c",
+    "research/astra-unbounded-20261130/explorer_a/check_boundary_alignment.py": "ec53e0d1c4da4809916b0587e0a0f1695c62b31dc0b0e711efca403abf36806f",
+    "research/astra-unbounded-20261130/explorer_a/check_inverse_boundary_decoder.py": "69eade5e98a9786f39469ff2a75b6d56076c41b8e8fe247c0b9c0c60ad46ccb7",
+    "research/astra-unbounded-20261130/explorer_b/PRIME_DONORS_AT_THE_TERMINAL_LANDING.md": "ec8db1695e1c8f5251d0e96dd5e1e6ce2ae6f3901f1f2158e769a51623185f87",
+    "research/astra-unbounded-20261130/explorer_b/RoundedCofactor.lean": "354bbfdd355f70cd4c734aaa63c2e5d9546acadb0ba3921804225dcc389103a9",
+    "research/astra-unbounded-20261130/explorer_b/check_prime_terminal_landings.py": "35a3f2c75775e82dd287dea27b782c3a3e327b2ad2539b2f5cecb1a36e71c8b1",
+    "research/astra-unbounded-20261130/explorer_c/ANCHORED_TRIPLING_CLOCK_SEPARATION.md": "39f69b0f5e25d1f47409652aa608a3e4224b585ca8cf19602bde864b234bd4b6",
+    "research/astra-unbounded-20261130/explorer_c/PHYSICAL_EDGE_OF_EVERY_EXTENDED_ROW.md": "f3cd91c9d61adc9101afbcf7832006ba5e98fb49b301140599f14813c253c54d",
+    "research/astra-unbounded-20261130/explorer_c/WELL_ORDERED_ORDINARY_RANK_SPECTRUM.md": "721a4057ccbf4d6ad7902538073709c1f2471aead8f9b237cfe867606bb182a7",
+    "research/astra-unbounded-20261130/explorer_c/check_anchored_tripling.py": "a62356e53ff930e6945d0ce0a7d46b6ea9835b9b7b84da5d435d54b845c12295",
+    "research/astra-unbounded-20261130/explorer_c/check_physical_row_edges.py": "381b9d861558effb72c9fc49b29ac1fea1a03216bf311ff41be60b08459188dc"
+  },
+  "status": "finite checks passed; infinite arguments remain source-qualified written proofs",
+  "utc": "2026-11-30T00:56:57.937339+00:00"
+}

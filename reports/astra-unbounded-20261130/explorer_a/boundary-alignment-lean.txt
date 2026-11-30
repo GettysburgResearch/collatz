@@ -1,0 +1,4 @@
+'BoundaryAlignment.inwardEquality' does not depend on any axioms
+'BoundaryAlignment.leadAfterSuffix' depends on axioms: [propext, Quot.sound]
+'BoundaryAlignment.ordinaryPhaseHasNoLap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryAlignment.shortcutPhaseAtRoot' depends on axioms: [propext]
