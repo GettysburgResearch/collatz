@@ -54,3 +54,9 @@ Receipt clock: 2026-11-30T14:30:54.436185+00:00. The nine-hour target remains 19
 Scientific snapshot `196a613b9ca0900debf0adbd740ae36404a45074`, tree `b0e15566b15b85dbb833da6c4d195122fd7ba0c9`, adds the first-arrival column energy and the deep-clock versus narrow-slice dichotomy. The coordinator independently reconstructed both arguments and checked the cited first-hit and translated-passage interfaces. Two exact Python executions matched the published finite report, and default validation passed on the clean published tree. No new Lean module was added; the cumulative local scope remains ten modules and twenty-six roots.
 
 Receipt clock: 2026-11-30T15:35:50.084943+00:00. The target remains 19:11:05 UTC. The unconditional energy improvement, both escape alternatives, and universal fixed-positive-source covering remain open. The agents continue to pursue their strongest closure mechanisms.
+
+## Checkpoint 7 — fixed ordinary extrema and all positive fates
+
+Scientific snapshot `ea2b672815f8a7e5377b3b1a71ff035a908e0b39`, tree `8683f1cdd17f46c1dc28344b4d8a44ca119312b5`, contains attained fixed-grade extrema, the protected-source classification of every positive component, the critical positive atomic eigenmeasure equivalence, and the exact all-clock normalized-offset optimizer. The coordinator independently reconstructed the written proofs; Explorer B separately checked the optimizer and its finite replay. Normal and optimized checks agreed on all 80 tested terminal classes and the explicit actual witnesses.
+
+A fresh Lean module and separate import passed four selected roots, bringing the cumulative local scope to eleven modules and thirty roots. Clean-tree default validation passed. Receipt clock: 2026-11-30T16:23:55.496082+00:00. The target remains 19:11:05 UTC. The universal positive counted witness and the original edit upper cover remain open; the agents continue pursuing the elementwise construction.

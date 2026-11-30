@@ -1,0 +1,44 @@
+{
+  "scientific_commit": "ea2b672815f8a7e5377b3b1a71ff035a908e0b39",
+  "scientific_tree": "8683f1cdd17f46c1dc28344b4d8a44ca119312b5",
+  "utc": "2026-11-30T16:18:17.242531+00:00",
+  "clean_before": true,
+  "clean_after": true,
+  "sources": {
+    "research/edit-cover-20261130/coordinator/check_normalized_offset.py": "20bb24d64223075a42e7b8ec1121dac709c5cf89ca9dcbd2cd9ce2b2b12f0d22",
+    "research/edit-cover-20261130/coordinator/normalized_offset.py": "d8a468b1e7304092ceed8cca5ddb5bd654b90040d48b42c99d333953fe318478"
+  },
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-X",
+        "utf8",
+        "-B",
+        "research/edit-cover-20261130/coordinator/check_normalized_offset.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.08620150400020066,
+      "stdout": "{\n  \"scope\": \"fixed-depth exact finite replay; no universal witness assertion\",\n  \"positive_roots_checked\": 80,\n  \"largest_odd_depth_in_complete_residue_checks\": 4,\n  \"non_greedy_control\": {\n    \"terminal\": 19,\n    \"depth\": 4,\n    \"beta\": \"85/256\",\n    \"word\": [\n      4,\n      1,\n      2,\n      1\n    ]\n  },\n  \"standard_protected_depths\": 6,\n  \"physical_witnesses\": [\n    {\n      \"source\": 5,\n      \"odd_depth\": 1,\n      \"dyadic_lift\": 0,\n      \"upper\": 5,\n      \"lower\": 4,\n      \"raw_clock\": 4,\n      \"terminal\": 1,\n      \"outward_exponents\": [\n        2\n      ],\n      \"native_beta\": \"1/16\",\n      \"better_beta\": \"1/4\"\n    },\n    {\n      \"source\": 3,\n      \"odd_depth\": 2,\n      \"dyadic_lift\": 0,\n      \"upper\": 3,\n      \"lower\": 2,\n      \"raw_clock\": 5,\n      \"terminal\": 1,\n      \"outward_exponents\": [\n        2,\n        2\n      ],\n      \"native_beta\": \"5/32\",\n      \"better_beta\": \"7/16\"\n    },\n    {\n      \"source\": 7,\n      \"odd_depth\": 5,\n      \"dyadic_lift\": 0,\n      \"upper\": 7,\n      \"lower\": 2,\n      \"raw_clock\": 11,\n      \"terminal\": 1,\n      \"outward_exponents\": [\n        2,\n        2,\n        2,\n        2,\n        2\n      ],\n      \"native_beta\": \"347/2048\",\n      \"better_beta\": \"781/1024\"\n    }\n  ]\n}\n",
+      "stdout_sha256": "f6c3c3dbba45fa63e7d0b5d55f210ccec71ce013bbe3def4d5d92760aa563da5",
+      "matches_published_report": true
+    },
+    {
+      "command": [
+        "python3",
+        "-X",
+        "utf8",
+        "-B",
+        "-O",
+        "research/edit-cover-20261130/coordinator/check_normalized_offset.py"
+      ],
+      "returncode": 0,
+      "seconds": 0.1905896380012564,
+      "stdout": "{\n  \"scope\": \"fixed-depth exact finite replay; no universal witness assertion\",\n  \"positive_roots_checked\": 80,\n  \"largest_odd_depth_in_complete_residue_checks\": 4,\n  \"non_greedy_control\": {\n    \"terminal\": 19,\n    \"depth\": 4,\n    \"beta\": \"85/256\",\n    \"word\": [\n      4,\n      1,\n      2,\n      1\n    ]\n  },\n  \"standard_protected_depths\": 6,\n  \"physical_witnesses\": [\n    {\n      \"source\": 5,\n      \"odd_depth\": 1,\n      \"dyadic_lift\": 0,\n      \"upper\": 5,\n      \"lower\": 4,\n      \"raw_clock\": 4,\n      \"terminal\": 1,\n      \"outward_exponents\": [\n        2\n      ],\n      \"native_beta\": \"1/16\",\n      \"better_beta\": \"1/4\"\n    },\n    {\n      \"source\": 3,\n      \"odd_depth\": 2,\n      \"dyadic_lift\": 0,\n      \"upper\": 3,\n      \"lower\": 2,\n      \"raw_clock\": 5,\n      \"terminal\": 1,\n      \"outward_exponents\": [\n        2,\n        2\n      ],\n      \"native_beta\": \"5/32\",\n      \"better_beta\": \"7/16\"\n    },\n    {\n      \"source\": 7,\n      \"odd_depth\": 5,\n      \"dyadic_lift\": 0,\n      \"upper\": 7,\n      \"lower\": 2,\n      \"raw_clock\": 11,\n      \"terminal\": 1,\n      \"outward_exponents\": [\n        2,\n        2,\n        2,\n        2,\n        2\n      ],\n      \"native_beta\": \"347/2048\",\n      \"better_beta\": \"781/1024\"\n    }\n  ]\n}\n",
+      "stdout_sha256": "f6c3c3dbba45fa63e7d0b5d55f210ccec71ce013bbe3def4d5d92760aa563da5",
+      "matches_published_report": true
+    }
+  ],
+  "independent_agent_review": "Explorer B independently checked the infinite-clock cutoff proof, exact recurrence, odd-source uniqueness, dyadic alignment, and reproduced the finite checker before publication.",
+  "scope": "80 positive terminal classes through odd depth four; six standard protected prefixes; three actual strict counted witnesses. No universal witness existence is established by execution."
+}
