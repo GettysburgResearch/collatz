@@ -36,3 +36,9 @@ The interrupted earlier attempt is not counted toward this restarted research wi
 - Two optimized finite replays, a fresh Lean build/import of three selected roots, and clean-checkout validation passed. The integer-width rejection was also verified.
 - Replay clock: **2026-11-30 12:32:00 UTC**. The nine-hour pass is still in progress.
 - See [third review](CHECKPOINT_03_REVIEW.md).
+
+## Checkpoint 4 — physical local copies and corrected-height siblings
+
+Scientific snapshot `82bd7a46aacff930fcca9de9da9120e1d29cc558` was published and independently replayed. The ordinary positive local-copy theorem, dyadic envelope and grade-sublevel obstruction, actual adjacent-boundary transport, and signed comparison are written in full. The new sibling checker passed both normal and optimized Python; the boundary formulas passed their direct labeled-path replay. One fresh Lean module and three imported roots bring the pass total to eight modules and twenty-two selected roots. Default validation passed on the clean scientific snapshot. The reviewed analytic inputs remain source-qualified and the fixed-source upper cover remains open.
+
+Receipt checkpoint prepared at 2026-11-30 13:26:34 UTC. The nine-hour target remains 19:11:05 UTC; work continues on the exact positive source obstruction.
