@@ -1,0 +1,45 @@
+{
+  "positive_pairs": [
+    {
+      "clock": 478,
+      "grade": 302,
+      "laps": 43,
+      "trits": 3
+    },
+    {
+      "clock": 489,
+      "grade": 309,
+      "laps": 44,
+      "trits": 3
+    },
+    {
+      "clock": 632,
+      "grade": 400,
+      "laps": 57,
+      "trits": 3
+    },
+    {
+      "clock": 1105,
+      "grade": 701,
+      "laps": 100,
+      "trits": 3
+    },
+    {
+      "clock": 1908,
+      "grade": 1212,
+      "laps": 173,
+      "trits": 3
+    },
+    {
+      "clock": 2821,
+      "grade": 1793,
+      "laps": 256,
+      "trits": 3
+    }
+  ],
+  "signed_and_lifted": {
+    "inverse_arms": 32964,
+    "max_horizon": 15,
+    "native_dates": 405
+  }
+}

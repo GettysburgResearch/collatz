@@ -1,0 +1,8 @@
+{
+  "elementary_pairs": 2184,
+  "centered_core": {
+    "first_crossings": 113,
+    "true_word_pairs": 39,
+    "sources_divisible_by_three": 6
+  }
+}
