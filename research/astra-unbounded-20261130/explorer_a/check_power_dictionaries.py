@@ -85,9 +85,30 @@ def dictionary_replay():
         other, other_count = trace((3 * n) ** degree, date)
         require(endpoint == other and count == degree + other_count)
         rows.append((degree, date))
-    return rows
+    physical = []
+    for lift, expected in ((18, ((56103, 341), (77700, 5))),
+                           (56, ((58262, 5), (78348, 85)))):
+        source = -5 + ((residue + (lift << width)) << height)
+        pair = []
+        for value in (source, 3 * source):
+            ticks = 0
+            last_odd = None
+            while value != 1 and ticks < 100000:
+                if value & 1:
+                    last_odd = value
+                    value = (3 * value + 1) >> 1
+                else:
+                    value >>= 1
+                ticks += 1
+            require(value == 1)
+            pair.append((ticks, last_odd))
+        require(tuple(pair) == expected)
+        physical.append((lift, pair))
+    return rows, physical
 
 
 if __name__ == "__main__":
     print("native tower prefix identities:", tower_replay())
-    print("positive polynomial paired dates:", dictionary_replay())
+    dates, physical = dictionary_replay()
+    print("positive polynomial paired dates:", dates)
+    print("positive input pairs (arrival, last odd above 1):", physical)
