@@ -1,5 +1,7 @@
 # Ordinary colors near a zero control and all recurrent rational controls
 
+PR222 derived the progression-uniform cyclic tangent comparison for both integer and ternary rational offsets, and the exact ordinary-root value for a zero control. A separate earlier pass applied the nonzero-channel comparison to dyadic and denominator-three persistent boundaries themselves. The compatible-chart formulation combines those results; the explicit interlaced family below also gives its physical count of changes. [PR222 rational-root tangents](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/arithmetic/RATIONAL_ROOT_TANGENTS.md) · [Earlier complete period-36 census and rational-escape consequence](https://github.com/GettysburgResearch/collatz/blob/79051a1af320d1a81721fac334bc94061f13a171/research/astra-second-pursuit-20261129/a/RATIONAL_PERSISTENT_BOUNDARIES.md).
+
 Let \(f\) be a binary invariant of the shortcut on positive ordinary integers. Suppose \(A>0\) is an integer, and at all sufficiently large dates \(m\) in some arithmetic progression, \(f(2^m A+c_*)=L\) for a fixed integral control \(c_*\) whose signed trajectory reaches a nonzero cycle. In particular this holds for either side of a persistent dyadic endpoint that does not coincide with the endpoint itself, with \(c_*=-1\) or \(+1\) and \(f(A)\ne L\). The same conclusion below applies at every denominator-three persistent cut. Write \(R=f(A)\).
 
 For any fixed integers \(k,v\), consider

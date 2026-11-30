@@ -1,5 +1,7 @@
 # A late counted meeting cannot fill the physical edge of an ordinary inverse row
 
+PR224 previously classified the complete closure of rescaled counted partners of a dyadic anchor. Its proof uses the same compactness below the corrected edge, bounded hitting grades and an extracted fixed inverse suffix at a rational limit. At any fixed positive inverse row here one can choose one genuine inverse of the target as such an anchor and compensate its raw clock by initial halvings. The specific conclusion (1) distinguishes eventual partners near this edge from the sources in the actual unextended row. The standard-cycle ceiling used for (7) is separately attributed below. [Earlier full dyadic cone and its rank proof](https://github.com/GettysburgResearch/collatz/blob/897d387afab16df2479220f5c77ec4cd2d6c1cd8/research/astra-open-horizon-20261129/explorer_a/EXTREMAL_DYADIC_FUSION_CONE.md).
+
 Let \(T\) be the positive shortcut map and \(Q_t(x)\) the number of odd departures in its first \(t\) steps. Fix an ordinary target \(y\ge1\) and an integer \(q\ge0\). At raw offset \(N\ge0\) define
 \[
  R_N(y,q)=\{x:T^N x=y,\ Q_N(x)=q\},\qquad

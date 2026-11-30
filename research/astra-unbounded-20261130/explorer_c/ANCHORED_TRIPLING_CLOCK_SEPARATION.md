@@ -1,5 +1,7 @@
 # Simultaneous clock and odd-count separation on one entire positive inverse tower
 
+The earlier crest theorem studies the same points \(3^hA-1\), proves finiteness of each counted crest class, and already uses homogeneous height on escape and the lap determinant on cycles. Its fixed-anchor companion gives a cyclic logarithmic clock lower bound. The two arms below attach an actual one-odd predecessor of \(A\) and optimize their simultaneous clock and count discrepancy over all genuine meetings. [Prior finite crest classes](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/arithmetic/FINITE_CREST_CLASSES.md) · [Prior cyclic fixed-anchor clock](https://github.com/GettysburgResearch/collatz/blob/95c572c0af668be6ada185d35a7ff1041e4e7588/research/astra-sixhour-20261127/transport/FIXED_FLOOR.md).
+
 Fix an ordinary \(A\ge1\) coprime to three. For all \(h\ge1\) of the permissible parity \(2^h A\equiv1\bmod3\), set
 \[
      x_h=(2^hA-1)/3,\qquad z_h=3x_h=2^hA-1,\qquad Y_h=3^hA-1 .

@@ -1,0 +1,72 @@
+# Exact ordinary arrival rectangles at one fixed real scale parameter
+
+Let \(T\) be the positive shortcut map, \(U\) the odd-to-odd map and \(J_s(z)\) the number of odd departures among the first \(s\) shortcut ticks from \(z\). Fix a nonperiodic positive odd unit \(a\). Sample its natural ordinary inverse ray, with odd vertices \(X_k\), total raw clock \(S_k\) at \(X_k\), and fixed real residual \(L=a-\sum_{k\ge1}3^{k-1}2^{-S_k}>0\). The law is the genuine precursor law \(Q_a\).
+
+There are absolute \(\theta,p>0\) such that for \(Q_a\)-almost every ray the following holds on a set of integers \(k\) of upper natural density at least \(p\). Simultaneously for every integer pair
+\[
+                 |j-k|\le\theta\sqrt k,\qquad |s-2k|\le\theta\sqrt k
+\]
+and **every** integer \(z\) satisfying
+\[
+                 |z-2^s3^{-j}L|\le \exp(\theta\sqrt k)
+\]
+one has
+\[
+                         T^sz=a,\qquad J_s(z)=j.                     \tag{1}
+\]
+All these \(z\) are positive for sufficiently large \(k\). They share a counted inward vertex with the actual \(X_k\)-to-\(a\) path while still exponentially high in \(k\). In particular \(\lfloor(4/3)^kL\rfloor\) and an entire interval about it reach the prescribed ordinary target in the *exact* raw and odd clocks \(2k,k\), at positive upper frequency for the **same** \(L\).
+
+The same almost-sure result holds under each natural positive-mass first-minimum law at \(m\), including \(m=1\), using its residual and target \(m\). There every displayed start also has true global minimum \(m\) and first hits it at the displayed date. The positive upper frequency is along the calibrated integer calendar parameter, under the indicated natural distribution of the real number. It is not a claim under Lebesgue sampling or for every real \(L\).
+
+### Earlier results used
+
+[PR222, prescribed-clock fibres](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/wild/PRESCRIBED_CLOCK_FIBRES.md) constructs high-dimensional separated sets with an exact calendar repeated in every block. [Closed marks at the native mesh](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/wild/CLOSED_MARK_AT_NATIVE_MESH.md) locates many ordinary words on the nearby central calendars. [The earlier pinned-root bridge](https://github.com/GettysburgResearch/collatz/blob/1b3540f8fcff5163c6cb0fa8e0bedc551bce2488/research/astra-diagonal-frontier-20261127/inverse/pinned_root_bridge.md) gives the joint limiting real mark and Brownian bridge in one exact ordinary row. See also the frozen [PR222 clock bridge](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/ORDINARY_EXACT_CLOCK_BRIDGES.md). The assertion here assigns whole integer boxes simultaneously, at one supplied \(Q_a\)-typical residual and positive upper frequency. We use the two distinct endpoint comparisons below and the signed common-family result, with their written source qualifications. No analytic transport theorem is formally reverified here.
+
+### A test at the interior cut of one actual auxiliary row
+
+Fix a small absolute \(0<\epsilon<1/10\), to be reduced once below. Let \(N\) be the least integer with \(\lfloor N/(1+\epsilon)\rfloor=k\). Write \(m=N-k\), and sample, uniformly, the actual odd integers \(w\) with \(U^Nw=a\) and total raw clock \(2N\). Write \(x=U^mw\), \(V\) for the raw duration of these \(m\) steps, and \(S=2N-V\) for the duration of the \(k\) remaining steps from \(x\). On the natural ray the analogous point and duration are \(X_k,S_k\).
+
+For the proof use the canonical harmonic inverse law \(P_a=P_{h,a}\). The law \(Q_a\) specified in the statement and \(P_a\) have the same null events, with bounded likelihood ratios at each nonperiodic unit. Their finite word probabilities need not agree. [PR222, ordinary inverse shells and comparison of the two laws](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/ORDINARY_INVERSE_SHELLS.md). The two exact-row comparisons are used in different directions.
+
+1. On this uniform exact row, the full word of the first \(d=\lfloor\eta N\rfloor\) odd-to-odd steps forward from \(w\) is bounded in all event probabilities by a constant times the fair geometric word law plus \(o_a(1)\), uniformly over the events. Here \(\eta>0\) is a sufficiently small fixed absolute constant. Indeed apply [the two-ended exact row comparison, (1)](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/TWO_ENDED_EXACT_ROW_COUPLING.md) with a fixed root-side fraction, say \(1/4\), and discard that word. The bridge density \(g_{N-\lfloor N/4\rfloor-d}/g_N(2N)\) is bounded absolutely by the geometric local limit bound. Take \(\epsilon<\eta/20\).
+2. For every event \(B\) determined by the first \(k\) *outward* gaps from \(a\), including a test obtained by following a competitor near the endpoint, and \(0<\delta\le\sqrt\epsilon/10\), set \(W=\{|S_k-2k|\le\delta\sqrt k\}\). Then
+\[
+           P_a(B\cap W)\le C_\epsilon\Pr_{\rm row}(B\cap W)+o_a(1).   \tag{2}
+\]
+In the row \(W\) uses \(S\). To see (2), apply [the macroscopic outward history comparison, (2)](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/ORDINARY_EXACT_CLOCK_BRIDGES.md) to the indicator of \(B\cap W\). On \(W\), \(g_m(2N-S_k)\gg_\epsilon k^{-1/2}\). The total unnormalized row mass is asymptotic to \(h(a)g_N(2N)\), by the same comparison at the unmarked fixed root. Dividing cancels \(h(a)>0\), leaving a constant independent of \(a\). The choice of \(N\) ensures that the fixed-fraction floor in the cited comparison is exactly \(k\), while \(m=\epsilon k+O(1)\).
+
+Fix \(0<\theta\le\delta\), and a large absolute constant \(C_0\). At \(x,S\) test simultaneously all calendar pairs \(j,s\) in the theorem. Put \(g=k-j\), \(\Delta=s-S\). Include **every** integer start \(z\) with
+\[
+             |z-2^\Delta3^g x|\le H,\qquad
+             H=\lceil\exp[C_0(\theta+\delta)\sqrt k]\rceil.            \tag{3}
+\]
+Give \(z\) effective grade \(g\) at its own start and \(x\) grade zero. Define the bad event to be failure of any such arm to counted-merge by the chosen early common deadline below. For (2) it is a finite deterministic test of \(x,S,k\), hence of the specified outward prefix. The symbolic test can include signed candidate starts.
+
+Here is its conditional probability under the fair comparison in item 1. Expose the first \(m\) geometric gaps; the time \(V\), the duration \(S=2N-V\), and membership in \(W\) are now known. On \(W\) let \(D=\lceil(\delta+\theta)\sqrt k\rceil+2\) and \(G=\lceil\theta\sqrt k\rceil\). The residue of \(x\bmod3^G\) is already determined by this prefix: \(x=(3^m w+C)2^{-V}\), and \(m\ge G\). Expose \(D\) further raw bits of \(x\), allowing for its prescribed initial odd bit. Thus \(x=2^D3^G u+\rho\) and the remaining bits of the integer parameter \(u\) are fair. This statement means the exact finite binary-cylinder experiment: each remaining parity prefix at \(x\) is bijective to the corresponding bits, and division by the odd factor \(3^G\) permutes the higher residues. No additional independent ternary sampling is assumed.
+
+Align all arms at native raw date \(D\) at \(x\), advancing an arm \(z\) by \(D+\Delta\ge0\) of its own steps. An integer candidate in (3) has the expression \(2^{D+\Delta}3^{G+g}u+c\), where \(c\) ranges over the integers within \(H\) of \(2^\Delta3^g\rho\). Its first \(D+\Delta\) parities are therefore determined by \(c\). If their odd count is \(q_z\), its aligned state has slope \(3^{G+g+q_z}\) in the unused variable \(u\). The native slope is \(3^{G+q_x}\), with \(q_x\) its odd count through \(D\). In the common real center \(u+\rho/(2^D3^G)\) the aligned offsets have absolute values at most
+\[
+                         (H+1)(3/2)^{2D}+ (3/2)^{2D}.
+\]
+This follows from the exact prefix affine formula and its nonnegative intercept bound \((3/2)^r-1\) through \(r\) raw ticks. Their grade width and the logarithm of the offset bound are both \(O((\delta+\theta)\sqrt k+1)\), with a fixed constant depending on \(C_0\). All arms are now tested *once*, regardless of the number of calendar pairs or candidate starts.
+
+Set \(h=\lfloor\kappa k\rfloor\) for a small absolute \(\kappa>0\) with \(h+D<d-m\) on \(W\) and \(2\kappa\log2<\log(4/3)\). [The signed affine family estimate](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/MIXED_AFFINE_FAMILIES.md) bounds conditional failure of full counted fusion within these additional \(h\) raw ticks by \(C(\delta+\theta+k^{-1/2})\). It uses the common centered offsets above; the very large integer coefficients from the frozen ternary residue do not enter their diameter. There are at most \((2\lceil\theta\sqrt k\rceil+1)^2(2H+2)+1\) arms, whose log count satisfies the same budget. The original \(d\) geometric gaps determine all bits used, as each gap consumes at least one raw bit. The fair \(V\) is a sum of \(m\) positive geometric variables of mean two, so its largest atom is \(O(m^{-1/2})\). Thus \(\Pr_{\rm fair}(W)\ll_\epsilon\delta+k^{-1/2}\). Multiplication by the **conditional** failure bound, followed by the two comparisons, gives
+\[
+          \limsup_{k\to\infty}P_a(W\cap\mathrm{bad})
+                        \le C\delta(\delta+\theta).                    \tag{4}
+\]
+In particular the small central-window probability is paid before the remaining merger experiment. A direct union bound on all clocks or an unconditional \(O(\delta)\) error would not give (4).
+
+### The actual residual and the positive frequency
+
+The stable inverse clock gives \(P_a(W)\to\Pr(|N(0,2)|\le\delta)\gg\delta\) for \(0<\delta\le1\). [PR214 stable Brownian law](https://github.com/GettysburgResearch/collatz/blob/d25c95ab7c4d074e7a192191ad70a4f0b2465060/research/astra-critical-rigidity-20261128/ordinary/INVERSE_RAY_BROWNIAN_MOTION.md) · [PR222 inverse functional limit](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/INVERSE_CLOCK_INVARIANCE_PRINCIPLE.md). Choose an absolute \(\delta>0\) sufficiently small in (4) and initially take a fixed \(0<\theta_0\le\delta\). With limiting lower probability at least an absolute \(p>0\), \(W\) holds and the whole test succeeds.
+
+By the [actual polynomial remainder, (3)](REAL_BOUNDARY_DETERMINES_THE_RAY.md), \(X_k=2^{S_k}3^{-k}L+O_\omega(k^{C_\omega})\) eventually under either equivalent law, using \(S_k/k\to2\). Hence on \(W\), for all sufficiently large \(k\), all the requested integer boxes fit inside (3): the error from replacing the real center by the native point is at most \(2^{|\Delta|}3^{|g|} O_\omega(k^{C_\omega})\). Take, for example, \(C_0=10\) before choosing \(\delta\). A successful merger at aligned dates \(D+h,D+\Delta+h\) gives (1), by appending the same suffix and subtracting the initial assigned grade \(g=k-j\). At this early deadline all these paths stay above \(\exp(c k)\) for some absolute \(c>0\) and all large \(k\) on the given ray: their initial sizes have log \(k\log(4/3)+O(\sqrt k)+\log L\), and a raw tick can decrease a positive state by at most a factor two. Thus the finite tests also preserve every bounded segment of the original inward path for large \(k\).
+
+Finally restrict the canonical law to any one fixed positive cylinder of odd depth \(l\), raw total \(u\), ending outward at \(b\). Its remaining ray is \(P_b\), \(b\) a nonperiodic odd unit, and \(L_a=3^l2^{-u}L_b\). At this root the just-proved \(\theta_0\) event for \(k-l\) gives the original event with \(\theta=\theta_0/2\), since the new requested clocks are \(j-l,s-u\), shifted by fixed amounts from their new centers. The limiting lower success probability \(p\) is independent of \(b\); the convergence onset may depend on it. Finite-cylinder approximation consequently gives the same lower limit on success probability under restriction to **any** positive-probability event. Equivalently one may take finite linear combinations of cylinder indicators in \(L^1(P_a)\). If the upper frequency were strictly less than \(p\) on positive mass, restrict further to an upper frequency at most \(p-1/n\). Reverse Fatou for bounded Cesàro averages contradicts the uniform lower limit under this restriction. This proves the pathwise assertion under \(P_a\), hence under \(Q_a\) by equivalence at this fixed root.
+
+For the first-minimum law, pass to one of its countably many finite entrance cylinders at a nonperiodic unit. The tail law on each is absolutely continuous with respect to that unit's natural law by the [first-minimum cylinder domination](REAL_BOUNDARY_DETERMINES_THE_RAY.md). Start with a smaller final \(\theta\) if necessary to absorb its fixed clocks. The bounded suffix through the first global minimum is common after the certified high merger, and the initial high segment contains no smaller state. This proves the first-minimum version.
+
+For comparison, normalized Lebesgue measure of parameters in a bounded positive interval whose *single central rounded source* first hits a nonperiodic \(a\) at \(2k,k\) is \(O_a(k^{-1/2})\) by [the uniform exact-row count](https://github.com/GettysburgResearch/collatz/blob/609bd5709f3f4af6dbb9f40d08f9c7bd3254dd18/research/astra-diagonal-frontier-20261127/mass/SHARP_UNIFORM_FIRST_ARRIVAL_ROWS.md). Summing through \(2^n\) and applying Markov and Borel–Cantelli gives zero upper frequency for Lebesgue-almost every parameter. Thus the source law is essential. Distinct fixed minima can have mutually singular natural parameter laws; this theorem does not force a parameter shared by them.
+
+[Finite arithmetic replay](check_critical_calendars.py) checked 3,840 frozen ternary residues, 27,886 aligned candidates, and the calibration of both clocks for 5,708 genuine counted fusions. Normal and optimized Python gave the [same exact counts](../../../reports/astra-unbounded-20261130/explorer_a/critical-calendars.json). The replay checks integer identities rather than the asymptotic or probabilistic assertions.

@@ -1,5 +1,7 @@
 # A first-minimum phase decodes an unknown integer clock shift
 
+Earlier work on physical escape endpoint profiles already identified a convolution with a periodic exponential kernel and its distributional derivative, and derived strictly positive variation under irrational shifts. Weaver 175 gives the first-minimum profile derivative itself. The integer-shift recovery below uses the mutually singular phase measures in the calibrated decoder. [Earlier escape-profile variation](https://github.com/GettysburgResearch/collatz/blob/6758aa3e72a27882c1ee41e75bf84b0b57b7c025/research/astra-nine-hour-20261128/escape/phase3/ESCAPE_DILATION_VARIATION.md) · [Weaver 175, equation (19)](https://rstation.ai/problems/collatz/papers/175/v1).
+
 **Source-qualified consequence of the calibrated ordinary-ray theorem.** Let \(p_m>0\) be the natural mass of positive integers whose entire forward Collatz orbit has minimum \(m\). Use the associated natural first-hit inverse-ray law at \(m\). Its real residual is \(L_m>0\), and its terminal phase is \(\theta=-\log_2 L_m\bmod P\) for either \(P=\log_2 3\) or \(P=\log_2 6\). Denote the conditional phase law by \(\eta_m\); the dependence on \(P\) is understood. Write \(R\theta=\theta+1\bmod P\). Then the countable family
 \[
                        \{R^k_*\eta_m:p_m>0,\ k\in\mathbb Z\}           \tag{1}

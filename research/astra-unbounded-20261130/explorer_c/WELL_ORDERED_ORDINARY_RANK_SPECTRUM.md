@@ -1,5 +1,7 @@
 # The real survival marks recover the whole hierarchy of bounded-below ordinary grades
 
+PR193 already computed the unit derivatives and their ranks. PR222 then proved the entire bounded-below grade spectrum well-ordered in the ordinary increasing order, including nonunit sources and the same one-sided predecessor extraction. The hierarchy below independently reconstructs these theorems. [PR193 grade derivatives](https://github.com/GettysburgResearch/collatz/blob/100ba857239a180840930765047d65ede92abeec/research/astra-six-hour-20261127/escape/GRADED_CORRECTION_SETS.md) · [PR222 ordered grade spectra](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/GRADE_ORDERED_REAL_SPECTRA.md).
+
 Suppose \(C\) is an actual escaping component of the positive shortcut map. Use the existing corrected height \(\Xi(x)=x/F(x)\) and any choice of its integer odd grade \(b(x)\), where \(b\) increases by one at an odd departure and stays fixed at an even one. Put
 \[
  {\cal K}_j=\{1\}\cup\{F(x):x\in C,\ x\ {\rm odd},\ 3\nmid x,\ b(x)\ge j\},

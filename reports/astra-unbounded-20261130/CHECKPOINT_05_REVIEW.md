@@ -101,13 +101,15 @@ finite period at each binary depth. Every such coset contains a finite
 counted merger cylinder for the fixed integral pair. This contradicts
 the opposite colors at two actual positive integers.
 
-The merger-cylinder construction and its linear length bound are prior
-work: [Weaver 81, Theorem 1](https://rstation.ai/problems/collatz/papers/81).
-The coordinator opened the primary paper and reconstructed its
-transition and finite residue realization argument. The new application
-uses density of deterministic merger cylinders, not a random label
-claim about a fixed integer. No outside Lean verification is asserted
-for this input.
+**Priority correction after checkpoint 6.** The entire two-control
+application, including different cycle clocks and deterministic binary
+subballs, already appears in [PR182, PERIODIC_BOUNDARIES](https://github.com/GettysburgResearch/collatz/blob/4f226f3b278ffe4559110a6ca952ff4a7c56ceba/research/high-variance-closure-20261124/ordinary-arithmetic/PERIODIC_BOUNDARIES.md).
+The present proof is an independent reconstruction of that mechanism.
+The merger-cylinder construction and its linear length bound also have
+the external source [Weaver 81, Theorem 1](https://rstation.ai/problems/collatz/papers/81).
+The coordinator opened that primary paper and reconstructed its
+transition and finite residue realization argument. No outside Lean
+verification is asserted for that input.
 
 If `q` has a prime factor other than three, a control cannot reach zero:
 only factors of three can disappear from its reduced odd denominator.
@@ -135,12 +137,21 @@ including first cycle entry, first return, and odd count. All 745
 primitive classes through raw period 24 passed. There are 1,490 rational
 controls, with maximum first entry 1,589 and maximum cycle period 5,698.
 The coverage is of the periodic words allowed by the previously proved
-language, not of all infinite binary words.
+language, not of all infinite binary words. A later history audit found
+[the earlier period-36 census](https://github.com/GettysburgResearch/collatz/blob/79051a1af320d1a81721fac334bc94061f13a171/research/astra-second-pursuit-20261129/a/RATIONAL_PERSISTENT_BOUNDARIES.md),
+which reports 31,040 exclusions among 31,041 primitive paired necklaces,
+leaving the denominator-three class. Its proof also gives the full-side
+positive rational-escape alternative. The current two-cycle certificates
+are independent checks inside that earlier exclusion range; they do not
+extend the range. That earlier larger computation was not replayed in
+this checkpoint.
 
 ## The exclusion is uniform after an arbitrary ordinary prefix
 
 The [bounded repetition theorem](../../research/astra-unbounded-20261130/explorer_c/BOUNDED_PERIODIC_SHADOWS_ON_ACTUAL_ADDRESSES.md)
-is stronger than exclusion of an exactly periodic address. For a
+is stronger than exclusion of an exactly periodic address. This
+strengthening, the mismatching-prefix device, and the shift-closure
+consequence are also already in the cited PR182 proof. For a
 bilaterally certified period `W`, it constructs a finite forbidden
 factor `e W^K`, where `e` is opposite to the final bit of `W`.
 
@@ -165,8 +176,10 @@ coset depth is five; sixteen independently replayed cylinders cover
 all even residues modulo 32, with depth at most 19. The largest required
 power index is 16,383 and the largest bracket date is 1,179,580. Thus
 294,895 complete repetitions suffice for this particular untuned
-finite obstruction. This number is a proved upper bound, not a claim
-about the shortest forbidden repetition.
+finite obstruction. PR182 already gives the stronger bound 9,209 for
+this same word. The present sixteen-cylinder computation is an
+alternative weaker certificate. The complete 745-necklace finite census
+is separately retained with its exact checked coverage.
 
 Extending a periodic match backwards either finds a mismatching bit,
 where the uniform obstruction applies, or reaches the beginning of the

@@ -175,6 +175,13 @@ remain written results with the dependencies above.
 
 ## A real well-order records the actual odd grade
 
+**Priority correction after checkpoint 6.** PR222's
+`dynamics/GRADE_ORDERED_REAL_SPECTRA.md` already proves this well-order
+with the same one-sided bounded-depth argument, and credits PR193 for
+the unit derivative hierarchy. The current spectrum proof is an
+independent reconstruction. Its exact predecessors are linked in the
+updated source note and the packet's priority audit.
+
 On one hypothetical escaping component, fix its genuine integer odd
 grade. Consider the survival marks of odd ternary units at grades at
 least `j`, together with the point one. The theorem identifies the
