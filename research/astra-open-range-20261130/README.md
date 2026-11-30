@@ -6,6 +6,13 @@ Requested interval: 2026-11-29 22:43:10–2026-11-30 07:43:10 UTC, or 30 Novembe
 
 **Priority audit:** the [all-branch review](../../reports/astra-open-range-20261130/PRIORITY_AUDIT.md) found earlier versions of several central mechanisms. The signed Hardy obstruction, extremal switch and calibrated-past constructions are reconstructions of existing results. The Green component spectrum, harmonic traces, rational-base carry kernel, ternary entropy value and slope moment threshold also have direct predecessors. The notes distinguish these from the present refinements and unresolved closing steps. Formal root counts record fresh local checks, not counts of new mathematical ideas.
 
+## Checkpoint 13: component incidence and physical cross-clocks
+
+- [Squaring connects the two copies of the ordinary component graph](explorer_b/COMPONENTS_AND_EVEN_POWERS.md). Any nonconstant invariant input label has quantitatively many disagreements with every decoder that sees only the square's component. The same note extends the complete comparison criterion to every fixed positive even power and to positive polynomials of the form \(An^d+B\). These are source-qualified written results; the comparison premise remains open.
+- [Joint observations at separate physical clocks](explorer_c/PHYSICAL_ROOT_SQUARE_CROSS_CLOCKS.md) have arbitrary logarithmic-power exceptional bounds and square-root logarithmic discrepancy through the root and square's respective descent scales. Almost all sampled roots also have disjoint root and square path segments before their first passages below a suitable polylogarithmic height. Their final small states and eventual fates remain uncontrolled.
+
+The coordinator reconstructed both arguments, including the fixed-class directed comparison, the uniform real product grid and an elementary interval-counting proof of pre-passage disjointness. There are no additional Lean roots. [Checkpoint 13 review](../../reports/astra-open-range-20261130/CHECKPOINT_13_REVIEW.md) · [Complete-tree validation of checkpoint 12](../../reports/astra-open-range-20261130/CHECKPOINT_12_INTEGRITY.json). The nine-hour pass continues.
+
 ## Checkpoint 12: prescribed square prefixes and failed entropy shortcuts
 
 - [Square targets on growing binary root prefixes](explorer_a/SQUARES_ON_PRESCRIBED_DYADIC_CYLINDERS.md) retain positive target supply for ordinary or prime unread cofactors, uniformly under the stated rough-part restriction. The prescribed prefix can come from any designated fixed positive integer; the theorem still averages over a growing set of cofactors.
