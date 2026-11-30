@@ -42,3 +42,9 @@ The interrupted earlier attempt is not counted toward this restarted research wi
 Scientific snapshot `82bd7a46aacff930fcca9de9da9120e1d29cc558` was published and independently replayed. The ordinary positive local-copy theorem, dyadic envelope and grade-sublevel obstruction, actual adjacent-boundary transport, and signed comparison are written in full. The new sibling checker passed both normal and optimized Python; the boundary formulas passed their direct labeled-path replay. One fresh Lean module and three imported roots bring the pass total to eight modules and twenty-two selected roots. Default validation passed on the clean scientific snapshot. The reviewed analytic inputs remain source-qualified and the fixed-source upper cover remains open.
 
 Receipt checkpoint prepared at 2026-11-30 13:26:34 UTC. The nine-hour target remains 19:11:05 UTC; work continues on the exact positive source obstruction.
+
+## Checkpoint 5 — native deadlines and physical mixed coverage
+
+Scientific snapshot `5b0abf490c036595d835091bbfb339103e80e6eb`, tree `e36633f092f0882cfa7eec8f605c43afbef8d116`, was independently reconstructed and replayed. Four normal/optimized finite runs matched their published reports. Two fresh Lean modules and four imported roots bring the cumulative finite formal scope to ten modules and twenty-six roots. Default clean-checkout validation passed. The outside bounded-clock axiom failure has an independent concrete certificate; no external full-project build is claimed as locally reproduced.
+
+Receipt clock: 2026-11-30T14:30:54.436185+00:00. The nine-hour target remains 19:11:05 UTC. Universal fixed-positive-source covering remains open; work continues.
