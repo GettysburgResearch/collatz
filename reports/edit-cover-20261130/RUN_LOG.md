@@ -20,3 +20,11 @@ The interrupted earlier attempt is not counted toward this restarted research wi
 - See [checkpoint review](CHECKPOINT_01_REVIEW.md) for claim boundaries and precise local versus external verification.
 
 - First remote checkpoint: draft [PR227](https://github.com/GettysburgResearch/collatz/pull/227), published 10:56:12 UTC at `80c62ff9aa5750c4d269770166ab03ae37bc9b55`. The Git tree equals the independently checked local snapshot. Remote ref was re-read after creation.
+
+## Second scientific checkpoint
+
+- Published scientific snapshot: `c70a19582a1567421de317685587311eada77790`, tree `9ba75b54adc6750ed2267d8f1e642d00029a5f21`.
+- Four independent optimized finite checks, two fresh Lean builds/imports with five selected roots, and clean-checkout integrity validation passed.
+- Replay clock: **2026-11-30 11:41:46 UTC**. The requested nine-hour pass remains in progress.
+- The finite two-date descent test is a new sufficient target. Its uniform positive cover hypotheses remain OPEN.
+- See [second independent review](CHECKPOINT_02_REVIEW.md) for proof reconstructions and exact source and verification boundaries.
