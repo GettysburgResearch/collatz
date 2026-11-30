@@ -1,0 +1,94 @@
+{
+  "base_checkpoint": "f746c272c6d4e3d41b0b35f758511f430471851d",
+  "science_head": "60169a4bef7badd89790eae683bb257503010bad",
+  "finite": {
+    "deep_consecutive_products": {
+      "source": "research/astra-unbounded-20261130/explorer_b/check_consecutive_products.py",
+      "source_sha256": "d2d6ef6beb3bf737b6f3d06379fe8edd24664cd87adcc5de2f130c079edfbbb6",
+      "runs": [
+        {
+          "command": [
+            "python",
+            "-X",
+            "utf8",
+            "-B",
+            "/workspace/scratch/33e8dff2e732/collatz/research/astra-unbounded-20261130/explorer_b/check_consecutive_products.py"
+          ],
+          "mode": "normal",
+          "exit_code": 0,
+          "seconds": 0.17455441600031918,
+          "stdout": "ordinary quadratic prefix identities: 17550\nlocal gap-count windows: 39\nnested fused bases and genuine prime-prefix transports: (37, 99)\nconsecutive factors: (15017, 15031) their counted merger: (60, (218, 34))\nall three original products, counted merger: (78, (38, 35))\nprime 19 one-step quadratic rows, adjusted counted merger: (21, (11, 10))\nprime 139 one-step quadratic rows, adjusted counted merger: (102, (20, 58))\nprime 233 one-step quadratic rows, adjusted counted merger: (38, (692, 20))\n",
+          "stderr": "",
+          "stdout_sha256": "119af6b919efaeda640fa17e38357246d3b2030078c74415cb4ba3e69e914886"
+        },
+        {
+          "command": [
+            "python",
+            "-X",
+            "utf8",
+            "-B",
+            "-O",
+            "/workspace/scratch/33e8dff2e732/collatz/research/astra-unbounded-20261130/explorer_b/check_consecutive_products.py"
+          ],
+          "mode": "optimized",
+          "exit_code": 0,
+          "seconds": 0.2293579690012848,
+          "stdout": "ordinary quadratic prefix identities: 17550\nlocal gap-count windows: 39\nnested fused bases and genuine prime-prefix transports: (37, 99)\nconsecutive factors: (15017, 15031) their counted merger: (60, (218, 34))\nall three original products, counted merger: (78, (38, 35))\nprime 19 one-step quadratic rows, adjusted counted merger: (21, (11, 10))\nprime 139 one-step quadratic rows, adjusted counted merger: (102, (20, 58))\nprime 233 one-step quadratic rows, adjusted counted merger: (38, (692, 20))\n",
+          "stderr": "",
+          "stdout_sha256": "119af6b919efaeda640fa17e38357246d3b2030078c74415cb4ba3e69e914886"
+        }
+      ],
+      "identical_stdout": true
+    }
+  },
+  "lean": {
+    "ConsecutiveProduct": {
+      "source": "research/astra-unbounded-20261130/explorer_b/ConsecutiveProduct.lean",
+      "source_sha256": "9aa63e01e867ba5a328f3eb38c3d850fa08fa9fc143f85b60fa8cd7201db8c99",
+      "roots": [
+        "appendRun",
+        "productNumerator",
+        "joinWithCredits",
+        "factorAtReducedState",
+        "nestedSquareCalibration"
+      ],
+      "new_roots": [
+        "factorAtReducedState",
+        "nestedSquareCalibration"
+      ],
+      "runs": [
+        {
+          "label": "compile",
+          "command": [
+            "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "-o",
+            "ConsecutiveProduct.olean",
+            "ConsecutiveProduct.lean"
+          ],
+          "exit_code": 0,
+          "seconds": 3.038408222000726,
+          "stdout": "'ConsecutiveProduct.factorAtReducedState' depends on axioms: [propext, Quot.sound]\n'ConsecutiveProduct.nestedSquareCalibration' depends on axioms: [propext]\n'ConsecutiveProduct.appendRun' depends on axioms: [propext, Quot.sound]\n'ConsecutiveProduct.productNumerator' depends on axioms: [propext]\n'ConsecutiveProduct.joinWithCredits' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "label": "independent_import",
+          "command": [
+            "/workspace/scratch/33e8dff2e732/toolchains/lean-4.36.0-linux/bin/lean",
+            "-DwarningAsError=true",
+            "Audit.lean"
+          ],
+          "exit_code": 0,
+          "seconds": 0.3399464780013659,
+          "stdout": "'ConsecutiveProduct.appendRun' depends on axioms: [propext, Quot.sound]\n'ConsecutiveProduct.productNumerator' depends on axioms: [propext]\n'ConsecutiveProduct.joinWithCredits' depends on axioms: [propext, Quot.sound]\n'ConsecutiveProduct.factorAtReducedState' depends on axioms: [propext, Quot.sound]\n'ConsecutiveProduct.nestedSquareCalibration' depends on axioms: [propext]\n",
+          "stderr": ""
+        }
+      ]
+    }
+  },
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "new_standard_axiom_roots": 2,
+  "cumulative_standard_axiom_roots": 51,
+  "separate_prior_native_cover_roots": 1,
+  "status": "Finite algebraic checks only; infinite results retain written source qualifications."
+}

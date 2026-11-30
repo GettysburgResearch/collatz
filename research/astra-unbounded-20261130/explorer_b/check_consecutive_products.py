@@ -48,6 +48,40 @@ def strip_rows(factors, prefix):
     return [(x*y, i+j, g+h) for x, i, g in sources for y, j, h in sources]
 
 
+def nested_rows():
+    # The candidate lower-count proof uses large fibres. Here the affine family,
+    # the previous physical factor prefix, and every accumulated grade are exact.
+    starts = {}
+    for prime in primes_through(1200):
+        for i in range(1, 9):
+            state, grade = run(prime, i)
+            starts.setdefault(state, []).append((prime, i, grade))
+    pulled_back = fused_bases = 0
+    for w in range(3, 801):
+        states = [(3**e*w+d, e, d) for e in range(2) for d in range(2)]
+        values = [(value, e) for value, e, _ in states]
+        for b in range(1, 101):
+            values = [(run(x,1)[0], g + x%2) for x,g in values]
+            if len(set(values)) != 1:
+                continue
+            u, g = values[0]
+            fused_bases += 1
+            for value,e,_ in states:
+                for prime,i,grade in starts.get(value, []):
+                    if grade < e:
+                        continue
+                    k = grade-e
+                    require(run(prime, i+b) == (u, k+g), 'nested true factor grade')
+                    h, t = 3, 17
+                    require(Fraction(3**h, 2**t) * Fraction(3**(k+g), 2**(i+b))**2 ==
+                            Fraction(3**(h+2*(k+g)), 2**(t+2*(i+b))),
+                            'nested square terminal coefficient')
+                    pulled_back += 1
+            break
+    require(fused_bases > 0 and pulled_back > 0, 'nonempty exact transport checks')
+    return fused_bases, pulled_back
+
+
 def main():
     primes = primes_through(50000)
     gap_checks = 0
@@ -89,6 +123,7 @@ def main():
     require(primes[pos+1] == b, 'consecutive prime witness')
     print('ordinary quadratic prefix identities:', count)
     print('local gap-count windows:', gap_checks)
+    print('nested fused bases and genuine prime-prefix transports:', nested_rows())
     print('consecutive factors:', (a, b), 'their counted merger:',
           simultaneous([(a, 0, 0), (b, 0, 0)], 250))
     print('all three original products, counted merger:', simultaneous(strip_rows([a,b],0), 600))

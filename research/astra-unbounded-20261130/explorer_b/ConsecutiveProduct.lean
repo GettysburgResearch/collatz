@@ -41,6 +41,24 @@ theorem joinWithCredits (x y u v z s t h gx gy k ex ey a b c d : Nat)
   simp only [hu, hv, true_and]
   omega
 
+/-- A full affine-family merger removes the selected early factor grade exactly. -/
+theorem factorAtReducedState (p w d u k e g h i b : Nat)
+    (hp : run i p = (3^e*w+d,k+e)) (hw : run b w = (u,g))
+    (hrow : run b (3^e*w+d) = (u,h)) (hgrade : e+h=g) :
+    run (i+b) p = ((run b w).1,k+(run b w).2) := by
+  rw [appendRun, hp, hw]
+  simp only [hrow, Prod.mk.injEq, true_and]
+  omega
+
+/-- Clearing exact dyadic/ternary denominators for the nested square calibration. -/
+theorem nestedSquareCalibration (i b t k g h : Nat) :
+    3^h*((3^k*3^g)^2)*2^(t+2*(i+b)) = 3^(h+2*(k+g))*2^t*((2^i*2^b)^2) := by
+  simp only [Nat.pow_add, Nat.pow_mul, Nat.mul_comm 2 (k+g), Nat.mul_comm 2 (i+b),
+    Nat.pow_two]
+  ac_rfl
+
+#print axioms factorAtReducedState
+#print axioms nestedSquareCalibration
 #print axioms appendRun
 #print axioms productNumerator
 #print axioms joinWithCredits
