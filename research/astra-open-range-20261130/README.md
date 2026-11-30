@@ -4,6 +4,15 @@
 
 Requested interval: 2026-11-29 22:43:10–2026-11-30 07:43:10 UTC, or 30 November 00:43:10–09:43:10 Jerusalem. This interval is the requested work window, not a completion claim. [Research brief](RESEARCH_BRIEF.md) · [Frozen initial source heads](../../reports/astra-open-range-20261130/INITIAL_SOURCE_HEADS.json).
 
+## Checkpoint 3
+
+- [A first crossing of exactly equal affine slopes](explorer_b/RESONANT_FIRST_CROSSING.md) gives two finite tests at deterministic clocks: one detects escape, and a lower threshold detects every nonstandard fate, with vanishing ordinary and prime sampling error. Both tests are exponentially rare in the full binary residue model. Transferring that rare-event bound to the original sparse ordinary interval is the explicit unresolved step.
+- [Extremal ordinary sites](explorer_c/EXTREMAL_ORDINARY_SITES_AT_CONSECUTIVE_DATES.md) have an exact native-edge-or-integer-switch alternative. An arbitrarily high finite positive control shows that switches cannot simply be forbidden. The [incoming extremal height](explorer_c/INCOMING_EXTREMAL_HEIGHT_AND_CALIBRATED_SPINE.md) instead selects one actual infinite past attached to the entire late future of any given escaping ray. The resulting optimal path has not been excluded.
+- [The ternary Green diagonal](explorer_a/ORDINARY_TERNARY_GREEN_DIAGONAL.md) has a complete physical cluster law: its nonzero normalized cluster values are exactly the corrected source masses of escaping ordinary components. Haar contraction and an unconditional weighted potential bound leave a precise contribution beyond the physical ternary depth uncontrolled.
+- [The Hardy operator obstruction](coordinator/HARDY_FIXED_CURRENT_OBSTRUCTION.md) constructs infinitely many square-summable fixed currents entirely inside explicit paths to 1. Thus the outside operator index bound is necessarily infinite on that space. Absolute summability has a sharp different characterization, but identifying its cycle support remains open.
+
+[Checkpoint 3 proof review](../../reports/astra-open-range-20261130/CHECKPOINT_03_REVIEW.md) · [Frozen finite replay and nine fresh Lean roots](../../reports/astra-open-range-20261130/CHECKPOINT_03_REPLAY.json) · [Complete-tree validation of checkpoint 2](../../reports/astra-open-range-20261130/CHECKPOINT_02_INTEGRITY.json).
+
 ## Checkpoint 2
 
 - [Actual paired words through the first minimum](explorer_b/TRUE_PREMINIMUM_PAIR_WORDS.md) cross the initial input-digit horizon for fixed nonresonant affine pairs, for both ordinary and prime parameters. The prime concentration statement is unconditional. The selected continuation is handled by a union of small affine states before applying the first-landing law.
@@ -22,4 +31,4 @@ Requested interval: 2026-11-29 22:43:10–2026-11-30 07:43:10 UTC, or 30 Novembe
 
 [Independent coordinator reconstruction](../../reports/astra-open-range-20261130/CHECKPOINT_01_REVIEW.md) · [Exact finite replay record](../../reports/astra-open-range-20261130/CHECKPOINT_01_REPLAY.json).
 
-Fourteen new finite/algebraic Lean roots were freshly compiled by the coordinator, with two exact Python control suites in normal and optimized modes. The full written theorems, outside analytic inputs, and external RH/GRH verification remain separate evidence categories. New rounds continue after this checkpoint.
+Twenty-three new finite/algebraic Lean roots have now been freshly compiled by the coordinator. Exact Python controls have also been replayed in normal and optimized modes. The full written theorems, outside analytic inputs, and external RH/GRH verification remain separate evidence categories. New rounds continue after these checkpoints.
