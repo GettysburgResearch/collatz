@@ -63,4 +63,43 @@ The [rounded-root transfer criterion](../explorer_c/ROUNDED_ROOT_COMPONENT_TRANS
 
 The separate [square-compatibility bridge](../explorer_b/SQUARE_COMPATIBILITY_RIGIDITY.md) is now complete: a four-segment polynomial identity at 67 and 201 turns square compatibility into the prior guarded-tripling criterion. All four researchers reconstructed it, the new kernel compiles locally, and the coordinator replayed PR146's 283-class affine descent at its exact pin. [The directed refinement](../explorer_a/DIRECTED_SPARSE_SQUARE_TESTS.md) uses the cited outside branch-separation theorem to require only two opposite square implications on paired progressions and to force a near-linear logarithmic lower bound for failures under a nonstandard fate. The universal implications or an upper bound below that lower threshold have not been proved. The research focus is on this missing actual fate comparison, rather than further equivalent formulations alone.
 
-The investigation is now concentrated on constraints that retain several actual dates on the same ordinary trajectory, selected arithmetic phases beyond their native input-digit horizon, and properties that apply specifically to an escaping component or nonstandard cycle. The arithmetic predecessor results are useful supply theorems, but they do not themselves force a supplied prime, square, or cluster into the basin of one.
+The [complete universal square equivalence](../explorer_b/FULL_SQUARE_CRITERION.md) has since been formalized locally, without an imported analytic or descent premise. This changes its formal evidence status, not the status of square compatibility itself.
+
+## Further square-transfer attempts
+
+A fixed finite pair of native words cannot make squares with different affine centers meet identically. Indeed, if
+\[
+ A(an+b)^2+B=C(cn+d)^2+D,\qquad A,C>0,\quad ac\ne0,
+\]
+as polynomials, comparison of the quadratic and linear coefficients gives \(Aa^2=Cc^2\) and \(Aab=Ccd\), hence \(ad=bc\). The affine factors are proportional, and the constant comparison then gives \(B=D\). For native words, equality of the leading slopes also forces the differences of odd counts and raw clocks to be even. Therefore a finite list of such fixed-word identities cannot cover infinitely many parameters of two nonproportional affine-square families: each nonzero quadratic difference has at most two roots. This elementary restriction does not exclude varying clocks, nonsquare intermediate families, or an averaging argument.
+
+Another attempted bridge sampled the real offsets of inverse words at a specified integer target. The earlier [closed ordinary real-fibre theorem](https://github.com/GettysburgResearch/collatz/blob/ae8ea44e570f9c3d3e0d52273884401bea8523e3/research/astra-global-pursuit-20261128/dynamics/ORDINARY_REAL_FIBRE_SUPPORT.md), blob b2fe7d81d3e00f21d9d4a79291c10e699e25caa6, is decisive here: the closure of **all** legal finite inverse offsets at each fixed positive odd integer is compact and has Lebesgue measure zero. The result already credits PR193 and PR212. Thus a full interval mesh at a fixed target is false even with unbounded inverse depth. A moving-target averaged construction would need a separate argument. Full support or full dimension of the unconditioned joint real/ternary law does not repair the fixed-fibre obstruction.
+
+The team then considered sparse clusters \(n=2^h w+u\), with \(u\asymp H\), \(h\asymp\log H/\nu\), and \(w\asymp H^\kappa\), where \(\nu=\log2-\tfrac12\log3\). The ordinary first-mark construction was independently reconstructed: a large fraction of the \(u\)'s enters one diffusive affine rectangle, and a smooth-progression argument supplies many \(w\)-clusters with a prescribed mark. The proposed square side has a different terminal scale. For a fixed candidate slope \(\alpha\), the variation of \(\alpha n^2\) across a cluster is \(\asymp\alpha NH\), while its height is \(\asymp\alpha N^2\), with \(N=2^h w\). When the variation becomes order one, the center still has height \(N/H\), a large power of \(H\). A middle-range residue estimate therefore cannot by itself apply a whole-octave target-supply theorem at the end. Retaining \(w\) as a second variable also retains the joint correlation between centers proportional to \(w\) and \(w^2\). No uniform square-target conclusion from this construction is claimed.
+
+## Mixed signs and a possible entropy route
+
+The positive and negative real orientations matter to an attempted many-arm large-deviation argument. For the signed shortcut map, every negative integer remains negative. Therefore, for \(v>0\), \(1\le a\le M\), and every raw clock \(H\),
+\[
+ Q_H(-av)\ge \frac{H\log2-\log(av)}{\log3}.
+\]
+For a threshold \(p\in(1/2,\log2/\log3)\), put \(\epsilon_-=\log2-p\log3>0\). All positive \(v\le e^{\epsilon_-H}/M\) automatically pass the high-grade tests on every \(-av\). Consequently the full dyadic-residue count for those negative arms alone has exponential rate at least \(\epsilon_-\). An independent-product large-deviation estimate with a smaller rate is false, irrespective of how many such arms are used.
+
+Adding the positive arm \(v\) changes this calibration. A precise sufficient, still **OPEN**, target is as follows. Suppose every nonstandard positive orbit has odd states at least \(B\), where this may come from an explicitly verified finite initial range. Put \(\epsilon_+=\log2-p\log(3+1/B)>0\). Let \(F_H\) contain the residues modulo \(2^H\) for which the \(H\)-step grades of \(v\) and all \(-av\), for a fixed finite set of positive odd multipliers \(a\), are at least \(pH\). If
+\[
+          \limsup_{H\to\infty} H^{-1}\log\max(1,|F_H|)
+                       <\epsilon_+ ,
+\]
+then the positive bad starts have density zero. To see this, choose
+\(1/\epsilon_+<D<1/\theta\), with \(\theta\) strictly above that limsup and below \(\epsilon_+\), and take \(H=\lfloor D\log X\rfloor\). Every bad start through \(X\) passes the positive test because its endpoint is positive and each odd multiplier is at most \(3+1/B\); every negative arm passes by the displayed signed inequality. These starts lie in distinct residues, so their number is at most \(\exp(\theta H)=o(X)\). The source-qualified positive predecessor density of each hypothetical bad component would then exclude all bad starts. Neither the mixed-sign entropy bound nor a substitute small-representative estimate has been proved.
+
+An exact finite exploratory recursion through \(H=26\), at threshold \(\lceil3H/5\rceil\), found no mixed-sign survivors when all odd \(a\le31\) were imposed. This is weak finite evidence: the unavoidable negative-only small-representative population for these parameters is not forced until clocks above \(\log31/\epsilon_-\), which is much larger than 26. The finite zeros do not justify an asymptotic rate, a uniform certificate, or convergence.
+
+**Subsequent refutation of that specific entropy candidate.** The [rational mixed-sign certificate](RATIONAL_MIXED_SIGN_ENTROPY_FLOOR.md) gives a positive rational cycle and sixteen negative rational multiples, all with eventual grade ratio \(17/27\). The coordinator's exact orbit certificate and Explorer A's fresh-suffix strengthening prove
+\[
+ \liminf H^{-1}\log |F_H(3/5)|\ \ge\ (8/35)\log2
+       > \log2-(3/5)\log3.
+\]
+Thus the displayed strict entropy target is false at \(p=3/5\) for the arm family \(1,-1,-3,\ldots,-31\), for every verified-range parameter \(B\). The full residue count contains a substantial rational-cylinder population absent from the short experiments. Other thresholds or arm families and estimates that retain the ordinary size restriction are not excluded by this certificate.
+
+The investigation continues to prioritize constraints that retain several actual dates on the same ordinary trajectory, selected arithmetic phases beyond their native input-digit horizon, and properties specific to an escaping component or nonstandard cycle. The arithmetic predecessor results are useful supply theorems, but they do not themselves force a supplied prime, square, or cluster into the basin of one.
