@@ -6,6 +6,13 @@ Requested interval: 2026-11-29 22:43:10–2026-11-30 07:43:10 UTC, or 30 Novembe
 
 **Priority audit:** the [all-branch review](../../reports/astra-open-range-20261130/PRIORITY_AUDIT.md) found earlier versions of several central mechanisms. The signed Hardy obstruction, extremal switch and calibrated-past constructions are reconstructions of existing results. The Green component spectrum, harmonic traces, rational-base carry kernel, ternary entropy value and slope moment threshold also have direct predecessors. The notes distinguish these from the present refinements and unresolved closing steps. Formal root counts record fresh local checks, not counts of new mathematical ideas.
 
+## Checkpoint 10: exact square compatibility is sufficient
+
+- [Square compatibility forces full convergence](explorer_b/SQUARE_COMPATIBILITY_RIGIDITY.md): equality of the basin-of-one indicators of \(n\) and \(n^2\) is a complete criterion, and three explicit arithmetic families suffice. The new polynomial square collision and its transfer to guarded tripling are [locally checked in Lean](explorer_b/SquareCompatibility.lean); the final composition uses PR146's independently replayed finite stabilized descent.
+- [Two directed square tests](explorer_a/DIRECTED_SPARSE_SQUARE_TESTS.md) on the paired 67/201 progressions suffice after any finite deletion, using the explicitly cited outside directed-branch theorem. A counterexample would force more than \(X/(\log X)^B\) failures along a subsequence. The tests can also be restricted to a decidable sparse set, including a version approaching one explicit signed integer in both binary and ternary congruences.
+
+The square identities and reductions are proved at their stated scopes; universal square compatibility and the required failure upper bound remain **OPEN**. All three agents and the coordinator reconstructed the elementary bridge. [Checkpoint 10 review](../../reports/astra-open-range-20261130/CHECKPOINT_10_REVIEW.md) · [Exact kernel and archived-descent replay](../../reports/astra-open-range-20261130/CHECKPOINT_10_REPLAY.json) · [Complete-tree validation of checkpoint 9](../../reports/astra-open-range-20261130/CHECKPOINT_09_INTEGRITY.json). There are now 40 selected local finite/algebraic Lean root checks, plus two separately counted PR224 roots. The pass continues.
+
 ## Checkpoint 9: bounded-gap products and the resonance boundary
 
 - [Products of bounded-gap consecutive primes](explorer_b/BOUNDED_GAP_PRIME_PRODUCTS.md) reach every prescribed growing ternary-unit target, without RH or GRH. Every product from each supplied cluster, including squares and products of the fixed factor-prefix states, joins a common continuation with explicitly matched clocks and grades. Convergence of all products of two consecutive primes within one fixed gap bound would suffice for full Collatz; that convergence premise is open.
@@ -82,4 +89,4 @@ All four researchers reviewed the completed fixed-target argument. The main resu
 
 [Independent coordinator reconstruction](../../reports/astra-open-range-20261130/CHECKPOINT_01_REVIEW.md) · [Exact finite replay record](../../reports/astra-open-range-20261130/CHECKPOINT_01_REPLAY.json).
 
-Thirty-seven finite/algebraic Lean roots have now been freshly compiled by the coordinator, plus two separately counted PR224 roots. Exact Python controls have also been replayed in normal and optimized modes. The full written theorems, outside analytic inputs, and external formal verification remain separate evidence categories. New rounds continue after these checkpoints.
+Forty selected finite/algebraic Lean roots have now been freshly compiled by the coordinator, plus two separately counted PR224 roots. Exact Python controls have also been replayed at their recorded scopes. The full written theorems, outside analytic inputs, and external formal verification remain separate evidence categories. New rounds continue after these checkpoints.
