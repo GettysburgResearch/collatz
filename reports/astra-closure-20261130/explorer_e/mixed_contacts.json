@@ -1,0 +1,37 @@
+{
+  "reference_cases": 2464,
+  "positive_crt": {
+    "pairs": 644,
+    "raw_arm_ticks": 222824,
+    "largest_seam_bits": 322
+  },
+  "finite_row": {
+    "half_ticks": 20912,
+    "outer_e": 1,
+    "outer_i": 13,
+    "independent_middle_pairs": 1367,
+    "rows": [
+      {
+        "order": 0,
+        "denominator_bits": 20904,
+        "seam_floor": 110898,
+        "least_boundary_floor": 85643,
+        "largest_boundary_floor": 4667988
+      },
+      {
+        "order": 1,
+        "denominator_bits": 20904,
+        "seam_floor": 147782,
+        "least_boundary_floor": 85595,
+        "largest_boundary_floor": 6220526
+      },
+      {
+        "order": 2,
+        "denominator_bits": 20904,
+        "seam_floor": 123239,
+        "least_boundary_floor": 73498,
+        "largest_boundary_floor": 5187424
+      }
+    ]
+  }
+}

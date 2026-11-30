@@ -1,0 +1,79 @@
+{
+  "schema": "collatz-continuation-source-inventory/v1",
+  "parent_published_commit": "5ae5e18d3f4056c878953afe1aea5c5820d71eb3",
+  "scope": "positive all-clock minimizers, fixed algebraic state contacts and mixed-place bounds; written proofs and finite arithmetic only; no full Collatz proof",
+  "source_files": [
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_05_REPLAY.json",
+      "bytes": 4188,
+      "sha256": "c04e6d85afd2265ccc77315e24f367ccc0964235242700190aac707caba28d5b"
+    },
+    {
+      "path": "reports/astra-closure-20261130/CHECKPOINT_05_REVIEW.md",
+      "bytes": 15180,
+      "sha256": "c1786389004328e68a7abfc37f9f7c45e6dcfa0b9f87e752c0fb287a8f817052"
+    },
+    {
+      "path": "reports/astra-closure-20261130/explorer_e/mixed_contacts.json",
+      "bytes": 822,
+      "sha256": "403dbd8804c3da9604cb01a362e5a938efd044dba1aee4fb86dae95ef6077d46"
+    },
+    {
+      "path": "research/astra-closure-20261130/README.md",
+      "bytes": 17881,
+      "sha256": "1185b05bdf144cd59c3e8d515055dc1fff70f5ba6a865dc4d56fd837648c326b"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/POSITIVE_MINIMIZERS_RESIST_EVERY_COMPETING_GRADE.md",
+      "bytes": 8458,
+      "sha256": "452f3cb5b2d6ced6da9f55161a6c342198fe29ba9edeb1e78fe1495a9435a371"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_c/check_positive_minimizers.py",
+      "bytes": 5773,
+      "sha256": "471873425c40f302e561951f44a032e86f927865920b0703dbd7d09957658476"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_d/ZERO_ORDERED_CONTACT_DENSITY_WITH_ALGEBRAIC_DYNAMICS.md",
+      "bytes": 9347,
+      "sha256": "b77849307c59762f105840a690cfba31d37d003fa3083d7cb43c0ea42531a6f2"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_e/MIXED_CONTACTS_AT_AN_ORDINARY_PHASE.md",
+      "bytes": 11504,
+      "sha256": "b3f0cb1c28d8b9c318fe0bd670df0eb38c159eec483daa8223e90bdf1c3983a2"
+    },
+    {
+      "path": "research/astra-closure-20261130/explorer_e/check_mixed_contacts.py",
+      "bytes": 5620,
+      "sha256": "231d3f771fda2f0fff0964c598734ede6029fd99a83668d645411abe02b0cc60"
+    }
+  ],
+  "local_agent_commits": [
+    "d9cba7f9fe4bcdd750642ac1b6da08befc4010e6",
+    "9c49b83addafdfc1e9f6dfc8a6fab3d050005518",
+    "7628570e37a1aab935d582108e429b53ff89a7a0",
+    "92107e6bdc077fed3b4459e71ef5b5e39296886e"
+  ],
+  "local_lean": {
+    "new_roots": 0,
+    "total_continuation_roots": 29,
+    "modules": 7
+  },
+  "external_inputs": [
+    {
+      "source": "https://rstation.ai/problems/collatz/papers/200/v1",
+      "scope": "Input 3.3 fixed-total inverse-word sampling, with extra ternary digits; primary statement and derivation retrieved, outside theorem not re-proved or formally rebuilt"
+    },
+    {
+      "source": "https://pub.math.leidenuniv.nl/~evertsejh/dio2011-padicsubspace.pdf",
+      "scope": "Theorem 1.1 fixed-form p-adic Subspace Theorem; primary indexed theorem retrieved after direct PDF timeout; not locally formally rebuilt"
+    }
+  ],
+  "attribution_sources": [
+    "https://rstation.ai/problems/collatz/papers/106",
+    "https://arxiv.org/html/1401.6659v1",
+    "https://arxiv.org/html/1708.08290v1",
+    "https://github.com/GettysburgResearch/collatz/blob/4bec21d9257348588710a3c635af14f4486e72e8/research/astra-closure-attack-20261124/CYCLE_EXTENSION.md"
+  ]
+}
