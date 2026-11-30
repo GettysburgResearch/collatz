@@ -1,0 +1,39 @@
+{
+  "roots": [
+    1,
+    5,
+    7,
+    19,
+    1157
+  ],
+  "maximum_odd_depth": 11,
+  "carries": 55,
+  "non_native_switches": 2,
+  "sampled_slack_checks": 2550,
+  "root_1157": [
+    {
+      "odd_depth": 11,
+      "least_raw": 20,
+      "excess": 0,
+      "unit_winner": 6847
+    },
+    {
+      "odd_depth": 10,
+      "least_raw": 19,
+      "excess": 2,
+      "unit_winner": 41083
+    },
+    {
+      "odd_depth": 9,
+      "least_raw": 18,
+      "excess": 2,
+      "unit_winner": 61625
+    },
+    {
+      "odd_depth": 8,
+      "least_raw": 17,
+      "excess": 1,
+      "unit_winner": 46219
+    }
+  ]
+}

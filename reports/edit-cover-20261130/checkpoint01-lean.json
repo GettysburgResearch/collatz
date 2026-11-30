@@ -1,0 +1,62 @@
+{
+  "source_commit": "a42c79dd6b844be8fabc22db28d7407967bf72c9",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "modules": [
+    {
+      "path": "research/edit-cover-20261130/coordinator/EditAlignmentLedger.lean",
+      "sha256": "838f61af3561be4896f835d1ab765867d22128499cd82014e97344a7388a220d",
+      "roots": [
+        "CollatzEditCover.column_factor",
+        "CollatzEditCover.reverse_upper",
+        "CollatzEditCover.aligned_suffix_bound",
+        "CollatzEditCover.aligned_capped_bound"
+      ],
+      "build_exit": 0,
+      "build_output": "'CollatzEditCover.column_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzEditCover.reverse_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzEditCover.aligned_suffix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzEditCover.aligned_capped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "import_exit": 0,
+      "import_output": "CollatzEditCover.column_factor (a b : CollatzEditCover.Letter) :\n  CollatzEditCover.factor b \u2264 3 ^ CollatzEditCover.toll a b * CollatzEditCover.factor a\n'CollatzEditCover.column_factor' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzEditCover.reverse_upper (a : CollatzEditCover.Letter) (z u : Rat) (h : CollatzEditCover.Reverse a z u) :\n  u \u2264 CollatzEditCover.factor a * z\n'CollatzEditCover.reverse_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzEditCover.aligned_suffix_bound {cs : List (CollatzEditCover.Letter \u00d7 CollatzEditCover.Letter)} {z v : Rat}\n  (run : CollatzEditCover.AlignedInverse cs z v) (hz : 0 \u2264 z) :\n  v \u2264 z * 3 ^ CollatzEditCover.edits cs * CollatzEditCover.sourceFactor cs\n'CollatzEditCover.aligned_suffix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzEditCover.aligned_capped_bound {cs : List (CollatzEditCover.Letter \u00d7 CollatzEditCover.Letter)} {z v cap : Rat}\n  (run : CollatzEditCover.AlignedInverse cs z v) (hz : 0 \u2264 z) (hcap : CollatzEditCover.sourceFactor cs \u2264 cap) :\n  v \u2264 z * 3 ^ CollatzEditCover.edits cs * cap\n'CollatzEditCover.aligned_capped_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elapsed_seconds": 4.5365
+    },
+    {
+      "path": "research/edit-cover-20261130/explorer_a/MatchedRunInterior.lean",
+      "sha256": "631cea2d38c5b3c8b1cda55cd01f94bd62759b98e41bcb1c5b4eb69f454283d7",
+      "roots": [
+        "CollatzEditCover.MatchedRunInterior.endIdentity",
+        "CollatzEditCover.MatchedRunInterior.suffixDivisibility",
+        "CollatzEditCover.MatchedRunInterior.interiorFactor"
+      ],
+      "build_exit": 0,
+      "build_output": "'CollatzEditCover.MatchedRunInterior.endIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzEditCover.MatchedRunInterior.suffixDivisibility' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzEditCover.MatchedRunInterior.interiorFactor' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "import_exit": 0,
+      "import_output": "CollatzEditCover.MatchedRunInterior.endIdentity {w : List Bool} {d z : Nat}\n  (h : CollatzEditCover.MatchedRunInterior.Trace w d z) :\n  2 ^ w.length * z = 3 ^ CollatzEditCover.MatchedRunInterior.grade w * d\n'CollatzEditCover.MatchedRunInterior.endIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzEditCover.MatchedRunInterior.suffixDivisibility {w : List Bool} {d z : Nat}\n  (h : CollatzEditCover.MatchedRunInterior.Trace w d z) : 2 ^ w.length \u2223 d\n'CollatzEditCover.MatchedRunInterior.suffixDivisibility' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzEditCover.MatchedRunInterior.interiorFactor {left right : List Bool} {d mid z : Nat}\n  (h\u2081 : CollatzEditCover.MatchedRunInterior.Trace left d mid)\n  (h\u2082 : CollatzEditCover.MatchedRunInterior.Trace right mid z) :\n  \u2203 k,\n    d = 2 ^ (left.length + right.length) * k \u2227\n      mid = 2 ^ right.length * 3 ^ CollatzEditCover.MatchedRunInterior.grade left * k\n'CollatzEditCover.MatchedRunInterior.interiorFactor' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elapsed_seconds": 0.7654
+    },
+    {
+      "path": "research/edit-cover-20261130/explorer_b/BalancedConnector.lean",
+      "sha256": "651c1e992a2e46059233810ffcc1aa7ec8a3d9e7ce84927b79a31d3309aedc6e",
+      "roots": [
+        "CollatzEditCover.BalancedConnector.error_le_center",
+        "CollatzEditCover.BalancedConnector.balanced_error"
+      ],
+      "build_exit": 0,
+      "build_output": "'CollatzEditCover.BalancedConnector.error_le_center' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzEditCover.BalancedConnector.balanced_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "import_exit": 0,
+      "import_output": "CollatzEditCover.BalancedConnector.error_le_center (total center : Int)\n  (cols : List CollatzEditCover.BalancedConnector.Column) :\n  CollatzEditCover.BalancedConnector.error total cols \u2264\n    CollatzEditCover.BalancedConnector.multiplicity false cols * center +\n        CollatzEditCover.BalancedConnector.multiplicity true cols * (total - center) +\n      CollatzEditCover.BalancedConnector.variation center cols\n'CollatzEditCover.BalancedConnector.error_le_center' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzEditCover.BalancedConnector.balanced_error (total center : Int)\n  (cols : List CollatzEditCover.BalancedConnector.Column)\n  (h :\n    CollatzEditCover.BalancedConnector.multiplicity false cols =\n      CollatzEditCover.BalancedConnector.multiplicity true cols) :\n  CollatzEditCover.BalancedConnector.error total cols \u2264\n    CollatzEditCover.BalancedConnector.multiplicity true cols * total +\n      CollatzEditCover.BalancedConnector.variation center cols\n'CollatzEditCover.BalancedConnector.balanced_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "elapsed_seconds": 0.8101
+    },
+    {
+      "path": "research/edit-cover-20261130/explorer_c/SparseSyndrome.lean",
+      "sha256": "d51f6c71830bc531568df9e233048b8904ce8d0a84e61f586191d761cc590c34",
+      "roots": [
+        "SparseSyndrome.append_identity",
+        "SparseSyndrome.list_identity"
+      ],
+      "build_exit": 0,
+      "build_output": "",
+      "import_exit": 0,
+      "import_output": "SparseSyndrome.append_identity (t : SparseSyndrome.Totals) (c : SparseSyndrome.Column) (start prev next : Int)\n  (past : t.lengthPower * prev = t.gradePower * start - t.defect)\n  (current : c.lengthFactor * next = c.gradeFactor * prev - c.defect) :\n  (SparseSyndrome.append t c).lengthPower * next =\n    (SparseSyndrome.append t c).gradePower * start - (SparseSyndrome.append t c).defect\n'SparseSyndrome.append_identity' depends on axioms: [propext, Quot.sound]\nSparseSyndrome.list_identity {t : SparseSyndrome.Totals} {start first finish : Int}\n  {steps : List (SparseSyndrome.Column \u00d7 Int)} (route : SparseSyndrome.Follows first steps finish)\n  (initial : t.lengthPower * first = t.gradePower * start - t.defect) :\n  (SparseSyndrome.accumulate t steps).lengthPower * finish =\n    (SparseSyndrome.accumulate t steps).gradePower * start - (SparseSyndrome.accumulate t steps).defect\n'SparseSyndrome.list_identity' depends on axioms: [propext, Quot.sound]\n",
+      "elapsed_seconds": 0.6625
+    }
+  ],
+  "passed": true
+}

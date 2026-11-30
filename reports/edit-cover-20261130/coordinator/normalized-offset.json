@@ -1,0 +1,67 @@
+{
+  "scope": "fixed-depth exact finite replay; no universal witness assertion",
+  "positive_roots_checked": 80,
+  "largest_odd_depth_in_complete_residue_checks": 4,
+  "proved_total_clock_cap": "min(4q-2,3q+2)",
+  "non_greedy_control": {
+    "terminal": 19,
+    "depth": 4,
+    "beta": "85/256",
+    "word": [
+      4,
+      1,
+      2,
+      1
+    ]
+  },
+  "standard_protected_depths": 6,
+  "physical_witnesses": [
+    {
+      "source": 5,
+      "odd_depth": 1,
+      "dyadic_lift": 0,
+      "upper": 5,
+      "lower": 4,
+      "raw_clock": 4,
+      "terminal": 1,
+      "outward_exponents": [
+        2
+      ],
+      "native_beta": "1/16",
+      "better_beta": "1/4"
+    },
+    {
+      "source": 3,
+      "odd_depth": 2,
+      "dyadic_lift": 0,
+      "upper": 3,
+      "lower": 2,
+      "raw_clock": 5,
+      "terminal": 1,
+      "outward_exponents": [
+        2,
+        2
+      ],
+      "native_beta": "5/32",
+      "better_beta": "7/16"
+    },
+    {
+      "source": 7,
+      "odd_depth": 5,
+      "dyadic_lift": 0,
+      "upper": 7,
+      "lower": 2,
+      "raw_clock": 11,
+      "terminal": 1,
+      "outward_exponents": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "native_beta": "347/2048",
+      "better_beta": "781/1024"
+    }
+  ]
+}

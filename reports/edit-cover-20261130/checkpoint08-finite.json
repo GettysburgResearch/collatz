@@ -1,0 +1,393 @@
+{
+  "scientific_commit": "34c5fe6882e8957292a82768b2cb53ee29663b68",
+  "utc": "2026-11-30T16:51:08.231965+00:00",
+  "scope": "Independent finite interfaces; no universal witness claim.",
+  "clean_before": true,
+  "clean_after": true,
+  "checks": [
+    {
+      "name": "normalized",
+      "source": "research/edit-cover-20261130/coordinator/check_normalized_offset.py",
+      "sha256": "0d91d43cad0a3d669530f2a39fd97a4db5052d6ef609ae7c8a9144d077ab5b6b",
+      "report": "reports/edit-cover-20261130/coordinator/normalized-offset.json",
+      "report_sha256": "494353da62a4b666d33b98d749f85229622482091b6eeb92b6c922bbf43bb2f3",
+      "normal_and_optimized_agree": true,
+      "reported_result": {
+        "scope": "fixed-depth exact finite replay; no universal witness assertion",
+        "positive_roots_checked": 80,
+        "largest_odd_depth_in_complete_residue_checks": 4,
+        "proved_total_clock_cap": "min(4q-2,3q+2)",
+        "non_greedy_control": {
+          "terminal": 19,
+          "depth": 4,
+          "beta": "85/256",
+          "word": [
+            4,
+            1,
+            2,
+            1
+          ]
+        },
+        "standard_protected_depths": 6,
+        "physical_witnesses": [
+          {
+            "source": 5,
+            "odd_depth": 1,
+            "dyadic_lift": 0,
+            "upper": 5,
+            "lower": 4,
+            "raw_clock": 4,
+            "terminal": 1,
+            "outward_exponents": [
+              2
+            ],
+            "native_beta": "1/16",
+            "better_beta": "1/4"
+          },
+          {
+            "source": 3,
+            "odd_depth": 2,
+            "dyadic_lift": 0,
+            "upper": 3,
+            "lower": 2,
+            "raw_clock": 5,
+            "terminal": 1,
+            "outward_exponents": [
+              2,
+              2
+            ],
+            "native_beta": "5/32",
+            "better_beta": "7/16"
+          },
+          {
+            "source": 7,
+            "odd_depth": 5,
+            "dyadic_lift": 0,
+            "upper": 7,
+            "lower": 2,
+            "raw_clock": 11,
+            "terminal": 1,
+            "outward_exponents": [
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "native_beta": "347/2048",
+            "better_beta": "781/1024"
+          }
+        ]
+      },
+      "commands": [
+        [
+          "python3",
+          "-B",
+          "research/edit-cover-20261130/coordinator/check_normalized_offset.py"
+        ],
+        [
+          "python3",
+          "-B",
+          "-O",
+          "research/edit-cover-20261130/coordinator/check_normalized_offset.py"
+        ]
+      ]
+    },
+    {
+      "name": "native",
+      "source": "research/edit-cover-20261130/explorer_b/check_native_scalar_witness.py",
+      "sha256": "61d734382975f83e071ddced1909bad49ca60ef16832602048c6b1f27aae3905",
+      "report": "reports/edit-cover-20261130/explorer_b/native-scalar-witness.json",
+      "report_sha256": "42360b58e740e760653ae1825d9373a3769f31ba62d10313410fe20b9353d9ea",
+      "normal_and_optimized_agree": true,
+      "reported_result": {
+        "scope": "exact finite native search versus independent rooted optimizer",
+        "positive_odd_sources": 129,
+        "all_depth_caps": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "comparisons": 1161,
+        "strict_witness_cases": 558,
+        "bounded_negative_cases": 603,
+        "source_one_extra_cap": 60,
+        "source_one_extra_result": null,
+        "first_crossing_example": {
+          "odd_depth": 5,
+          "native_raw_clock": 11,
+          "terminal": 1,
+          "grade_difference": 4,
+          "initial_even_steps": 9,
+          "affine_comparison_source": 512,
+          "affine_gap": 55,
+          "added_unit_exponents": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "aligned_raw_clock": 11,
+          "upper": 7,
+          "lower": 2
+        }
+      },
+      "commands": [
+        [
+          "python3",
+          "-B",
+          "research/edit-cover-20261130/explorer_b/check_native_scalar_witness.py"
+        ],
+        [
+          "python3",
+          "-B",
+          "-O",
+          "research/edit-cover-20261130/explorer_b/check_native_scalar_witness.py"
+        ]
+      ]
+    },
+    {
+      "name": "overshoot",
+      "source": "research/edit-cover-20261130/explorer_a/check_joint_overshoot.py",
+      "sha256": "3483fb932de8810ffbac8e377d32044773ec92e048f55ffba5ab4884ab4f4824",
+      "report": "reports/edit-cover-20261130/explorer_a/check-joint-overshoot.json",
+      "report_sha256": "b4521393536e3b03325fa6ac3ba2c167c08f0ccae52e957ce763e9e9cab3defc",
+      "normal_and_optimized_agree": true,
+      "reported_result": {
+        "finite_constant_real_tails": [
+          {
+            "depth": 1,
+            "clock_limit": 16,
+            "tail": 3,
+            "words": 16,
+            "positive_pairs": 1,
+            "canonical_hits": 1,
+            "occupied_roots": 1,
+            "canonical_gain_sum": "3/4"
+          },
+          {
+            "depth": 1,
+            "clock_limit": 16,
+            "tail": 32,
+            "words": 16,
+            "positive_pairs": 16,
+            "canonical_hits": 5,
+            "occupied_roots": 12,
+            "canonical_gain_sum": "183/64"
+          },
+          {
+            "depth": 1,
+            "clock_limit": 16,
+            "tail": 101,
+            "words": 16,
+            "positive_pairs": 50,
+            "canonical_hits": 7,
+            "occupied_roots": 38,
+            "canonical_gain_sum": "759/256"
+          },
+          {
+            "depth": 2,
+            "clock_limit": 16,
+            "tail": 3,
+            "words": 120,
+            "positive_pairs": 1,
+            "canonical_hits": 1,
+            "occupied_roots": 1,
+            "canonical_gain_sum": "9/16"
+          },
+          {
+            "depth": 2,
+            "clock_limit": 16,
+            "tail": 32,
+            "words": 120,
+            "positive_pairs": 16,
+            "canonical_hits": 11,
+            "occupied_roots": 10,
+            "canonical_gain_sum": "1791/256"
+          },
+          {
+            "depth": 2,
+            "clock_limit": 16,
+            "tail": 101,
+            "words": 120,
+            "positive_pairs": 50,
+            "canonical_hits": 20,
+            "occupied_roots": 31,
+            "canonical_gain_sum": "8343/1024"
+          },
+          {
+            "depth": 3,
+            "clock_limit": 16,
+            "tail": 3,
+            "words": 560,
+            "positive_pairs": 1,
+            "canonical_hits": 1,
+            "occupied_roots": 1,
+            "canonical_gain_sum": "27/64"
+          },
+          {
+            "depth": 3,
+            "clock_limit": 16,
+            "tail": 32,
+            "words": 560,
+            "positive_pairs": 16,
+            "canonical_hits": 15,
+            "occupied_roots": 8,
+            "canonical_gain_sum": "11907/1024"
+          },
+          {
+            "depth": 3,
+            "clock_limit": 16,
+            "tail": 101,
+            "words": 560,
+            "positive_pairs": 50,
+            "canonical_hits": 37,
+            "occupied_roots": 25,
+            "canonical_gain_sum": "77085/4096"
+          },
+          {
+            "depth": 4,
+            "clock_limit": 16,
+            "tail": 3,
+            "words": 1820,
+            "positive_pairs": 1,
+            "canonical_hits": 1,
+            "occupied_roots": 1,
+            "canonical_gain_sum": "81/256"
+          },
+          {
+            "depth": 4,
+            "clock_limit": 16,
+            "tail": 32,
+            "words": 1820,
+            "positive_pairs": 16,
+            "canonical_hits": 16,
+            "occupied_roots": 6,
+            "canonical_gain_sum": "49167/4096"
+          },
+          {
+            "depth": 4,
+            "clock_limit": 16,
+            "tail": 101,
+            "words": 1820,
+            "positive_pairs": 50,
+            "canonical_hits": 47,
+            "occupied_roots": 21,
+            "canonical_gain_sum": "503901/16384"
+          },
+          {
+            "depth": 5,
+            "clock_limit": 16,
+            "tail": 3,
+            "words": 4368,
+            "positive_pairs": 1,
+            "canonical_hits": 1,
+            "occupied_roots": 1,
+            "canonical_gain_sum": "243/1024"
+          },
+          {
+            "depth": 5,
+            "clock_limit": 16,
+            "tail": 32,
+            "words": 4368,
+            "positive_pairs": 16,
+            "canonical_hits": 16,
+            "occupied_roots": 5,
+            "canonical_gain_sum": "156735/16384"
+          },
+          {
+            "depth": 5,
+            "clock_limit": 16,
+            "tail": 101,
+            "words": 4368,
+            "positive_pairs": 50,
+            "canonical_hits": 50,
+            "occupied_roots": 17,
+            "canonical_gain_sum": "2389419/65536"
+          }
+        ]
+      },
+      "commands": [
+        [
+          "python3",
+          "-B",
+          "research/edit-cover-20261130/explorer_a/check_joint_overshoot.py"
+        ],
+        [
+          "python3",
+          "-B",
+          "-O",
+          "research/edit-cover-20261130/explorer_a/check_joint_overshoot.py"
+        ]
+      ]
+    },
+    {
+      "name": "source27",
+      "source": "research/edit-cover-20261130/explorer_b/native_scalar_witness.py",
+      "sha256": "5f119d0145249b29dab0f0f37f8bf1bb3c58739035ada6d412b85e378ad6c49a",
+      "report": "reports/edit-cover-20261130/explorer_b/native-scalar-27.json",
+      "report_sha256": "e24bd612ed342e55677a58ba79bab8a57e19ddc184781bae0c33628e61b82158",
+      "normal_and_optimized_agree": true,
+      "reported_result": {
+        "source": 27,
+        "searched_through_odd_depth": 40,
+        "maximum_native_clock": 66,
+        "actual_scalar_candidates_tested": 149,
+        "comparison_shortcut_steps": 5734,
+        "earliest_witness": {
+          "odd_depth": 40,
+          "native_raw_clock": 66,
+          "terminal": 5,
+          "grade_difference": 12,
+          "initial_even_steps": 12,
+          "affine_comparison_source": 14348288,
+          "affine_gap": 619,
+          "added_unit_exponents": [
+            1,
+            2,
+            1,
+            3,
+            4,
+            4,
+            4,
+            4,
+            2,
+            1,
+            3,
+            2
+          ],
+          "aligned_raw_clock": 85,
+          "upper": 14155776,
+          "lower": 14148305
+        }
+      },
+      "commands": [
+        [
+          "python3",
+          "-B",
+          "research/edit-cover-20261130/explorer_b/native_scalar_witness.py",
+          "--source",
+          "27",
+          "--odd-depth",
+          "40"
+        ],
+        [
+          "python3",
+          "-B",
+          "-O",
+          "research/edit-cover-20261130/explorer_b/native_scalar_witness.py",
+          "--source",
+          "27",
+          "--odd-depth",
+          "40"
+        ]
+      ]
+    }
+  ]
+}

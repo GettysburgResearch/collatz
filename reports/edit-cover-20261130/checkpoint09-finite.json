@@ -1,0 +1,151 @@
+{
+  "scientific_commit": "c0063f4fd75c07aa82feb2c0ec8fb3071ac4b83f",
+  "utc": "2026-11-30T17:31:30.091201+00:00",
+  "scope": "Independent finite recurrence, exact rational certificate and rational control. The 2^68 exhaustive floor is external. No infinite theorem follows merely from the finite runs.",
+  "clean_before": true,
+  "clean_after": true,
+  "checks": [
+    {
+      "name": "global-physical",
+      "source": "research/edit-cover-20261130/explorer_c/check_physical_offset_winner.py",
+      "source_sha256": "2209f7d38f11e1e5b3be489937e8aeda6e68c9501cd61afe3d884de91d9df716",
+      "report": "reports/edit-cover-20261130/explorer_c/physical-offset-winner.txt",
+      "report_sha256": "911b9808c60b6fa2d23a6c8da00f30621cc35167b55d28672c72ff86a88aa268",
+      "normal_and_optimized_agree": true,
+      "result": "6558 ordinary and 6558 unit winners match independent exact residue recursions\n496 unit clock drops and 2186 distinct ordinary/unit output pairs in that sweep\n100-step planted positive unit roots and nonunit/zero-depth edge cases pass\n",
+      "commands": [
+        [
+          "python3",
+          "-X",
+          "utf8",
+          "-B",
+          "research/edit-cover-20261130/explorer_c/check_physical_offset_winner.py"
+        ],
+        [
+          "python3",
+          "-X",
+          "utf8",
+          "-B",
+          "-O",
+          "research/edit-cover-20261130/explorer_c/check_physical_offset_winner.py"
+        ]
+      ]
+    },
+    {
+      "name": "positive-rational",
+      "source": "research/edit-cover-20261130/explorer_c/check_positive_rational_control.py",
+      "source_sha256": "42a7750b19d8e2d491373f55901273473ced689534731160f18167c52150312c",
+      "report": "reports/edit-cover-20261130/explorer_c/positive-rational-control.txt",
+      "report_sha256": "acabc7eb84034e7a5c2d8ccfb247d011668465fe6cfab88274f615ea5244dad8",
+      "normal_and_optimized_agree": true,
+      "result": "Small cycle-basin numerators [3, 7, 11, 13, 17, 19, 21, 27]\nFinite comparisons 19\nPhase 0 numerator 7 cube 2744\nPhase 1 numerator 3 cube 864\nPhase 2 numerator 21 cube 9261/4\n",
+      "commands": [
+        [
+          "python3",
+          "-X",
+          "utf8",
+          "-B",
+          "research/edit-cover-20261130/explorer_c/check_positive_rational_control.py"
+        ],
+        [
+          "python3",
+          "-X",
+          "utf8",
+          "-B",
+          "-O",
+          "research/edit-cover-20261130/explorer_c/check_positive_rational_control.py"
+        ]
+      ]
+    },
+    {
+      "name": "independent-physical",
+      "source": "research/edit-cover-20261130/coordinator/check_polynomial_winner_independently.py",
+      "source_sha256": "c67957801e111cfedb1c635cec60b8ffec0843ef6fdf3647fd83daa4f93baa43",
+      "report": "reports/edit-cover-20261130/coordinator/polynomial-winner-independent.json",
+      "report_sha256": "962c07b52adf2a6cc796af49209ce3e559a706194bd69a9fc8d9fc52fc704099",
+      "normal_and_optimized_agree": true,
+      "result": {
+        "scope": "independent classification replay against previous residue DP, including a separately implemented unit-leaf DP",
+        "complete_unit_terminal_classes": 726,
+        "largest_depth": 5,
+        "large_positive_roots": [
+          "170141183460469231731687303715884105731",
+          "2503155504993241601315571986085851",
+          "10000000000000000000000000000000000000009"
+        ],
+        "large_depth": 8,
+        "passed": true
+      },
+      "commands": [
+        [
+          "python3",
+          "-X",
+          "utf8",
+          "-B",
+          "research/edit-cover-20261130/coordinator/check_polynomial_winner_independently.py"
+        ],
+        [
+          "python3",
+          "-X",
+          "utf8",
+          "-B",
+          "-O",
+          "research/edit-cover-20261130/coordinator/check_polynomial_winner_independently.py"
+        ]
+      ]
+    },
+    {
+      "name": "high-floor-correction",
+      "source": "research/edit-cover-20261130/coordinator/check_high_floor_correction.py",
+      "source_sha256": "ec5754970b62b2cd2481c41707025648afe16eb3bb795bd32575e028b15c8cc5",
+      "report": "reports/edit-cover-20261130/coordinator/high-floor-correction.json",
+      "report_sha256": "f68f606fa732dec32bd02940a9cc9d9c2303c188b0df531a67315062ed380b56",
+      "normal_and_optimized_agree": true,
+      "result": {
+        "source": "https://rstation.ai/problems/collatz/papers/175/v1",
+        "scope": "Exact finite recurrence and rational infinite-tail majorant; not a replay of convergence below2^68 or outside analytic formalizations",
+        "floor_exponent_imported": 68,
+        "last_exact_dyadic_index": 512,
+        "shifts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "upper_bound": "216449006435109/1000000000000000",
+        "computed_bound_decimal_for_display": "0.2164490064351085",
+        "theta": "801/1000",
+        "separation_proved_by_positive_log_series": true,
+        "checks": "all exact rational inequalities passed"
+      },
+      "commands": [
+        [
+          "python3",
+          "-X",
+          "utf8",
+          "-B",
+          "research/edit-cover-20261130/coordinator/check_high_floor_correction.py"
+        ],
+        [
+          "python3",
+          "-X",
+          "utf8",
+          "-B",
+          "-O",
+          "research/edit-cover-20261130/coordinator/check_high_floor_correction.py"
+        ]
+      ]
+    }
+  ],
+  "new_lean_modules": 0,
+  "cumulative_local_lean_modules": 13,
+  "cumulative_selected_imported_roots": 34
+}

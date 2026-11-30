@@ -1,0 +1,2 @@
+'CollatzEditCover.SignedClockFrontier.inverse_clock_bound' depends on axioms: [propext, Quot.sound]
+'CollatzEditCover.SignedClockFrontier.extra_trit_divisibility' depends on axioms: [propext]

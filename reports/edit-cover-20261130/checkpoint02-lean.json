@@ -1,0 +1,38 @@
+{
+  "schema": "collatz-research-independent-lean-replay-v1",
+  "snapshot_commit": "c70a19582a1567421de317685587311eada77790",
+  "recorded_at_utc": "2026-11-30T11:41:46.479263+00:00",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "scope": "Two finite kernels, freshly compiled and then independently imported. Full written and external asymptotic results are not formalized here.",
+  "modules": [
+    {
+      "module": "research/edit-cover-20261130/explorer_b/InverseWordCount.lean",
+      "source_sha256": "681b9abee33a262d7c52707f309a3d8d562a28ac3b26357240a55cc421f0bdab",
+      "selected_roots": [
+        "CollatzEditCover.InverseWordCount.count_le_cap"
+      ],
+      "build_exit": 0,
+      "build_stdout": "'CollatzEditCover.InverseWordCount.count_le_cap' depends on axioms: [propext, Quot.sound]\n",
+      "build_stderr": "",
+      "fresh_import_exit": 0,
+      "fresh_import_stdout": "CollatzEditCover.InverseWordCount.count_le_cap (k b : Nat) :\n  CollatzEditCover.InverseWordCount.count k b \u2264 CollatzEditCover.InverseWordCount.fibCap k\n'CollatzEditCover.InverseWordCount.count_le_cap' depends on axioms: [propext, Quot.sound]\n",
+      "fresh_import_stderr": ""
+    },
+    {
+      "module": "research/edit-cover-20261130/explorer_b/RandomCutDepth.lean",
+      "source_sha256": "388660f39bd0d95b26c9be77192eae51f96c44efc31e3c034a5418d87448bf66",
+      "selected_roots": [
+        "CollatzEditCover.RandomCutDepth.shell_of_segment",
+        "CollatzEditCover.RandomCutDepth.depths_at_most_one_apart",
+        "CollatzEditCover.RandomCutDepth.shell_of_affine",
+        "CollatzEditCover.RandomCutDepth.carry_of_segment"
+      ],
+      "build_exit": 0,
+      "build_stdout": "'CollatzEditCover.RandomCutDepth.shell_of_segment' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzEditCover.RandomCutDepth.depths_at_most_one_apart' depends on axioms: [propext, Quot.sound]\n'CollatzEditCover.RandomCutDepth.shell_of_affine' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "build_stderr": "",
+      "fresh_import_exit": 0,
+      "fresh_import_stdout": "CollatzEditCover.RandomCutDepth.shell_of_segment {x n k s v : Nat} (hnLower : x \u2264 n) (hnUpper : n \u2264 2 * x)\n  (hs : 2 ^ s \u2264 x) (h : CollatzEditCover.RandomCutDepth.OddSegment n k s v) :\n  CollatzEditCover.RandomCutDepth.inShell x k s v\n'CollatzEditCover.RandomCutDepth.shell_of_segment' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzEditCover.RandomCutDepth.depths_at_most_one_apart {x k j s v : Nat} (hx : 0 < x)\n  (hk : CollatzEditCover.RandomCutDepth.inShell x k s v) (hj : CollatzEditCover.RandomCutDepth.inShell x j s v) :\n  j \u2264 k + 1\n'CollatzEditCover.RandomCutDepth.depths_at_most_one_apart' depends on axioms: [propext, Quot.sound]\nCollatzEditCover.RandomCutDepth.shell_of_affine {x n k s v carry : Nat} (hnLower : x \u2264 n) (hnUpper : n \u2264 2 * x)\n  (hs : 2 ^ s \u2264 x) (ha : 2 ^ s * v = 3 ^ k * n + carry) (hc : carry \u2264 3 ^ k * 2 ^ s) :\n  CollatzEditCover.RandomCutDepth.inShell x k s v\n'CollatzEditCover.RandomCutDepth.shell_of_affine' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzEditCover.RandomCutDepth.carry_of_segment {n k s v : Nat}\n  (hw : CollatzEditCover.RandomCutDepth.OddSegment n k s v) : \u2203 c, 2 ^ s * v = 3 ^ k * n + c \u2227 c \u2264 3 ^ k * 2 ^ s\n'CollatzEditCover.RandomCutDepth.carry_of_segment' depends on axioms: [propext, Quot.sound]\n",
+      "fresh_import_stderr": ""
+    }
+  ]
+}

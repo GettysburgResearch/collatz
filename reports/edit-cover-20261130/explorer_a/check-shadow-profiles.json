@@ -1,0 +1,10 @@
+{
+  "dyadic_thresholds": 85942,
+  "interior_vertices": 138150,
+  "later_return_pairs": 7948,
+  "longest_matched_run": 40,
+  "matched_runs": 43323,
+  "multi_island_pairs": 11489,
+  "nonmeeting_pairs": 12621,
+  "simple_native_pairs": 25247
+}

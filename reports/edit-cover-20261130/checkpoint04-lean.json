@@ -1,0 +1,24 @@
+{
+  "snapshot": "82bd7a46aacff930fcca9de9da9120e1d29cc558",
+  "utc": "2026-11-30T13:21:30.721893+00:00",
+  "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "source": "research/edit-cover-20261130/explorer_a/DyadicCountedSibling.lean",
+  "sha256": "df2ef661aeba859f3ddf00e6406f7c10c073e556d813f00a17f28a734a32e8e1",
+  "fresh_directory": true,
+  "roots": [
+    "lift",
+    "rotated_pair",
+    "finite_envelope_bound"
+  ],
+  "build": {
+    "exit_code": 0,
+    "stdout": "'CollatzEditCover.DyadicCountedSibling.lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzEditCover.DyadicCountedSibling.rotated_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzEditCover.DyadicCountedSibling.finite_envelope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "separate_import": {
+    "exit_code": 0,
+    "stdout": "CollatzEditCover.DyadicCountedSibling.lift {w : List Bool} {x b : Nat}\n  (p : CollatzEditCover.DyadicCountedSibling.Path w x b) (k : Nat) :\n  CollatzEditCover.DyadicCountedSibling.Path w (x + 2 ^ w.length * k)\n    (b + 3 ^ CollatzEditCover.DyadicCountedSibling.grade w * k)\n'CollatzEditCover.DyadicCountedSibling.lift' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzEditCover.DyadicCountedSibling.rotated_pair {w : List Bool} {x b j k : Nat}\n  (p : CollatzEditCover.DyadicCountedSibling.Path w x b)\n  (eq : b + 3 ^ CollatzEditCover.DyadicCountedSibling.grade w * k = 2 ^ j * b) :\n  CollatzEditCover.DyadicCountedSibling.Path (List.replicate j false ++ w) (2 ^ j * x) b \u2227\n    CollatzEditCover.DyadicCountedSibling.Path (w ++ List.replicate j false) (x + 2 ^ w.length * k) b\n'CollatzEditCover.DyadicCountedSibling.rotated_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzEditCover.DyadicCountedSibling.finite_envelope_bound (m : Nat \u2192 Nat) (b : Nat)\n  (step : \u2200 (i : Nat), m (i + 1) \u2264 2 * m i + b) (j : Nat) : m j + b \u2264 2 ^ j * (m 0 + b)\n'CollatzEditCover.DyadicCountedSibling.finite_envelope_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": ""
+  },
+  "scope": "Three finite path/envelope kernels; no formalization of infinite limits, Furstenberg, or universal positive source coverage."
+}

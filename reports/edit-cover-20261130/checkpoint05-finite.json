@@ -1,0 +1,173 @@
+{
+  "snapshot": "5b0abf490c036595d835091bbfb339103e80e6eb",
+  "utc": "2026-11-30T14:28:52.968640+00:00",
+  "clean_before": true,
+  "clean_after": true,
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-X",
+        "utf8",
+        "-B",
+        "research/edit-cover-20261130/explorer_a/check_mixed_height_classes.py"
+      ],
+      "source_sha256": "0eca1cc4d75d95d74cc40fdc7c89ce6e301bbf9bb7bb1b86e769a6b7e6eb2944",
+      "seconds": 0.1904511119992094,
+      "exit_code": 0,
+      "result": {
+        "elementary_pairs": 2184,
+        "centered_core": {
+          "first_crossings": 113,
+          "true_word_pairs": 39,
+          "sources_divisible_by_three": 6
+        }
+      },
+      "stderr": "",
+      "matches_committed_report": true
+    },
+    {
+      "command": [
+        "python3",
+        "-X",
+        "utf8",
+        "-B",
+        "-O",
+        "research/edit-cover-20261130/explorer_a/check_mixed_height_classes.py"
+      ],
+      "source_sha256": "0eca1cc4d75d95d74cc40fdc7c89ce6e301bbf9bb7bb1b86e769a6b7e6eb2944",
+      "seconds": 0.30452295600116486,
+      "exit_code": 0,
+      "result": {
+        "elementary_pairs": 2184,
+        "centered_core": {
+          "first_crossings": 113,
+          "true_word_pairs": 39,
+          "sources_divisible_by_three": 6
+        }
+      },
+      "stderr": "",
+      "matches_committed_report": true
+    },
+    {
+      "command": [
+        "python3",
+        "-X",
+        "utf8",
+        "-B",
+        "research/edit-cover-20261130/explorer_b/check_signed_clock_frontier.py"
+      ],
+      "source_sha256": "72622406dc022e47f07f13ff9df54c031370e8e85499c3fb6a95a18abe4c5aa4",
+      "seconds": 0.18256789199949708,
+      "exit_code": 0,
+      "result": {
+        "positive_pairs": [
+          {
+            "clock": 478,
+            "grade": 302,
+            "laps": 43,
+            "trits": 3
+          },
+          {
+            "clock": 489,
+            "grade": 309,
+            "laps": 44,
+            "trits": 3
+          },
+          {
+            "clock": 632,
+            "grade": 400,
+            "laps": 57,
+            "trits": 3
+          },
+          {
+            "clock": 1105,
+            "grade": 701,
+            "laps": 100,
+            "trits": 3
+          },
+          {
+            "clock": 1908,
+            "grade": 1212,
+            "laps": 173,
+            "trits": 3
+          },
+          {
+            "clock": 2821,
+            "grade": 1793,
+            "laps": 256,
+            "trits": 3
+          }
+        ],
+        "signed_and_lifted": {
+          "inverse_arms": 32964,
+          "max_horizon": 15,
+          "native_dates": 405
+        }
+      },
+      "stderr": "",
+      "matches_committed_report": true
+    },
+    {
+      "command": [
+        "python3",
+        "-X",
+        "utf8",
+        "-B",
+        "-O",
+        "research/edit-cover-20261130/explorer_b/check_signed_clock_frontier.py"
+      ],
+      "source_sha256": "72622406dc022e47f07f13ff9df54c031370e8e85499c3fb6a95a18abe4c5aa4",
+      "seconds": 0.2707990039998549,
+      "exit_code": 0,
+      "result": {
+        "positive_pairs": [
+          {
+            "clock": 478,
+            "grade": 302,
+            "laps": 43,
+            "trits": 3
+          },
+          {
+            "clock": 489,
+            "grade": 309,
+            "laps": 44,
+            "trits": 3
+          },
+          {
+            "clock": 632,
+            "grade": 400,
+            "laps": 57,
+            "trits": 3
+          },
+          {
+            "clock": 1105,
+            "grade": 701,
+            "laps": 100,
+            "trits": 3
+          },
+          {
+            "clock": 1908,
+            "grade": 1212,
+            "laps": 173,
+            "trits": 3
+          },
+          {
+            "clock": 2821,
+            "grade": 1793,
+            "laps": 256,
+            "trits": 3
+          }
+        ],
+        "signed_and_lifted": {
+          "inverse_arms": 32964,
+          "max_horizon": 15,
+          "native_dates": 405
+        }
+      },
+      "stderr": "",
+      "matches_committed_report": true
+    }
+  ],
+  "scope": "Exact finite arithmetic replays; no certificate of asymptotic analytic inputs or universal Collatz covering."
+}

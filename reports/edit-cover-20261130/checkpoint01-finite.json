@@ -1,0 +1,81 @@
+{
+  "source_commit": "a42c79dd6b844be8fabc22db28d7407967bf72c9",
+  "checks": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "research/edit-cover-20261130/coordinator/check_exact_edit_cover.py"
+      ],
+      "sha256": "ad0d0c16bd52d49822edb56a19b9f9d2aa02527086e11e0c1b3b6848e9795a78",
+      "exit_code": 0,
+      "stdout": "{\n  \"scope\": \"Finite independent inverse-tree/string-DP comparison and exact record caps; no universal covering theorem\",\n  \"exhaustive_max_word_length\": 7,\n  \"targets\": [\n    1,\n    2,\n    5,\n    7\n  ],\n  \"finite_language_cases\": 1020,\n  \"total_budget_queries\": 3060,\n  \"witnesses_at_budget_two\": 900,\n  \"exclusions_at_budget_two\": 120,\n  \"ordinary_record_cases\": 732,\n  \"ordinary_seed_range\": [\n    1,\n    200\n  ],\n  \"ordinary_max_clock\": 60,\n  \"ordinary_budget\": 4,\n  \"largest_record_state_count\": 163,\n  \"resource_limit_checked\": true,\n  \"elapsed_seconds\": 0.977193\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 1.0706
+    },
+    {
+      "command": [
+        "python3",
+        "-O",
+        "-B",
+        "research/edit-cover-20261130/coordinator/check_exact_edit_cover.py"
+      ],
+      "sha256": "ad0d0c16bd52d49822edb56a19b9f9d2aa02527086e11e0c1b3b6848e9795a78",
+      "exit_code": 0,
+      "stdout": "{\n  \"scope\": \"Finite independent inverse-tree/string-DP comparison and exact record caps; no universal covering theorem\",\n  \"exhaustive_max_word_length\": 7,\n  \"targets\": [\n    1,\n    2,\n    5,\n    7\n  ],\n  \"finite_language_cases\": 1020,\n  \"total_budget_queries\": 3060,\n  \"witnesses_at_budget_two\": 900,\n  \"exclusions_at_budget_two\": 120,\n  \"ordinary_record_cases\": 732,\n  \"ordinary_seed_range\": [\n    1,\n    200\n  ],\n  \"ordinary_max_clock\": 60,\n  \"ordinary_budget\": 4,\n  \"largest_record_state_count\": 163,\n  \"resource_limit_checked\": true,\n  \"elapsed_seconds\": 0.818482\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 1.1013
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "research/edit-cover-20261130/explorer_a/check_shadow_profiles.py"
+      ],
+      "sha256": "6fd2fe97a30fb259a35790ba8f65507a6d0472b737d66edcadf246466fcbc2e8",
+      "exit_code": 0,
+      "stdout": "{\n  \"dyadic_thresholds\": 85942,\n  \"interior_vertices\": 138150,\n  \"later_return_pairs\": 7948,\n  \"longest_matched_run\": 40,\n  \"matched_runs\": 43323,\n  \"multi_island_pairs\": 11489,\n  \"nonmeeting_pairs\": 12621,\n  \"simple_native_pairs\": 25247\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 3.5782
+    },
+    {
+      "command": [
+        "python3",
+        "-O",
+        "-B",
+        "research/edit-cover-20261130/explorer_b/check_balanced_connector.py"
+      ],
+      "sha256": "ce2e6372b0bc1e96d9f2004e5bcd24e07bade3cd7657c574e70e39998ceb4720",
+      "exit_code": 0,
+      "stdout": "{\n  \"arithmetic_blocks\": {\n    \"balanced_connectors\": 77,\n    \"two_part_paths\": 28,\n    \"two_part_paths_by_target\": {\n      \"5\": 1,\n      \"11\": 2,\n      \"17\": 9,\n      \"23\": 3,\n      \"101\": 13\n    }\n  },\n  \"energy\": {\n    \"fine_cell_windows\": 10752,\n    \"nested_texts\": 16\n  },\n  \"payloads\": {\n    \"negative_lifts\": 510,\n    \"payloads\": 510,\n    \"signed_lift_replays\": 1530\n  },\n  \"shift_lemma\": {\n    \"rational_centers\": 90912,\n    \"windows\": 22728\n  }\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 2.3284
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "research/edit-cover-20261130/explorer_c/check_grade_projection.py"
+      ],
+      "sha256": "eaba3add9c70cd49162a7590014abd0c3f1391d8b640f7729065097d56de6c50",
+      "exit_code": 0,
+      "stdout": "target=1 M(0..8)=[0, 0, 1, 1, 2, 2, 3, 3, 4]\ntarget=2 M(0..8)=[0, 1, 1, 2, 2, 3, 3, 4, 4]\ntarget=3 M(0..8)=[0, 0, 0, 0, 0, 0, 0, 0, 0]\ntarget=5 M(0..8)=[0, 1, 1, 1, 1, 2, 3, 4, 4]\ntarget=7 M(0..8)=[0, 0, 1, 1, 1, 1, 2, 2, 3]\ntarget=11 M(0..8)=[0, 1, 1, 2, 2, 2, 3, 3, 4]\nchecked 3066 source words across 270 target/depth/grade layers\n",
+      "stderr": "",
+      "elapsed_seconds": 2.6713
+    },
+    {
+      "command": [
+        "python3",
+        "-O",
+        "-B",
+        "research/edit-cover-20261130/explorer_c/check_sparse_syndrome.py"
+      ],
+      "sha256": "073264670916247705c995953754c951e440d261aa19d83800c388538717983d",
+      "exit_code": 0,
+      "stdout": "1126 budgeted decisions: 606 witnesses and 520 exclusions\noptimal witness types used: ['D0', 'D1', 'I0', 'S10']\nsix large ordinary-source and shifted-target exact cases passed\n4161 prescribed ordered scripts checked against independent carry arithmetic\nprescribed edit types exercised: ['D0', 'D1', 'I0', 'I1', 'S01', 'S10']\nN=100, native source 100 bits, comparator 47 bits, exact ((33, 'S10'), (66, 'S10'))\nN=300, native source 299 bits, comparator 117 bits, exact ((100, 'S10'), (200, 'S10'))\nN=1000, native source 998 bits, comparator 354 bits, exact ((333, 'S10'), (666, 'S01'))\n",
+      "stderr": "",
+      "elapsed_seconds": 0.8369
+    }
+  ],
+  "passed": true
+}

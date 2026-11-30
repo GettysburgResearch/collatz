@@ -1,0 +1,64 @@
+{
+  "near_words": {
+    "inverse_words": 3472,
+    "nonempty_near_buckets": 4143,
+    "strict_crossings": 12187,
+    "thresholds": [
+      0,
+      1,
+      2,
+      5,
+      17
+    ]
+  },
+  "rounded_pairs": [
+    {
+      "head": 0,
+      "joined_by_residual_64": 1754,
+      "mode": "adaptive",
+      "pairs": 4096
+    },
+    {
+      "head": 0,
+      "joined_by_residual_64": 1754,
+      "mode": "fixed",
+      "pairs": 4096
+    },
+    {
+      "head": 3,
+      "joined_by_residual_64": 993,
+      "mode": "adaptive",
+      "pairs": 4096
+    },
+    {
+      "head": 3,
+      "joined_by_residual_64": 579,
+      "mode": "fixed",
+      "pairs": 4096
+    },
+    {
+      "head": 6,
+      "joined_by_residual_64": 826,
+      "mode": "adaptive",
+      "pairs": 4096
+    },
+    {
+      "head": 6,
+      "joined_by_residual_64": 689,
+      "mode": "fixed",
+      "pairs": 4096
+    },
+    {
+      "head": 9,
+      "joined_by_residual_64": 738,
+      "mode": "adaptive",
+      "pairs": 4096
+    },
+    {
+      "head": 9,
+      "joined_by_residual_64": 607,
+      "mode": "fixed",
+      "pairs": 4096
+    }
+  ]
+}

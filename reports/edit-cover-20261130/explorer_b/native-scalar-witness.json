@@ -1,0 +1,38 @@
+{
+  "scope": "exact finite native search versus independent rooted optimizer",
+  "positive_odd_sources": 129,
+  "all_depth_caps": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "comparisons": 1161,
+  "strict_witness_cases": 558,
+  "bounded_negative_cases": 603,
+  "source_one_extra_cap": 60,
+  "source_one_extra_result": null,
+  "first_crossing_example": {
+    "odd_depth": 5,
+    "native_raw_clock": 11,
+    "terminal": 1,
+    "grade_difference": 4,
+    "initial_even_steps": 9,
+    "affine_comparison_source": 512,
+    "affine_gap": 55,
+    "added_unit_exponents": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "aligned_raw_clock": 11,
+    "upper": 7,
+    "lower": 2
+  }
+}

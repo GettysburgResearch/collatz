@@ -1,0 +1,36 @@
+{
+  "scientific_commit": "ea2b672815f8a7e5377b3b1a71ff035a908e0b39",
+  "utc": "2026-11-30T16:18:21.137805+00:00",
+  "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "modules": [
+    {
+      "source": "research/edit-cover-20261130/explorer_c/ProtectedTower.lean",
+      "sha256": "394a8d69180af8d475bd4d6dd9f96495bdcaed3cf79af33f1e538ead83f04f29",
+      "fresh_directory": true,
+      "roots": [
+        "standard_laps",
+        "path_bound",
+        "first_odd_strict",
+        "standard_descent"
+      ],
+      "build": {
+        "command": [
+          "/workspace/scratch/cfb91a180be7/tooling/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-o",
+          "ProtectedTower.olean",
+          "ProtectedTower.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "separate_import": {
+        "exit_code": 0,
+        "stdout": "ProtectedTower.standard_laps (q : Nat) : ProtectedTower.Path 1 (2 * q) q 1\n'ProtectedTower.standard_laps' does not depend on any axioms\nProtectedTower.path_bound {x t q z : Nat} (h : ProtectedTower.Path x t q z) : 2 ^ t * z \u2264 4 ^ q * x\n'ProtectedTower.path_bound' depends on axioms: [propext, Quot.sound]\nProtectedTower.first_odd_strict {x y t q z : Nat} (hx : 1 < x) (edge : 2 * y = 3 * x + 1)\n  (tail : ProtectedTower.Path y t q z) : 2 ^ (t + 1) * z < 4 ^ (q + 1) * x\n'ProtectedTower.first_odd_strict' depends on axioms: [propext, Quot.sound]\nProtectedTower.standard_descent {x y t q : Nat} (hx : 1 < x) (edge : 2 * y = 3 * x + 1)\n  (tail : ProtectedTower.Path y t q 1) :\n  \u2203 j a L Q, 2 ^ a < 2 ^ j * x \u2227 ProtectedTower.Path (2 ^ a) L Q 1 \u2227 ProtectedTower.Path (2 ^ j * x) L Q 1\n'ProtectedTower.standard_descent' depends on axioms: [propext, Quot.sound]\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "scope": "Four finite roots of the counted-path kernel. The all-fates classification, compactness, energy and eigenmeasure arguments remain written proofs. Cumulative local modules: 11; selected imported roots: 30."
+}

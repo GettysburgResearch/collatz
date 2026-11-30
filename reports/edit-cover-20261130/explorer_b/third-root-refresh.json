@@ -1,0 +1,167 @@
+{
+  "exhaustive_crosschecks": 135,
+  "rows": [
+    {
+      "residue_digits": 1,
+      "target": 0,
+      "depth": 1,
+      "units": 6,
+      "least_complete_gap_cap": 6,
+      "uncovered_at_preceding_cap": 1,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 2,
+      "target": 3,
+      "depth": 1,
+      "units": 18,
+      "least_complete_gap_cap": 18,
+      "uncovered_at_preceding_cap": 1,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 2,
+      "target": 0,
+      "depth": 1,
+      "units": 18,
+      "least_complete_gap_cap": 18,
+      "uncovered_at_preceding_cap": 1,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 2,
+      "target": 0,
+      "depth": 2,
+      "units": 54,
+      "least_complete_gap_cap": 12,
+      "uncovered_at_preceding_cap": 1,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 3,
+      "target": 9,
+      "depth": 2,
+      "units": 162,
+      "least_complete_gap_cap": 24,
+      "uncovered_at_preceding_cap": 1,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 3,
+      "target": 0,
+      "depth": 2,
+      "units": 162,
+      "least_complete_gap_cap": 28,
+      "uncovered_at_preceding_cap": 1,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 3,
+      "target": 0,
+      "depth": 3,
+      "units": 486,
+      "least_complete_gap_cap": 12,
+      "uncovered_at_preceding_cap": 3,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 4,
+      "target": 27,
+      "depth": 3,
+      "units": 1458,
+      "least_complete_gap_cap": 22,
+      "uncovered_at_preceding_cap": 1,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 4,
+      "target": 0,
+      "depth": 3,
+      "units": 1458,
+      "least_complete_gap_cap": 21,
+      "uncovered_at_preceding_cap": 2,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 4,
+      "target": 0,
+      "depth": 4,
+      "units": 4374,
+      "least_complete_gap_cap": 14,
+      "uncovered_at_preceding_cap": 3,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 5,
+      "target": 81,
+      "depth": 4,
+      "units": 13122,
+      "least_complete_gap_cap": 20,
+      "uncovered_at_preceding_cap": 1,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 5,
+      "target": 0,
+      "depth": 4,
+      "units": 13122,
+      "least_complete_gap_cap": 18,
+      "uncovered_at_preceding_cap": 15,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 5,
+      "target": 0,
+      "depth": 5,
+      "units": 39366,
+      "least_complete_gap_cap": 14,
+      "uncovered_at_preceding_cap": 1,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 6,
+      "target": 243,
+      "depth": 5,
+      "units": 118098,
+      "least_complete_gap_cap": 18,
+      "uncovered_at_preceding_cap": 1,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 6,
+      "target": 0,
+      "depth": 5,
+      "units": 118098,
+      "least_complete_gap_cap": 17,
+      "uncovered_at_preceding_cap": 26,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 6,
+      "target": 0,
+      "depth": 6,
+      "units": 354294,
+      "least_complete_gap_cap": 13,
+      "uncovered_at_preceding_cap": 50,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 7,
+      "target": 729,
+      "depth": 6,
+      "units": 1062882,
+      "least_complete_gap_cap": 16,
+      "uncovered_at_preceding_cap": 32,
+      "physical_pairs": 20
+    },
+    {
+      "residue_digits": 7,
+      "target": 0,
+      "depth": 6,
+      "units": 1062882,
+      "least_complete_gap_cap": 16,
+      "uncovered_at_preceding_cap": 31,
+      "physical_pairs": 20
+    }
+  ]
+}

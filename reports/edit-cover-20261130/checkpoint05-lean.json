@@ -1,0 +1,60 @@
+{
+  "snapshot": "5b0abf490c036595d835091bbfb339103e80e6eb",
+  "utc": "2026-11-30T14:28:58.684505+00:00",
+  "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "modules": [
+    {
+      "source": "research/edit-cover-20261130/explorer_b/SignedClockFrontier.lean",
+      "sha256": "dfbef90b175f9bab6d1f2a5a91cb57cb367afc88c96c76a11b1dd3794a7e9932",
+      "fresh_directory": true,
+      "roots": [
+        "inverse_clock_bound",
+        "extra_trit_divisibility"
+      ],
+      "build": {
+        "command": [
+          "/workspace/scratch/cfb91a180be7/tooling/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-o",
+          "SignedClockFrontier.olean",
+          "SignedClockFrontier.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'CollatzEditCover.SignedClockFrontier.inverse_clock_bound' depends on axioms: [propext, Quot.sound]\n'CollatzEditCover.SignedClockFrontier.extra_trit_divisibility' depends on axioms: [propext]\n",
+        "stderr": ""
+      },
+      "separate_import": {
+        "exit_code": 0,
+        "stdout": "CollatzEditCover.SignedClockFrontier.inverse_clock_bound {s t q r : Nat} (weight : 2 * t + 3 * r \u2264 2 * s + 3 * q)\n  (extra : r \u2264 q + 1) : 2 ^ t * 3 ^ r \u2264 2 ^ s * 3 ^ q\n'CollatzEditCover.SignedClockFrontier.inverse_clock_bound' depends on axioms: [propext, Quot.sound]\nCollatzEditCover.SignedClockFrontier.extra_trit_divisibility {d q r : Nat} (h : 3 ^ (q + 1) \u2223 d) (hr : r \u2264 q + 1) :\n  3 ^ r \u2223 d\n'CollatzEditCover.SignedClockFrontier.extra_trit_divisibility' depends on axioms: [propext]\n",
+        "stderr": ""
+      }
+    },
+    {
+      "source": "research/edit-cover-20261130/coordinator/ExternalCertificateCounterexample.lean",
+      "sha256": "f11cfc689734aced81d30d4cf8d84e4436525e911d6908109d85e89e1498bfc4",
+      "fresh_directory": true,
+      "roots": [
+        "source_hypotheses",
+        "bounded_clock_certificate_false"
+      ],
+      "build": {
+        "command": [
+          "/workspace/scratch/cfb91a180be7/tooling/lean-4.36.0-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-o",
+          "ExternalCertificateCounterexample.olean",
+          "ExternalCertificateCounterexample.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "'CollatzEditCover.ExternalCertificateCounterexample.source_hypotheses' does not depend on any axioms\n'CollatzEditCover.ExternalCertificateCounterexample.bounded_clock_certificate_false' depends on axioms: [propext,\n Quot.sound]\n",
+        "stderr": ""
+      },
+      "separate_import": {
+        "exit_code": 0,
+        "stdout": "CollatzEditCover.ExternalCertificateCounterexample.source_hypotheses :\n  2 ^ 71 \u2264 CollatzEditCover.ExternalCertificateCounterexample.suppliedSource \u2227\n    CollatzEditCover.ExternalCertificateCounterexample.suppliedSource % 2 = 1 \u2227\n      CollatzEditCover.ExternalCertificateCounterexample.suppliedSource % 4 = 3\n'CollatzEditCover.ExternalCertificateCounterexample.source_hypotheses' does not depend on any axioms\nCollatzEditCover.ExternalCertificateCounterexample.bounded_clock_certificate_false :\n  \u00ac\u2203 k,\n      0 < k \u2227\n        k \u2264 200 \u2227\n          CollatzEditCover.ExternalCertificateCounterexample.oddDepartures k\n                CollatzEditCover.ExternalCertificateCounterexample.suppliedSource \u2264\n              44 \u2227\n            71 \u2264\n              k -\n                CollatzEditCover.ExternalCertificateCounterexample.oddDepartures k\n                  CollatzEditCover.ExternalCertificateCounterexample.suppliedSource\n'CollatzEditCover.ExternalCertificateCounterexample.bounded_clock_certificate_false' depends on axioms: [propext,\n Quot.sound]\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "scope": "Four finite roots. Signed product, asymptotic frontier and analytic mixing are written mathematics; external full-project builds were not replayed."
+}

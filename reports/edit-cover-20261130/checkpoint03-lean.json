@@ -1,0 +1,20 @@
+{
+  "schema": "collatz-research-independent-lean-replay-v1",
+  "snapshot_commit": "9c5cd80bc36f04f2929c213acd4a159c6f9809d5",
+  "recorded_at_utc": "2026-11-30T12:32:00.588004+00:00",
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "module": "research/edit-cover-20261130/explorer_b/ThirdRootRefresh.lean",
+  "source_sha256": "a4ae20b241edd2b020480ef132590d31d9481ca82e2def034a8d01cb14464740",
+  "selected_roots": [
+    "CollatzEditCover.ThirdRootRefresh.third_path",
+    "CollatzEditCover.ThirdRootRefresh.both_units",
+    "CollatzEditCover.ThirdRootRefresh.last_gap_precision"
+  ],
+  "build_exit": 0,
+  "build_stdout": "'CollatzEditCover.ThirdRootRefresh.third_path' depends on axioms: [propext, Quot.sound]\n'CollatzEditCover.ThirdRootRefresh.both_units' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CollatzEditCover.ThirdRootRefresh.last_gap_precision' depends on axioms: [propext, Quot.sound]\n",
+  "build_stderr": "",
+  "fresh_import_exit": 0,
+  "fresh_import_stdout": "CollatzEditCover.ThirdRootRefresh.third_path {as : List Int} {u v u' v' : Int}\n  (h : CollatzEditCover.ThirdRootRefresh.CommonPath as u v u' v') :\n  CollatzEditCover.ThirdRootRefresh.SinglePath as (2 * v - u) (2 * v' - u')\n'CollatzEditCover.ThirdRootRefresh.third_path' depends on axioms: [propext, Quot.sound]\nCollatzEditCover.ThirdRootRefresh.both_units {u v : Int} (hDelta : (v - u) % 3 \u2260 0) (hThird : (2 * v - u) % 3 = 0) :\n  u % 3 \u2260 0 \u2227 v % 3 \u2260 0\n'CollatzEditCover.ThirdRootRefresh.both_units' depends on axioms: [propext, Classical.choice, Quot.sound]\nCollatzEditCover.ThirdRootRefresh.last_gap_precision {a u v u' v' p t : Int}\n  (hu : CollatzEditCover.ThirdRootRefresh.Gap a u u') (hv : CollatzEditCover.ThirdRootRefresh.Gap a v v')\n  (hc : a * (2 * v - u) = 1 + 3 * p + 3 * (3 * p) * t) : 2 * v' - u' = p * (1 + 3 * t)\n'CollatzEditCover.ThirdRootRefresh.last_gap_precision' depends on axioms: [propext, Quot.sound]\n",
+  "fresh_import_stderr": "",
+  "scope": "Finite third-coordinate identities only; primitive-root exponent choice and infinite compactness/schedule arguments remain written proofs."
+}

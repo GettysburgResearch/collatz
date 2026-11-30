@@ -1,0 +1,3 @@
+# Grade-envelope replay
+
+Ran `python3 -B -O research/edit-cover-20261130/explorer_c/check_grade_projection.py` successfully. It enumerated all 3,066 pairs of a binary word of length at most 8 and a target in `{1,2,3,5,7,11}`. The expected grade envelope agreed on all 270 target/depth/grade layers. Each ordinary inverse tree was generated through twice the query length; deeper comparison words cannot improve on the empty word. Distances were computed independently by the standard three-neighbor string recurrence on a trie of the reversed words. This checks (1) on the indicated finite domain; the limit relation (2) is a written proof.
