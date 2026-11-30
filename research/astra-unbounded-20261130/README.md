@@ -4,6 +4,18 @@
 
 This pass starts from main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a` and reads the unmerged frontier at frozen commits. Its purpose is to pursue complete ordinary-integer convergence, with independent mathematical exploration and changes of direction when warranted. A theorem conditional on an unproved covering or recurrence assertion is not a proof of Collatz.
 
+## Checkpoint 3
+
+- [Sharp simultaneous counted fusion](explorer_a/SHARP_SIMULTANEOUS_COUNTED_FUSION.md): the failure probability for an entire block of `D` binary starts is of order `min(1,log(D)/sqrt(N+1))`. The new upper bound matches the existing lower order and replaces a fourth-power logarithmic upper loss. It uses the stated outside scalar pair theorem.
+- [Adaptive survival window](ADAPTIVE_SURVIVAL_WINDOW.md): arbitrary source-dependent reference choices now admit the specified source-preserving future coupling when `log D=o(h)`. Explicit selected extreme words show the order is necessary for coupling by `o(h^2)` while retaining counted futures; no necessity for survival-law total variation alone is asserted.
+- [Perturbations at actual first landings](explorer_a/REPEATED_PERTURBATIONS_AT_TRUE_FIRST_LANDINGS.md): all permitted affine perturbations can be made at every cut of a geometric-log tower, and all regain the original physical path before the next cut, with a summable error down to a growing bottom scale. The terminal low-height step remains open.
+- [Sparse product schedules](explorer_b/SPARSE_AFFINE_PRODUCT_SCHEDULES.md) and [rounded cofactors](explorer_b/ROUNDED_COFACTOR_TRANSPORT.md): entire families of insertion or quotient dates are transported with exact physical counts. The stopped comparison keeps the actual selected grade band, and the rounded quotient bound is uniform in its divisor. A genuine merger at a quotient of one would certify convergence, while a quotient of zero is an explicit obstruction to an overstrong extension.
+- [Signed-phase corner cover](explorer_c/SIGNED_PHASE_COVER_OF_POSITIVE_CORNERS.md): 252 explicit finite collisions cover every 129-return word over `{2,4}` after a sufficiently long initial corner return. The finite Lean replay uses the disclosed native evaluation axiom.
+- [Ternary poles and ordinary Green paths](explorer_a/TERNARY_POLES_AND_ORDINARY_GREEN_KERNEL.md): an explicit positive resolvent and radial source probe recover each specified ordinary path. The required moving-target upper estimate is still open.
+
+[Third coordinator reconstruction](../../reports/astra-unbounded-20261130/CHECKPOINT_03_REVIEW.md).
+Across the first three checkpoints, 22 finite Lean roots have been freshly compiled and independently imported with only their stated standard axioms; one additional complete finite cover uses the explicitly disclosed native evaluation axiom. The probability, analytic and infinite conclusions remain written arguments with their individual source qualifications.
+
 ## Checkpoint 2
 
 - [Exact near-equal factors](explorer_b/NEAR_EQUAL_FACTOR_FATES.md): under ordinary RH and the stated written Collatz inputs, observing either exact prime factor still leaves the product's limiting component law unchanged on a shrinking relative window. The three convergence bits are pairwise independent. Their combined mismatch has probability `b(1-b)`, also for the five-steps-per-digit test. An upper bound forcing this probability to vanish remains open.

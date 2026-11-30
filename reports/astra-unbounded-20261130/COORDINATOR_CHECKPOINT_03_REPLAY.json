@@ -1,0 +1,198 @@
+{
+  "started_utc": "2026-11-30T00:21:21.958166+00:00",
+  "checks": [
+    {
+      "label": "ternary-poles",
+      "optimized": false,
+      "source": "research/astra-unbounded-20261130/explorer_a/check_ternary_poles.py",
+      "source_sha256": "b1d9c5bdb460e7666f4b6dadf91d83afc2a2a77711fa68adc8629128940bdd40",
+      "exit_code": 0,
+      "elapsed_seconds": 0.312192714000048,
+      "stdout_sha256": "fd5cecd02035c2b9780416c04263668fe7de3242f236cddaf75791b43a876df7",
+      "stderr": "",
+      "summary": {
+        "exact_layer_equalities": 3700,
+        "formal_word_evaluations": 378510,
+        "positive_source_coefficients": 43,
+        "radial_source_coefficients": 2450
+      }
+    },
+    {
+      "label": "ternary-poles",
+      "optimized": true,
+      "source": "research/astra-unbounded-20261130/explorer_a/check_ternary_poles.py",
+      "source_sha256": "b1d9c5bdb460e7666f4b6dadf91d83afc2a2a77711fa68adc8629128940bdd40",
+      "exit_code": 0,
+      "elapsed_seconds": 0.3286603090000426,
+      "stdout_sha256": "fd5cecd02035c2b9780416c04263668fe7de3242f236cddaf75791b43a876df7",
+      "stderr": "",
+      "summary": {
+        "exact_layer_equalities": 3700,
+        "formal_word_evaluations": 378510,
+        "positive_source_coefficients": 43,
+        "radial_source_coefficients": 2450
+      }
+    },
+    {
+      "label": "family-fusion",
+      "optimized": false,
+      "source": "research/astra-unbounded-20261130/explorer_a/check_family_fusion.py",
+      "source_sha256": "ebdc7f9f9ef3ed62dcca6203ad4b56b47ec548c2d69e62e36dfdfe95d3b1b623",
+      "exit_code": 0,
+      "elapsed_seconds": 0.49934864200076845,
+      "stdout_sha256": "4b82141b24a26520c0ba173a228844c15343a7a66b0be5eb26ae183f6cb3252f",
+      "stderr": "",
+      "summary": {
+        "adjacent_pair_offsets": 32654,
+        "deterministic_extreme_grade_blocks": 3668,
+        "joint_source_cylinders": 3069,
+        "offset_updates": 143220,
+        "translated_integer_lattice_bins": 17786,
+        "two_lift_odd_slope_checks": 71610
+      }
+    },
+    {
+      "label": "family-fusion",
+      "optimized": true,
+      "source": "research/astra-unbounded-20261130/explorer_a/check_family_fusion.py",
+      "source_sha256": "ebdc7f9f9ef3ed62dcca6203ad4b56b47ec548c2d69e62e36dfdfe95d3b1b623",
+      "exit_code": 0,
+      "elapsed_seconds": 0.5558901849999529,
+      "stdout_sha256": "4b82141b24a26520c0ba173a228844c15343a7a66b0be5eb26ae183f6cb3252f",
+      "stderr": "",
+      "summary": {
+        "adjacent_pair_offsets": 32654,
+        "deterministic_extreme_grade_blocks": 3668,
+        "joint_source_cylinders": 3069,
+        "offset_updates": 143220,
+        "translated_integer_lattice_bins": 17786,
+        "two_lift_odd_slope_checks": 71610
+      }
+    },
+    {
+      "label": "landing-perturbations",
+      "optimized": false,
+      "source": "research/astra-unbounded-20261130/explorer_a/check_landing_perturbations.py",
+      "source_sha256": "5ad6e9723669158c35b2728c7f3085867123ccd28dd37baf30ec191d304257b2",
+      "exit_code": 0,
+      "elapsed_seconds": 0.18695121700147865,
+      "stdout_sha256": "1059f63639f13b078331c143389f76a5ae3e6ad21e03582e0879609ce72d900f",
+      "stderr": "",
+      "summary": {
+        "full_binary_suffix_cosets": 275,
+        "integral_affine_replacements": 10127,
+        "physical_counted_recouplings": 1768
+      }
+    },
+    {
+      "label": "landing-perturbations",
+      "optimized": true,
+      "source": "research/astra-unbounded-20261130/explorer_a/check_landing_perturbations.py",
+      "source_sha256": "5ad6e9723669158c35b2728c7f3085867123ccd28dd37baf30ec191d304257b2",
+      "exit_code": 0,
+      "elapsed_seconds": 0.23831340699871362,
+      "stdout_sha256": "1059f63639f13b078331c143389f76a5ae3e6ad21e03582e0879609ce72d900f",
+      "stderr": "",
+      "summary": {
+        "full_binary_suffix_cosets": 275,
+        "integral_affine_replacements": 10127,
+        "physical_counted_recouplings": 1768
+      }
+    },
+    {
+      "label": "adaptive-survival",
+      "optimized": false,
+      "source": "research/astra-unbounded-20261130/check_adaptive_survival_window.py",
+      "source_sha256": "fbbb122d47d796876d9f9c6db992523f04ac8c7d1b21a4450a328fe02006ec72",
+      "exit_code": 0,
+      "elapsed_seconds": 0.06325388699951873,
+      "stdout_sha256": "188ddc4ee006c920a9ece11c5b1852b18ce3e0980a2351b423372422718232da",
+      "stderr": "",
+      "summary": {
+        "complete_source_cylinders": 6006,
+        "exact_pair_offsets": 39948,
+        "opposite_parity_dates": 33942
+      }
+    },
+    {
+      "label": "adaptive-survival",
+      "optimized": true,
+      "source": "research/astra-unbounded-20261130/check_adaptive_survival_window.py",
+      "source_sha256": "fbbb122d47d796876d9f9c6db992523f04ac8c7d1b21a4450a328fe02006ec72",
+      "exit_code": 0,
+      "elapsed_seconds": 0.10860162099925219,
+      "stdout_sha256": "188ddc4ee006c920a9ece11c5b1852b18ce3e0980a2351b423372422718232da",
+      "stderr": "",
+      "summary": {
+        "complete_source_cylinders": 6006,
+        "exact_pair_offsets": 39948,
+        "opposite_parity_dates": 33942
+      }
+    },
+    {
+      "label": "signed-corners",
+      "optimized": false,
+      "source": "research/astra-unbounded-20261130/explorer_c/check_signed_corner_forcing.py",
+      "source_sha256": "aa1de4f34400bab01762e80db76a1a1c8d3f1023fb3270d5b18c15770338e312",
+      "exit_code": 0,
+      "elapsed_seconds": 4.533475681000709,
+      "stdout_sha256": "e8b3f362bab0097ec6d6234d75180c4ccf4fed4873828aeee72cb59442b99f85",
+      "stderr": "",
+      "summary": {
+        "depth": 129,
+        "covered_full_words": 680564733841876926926749214863536422912,
+        "first_rejection_certificates": 252,
+        "uniform_sufficient_even_H": 1262
+      },
+      "matches_agent_report": true
+    },
+    {
+      "label": "moving-product-rows",
+      "optimized": false,
+      "source": "research/astra-unbounded-20261130/explorer_b/check_moving_product_rows.py",
+      "source_sha256": "4eaa29f48c741c50fcb1c962e9268889acec26c2220d8ed9f3a32b0fc22a521d",
+      "exit_code": 0,
+      "elapsed_seconds": 0.5837046320011723,
+      "stdout": "{\n  \"horizon\": 11,\n  \"cutoff\": 3,\n  \"whole_binary_residue_system\": 2048,\n  \"two_lift_pools\": 8192,\n  \"two_lift_arm_replays\": 57344,\n  \"successful_insertion_pools\": 257,\n  \"successful_quotient_pools\": 1887,\n  \"ledger_sha256\": \"516feb08c83817daf33e8c567c8ae91237fb18946caf9347279db77dad3e4f95\"\n}\n",
+      "stdout_sha256": "1b957ae2a057af030dded0ad4ccc6c03a3dd0776486b86afee4ef111e4221d5e",
+      "stderr": ""
+    },
+    {
+      "label": "moving-product-rows",
+      "optimized": true,
+      "source": "research/astra-unbounded-20261130/explorer_b/check_moving_product_rows.py",
+      "source_sha256": "4eaa29f48c741c50fcb1c962e9268889acec26c2220d8ed9f3a32b0fc22a521d",
+      "exit_code": 0,
+      "elapsed_seconds": 0.6499256799997966,
+      "stdout": "{\n  \"horizon\": 11,\n  \"cutoff\": 3,\n  \"whole_binary_residue_system\": 2048,\n  \"two_lift_pools\": 8192,\n  \"two_lift_arm_replays\": 57344,\n  \"successful_insertion_pools\": 257,\n  \"successful_quotient_pools\": 1887,\n  \"ledger_sha256\": \"516feb08c83817daf33e8c567c8ae91237fb18946caf9347279db77dad3e4f95\"\n}\n",
+      "stdout_sha256": "1b957ae2a057af030dded0ad4ccc6c03a3dd0776486b86afee4ef111e4221d5e",
+      "stderr": ""
+    }
+  ],
+  "claim_boundary": "Finite arithmetic replay only; imported probability and infinite arguments remain written and source-qualified.",
+  "lean": {
+    "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "source_sha256": "e3655692e2ece761f1ea78438341795c6ff5fe3a8669559b0e2a2ecc0da2f01d",
+    "exit_code": 0,
+    "stdout": "'CornerCover.finiteSignedCornerCover' depends on axioms: [propext,\n Quot.sound,\n finiteSignedCornerCover._native.native_decide.ax_1_1]\n",
+    "stderr": "",
+    "verification_scope": "Finite certificate only; native_decide evaluation axiom remains explicit.",
+    "independent_import": {
+      "exit_code": 0,
+      "stdout": "CornerCover.finiteSignedCornerCover : CornerCover.checkCover CornerCover.certificates 0 = true\n'CornerCover.finiteSignedCornerCover' depends on axioms: [propext,\n Quot.sound,\n CornerCover.finiteSignedCornerCover._native.native_decide.ax_1_1]\n",
+      "stderr": ""
+    }
+  },
+  "completed_utc": "2026-11-30T00:23:49.381109+00:00",
+  "rounded_cofactor_lean": {
+    "source_sha256": "ca46c7400f06d285199f48029cfc228809f1503a479afa1f9f8ddcd802c550e3",
+    "exit_code": 0,
+    "stdout": "'RoundedCofactor.quotientLift' depends on axioms: [propext, Quot.sound]\n'RoundedCofactor.remainderLift' depends on axioms: [propext]\n'RoundedCofactor.standardRun' depends on axioms: [propext]\n'RoundedCofactor.terminalInterval' depends on axioms: [propext]\n'RoundedCofactor.positiveRun' depends on axioms: [propext, Quot.sound]\n'RoundedCofactor.noZeroQuotient' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": "",
+    "independent_import": {
+      "exit_code": 0,
+      "stdout": "RoundedCofactor.quotientLift (p c a z : Nat) (hp : 0 < p) : (p * (3 ^ a * z) + c) / p = 3 ^ a * z + c / p\n'RoundedCofactor.quotientLift' depends on axioms: [propext, Quot.sound]\nRoundedCofactor.remainderLift (p c a z : Nat) : (c + p * (3 ^ a * z)) % p = c % p\n'RoundedCofactor.remainderLift' depends on axioms: [propext]\nRoundedCofactor.standardRun (k : Nat) : RoundedCofactor.run 1 k = 1 \u2228 RoundedCofactor.run 1 k = 2\n'RoundedCofactor.standardRun' depends on axioms: [propext]\nRoundedCofactor.terminalInterval (p n q i j : Nat) (lo : p \u2264 n) (hi : n < 2 * p)\n  (hmeet : RoundedCofactor.run q i = RoundedCofactor.run (n / p) j) : \u2203 t, RoundedCofactor.run q t = 1\n'RoundedCofactor.terminalInterval' depends on axioms: [propext]\nRoundedCofactor.positiveRun (q i : Nat) (hq : 0 < q) : 0 < RoundedCofactor.run q i\n'RoundedCofactor.positiveRun' depends on axioms: [propext, Quot.sound]\nRoundedCofactor.noZeroQuotient (p n q i j : Nat) (hn : n < p) (hq : 0 < q) :\n  RoundedCofactor.run q i \u2260 RoundedCofactor.run (n / p) j\n'RoundedCofactor.noZeroQuotient' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  }
+}
