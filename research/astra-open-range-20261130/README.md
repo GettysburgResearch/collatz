@@ -6,6 +6,14 @@ Requested interval: 2026-11-29 22:43:10–2026-11-30 07:43:10 UTC, or 30 Novembe
 
 **Priority audit:** the [all-branch review](../../reports/astra-open-range-20261130/PRIORITY_AUDIT.md) found earlier versions of several central mechanisms. The signed Hardy obstruction, extremal switch and calibrated-past constructions are reconstructions of existing results. The Green component spectrum, harmonic traces, rational-base carry kernel, ternary entropy value and slope moment threshold also have direct predecessors. The notes distinguish these from the present refinements and unresolved closing steps. Formal root counts record fresh local checks, not counts of new mathematical ideas.
 
+## Checkpoint 9: bounded-gap products and the resonance boundary
+
+- [Products of bounded-gap consecutive primes](explorer_b/BOUNDED_GAP_PRIME_PRODUCTS.md) reach every prescribed growing ternary-unit target, without RH or GRH. Every product from each supplied cluster, including squares and products of the fixed factor-prefix states, joins a common continuation with explicitly matched clocks and grades. Convergence of all products of two consecutive primes within one fixed gap bound would suffice for full Collatz; that convergence premise is open.
+- [Physical restarts on large smooth progressions](explorer_a/LARGE_SMOOTH_PROGRESSION_RESTARTS.md) retain positive component and first-arrival supply even when the smooth multiplier is an arbitrary fixed power of the cofactor scale. Every prescribed parity prefix with polynomially many unread cofactors is included. A weak grade upper law for the resonant positive family \((2^H+1)v\) is equivalent to full Collatz; the analogous extension to all odd multipliers is disproved by \((2^H-1)v\).
+- [Rounded-root component transfer](explorer_c/ROUNDED_ROOT_COMPONENT_TRANSFER.md) proves that both directed discrepancies between \(n\) and \(\lfloor\sqrt n\rfloor\) have divergent sums across dyadically growing logarithmic scales for every nontrivial invariant component. A summable basin-of-one upper discrepancy would close the conjecture and remains unproved.
+
+[Checkpoint 9 independent reconstruction](../../reports/astra-open-range-20261130/CHECKPOINT_09_REVIEW.md) · [Complete-tree validation of checkpoint 8](../../reports/astra-open-range-20261130/CHECKPOINT_08_INTEGRITY.json). All three main additions are written theorems with explicit outside inputs, not new Lean formalizations. The pass continues.
+
 ## Checkpoint 8: first-arrival obstruction and arithmetic inverse trees
 
 - [First landing versus the full ancestor cone](explorer_c/FIRST_LANDING_VERSUS_FULL_CONE.md) proves that a universal normalized first-arrival lower bound is false, even on plentiful targets with actual paths to one. The limiting first-arrival mass can be smaller than full ancestor density by any prescribed logarithmic factor. A comparison specific to future-tail minima remains open.
