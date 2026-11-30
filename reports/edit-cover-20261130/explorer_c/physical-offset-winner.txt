@@ -1,0 +1,3 @@
+6558 ordinary and 6558 unit winners match independent exact residue recursions
+496 unit clock drops and 2186 distinct ordinary/unit output pairs in that sweep
+100-step planted positive unit roots and nonunit/zero-depth edge cases pass

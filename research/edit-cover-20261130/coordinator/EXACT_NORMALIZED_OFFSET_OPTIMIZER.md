@@ -8,6 +8,8 @@ For a positive odd terminal `z`, an outward inverse word `e_1,...,e_q` has total
 
 Its actual source is `2^E(z-beta)/3^q`. Congruence of the full composite modulo `3^q` is equivalent to successive inverse integrality. At a positive odd terminal every such integral inverse has a positive odd source and the specified valuation. No real or ternary surrogate replaces the actual word.
 
+Explorer C subsequently gave a [polynomial physical optimizer](../explorer_c/POLYNOMIAL_PHYSICAL_OFFSET_OPTIMIZER.md), returning both global ordinary and unit maxima through depth `Q` in `O(Q³)` elementary integer and trajectory operations. The exponential residue recursion below is retained as an independently implemented reference and as the original attainment proof. Both optimize actual positive paths.
+
 ## A cutoff proved for the maximum
 
 For a unit terminal, a unit inverse with exponent at most four always exists: among the two admissible exponents of the required parity in `{1,2,3,4}`, at most one produces a multiple of three. Repeating unit inverses gives a word of every positive depth whose offset is at least `1/16`.

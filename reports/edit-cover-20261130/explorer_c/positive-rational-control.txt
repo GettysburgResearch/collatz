@@ -1,0 +1,5 @@
+Small cycle-basin numerators [3, 7, 11, 13, 17, 19, 21, 27]
+Finite comparisons 19
+Phase 0 numerator 7 cube 2744
+Phase 1 numerator 3 cube 864
+Phase 2 numerator 21 cube 9261/4

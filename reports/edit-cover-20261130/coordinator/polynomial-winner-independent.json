@@ -1,0 +1,12 @@
+{
+  "scope": "independent classification replay against previous residue DP, including a separately implemented unit-leaf DP",
+  "complete_unit_terminal_classes": 726,
+  "largest_depth": 5,
+  "large_positive_roots": [
+    "170141183460469231731687303715884105731",
+    "2503155504993241601315571986085851",
+    "10000000000000000000000000000000000000009"
+  ],
+  "large_depth": 8,
+  "passed": true
+}
