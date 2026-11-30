@@ -29,16 +29,25 @@ def clear(number, depth):
     return number, raw, odd_dates
 
 
-def steer(number, delta):
+def steer(number, delta, joint=False):
     level = abs(delta)
     duration = 0
     extra_dates = []
     while level:
+        start = duration
+        common_odds = 0
+        if joint:
+            while not number % 2 and common_odds < 4:
+                extra_dates.append(duration)
+                number = (3 * number + 3 ** level + 1) // 2
+                duration += 1
+                common_odds += 1
         valuation = odd_part(3 ** level + 1)[1]
         if number % 2 == 0 and odd_part(number)[1] > valuation:
             extra_dates.append(duration)
             number = (3 * number + 3 ** level + 1) // 2
             duration += 1
+            common_odds += 1
         while number % 2 == 0:
             number //= 2
             duration += 1
@@ -46,9 +55,13 @@ def steer(number, delta):
             extra_dates.append(duration)
         number = (number + 3 ** (level - 1)) // 2
         duration += 1
+        if joint:
+            require(duration - start <= 7, 'joint level duration')
+            require(3 * 2 ** (duration - start) <= 2 * 3 ** (common_odds + 1),
+                    'joint inverse-scale contraction')
         level -= 1
-    require(duration <= 2 * abs(delta) + (abs(delta) + 1) // 2,
-            'grade steering time')
+    bound = 7 * abs(delta) if joint else 2 * abs(delta) + (abs(delta) + 1) // 2
+    require(duration <= bound, 'grade steering time')
     return number, duration, extra_dates
 
 
@@ -65,8 +78,8 @@ def complete(mask, length, target, final_date=None, method='clear'):
         grade += current & 1
         current, depth = rational_step(current, depth)
     delta = grade - total_signed - 1
-    if method == 'steer':
-        integer, duration, extra_dates = steer(current, delta)
+    if method in ('steer', 'joint'):
+        integer, duration, extra_dates = steer(current, delta, joint=(method == 'joint'))
         dates.extend(horizon + j for j in extra_dates)
     elif delta >= 0:
         require(depth == 0 and (delta == 0 or current % 3), 'surplus denominator')
@@ -146,7 +159,7 @@ def check(mask, length, target, final_date=None, method='clear'):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--max-prefix', type=int, default=10)
-    parser.add_argument('--method', choices=('clear', 'steer'), default='clear')
+    parser.add_argument('--method', choices=('clear', 'steer', 'joint'), default='clear')
     args = parser.parse_args()
     total = padded = 0
     for length in range(args.max_prefix + 1):
