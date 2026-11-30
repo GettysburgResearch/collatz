@@ -1,0 +1,46 @@
+# Diffusive tightness of first all-time minimum clocks on squares
+
+**Source-qualified written theorem.** Let $T$ be the shortcut map and $\chi=\log2-\tfrac12\log3$. Write $m(x)=\min_{j\ge0}T^j(x)$ and $\tau_*(x)=\min\{j:T^j(x)=m(x)\}$. For a uniform prime $p\in[N,2N)$, or an ordinary uniform integer $p$ in that octave,
+\[
+               \tau_*(p^2)=2\chi^{-1}\log p+O_{\Pr}(\sqrt{\log p}).       \tag{1}
+\]
+The odd-integer sample may also be used. This is tightness on the diffusive scale and does not identify a Gaussian law for squares. We use equal-*date* fusion in the [progression comparison](THREE_ARM_PROGRESSION_TRANSFER.md) and [mixed rectangle](DIFFUSIVE_TOWERS_AND_ALL_INTERCEPTS.md), the [subgaussian maximal grade estimate](../explorer_b/PRIME_SQUARE_FIXED_TARGETS.md), and [square fixed-cut control](../explorer_b/SQUARE_GRADE_AND_MINIMUM.md). The ordinary time-to-minimum tightness and ordinary tight minimum used below are earlier external results. [David Leen, *Brownian motion in Collatz orbits*, version 2, Corollary on the minimum and main theorem](https://doi.org/10.5281/zenodo.23269488)
+
+## A clock comparison on a full rectangle
+
+For $v$ uniform in $[Y,2Y)$, write $L=\log Y$ and fix the family $\mathcal X_A(v)=\{3^e v+c:0\le e\le A\sqrt L,\ 0\le c\le\exp(A\sqrt L)\}$ for fixed $A>0$. The following statement concerns all its arms at once:
+\[
+ \max_{x\in\mathcal X_A(v)} |\tau_*(x)-L/\chi|=O_{\Pr,A}(\sqrt L),
+ \qquad \max_{x\in\mathcal X_A(v)}m(x)=O_{\Pr,A}(1).                    \tag{2}
+\]
+The second clause is the earlier rectangular rare-mark theorem. We provide the timing argument because applying a one-step invariant-label estimate directly to an absolute deadline would lose elapsed time.
+
+Fix a tolerance $\epsilon>0$. Write $\tau_B(x)=\inf\{j:T^j(x)\le B\}$ with value infinity allowed. For two fixed integer deadlines $D_-<D_+$, define the bad event $\tau_B(x)\notin[D_-,D_+]$. On any path staying above $B$ through $l$ dates its indicator equals the same test at the new state with **both deadlines reduced by $l$**. If two paths share a state at the same date before either reaches $B$, their entire $\tau_B$ values coincide, including the case both are infinite. For ordinary octaves the probability of $\tau_B(z)$ outside $\chi^{-1}\log z\pm H\sqrt{\log z}$ becomes arbitrarily small for sufficiently large fixed $B,H$. Given any $u>0$, choose a fixed $B$ making the large-octave upper probability of $m(z)>B$ less than $u$. If $m(z)\le B$, then $0\le\tau_*(z)-\tau_B(z)\le G_B$, where $G_B=\max_{1\le a\le B}\tau_*(a)<\infty$. Choosing $H$ sufficiently large makes the ordinary clock tail less than $u$ by the cited ordinary theorem. Ordinary limits on a full octave follow from those on initial intervals by subtraction or bounded domination. These choices do not assume convergence of the orbit of any of the finitely many $a$.
+
+Use $m_0=\lceil C_A\sqrt L\rceil$ for the packing burn and $s=\lfloor\eta\log_2Y\rfloor$ for its scalar survivor cutoff, as in the rectangular proof. Here $\eta>0$ is a small fixed constant to be chosen first. At date $m_0$ the expected sum of adjacent scalar capacities over its sorted retained labels is $O_A(\sqrt L)$. The first retained label is charged separately. For any adjacent pair, disagreement of the bad-clock indicators forces nonfusion for the next $s$ dates, since all original heights remain $>B$ there. The conditional total weight of the surviving $s$-prefixes is at most a constant times that pair's capacity divided by $\sqrt s$.
+
+Use the subgaussian cloud estimate on the original rectangle through $J=\lfloor(\log_2Y)/4\rfloor$ dates. Its complete family is covered by the lemma with a fixed enlarged constant depending on $A$ (or split the initial grade range into finitely many groups and rebase at their lowest grades, thereby preserving Haar on each group and keeping its offset logs $O_A(\sqrt J)$). Explicitly the same proof works for grade width $C_A\sqrt J$: its postburn expected capacity is $O_A(\sqrt J)$ by the cited mixed-family packing; the dyadic survivor-count proof is unchanged. Transfer this one finite test to the ordinary octave by its $O(2^J/Y)$ residue discrepancy. Fix $G$, depending on $A,\epsilon$, so except for probability $\epsilon$ all original grade increments obey $|Q_j(x)-j/2|\le G\sqrt L$ for $j\le J$, every arm. Take $\eta$ small enough that $m_0+s\le J$ eventually. In the following prefix sums one need only keep prefixes for which the endpoint grade obeys this bound at the actual date $l$ used, namely $l=m_0$ for the first label or $l=m_0+s$ for the charged upper label. No conditioning on a future event is needed for the remaining probability bound.
+
+For any one retained endpoint $y=T^l(x)$, the corresponding physical octave has, uniformly throughout its remaining cofactor interval,
+\[
+                \log y=L-\chi l+O_{A,G}(\sqrt L).                      \tag{3}
+\]
+Indeed $\log x=L+O_A(\sqrt L)$, the grade deviation has just been bounded, and every path up to $J$ stays above $Y2^{-J}$. The logarithmic additive toll in the multiplicative identity is thus $O(J2^J/Y)=o(1)$. The fresh $y$ runs over the same odd progression as in the rectangular proof, of modulus at most $(Y/2^{m_0+s})^{C\eta}$. Its cofactor endpoint shift, after reducing its residue, is $\exp(O_A(\sqrt L))$ and negligible relative to the cofactor octave. The physical octave on that progression has log height as in (3), including after this endpoint adjustment.
+
+Take $D_\pm=\lfloor L/\chi\pm K\sqrt L\rfloor$. On the selected prefix we compare $\tau_B(y)$ to $[D_--l,D_+-l]$. Apply the actual three-arm construction for this progression, using modulus exponent $C\eta$. Each of its two unrestricted comparison octaves has log height $\log y+O_{\eta}(\sqrt L)$ uniformly: the outer starts are at the center-arm scale times $3^{\pm k}$ up to bounded factors, with $k=O_{\eta}(\sqrt{\log U})$ on the new cofactor scale $U$. The three starts there and every path through the comparison deadline stay above $B$. Successful certified fusion therefore equates the actual $\tau_B$ dates from these current starts. The inner comparison clock is not subtracted from only one arm. The previous-time correction $l$ has already been subtracted from both endpoints of the test.
+
+By (3), choosing $K$ sufficiently large in terms of $A,G,\eta,H$ ensures that the complete ordinary window $\chi^{-1}\log z\pm H\sqrt{\log z}$ of either smooth comparator lies inside $[D_--l,D_+-l]$. Applying the ordinary tail bound on both arms and the proved three-party failure bound gives a uniform upper bound for the bad probability on this prefix:
+\[
+            4u+C(\eta\log(1/\eta))^{3/2}+o(1).                         \tag{4}
+\]
+The $o(1)$ is after all fixed choices, uniform over the prefixes. The same argument applies to the first label at $m_0$, with even smaller modulus. As in the rectangular proof, (4) multiplies each charged pair's nonfusion-prefix mass. Summing its capacities in expectation gives a total error, in addition to the initial grade exception, at most
+\[
+       (1+C_A/\sqrt\eta)\big[4u+C(\eta\log(1/\eta))^{3/2}\big]+o(1).
+\]
+Choose $\eta$ small enough that the cubic Brownian error contributes less than $\epsilon$, then choose $u$ small, $B,H$ from the ordinary law and finally $K$. This yields, with probability at least $1-O(\epsilon)$, finite $\tau_B$ for every arm and simultaneous clock containment in the displayed window. The finite correction $G_B$ now gives (2). No convergence rate in $Y$ for any imported path limit was needed.
+
+## Returning to the square
+
+Use any fixed $0<\beta<1$ and the terminal cut $t=\lfloor(2-\beta)\log N/\chi\rfloor$ of the fixed-cut square theorem. For every tolerance, its true grade stays throughout within $O(\sqrt{\log N})$ of half elapsed time outside that tolerance, and its carried physical intercept at the terminal cut is bounded by a fixed power of $\log N$ there. Consequently all earlier true states are at least $\exp(\beta\log N-O(\sqrt{\log N}))$. As in the fixed-target paper, its terminal state belongs to one complete rectangle based at $v=\lfloor\alpha_* p^2\rfloor$, where $Y=\alpha_*N^2$, $\log Y=\beta\log N+O(\sqrt{\log N})$. The law of $v$ is bounded by a fixed multiple of the ordinary law on two comparable octaves, for both integers and primes via the previously checked fibre bounds. For the all-integer statement one may apply the odd-source result to $p=2^j u$, removing large $j$ at arbitrarily small cost; the extra $2j$ initial halvings do not affect (1).
+
+By (2), except for an arbitrarily small further fraction the continuation from the selected terminal arm attains a bounded minimum and takes $\chi^{-1}\log Y+O(\sqrt{\log Y})$ dates to its first attainment. Physical pre-cut states exceed this bounded minimum for all large $N$, so the first global minimum date from $p^2$ is exactly $t$ plus the continuation date on this event. Substitution of $t$ and $\log Y$ proves (1), since $\log p=\log N+O(1)$. The constants in probability may depend on the chosen tolerance. This deduction controls the first date at the all-time minimum even for escaping or cyclic trajectories, as their minimum and its first date are defined without a convergence hypothesis.
