@@ -6,6 +6,14 @@ principal new theorem upgrades real boundary information from finite
 ambiguity to almost-sure decoding. Turning it into a mechanism forcing
 ordinary closure remains open.
 
+**Checkpoint 6 provenance update.** PR214 already proved the stronger
+fixed-root stable functional Brownian theorem used by the decoding
+argument. The earlier `native-pressure-20261118/BOUNDARY-CODING.md`
+already supplied growing prefix lists and equal-boundary clock separation.
+The present full-ray atomic posterior and almost-sure uniqueness are
+scoped against those predecessors in their updated notes. Sharp affine
+family compression is credited to PR222. See the [priority audit](PRIORITY_AUDIT.md).
+
 ## Provenance and evidence
 
 | Local explorer source | New contribution | Coordinator check |

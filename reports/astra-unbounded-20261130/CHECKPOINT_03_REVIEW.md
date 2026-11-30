@@ -1,11 +1,15 @@
 # Third coordinator reconstruction: a matching upper bound and actual stopping dates
 
-The strongest new result is the matching upper bound for simultaneous
-counted fusion of a growing interval of binary starts. It improves an
-existing fourth-power logarithmic upper bound to the known first-power
-lower order. The subsequent theorems use the improvement at adaptive
-comparisons and actual ordinary first landings. None supplies the final
-ordinary terminal comparison needed to prove Collatz.
+**Priority correction, checkpoint 6.** The sharp whole-block upper bound,
+its residual-lattice proof, and the signed/sparse family extension below
+were already proved in PR222 at `df768cc753e902553a54333e65e9188cb275a91a`,
+in `dynamics/GROWING_BLOCKS.md` and `dynamics/MIXED_AFFINE_FAMILIES.md`.
+The original opening incorrectly described that bound as new. This
+checkpoint reconstructed it and applied it to the stated adaptive and
+physical-cut questions. The finite replays below remain valid as checks;
+they do not establish novelty. See the [priority audit](PRIORITY_AUDIT.md).
+None of these arguments supplies the final ordinary terminal comparison
+needed to prove Collatz.
 
 ## Reviewed sources
 
@@ -47,9 +51,9 @@ adjacent arms: the grade differences telescope, and each residual is
 charged at most twice. The result is
 `P(tau_D>N) << min(1,log(D)/sqrt(N+1))`.
 The matching lower order is the existing all-even/all-odd word selection
-and the simple-walk hitting bound. The preceding published upper bound
-had `(log D)^4`, so the new statement fills a quantitative upper/lower
-gap; it does not claim a new scalar pair estimate.
+and the simple-walk hitting bound. PR222 had already improved the older
+`(log D)^4` upper bound to this order by the same proof. This replay adds
+no new whole-block or scalar pair estimate.
 
 All successful events are actual low-bit cylinders with equal affine
 slopes and offsets. Thus their physical identities persist on every

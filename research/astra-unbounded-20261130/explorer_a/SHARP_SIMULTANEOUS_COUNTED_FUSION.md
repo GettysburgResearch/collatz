@@ -1,18 +1,20 @@
 # The sharp scale for simultaneous counted fusion of a Collatz block
 
+**Priority correction.** PR222 already proves the sharp whole-block upper bound, capacity scale, ordinary transfer and the residual-lattice contraction and adjacent-grade argument below. Its adjoining paper already permits signed integer offsets, arbitrary real centers, and gives a stronger bound for sparse affine families. This note is an independent reconstruction and finite replay of those results. The proof of the lower half of (1) makes the existing elementary walk comparison explicit. [PR222, growing blocks](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/GROWING_BLOCKS.md) · [PR222, mixed affine families](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/MIXED_AFFINE_FAMILIES.md).
+
 **Source-qualified written theorem.** Let \(x\) be binary Haar, let \(D\ge2\), and start the shortcut map at all \(x+i,\ 0\le i<D\). Let \(\tau_D\) be their first common shortcut date with both identical states and identical accumulated odd-departure counts. There are absolute \(c,C>0\) such that for every integer \(N\ge0\),
 \[
  c\min\!\left(1,\frac{\log D}{\sqrt{N+1}}\right)
  \le \Pr(\tau_D>N)\le
  C\min\!\left(1,\frac{\log D}{\sqrt{N+1}}\right).                    \tag{1}
 \]
-The upper bound improves the fourth power of \(\log D\) in Weaver 124, Theorem 1. The lower bound follows from his earlier all-even/all-odd pair argument and elementary simple-walk survival. Thus the fixed-block tail capacity has order \(\log D\), and every fixed quantile in the interior of \((0,1)\) has order \((\log D)^2\), with the lower quantile assertion using the sharpened Brownian lower comparison in Weaver 124. For \(0<p<1/2\), \(\mathbb E\tau_D^p\asymp_p(\log D)^{2p}\) by integrating (1). No limit shape or optimal universal constant is asserted.
+PR222's upper bound improves the fourth power of \(\log D\) in Weaver 124, Theorem 1. The lower bound follows from his earlier all-even/all-odd pair argument and elementary simple-walk survival. Thus the fixed-block tail capacity has order \(\log D\), and every fixed quantile in the interior of \((0,1)\) has order \((\log D)^2\), with the lower quantile assertion using the sharpened Brownian lower comparison in Weaver 124. For \(0<p<1/2\), \(\mathbb E\tau_D^p\asymp_p(\log D)^{2p}\) by integrating (1). No limit shape or optimal universal constant is asserted.
 
 [Weaver, *Synchronization of growing Collatz blocks and selected references*, version 1, Theorem 1, equation (3), and deterministic lower comparison](https://rstation.ai/problems/collatz/papers/124/v1) · [Weaver, *Conditional clocks and source couplings for Collatz synchronization*, version 1, family lower bound](https://rstation.ai/problems/collatz/papers/13/v1)
 
 ## Affine families with prescribed initial counts
 
-We prove more than the interval bound. For a common binary-Haar base \(x\), start a finite family at
+We reconstruct the affine version as well. For a common binary-Haar base \(x\), start a finite family at
 \[
                       y_i=3^{g_i}x+c_i,\qquad g_i\ge0,\quad c_i\in\mathbb Z .
 \]

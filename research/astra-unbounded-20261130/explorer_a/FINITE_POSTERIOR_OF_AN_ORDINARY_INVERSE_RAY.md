@@ -1,5 +1,7 @@
 # Finite information loss for an entire ordinary inverse ray given its real correction
 
+**Predecessor.** Earlier work lists $O(\sqrt q (\log q)^4)$ prefixes at depth $q$ from the known real boundary and proves a pointwise half-logarithmic conditional information bound. Its list may grow with depth. The result below gives depth-uniform posterior lists and a purely atomic infinite-path posterior. The sharp compression used here is the [PR222 family estimate](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/MIXED_AFFINE_FAMILIES.md). [Earlier explicit list and half-logarithmic bound](https://github.com/GettysburgResearch/collatz/blob/f3cf1afc06cc804ba3d3becee0d55902391cfd5e/research/native-pressure-20261118/BOUNDARY-CODING.md).
+
 **Source-qualified written theorem.** Fix a nonperiodic positive odd integer \(a\) coprime to three. Sample its natural ordinary inverse ray \(\mathcal W=(e_1,e_2,\ldots)\), whose cylinder at the odd ancestor \(v\) has probability \(d(v)/d(a)\), where \(d\) is natural precursor density. Put \(S_j=e_1+\cdots+e_j,\ A_j=3^j2^{-S_j}\), and let
 \[
  R_\infty=\sum_{j\ge1}A_j/3,\qquad L=a-R_\infty .

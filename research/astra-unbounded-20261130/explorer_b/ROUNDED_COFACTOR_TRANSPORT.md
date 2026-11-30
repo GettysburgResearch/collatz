@@ -67,14 +67,14 @@ Hence at \(K\) the expected sum of residual moments is \(O(K+1)\).
 The expected initial grade span is
 \(O(\sqrt{K\log(K+2)})\) by the marginal binomial union tail.
 
-Apply the integer-spacing contraction for sparse affine families on the
+Apply PR222’s integer-spacing contraction for sparse affine families on the
 fresh digits at \(K\). The shared formal center here may be rational;
 differences of residuals for equal grade, and canonical offset
 differences at unequal grades, are integers by ordinary evaluation.
 Burn \(s=\lceil C\log(K+2)\rceil\) steps to erase the initial sum.
 The expected surviving count, residual moment and grade span are then
 \(O(1+\sqrt{K\log(K+2)}+\log(K+2))\). Compare adjacent grades with
-the scalar counted-fusion bound and sum their grade gaps as in the
+the scalar counted-fusion bound and sum their grade gaps as in [PR222’s general theorem](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/MIXED_AFFINE_FAMILIES.md) and the
 [sparse affine proof](SPARSE_AFFINE_PRODUCT_SCHEDULES.md). This proves
 (2), including the trivial regime \(N-K<2s\).
 

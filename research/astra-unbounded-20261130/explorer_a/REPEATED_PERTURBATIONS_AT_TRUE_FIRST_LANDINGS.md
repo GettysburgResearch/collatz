@@ -1,5 +1,7 @@
 # Adversarial perturbations at a tower of genuine ordinary first landings
 
+**Prior inputs.** PR222 proves the underlying sharp family estimate, including signed intercepts and arbitrary grade ranges. It also transports additive blocks of radius $\exp((\log B)^\beta)$ to all late true last exits on a fixed ordinary inverse ray. The present formulation uses all signed-grade rational arms at successive cuts, permits adaptive repeated interventions, and tracks their exact grade changes before the next physical cut. [Mixed families](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/MIXED_AFFINE_FAMILIES.md) · [Prior ordinary last-exit theorem, last section](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/ORDINARY_STATIONARY_RAYS.md).
+
 **Source-qualified written theorem.** Choose \(0<\beta<1/2\), \(\alpha=1.001\), and a sufficiently large bottom scale \(Y\). For a uniform ordinary positive integer \(n\in(X,2X]\), take all cuts \(B=Y^{\alpha^j}\), \(j=0,1,\ldots\), satisfying \(B\le X^{.97}\). At each cut let \(x_B\) be the first actual **odd** orbit state at most \(B\), after removing any initial halvings. With probability at least
 \[
                    1-O_\beta((\log Y)^{\beta-1/2})                    \tag{1}

@@ -1,5 +1,7 @@
 # The real boundary determines the ordinary inverse ray almost surely
 
+**Predecessors.** The conditional prefix list and zero-density bounded-clock separation at equal real boundary were proved in [earlier fixed-root boundary coding](https://github.com/GettysburgResearch/collatz/blob/f3cf1afc06cc804ba3d3becee0d55902391cfd5e/research/native-pressure-20261118/BOUNDARY-CODING.md); that paper leaves open uniqueness of the integer-root coding. We use the stronger [PR214 fixed-root stable Brownian limit](https://github.com/GettysburgResearch/collatz/blob/d25c95ab7c4d074e7a192191ad70a4f0b2465060/research/astra-critical-rigidity-20261128/ordinary/INVERSE_RAY_BROWNIAN_MOTION.md), or the alternative scalar proof cited below, and the [PR222 affine family estimate](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/MIXED_AFFINE_FAMILIES.md). The assertion here is almost-sure uniqueness and literal two-root compatibility at each specified resonant scaling.
+
 Let \(Q_a\) be the natural precursor law on infinite positive odd inverse rays at a fixed nonperiodic odd unit \(a\). If the outward exponents are \(e_i\), put \(S_j=\sum_{i\le j}e_i\) and
 \[
              L_a=a-\sum_{j\ge1}3^{j-1}2^{-S_j}>0.

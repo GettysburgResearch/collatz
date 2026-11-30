@@ -1,5 +1,7 @@
 # A linear range of parity grades at an ordinary first landing
 
+**Prior inputs.** The simultaneous signed and centered family contraction and sparse-degree estimate are established in [PR222, mixed families](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/MIXED_AFFINE_FAMILIES.md). The finite-family diffusive first-resonance and ensuing physical fusion are treated in [coalescing grade paths](https://github.com/GettysburgResearch/collatz/blob/36c64bdf5d3e7f13a0bd949a01c3a9d6371681ed/research/astra-global-20261128/cycles/COALESCING_GRADE_PATHS.md). The estimate below concerns all tie-capable grades in the full linear band at an actual first landing.
+
 At the first odd state \(x=x_B\le B\) of an ordinary trajectory, give the positive integral replacements
 \[
        z=(3^{g_+}x+d)/3^{g_-},\qquad g_+=\max(g,0),\quad g_-=\max(-g,0)

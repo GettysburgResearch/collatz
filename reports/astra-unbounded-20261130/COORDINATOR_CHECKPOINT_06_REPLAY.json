@@ -1,0 +1,229 @@
+{
+  "base_checkpoint": "32aa2094a5ff65eec4751f92884c7544e3e1af63",
+  "cumulative_standard_axiom_roots": 42,
+  "external_not_replayed": [
+    "Leen analytic estimates and every-target laws",
+    "Nikzad-Frinkle-Bagherzadeh numerical record inputs",
+    "Barina published floor",
+    "ShortGRH external formalization",
+    "complete imported Mellin and sieve arguments"
+  ],
+  "finite": {
+    "a_rational": {
+      "identical_stdout": true,
+      "runs": [
+        {
+          "exit_code": 0,
+          "mode": "normal",
+          "seconds": 1.7407667120023689,
+          "stderr": "",
+          "stdout": "{\n  \"odd_fibres\": 23,\n  \"parity_and_affine_transitions\": 74060\n}\n",
+          "stdout_sha256": "fb9ccbc57caaa7ee4e28c8e14757192891f09b51273d51c7417598d4e8b4f0c0"
+        },
+        {
+          "exit_code": 0,
+          "mode": "optimized",
+          "seconds": 1.8284454310014553,
+          "stderr": "",
+          "stdout": "{\n  \"odd_fibres\": 23,\n  \"parity_and_affine_transitions\": 74060\n}\n",
+          "stdout_sha256": "fb9ccbc57caaa7ee4e28c8e14757192891f09b51273d51c7417598d4e8b4f0c0"
+        }
+      ],
+      "source": "research/astra-unbounded-20261130/explorer_a/check_rational_multiplier_rigidity.py",
+      "source_sha256": "e8421043a2e41a5c0132497de36436acda75e00f70a02ea1e0c62f24b763c032"
+    },
+    "a_stationary": {
+      "identical_stdout": true,
+      "runs": [
+        {
+          "exit_code": 0,
+          "mode": "normal",
+          "seconds": 0.7301107950006553,
+          "stderr": "",
+          "stdout": "{\n  \"affine_prefix_tables\": 3150,\n  \"matching_pairs_at_first_precision\": 1300,\n  \"missing_intersections\": 2608,\n  \"nontrivial_partial_intersections\": 536,\n  \"prefix_maps_and_binary_residues\": 1023\n}\n",
+          "stdout_sha256": "ca52809f21878b6399bff919aa234645f30d36967b7dee49005b52ce0187bbd3"
+        },
+        {
+          "exit_code": 0,
+          "mode": "optimized",
+          "seconds": 0.8558031100001244,
+          "stderr": "",
+          "stdout": "{\n  \"affine_prefix_tables\": 3150,\n  \"matching_pairs_at_first_precision\": 1300,\n  \"missing_intersections\": 2608,\n  \"nontrivial_partial_intersections\": 536,\n  \"prefix_maps_and_binary_residues\": 1023\n}\n",
+          "stdout_sha256": "ca52809f21878b6399bff919aa234645f30d36967b7dee49005b52ce0187bbd3"
+        }
+      ],
+      "source": "research/astra-unbounded-20261130/explorer_a/check_stationary_affine_cells.py",
+      "source_sha256": "bd5940dd173b3b457ab8760d2db1efa4c85afa380f8ba8834d2c34c6ac6d9b51"
+    },
+    "b_divisors": {
+      "identical_stdout": true,
+      "runs": [
+        {
+          "exit_code": 0,
+          "mode": "normal",
+          "seconds": 0.2935025449987734,
+          "stderr": "",
+          "stdout": "ordinary inputs 60000\ndisjoint ordered incidences 428\nraw landings 6793\nshared ordered incidences 10459\nfirst, mixed and squared weighted totals 706 1212 26308\nunweighted second total 10887\n",
+          "stdout_sha256": "222724377ca9df2435c5256b0d03bb118718cd1135caa1cb8109ca6b30437159"
+        },
+        {
+          "exit_code": 0,
+          "mode": "optimized",
+          "seconds": 0.1739805659999547,
+          "stderr": "",
+          "stdout": "ordinary inputs 60000\ndisjoint ordered incidences 428\nraw landings 6793\nshared ordered incidences 10459\nfirst, mixed and squared weighted totals 706 1212 26308\nunweighted second total 10887\n",
+          "stdout_sha256": "222724377ca9df2435c5256b0d03bb118718cd1135caa1cb8109ca6b30437159"
+        }
+      ],
+      "source": "research/astra-unbounded-20261130/explorer_b/check_divisor_cofactors.py",
+      "source_sha256": "e4049d67970dafa0c66bf32a0f1377c3af6799eb436145eb8d0a66bb8154364a"
+    },
+    "b_scheduled": {
+      "identical_stdout": true,
+      "runs": [
+        {
+          "exit_code": 0,
+          "mode": "normal",
+          "seconds": 0.5336179490004724,
+          "stderr": "",
+          "stdout": "dated first-edge identities: 8192\ncounted pairs merged before first minima: 1524\nlargest checked first-merger raw date: 94\n",
+          "stdout_sha256": "136deec86c8671c7be5c52c36da3f3ca5ffb6017ed76e0ad889dab05bec6c2db"
+        },
+        {
+          "exit_code": 0,
+          "mode": "optimized",
+          "seconds": 0.44043991199941956,
+          "stderr": "",
+          "stdout": "dated first-edge identities: 8192\ncounted pairs merged before first minima: 1524\nlargest checked first-merger raw date: 94\n",
+          "stdout_sha256": "136deec86c8671c7be5c52c36da3f3ca5ffb6017ed76e0ad889dab05bec6c2db"
+        }
+      ],
+      "source": "research/astra-unbounded-20261130/explorer_b/check_scheduled_paths.py",
+      "source_sha256": "e6e3fa02b5c20649c9a14c13c9afc7051b66670cec05891b3a5b69b01d6c4a6c"
+    }
+  },
+  "lean": {
+    "DivisorCofactor": {
+      "roots": [
+        "sharedCofactors",
+        "terminalGain",
+        "firstHalvingWindow",
+        "alignedMinimum"
+      ],
+      "runs": [
+        {
+          "exit_code": 0,
+          "label": "compile",
+          "seconds": 3.4274506469992048,
+          "stderr": "",
+          "stdout": "'DivisorCofactor.sharedCofactors' depends on axioms: [propext]\n'DivisorCofactor.terminalGain' depends on axioms: [propext]\n'DivisorCofactor.firstHalvingWindow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DivisorCofactor.alignedMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+        },
+        {
+          "exit_code": 0,
+          "label": "independent_import",
+          "seconds": 0.27986277300078655,
+          "stderr": "",
+          "stdout": "'DivisorCofactor.sharedCofactors' depends on axioms: [propext]\n'DivisorCofactor.terminalGain' depends on axioms: [propext]\n'DivisorCofactor.firstHalvingWindow' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DivisorCofactor.alignedMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+        }
+      ],
+      "source": "research/astra-unbounded-20261130/explorer_b/DivisorCofactor.lean",
+      "source_sha256": "7281355d3e704775c79e6e6ecc9daa975c5ff98e855d44832108242568d62f73"
+    },
+    "ScheduledPath": {
+      "roots": [
+        "subtractFrozen",
+        "equalGrade",
+        "centeredAppend"
+      ],
+      "runs": [
+        {
+          "exit_code": 0,
+          "label": "compile",
+          "seconds": 2.9995795140021073,
+          "stderr": "",
+          "stdout": "'ScheduledPath.subtractFrozen' depends on axioms: [propext, Quot.sound]\n'ScheduledPath.equalGrade' depends on axioms: [propext, Quot.sound]\n'ScheduledPath.centeredAppend' depends on axioms: [propext]\n"
+        },
+        {
+          "exit_code": 0,
+          "label": "independent_import",
+          "seconds": 0.2718044020002708,
+          "stderr": "",
+          "stdout": "'ScheduledPath.subtractFrozen' depends on axioms: [propext, Quot.sound]\n'ScheduledPath.equalGrade' depends on axioms: [propext, Quot.sound]\n'ScheduledPath.centeredAppend' depends on axioms: [propext]\n"
+        }
+      ],
+      "source": "research/astra-unbounded-20261130/explorer_b/ScheduledPath.lean",
+      "source_sha256": "bc8aeecd332d9cba7cac502c54f99805d7b74b97240955398c167538bd09b43f"
+    }
+  },
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mod_nine_potential": {
+    "rows": [
+      {
+        "bit": 0,
+        "slacks": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "bit": 1,
+        "slacks": [
+          3,
+          6,
+          0,
+          12,
+          6,
+          0,
+          3,
+          6,
+          0
+        ]
+      }
+    ],
+    "transitions": 18
+  },
+  "new_standard_axiom_roots": 7,
+  "science_head": "affbf097f5d18e574185ff5955b28d470806c4ba",
+  "separate_prior_native_cover_roots": 1,
+  "source_sha256": {
+    "reports/astra-unbounded-20261130/explorer_a/rational-multiplier-rigidity.json": "fb9ccbc57caaa7ee4e28c8e14757192891f09b51273d51c7417598d4e8b4f0c0",
+    "reports/astra-unbounded-20261130/explorer_a/stationary-affine-cells.json": "ca52809f21878b6399bff919aa234645f30d36967b7dee49005b52ce0187bbd3",
+    "reports/astra-unbounded-20261130/explorer_b/DIVISOR_COFACTOR_REPLAY.md": "1b00a236ced6f9d43b48897f0e3f63127999ea77860392c1af78ebfd708a1212",
+    "reports/astra-unbounded-20261130/explorer_b/SCHEDULED_PATH_REPLAY.md": "f52cb89cd9b2eccfbfe777ee789e1c4c06188a61ab877d711bfde66d8335cc35",
+    "research/astra-unbounded-20261130/explorer_a/ESCAPING_FORWARD_RECORD_PHASES.md": "abf75ea8debb9e3dc680ed6df549e699145cc9e73e45256672b20e4204fbb315",
+    "research/astra-unbounded-20261130/explorer_a/FINITE_POSTERIOR_OF_AN_ORDINARY_INVERSE_RAY.md": "5a988e1ffbc7ecb8d5b44bfd8efb90a935b6f3ba058d39c4de9f10889bf8cb87",
+    "research/astra-unbounded-20261130/explorer_a/LOCALIZED_LINEAR_GRADE_TIES.md": "af7de6a1cd978933ae975c7d1bdbfb3f00a62074145480df8663309a621988ba",
+    "research/astra-unbounded-20261130/explorer_a/RATIONAL_MULTIPLIER_RIGIDITY.md": "b0c98c5ce338f3fa0bc22de4356ed3a3d3f0dce5c8786782ddb57edde18e9fe2",
+    "research/astra-unbounded-20261130/explorer_a/REAL_BOUNDARY_DETERMINES_THE_RAY.md": "70ff24948440ba43b0a921fed63b4e0334e66e026d90db554b1cc10e9795ba9e",
+    "research/astra-unbounded-20261130/explorer_a/REPEATED_PERTURBATIONS_AT_TRUE_FIRST_LANDINGS.md": "e801aed2097c4bde8ffd1d6fb8e5bef916460751752c89d5ea1eedf1648b3656",
+    "research/astra-unbounded-20261130/explorer_a/SHARP_SIMULTANEOUS_COUNTED_FUSION.md": "7360d6eea18172a208425634eccebd6b6200e07aadd1a3c6cef5674d506b3708",
+    "research/astra-unbounded-20261130/explorer_a/STABLE_CLOCK_ON_AN_ORDINARY_INVERSE_RAY.md": "4b13a511d9e24cef0678b9d304d2a3a62d6b57f503a76d5202d3c8d7c63b810b",
+    "research/astra-unbounded-20261130/explorer_a/STATIONARY_SOLENOID_DECODER.md": "b579ce63abdf2700e49f5619e637efe63c95fac6bd09f8935ff1f113413a36f2",
+    "research/astra-unbounded-20261130/explorer_a/check_rational_multiplier_rigidity.py": "e8421043a2e41a5c0132497de36436acda75e00f70a02ea1e0c62f24b763c032",
+    "research/astra-unbounded-20261130/explorer_a/check_stationary_affine_cells.py": "bd5940dd173b3b457ab8760d2db1efa4c85afa380f8ba8834d2c34c6ac6d9b51",
+    "research/astra-unbounded-20261130/explorer_b/BALANCED_FACTORS_AT_THE_TRUE_PRODUCT_CUT.md": "9fec98364de827388ca1e6c9d0c02cbb4e22c98de6183e85f46b1f8582cfc69f",
+    "research/astra-unbounded-20261130/explorer_b/DivisorCofactor.lean": "7281355d3e704775c79e6e6ecc9daa975c5ff98e855d44832108242568d62f73",
+    "research/astra-unbounded-20261130/explorer_b/FACTORIZATIONS_OF_ONE_ORDINARY_INTEGER.md": "ad4ee7ffe59251189bcbe5930bb206a41c530ca5e0e433adbaa5a4ddb48fdb64",
+    "research/astra-unbounded-20261130/explorer_b/MANY_SMOOTH_DIVISOR_SWITCHES.md": "0d13c05ece6f911026c502532077e75fb3af77b9654474cb8bcd1ab550d80897",
+    "research/astra-unbounded-20261130/explorer_b/ROUNDED_COFACTOR_TRANSPORT.md": "1cc0c25b137948ce0b6c34cff479ea918bf9c93c6874e8c6e3bd5d8fab81ab5e",
+    "research/astra-unbounded-20261130/explorer_b/SPARSE_AFFINE_PRODUCT_SCHEDULES.md": "66b455c9ee18779830548c864f293f12602b9c72369b1f5b4ba9b38c9653a22d",
+    "research/astra-unbounded-20261130/explorer_b/ScheduledPath.lean": "bc8aeecd332d9cba7cac502c54f99805d7b74b97240955398c167538bd09b43f",
+    "research/astra-unbounded-20261130/explorer_b/TIME_WEIGHTED_NATIVE_MELLIN_TRANSFER.md": "0e534bb9b8b27f706303a98b23d845baf544cb78f9f8dfb85f5a9b30da3dd18e",
+    "research/astra-unbounded-20261130/explorer_b/WHOLE_PRODUCT_GRADE_PATHS_ON_ONE_INTEGER.md": "766a4154cc5750c061209ada380acdd9d089dec7adad4952ebfa49249d14f0bf",
+    "research/astra-unbounded-20261130/explorer_b/check_divisor_cofactors.py": "e4049d67970dafa0c66bf32a0f1377c3af6799eb436145eb8d0a66bb8154364a",
+    "research/astra-unbounded-20261130/explorer_b/check_scheduled_paths.py": "e6e3fa02b5c20649c9a14c13c9afc7051b66670cec05891b3a5b69b01d6c4a6c",
+    "research/astra-unbounded-20261130/explorer_c/ALGEBRAIC_IRRATIONAL_SOURCES_HAVE_SUPERLINEAR_PARITY_COMPLEXITY.md": "7bb0d2492bc54445983529f81ba8eb5ae23639e6102141d8fb14be0b62324eab",
+    "research/astra-unbounded-20261130/explorer_c/LOW_LOCAL_COMPLEXITY_FORCES_AN_ACTUAL_ORDINARY_REPEAT.md": "ee4a6807011ba2400c375fdc96a15b86bc9f7008c1ff155b91d6328a74ee246f",
+    "research/astra-unbounded-20261130/explorer_c/ORDINARY_TANGENT_AT_A_ZERO_CONTROL.md": "c1c3a5ddf8a72693042335e53f99a7b912f11a91b83e2419ffb0ab0db77f9387",
+    "research/astra-unbounded-20261130/explorer_c/TRIPLING_FAILURES_ON_EACH_NONDYADIC_CUT.md": "b08ff91262d7da06859d234e5934d2f2c2712548343f5ae984d92f8ea4e2c136"
+  },
+  "status": "finite checks only; infinite source-qualified arguments remain written",
+  "utc": "2026-11-30T02:26:14.205703+00:00"
+}

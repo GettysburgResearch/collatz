@@ -1,0 +1,7 @@
+{
+  "affine_prefix_tables": 3150,
+  "matching_pairs_at_first_precision": 1300,
+  "missing_intersections": 2608,
+  "nontrivial_partial_intersections": 536,
+  "prefix_maps_and_binary_residues": 1023
+}

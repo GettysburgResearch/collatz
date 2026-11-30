@@ -47,11 +47,15 @@ the single-class Brun–Titchmarsh estimate gives domination by
 odd-residue restriction. For (2) high probability follows, for example,
 when \((K+\log(2p))\log(K+2)=o(\log X)\). No RH is used.
 
-The new simultaneous estimate builds directly on explorer A's
-[integer spacing and residual-moment argument](../explorer_a/SHARP_SIMULTANEOUS_COUNTED_FUSION.md),
-which proves the sharp growing-interval upper power. The sparse extension
-retains the sample count separately from the range of the offsets and
-allows unequal initial grades. PR224 already compared a product to the
+PR222 already proves the sparse affine family estimate with unequal grades,
+arbitrary real centers and signed offsets, as well as the sharp dense-interval
+bound. Its estimate (1) gives (3) below directly, since multiplication by a
+fixed odd number preserves Haar measure. We include the drift argument to
+track the initial residuals of the physical multiplication schedules. Explorer
+A independently reconstructed the block compression in this pass.
+[PR222, mixed affine families](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/MIXED_AFFINE_FAMILIES.md) · [PR222, growing blocks](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/GROWING_BLOCKS.md) · [This pass's interval reconstruction](../explorer_a/SHARP_SIMULTANEOUS_COUNTED_FUSION.md)
+
+PR224 already compared a product to the
 cofactor row at specified clocks. The new quantifier permits every
 insertion schedule in one coupled family. [Earlier native product clock strips](https://github.com/GettysburgResearch/collatz/blob/897d387afab16df2479220f5c77ec4cd2d6c1cd8/research/astra-open-horizon-20261129/explorer_c/NATIVE_PRODUCT_CLOCK_STRIPS.md) · [Weaver 124, scalar inequality (3)](https://rstation.ai/problems/collatz/papers/124/v1)
 

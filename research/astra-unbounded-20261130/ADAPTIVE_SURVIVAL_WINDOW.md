@@ -1,8 +1,10 @@
 # The logarithmic window for selected ordinary-source couplings
 
 **Source-qualified written consequence and matching early-coupling obstruction.**
-The sharp simultaneous-family bound in
-[Explorer A's theorem](explorer_a/SHARP_SIMULTANEOUS_COUNTED_FUSION.md)
+The sharp simultaneous-family bound proved in
+[PR222, growing blocks](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/GROWING_BLOCKS.md),
+and independently reconstructed in
+[Explorer A's note](explorer_a/SHARP_SIMULTANEOUS_COUNTED_FUSION.md),
 improves the range of arbitrary source-dependent reference choices in
 [Weaver 124 v1, Theorem 5](https://rstation.ai/problems/collatz/papers/124/v1).
 Its fourth-power logarithmic condition becomes a first-power condition.
@@ -106,7 +108,7 @@ increasing union of finite horizons, proves
         \Pr(\sup_{j\ge0}K_j\ge u)\ll\min(1,\ell/u).             \tag{3}
 \]
 
-This is Weaver's range argument with the newly sharp family input.
+This is Weaver's range argument with PR222's sharp family input.
 It does not exchange the family-size and clock limits.
 
 ### A single good event for all selectors
@@ -209,8 +211,8 @@ makes the obstruction immediate. The distinction is essential.
 
 ## Scope for ordinary Collatz arguments
 
-The earlier fourth-power loss in the full-source selection budget is
-removed. An adaptive list of affine alternatives of size
+Applying PR222's already established sharp bound removes the older
+fourth-power loss in this full-source selection budget. An adaptive list of affine alternatives of size
 `exp(o(h))` can now be coupled before a deadline of order `h^2` while
 preserving the actual original source. This supplies an actual upper
 counterpart to a growing-family obstruction, rather than assuming that
