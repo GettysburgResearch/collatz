@@ -48,3 +48,9 @@ Receipt checkpoint prepared at 2026-11-30 13:26:34 UTC. The nine-hour target rem
 Scientific snapshot `5b0abf490c036595d835091bbfb339103e80e6eb`, tree `e36633f092f0882cfa7eec8f605c43afbef8d116`, was independently reconstructed and replayed. Four normal/optimized finite runs matched their published reports. Two fresh Lean modules and four imported roots bring the cumulative finite formal scope to ten modules and twenty-six roots. Default clean-checkout validation passed. The outside bounded-clock axiom failure has an independent concrete certificate; no external full-project build is claimed as locally reproduced.
 
 Receipt clock: 2026-11-30T14:30:54.436185+00:00. The nine-hour target remains 19:11:05 UTC. Universal fixed-positive-source covering remains open; work continues.
+
+## Checkpoint 6 — ordinary first arrivals and the escape frontier
+
+Scientific snapshot `196a613b9ca0900debf0adbd740ae36404a45074`, tree `b0e15566b15b85dbb833da6c4d195122fd7ba0c9`, adds the first-arrival column energy and the deep-clock versus narrow-slice dichotomy. The coordinator independently reconstructed both arguments and checked the cited first-hit and translated-passage interfaces. Two exact Python executions matched the published finite report, and default validation passed on the clean published tree. No new Lean module was added; the cumulative local scope remains ten modules and twenty-six roots.
+
+Receipt clock: 2026-11-30T15:35:50.084943+00:00. The target remains 19:11:05 UTC. The unconditional energy improvement, both escape alternatives, and universal fixed-positive-source covering remain open. The agents continue to pursue their strongest closure mechanisms.
