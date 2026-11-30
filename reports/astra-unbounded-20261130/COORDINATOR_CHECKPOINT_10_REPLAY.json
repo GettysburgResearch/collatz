@@ -1,0 +1,41 @@
+{
+  "checkpoint": 10,
+  "recorded_at_utc": "2026-11-30 04:30:30 UTC",
+  "source_commits": {
+    "explorer_a": "b689bb7ec8df5fc45e0464dd71e8088ac79598d9",
+    "explorer_b": "2463b5fdb0b274b2c0833aab8eef1d03936bad26",
+    "explorer_c": [
+      "febd0dee3ad9790a9f94834a980d8b48b21bc2de",
+      "37d6afb96fcffadaa53c9cef9da828e6b53775eb"
+    ]
+  },
+  "check": {
+    "path": "research/astra-unbounded-20261130/explorer_c/check_signed_zero_landing.py",
+    "sha256": "3bcb12b3a09e2579d233df714bcd279394adb5d7842af2e57f9c8be1a1e234a0",
+    "git_blob": "51b348fe0e5bc04ade69bf589951436da87fe474",
+    "normal": {
+      "command": "python -X utf8 -B research/astra-unbounded-20261130/explorer_c/check_signed_zero_landing.py",
+      "chunk_id": "835b64",
+      "wall_time_seconds": 0.050766482,
+      "exit_code": 0,
+      "original_token_count": 212,
+      "output": "Checked 8192 odd targets through 16383 by both exact rational orbits.\nMaximum signed grade: 16 (first target attaining it: 13631).\nMaximum positive landing date: 30 (first target attaining it: 13631).\nMaximum last signed odd date: 42 (first target attaining it: 13631).\nn=1: v=1/9, signed grade=1, first odd ordinary date=3, last signed odd date=0\nn=3: v=67/27, signed grade=2, first odd ordinary date=5, last signed odd date=6\nn=5: v=131/27, signed grade=2, first odd ordinary date=5, last signed odd date=7\nn=7: v=329/81, signed grade=3, first odd ordinary date=6, last signed odd date=7\nn=15: v=1801/81, signed grade=3, first odd ordinary date=7, last signed odd date=10\nn=27: v=3035/243, signed grade=4, first odd ordinary date=7, last signed odd date=11\nn=63: v=31771/243, signed grade=4, first odd ordinary date=9, last signed odd date=14\n"
+    },
+    "optimized": {
+      "command": "python -O -X utf8 -B research/astra-unbounded-20261130/explorer_c/check_signed_zero_landing.py",
+      "chunk_id": "53b5b7",
+      "wall_time_seconds": 0.160029818,
+      "exit_code": 0,
+      "original_token_count": 212,
+      "output": "Checked 8192 odd targets through 16383 by both exact rational orbits.\nMaximum signed grade: 16 (first target attaining it: 13631).\nMaximum positive landing date: 30 (first target attaining it: 13631).\nMaximum last signed odd date: 42 (first target attaining it: 13631).\nn=1: v=1/9, signed grade=1, first odd ordinary date=3, last signed odd date=0\nn=3: v=67/27, signed grade=2, first odd ordinary date=5, last signed odd date=6\nn=5: v=131/27, signed grade=2, first odd ordinary date=5, last signed odd date=7\nn=7: v=329/81, signed grade=3, first odd ordinary date=6, last signed odd date=7\nn=15: v=1801/81, signed grade=3, first odd ordinary date=7, last signed odd date=10\nn=27: v=3035/243, signed grade=4, first odd ordinary date=7, last signed odd date=11\nn=63: v=31771/243, signed grade=4, first odd ordinary date=9, last signed odd date=14\n"
+    },
+    "outputs_identical": true,
+    "odd_targets_checked": 8192
+  },
+  "lean": {
+    "new_roots": 0,
+    "cumulative_finite_standard_axiom_roots": 51,
+    "separate_native_decision_complete_cover": 1
+  },
+  "scope": "Finite exact rational orbit replay and written mathematical reconstruction. No infinite analytic theorem or full Collatz proof is certified by these checks."
+}
