@@ -1,5 +1,7 @@
 # A power bound for the tail of actual minima at prime squares
 
+**Stronger input located after the first checkpoint.** The bound below remains valid using PR225's three-arm estimate. The same PR's later complete-future odd-class local law improves the square minimum transfer to \(O(d\sqrt{\log(e/d)})\) and the limiting moment range to every \(s<c\). See [the stronger proof and source comparison](SHARPENED_MINIMUM_TRANSFER.md).
+
 **PROPOSED, SOURCE-QUALIFIED.** Write \(T(2n)=n,\ T(2n+1)=3n+2\).
 For a fixed binary function \(f\) invariant on shortcut edges above a fixed
 height, put \(d=\limsup_{X\to\infty}X^{-1}\sum_{X\le n<2X} f(n)\).

@@ -1,5 +1,7 @@
 # A quantitative upper bound on actual prime minima and the observed prime-square failures
 
+**Priority correction after the first checkpoint.** The elementary short-shift argument below remains valid. PR225 had already given the stronger linear upper limiting comparison \(O(d)\) for the prime coordinate, and its arbitrary logarithmic errors imply uniform prime moments for every \(s<c\) when combined with Nashida. The published \(s<c/3\) proof is retained as an alternative elementary derivation. See [the stronger proof and source comparison](SHARPENED_MINIMUM_TRANSFER.md).
+
 **PROPOSED, SOURCE-QUALIFIED.** Use the shortcut map and write \(m(x)=\min T^j(x)\). Let \(p\) be uniform among the primes of \((P,2P]\). Suppose that for all \(X,M\ge1\) the ordinary count of \(n\le X\) with \(m(n)>M\) is at most \(KXM^{-c}\), as in the [pinned Nashida input](https://github.com/GettysburgResearch/collatz/blob/bdcaaa01525a00fa1b07e5758eb42dbe7867e597/research/astra-open-range-20261130/coordinator/EXTERNAL_MINIMUM_VALUE_MOMENT.md). Then:
 
 1. For every \(s<c/3\), \(\sup_{P\ge 2}\mathbb E\,m(p)^s<\infty\). This is a uniform moment of the actual prime samples.

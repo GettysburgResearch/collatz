@@ -1,5 +1,7 @@
 # Finite-scale avoidance of three physical grades and a moving-barrier progression estimate
 
+**Priority correction after checkpoint a64669f7.** PR225's complete-future odd-class local law already gives a stronger progression estimate than (1) for any small fixed power modulus. The weighted geometric-clock bound (2) and the resulting finite probability for the first actual slope equality are an independent three-particle statement. The square-moment proof can now use the prior odd-class theorem directly. See [the shorter derivation](SHARPENED_MINIMUM_TRANSFER.md).
+
 Let \(T\) be the positive one-halving shortcut, \(m(n)=\min_{j\ge0}T^j(n)\), and suppose the ordinary bound \(\#\{n\le X:m(n)>B\}\le K X B^{-c}\) holds for all \(B,X\ge1\), enlarging \(K\) to cover the endpoint convention. This is the pinned Nashida input. For integer \(U\) large, odd \(q\), \(0\le r<q\), and \(1\le B\le U^{1/2}\), put
 \[
  L=\lfloor(\log_2 U)/8\rfloor,\qquad

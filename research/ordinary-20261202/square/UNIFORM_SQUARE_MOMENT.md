@@ -1,5 +1,7 @@
 # A uniform moment of the actual all-time minimum on prime squares
 
+**Subsequent source audit.** The finite moment conclusion and the large-barrier descent argument (2) stand. PR225's stronger local odd-class law makes the three-particle step in the small/medium-barrier proof unnecessary. A [shorter proof](SHARPENED_MINIMUM_TRANSFER.md) also improves the limiting moments to every \(s<c\). The original derivation remains below for checkpoint continuity.
+
 Let \(p\) be uniform on the primes in a nonempty octave \((P,2P]\), and \(m(n)=\min_{j\ge0}T^j(n)\) for the positive shortcut. Under the repository's pinned ordinary minimum bound of Nashida, there is an absolute \(\sigma>0\) such that
 \[
  \sup_{P}\ \Pr\{m(p^2)>B\}\ll B^{-\sigma}\quad(B\ge1),\qquad

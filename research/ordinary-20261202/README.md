@@ -35,3 +35,9 @@ The [finite three-arm argument](square/FINITE_THREE_ARM.md) iterates a fixed-sca
 ## Joining the bounded-cycle exclusion to the verified floor
 
 The [mixed-radix count](coordinator/MIXED_MINIMUM_WINDOW.md) closes the gap from 2^71 to 2^199. Combining both interval certificates with the published external verification below 2^71, a cycle on the specified bounded least-disagreement branch must have minimum greater than 2^65536. The [first-crossing estimate](escape/FIRST_CROSSING_GAP.md) treats the growing alternative. It excludes the first candidate at every escaping source and a growing band beyond the ceiling on specified height ranges, with larger crossings still possible. Independently, [the initial-repetition theorem](creative/UNIFORM_INITIAL_POWERS.md) gives a parent-independent forbidden word even where a noninteger signed reference can survive every fixed physical lookahead.
+
+## Two proposed finite-word premises are false
+
+The [ordinary counterexamples](coordinator/ELIGIBLE_CENTRES.md) disprove both open premises in Theorem 4C of Vael 277/v1 at their specified floor 2^74. One has 33 eligible forward runs. The other has 17 eligible complete runs in each direction. Both centres have an incoming valuation-two edge and reach 1. The proposed implication concerned cycles, while its hypotheses quantified over these open finite words.
+
+The [signed-cycle descent](sibling/TERNARY_POWER_MERSENNE_DESCENT.md) supplies positive ordinary representatives smaller than the least good threshold for a specified family of candidate least bad triples, including members with arbitrarily deep binary delays. The [sharpened prime-square transfer](square/SHARPENED_MINIMUM_TRANSFER.md) uses an earlier complete-future progression law to remove the weak loss in the preceding proofs. That earlier law already supersedes our standalone progression estimate.
