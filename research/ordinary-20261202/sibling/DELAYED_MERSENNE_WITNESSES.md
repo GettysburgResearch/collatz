@@ -4,6 +4,8 @@
 
 Taking u=1 gives infinitely many ordinary odd exponents k for which the earliest possible strict sibling occurs after k+log₂ k raw steps on x. In contrast [the constructive family](MERSENNE_SIBLINGS.md) has explicit deadline k+2 at every even exponent. The result rules out a bounded post-run repair on all exponents.
 
+**Prior argument.** [The earlier exponent-descent proof at 04108117](https://github.com/GettysburgResearch/collatz/blob/0410811710af2f7da71522ec67233528048adb9a/research/upper-bit-mergers/MERSENNE_EXPONENT_DESCENT.md) already constructs this −5 anchor, analyzes the same three rational tails, and gives a logarithmic delay against all smaller Mersenne exponents, with an additional asynchronous-clock argument. We use that anchor and those tails. The new step bounds the debt and displacement of an arbitrary putative strict scalar comparator, then exhausts its 134 signed controls. This includes ordinary siblings outside the earlier exponent family. Our result is for counted synchronous siblings of dyadic lifts.
+
 ## Transport the two clocks to a signed rational with a known tail
 
 Put a=−1−5(2/3)^k. Reduced odd-denominator rationals have well-defined shortcut branches by reduction modulo 2. Its first k departures are odd and T^k a=−6. After that the signed path is −6,−3,−4,−2,−1,−1,… . Through date t=k+h it has exactly three even departures and ends at −1. The numbers x and a agree modulo 2^{t+1}. Hence their t-step words are equal and the positive endpoint T^t x is odd.
