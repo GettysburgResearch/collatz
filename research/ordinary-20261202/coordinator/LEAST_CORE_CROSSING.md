@@ -21,3 +21,17 @@ Suppose \(n=3u\) is bad. Then \(u>1\), since 3 reaches 1. All integers up to \(u
 On the direct branch \(n\) has a singleton first exit. If its length \(m\ge2\), then \(a\le(3u+1)/4<u\), so it crosses immediately and the next exit is nonsingleton. If \(m=1\), the new bad entry is \(z=(9u+1)/4<6u\). Every bad run entry at most \(6u\) has a singleton exit because its half-neighbor \((z-1)/2\) is a smaller multiple of three. A run of length at least two from this \(z\) has \(a\le(9u+5)/16<u\) and therefore crosses. A further run of length one gives the bad entry \((27u+7)/16<2u-1\) for \(u>5\). Its next run crosses by the general one-run argument. On the recentered branch the physical merger of \(s\) and \(n\) after the first exit is the one in PR205, so the original orbit of \(n\) also exceeds \(2n\).
 
 For comparison, if the *original*, numerically least bad multiple belongs to PR205's bounded branch, it equals \(3q\) with odd cycle minimum \(s=(3q-1)/2\). Two successive singleton exits beginning at \(s\) give a distinct bad multiple \(3^m a\) whose core is at most \(a=(s+1)/2^m\le(3q+1)/4<q\). This is an explicit smaller core in that same component. Numerical leastness alone need not force that multiple to be good. The all-height exclusion above is for the least-core selection with \(h=1\); the valuation \(h\ge2\) and the physical high crossing are separate obligations.
+
+## Kernel-checked physical runs
+
+[The Lean proof](LeastCoreCrossing.lean) uses the actual integer shortcut and its iterates from the pinned PR205 precursor module. It proves that the decomposition of an odd input defines a physical maximal odd run, that its successor is the stated iterate, and that the two possible exits give the claimed ordinary component comparisons. From the smooth floor it proves the one-run theorem for every small bad input and the three-run direct and one-run recentered launch conclusions. The reduction from a least core to these launch premises is the mathematical argument above.
+
+The following reproduces the verification with the standard library of Lean 4.36.0 from a complete clone. The printed axiom lists contain only propositional extensionality, classical choice, and quotient soundness.
+
+```sh
+repo_root=$(git rev-parse --show-toplevel)
+proof_dir=$(mktemp -d)
+git show 26f070c38ad9edd21ed7dac6efaab6554550c2a3:research/astra-minimum-source-20261124/renewal/UpperRepresentative.lean > "$proof_dir/UpperRepresentative.lean"
+(cd "$proof_dir" && lean -o UpperRepresentative.olean UpperRepresentative.lean &&
+ LEAN_PATH="$proof_dir" lean "$repo_root/research/ordinary-20261202/coordinator/LeastCoreCrossing.lean")
+```
