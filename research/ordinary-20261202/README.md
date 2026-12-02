@@ -1,0 +1,7 @@
+# Ordinary Collatz barriers, 2 December 2026
+
+**OPEN.** The active research interval began at 22:04:49 UTC on 2 December with a requested end at 05:04:49 UTC on 3 December. This opening checkpoint records the starting evidence. It makes no elapsed-time or solution claim.
+
+The shortcut map is T(n)=n/2 for even n and T(n)=(3n+1)/2 for odd n, on positive ordinary integers. The baseline is main at ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a. The latest research inputs inspected are PR225 bdcaaa01525a00fa1b07e5758eb42dbe7867e597, PR226 beed887c472e693b61921034cf47f1406b1f575c and PR227 9b5e82c9a2eaf61f33d11027ec8e0db428aed129. The remaining tasks include constructing a strict sibling for each fixed odd source, controlling the prime-square failure fraction, and excluding exceptional cycle words and escaping ordinary sources.
+
+We are testing explicit constructions and inequalities on those problems. A finite search certifies only its specified domain. Each subsequent manuscript must identify the exact improvement or falsified approach and its first missing step.
