@@ -23,3 +23,7 @@ The [square minimum estimate](square/QUANTITATIVE_SQUARE_MINIMA.md) gives a quan
 ## Constructing a witness beyond the obstruction
 
 For every prescribed Mersenne delay depth the [steering construction](sibling/FORCING_AFTER_DELAY.md) produces an infinite exponent progression on which the literal smaller neighbor merges after the forced delay. It gives a matching logarithmic order along an explicit sequence. For example, every exponent congruent to 323 modulo 512 has no counted sibling through native date k+4, and its immediate neighbor merges by k+11. The [two-prime denominator inequality](cycles/clock-defects.md) also rules out individual rational cycle words as ordinary cycles using divisibilities at both 2 and 3. Its replay includes 3,028 comparisons of finite bounds against exact denominators.
+
+## An ordinary cycle alternative excluded over an explicit height interval
+
+The [bounded-minimum interval theorem](coordinator/BOUNDED_MINIMUM_INTERVAL.md) rules out the full PR205 bounded alternative for 2^199 ≤ s ≤ 2^65536, where s is its minimum. The replay counts allowed terminal integers and brackets all relevant rational clocks without assuming coprimality. The first-crossing alternative remains possible at every scale. The [sparse polynomial difference](cycles/rank-boxes.md) separately excludes families of rational cycle profiles that evade every single short description by an ordinary time shift.
