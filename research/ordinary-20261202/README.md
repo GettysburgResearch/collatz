@@ -9,3 +9,7 @@ We are testing explicit constructions and inequalities on those problems. A fini
 ## Odd-clock correction bound
 
 The [odd-clock occupation proof](escape/ODD_CLOCK_OCCUPATION.md) bounds the sum of log corrections along any simple segment remaining above the specified floor by 0.088416. The coordinator checked the valuation congruence, truncated source intervals, injectivity at a common odd clock, and the two exponential tail estimates, and reran the exact rational checker. The consequence for escape uses the external convergence floor. The pointwise supply of sufficiently improved competitors remains open.
+
+## Two constructions on ordinary integers
+
+The [dyadic tower construction](sibling/MERSENNE_SIBLINGS.md) gives strict smaller counted siblings uniformly on an explicit residue class, and simultaneously for a growing number of companions for density one of the exponents under its cited affine fusion theorem. The [boundary proof](creative/PERIODIC_ACCUMULATION.md) excludes unbounded powers of specified periodic words in any single ordinary hereditary address. Its 0111 example has an explicit uniform interior repetition cap. Both checkers were rerun. The unrestricted exceptional exponents and nonperiodic addresses remain open.
