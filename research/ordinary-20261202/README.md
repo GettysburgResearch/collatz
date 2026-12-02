@@ -12,7 +12,7 @@ The [odd-clock occupation proof](escape/ODD_CLOCK_OCCUPATION.md) bounds the sum 
 
 ## Two constructions on ordinary integers
 
-The [dyadic tower construction](sibling/MERSENNE_SIBLINGS.md) gives strict smaller counted siblings uniformly on an explicit residue class, and simultaneously for a growing number of companions for density one of the exponents under its cited affine fusion theorem. The [boundary proof](creative/PERIODIC_ACCUMULATION.md) excludes unbounded powers of specified periodic words in any single ordinary hereditary address. Its 0111 example has an explicit uniform interior repetition cap. Both checkers were rerun. The unrestricted exceptional exponents and nonperiodic addresses remain open.
+The [dyadic tower construction](sibling/MERSENNE_SIBLINGS.md) gives strict smaller counted siblings uniformly on an explicit residue class, and simultaneously for a growing number of companions for density one of the exponents under its cited affine fusion theorem. The [boundary computation](creative/PERIODIC_ACCUMULATION.md) sharpens the explicit interior repetition cap for the 0111 example to 79 copies. The general interior repetition theorem and its shift-closure implication were already available from PR182. Both checkers were rerun. The unrestricted exceptional exponents and nonperiodic addresses remain open.
 
 ## Deadlines and observed minima
 
@@ -27,3 +27,7 @@ For every prescribed Mersenne delay depth the [steering construction](sibling/FO
 ## An ordinary cycle alternative excluded over an explicit height interval
 
 The [bounded-minimum interval theorem](coordinator/BOUNDED_MINIMUM_INTERVAL.md) rules out the full PR205 bounded alternative for 2^199 ≤ s ≤ 2^65536, where s is its minimum. The replay counts allowed terminal integers and brackets all relevant rational clocks without assuming coprimality. The first-crossing alternative remains possible at every scale. The [sparse polynomial difference](cycles/rank-boxes.md) separately excludes families of rational cycle profiles that evade every single short description by an ordinary time shift.
+
+## A moment bound on actual finite prime-square samples
+
+The [finite three-arm argument](square/FINITE_THREE_ARM.md) iterates a fixed-scale first-contact theorem and then requires the physical arms to fuse. The [prime-square application](square/UNIFORM_SQUARE_MOMENT.md) deduces a positive-order moment of the actual minimum, uniformly over prime octaves, conditional on the stated ordinary minimum and fusion inputs. An independent reviewer checked the geometric iteration, the intercept bounds, the separation between first contact and fusion, and the localization of each conditional prime-square estimate. The bound leaves positive mass at a small fixed nonstandard minimum possible.
