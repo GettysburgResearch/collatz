@@ -16,7 +16,7 @@ CAP_NUM = 3_000_001
 HEIGHT_BITS = 65_536
 
 
-def strip_profile(scale, bins, depth):
+def strip_profile(scale, bins, depth, cap_num=CAP_NUM):
     """Upper counts of reverse words in each normalized terminal bin."""
     rows = [{0: 1} for _ in bins]
     profile = [1]
@@ -30,7 +30,7 @@ def strip_profile(scale, bins, depth):
             row = {}
             for grade in grades:
                 twos = 1 << grade
-                if hi*twos < scale*power or RATIONAL_DEN*lo*twos > CAP_NUM*scale*power:
+                if hi*twos < scale*power or RATIONAL_DEN*lo*twos > cap_num*scale*power:
                     continue
                 row[grade] = sum(old.get(grade-gap, 0) for gap in (1, 2, 3))
             rows[i] = row
