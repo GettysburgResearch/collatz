@@ -16,23 +16,23 @@ def physical_state(label):
     raise ArithmeticError("label has no admissible tag")
 
 
-def evaluate():
-    labels = [2 * MINIMUM + offset for offset in OFFSETS]
+def evaluate(center, offsets, windings, expected):
+    labels = [center + offset for offset in offsets]
     order = sorted(range(len(labels)), key=labels.__getitem__)
     differences = []
     valuations = Counter()
-    for step in range(len(WINDINGS) + 1):
+    for step in range(len(windings) + 1):
         if len(set(labels)) != 8 or sorted(range(8), key=labels.__getitem__) != order:
             raise ArithmeticError("distinct physical rank order failed")
         states, tags = zip(*(physical_state(label) for label in labels))
         if min(states) < MINIMUM or max(states) > 3 * MINIMUM:
             raise ArithmeticError("path left the physical strip")
         differences.append(sum(labels[:4]) - sum(labels[4:]))
-        if step == len(WINDINGS):
+        if step == len(windings):
             break
         next_labels = []
         for label, state, tag in zip(labels, states, tags):
-            next_label, remainder = divmod(3 * label + tag, 1 << WINDINGS[step])
+            next_label, remainder = divmod(3 * label + tag, 1 << windings[step])
             if remainder:
                 raise ArithmeticError("invalid common winding")
             native = 3 * state + 1
@@ -42,11 +42,23 @@ def evaluate():
             valuations[valuation] += 1
             next_labels.append(next_label)
         labels = next_labels
-    if tuple(differences) != EXPECTED:
+    if tuple(differences) != expected:
         raise ArithmeticError("four-sum differences changed")
-    print("13 edges on eight native paths; valuations", dict(sorted(valuations.items())))
+    print(len(windings), "edges on eight native paths, valuations", dict(sorted(valuations.items())))
     print("Four-sum differences", differences)
 
 
 if __name__ == "__main__":
-    evaluate()
+    evaluate(2 * MINIMUM, OFFSETS, WINDINGS, EXPECTED)
+    ordered_offsets = (
+        -2038914, -527234, 512442, 2183834, -1941823, -295711, 422757, 1944905
+    )
+    pairs = list(zip(ordered_offsets[:4], ordered_offsets[4:]))
+    if any(max(a) >= min(b) for a, b in zip(pairs, pairs[1:])):
+        raise ArithmeticError("the four intervals overlap")
+    evaluate(
+        96076792050570584,
+        ordered_offsets,
+        (2, 1, 2, 1, 2, 2, 1, 2, 1, 2, 1, 2),
+        (0, 1, 2, 2, 4, 3, 2, 3, 2, 4, 3, 4, 3),
+    )

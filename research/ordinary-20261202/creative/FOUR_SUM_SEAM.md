@@ -37,3 +37,22 @@ the two sums have successive differences
  (0,-2,-2,-4,-3,-2,-3,-2,-4,-3,-4,-3,-2,-4).
 \]
 The slopes and the physical congruences of individual trajectories permit a four-sum collision to persist through all thirteen edges as a nonzero difference. This tests local arguments at the threshold; a common periodic orbit for these starts is an additional assumption.
+
+## The remaining seam with four ordered books
+
+Give each of four users a disjoint offset interval, ordered by spatial rank. Each comparison uses one positive and one negative term in each interval. The initial collision in the preceding control starts with a winding-one departure of magnitude two. That departure cannot survive with this coloring at \(M\le3s\). Up to interchange of signs, every positive old tag is two and every negative old tag is one. Every positive old label is at least \(2s\) and each still has tag two at the next date. A negative term with next tag one has old label \(Z\) satisfying \((3Z+1)/2\le3s\), therefore \(Z<2s\). Integrality at the next winding-two date forces exactly two negatives to have next tag one. They would both precede the smallest positive, contrary to one term of each sign in each ordered interval.
+
+There is a different winding-two initial departure. An exact control takes \(s\) as above and uses the common center \(96076792050570584\). Add the offsets
+\[
+ (-2038914,-527234,512442,2183834),\qquad
+ (-1941823,-295711,422757,1944905).
+\]
+The two entries with the same position in these lists occupy a common spatial interval disjoint from each of the other three pairs. The next twelve windings are
+\[
+ (2,1,2,1,2,2,1,2,1,2,1,2).
+\]
+The successive four-sum differences are
+\[
+ (0,1,2,2,4,3,2,3,2,4,3,4,3).
+\]
+The first four tag-sum differences are \(4,1,2,2\). Every source is a positive odd integer after removing its prescribed tag, every native edge stays in \([s,3s]\), and all eight labels retain their original order. The replay verifies these statements for both controls. Hence the ordered argument disallows one of the two seam departures and the other occurs in a fully ordinary open configuration.

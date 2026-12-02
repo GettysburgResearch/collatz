@@ -107,19 +107,41 @@ def check_delayed_progressions():
     compiler = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(compiler)
     classes = 0
-    for u in (1, 11, 25, 35):
+    for u in (1, 11, 13, 23, 25, 35, 37, 47):
         for h in range(5, 22):
-            k0, binary_period, seed, length = compiler.exponent_class(h, u)
+            delta = 3 if u % 8 in (1, 3) else 1
+            center = 5 if delta == 3 else 1
+            if center == 5:
+                k0, binary_period, seed, length = compiler.exponent_class(h, u)
+            else:
+                seed, length = compiler.compile_odd_seed(h - 1)
+                precision = h + length
+                binary_period = 1 << (precision - 2)
+                target = ((seed << h) - 1) * pow(u, -1, 1 << precision)
+                k0 = 0 if target % 8 == 1 else 1
+                for i in range(3, precision):
+                    if pow(3, k0, 1 << (i + 1)) != target % (1 << (i + 1)):
+                        k0 += 1 << (i - 2)
             k, period = select_exponent(k0, binary_period, u, h)
             modulus = 1 << (h + length)
             k += period
             residue = pow(3, k, modulus) * u % modulus
-            require((residue + 5) % modulus == (seed << h), "exact delayed phase")
+            require((residue + center) % modulus == (seed << h), "exact delayed phase")
             require(pow(2, k - 1, 3**h) * u % 3**h == 1, "positive reference")
-            upper, upper_odds = endpoint(3 ** (h - 3) * seed - 1, length)
+            upper, upper_odds = endpoint(3 ** (h - delta) * seed - 1, length)
             lower, lower_odds = endpoint(seed, length)
-            require(upper == lower and lower_odds - upper_odds == h - 3,
+            require(upper == lower and lower_odds - upper_odds == h - delta,
                     "ordinary recovery slope and endpoint")
+            shifted_crest = (seed << h) - center
+            actual_upper, _ = endpoint(shifted_crest - 1, h)
+            # Raise the odd seed by 0, 2^L or 2^(L+1) to obtain a multiple of three.
+            lifted_seed = seed
+            while ((lifted_seed << h) - center) % 3:
+                lifted_seed += 1 << length
+            lifted_crest = (lifted_seed << h) - center
+            actual_lower, _ = endpoint(lifted_crest // 3 - 1, h)
+            require(actual_upper == 3 ** (h - delta) * seed - 1
+                    and actual_lower == lifted_seed, "two actual center trajectories")
             classes += 1
     return classes
 

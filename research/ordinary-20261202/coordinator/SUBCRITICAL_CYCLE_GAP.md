@@ -6,6 +6,8 @@ In any nontrivial positive ordinary Collatz cycle with least odd state \(s\) and
 \]
 In the entire range \(s\le 2^{65536}\), the separate [finite unrestricted count](MANY_SMALLER_PRECURSORS.md) gives \(X>3.01s\) or excludes the cycle. For larger \(s\), the bound permits only a shrinking relative interval below three. For instance it implies \(X/s>3-2^{-1400}\) at every height. It does not decide whether a cycle can lie in the remaining interval immediately below three. The inputs for this power estimate are the external all-height logarithm theorem, the verified interval below \(2^{71}\), and the effective integer sparse-recurrence argument using Voutier and Mann.
 
+The earlier [PR213 rate](https://github.com/GettysburgResearch/collatz/blob/5ac2b4a7ab9fee19d2e1b1c2e4aadecd08413128/research/astra-diagonal-frontier-20261127/arithmetic/WIDTH_THREE_RATE.md) already had an asymptotically better exponent, approximately 0.03258, with an unspecified constant and onset. This finite bound has explicit constants and no exceptional period interval. The subsequent [anchored sixth difference](../creative/ANCHORED_SIXTH_DIFFERENCE.md) improves both the exponent and the explicit uniform gap.
+
 ## Keeping the actual separation between the two tag changes
 
 Suppose \(X/s=R\le3-16s^{-1/46}\), and put \(z=\log_2s\ge65536\). The [2.94 theorem](EVERY_CYCLE_ODD_SPREAD.md) already excludes \(R\le2.94\). Use its ordinary chart with \(p\) odd sites, \(A\) divisions and \(\rho=A/p\). Write \(l=\log_2p\) and \(m=\lceil z/46\rceil\). Use the integer window \(W=\lfloor p/2^m\rfloor\). From the [effective rank estimates](EFFECTIVE_RANK_RECURRENCE.md),
