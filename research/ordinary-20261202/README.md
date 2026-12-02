@@ -5,3 +5,7 @@
 The shortcut map is T(n)=n/2 for even n and T(n)=(3n+1)/2 for odd n, on positive ordinary integers. The baseline is main at ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a. The latest research inputs inspected are PR225 bdcaaa01525a00fa1b07e5758eb42dbe7867e597, PR226 beed887c472e693b61921034cf47f1406b1f575c and PR227 9b5e82c9a2eaf61f33d11027ec8e0db428aed129. The remaining tasks include constructing a strict sibling for each fixed odd source, controlling the prime-square failure fraction, and excluding exceptional cycle words and escaping ordinary sources.
 
 We are testing explicit constructions and inequalities on those problems. A finite search certifies only its specified domain. Each subsequent manuscript must identify the exact improvement or falsified approach and its first missing step.
+
+## Odd-clock correction bound
+
+The [odd-clock occupation proof](escape/ODD_CLOCK_OCCUPATION.md) bounds the sum of log corrections along any simple segment remaining above the specified floor by 0.088416. The coordinator checked the valuation congruence, truncated source intervals, injectivity at a common odd clock, and the two exponential tail estimates, and reran the exact rational checker. The consequence for escape uses the external convergence floor. The pointwise supply of sufficiently improved competitors remains open.
