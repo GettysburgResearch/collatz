@@ -1,0 +1,23 @@
+# Odd Mersenne exponents that defeat every early sibling
+
+**PROPOSED written proof with an exact finite certificate.** For the shortcut map, let x=2^k u−1, u positive odd. If k≥21, h≥4 and 3^k u ≡ −5 mod 2^{h+1}, no dyadic lift of x has a strictly smaller equal-clock, equal-odd-count competitor through native raw date k+h. Here native time omits the leading even steps of the lift. The competitor is arbitrary. All smaller starts and all leading powers of two are covered.
+
+Taking u=1 gives infinitely many ordinary odd exponents k for which the earliest possible strict sibling occurs after k+log₂ k raw steps on x. In contrast [the constructive family](MERSENNE_SIBLINGS.md) has explicit deadline k+2 at every even exponent. The result rules out a bounded post-run repair on all exponents.
+
+## Transport the two clocks to a signed rational with a known tail
+
+Put a=−1−5(2/3)^k. Reduced odd-denominator rationals have well-defined shortcut branches by reduction modulo 2. Its first k departures are odd and T^k a=−6. After that the signed path is −6,−3,−4,−2,−1,−1,… . Through date t=k+h it has exactly three even departures and ends at −1. The numbers x and a agree modulo 2^{t+1}. Hence their t-step words are equal and the positive endpoint T^t x is odd.
+
+Suppose an arbitrary strict counted sibling of a lift of x meets by native date t. Extend its meeting to the common odd endpoint at native date t. Strip the two leading dyadic factors from the initial values. The competitor has the same odd depth and strictly smaller initial odd source divided by 2 to its true raw clock. By [PR227, Linear native clocks, Theorems 1–2](https://github.com/GettysburgResearch/collatz/blob/9b5e82c9a2eaf61f33d11027ec8e0db428aed129/research/edit-cover-20261130/explorer_b/LINEAR_CLOCK_OFFSET_WITNESSES.md), the first strict crossing yields integers r≥0, d≥1 for which v=3^r x−d and x meet by clock t, with q_t(v)=q_t(x)−r. To see the mechanism, reverse the winning word toward its odd source until its prefix offset first exceeds the native offset. At that crossing the affine difference gives an actual integer v=2^{t-E}y below 3^r x, with E<t the outward prefix clock, y its positive leaf, and r its number of unused odd steps. The padded path from v reaches the same terminal at t. Thus this conversion retains the given deadline.
+
+The virtual v*=3^r a−d follows the same word as v. The final affine slopes on the two moving arms agree, since their odd grades differ by r. Consequently T^t v*=T^t a=−1. The number of even departures on v* is 3+r. Starting at magnitude one and reversing its actual word, the magnitudes always stay at least one. An even inverse doubles the magnitude. An odd inverse sends m to (2m+1)/3≤m for m≥1. We obtain
+
+    3^r + d < |v*| ≤ 2^{3+r}.
+
+Only r=0,…,5 can occur. Write D=3^r+d. The 134 eligible pairs (r,D) are now independent of k,h,u. Through its first k dates v* agrees in parity with −D. Iterate −D until it reaches −1, or until it uses r+4 even departures. Every eligible pair decides by step 21, by the explicit loop in [the certificate](check_delayed_mersenne.py). The second outcome contradicts the total even allowance. In the 24 remaining pairs let b be the number of even departures through k. Then D≤2^b, by reversing from −1 in the integer arm, and b≤r+3. Hence s=b−r belongs to {1,2,3}.
+
+At date k the virtual lower arm has reached exactly −1−5/3^s, via affineness of the signed word. Its upper partner is −6. The accumulated odd-count deficit on the lower arm at that date is b; its required deficit at final time is r, so it still needs to gain s odd steps relative to the upper arm. During the next four steps the upper makes one odd step and reaches −1. The lower arms at s=1,2,3 make respectively 1,2,0 odd steps. Their remaining deficits after those four steps are therefore 1,1,4. They can never reduce them because every further upper departure is odd. This contradicts the required final grades for every h≥4.
+
+For u=1, the powers of 3 mod 2^{h+1} constitute precisely the units congruent to 1 or 3 mod 8. This follows from their order 2^{h-1} and the count of those classes. In particular −5 occurs. Choose its exponent representative k in [2^{h−1},2^h). It is odd. Taking h→∞ gives infinitely many k≥21 with h>log₂ k. The physical sources are always positive integers.
+
+The virtual signed path establishes a finite obstruction to one attempted uniform proof mechanism on actual positive starts. It leaves later dates entirely available. It also motivates allowing the post-run search time to grow in k; the proven tower-family density result pays a logarithmic post-run deadline.

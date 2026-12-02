@@ -8,8 +8,14 @@ We are testing explicit constructions and inequalities on those problems. A fini
 
 ## Odd-clock correction bound
 
-The [odd-clock occupation proof](escape/ODD_CLOCK_OCCUPATION.md) bounds the sum of log corrections along any simple segment remaining above the specified floor by 0.088416. The coordinator checked the valuation congruence, truncated source intervals, injectivity at a common odd clock, and the two exponential tail estimates, and reran the exact rational checker. The consequence for escape uses the external convergence floor. The pointwise supply of sufficiently improved competitors remains open.
+The [odd-clock occupation proof](escape/ODD_CLOCK_OCCUPATION.md) bounds the sum of log corrections along any simple segment remaining above the specified floor by 0.088416. An earlier high-floor bound already gives less than 0.06 at a lower floor, and PR224 gives a combined nonstandard-component bound below 0.024 at the verified floor of 2^71. The new proof supplies a separate elementary estimate. It does not improve either prior bound.
 
 ## Two constructions on ordinary integers
 
 The [dyadic tower construction](sibling/MERSENNE_SIBLINGS.md) gives strict smaller counted siblings uniformly on an explicit residue class, and simultaneously for a growing number of companions for density one of the exponents under its cited affine fusion theorem. The [boundary proof](creative/PERIODIC_ACCUMULATION.md) excludes unbounded powers of specified periodic words in any single ordinary hereditary address. Its 0111 example has an explicit uniform interior repetition cap. Both checkers were rerun. The unrestricted exceptional exponents and nonperiodic addresses remain open.
+
+## Deadlines and observed minima
+
+The [signed comparison and finite certificate](sibling/DELAYED_MERSENNE_WITNESSES.md) extend a previously known Mersenne delay to every strictly smaller counted sibling of every dyadic lift, through the specified date. The [first-hit comparison obstruction](escape/FIRST_HIT_GAIN_OBSTRUCTION.md) shows that, even within the basin of one, strategies limited to first-hit meetings face a positive density of sources proportional to the required fractional gain. Its density input is external.
+
+The [square minimum estimate](square/QUANTITATIVE_SQUARE_MINIMA.md) gives a quantitative power tail in the large-octave limit. The [prime minimum estimate](square/PRIME_ROOT_TAIL.md) gives uniform finite-octave moments of orders below one third of the input ordinary tail exponent. These are written deductions from the named sources. Any positive mass at a fixed nonstandard minimum remains unresolved.
