@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 #include <unordered_map>
 #include <vector>
 
@@ -13,12 +14,11 @@ using Bounds = std::int64_t;
 constexpr Bounds scale = 1000000000;
 constexpr Bounds gamma = 1584962501;
 constexpr Bounds ceiling_log = 2415038000;
-constexpr int history_depth = 21;
+constexpr int maximum_history = 25;
+int history_depth = 21;
 constexpr int forward_depth = 12;
-constexpr int block = 768;
 constexpr int bins = 32;
-constexpr int core_exponent = 2;
-std::array<Integer,history_depth+1> powers{};
+std::array<Integer,maximum_history+1> powers{};
 
 void require(bool test, const char* reason) {
     if (!test) throw std::runtime_error(reason);
@@ -129,7 +129,9 @@ void apply_clock(Word& word, int k, int odds, Bounds log_weight, const std::vect
     }
 }
 
-std::vector<Word> dictionary(const std::vector<Prefix>& prefixes) {
+std::vector<Word> dictionary(const std::vector<Prefix>& prefixes, bool eight_thirds) {
+    const Bounds core_log = eight_thirds ? -2*scale : scale-2*gamma;
+    const Bounds double_landing = eight_thirds ? 2*gamma-scale-4 : 2*scale-4;
     std::vector<Word> words{{0,0,0,ceiling_log,0}};
     for (int k=1; k<=history_depth; ++k) {
         std::unordered_map<Integer,size_t> last;
@@ -147,11 +149,11 @@ std::vector<Word> dictionary(const std::vector<Prefix>& prefixes) {
                 if (w.low > w.high) continue;
                 w.trailing_ones = e == 1 ? prev.trailing_ones+1 : 0;
                 if (w.trailing_ones > 2) continue;
-                if (w.trailing_ones == 2) w.low = std::max(w.low,2*scale-4);
+                if (w.trailing_ones == 2) w.low = std::max(w.low,double_landing);
                 w.residue = half(3*prev.residue+1,powers[k]);
                 if (e==2) w.residue = half(w.residue,powers[k]);
                 if (w.high >= w.low)
-                    apply_clock(w,k,-1,scale+(k-core_exponent)*gamma,prefixes);
+                    apply_clock(w,k,-1,k*gamma+core_log,prefixes);
                 if (w.high >= w.low)
                     apply_clock(w,k,k-1,scale+(k-1)*gamma,prefixes);
                 if (w.high >= w.low)
@@ -166,7 +168,8 @@ std::vector<Word> dictionary(const std::vector<Prefix>& prefixes) {
 }
 
 // Counts are upper bounds times a common power of two. Rescalings round upward.
-int count_bin(const std::vector<Word>& words,const std::vector<std::array<int,2>>& edges,int bin) {
+int count_bin(const std::vector<Word>& words,const std::vector<std::array<int,2>>& edges,
+              int bin,int block) {
     const size_t width = words.size();
     std::vector<Integer> counts(4*width), next(4*width);
     std::vector<size_t> active, after;
@@ -218,13 +221,17 @@ int count_bin(const std::vector<Word>& words,const std::vector<std::array<int,2>
     return shift+bits;
 }
 
-int main() {
+int main(int argc, char** argv) {
+    const bool eight_thirds = argc==2 && std::string(argv[1])=="--eight-thirds";
+    const bool full_sidon_source = argc==2 && std::string(argv[1])=="--full-sidon-source";
+    require(argc==1 || eight_thirds || full_sidon_source, "unknown source certificate");
+    if (full_sidon_source) history_depth=maximum_history;
     powers[0]=1;
     for (int i=1;i<=history_depth;++i) powers[i]=3*powers[i-1];
     std::vector<Prefix> prefixes;
     for (int t=0;t<=forward_depth;++t) prefixes.emplace_back(t);
     check_prefixes(prefixes);
-    const auto words=dictionary(prefixes);
+    const auto words=dictionary(prefixes,eight_thirds);
     std::unordered_map<Integer,int> ids;
     for (size_t i=0;i<words.size();++i) ids.emplace(words[i].bits,int(i));
     std::vector<std::array<int,2>> edges(words.size());
@@ -235,10 +242,20 @@ int main() {
     }
     int maximum=0;
     for (int i=0;i<bins;++i) {
-        int bits=count_bin(words,edges,i);
+        int bits=count_bin(words,edges,i,768);
         maximum=std::max(maximum,bits);
         std::cout << "phase " << i << " " << bits << '\n';
     }
     std::cout << "total block bits " << maximum+5 << std::endl;
-    require(words.size()==37520 && maximum+5==377, "ordinary word certificate");
+    if (full_sidon_source) {
+        require(maximum+5<=359, "full core word bound for the Sidon count");
+        int long_maximum=0;
+        for (int i=0;i<bins;++i)
+            long_maximum=std::max(long_maximum,count_bin(words,edges,i,2304));
+        std::cout << "2304-edge total block bits " << long_maximum+5 << std::endl;
+        require(long_maximum+5<=1034, "long full core word bound for the elementary clock");
+    } else if (eight_thirds)
+        require(maximum+5<=332, "eight-thirds word certificate");
+    else
+        require(words.size()==37520 && maximum+5==377, "ordinary word certificate");
 }

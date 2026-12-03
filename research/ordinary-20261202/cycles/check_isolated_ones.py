@@ -60,10 +60,13 @@ def constants():
             "height and period of the sparse rank recurrence")
 
 
-def phase_tests(first, last, lower=0, upper=Q):
+def phase_tests(first, last, lower=0, upper=Q, double_one_floor=None):
     cuts = {lower, upper}
+    thresholds = [0, TAG_FOUR_START, TAG_ONE_END]
+    if double_one_floor is not None:
+        thresholds.append(double_one_floor)
     for t in range(first, last + 1):
-        for threshold in (0, TAG_FOUR_START, TAG_ONE_END):
+        for threshold in thresholds:
             cut = (threshold - t * ALPHA) % Q
             if lower <= cut <= upper:
                 cuts.add(cut)
@@ -72,7 +75,7 @@ def phase_tests(first, last, lower=0, upper=Q):
                   {x+y for x, y in zip(cuts, cuts[1:])})
 
 
-def calendar(phase, first, last):
+def calendar(phase, first, last, double_one_floor=None):
     rows = []
     for t in range(first, last + 1):
         f = (phase + 2*t*ALPHA) % (2*Q)
@@ -82,16 +85,20 @@ def calendar(phase, first, last):
             tags = (1,) + tags
         if f >= 2*TAG_FOUR_START:
             tags += (4,)
-        rows.append((winding, tags))
+        if double_one_floor is None:
+            rows.append((winding, tags))
+        else:
+            rows.append((winding, tags, f >= 2*double_one_floor))
     return tuple(rows)
 
 
 @cache
-def one_arm(state, winding, next_tags):
+def one_arm(state, winding, next_tags, allow_double_one=False):
     tag, previous_one = divmod(state, 2)
     answers = []
     for valuation in (1, 2):
-        if valuation == 1 and (previous_one or tag == 1):
+        if valuation == 1 and (tag == 1 or
+                               (previous_one and not (allow_double_one and tag == 2))):
             continue
         next_tag, rem = divmod(tag << valuation, 1 << winding)
         if rem or next_tag not in next_tags:
@@ -118,9 +125,9 @@ def initial(tags, value):
 
 
 @cache
-def transitions(states, value, winding, next_tags):
+def transitions(states, value, winding, next_tags, allow_double_one=False):
     results = set()
-    for arms in product(*(one_arm(x, winding, next_tags) for x in states)):
+    for arms in product(*(one_arm(x, winding, next_tags, allow_double_one) for x in states)):
         sq, digits, moduli = zip(*arms)
         delta = signed(digits)
         if (value-delta) % min(moduli):
@@ -133,16 +140,16 @@ def transitions(states, value, winding, next_tags):
 
 def step(layer, row, next_row):
     return {result for states, value in layer
-            for result in transitions(states, value, row[0], next_row[1])}
+            for result in transitions(states, value, row[0], next_row[1], *row[2:])}
 
 
-def excursions(length):
+def excursions(length, double_one_floor=None):
     # Opposite strict signs cannot be adjacent because |signed digits|<=4.
     count = 0
     max_value = 0
     max_age = 0
-    for phase in phase_tests(0, length):
-        rows = calendar(phase, 0, length)
+    for phase in phase_tests(0, length, double_one_floor=double_one_floor):
+        rows = calendar(phase, 0, length, double_one_floor)
         layer = initial(rows[0][1], 0)
         for age, (row, after) in enumerate(zip(rows, rows[1:]), 1):
             layer = {s for s in step(layer, row, after) if s[1] > 0}
@@ -155,11 +162,11 @@ def excursions(length):
     return count, max_age, max_value
 
 
-def forced_arc(radius, bound):
+def forced_arc(radius, bound, arc=ARC, double_one_floor=None):
     count = 0
     residues = set()
-    for phase in phase_tests(-radius, radius, *ARC):
-        rows = calendar(phase, -radius, radius)
+    for phase in phase_tests(-radius, radius, *arc, double_one_floor):
+        rows = calendar(phase, -radius, radius, double_one_floor)
         layer = set.union(*(set(initial(rows[0][1], value))
                             for value in range(-bound, bound+1)))
         for i in range(radius):
@@ -168,7 +175,7 @@ def forced_arc(radius, bound):
         for i in range(radius, 2*radius):
             nxt = {}
             for (s, h), origins in paths.items():
-                for entry in transitions(s, h, rows[i][0], rows[i+1][1]):
+                for entry in transitions(s, h, rows[i][0], rows[i+1][1], *rows[i][2:]):
                     if abs(entry[1]) <= bound:
                         nxt.setdefault(entry, set()).update(origins)
             paths = nxt
