@@ -60,6 +60,7 @@ def case(length):
     offsets.append(sum(offsets[:4])-sum(offsets[4:]))
     require((offsets[-1]-residues[-1])%modulus==0 and len(set(offsets))==8, "terminal CRT")
     labels = [z+modulus*2**(4*length+30) for z in offsets]
+    odd_sites = [z//c for z,c in zip(labels,tags[-1])]
     for t in range(length-1,-1,-1):
         before=[]
         for j,(z,c) in enumerate(zip(labels,tags[t])):
@@ -69,9 +70,11 @@ def case(length):
             actual=3*x+1
             actual//=actual&-actual
             require(actual==z//tags[t+1][j],"true accelerated odd transition")
+            odd_sites.append(x)
             before.append(prev)
         labels=before
     require(sum(labels[:4])-sum(labels[4:])==18, "physical leak")
+    require(F(max(odd_sites),min(odd_sites)) < F(256,81)+F(1,10000), "true physical width")
 
 
 if __name__ == "__main__":
