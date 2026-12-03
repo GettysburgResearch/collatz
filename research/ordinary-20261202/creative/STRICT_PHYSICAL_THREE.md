@@ -4,7 +4,7 @@ Let \(s>1\) be the least odd site and \(M\) the greatest odd site of a nontrivia
 \[
                                       M>3s .
 \]
-There is no restriction on its odd period or its individual valuations. The claim is source-qualified by the published ordinary verification below \(2^{71}\), the [finite-height calculation](LONG_EXACT_FOUR.md), the [continued-fraction verification](../cycles/LONG_CLOCK_EXCLUSIONS.md), and the [external all-height linear-form bound](../coordinator/EVERY_CYCLE_ODD_SPREAD.md). The latter supplies \(s<2p^{5.055}\) for the potentially narrow cycle, where \(p\) is its least odd period. This is a restriction on hypothetical nontrivial cycles; convergence for every starting integer remains open.
+The odd period and the individual valuations are unrestricted. The direct proof uses the published ordinary verification below \(2^{71}\), a [finite-height calculation](LONG_EXACT_FOUR.md), the [continued-fraction verification](../cycles/LONG_CLOCK_EXCLUSIONS.md), and a [single-profile cycle clock](../coordinator/SINGLE_PROFILE_CYCLE_CLOCK.md). The clock proof gives \(s<2^{400}p^{5.0564}\) at the required odd periods \(p\). It uses the weighted integral and prime-deletion profile of Woods and collaborators, with published explicit prime estimates of Broadbent, Kadiri, Lumley, Ng and Wilk. Woods' stronger [all-height two-logarithm theorem](../coordinator/EVERY_CYCLE_ODD_SPREAD.md) supplies \(s<2p^{5.055}\) as an alternative. Convergence for every starting integer remains open.
 
 The [earlier asymptotic theorem](ANCHORED_SIXTH_DIFFERENCE.md) allows exceptions below three. Here an effective signed-digit code and a finite contradiction on the common native labels of five successive steps exclude the entire residual set. Both the Boolean formula and its 1,266,428-byte compressed proof are reproduced below.
 
@@ -30,6 +30,12 @@ Take the following ten products \(Q(T)=\prod_{a\in J}(T^a-1)\):
 For each product of degree \(d\), use the binary octave whose cutoff lies exactly \(d\) ranks before \(2s\). Write \(E\) for spatial shift, \(Z,c\) for the true integer labels and their tags, \(H=Q(E)Z\) and \(d_c=Q(E)c\). On edges with winding \(m\), \(2^mH'=3H+d_c\). The coefficient masses on each side are at most six, so \(|d_c|\le6\). All unwrapped tags needed by this stencil are one or two. Beyond the rank of \(M\) they are forced two, giving \(d_c=0\) and \(4\mid H\). Write \(q=A-p\) for the rotation. A winding-one arrival can fail the forced-two test only if its source has rank between zero and \(d-k\), inclusive. These bounds follow from the ranks \(d\) of \(2s\) and \(q+d-k\) of \(M\) in this octave.
 
 The [general fifth-order code](../edits/JOINT_FIFTH_MASKS.md) and [its fourth-difference construction](FOURTH_DIFFERENCE_CODE.md) establish the following implication for each of the ten products. On the fixed high arc \(.80<r/p<.90\) put \(V_r=Z_r+4c_{r-q}\). If \(Q(E)V\) has one weak sign on the entire arc, no such narrow cycle exists. The nonpositive case contradicts the geometric fifth-difference main term; the nonnegative case gives enough distinct fourth differences in too few possible digit words. The last, doubled product also satisfies that argument by restricting to its stride classes, as explicitly verified by the general code.
+
+For the direct clock, put \(l=\log_2p\). The fourth differences obey \(|X_a|\le120s(a/p)^4+16p\), so their true diameter is at most \(a^4D\) with \(D=256\cdot2^{400}p^{1.0564}\). The common code length satisfies \(n\le(1.0564l+409)/1.584+2\). The general fifth-order code would require
+\[
+            l-56<1+4\cdot14422+2.556(.585028n+2).
+\]
+At \(l=33,554,432\) its left side exceeds the upper bound for the right side by more than 33,621 bits. The difference grows linearly thereafter, as verified by the [rational clock replay](../coordinator/check_single_profile_clock.py). The direct estimate therefore gives the one-sign contradiction for every product above.
 
 ## Necessary exits on a five-edge block
 
