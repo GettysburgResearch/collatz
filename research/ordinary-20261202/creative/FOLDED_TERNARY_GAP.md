@@ -71,3 +71,9 @@ The three labels at indices \(2j_0,2j_0+180,2j_0+360\) fill a whole ternary trip
 To apply the common-calendar obstruction to this longer offset window, use the [ordinary high-height chart](../coordinator/EVERY_CYCLE_ODD_SPREAD.md) with auxiliary cutoff \(2^{7/8}s\), as in its proof for a full rank window. The 369 labels just used are in that same octave. For one explicit check, the estimate on \(g\) in (2) of the anchored proof gives \(|\log_2(S_{p-q-16}/(2s))|<17/p+p/s\) by comparing the two actual ranks 16 apart. Each of the 369 ranks in the new octave has fraction within \(354/p\) of \(q/p\). The sorted-angle bound \(1/p+p/s\) then places all their physical labels between \(2.9s\) and \(3.1s\), strictly inside \([2^{7/8}s,2^{15/8}s)\). Changing cutoff therefore preserves these labels and their spatial order. In the auxiliary chart the initial 369 fundamental ranks are below \(2s\), by the same angle bound with fixed margin \(1/8\). Thus the three tested offsets share a winding at every chronological date with unwrapped tags in \(\{1,2\}\). Their complete ternary triple is impossible. This proves (2).
 
 Finally \(\log_2((3s+1)/M)\le k/p+p/(2s)\) in the shared octave, so \(\delta<3\ln(2)(k/p+p/(2s))<800/p\) using \(p^2/s<1\). At all heights this gives \(M/s>3-2^{-12954}\); the lower finite range still has the strict bound three.
+
+The possible deficits have separated centers, not merely a common upper bound. For the integer \(k\) in (2), the same normalization gives
+\[
+ \left|\,(3-M/s)-3(1-2^{-k/p})\,\right|<3p/s .
+\]
+Indeed \(M/s=(3+1/s)2^{-k/p+e}\) with \(|e|\le p/(2s)\). Thus along any unbounded sequence below three, every limit point of \(p(3-M/s)\) belongs to the explicit set \(\{3k\ln2:1\le k\le369\}\), since \(p^2/s\to0\). The analogous rank quantization around \(3s+1\) above three also follows in the auxiliary octave whenever it contains \(M\). The finite cap (2) concerns the below-three side.

@@ -16,3 +16,5 @@ The least binary label is \(S_0=L\), an odd state since a further immediate halv
 \quad S=\left\lfloor\frac{2^b S'}3\right\rfloor.
 \]
 On winding-one rows \(S\) is odd. On winding-two rows \(S\) is one or two modulo four. For either winding the forward ceiling also carries \(S+1\) to \(S'+1\). These are identities for a purported cycle at or below width three. They impose no conclusion on the existence of that cycle by themselves.
+
+The ceiling here is the prescribed binary **calendar** map. At the lower seam the autonomous upward grid can instead select \(6s=2(3s)\) between the source multiplied by three and its prescribed target \(4L=6s+2\). The earlier [paired physical orbits](https://github.com/GettysburgResearch/collatz/blob/18e1e6316453a6cb05b4fed9a62e49b8a50cb3ea/research/astra-nine-hour-resolution-20261128/cycles/phase9/PAIRED_PHYSICAL_ORBITS.md) already construct adjacent true backward and translated forward grid orbits for width below four. The common raw interval and the sharply placed forced ranks in the [369-rank bound](FOLDED_TERNARY_GAP.md) use the stricter physical hypothesis here.
