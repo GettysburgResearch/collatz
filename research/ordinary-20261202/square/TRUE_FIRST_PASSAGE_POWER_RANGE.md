@@ -1,6 +1,6 @@
 # The ordinary fixed-barrier exponent on actual prime squares up to a power of the prime
 
-Let \(p\) be uniform on the primes in a nonempty octave \((P,2P]\), and let \(m(x)\) be the minimum of the entire positive shortcut orbit. In Wren’s written [Paper 67, (4.1)](https://rstation.ai/problems/collatz/papers/67), fix the stage parameters giving its bad-landing exponent \(g>1-H_2(\log_3 2)\approx0.05004447\). There is an absolute \(\delta_0>0\) such that, for every \(0<s<g\),
+Let \(p\) be uniform on the primes in a nonempty octave \((P,2P]\), and let \(m(x)\) be the minimum of the entire positive shortcut orbit. [Paper 102, §2, (6)–(7)](https://rstation.ai/problems/collatz/papers/102) specifies the parameters of Wren’s written [Paper 67, (4.1)](https://rstation.ai/problems/collatz/papers/67), giving the explicit stage exponent \(g=1-H_2(\log_3 2)+1/351\approx0.05289348\). There is an absolute \(\delta_0>0\) such that, for every \(0<s<g\),
 
 \[
  \sup_P \mathbb E\big[\min\{m(p^2),P^{\delta_0}\}^{\,s}\big]<\infty.       \tag{1}
@@ -48,3 +48,5 @@ For \(B>Y_0\) the event in (5) is empty. The proof counts actual parameter value
 ## Remove the conditioning over a fixed power range
 
 Choose \(0<\delta_0<\min(.9,\kappa/g)\). Throughout \(L^2\le B\le P^{\delta_0}\), (2) and (5) give \(\Pr(m(p^2)>B)\ll (1+L^4)B^{-g}\). For any \(s<s'<g\), choose a fixed \(D>\max(2,4/(g-s'))\); on \(B\ge L^D\) the right side is \(O(B^{-s'})\). On \(B\le L^D\) use [the finite moving-mark transfer, (3)](SHARPENED_MINIMUM_TRANSFER.md), with any ordinary exponent strictly between \(s'\) and \(g\). Such exponents follow from Wren’s (4.1), §6 and its fixed-barrier-to-uniform conversion, absorbing \(\exp(O(\sqrt{\log B}))\) in the open margin. This gives the same upper bound throughout the smaller range. Tail integration yields (1). For larger barriers the direct bound (5) still holds on the indicated short first passages. The remaining unconditional error in this argument is the actual probability in (2).
+
+The same argument retains arbitrary sets of actual first odd landing labels and their nearly maximal entropy over this power range. [Setwise prime-square landing theorem](SETS_OF_TRUE_SQUARE_LANDINGS.md)

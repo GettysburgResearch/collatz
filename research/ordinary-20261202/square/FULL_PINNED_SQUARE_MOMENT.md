@@ -10,6 +10,8 @@ The same bound holds on odd-square parameters. The pinned Nashida exponent is ab
 
 [Wren, Paper 67, Corollary 2](https://rstation.ai/problems/collatz/papers/67) gives a larger ordinary counting exponent, strictly above \(1-H_2(\log_3 2)\approx0.05004447\), in a written argument with ineffective constants. [PR218, item 3](https://github.com/GettysburgResearch/collatz/blob/de6384b4/research/astra-diagonal-frontier-20261127/mass/PREDECESSOR_MINIMUM_POWER.md) gives the same qualitative improvement under its cited inputs. Substitution into the [prime-root and weak-limit square transfer](SHARPENED_MINIMUM_TRANSFER.md) gives these larger exponents in those two conclusions. For finite prime-square octaves, (1) still has the displayed \(1/250000\) cutoff.
 
+[Paper 102, Theorem 1 and (6)–(7)](https://rstation.ai/problems/collatz/papers/102) specifies the larger ordinary stage exponent \(1-H_2(\log_3 2)+1/351\). Its failure atom gives every ordinary counting exponent below that value. The [later true-first-passage transfer](TRUE_FIRST_PASSAGE_POWER_RANGE.md) reaches this larger exponent on prime squares up to a fixed positive power of the prime.
+
 ## Explicit large-barrier exponent
 
 Put \(L=\log P\) using natural logs. For \(L^{25000000}\le B\le4P^2\), set \(w=(\log B)/250000\). Thus \(100\log L\le w\le 0.00000801 L\) for sufficiently large \(P\). We prove \(\Pr(m(p^2)>B)\ll e^{-w}\). Work on the full odd parameter population and reserve a factor \(O(L)\) at the end for the primes. All error estimates can absorb absolute multiplicative constants by enlarging the onset.
