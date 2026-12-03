@@ -73,6 +73,12 @@ def main():
             require((r // 27 - 1) >> (e + 5) == d, "physical core quotient")
             if e % 2:
                 require(advance(4 * v + 1, 3) == step(v), "bare bad cofactor")
+            elif e >= 8:
+                p = 4 * (v // 3) + 1
+                require(advance(r // 3, e + 5) == 3 * v + 1, "positive nine pilot")
+                require(advance(p, 3) == step(v // 3), "shrunk good cofactor")
+                require(3 * p == 4 * v + 3 and p % 3 == 1, "shrunk bad triple")
+                check_run_exit(2 * v + 1)
     print("verified depth four by available ternary levels", n_four)
     print("verified depth five by valuation phase", n_five)
 

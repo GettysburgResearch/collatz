@@ -1,6 +1,6 @@
 # Every low bad run entry at the least smooth core escapes in logarithmic time
 
-Call an integer bad if its positive ordinary Collatz orbit misses 1, and let `core` strip all factors of two and three. Suppose \(u\) is the least core of any bad integer. Let \(y\equiv1\pmod 6\) be bad with \(y\le6u\). Starting at \(y\), an actual odd-run entry exceeds \(6u\) within \(O(\log(2u))\) ordinary shortcut clocks. This holds for every such entry and for every value of the least exponent \(h\) with \(3^h u\) bad. It bounds a physical exit from a fixed height interval; the orbit above that interval is unresolved.
+Call an integer bad if its positive ordinary Collatz orbit misses 1, and let `core` strip all factors of two and three. Suppose \(u\) is the least core of any bad integer. Let \(y\equiv1\pmod 6\) be bad with \(y\le6u\). Starting at \(y\), an actual odd-run entry exceeds \(6u\) within \(O(\log(2u))\) ordinary shortcut clocks. This holds for every such entry and for every value of the least exponent \(h\) with \(3^h u\) bad. It bounds a physical exit from a fixed height interval. The orbit above that interval is unresolved.
 
 More precisely, the last run either has length at least three, in which case the next run at the crossing entry has a nonsingleton exit, or it has length two and the crossing entry lies in
 \[
