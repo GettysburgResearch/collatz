@@ -112,4 +112,6 @@ def check_restarts():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O so that arithmetic assertions are checked.")
     print(f"{check_rewinds()} shadow chains and {check_restarts()} restart chains verified")

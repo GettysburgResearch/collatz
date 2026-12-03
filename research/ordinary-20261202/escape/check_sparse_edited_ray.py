@@ -37,10 +37,10 @@ def ternary_discrete_log(target, power):
     return exponent, order
 
 
-def next_mark(previous, blocks):
+def next_mark(previous, blocks, even_prefix=0):
     # Select the least dyadic terminal phase reaching the exact rational cutoff.
     numerator = 54 * 27**blocks * (11 * previous + 23)
-    denominator = 55 * 16**blocks
+    denominator = (55 * 16**blocks) << even_prefix
     choices = []
     for terminal in PHASES:
         clock = ((numerator - 1) // (denominator * terminal)).bit_length()
@@ -67,12 +67,20 @@ def next_mark(previous, blocks):
     require(remainder == 0 and packet % 3 == 0, "terminal cylinder")
     launch, remainder = divmod(16**blocks * packet - 23, 11)
     require(remainder == 0, "noninteger launch")
-    require(previous < launch and 2 * launch < 3 * previous + 1, "illegal splice size")
+    output = launch << even_prefix
+    require(previous < output and 2 * output < 3 * previous + 1, "illegal splice size")
+    require(previous < mark and output % 3 == 2, "nonincreasing marks or bad image residue")
+    require((output - shortcuts(previous)) % (1 << even_prefix) == 0, "binary lookahead")
+    require(output != shortcuts(previous), "unmodified splice")
+    for _ in range(even_prefix):
+        require(output % 2 == 0, "non-even prefix")
+        output = shortcuts(output)
+    require(output == launch, "incorrect prefixed launch")
     require(launch % 6 == mark % 6 == 5 and mark % 4 == 1, "odd output residues")
 
     cursor = launch
     for valuation in (1, 2, 1) * blocks:
-        require(previous < cursor < mark and cursor % 2 == 1, "odd intermediate escaped interval")
+        require(launch <= cursor < mark and cursor % 2 == 1, "odd intermediate escaped interval")
         numerator = 3 * cursor + 1
         require(numerator % (2 << valuation) == 1 << valuation, "false odd valuation")
         cursor = numerator >> valuation
@@ -116,8 +124,11 @@ def main():
     # Exercise three blocks at a convenient seed without claiming this packet
     # length is the inductive selector at this smaller replay height.
     next_mark(((1 << 1200004) - 1) // 3, 3)
+    prefix_mark = ((1 << 1200004) - 1) // 3
+    for _ in range(3):
+        prefix_mark = next_mark(prefix_mark, 3, even_prefix=2)
     print(f"10 consecutive edits at each of (initial exponent, blocks) {cases}; "
-          "one separate three-block packet; 10 terminal tails; protected edges through 16384")
+          "a separate three-block packet; three two-halving splices; 10 terminal tails; protected edges through 16384")
 
 
 if __name__ == "__main__":

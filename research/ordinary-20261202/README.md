@@ -1,6 +1,20 @@
 # Ordinary Collatz barriers, 2 December 2026
 
-## Current results after the 3 December checkpoint
+## Attempts to finish the proof, 3 December
+
+**Universal convergence remains open.** The cycle spread bound below still allows a cycle to cross the stated height and return. No result in this checkpoint turns an increase in that constant into a proof. Two routes with a genuine global payoff were tested: proving that tripling preserves convergence, and ruling out escape along one fixed ordinary trajectory.
+
+| Proposed step | What happened when tested |
+| --- | --- |
+| Rule out a class of candidate cycles at every height. | No nontrivial positive cycle can have the odd-step division counts of a repeated word with one entry changed. More generally, a proper rotation of the primitive list must disagree in at least three positions. A rational control shows that combining this with the spread bound still leaves other words. [Cycle proof, small-period check and control](sibling/ONE_VALUATION_EDIT_CANNOT_CLOSE_A_REPEATED_WORD.md) |
+| Extend a known proof that an odd input reaches 1 to a proof for its triple. | Even the inputs that first reach 1 with just one odd departure already require convergence of all Mersenne numbers. An unbounded number of extra odd steps can be necessary to meet the triple during the original proof. An explicit longer witness handles some of these examples, so unrestricted descent is still viable. [Exact first layer and its longer witness](alternative/ONE_ODD_STEP_TRIPLING.md) |
+| Iterate the known smaller-triple comparison after a climb. | The fallback can return the exact starting triple. Waiting for a later exit and restarting can instead increase the triple and its smooth core by an arbitrarily prescribed factor for any fixed number of restarts. The concrete chain starting at 27 still reaches 1. [Ordinary paths and proof](sibling/SINGLETON_SHADOWS_RETRACE_THE_LAUNCH.md) |
+| Use the known cycle restrictions and almost-boundedness estimates to rule out an escaping orbit. | A modified map retains every original cycle and every halving, and still has an explicit escaping orbit. Under the cited first-landing and predecessor inputs it retains the stated population estimates as well. The construction pinpoints the need to use the exact odd equation on the exceptional trajectory. [Construction, assumptions and replay](escape/SPARSE_EDITS_AND_ESCAPING_RAYS.md) |
+| Show that backward paths must lose a fixed fraction of probability before they grow long. | For **any specified finite list** of odd-step exponents, there are arbitrarily high ordinary paths in the predecessor tree of 1 whose canonical probability of following that exact list backward is arbitrarily close to one. The source-qualified theorem also applies in other prescribed predecessor trees. Escape would keep the same earliest integer as the later roots change. [Proof, external inputs and checks](coordinator/REVERSE_PATH_CONCENTRATION.md) |
+
+Three further tests delimit particular proof strategies. [Bounded odd-step comparisons](global-induction/BOUNDED_ODD_COMPARISONS.md) and [arbitrarily repeated words](global-induction/UNBOUNDED_PERIODIC_COMPARISONS.md) constrain what a fixed collection of comparison patterns can accomplish even on the Mersenne subproblem. [Descent on a sufficient set](sibling/BOUNDED_ODD_DESCENT_ON_SUFFICIENT_SETS.md) and [distance between smooth cores](coordinator/DISTANCE_BETWEEN_SMOOTH_CORES.md) show why small certificates can fail. The [shifted prime-weight result](cycles/SHIFTED_PRIME_HEIGHT_OBSTRUCTION.md) tests a candidate for excluding cycles by assigning a decreasing value to each high odd step.
+
+## Cycle spread and earlier ordinary results
 
 **The Collatz conjecture remains open.** The following results concern ordinary positive integers. The sessions' earlier checkpoints and superseded bounds follow below.
 
