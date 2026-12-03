@@ -50,6 +50,12 @@ def main():
             w += 27 * 2**14
         y = (16 * w + 1) // 3
         require(iterate(y, 3) == 6 * w + 1, 'one inverse signed lap')
+        d = (4 * w + 1) // 3
+        require(iterate(6 * w + 1, 3) == iterate(27 * d, 4) == 27 * (w + 1) // 4 - 5,
+                'second incoming bare tower')
+        require(iterate(9 * d, 7) == iterate(27 * d, 7) and y + 1 == 4 * d,
+                'joint core floors at second bare tower')
+        require(iterate(3 * d, 3) + 1 == 3 * (w + 1) // 2, 'good lower power on new tower')
         if r % 9 == 2:
             require(y + 1 == 12 * ((4 * w + 1) // 9), 'negative-shift core')
         elif r % 9 == 8:
