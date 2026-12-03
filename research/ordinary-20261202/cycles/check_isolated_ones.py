@@ -49,6 +49,15 @@ def constants():
             "physical and clock periods disjoint at the join")
     require(Fraction(1000,5055) > Fraction(192,1000)+Fraction(6,2**19),
             "period slope gap")
+    z = 2**26
+    require(z < 70_050_979, "binary finite interval reaches the cubic clock join")
+    cubic_period = Fraction(100*(z-26005), 517)
+    require(cubic_period > Fraction(192*z,1000)+776+6*26+89_000,
+            "physical and cubic clock periods disjoint at the join")
+    require(Fraction(100,517) > Fraction(192,1000)+Fraction(6,2**25),
+            "cubic clock slope gap")
+    require(6*cubic_period > z+3 and cubic_period > 12_000,
+            "height and period of the sparse rank recurrence")
 
 
 def phase_tests(first, last, lower=0, upper=Q):
