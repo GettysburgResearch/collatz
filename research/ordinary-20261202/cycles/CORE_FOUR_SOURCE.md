@@ -1,0 +1,41 @@
+# Small smooth cores in the full bounded cycle alternative
+
+Let a primitive ordinary cycle have odd minimum \(s>1\), odd period \(p\), binary native valuations, and odd maximum \(M\le(16s+7)/3\). Suppose it has no three consecutive valuation-one edges, and that the source \(x\) of every two consecutive valuation-one edges satisfies \(x\ge16s/9-1\). For every \(\varepsilon>0\),
+\[
+                      p\ll_\varepsilon s^{3/10+\varepsilon}.             \tag{1}
+\]
+The fixed-place Subspace Theorem enters the existing four-segment source estimate. If the reported irrationality exponent \(\mu(\log_2 3)\le3\) is used, only finitely many such primitive ordinary cycles exist. The threshold in this conclusion is ineffective. [Four-segment source argument](https://github.com/GettysburgResearch/collatz/blob/d21bac748e705a64b6b57a7996a8ad6282f0bcbf/research/six-hour-20261127/arithmetic/FOUR_COPY_TAILS.md) · [Full-band signed carry](https://github.com/GettysburgResearch/collatz/blob/6795369ac4e604eec342c0b6c08b9a14cd2ca4ec/research/six-hour-20261127/arithmetic/FULL_ANCHOR_ENERGY.md) · [Chudnovsky, Theorem 11.1](https://arxiv.org/html/2610.28079v1#S11)
+
+In the bounded alternative of PR205 put \(s=(3q-1)/2\), where \(3q\) is the least bad multiple of three. For a positive integer write its smooth core for the integer left after removing all factors of two and three. Let \(u\) be the least smooth core among positive integers whose forward orbits meet this cycle. If \(q\le3u\), the two word hypotheses above hold. In particular this covers the global least-core branch on which \(9u\) is bad, by minimality of \(3q\). Equivalently, subject to the two analytic inputs, every bounded primitive cycle of sufficiently large minimum satisfying the PR205 component conditions has a true positive ancestor of core less than \(q/3\).
+
+Indeed, let \(y=2^m a-1\) start a maximal ordinary odd run with a singleton exit, where \(a\) is odd. Every run entry on this cycle is one modulo three, so \(3\nmid a\). The next entry is \((3^m a-1)/2\), whose next exit is also singleton. The positive comparison therefore puts \(3^m a\) in the same component and \(a\ge u\). Its last odd state is \(2\cdot3^{m-1}a-1\le8q-1\), using the exact integer ceiling. Hence \(3^{m-1}\le4q/u\le12\), giving \(m\le3\). A pair of valuation-one edges now starts exactly at a run of length three, where \(x=8a-1\ge8u-1\ge16s/9-1\). At least one such run actually occurs at every height by the independent isolated-ones exclusion; the crest inequality then gives \(4q\ge9u\), strict since \(u\) is odd. The global least-core case uses its own (possibly smaller) \(u\), which is still a valid lower bound on the core of every ancestor of this cycle. [Native run and subsequent merger](https://github.com/GettysburgResearch/collatz/blob/32d722c5d5597846da5dad842c8ea15742abc176/research/astra-fixed-target-closure-20261124/ordinary/README.md) · [All-height isolated-ones exclusion](ISOLATED_ONES_EXCLUSION.md)
+
+## A physical constraint on the local four-copy moment
+
+Use the rank chart \(Z_i=c_ix_i\in[15s/4,15s/2)\) from the isolated-ones proof. Its construction uses only the binary valuations and the full physical ceiling. Write \(\rho=A/p\) and \(f\) for the current rank fraction. On a true chronological edge of winding \(b\) and native valuation \(e\), \(2^e c=2^b c'\). The logarithm of the physical state divided by \(s\) differs from \(\log_2(15/4)+f-\log_2 c\) by at most \(1/p+p/s\). The existing full-band elementary count \(p\le 2^{13}s^{.479}\) makes this error tend to zero on any unbounded sequence of primitive cycles. One also has \(p\to\infty\), because the product clock tends to the irrational \(\log_2 3\) as \(s\to\infty\). The enlarged rational phase cells of the [finite checker](check_core_carry.py) therefore contain all true tag choices eventually. At tag one the native valuation is two by the physical ceiling. If the tag is four and two consecutive valuations are one, then
+\[
+              f\ge\log_2(256/135)-o(1)>.9230008 .
+\]
+The inequality follows from \(x\ge16s/9-1\); the fixed threshold in the checker is .9230000. The rank origin is always fundamental when treating a single trajectory.
+
+Here is how the signed calculation attaches to the physical source estimate. Condition on the initial rank phase cell, the segment and guard endpoints, and the guard words in that estimate. Use the exact rotation \(\rho\) of the given cycle for this conditioning. For example, on the exact rotation allow tag four from .093107, allow tag one through .508150, and allow a tag-four double one from .923100. These enclose the true tests for all sufficiently large cycles and leave over 768 parts per billion before every surrogate boundary. Recording its floor word and these enlarged tests over \(O(n)\) dates subdivides the circle into \(O(n)\) intervals and singletons. In particular each fixed segment has a common calendar with cumulative winding \(F_i\), a common starting tag \(c_0\), and native valuation sums \(E_i\) satisfying \(c_0 2^{E_i}=2^{F_i}c_i\). The other height and endpoint estimates in the four-segment argument use only \(E_i=i\log_2 3+O(1)\) on windows of length \(O(\log s)\), which follows from the bounded physical values and exact product.
+
+Four equal-resolution physical source segments of length \(n\sim(\log_3s)/3\), with guards of length \(\lceil\eta n\rceil\), contribute at most a constant times the geometric mean of their ordinary numerator four-sum energies. The environment cost is \(\exp(O(\eta n)+o(n))\). This is the cited four-segment estimate: fixed-place separation sends each quantized collision in one segment to a true numerator equality, and finite Fourier inversion and Hölder bound the convolution for the four different segments. Multiplying a given segment's numerators by their common \(c_0\) turns a signed equality into
+\[
+           \sum_{i=0}^{n-1}3^{n-1-i}2^{F_i}\sum_{j=1}^{4}\sigma_j c_{i,j}=0,
+           \qquad (\sigma_1,\ldots,\sigma_4)=(1,1,-1,-1).
+\]
+
+Read this equality from the terminal end in blocks of 64 dates. Given all later digits and the four terminal tags, each block has a prescribed signed residue modulo \(3^{64}\) after dividing out the already processed powers of three and the common power of two. The largest count of any such residue with four possibly different terminal tags is at most the largest common-tag zero-residue fourth moment, by Fourier inversion and Hölder on \(\mathbb Z/3^{64}\mathbb Z\). Ignoring the restriction imposed by a subsequent valuation-one run at a block boundary only enlarges the count.
+
+The common-tag fourth moment has an exact reverse recursion. Each arm records its terminal tag and the number of consecutive future ones, initially zero. Enumerate preceding tags and native valuations satisfying the winding identity, the grade mask and the two run restrictions. Starting with carry zero, retain just integral updates
+\[
+            3h_{\rm prev}=2^b h_{\rm next}+c_1+c_2-c_3-c_4 .
+\]
+After \(d\) reverse edges the carry is the signed normalized numerator times \(2^{\sum b}/3^d\), by iteration; hence integrality at all steps is equivalent to the required zero residue modulo \(3^{64}\). There is no restriction on the final carry. The same-sign arms may be sorted, and exchanging signs negates the carry. Ordered multiplicities survive both symmetries.
+
+The replay tests all 520 initial cuts and open-cell representatives (260 schedules). The winding alignment and strict tag margins are those in the isolated-ones certificate. At 64 steps the rational surrogate and the exact rotation, after matching winding cuts, differ by less than \(768/10^9\) in phase; the three stated physical masks leave this margin before subdividing the actual circle. The largest common-tag energy is
+\[
+        2182665582588812560217933386 <3^{.90\cdot64}.
+\]
+Therefore each \(n\)-edge segment has energy \(O(3^{.90 n})\), paying a fixed constant for fewer than 64 remaining edges. Taking \(\eta\downarrow0\) in the four-segment estimate proves (1). For finiteness, the product clock gives \(0<A/p-\log_2 3<1/(2s)\), while (1) with any fixed positive exponent below \(1/3\) gives an approximation exponent strictly larger than three. Reducing \(A/p\), if necessary, only strengthens it.

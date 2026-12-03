@@ -1,0 +1,31 @@
+# The critical linear gain tail already occurs in the first-hit tree of one
+
+**SOURCE-QUALIFIED obstruction to a proposed upper-bound argument.** Work with the positive shortcut map. For an odd source \(n\) reaching one, define \(J_{\rm hit}(n)\in[0,1]\) by adjoining the fallback value one and taking the infimum of \(v/(3^r n)\) over positive ternary-unit rivals meeting the native orbit at the same raw time with native-minus-rival odd count \(r\ge0\). Require that neither trajectory has visited one *strictly before* that meeting. Then for all sufficiently small \(\tau>0\), the set of these convergent odd \(n\) with \(J_{\rm hit}(n)\ge1-\tau\) has lower relative natural density at least \(c\tau\) among all odd positive integers. Thus any attempt to obtain an \(o(\tau)\) near-one tail using only first-hit comparisons fails already inside the ordinary standard component. The unrestricted score on this component tends to zero in density by PR227's lap argument.
+
+The ingredients are the elementary uniform reciprocal tail on distinct shortcut segments and the external reciprocal lower predecessor density for fixed odd ternary units. This adapts the [critical escaping-ray bound](https://github.com/GettysburgResearch/collatz/blob/9b5e82c9a2eaf61f33d11027ec8e0db428aed129/research/edit-cover-20261130/explorer_b/FIRST_LANDING_AND_THE_FRACTIONAL_GAIN_TAIL.md) to a first-hit tree of known convergent integers. Its different conclusion identifies where a bound must use a return or go beyond the first hit.
+
+### The maximizing ordinary incoming ray
+
+For an odd vertex \(u\) whose first visit to one has odd count \(q\) and raw time \(s\), put \(F(u)=u3^q2^{-s}\), including \(F(1)=1\). For even arguments remove the initial factors of two. Along the unique path to its first hit of one, \(F\) is the reciprocal product of the factors \(1+1/(3w)\) over odd departures \(w\). All these pre-hit states are distinct. Thus \(c_0\le F\le1\) for an absolute \(c_0>0\). Moreover the sum of \(1/w\) just over states \(w\ge Y\) tends to zero uniformly over all these paths, by the summable dyadic occupation bound in the [elementary simple-path argument](https://github.com/GettysburgResearch/collatz/blob/9b5e82c9a2eaf61f33d11027ec8e0db428aed129/research/edit-cover-20261130/explorer_a/CHEAP_DATES_FORCE_STANDARD_BASIN_PEAKS.md).
+
+Write \(m=\inf F(u)>0\) over odd ternary-unit vertices of the first-hit tree. Every vertex has a genuine unit parent with smaller \(F\): for exponent \(e\) of the correct parity the inverse is \(w=(2^e u-1)/3\); two of the first three such exponents yield unit parents. At the root omit the inverse edge back to 1 and use e.g. 5. At a true edge,
+\[
+ F(u)-F(w)=F(u)/(3w+1).
+\]
+In particular \(m\) is unattained. Every bounded set of physical vertices is confined to finitely many first-hit depths, since each vertex has a unique finite depth. Thus for any \(Y\), all sufficiently deep vertices exceed \(Y\), and by the reciprocal tail their entire combined contribution to the change of \(F\) on any incoming path is uniformly small.
+
+Take a sequence of finite unit paths from the root whose outer values approach \(m\). At a fixed prefix ending in \(u\), infinitely many of the selected paths extend further since \(F(u)>m\). Their next exponents cannot tend to infinity along a subsequence: in that case the next vertices tend to infinity, and so do the following fixed number of vertices when present, since each parent is at least \((2u-1)/3\). The contribution of those finitely many edges tends to zero, and that of all remaining edges is arbitrarily small by the uniform depth tail. The limiting outer value would be \(F(u)>m\). Consequently successive subsequences stabilize at every fixed depth. Diagonal extraction gives a real positive infinite outward unit ray \(s_0=1,s_1,s_2,\ldots\). The same uniform tail gives \(F(s_j)\downarrow m\).
+
+### Density of the hard first-hit sources
+
+For \(k\ge1\) choose a unit parent \(b_k\ne s_{k+1}\) of \(s_k\) with exponent at most six. Then \(b_k\le64s_k/3\). The odd predecessor sets of all these \(b_k\) are disjoint, since their paths to one first enter the selected ray at different vertices. Each has lower relative density \(\gg1/b_k\) by the [ordinary predecessor bound and its stated inputs](https://github.com/GettysburgResearch/collatz/blob/9b5e82c9a2eaf61f33d11027ec8e0db428aed129/research/edit-cover-20261130/explorer_b/MACROSCOPIC_SCALAR_COMPARISONS_AND_ESCAPE.md). For \(k\ge j\), each such precursor \(n\) has \(F(n)\le F(s_j)\). Any admissible first-hit comparison extends along the *same* suffix to a simultaneous first visit to one, including the case of a meeting at one itself. Dividing the two first-hit identities gives \(v/(3^rn)=F(v)/F(n)\ge m/F(s_j)\), including even unit competitors by removing their initial powers of two. The fallback one also satisfies this bound.
+
+For \(\tau_j=1-m/F(s_j)\) the lower density of the near-one set is therefore
+\[
+ \gg\sum_{k\ge j}1/s_k\ \gg F(s_j)-m \gg \tau_j .
+\]
+Only finite union lower-density inequalities are needed before taking a supremum. The middle inequality follows by telescoping the edge formula and \(F\le1\). Consecutive levels are comparable: a unit parent \(y\) of \(s_{j+1}\) of exponent at most four has \(y\le16s_{j+1}/3\). Thus \(F(s_{j+1})-m\ge F(s_{j+1})/(3y+1)\gg m/s_{j+1}\), whereas \(F(s_j)-F(s_{j+1})\le1/(3s_{j+1})\). The ratios \(\tau_j/\tau_{j+1}\) are bounded. Monotonicity now gives the bound for all small \(\tau\).
+
+### What the obstructing statistic measures
+
+For fixed \(\tau\) a positive lower-density family of genuine convergent sources thus needs a rival that has already visited one, or a meeting after the native source's first visit, to achieve a sufficiently strong gain. By the explicit [cyclic-basin construction](https://github.com/GettysburgResearch/collatz/blob/9b5e82c9a2eaf61f33d11027ec8e0db428aed129/research/edit-cover-20261130/explorer_b/MACROSCOPIC_SCALAR_COMPARISONS_AND_ESCAPE.md), a rival with any prescribed fixed positive ratio bound exists for relative-density one within that basin. The failed estimate here concerns the genuinely more restrictive first-hit rival supply. This obstruction supplies no upper bound for the unrestricted score.
