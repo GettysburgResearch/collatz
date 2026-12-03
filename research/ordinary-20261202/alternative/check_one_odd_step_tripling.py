@@ -51,7 +51,16 @@ def main():
         check(base == 1 and upper == 3 ** exponent - 1, exponent)
         predecessor_crest = 3 ** (exponent - 1) - 1
         check(shortcut(shortcut(predecessor_crest)) == shortcut(shortcut(upper)), exponent)
-        check(valuation(mersenne, 3) == 1 + valuation(exponent, 3), exponent)
+        height = valuation(mersenne, 3)
+        check(height == 1 + valuation(exponent, 3), exponent)
+        witness = 2 ** height * (mersenne // 3 ** height) - 1
+        value = witness
+        for _ in range(height):
+            check(value % 2, (exponent, value))
+            value = shortcut(value)
+        check(value == mersenne - 1, exponent)
+        check(height < 2 or witness < (mersenne - 1) // 2, exponent)
+        check(height < 3 or witness < mersenne // 3, exponent)
 
     source = 459759
     target = shortcut(2 ** 20 - 1)
