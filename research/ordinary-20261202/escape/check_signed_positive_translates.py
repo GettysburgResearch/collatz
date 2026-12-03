@@ -2,6 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction
+from functools import lru_cache
 
 CYCLES = {-1: (1, 1), -5: (3, 2), -17: (11, 7)}
 CONTROL_POWERS = {-1: 0, -5: 2, -17: 5}
@@ -21,6 +22,7 @@ def walk(value, steps):
     return value, odds
 
 
+@lru_cache(maxsize=None)
 def entrance(value):
     odds = 0
     for clock in range(100_000):
@@ -90,6 +92,32 @@ def main():
         target, r, q = entrance(-3**k)
         require(target == c and k + q <= 7 and (2**r) * abs(c) <= 3**(k+q),
                 "uniform control prefactors")
+    unsupported, physical_depths = [], []
+    for j in range(1, 512):
+        c, t, p = entrance(1 - 2 * 3**j)
+        period, odds = CYCLES[c]
+        wind = (j + p) // odds
+        scale = Fraction(2)**(1 + wind * period - t) * 3**(j + p - wind * odds)
+        if scale > 1 or (scale == 1 and c == -1):
+            unsupported.append(j)
+            continue
+        h = max(1, t - 1)
+        w = 3 * (2**h) - 1
+        y = scale * (w + 1) + c
+        require(y.denominator == 1 and 0 < y < w, "smaller physical input")
+        require(walk(int(y), wind * period)[0] == walk(2 * 3**j * w + 1, t)[0],
+                "genuine merger with smaller input")
+        if j >= 74:
+            physical_depths.append(h)
+    require(len(unsupported) == 40 and max(unsupported) == 73 and max(physical_depths) == 4261,
+            "optimal small-exponent numerical census")
+    require(102 * Fraction(15, 16)**72 < 1, "all j >= 512 numerical contraction")
+    for c in CYCLES:
+        for n in range(1, 3 * abs(c) // 2 + 1):
+            target, r, q = entrance(-n)
+            if target == c:
+                require(2**r >= 3**q, "short incoming simple segments")
+    print("ordinary smaller competitor at every j=74..511; maximum h=4261; all j>=512 analytic")
     print("254 whole-cylinder exclusions among j=1..256; only 1,2 remain; largest h=2050")
     print("verified exact j=1,2,7 winding scales and the constants for every j>=256")
 

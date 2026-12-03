@@ -35,7 +35,7 @@ This is stronger than the threshold in that proof for applying Voutier's bound. 
 
 ## Joining the physical code to the cycle clock
 
-Take \(n=\lceil(z+6)/\log_2 3\rceil+1\) true chronological dates. Averaging gives a base at which at most \(k\le .661n\) rows in the offset window may have both tags. This uses \(\eta<\log_2(R_0/2)<.66016\) and the window and angle errors above. If two four-sums of these binary code vectors agree coordinatewise, the true initial integer four-sums agree, by divisibility by \(2^{\lfloor nA/p\rfloor}>8s\). This gives \(W+1\) distinct codewords satisfying the hypothesis of the finite binary four-sum bound.
+Take \(n=\lceil(z+6)/\log_2 3\rceil+1\) true chronological dates. Averaging gives a base at which at most \(k\le .661n\) rows in the offset window may have both tags. This uses \(\eta<\log_2(R_0/2)<.66016\) and the window and angle errors above. If two four-sums of these binary code vectors agree coordinatewise, the true initial integer four-sums agree, by divisibility by \(2^{\lfloor nA/p\rfloor}>32s\). This gives \(W+1\) distinct codewords satisfying the hypothesis of the finite binary four-sum bound.
 
 Pad \(k\) to \(k_* = 74\lceil k/74\rceil\). The finite estimate is \(W+1\le16(k_*+1)^6 2^{.44464k_*}\). Since \(W+1>p2^{-m}/l^6\), \(l<z\), and \(k_*+1<z\), it follows that
 \[

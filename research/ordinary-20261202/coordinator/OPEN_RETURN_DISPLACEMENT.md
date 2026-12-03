@@ -1,6 +1,6 @@
 # A physical displacement bound for open returns and permanent minima
 
-**Finite replay status at this checkpoint.** The wide finite bounds inherit the pending upper occupation slabs in the linked source. The all-height arguments have been reviewed separately.
+**Finite replay status.** The wide occupation cover is complete. Its 480 contiguous lattice receipts and the narrow upper slabs supply the finite ranges used here. The all-height arguments have been reviewed separately.
 
 Let \(x_0,\ldots,x_N\) be consecutive actual positive odd states, let the \(N\) departure states be distinct, and suppose every state, including both endpoints, is at least \(s\). Call the segment sparse if at most \(N/8192\) departures exceed \(4.1s\). The endpoint may repeat a departure. The height \(s\) may be any common lower bound. The following uses the actual division exponents and allows excursions of arbitrary height. [Open residence count, finite lattice and source dependencies](PHYSICAL_OUTLIER_OCCUPATION.md) · [Directed continued-fraction certificate](../cycles/LONG_CLOCK_EXCLUSIONS.md)
 

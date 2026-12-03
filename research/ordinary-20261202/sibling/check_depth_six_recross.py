@@ -19,6 +19,22 @@ def main():
         r = 64*b-5
         require(iterate(4*b-1, 4) == iterate(r-1, 8) == (27*b-1)//4, "merger")
         require((8*b - 1) % 3 == 0, "component multiple")
+    for v in range(35, 10000, 64):
+        d = (27*v-1)//16
+        require(d % 4 == 3 and d % 3 == 2 and d < 2*v, "depth-four cofactor")
+        require(iterate(9*v-2, 2) == 4*d-1 and iterate(4*d-1, 2) == 9*d-1,
+                "depth-four physical launch")
+    for a in range(3, 2048, 4):
+        x = 4*a-1
+        ok = True
+        for _ in range(3):
+            m = ((x+1) & -(x+1)).bit_length()-1
+            if m != 2 or iterate(x,3) % 2 == 0:
+                ok = False
+                break
+            require((3*x+1)//4 < 4*a-1, "first three runs cannot contract")
+            x = iterate(x,3)
+        require(ok == (a%256 == 255), "three singleton runs at signed five")
     for y in range(13, 10000, 6):
         m = ((y+1) & -(y+1)).bit_length()-1
         if m == 2:

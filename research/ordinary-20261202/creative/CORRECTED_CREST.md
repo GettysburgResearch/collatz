@@ -2,6 +2,9 @@
 
 In the bounded-cycle alternative of PR205, let \(3q\) be the least bad multiple of three and \(s=(3q-1)/2\) the least odd site of the selected cycle. Some actual positive ancestor of that cycle has smooth core strictly below \(5q/14\). The smooth core is the positive integer after all factors of two and three are removed. This strengthens the [three-eighths descent](../cycles/CREST_CORE_DESCENT.md). The remaining interval \(14/5<q/u\le3\), for a least bad smooth core \(u\) with \(9u\) bad, is still possible by this argument.
 
+On the branch where all ancestor cores are already known to be at least \(q/3\), the conclusion localizes to a genuine three-odd run. There is an odd \(a\) prime to three, \(q/3\le a<5q/14\), for which \(8a-1,12a-1,18a-1\) are successive actual odd cycle sites and \(27a\) feeds the cycle. Indeed the \(q/3\) floor alone forces all runs to have length at most three and supplies the full word count below. If every three-odd run had \(a\ge5q/14\), the identical physical carry argument and count would give the same contradiction. Consequently the small core comes from one of these actual runs under this weaker floor.
+
+
 The new physical step is a corrected integer sequence on a short interval of ordered rays. On every phase cell our finite carry graph retains a nonzero difference of two pair sums. On a particular interval the surviving difference is exactly the sum of four individually specified integer corrections, with the signs of the original relation. Subtracting those corrections gives a true zero interval for a geometric rank sequence.
 
 ## Physical arm data
