@@ -1,6 +1,6 @@
 # Positive occupation above four times the minimum on unrestricted cycles
 
-**Finite replay status at this checkpoint.** The wide occupation calculation is complete through bit height 29,596,218. Its remaining slabs through 68,500,000 are pending. The narrow upper slabs and 66 middle slabs have completed.
+**Finite replay status.** The lower 441 cells, 66 middle slabs and narrow upper slabs completed. The wide cover now joins 480 contiguous slabs from bit 8,192 through 68,745,201. The calculation reuses previously evaluated exact modular lattice lists at identical upper endpoints and fills intervening gaps with new exact lists. The lists depend only on the upper endpoint. The [stored receipts](occupation_lattice_receipts.txt) give both middle list bounds per slab. The [receipt checker](check_occupation_receipts.py) recomputes the occupation cost and strict inequality at every join; its optional `--lattices` mode regenerates every modular list.
 
 Let \(s>1\) be the least odd member of any nontrivial cycle of positive integers, and let \(p\) be the number of distinct odd members. The following are bounds on actual site counts with **no assumed ceiling on the greatest state or any division exponent**.
 \[
