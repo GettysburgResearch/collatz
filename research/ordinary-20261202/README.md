@@ -1,6 +1,20 @@
 # Ordinary Collatz barriers, 2 December 2026
 
-**OPEN.** The active research interval began at 22:04:49 UTC on 2 December with a requested end at 05:04:49 UTC on 3 December. This opening checkpoint records the starting evidence. It makes no elapsed-time or solution claim.
+## Current results after the 3 December checkpoint
+
+**The Collatz conjecture remains open.** The following results concern ordinary positive integers. The sessions' earlier checkpoints and superseded bounds follow below.
+
+| Question | Current result |
+| --- | --- |
+| How far must a hypothetical cycle rise? | If its least and greatest odd states are s and M, then M > (256/81)s − 16s^(247/250) at every height. [Proof](coordinator/SHRINKING_FOUR_SUM_ARC.md) |
+| How many odd states must be high? | More than one in 8,192 exceed 4.1s in the stated 8,192-to-68,500,000-bit band. The 480 arithmetic receipts join, and a fresh checkout independently regenerated both largest modular lists. [Exact ranges and replay](coordinator/PHYSICAL_OUTLIER_OCCUPATION.md) |
+| Can the least bad core at valuation two lead to the bounded alternative? | Its nonsingleton first exit forces a crossing. The full bounded alternative is excluded through s = 2^137,900,000. Above this height the known period exponents still leave a gap. [Launch](sibling/VALUATION_TWO_NONSINGLETON_CROSSES.md) · [Period bound](cycles/CONVEX_GAP_PERIOD.md) |
+| Can the four-sum proof be extended just by checking more nearby steps? | Above 256/81, eight true positive paths break its mixed-row bound even with arbitrarily long matching histories on both sides. A solution beyond that barrier needs another constraint. [Construction](coordinator/FOUR_SUM_LEAK_ABOVE_THE_BOUNDARY.md) |
+| What applies to a trajectory without assuming it repeats? | A long segment inside a band of ratio 3.15 forces a continued-fraction gap under the stated return condition. [Open trajectory proof](coordinator/OPEN_FOUR_SUM_RETURN.md) |
+
+## Original starting point
+
+The original research interval began at 22:04:49 UTC on 2 December with a requested end at 05:04:49 UTC on 3 December. This opening checkpoint records the starting evidence. It makes no elapsed-time or solution claim.
 
 The shortcut map is T(n)=n/2 for even n and T(n)=(3n+1)/2 for odd n, on positive ordinary integers. The baseline is main at ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a. The latest research inputs inspected are PR225 bdcaaa01525a00fa1b07e5758eb42dbe7867e597, PR226 beed887c472e693b61921034cf47f1406b1f575c and PR227 9b5e82c9a2eaf61f33d11027ec8e0db428aed129. The remaining tasks include constructing a strict sibling for each fixed odd source, controlling the prime-square failure fraction, and excluding exceptional cycle words and escaping ordinary sources.
 
