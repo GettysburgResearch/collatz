@@ -253,3 +253,22 @@ large. Establishing an infinite bounded-error family is consequently
 unavailable as a general descent strategy. The argument does not show
 that one exceptional ordinary source must supply such a family, and it
 does not exclude mergers whose two errors grow without bound.
+
+## Formal verification boundary
+
+[The Std-only Lean file](Pointwise63Chains.lean) proves the shifted
+finite strict inequality, the lower side of normalization, the full
+two-clock meeting transformation, the construction and uniqueness
+of the relative odd grade at a nonrepeating reference, exclusion of
+a specified finite low set above its grades, and the discrete walk
+barrier. Its `Pointwise63.physical_finite_components` applies the barrier
+to actual meetings on a nonrepeating component. It **assumes** the
+finite occupancy of bounded grade ranges and the integer gaps. In the
+written argument those hypotheses follow from Sections 2 and 3, and
+changing the additive origin of the grade only translates the labels.
+Compact nullity, irrational rotation, the limiting heights, and the
+cyclic component proof are outside the Lean file.
+
+The file was compiled locally with Lean 4.36.0 and warnings as errors.
+Separate imports and axiom checks on the ten selected declarations used
+only standard Lean axioms.

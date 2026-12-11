@@ -63,3 +63,7 @@ where the exponent denotes an actual integer length up to a sublinear error. Fac
 Finally all these cuts are block boundaries. If the rank of the C's were one, the nonzero lap identity would make m a generator of the same line. Every cut state would then lie on that line as well by the individual block equations. This proves the lower bound in (1). The argument for that bound does not itself require primality of M.
 
 **Remaining gap.** A space of two or more independent carries need not support this projection onto low powers of three. In particular, one may not assign monomial supports to arbitrary ordinary states by expanding their varying binary digits. The method uses a fixed finite list of rational functions, and the proof of Fact 1 depends on this restriction.
+
+## The finite obstruction in Lean
+
+[Projection.lean](Projection.lean) checks the parity step on signed integers. At a given sufficiently late sequence point, start with an odd denominator at the last cut. The backwards identities introduce only powers of three in the denominators, so the projected values admit a common odd denominator. After multiplying both tracks by it, `CutProjection.prepend` and `Chain.endAt` represent the equations above. `exact_counts` forces the two exponents to agree. The stronger `finite_precision` uses only congruence modulo \(2^{\min(a,e)+1}\) in the first equation. The construction and estimates for the projection itself remain written arguments.
