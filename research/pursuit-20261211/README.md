@@ -24,3 +24,7 @@ The examples and proofs in these directories are exploratory. Each result needs 
 ## Arithmetic progress
 
 [Translated equations](arithmetic/TRANSLATES.md) give a proposed consequence of the classical p-adic Subspace Theorem. In any unbounded sequence of primitive integer cycles with a bounded-order, bounded-mismatch rotation, the distinct block positions in the prime-order layout must admit an additional Laurent relation on a subsequence. The minimum is absent from this second equation. Eliminating the resulting dependent case remains open.
+
+## Visits to a dyadic interval
+
+[The Lean theorem](descent/README.md) proves that every positive orbit visits an odd value in the interval from a power of two up to, but excluding, 65/64 times that power within 739 odd departures. Any orbit avoiding 1 has repeated visits at gaps of at most 624 odd departures. The theorem controls the time between visits. It leaves their relative heights open.
