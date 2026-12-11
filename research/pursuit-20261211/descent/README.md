@@ -139,3 +139,12 @@ and strictly increasing. The first \(r\) transitions, whichever
 admissible ones are selected, cannot leave for a lower octave. For
 \(r\) transitions **and** a further 53 departures take \(K=53(r+1)+1\)
 instead. This construction uses changing positive sources.
+
+## Arithmetic support at arbitrary fixed rank
+
+[The Plücker support argument](PLUCKER.md) gives a proposed written
+extension of the two-coordinate arithmetic estimate to all maximal
+minors, with their common content removed. It uses the p-adic Subspace
+Theorem and a fixed Laurent field. Its proof is separate from the Lean
+section results. The additional cost of auxiliary columns in the bound
+is explicit.
