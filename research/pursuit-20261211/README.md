@@ -1,0 +1,22 @@
+# Ordinary Collatz proof attempts, 11 December 2026
+
+**OPEN.** For the shortcut map on positive integers, the target is that every orbit reaches 1. The even branch sends x to x/2 and the odd branch sends x to (3x+1)/2.
+
+This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps the following questions separate.
+
+* Can an ordinary least counterexample survive all visits to a short interval above a power of two? Entering the interval alone would leave the descent step open.
+* Can the boundary of the mixed binary and ternary representation force termination without bounding the length of a carry in advance?
+* Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
+* Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
+
+## Starting evidence
+
+| Prior work | Frozen head | Limit relevant here |
+|---|---|---|
+| [Rotation denominators](https://github.com/GettysburgResearch/collatz/blob/505d3fe782922904e86477990cc5d41e9110edda/research/astra-infinite-descent-20261127/cycles/ROTATION_DENOMINATORS.md) | `505d3fe782922904e86477990cc5d41e9110edda` | The six-mismatch denominator theorem is asymptotic. Bounded order remains important for larger mismatch counts. |
+| [PR 225](https://github.com/GettysburgResearch/collatz/pull/225) | `bdcaaa01525a00fa1b07e5758eb42dbe7867e597` | The square comparison is unproved. |
+| [PR 226](https://github.com/GettysburgResearch/collatz/pull/226) | `beed887c472e693b61921034cf47f1406b1f575c` | Two-ended smooth-part bounds use external Diophantine inputs. |
+| [PR 227](https://github.com/GettysburgResearch/collatz/pull/227) | `9b5e82c9a2eaf61f33d11027ec8e0db428aed129` | A finite optimizer does not produce a strict improvement at every seed. |
+| [PR 228](https://github.com/GettysburgResearch/collatz/pull/228) | `40982e3712b42f081b0a94d6fc763b48c5deb10c` | The all-depth harmonic lower bound fails. The limiting bound remains open. |
+
+The examples and proofs in these directories are exploratory. Each result needs its own hypotheses and verification. The local Lean version is 4.36.0. No announced proof of abc or an effective Subspace Theorem is assumed.
