@@ -67,6 +67,8 @@ The [return calculation](descent/README.md#the-actual-return-clocks) sharpens th
 
 [Binary windows on high trajectories](pointwise/Pointwise63Window.md) gives a proposed positive lower frequency in **time**. Fix any finite binary word and a band of bit positions, for example the middle third. On any possible escape, a positive proportion of all shortcut dates would be odd states displaying the word inside that band. The same bound holds uniformly on sufficiently high cycles. This counts states, and gives no uniform lower bound on the fraction of matching bit positions within a state. [Lean checks the signed remainder calculation](pointwise/Pointwise63Window.lean). The topological and timing arguments are written.
 
+[Fixed bit positions](pointwise/Pointwise63Absolute.md) deals with a band whose endpoints stay fixed as the state grows. Every fixed word has infinitely many visits in the indicated bands on an escape. For two adjacent ones a [five-bit calculation in Lean](pointwise/Pointwise63Adjacent.lean) helps prove an explicit positive proportion of visits in narrower bands. Confining both ones to positions 1 and 2 would force a visit to 7 modulo 8. The proof allows many possible positions.
+
 [Signed occupation estimate](arithmetic/OCCUPATION.md) bounds the sum of reciprocal absolute values on any simple signed trajectory with fixed odd denominator. [Lean](arithmetic/Occupation.lean) checks the finite counting inequalities. The bound controls the logarithmic error through a stretch of signed remainders. A negative cycle repeated many times can accumulate negative error.
 
 ## Meeting chains on shifted towers
