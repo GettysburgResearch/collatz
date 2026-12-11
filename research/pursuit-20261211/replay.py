@@ -33,11 +33,12 @@ def main():
             if task.returncode:
                 raise RuntimeError(f"{src}\n{log}")
             audits = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", log)
+            empty = log.count("does not depend on any axioms")
             for line in audits:
                 extra = {a.strip() for a in line.split(",") if a.strip()} - STANDARD
                 if extra:
                     raise RuntimeError(f"{src} uses {extra}")
-            print(f"OK  {src}  ({len(audits)} printed axiom lists)", flush=True)
+            print(f"OK  {src}  ({len(audits)} standard lists, {empty} axiom-free)", flush=True)
 
         with ThreadPoolExecutor(max_workers=3) as pool:
             while pending:
