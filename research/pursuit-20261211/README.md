@@ -79,6 +79,8 @@ The [return calculation](descent/README.md#the-actual-return-clocks) sharpens th
 
 [Fixed bit positions](pointwise/Pointwise63Absolute.md) deals with a band whose endpoints stay fixed as the state grows. Every fixed word has infinitely many visits in the indicated bands on an escape. For two adjacent ones a [five-bit calculation in Lean](pointwise/Pointwise63Adjacent.lean) helps prove an explicit positive proportion of visits in narrower bands. Confining both ones to positions 1 and 2 would force a visit to 7 modulo 8. The proof allows many possible positions.
 
+[Testing the last odd departures in a sparse interval](pointwise/Pointwise63Sparse.md) sharpens the adjacent-ones result to **56 consecutive bit positions**, starting at any fixed nonnegative position. The proposed frequency is positive on every escape. [Lean checks the decisive finite alternative](pointwise/Pointwise63Sparse.lean). The two positions of the pair within the 56 can vary.
+
 [Signed occupation estimate](arithmetic/OCCUPATION.md) bounds the sum of reciprocal absolute values on any simple signed trajectory with fixed odd denominator. [Lean](arithmetic/Occupation.lean) checks the finite counting inequalities. The bound controls the logarithmic error through a stretch of signed remainders. A negative cycle repeated many times can accumulate negative error.
 
 ## Meeting chains on shifted towers
