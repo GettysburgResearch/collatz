@@ -20,3 +20,7 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 | [PR 228](https://github.com/GettysburgResearch/collatz/pull/228) | `40982e3712b42f081b0a94d6fc763b48c5deb10c` | The all-depth harmonic lower bound fails. The limiting bound remains open. |
 
 The examples and proofs in these directories are exploratory. Each result needs its own hypotheses and verification. The local Lean version is 4.36.0. No announced proof of abc or an effective Subspace Theorem is assumed.
+
+## Arithmetic progress
+
+[Translated equations](arithmetic/TRANSLATES.md) give a proposed consequence of the classical p-adic Subspace Theorem. In any unbounded sequence of primitive integer cycles with a bounded-order, bounded-mismatch rotation, the distinct block positions in the prime-order layout must admit an additional Laurent relation on a subsequence. The minimum is absent from this second equation. Eliminating the resulting dependent case remains open.
