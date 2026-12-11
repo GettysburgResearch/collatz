@@ -29,6 +29,8 @@ The examples and proofs in these directories are exploratory. Each result needs 
 
 ## Comparing cycles with their rotations
 
+[A direct argument using the classical p-adic Subspace Theorem](descent/BINARY_BASES.md) bounds how much of a possible cycle can agree with a proper rotation in a fixed number of consecutive stretches. As the odd period grows, these stretches together can cover at most about 73.82% of the odd departures and 60.20% of the division steps in the limit. This allows arbitrarily many disagreements outside the chosen stretches. The argument uses two bases of the same vector space and bypasses the polynomial construction. The percentages are asymptotic upper bounds. Typical short, scattered matches are outside this restriction.
+
 [The Wronskian comparison](descent/WRONSKIAN.md) gives a proposed proof that **for each fixed B, only finitely many primitive cycles have a proper rotation differing in at most B positions of the odd valuation word**. It works with arbitrary rotation order and with unbounded individual division counts. It compares two bases in a polynomial model, then applies the result on less than or equal to two laps from the minimum. [Lean checks the finite crossing estimate](arithmetic/Crossing.lean) given an explicit endpoint inequality. The proof of the asymptotic inequality is written, uses the classical p-adic Subspace Theorem and has no effective period threshold. It does not cover a growing mismatch count.
 
 ### Earlier stages of the arithmetic argument
