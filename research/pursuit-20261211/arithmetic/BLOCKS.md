@@ -34,3 +34,7 @@ Every internal excess is paid M times in the lap, hence \(M\sum R_i\le A-p\). In
 For M at least two the last bound is strictly below \(A-p/2\), since \(A>\gamma p\). Thus even after including m, the total logarithmic size of the distinct positive coefficients in (1) saves at least \(p/2-o(p)\) bits against the full binary clock. No assumption on the peak of the orbit was used.
 
 **Where the difficulty lies.** Expanding each P separately and charging C for every occurrence discards this saving. A Subspace Theorem argument must handle repeated coefficients jointly, including any further linear dependencies among their translates by powers of two and three. Small total size alone proves no contradiction. The displayed bound is a bound on a product of integers, not a probabilistic assertion about compressibility.
+
+## Lean scope
+
+[Aligned.lean](Aligned.lean) proves the strict form \((\prod_i C_i)^2 2^p < 2^{2A}\) directly from the actual odd equations grouped into M rows. In Lean, an internal list contains each internal division count minus one. A block with no internal entries has one last step. The inductive predicate `Rows` repeats one layout, with independent last exponents. The lemma `affine` derives each block carry, and `lap_saving` proves the strict inequality, including its clock premise. Run `lean Aligned.lean` with Lean 4.36.0 and Std. The alignment of a mismatch list into this layout and the Diophantine argument in [Translated equations](TRANSLATES.md) are written mathematics.
