@@ -83,6 +83,8 @@ The [return calculation](descent/README.md#the-actual-return-clocks) sharpens th
 
 [Testing the last odd departures in a sparse interval](pointwise/Pointwise63Sparse.md) sharpens the adjacent-ones result to **56 consecutive bit positions**, starting at any fixed nonnegative position. The proposed frequency is positive on every escape. [Lean checks the decisive finite alternative](pointwise/Pointwise63Sparse.lean). The two positions of the pair within the 56 can vary.
 
+[Omitted bands and parity limits](pointwise/Pointwise63Limits.md) considers a fixed binary word on one escaping orbit. There would be a constant width such that the starting positions whose bands see the word infinitely often at odd dates have upper natural density one. Arbitrarily wide omitted bands would require an infinite family of negative rational cycles with common denominator and long repeated laps in the physical parity sequence. The classification is a written argument.
+
 [Signed occupation estimate](arithmetic/OCCUPATION.md) bounds the sum of reciprocal absolute values on any simple signed trajectory with fixed odd denominator. [Lean](arithmetic/Occupation.lean) checks the finite counting inequalities. The bound controls the logarithmic error through a stretch of signed remainders. A negative cycle repeated many times can accumulate negative error.
 
 ## Meeting chains on shifted towers

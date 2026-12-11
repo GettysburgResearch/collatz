@@ -209,7 +209,8 @@ bounded for fixed \(D\), by [the signed occupation estimate](../arithmetic/OCCUP
 Consequently (3) rules out arbitrarily many changes without sufficient
 repetition of a negative signed cycle. There is no such sign issue
 for Section 3 because the ordinary low part is strictly positive.
-
+The following [companion note](Pointwise63Limits.md) explains the
+remaining restriction for arbitrary words.
 
 ## Verification boundary
 
