@@ -57,6 +57,10 @@ The [return calculation](descent/README.md#the-actual-return-clocks) sharpens th
 
 [Cancellation over arbitrary runs](symbolic/Symbolic63Collapse.md) further reduces the signed recurrence to one arithmetically prescribed target and a single correction shared by two indices. It proves cancellation below a specified floor. The control of the correction for larger indices remains open.
 
+## Interior binary digits of a possible escape
+
+[Binary windows on high trajectories](pointwise/Pointwise63Window.md) gives a proposed positive lower frequency in **time**. Fix any finite binary word and a band of bit positions, for example the middle third. On any possible escape, a positive proportion of all shortcut dates would be odd states displaying the word inside that band. The same bound holds uniformly on sufficiently high cycles. This counts states, and gives no uniform lower bound on the fraction of matching bit positions within a state. [Lean checks the signed remainder calculation](pointwise/Pointwise63Window.lean). The topological and timing arguments are written.
+
 ## Meeting chains on shifted towers
 
 [The tower argument](pointwise/Pointwise63Chains.md) tests whether a finite set of bases can be extended to infinitely many exponents through chains of meetings with bounded changes in the two adjusted clocks. Under the cited closed nullity result, every such connected component is finite. This includes unlimited chain lengths and unlimited time to each meeting. The result restricts this proposed proof method. It leaves a single escaping orbit possible.
