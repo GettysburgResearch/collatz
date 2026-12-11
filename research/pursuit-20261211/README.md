@@ -11,7 +11,7 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 ## A restriction on every prospective escape
 
-[Superlinear parity complexity](complexity/README.md) is a proposed argument for an unrestricted necessary condition. For an unbounded positive orbit, let \(P(n)\) count distinct words of n consecutive parity bits, reading one bit per shortcut step. The argument gives \(P(n)/n\to\infty\), even for an arbitrarily slow escape. It uses a finite window after the last crossing of a height threshold, a bounded number of copies of short words, and the written [support theorem](descent/PLUCKER.md). Lean checks the crossing, binary carry formulas, short-period copying and a conditional finite contradiction. Superlinear complexity is compatible with escape, so this does not prove convergence.
+[Superlinear parity complexity](complexity/README.md) is a proposed argument for an unrestricted necessary condition. For an unbounded positive orbit, let \(P(n)\) count distinct words of n consecutive parity bits, reading one bit per shortcut step. The argument gives \(P(n)/n\to\infty\), even for an arbitrarily slow escape. It uses a finite window after the last crossing of a height threshold, a bounded number of copies of short words, and the written [support theorem](descent/PLUCKER.md). Lean checks the crossing, binary carry formulas, short-period copying and a conditional finite contradiction. For each fixed C the [prefix version](complexity/PREFIX.md) forces more than Cn factors in the first O(C²n) bits for all sufficiently large n. Superlinear complexity is compatible with escape, so this does not prove convergence.
 
 ## Starting evidence
 
