@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## A restriction on every prospective escape
+
+[Superlinear parity complexity](complexity/README.md) is a proposed argument for an unrestricted necessary condition. For an unbounded positive orbit, let \(P(n)\) count distinct words of n consecutive parity bits, reading one bit per shortcut step. The argument gives \(P(n)/n\to\infty\), even for an arbitrarily slow escape. It uses a finite window after the last crossing of a height threshold, a bounded number of copies of short words, and the written [support theorem](descent/PLUCKER.md). Lean checks the crossing, binary carry formulas, short-period copying and a conditional finite contradiction. Superlinear complexity is compatible with escape, so this does not prove convergence.
+
 ## Starting evidence
 
 | Prior work | Frozen head | Limit relevant here |
