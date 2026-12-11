@@ -33,6 +33,8 @@ The [lower bound on the rank](arithmetic/LOWER_RANK.md) addresses the opposite c
 
 The [support bound for general rank](descent/PLUCKER.md) gives a [height cap for repeated blocks](arithmetic/EXCURSIONS.md) even in the intermediate cases. In a sequence of primitive cycles whose valuation words have a rotation of fixed order M with bounded mismatch count, the largest odd value would be at most \(2^{((\log_2 3-1)/M+o(1))p}\), where p counts odd departures. [Lean](arithmetic/Peak.lean) checks the finite estimate given a clock bound. The asymptotic input remains a written argument.
 
+[The quotient estimate](arithmetic/QUOTIENT.md) uses exterior products to extend the arithmetic inequality to every subspace of the fixed relation space. It addresses whether dependencies can shift too much of the cost onto a few coordinates.
+
 ## Visits to a dyadic interval
 
 [The Lean theorem](descent/README.md) proves that every positive orbit visits an odd value in the interval from a power of two up to, but excluding, 65/64 times that power within 739 odd departures. Any orbit avoiding 1 has repeated visits at gaps of at most 624 odd departures. The theorem controls the time between visits. It leaves their relative heights open.
