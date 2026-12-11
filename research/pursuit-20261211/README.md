@@ -27,11 +27,15 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 The examples and proofs in these directories are exploratory. Each result needs its own hypotheses and verification. The local Lean version is 4.36.0. No announced proof of abc or an effective Subspace Theorem is assumed.
 
-## Arithmetic progress
+## Comparing cycles with their rotations
 
-[Translated equations](arithmetic/TRANSLATES.md) give a proposed consequence of the classical p-adic Subspace Theorem. In any unbounded sequence of primitive integer cycles with a bounded-order, bounded-mismatch rotation, the distinct block positions in the prime-order layout must admit an additional Laurent relation on a subsequence. The minimum is absent from this second equation. Eliminating the resulting dependent case remains open.
+[The Wronskian comparison](descent/WRONSKIAN.md) gives a proposed proof that **for each fixed B, only finitely many primitive cycles have a proper rotation differing in at most B positions of the odd valuation word**. It works with arbitrary rotation order and with unbounded individual division counts. It compares two bases in a polynomial model, then applies the result on less than or equal to two laps from the minimum. [Lean checks the finite crossing estimate](arithmetic/Crossing.lean) given an explicit endpoint inequality. The proof of the asymptotic inequality is written, uses the classical p-adic Subspace Theorem and has no effective period threshold. It does not cover a growing mismatch count.
 
-The [lower bound on the rank](arithmetic/LOWER_RANK.md) addresses the opposite case. If every boundary value were a rational function of the cut parameters times the minimum, one could retain just the low powers of three and propagate oddness backwards across an entire group of mismatches. This would make two unequal valuations equal. Combining the two proposed written results leaves a carry rank from 2 to b−1 for b block positions. The classical Subspace Theorem is external. Intermediate ranks and rotations with growing mismatch counts are still open.
+### Earlier stages of the arithmetic argument
+
+[Translated equations](arithmetic/TRANSLATES.md) give a proposed consequence of the classical p-adic Subspace Theorem. In any unbounded sequence of primitive integer cycles with a bounded-order, bounded-mismatch rotation, the distinct block positions in the prime-order layout must admit an additional Laurent relation on a subsequence. The minimum is absent from this second equation. This first argument leaves the dependent case open.
+
+The [lower bound on the rank](arithmetic/LOWER_RANK.md) addresses the opposite case. If every boundary value were a rational function of the cut parameters times the minimum, one could retain just the low powers of three and propagate oddness backwards across an entire group of mismatches. This would make two unequal valuations equal. Combining the two proposed written results leaves a carry rank from 2 to b−1 for b block positions. The classical Subspace Theorem is external. The later Wronskian argument handles intermediate ranks for bounded mismatch counts.
 
 The [support bound for general rank](descent/PLUCKER.md) gives a [height cap for repeated blocks](arithmetic/EXCURSIONS.md) even in the intermediate cases. In a sequence of primitive cycles whose valuation words have a rotation of fixed order M with bounded mismatch count, the largest odd value would be at most \(2^{((\log_2 3-1)/M+o(1))p}\), where p counts odd departures. [Lean](arithmetic/Peak.lean) checks the finite estimate given a clock bound. The asymptotic input remains a written argument.
 
