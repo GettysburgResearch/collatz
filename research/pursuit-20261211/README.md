@@ -25,14 +25,18 @@ The examples and proofs in these directories are exploratory. Each result needs 
 
 [Translated equations](arithmetic/TRANSLATES.md) give a proposed consequence of the classical p-adic Subspace Theorem. In any unbounded sequence of primitive integer cycles with a bounded-order, bounded-mismatch rotation, the distinct block positions in the prime-order layout must admit an additional Laurent relation on a subsequence. The minimum is absent from this second equation. Eliminating the resulting dependent case remains open.
 
+The [lower bound on the rank](arithmetic/LOWER_RANK.md) addresses the opposite case. If every boundary value were a rational function of the cut parameters times the minimum, one could retain just the low powers of three and propagate oddness backwards across an entire group of mismatches. This would make two unequal valuations equal. Combining the two proposed written results leaves a carry rank from 2 to b−1 for b block positions. The classical Subspace Theorem is external. Intermediate ranks and rotations with growing mismatch counts are still open.
+
 ## Visits to a dyadic interval
 
 [The Lean theorem](descent/README.md) proves that every positive orbit visits an odd value in the interval from a power of two up to, but excluding, 65/64 times that power within 739 odd departures. Any orbit avoiding 1 has repeated visits at gaps of at most 624 odd departures. The theorem controls the time between visits. It leaves their relative heights open.
 
 The [return calculation](descent/README.md#the-actual-return-clocks) sharpens the gap for an orbit avoiding 1. A return can always be selected after 41 or 53 odd departures. The first positive return can only take 12, 41 or 53 odd departures. The table also specifies exactly how many elapsed shortcut steps force a drop for each type.
 
-The [lower bound on the rank](arithmetic/LOWER_RANK.md) addresses the opposite case. If every boundary value were a rational function of the cut parameters times the minimum, one could retain just the low powers of three and propagate oddness backwards across an entire group of mismatches. This would make two unequal valuations equal. Combining the two proposed written results leaves a carry rank from 2 to b−1 for b block positions. The classical Subspace Theorem is external. Intermediate ranks and rotations with growing mismatch counts are still open.
-
 ## Signed differences
 
 [The four-term recurrence](symbolic/Symbolic63Gradient.md) constructs, from any failure of convergence, one chain of signed differences of a single invariant binary coloring. Lean checks a strict multiplicative bound at every prefix. A finite loop that obeys this bound becomes impossible when the unused signed equations are restored. General exclusion of infinite chains is open.
+
+## Meeting chains on shifted towers
+
+[The tower argument](pointwise/Pointwise63Chains.md) tests whether a finite set of bases can be extended to infinitely many exponents through chains of meetings with bounded changes in the two adjusted clocks. Under the cited closed nullity result, every such connected component is finite. This includes unlimited chain lengths and unlimited time to each meeting. The result restricts this proposed proof method. It leaves a single escaping orbit possible.

@@ -10,7 +10,7 @@ The key point is that the first group of unequal valuations after a long common 
 
 ## Two facts about a fixed field of units
 
-Use logarithms to base two and put \(\gamma=\log_2 3\). As in [the construction of the field](TRANSLATES.md#specifying-the-field), use a Laurent basis u modulo constants. Enlarge it first to cover all individual cut clock factors used below, including both powers of two and powers of three separately. Only a fixed finite number of generators are added. Their heights are \(O(p)\) by the complete clock bound \(A<2p\). Pass to a subsequence on which the normalized valuations of the basis variables at 2 and 3 converge. Give each monomial U its pair of real weights
+Throughout, S consists of infinity, 2 and 3 only. Use logarithms to base two and put \(\gamma=\log_2 3\). As in [the construction of the field](TRANSLATES.md#specifying-the-field), use a Laurent basis u modulo constants. Enlarge it first to cover all individual cut clock factors used below, including both powers of two and powers of three separately. Only a fixed finite number of generators are added. Their heights are \(O(p)\) by the complete clock bound \(A<2p\). Pass to a subsequence on which the normalized valuations of the basis variables at 2 and 3 converge. Give each monomial U its pair of real weights
 \[
    b(U)=\lim v_2(U)/p,\qquad c(U)=\gamma\lim v_3(U)/p.
 \]
