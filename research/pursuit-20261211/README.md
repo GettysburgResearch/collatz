@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Counting exceptions to halving, with no pattern restriction
+
+[The unrestricted interval argument](arithmetic/FREE.md) proposes an exponent of **0.939** for three counts in any m consecutive positive integers. They count starts that fail to halve by shortcut time \(4\lceil (\log_2 m)/3\rceil\), distinct endpoints with odd-step counts at time \(\lceil\log_2 m\rceil^2\), and visits on any simple trajectory. The halving deadline is longer than that of Paper 110. The proposed improvement uses four Fourier factors and a weight change on the suffix with largest excess odd count. [Lean verifies the five-bit energy and exponent](arithmetic/Free.lean). The proof of the bound uses the p-adic Subspace Theorem, is written and gives no effective threshold. It still allows individual exceptions.
+
 ## How often can a path avoiding 7 modulo 8 stay small?
 
 [The occupation argument](arithmetic/SEVEN.md) proposes an upper bound of \(O(X^{3/10})\) on the number of distinct terms at most X in any simple positive trajectory avoiding 7 modulo 8. In particular, the largest term in n consecutive distinct steps of such a path must be at least a constant times \(n^{10/3}\). The proof uses arithmetic separation and four simultaneous parity words. [Lean checks the finite potential and numerical inequalities](arithmetic/Seven.lean). The bound allows rapid escape, and the constant is ineffective.
