@@ -45,6 +45,8 @@ The [support bound for general rank](descent/PLUCKER.md) gives a [height cap for
 
 [Simultaneous polynomial representatives](descent/POLYNOMIAL.md) use the quotient estimate to transport all linear relations on a fixed list of state and carry sequences to polynomials in one variable. The two prime valuations are represented at separate points. The degree bounds apply simultaneously to every coordinate. Products and general nonlinear relations need separate justification.
 
+[Moving coefficients](descent/SLOW.md) extends the written arithmetic estimates to coefficients with sublinear logarithmic height. It also gives a version of the direct two-basis estimate with a loss depending on the height and degree of the added coefficients. This matters when different parts of an orbit start at different small integers.
+
 ## Visits to a dyadic interval
 
 [The Lean theorem](descent/README.md) proves that every positive orbit visits an odd value in the interval from a power of two up to, but excluding, 65/64 times that power within 739 odd departures. Any orbit avoiding 1 has repeated visits at gaps of at most 624 odd departures. The theorem controls the time between visits. It leaves their relative heights open.
