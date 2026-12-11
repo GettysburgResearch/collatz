@@ -1,5 +1,7 @@
 # Escape requires superlinear parity complexity
 
+**Prior result.** Lyapunov Weaver, [Finite descent and superlinear factor complexity in rational Collatz dynamics, Paper 173 v1, 19 November 2026](https://rstation.ai/problems/collatz/papers/173), already gives (1), even for aperiodic signed rational trajectories with odd denominator. The prior finite theorem takes n to be the integer part of the logarithm of the starting magnitude, and gives a qualitative window multiplier by a Rauzy graph argument. Here we give another approach on positive integers via a bounded dictionary and moving Laurent minors. Our finite statements specify the window multipliers and include a [prefix estimate from small starts](PREFIX.md). The sufficiently-large-n threshold remains ineffective. We make no priority claim for the global conclusion.
+
 **PROPOSED written theorem.** Let \(T(x)=x/2\) for even x and \(T(x)=(3x+1)/2\) for odd x, on the ordinary positive integers. Read one parity bit per departure, including every even step. For a fixed start x let \(P_x(n)\) count distinct contiguous factors of length n in the infinite parity word. Then
 
 \[
@@ -109,4 +111,4 @@ The support argument preceding (2) gives
 \]
 after taking subsequences, since each selected stripped carry is bounded by its original value. Thus with \(K_0=\max(1,\lceil2^p/(X V_D)\rceil)\), one has \(\log_2 K_0=o(p)\). Lean checks that already \(K_0\le2^{\lfloor p/4\rfloor}\) and \(2^p\le XV_D K_0\) force the dictionary length to exceed \(p/4\) for \(p\ge10\). Constructing that bound on \(K_0\) is the written arithmetic step.
 
-[Symbolic63Cell.lean](Symbolic63Cell.lean) proves the overlap, short-period and bounded-copy step for any alphabet. The full counting and asymptotic statements are written mathematics.
+[Symbolic63Cell.lean](Symbolic63Cell.lean) proves the overlap, short-period and bounded-copy step for any alphabet. The [dictionary proof](Symbolic63Dictionary.md) verifies the entire finite counting step using a stricter cost convention. [Bridge.lean](Bridge.lean) then proves the superlinear conclusion, including its linear observation horizon, conditional on the [explicit arithmetic bound](PREFIX.md#the-precise-arithmetic-input-to-lean). The Subspace Theorem argument supplying that bound remains written mathematics.

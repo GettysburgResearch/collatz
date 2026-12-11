@@ -1,6 +1,6 @@
 # Linear observation time suffices at every fixed complexity target
 
-**PROPOSED written strengthening of [the complexity theorem](README.md).**
+**PROPOSED finite-prefix version of [the complexity theorem](README.md).** See also [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/173) for the earlier global conclusion and a finite result at the starting height.
 Use one parity bit per step of the ordinary shortcut map. Given an integer \(C\ge1\), put
 \[
  K=4096(C+1),\quad R=4(C+1),\quad p=K\lfloor n/3\rfloor,\quad
@@ -28,3 +28,20 @@ In each interval select the first \(\lfloor n/2\rfloor\) states starting with on
 * In any sequence of primitive cycles with least odd values s and raw periods H, suppose \(n\to\infty,\ \log_2 s=o(n)\) and \(n=o(H)\). The ratio of the number of distinct length-n cyclic parity factors to n tends to infinity. For each C the initial segment from s eventually fits within the simple lap and meets the start bound.
 
 [Prefix.lean](Prefix.lean) checks the finite alternative. Its theorem `Climb.prefix_alternative` has general parameters and gives actual occurrence positions witnessing pairwise distinct factors, or a high window with a bounded initial value. It uses [Climb.lean](Climb.lean) and stock Lean 4.36.0. The number-theoretic exclusion of a low-complexity high window remains outside Lean.
+
+## The precise arithmetic input to Lean
+
+[Bridge.lean](Bridge.lean) combines the [dictionary construction](Symbolic63Dictionary.md), the affine estimates in [Climb.lean](Climb.lean), and the alternative in [Prefix.lean](Prefix.lean). The main conditional theorem is **Climb.superlinear_of_clock**. Its only arithmetic hypothesis is
+\[
+       \forall C\ge1\ \exists n_0\ \forall n\ge n_0,\quad
+                               \texttt{Climb.Clock}\ C\ n.
+\]
+At the parameters p, b above, this property concerns each X with \(X\le 2^{b+1}\) whose first p states are above \(2^b\). Take **any** list D of at most 3K subintervals of that p-bit word and a concatenation of at most 32K copies of entries in D giving the entire word. Then for some integer \(K_0\le 2^{\lfloor p/4\rfloor}\),
+\[
+                 2^p\le X K_0\prod_{W\in D}\max(1,C(W)).
+\]
+The hypothesis imposes no upper bound on the combined dictionary length, nor on the number of distinct factors. Unused and empty entries are permitted.
+
+The written [high-run inequality](README.md#the-cost-of-a-copied-binary-word) supplies exactly this input. In a putative countersequence, stabilize the number of entries, the plan of copies and the zero-carry positions. Empty entries and zero carries may be discarded from the affine expansion. All source entries are physical subintervals, overlapping or otherwise, so their lengths are at most p individually. The last support estimate there gives \(1\le h(X)+\sum_{W\in D} h(\max(1,C(W)))\), before any length bound is applied. This yields \(\log_2 K_0=o(p)\) by rounding the quotient up to a positive integer, a contradiction. The positive gap used to reach that estimate is now \(3/(4K)\).
+
+The Lean conclusion uses the actual bits of the orbit and counts distinct length-n factors by deduplicating a list. The theorem proves the stated horizon for every sufficiently large n on every unbounded positive orbit, **conditional on this arithmetic input**. It has no separate covering hypothesis.
