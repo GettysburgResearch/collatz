@@ -37,6 +37,12 @@ The [return calculation](descent/README.md#the-actual-return-clocks) sharpens th
 
 [The four-term recurrence](symbolic/Symbolic63Gradient.md) constructs, from any failure of convergence, one chain of signed differences of a single invariant binary coloring. Lean checks a strict multiplicative bound at every prefix. A finite loop that obeys this bound becomes impossible when the unused signed equations are restored. General exclusion of infinite chains is open.
 
+[Cancellation over arbitrary runs](symbolic/Symbolic63Collapse.md) further reduces the signed recurrence to one arithmetically prescribed target and a single correction shared by two indices. It proves cancellation below a specified floor. The control of the correction for larger indices remains open.
+
 ## Meeting chains on shifted towers
 
 [The tower argument](pointwise/Pointwise63Chains.md) tests whether a finite set of bases can be extended to infinitely many exponents through chains of meetings with bounded changes in the two adjusted clocks. Under the cited closed nullity result, every such connected component is finite. This includes unlimited chain lengths and unlimited time to each meeting. The result restricts this proposed proof method. It leaves a single escaping orbit possible.
+
+## Replay
+
+Run `python3 research/pursuit-20261211/replay.py` from the repository root with stock Lean 4.36.0 on PATH. This compiles the Lean modules from source in import order using a fresh temporary output directory, treats warnings as errors and checks the printed lists of axioms. The lists concern selected theorems. The Markdown arguments are outside the replay.

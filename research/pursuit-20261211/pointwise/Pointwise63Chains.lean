@@ -308,3 +308,7 @@ theorem physical_finite_components {V : Type} {z B : Nat}
   exact finite_components step gaps proper i
 
 end Pointwise63
+
+#print axioms Pointwise63.normalize_meeting
+#print axioms Pointwise63.exists_grading
+#print axioms Pointwise63.physical_finite_components
