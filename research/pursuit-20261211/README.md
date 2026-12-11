@@ -28,3 +28,5 @@ The examples and proofs in these directories are exploratory. Each result needs 
 ## Visits to a dyadic interval
 
 [The Lean theorem](descent/README.md) proves that every positive orbit visits an odd value in the interval from a power of two up to, but excluding, 65/64 times that power within 739 odd departures. Any orbit avoiding 1 has repeated visits at gaps of at most 624 odd departures. The theorem controls the time between visits. It leaves their relative heights open.
+
+The [return calculation](descent/README.md#the-actual-return-clocks) sharpens the gap for an orbit avoiding 1. A return can always be selected after 41 or 53 odd departures. The first positive return can only take 12, 41 or 53 odd departures. The table also specifies exactly how many elapsed shortcut steps force a drop for each type.

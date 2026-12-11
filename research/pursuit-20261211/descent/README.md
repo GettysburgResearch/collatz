@@ -67,3 +67,75 @@ to reach 1 by the checked finite test. This gives the stated 739 bound.
 **OPEN.** A smaller return for every section point above 1 would suffice
 by strong induction. The crossing argument controls the significand and
 the odd clock. It does not ensure the next section point is smaller.
+
+## The actual return clocks
+
+**PROPOSED, kernel checked.** Start at an odd section point \(n\) in
+octave \(k\), so \(2^k\le n<(65/64)2^k\). Keep all states at least
+2048 through 53 odd departures. This hypothesis holds on any positive
+trajectory missing 1. Write \(q\) for the odd departures to an odd
+section return \(y\) in octave \(l\), and \(a\) for the elapsed number
+of shortcut steps.
+
+A return exists after **41 or 53 odd departures**. Every return with
+\(1\le q\le53\), including the first positive one, satisfies the table.
+
+| \(q\) | \(a+l-k\) | Exactly when \(y<n\) |
+|---:|---:|---:|
+| 12 | 19 | \(a\ge20\) |
+| 41 | 65 | \(a\ge65\) |
+| 53 | 84 | \(a\ge85\) |
+
+In particular, even when the octave is unchanged, a 41-odd-step
+return decreases the actual value. The other two types increase the
+value in that case.
+
+To obtain a return, take 41 odd departures, ending at odd \(u\) after
+\(b\) shortcut steps. If \(2^b u\ge2^{k+65}\), the upper envelope
+\((6145/2048)^{41}<2^{65}\) puts \(u\) in the section. Otherwise,
+take 12 further odd departures. The total lower multiplier is at least
+\(3^{53}>2^{84}\), while the upper multiplier of the additional 12 moves
+is at most \((65/64)2^{19}\). This proves the assertion even if an
+earlier section visit occurs.
+
+For the converse restrictions set \(p=a+l-k\). The two endpoint
+intervals and the multiplier calculation force \(p\ge0\) and
+\[
+     64\cdot 3^q<65\cdot2^p,\qquad
+     64\cdot2^p 2048^q<65\cdot6145^q.
+\]
+These bounds give \(p<107\) when \(q\le53\). Kernel reduction checks
+the finite set of pairs, leaving exactly the three displayed possibilities.
+For each row the lower and upper cumulative multipliers lie in the same
+interval \([2^c,2^{c+1})\), with \(c=19,64,84\) respectively. Comparing
+the actual elapsed factor \(2^a\) proves the last column.
+
+[Direct63Return.lean](Direct63Return.lean) formalizes the two physical
+clocks, this gate, the table, and concatenation of actual returns of
+types 41 and 53. To replay both files, using a temporary output directory,
+
+```sh
+out=$(mktemp -d)
+lean -o "$out/Direct63Band.olean" Direct63Band.lean
+LEAN_PATH="$out" lean Direct63Return.lean
+```
+
+The printed axiom lists for `return_gate`, `descends_iff`, `long_paths`
+and `convergence_of_drops` are all `[propext, Quot.sound]`.
+
+**OPEN.** On a concatenation of the two gate types, let \(G\) be the
+sum of their table entries 65 and 84, and \(A\) the total shortcut
+length. The final octave is exactly \(k+G-A\). The theorem
+`convergence_of_drops` would give universal convergence if each section
+point admitted a finite such path with \(A>G\), or with an actual exit
+below 2048 within the next 53 odd departures. The first missing step is
+to prove this assertion on each fixed ordinary source.
+
+There cannot be a uniform bound on the number of gate transitions
+needed. For any \(r\ge1\), take \(K=53r+1\) and
+\(n=2^{K+6}+2^K-1\). This is a section point. Since
+\(n+1=65\cdot2^K\), the first \(K\) shortcut steps are odd departures
+and strictly increasing. The first \(r\) transitions, whichever
+admissible ones are selected, cannot leave for a lower octave. For
+\(r\) transitions **and** a further 53 departures take \(K=53(r+1)+1\)
+instead. This construction uses changing positive sources.

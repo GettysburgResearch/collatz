@@ -103,12 +103,12 @@ theorem block {B n t q : Nat} (hn : 0 < n) (f : Floor B n t) (hq : q ≤ t) :
 def Section (D y : Nat) : Prop :=
   y % 2 = 1 ∧ ∃ k : Nat, 2^k ≤ y ∧ D*y < (D+1)*2^k
 
-private theorem cancel_right {a b c : Nat} (h : b*a < c*a) : b<c := by
+theorem cancel_right {a b c : Nat} (h : b*a < c*a) : b<c := by
   by_cases hp : c ≤ b
   · exact False.elim (Nat.not_lt_of_ge (Nat.mul_le_mul_right _ hp) h)
   · omega
 
-private theorem cancel_left {a b c : Nat} (h : a*b < a*c) : b<c := by
+theorem cancel_left {a b c : Nat} (h : a*b < a*c) : b<c := by
   by_cases hp : c ≤ b
   · exact False.elim (Nat.not_lt_of_ge (Nat.mul_le_mul_left _ hp) h)
   · omega
@@ -128,7 +128,7 @@ private theorem below {B D q p a k n y : Nat} (hB : 0 < B)
         (Nat.mul_pos (Nat.succ_pos _) (Nat.pow_pos (by decide))) (Nat.pow_pos hB))
     _ = _ := by rw [Nat.pow_add]; ac_rfl
 
-private theorem exp_le {D a b y : Nat} (hD : 0 < D) (hy : 0 < y)
+theorem exp_le {D a b y : Nat} (hD : 0 < D) (hy : 0 < y)
     (hu : D*(2^a*y) < (D+1)*2^b) : a ≤ b := by
   by_cases ha : a ≤ b
   · exact ha
@@ -271,6 +271,10 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
 private theorem small64 : good 115 2047 = true := by decide +kernel
 
+theorem small_converges {n : Nat} (hn : 0 < n) (hs : n < 2048) :
+    ∃ i, i ≤ 115 ∧ Walk n i 1 :=
+  good_sound small64 hn (by omega)
+
 /-- Every positive integer reaches an odd point in [2^k,65*2^k/64)
     in at most 739 odd departures. The first alternative uses at most
     52 blocks of exactly 12 odd departures and the other reaches 1. -/
@@ -283,7 +287,7 @@ theorem hit64_detail {n : Nat} (hn : 0 < n) :
   | inl h => exact Or.inl h
   | inr h =>
     obtain ⟨j,y,hj,w,hy,hl⟩ := h
-    obtain ⟨i,hi,v⟩ := good_sound small64 hy (by omega)
+    obtain ⟨i,hi,v⟩ := small_converges hy hl
     exact Or.inr ⟨j+i,by omega,w.trans v⟩
 
 theorem hit64 {n : Nat} (hn : 0 < n) :
