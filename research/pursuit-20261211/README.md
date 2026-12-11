@@ -32,3 +32,7 @@ The examples and proofs in these directories are exploratory. Each result needs 
 The [return calculation](descent/README.md#the-actual-return-clocks) sharpens the gap for an orbit avoiding 1. A return can always be selected after 41 or 53 odd departures. The first positive return can only take 12, 41 or 53 odd departures. The table also specifies exactly how many elapsed shortcut steps force a drop for each type.
 
 The [lower bound on the rank](arithmetic/LOWER_RANK.md) addresses the opposite case. If every boundary value were a rational function of the cut parameters times the minimum, one could retain just the low powers of three and propagate oddness backwards across an entire group of mismatches. This would make two unequal valuations equal. Combining the two proposed written results leaves a carry rank from 2 to b−1 for b block positions. The classical Subspace Theorem is external. Intermediate ranks and rotations with growing mismatch counts are still open.
+
+## Signed differences
+
+[The four-term recurrence](symbolic/Symbolic63Gradient.md) constructs, from any failure of convergence, one chain of signed differences of a single invariant binary coloring. Lean checks a strict multiplicative bound at every prefix. A finite loop that obeys this bound becomes impossible when the unused signed equations are restored. General exclusion of infinite chains is open.
