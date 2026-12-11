@@ -45,6 +45,8 @@ The [return calculation](descent/README.md#the-actual-return-clocks) sharpens th
 
 [The tower argument](pointwise/Pointwise63Chains.md) tests whether a finite set of bases can be extended to infinitely many exponents through chains of meetings with bounded changes in the two adjusted clocks. Under the cited closed nullity result, every such connected component is finite. This includes unlimited chain lengths and unlimited time to each meeting. The result restricts this proposed proof method. It leaves a single escaping orbit possible.
 
+[Two phases at a real cut](pointwise/Pointwise63Cuts.md) classifies when a fixed signed count of odd steps can recur infinitely often in an escaping component along the integers on either side of a dyadic approximation. The finite congruence test and the transport under tripling are verified in Lean.
+
 ## Replay
 
 Run `python3 research/pursuit-20261211/replay.py` from the repository root with stock Lean 4.36.0 on PATH. This compiles the Lean modules from source in import order using a fresh temporary output directory, treats warnings as errors and checks the printed lists of axioms. The lists concern selected theorems. The Markdown arguments are outside the replay.
