@@ -148,3 +148,12 @@ minors, with their common content removed. It uses the p-adic Subspace
 Theorem and a fixed Laurent field. Its proof is separate from the Lean
 section results. The additional cost of auxiliary columns in the bound
 is explicit.
+
+[Collective mismatch costs](MATCHING.md) uses the support bound on
+integer difference quotients. Its local height inequality charges
+neither the size of the mismatch nor a repeated post-state height.
+On a sequence of cuts it keeps a basis of independent directions,
+including in clusters. Uniform inclusion probabilities on the
+dyadic bases are ruled out when every intervening binary clock has
+a positive normalized limit. The cases with unbalanced dependence
+remain open.

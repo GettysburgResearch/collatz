@@ -35,8 +35,7 @@ weights exist, passing to a subsequence for the generators if needed.
  b(a)=\lim v_2(u^a)/p,\qquad
  c(a)=(\log_2 3)\lim v_3(u^a)/p .
 \]
-Let \(z_1,\ldots,z_n\) be fixed sequences of nonzero integers, each
-coprime to six, with finite
+Let \(z_1,\ldots,z_n\) be fixed sequences of nonzero integers with finite
 \(h_i=\lim p^{-1}\log_2|z_i|\). The same result holds for finite upper
 limits in this last definition. Write \(r\) for their rank over \(K\).
 
@@ -250,7 +249,8 @@ weights from full-box weights therefore proves (3).
 ## Applying the Subspace Theorem
 
 For each place \(v\) choose any independent column set \(I_v\) of size
-\(r\). Write \(h_{i,\infty}=h_i\) and \(h_{i,2}=h_{i,3}=0\). We show
+\(r\). Write \(h_{i,\infty}=h_i\) and \(h_{i,2}=h_{i,3}=0\). The latter are upper bounds, valid
+for all integers and exact for integers coprime to six. We show
 \[
         \sum_v\nu_{\alpha_v}(\Delta_{I_v})
                  \le \sum_v\sum_{i\in I_v}h_{i,v}.                   \tag{5}
