@@ -1,0 +1,41 @@
+# Coordinates for an ordinary Collatz trajectory
+
+**OPEN.** The question is whether every positive integer reaches 1 under
+the shortcut map $T(2n)=n$, $T(2n+1)=3n+2$. This is an exploratory packet.
+A proof about an orbit must keep the same positive integer at every depth.
+
+## A test at the real and ternary places
+
+[One-sided strip](backward/STRIP.md) gives a proposed exact identity.
+Take independent geometric gaps with weights $2^{-k}$, a positive
+exponential seed, and the random affine composition with these gaps.
+Test whether the real output is just above an odd integer matching
+the ternary residue of the intercept. With a strip of width proportional to
+$q^j$ at depth $j$, for $3/4<q<9/10$, the normalized probability tends to
+the sum of $e^{-x}$ over odd starts missing 1. With fixed width it detects
+only escapes. The calculation uses the exact integer inverse tree and no
+hypothesis on a limiting density. Decay at the required relative scale
+is open.
+
+## Starting evidence and recovery
+
+The base of this packet is main at
+`ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. The following are frozen
+starting points. Their research claims retain their original scope.
+
+* [229](https://github.com/GettysburgResearch/collatz/tree/735897e4fb16f4d3f71b384c94b79c97a8bb320c/research/pursuit-20261211)
+  gives bounded return times to a dyadic interval. The change in the
+  exponent on repeated returns is still the issue.
+* [230](https://github.com/GettysburgResearch/collatz/tree/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212)
+  tests a reciprocal sum on predecessors of 4, with explicit analytic inputs.
+* [231](https://github.com/GettysburgResearch/collatz/tree/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212)
+  proposes inverse entropy and real and ternary regularity estimates.
+* [232](https://github.com/GettysburgResearch/collatz/tree/f1732bb93e1f484f235c0ac648fceb9fd2826fd9/research/pointwise-20261212)
+  already preserves the seven real-law drafts, two forecast notes and a
+  marked interval proof. Comparing the earlier working copies also
+  identifies the assembled PowerOrbit.lean file from the row calculations
+  in [231](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/noether/powers/PowerOrbit.lean).
+  The copies match byte for byte. This is a recovery check only.
+
+The strip calculation is independent of those proposals. No announced
+result on abc or absolute shtukas is required.
