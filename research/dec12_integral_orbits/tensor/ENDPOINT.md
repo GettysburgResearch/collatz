@@ -473,3 +473,18 @@ arbitrary tests of the last fixed number of bits of actual
 integer states. When all states lie within boundedly many octaves,
 folding also preserves a dyadic lattice after one common rescaling.
 No general cycle exclusion or descent is asserted here.
+
+## Lean scope
+
+With Lean 4.36.0 and matching Mathlib use
+`lean -DwarningAsError=true Riesz.lean`.
+The declaration `Collatz.Endpoint.riesz_lower` proves the
+finite exponential lower bound including the product expansion
+and logarithmic inequality. The phases of the array are measured
+in radians. Supply the atoms of $\nu$ with their probability
+weights, phases $2\pi\lambda_h y$ and $a=(p/2)^r$.
+Nonnegativity of the signed cosine means and the estimate for
+the sum of the first cosine means are inputs to the declaration.
+The reduction to these hypotheses, arithmetic separation,
+asymptotic estimates and application to integer paths remain
+written arguments.
