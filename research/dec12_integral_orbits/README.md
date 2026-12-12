@@ -24,6 +24,9 @@ Both escape and a second cycle remain possible in the current arguments.
   differences for neighbors in rank.
   [Lean](curves/Calendar.lean) and [the enumeration](curves/check_calendar.py)
   handle finite parts of the alphabet estimate.
+  [Integer thresholds](curves/THRESHOLDS.md) imposes an exact
+  determinant condition on a rounded map at the scale of a single
+  gap. [Lean](curves/Wind.lean) checks the crossing count.
 
 ## A deterministic reduction
 
