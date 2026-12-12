@@ -49,6 +49,15 @@ prescribed date**. Summing it for $h=0$ gives the corresponding
 mean Hamming distance $(2/\sqrt\pi+o(1))H\sqrt n$ for
 $\log(2+|c|)=o(n)$, using the short-horizon bound in §1 below.
 
+For pure translations, relative survival and weak convergence of
+the absolute gap already appear in
+[Leen](https://doi.org/10.5281/zenodo.23268753) and
+[PR 232, LAUNCHES (2)](https://github.com/GettysburgResearch/collatz/blob/fa63693e44312363bec66d8d3acb71dd55c68248/research/pointwise-20261212/capacity/LAUNCHES.md).
+Here the comparison resolves the **ordered** counts on the integer
+lattice and the terminal words with a rate. The logarithmic loss
+in (1) can also be removed for this full law using the stronger
+arithmetic inputs in [Centering](../grid/ORIENTATION.md), G5.
+
 For orientation, the displacement coefficient, survival and
 launch calculations come from
 [PR 230, CAPACITY](https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/ramanujan/CAPACITY.md)

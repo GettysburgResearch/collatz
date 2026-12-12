@@ -49,7 +49,7 @@ we continue the same switching rule with the same distinguished
 level. We give the details of this use of
 [Reflection](REFLECTION.md) to distinguish killing from switching.
 
-* Before the switch all valuations in this block are $O_\lambda(\log m)$.
+* Before the switch all valuations on the m dates in this block are $O_\lambda(\log m)$.
   The proof of [Joint words (2)](JOINT.md) applies up to the switch.
   In fact the visit bounds are used only on retained dates. Excluding
   a specified level by stopping on its first visit just replaces
