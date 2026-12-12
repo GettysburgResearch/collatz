@@ -187,3 +187,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## A narrow window below the coverage threshold
 
 [The optimal count](grid/GRID_WINDOW.md) gives a proposed exact leading term for the largest output set under a moment constraint on the starting integers. It also gives a sharp constant for the logarithmic transition for sparse sets, using the conditional trit estimate of PR 231. [Critical trits](grid/CRITICAL_TRITS.md) estimates the entropy lost at a prescribed inverse clock, including the point of zero entropy surplus. [CriticalTrits.lean](grid/CriticalTrits.lean) checks finite steps including a variance identity, reconstruction and iteration. High entropy still allows the inverse words to miss particular integers.
+
+## The best count for a fixed number of seeds
+
+[Cardinality alone](grid/CARDINAL.md) proposes that the largest fraction of the dyadic grid obtainable from M seeds without a height bound has order $\min(1,(M/\sqrt k)^{1/3})$. In particular a single well-chosen moving seed can attain order $k^{-1/6}$. For $M\le k^{1/5}$ even M consecutive true states achieve the order for typical starts in a specified moving interval. A prescribed crossing state could still be exceptional. [GradeSmoothing.lean](grid/GradeSmoothing.lean) checks progression smoothing and the comparison of grade labels.
