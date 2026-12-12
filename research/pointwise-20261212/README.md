@@ -163,3 +163,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## Words in the leading digits of ordinary states
 
 [Propagation of active trits](sums/TRIT_RUNS.md) and [fixed words in long leading intervals](sums/TOP_WORDS.md) propose an exponent $1-o(1)$ for the number of copies of any fixed word in every macroscopic band of the leading N digits, on almost all dates of a sufficiently long segment. It is enough that every state have N digits and the number of dates divided by N tend to infinity. The binary statement uses odd dates and the ternary statement uses shortcut dates. [TritPropagation.lean](sums/TritPropagation.lean) checks the integer propagation in reverse time. These lower bounds do not establish limiting frequencies.
+
+## The size of a common set of dyadic outputs
+
+[The common support theorem](grid/DYADIC_CORES.md) proposes the same leading constant for an entire range of integer seeds of subexponential size as for the single seed zero. A fixed seed changes only $O_\epsilon(2^k k^{-3/2+\epsilon})$ outputs compared with zero. In particular the unrestricted words starting from each fixed integer with a bounded ordinary orbit have the same asymptotic. [DyadicCores.lean](grid/DyadicCores.lean) checks the finite last-visit construction and conditioning identity.
