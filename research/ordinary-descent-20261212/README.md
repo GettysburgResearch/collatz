@@ -56,3 +56,5 @@ python -B riemann/check_record_cones.py
 [Cycle lengths for the two-branch map](dimer/LENGTHS.md) charges reciprocal weights to distinct endpoints and uses several low circuit starts. The proposed proof derives at least 2233 circuits and more than 3.30 × 10³¹ odd steps from the search input.
 
 [The ternary spectrum](kepler/SPECTRUM.md) studies eigenvectors in Haar spaces. [The collision limit](kepler/COLLISION.md) proposes an answer to the increment question in Weaver’s paper 146 using two residual addresses on each cylinder.
+
+[Exponential cost of late merging](path/LATE.md) uses one biased parity driver in the positive-drift regime, with a second arm on the same affine chart. The exact terminal equality and the exclusion of early agreement are essential.
