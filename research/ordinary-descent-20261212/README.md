@@ -118,3 +118,5 @@ python -B riemann/check_bridge_trace.py
 [Ergodic gap laws](trit/ERGODIC.md) proposes that the ternary entropy rate is the minimum of the gap entropy rate and log 3 for every stationary ergodic gap process of finite mean.
 
 [Patterns in individual odd states](noether/INDIVIDUAL.md) proposes the full lower bound for each fixed word on all but o(q) states of every simple q-state odd path. [An entropy identity for variable numbers of triplings](noether/RETURN_ENTROPY.md) allows irregular sampling.
+
+[Uncorrected traces](riemann/UNCORRECTED.md) recovers the positive densities of both kinds of components. [The logarithmic correction and trit phase](riemann/TRACE_PHASE.md) gives single criteria that test both failures. It does not establish their vanishing.
