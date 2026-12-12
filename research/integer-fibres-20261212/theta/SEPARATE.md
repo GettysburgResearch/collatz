@@ -333,3 +333,11 @@ finite prefixes of actual positive trajectories.
 contains the prescribed long schedules. The quantitative constants
 are for fixed words, so allowing arbitrary decorations that depend
 on the tested trajectory would change the assertion.
+
+[Separate.lean](Separate.lean) checks all three row envelopes,
+their combined logarithmic cost, the denominator and tail
+inequalities, the shift in the product margin and the grid,
+and the finite stage algebra. [check_separate.py](check_separate.py)
+checks the rational constants, three profile extrema on 189 rows
+and 1,350 decorated affine boundaries. The box count,
+approximation argument and passage to finite schedules are written.

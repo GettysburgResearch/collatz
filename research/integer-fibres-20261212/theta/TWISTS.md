@@ -298,3 +298,9 @@ uses only (2).
 growing words through their suffix slopes. If the product set
 expands quickly, several multipliers need not help. No analogous
 bound has been shown for arbitrary positive trajectories.
+
+[Separate.lean](Separate.lean) checks the identity for the capped
+quadratic and the two example margins.
+[check_twists.py](check_twists.py) checks the 29 product classes,
+55 finite inverse expansions and 225 exact interpolation identities.
+The nonvanishing and determinant estimates above are written.
