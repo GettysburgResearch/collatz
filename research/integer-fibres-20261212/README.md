@@ -423,3 +423,10 @@ $S^{1/3-o(1)}$, a positive fraction of triples must have
 at least $S^{0.001}$ representations with equal sums at a
 common list of dates through any fixed multiple of $\log S$,
 up to a bounded endpoint error. See the [integer check](cycles/check_triple_carry.py).
+
+[Projected tags](cycles/ProjectedTags.md) gives a uniform
+positive entropy rate on primitive fourfold cycles after applying
+two fixed polynomials in arbitrary, possibly varying rank shifts
+to the unwrapped tags, except for identically zero factors. See
+[the finite recurrence proof](cycles/ProjectedTags.lean) and
+[the tests](cycles/test_projected_tags.py).
