@@ -339,3 +339,9 @@ second places of the Syracuse trit distribution to one
 explicit family, with a bounded number of candidates at
 each depth. Its strict comparison uses two finite integer
 checks and no strict-column assumption.
+
+[Translated peaks](section/CLUSTER.md) identifies the two
+largest possible limiting excess masses in short intervals.
+[Cluster.lean](section/Cluster.lean) checks the alignment
+congruence and the three finite rows producing the second
+value.
