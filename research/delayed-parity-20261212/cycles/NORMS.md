@@ -35,9 +35,9 @@ which is fixed over the tested interval. For example take
 $F=U^d+V^d$ for any d, or $\prod_{j=1}^k(U+jV)$ for fixed k.
 Even for coincident trajectories the common factor term matters.
 
-**Cycle consequence.** Use [NONCONCENTRATION, part 4](NONCONCENTRATION.md)
-with all its further inputs, including the stated period lower bound
-and Theorem A of the Vojta preprint. Take primitive odd cycles of
+**Cycle consequence.** Use the gcd estimate [INTERSECTIONS (2)](INTERSECTIONS.md)
+with the stated period lower bound. No separate assumption about
+the Vojta preprint is necessary. Take primitive odd cycles of
 period p, minimum $s\to\infty$, with $o(p)$ states at least $4s$.
 For every fixed d and $\epsilon>0$, some $\lambda>0$ works uniformly
 for all the above forms without positive real roots, of height at most $s^\lambda$ and

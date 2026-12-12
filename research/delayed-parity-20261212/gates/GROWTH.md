@@ -1,9 +1,12 @@
-# Long runs in the full binary expansions on an exponentially growing orbit
+# Long runs in full binary expansions, counted by date and by digit
 
-**PROPOSED conditional implication about a fixed positive ordinary
-orbit.** This uses the classical Subspace Theorem argument of
-[LONG_RUNS §§2–3](../grid/LONG_RUNS.md). The hypothesis below
-about the orbit is open. No December 11 preprint is used.
+**PROPOSED written results.** Sections 1–2 use the classical
+Subspace Theorem argument of [LONG_RUNS §§2–3](../grid/LONG_RUNS.md)
+for a fixed orbit with a positive limiting logarithmic growth rate.
+Section 3 uses [FULL_DIGITS](../grid/FULL_DIGITS.md) to give a
+bound on the fraction of marked digits on every nonrepeating
+ordinary orbit, with no growth-rate assumption. No December 11
+preprint is used.
 
 Let \(x_0\) be a fixed odd positive integer and
 \(2^{a_i}x_{i+1}=3x_i+1\), \(a_i=v_2(3x_i+1)\).
@@ -138,3 +141,113 @@ unmarked dates for that threshold. Previously discarded dates
 are still marked at the smaller threshold, proving the lower
 density assertion. Neither existence of such a growing orbit
 nor existence of a positive growth rate on an escape is proved.
+
+## 3. A digit bound without any growth hypothesis
+
+**Additional PROPOSED result using [FULL_DIGITS (3)](../grid/FULL_DIGITS.md).**
+In this section suppose only that the positive odd orbit is
+nonrepeating. Keep the same full bit lengths \(n_i\) and marked
+digit counts \(L_i\) as above. Put \(H_i=\log_3 x_i\),
+\(S_N=\sum_{i<N}H_i\) and
+\[
+   \beta=1-1/\gamma,\qquad
+   \theta=\limsup_{N\to\infty}
+        \frac{\sum_{i<N-1,\ a_i=1} H_i}{S_N}.
+\]
+Then
+\[
+ \boxed{\displaystyle
+   \limsup_{N\to\infty}\frac{\sum_{i<N}L_i}{\sum_{i<N} n_i}
+          \le(1-\delta^2)\beta\theta\le(1-\delta^2)\beta .}        \tag{5}
+\]
+This weights each date by its digit count, allowing a small set
+of unusually tall states to contribute a large share of the digits.
+The same bound applies to families of simple paths with
+\(H_0^2=o(S_N)\), using the corresponding family limsup.
+In particular it applies to complete simple laps based at a
+minimum with \(\log x_0=o(N)\).
+
+### Integrating the local count
+
+Let \(r_i(v)\) count all runs on row i with length at least
+\(v n_i\). We show for every \(0<v<1\) that
+\[
+      \limsup_N \frac{\sum_{i<N} H_i r_i(v)}{S_N}
+                      \le 2(1-v)\beta\theta .                    \tag{6}
+\]
+Distinctness gives \(S_N\gg N\log N\). Fix \(1<q<K\),
+\(0<\epsilon<v\) and \(\eta>0\). For every real \(M\ge M_0\)
+with \(M_0\) sufficiently large, select
+\(T(M)=\{i<N:M\le H_i<qM\}\). Split the dates into consecutive
+intervals of length \(\lfloor KM\rfloor\) with a uniformly
+random offset, truncating the first and last intervals.
+Apply FULL_DIGITS (3) on each interval I with threshold v,
+which is allowed because \(v n_i\ge v\log_2 x_i\).
+Absorb its error by \(\eta\) times the component integral
+as explained after that estimate. This gives
+\[
+ (1-\epsilon/v)\sum_{i\in T(M)} r_i(v)
+   \le(1-v+\eta)\int_{\epsilon M}^{qM}
+                         \mathbb E\sum_I n_I(u)\,du,               \tag{7}
+\]
+where \(n_I(u)\) counts components of \(\{H_i\ge u\}\) in I
+meeting \(T(M)\).
+
+Let \(\mathcal C_u\) be the components on the full interval
+of N dates, and \(h(C)=\max_{i\in C}H_i\).
+A component meeting \(T(M)\) has \(M\le h(C)\).
+Every cut inside a component adds at most one to the count,
+and each possible cut has probability \(1/\lfloor KM\rfloor\).
+Consequently
+\[
+ \mathbb E\sum_I n_I(u)
+       \le \sum_{C\in\mathcal C_u}1_{\{M\le h(C)\}}
+                       +\frac{2}{KM}\sum_{i<N}1_{\{H_i\ge u\}} .
+\]
+Integrate in u over the range in (7), then in M from \(M_0\)
+to infinity. The first term costs at most
+\(\int_0^\infty\sum_{C\in\mathcal C_u}h(C)\,du\).
+For the second, a date i contributes only for \(M\le H_i/\epsilon\),
+and the u interval has length at most \(qM\), giving a total
+at most \(2q S_N/(K\epsilon)\).
+
+Write \(n(u)=|\mathcal C_u|\). Each component at height u
+with maximum at least t, for \(t>u\), contains a distinct
+component at height t. Thus
+\[
+ \begin{split}
+   \int_0^\infty\sum_{C\in\mathcal C_u}h(C)\,du
+       &\le \int_0^\infty
+            \left(u n(u)+\int_u^\infty n(t)\,dt\right)\,du\\
+       &=2\int_0^\infty u n(u)\,du
+         =H_0^2+\sum_{i<N-1}(H_{i+1}^2-H_i^2)_+ .
+ \end{split}
+\]
+The last equality counts components by their first date.
+Only \(a_i=1\) gives positive rise, then
+\(H_{i+1}-H_i=\beta+O(1/x_i)\).
+The last display is therefore at most
+\(2\beta\sum_{i<N-1,\ a_i=1}H_i+o(S_N)\),
+using \(H_0^2=o(S_N)\), \(H_i/x_i=O(1)\) and \(N=o(S_N)\).
+
+On the left of (7) the integral over M counts each row with
+weight \((1-1/q)H_i\) up to a loss at most \(M_0\). The total
+error is \(O_v(NM_0)=o(S_N)\). Divide by \(S_N\) and take
+the limsup to obtain
+\[
+ (1-\epsilon/v)(1-1/q)
+    \limsup_N\frac{\sum_{i<N}H_i r_i(v)}{S_N}
+       \le (1-v+\eta)\left(2\beta\theta+\frac{2q}{K\epsilon}\right).
+\]
+Let K tend to infinity, then q to infinity, then \(\epsilon,\eta\)
+to zero. This proves (6).
+
+Finally (6) also holds with weights \(n_i\) instead of \(H_i\)
+in both numerator and denominator since \(n_i=\gamma H_i+O(1)\)
+and \(r_i(v)\le1/v\). On each row
+\[
+            L_i/n_i=\delta r_i(\delta)+\int_\delta^1 r_i(v)\,dv .
+\]
+Using (6) and the uniform bound \(1/\delta\) in this integral
+gives (5), since
+\(2\delta(1-\delta)+2\int_\delta^1(1-v)\,dv=1-\delta^2\).

@@ -1,4 +1,44 @@
-# Delayed parity disagreements and moving dyadic supports
+# Ordinary binary runs, delayed parity disagreements and moving dyadic supports
+
+## Ordinary positive odd trajectories
+
+**PROPOSED written results.** Here \(2^{a_i}x_{i+1}=3x_i+1\)
+on odd states and \(\gamma=\log_2 3\).
+
+* [G23](FULL_DIGITS.md) bounds the number of all maximal
+  binary runs of length at least \(\delta\log_2 x_i\) on a
+  simple path of N odd states by
+  \[
+   (1-\delta)\left(\log_3 x_0+
+        (1-1/\gamma)\#\{i<N-1:a_i=1\}\right)+o_\delta(N).
+  \]
+  This uses the full digits with no growth-rate hypothesis.
+  In particular, on any fixed nonrepeating positive odd orbit,
+  at least \(1/\gamma\) of the dates in lower density have no
+  such run for each fixed \(0<\delta<1\). The proof tracks
+  real rational centers across components of the orbit above
+  varying height levels.
+* [G21 and G22](RECTANGLE.md) give the sharp bound
+  \((1-\delta)L/\gamma+o(L)\) on the total number of runs
+  of length at least \(\delta L\) in the first L binary digits
+  of each of at most CL odd states above \(2^L\), for any
+  fixed C. On every nonrepeating trajectory the longest run
+  in the first \(\lfloor\log_2 i\rfloor\) digits is \(o(\log i)\)
+  in density. The note gives sharp exponential counts when the
+  starting octave leaves L spare bits after fixing the halving
+  word.
+* [G19 and G20](LONG_RUNS.md) use a triangular board with
+  roughly \(\gamma i\) leading digits on row i of m.
+  Up to the date when the accumulated halving exponents exceed
+  \(\lfloor\log_2 x_0\rfloor\), runs of length at least
+  \(\delta\gamma m\) cover at most half the board asymptotically.
+  The note gives the sharp curve and a real analogue of the
+  arithmetic realization and counting theorem below.
+
+These proofs use the classical rational S-adic Subspace Theorem.
+Their thresholds are ineffective. They restrict possible escapes
+and finite ordinary paths without excluding either an escape or
+a nontrivial cycle.
 
 ## Pairs of Haar parity tapes
 

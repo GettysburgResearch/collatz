@@ -46,6 +46,25 @@ zero in density over the dates. Indeed the omitted suffix has
 length \(o(L)\). This is a restriction on long runs. It does
 not assert equidistribution of words.
 
+**Fixed-orbit consequence.** On every nonrepeating positive
+ordinary odd orbit the longest run in the first
+\(\lfloor\log_2 i\rfloor\) digits of \(x_i\), using all
+available digits on shorter rows, is \(o(\log i)\) in density
+over dates i. To see this, through date N use
+\[
+               L=\lfloor\log_2 N-3\log_2\log_2 N\rfloor .
+\]
+Partition into intervals of length \(\lfloor CL\rfloor\)
+and a possible shorter one. Discard any containing a state
+below \(2^L\). There are at most \(2^L\) such intervals by
+distinctness, costing \(O(CL2^L)=o(N)\) dates for fixed C.
+For \(\epsilon N\le i\le N\), the additional digits beyond
+the first L are \(o(\log N)\) uniformly for fixed
+\(\epsilon>0\). Apply (1) at half the desired fractional
+threshold to the remaining intervals. Then take C large
+and \(\epsilon\) small. The same reasoning works for
+\(\lfloor B\log_2 i\rfloor\) digits with any \(0<B\le1\).
+
 ## 2. Matching exponential counts
 
 Suppose \(L/\gamma\le N\le CL\). Prescribe any N positive halving

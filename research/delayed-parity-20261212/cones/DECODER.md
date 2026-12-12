@@ -1,10 +1,12 @@
 # Separating an individual positive input and date by two extra halvings
 
-**PROPOSED written theorem.** A translate of one ternary
-martingale difference recovers the ordinary endpoint, the odd
+**PROPOSED written theorem.** A prescribed translate of the ternary
+martingale differences recovers the ordinary endpoint, the odd
 grade and the weighted mass at any prescribed raw date, in sum
-norm with a rapidly decreasing error. The translate uses two
-extra halvings on the signed fixed point. At explicitly selected
+norm with a rapidly decreasing error. At dates up to
+\(e^{0.4l}\) we obtain an elementary exponential error. At all
+dates we use LP for a weaker, superpolynomial error. The translate
+uses two extra halvings on the signed fixed point. At explicitly selected
 dates it can be replaced by the ordinary neighboring block
 \(3^j+y\) for every tested entry. A positive sum over a sparse
 set of these blocks has a limit proportional to the overall
@@ -12,12 +14,13 @@ surviving mass. We do not show that this limit vanishes.
 
 Use [SIBLINGS](SIBLINGS.md), the value of c from [PEAK](PEAK.md)
 and the separation argument of [RANKS §2](RANKS.md). The analytic
-input for the sum-norm estimate is the LP comparison cited in
+input for unrestricted dates is the LP comparison cited in
 SIBLINGS §1. Only the existence, positivity and rapid convergence
 of \(c_l\) from PEAK §1 are needed. The finite maximum certificate
-is unnecessary for this result. The last section also uses
+is unnecessary for this result. Sections 4–5 also use
 [TRIT §3](../harmonic/TRIT.md) and, for the interpretation of
-the limit, the simple-path and positive-density inputs of TRIT.
+the overall limits, the simple-path and positive-density inputs of
+TRIT and [CURRENT](../harmonic/CURRENT.md).
 
 ## 1. The sum-norm statement
 
@@ -32,19 +35,19 @@ and write
 Take the geometric-gap rows \(W_j\) of SIBLINGS and
 \(\Delta_j=W_{j+1}-W_j\). For large l put
 \[
- L=\lfloor\sqrt l\rfloor,\qquad
+ L=\lfloor l/1024\rfloor,\qquad
  a_1=\lfloor l/4\rfloor,\quad a_2=\lfloor l/2\rfloor,\qquad
  Z=-1+\tfrac12(3/2)^{a_1}+\tfrac14(3/2)^{a_2}.
 \]
 Only ordinary positive odd inputs \(1\le x\le2^L\) are used.
-For any raw date \(n\ge L\) define a ternary shift and a window
+For any raw date \(n\ge1\) define a ternary shift and a window
 of positive integer pairs by
 \[
         s=2^{-n}(Z-x)\bmod3^{l+1},\qquad
  \mathcal W_{n,l}=\{(j,y):1\le j\le n,\quad
                    2^{-L}\le 3^j2^{-n}/y\le1\}.
 \]
-In this window \(y\le3^j\) automatically. Define an array
+If \(n\ge L\), then \(y\le3^j\) automatically. Define an array
 extended by zero to all other positive integer pairs,
 \[
    K_{n,l,x}(j,y)=\mathbf1_{\mathcal W_{n,l}}(j,y)
@@ -62,11 +65,22 @@ For every \(B>0\), uniformly in x and n as above,
                           \ll_B l^{-B}.
  \qquad}                                                         \tag{1}
 \]
-Here \(c=\lim_l(2/3)^l\Delta_l(-1)>0\). The same estimate
-holds if each K entry is replaced by its absolute value or
-its positive part. In particular for any fixed escaping odd x,
+Here \(c=\lim_l(2/3)^l\Delta_l(-1)>0\). There is also
+an absolute \(\rho>0\) for which the left side is bounded by
+\[
+                   O(e^{-\rho l}+l n(2/3)^l)                    \tag{1a}
+\]
+without any mixing input. This gives exponential accuracy for
+\(n\le\exp((\log(3/2)-\epsilon)l)\) at each fixed
+\(\epsilon>0\). If the window and source range use
+\(\lfloor\sqrt l\rfloor\) instead of L, the same proof by
+restriction gives (1), with a possible additional
+\(O(2^{-\lfloor\sqrt l\rfloor})\) in (1a) for omission
+of the matching term.
+The same estimates hold if each K entry is replaced by its
+absolute value or its positive part. In particular for any fixed escaping odd x,
 at all sufficiently large l, **simultaneously at every**
-\(n\ge L\) the unique largest entry gives its exact grade and
+\(n\ge1\) the unique largest entry gives its exact grade and
 endpoint. This uses that \(U(x)>0\) on escape. The estimate
 has an additive error, so for very small masses it need not
 identify the endpoint.
@@ -81,18 +95,32 @@ the window is
                    (Q_t(u),T^tu)=(j,y)}}
                  \frac{U_t(u)}u b_l(u+2^t s).                    \tag{2}
 \]
+This identity uses only inversion of the final j gaps at y,
+which works at every positive y, including \(y>3^j\).
 There is absolute convergence for each pair, and the window
-is finite. We use signed cancellation to discard the largest u,
-then an absolute estimate for intermediate u.
+is finite. For the all-date bound we use signed cancellation to discard
+the largest u, then an absolute estimate for intermediate u.
 
 For fixed u, \(3^{Q_t(u)}2^{-n}/T^tu=2^{t-n}U_t(u)/u\).
 This quantity increases at every step by a factor in
 \([3/2,2]\). Thus at most \(O(L+1)\) dates t contribute
 in the entire window. Every such date has \(t-n\ge-L\).
 
-### The signed tail
+### Two tail cutoffs
 
-The contribution in sum norm from \(u\ge2^{C_B l}\)
+For (1a) use a purely elementary truncation. In an octave
+\(2^i\le u<2^{i+1}\) with \(i\ge8n+4l\), a contributing date
+must have \(t\ge i+n-L\) by the affine lower bound
+\(3^j2^{-t}u\le y\le 3^j2^{L-n}\). Thus
+\(Q_{\lfloor i/2\rfloor}(u)\le n\le i/8\).
+The binomial tail on a complete binary period is exponentially
+small in i. Using \(|b_l|\ll1\) by SIBLINGS (6) and summing over
+the \(O(L+1)\) possible dates per u costs exponentially little
+in l, even in absolute value.
+
+For the uniform bound (1), (1a) suffices when \(n<L\).
+For \(n\ge L\) we use signed cancellation. The contribution in
+sum norm from \(u\ge2^{C_B l}\)
 is \(O_B(l^{-B})\) for an appropriate integer \(C_B\).
 Here are the changes to the proof of SIBLINGS §3 needed for
 the sum norm. Use any test \(\omega(j,y)\) bounded by one
@@ -142,15 +170,18 @@ signed row in supremum norm by SIBLINGS (6). The resulting
 majorant is a constant times \(f_{h_i}\). Its mean on each
 period of length \(3^{h_i}\le 2^i\) is \((2/3)^{h_i}\).
 
-Put \(d=t-n\). The weight for a contributing date in this
-octave is bounded by \(\min(2^{-i},2^{-d})\) by the upper
-window condition. For any given d, the translate
-\(\xi=2^{n+d}s\) is fixed, so (3) bounds the absolute cost,
-summed over all \(d\ge-L\), by
+Put \(d=t-n\). In the octave a contributing date satisfies
+\(d\ge i-L\), since \(2^d U_t(u)/u\ge 2^{-L}\).
+Its weight is bounded by \(\min(2^{-i},2^{-d})\) by the upper
+window condition. For given d, the translate
+\(\xi=2^{n+d}s\) is fixed. Thus (3) bounds the absolute cost,
+summed over all \(d\ge i-L\), by
 \[
-                      O((1+i+L)(2/3)^{h_i}).
+                      O((1+L)(2/3)^{h_i}).
 \]
-The sum on \(L\le i<C_B l\) is exponentially small in L.
+The sum on \(L\le i<C_B l\) is exponentially small in l.
+For the elementary cutoff \(L\le i<8n+4l\), summing this bound
+costs \(O(e^{-\rho l}+l n(2/3)^l)\) with some \(\rho>0\).
 For \(1\le u<2^L\), terms with \(d>2L\) cost \(O(2^{-L})\)
 in all by the bound \(2^{-d}\). Thus in (2) it remains to
 consider only
@@ -162,38 +193,37 @@ consider only
 
 For (4) the argument of \(b_l\) in (2) can be represented by
 the exact dyadic \(z'=u+2^d(Z-x)\), since \(b_l\) has period
-\(3^{l+1}\). We claim uniformly that, for any \(B'>0\),
+\(3^{l+1}\). We claim uniformly that, for some absolute \(\rho'>0\),
 \[
           b_l(z')=\tfrac38 c\,\mathbf1_{(u,d)=(x,0)}
-                             +O_{B'}(l^{-B'}).                   \tag{5}
+                             +O(e^{-\rho' l}).                   \tag{5}
 \]
 The key here is to exclude competitors at **earlier** dates,
 including \(d<0\), not covered by RANKS (6).
 
 Use chronological gaps \(F_g(v)=(3v+1)2^{-g}\).
-Truncate at \(R_0=\lceil C_{B'}\log l\rceil\) total excess
-in the l-gap expansion of \(b_l(z')\) from its bounded initial
-row \(b_0\). This costs \(O_{B'}(l^{-B'})\) by SIBLINGS (6).
-Every retained word has a suffix w of exactly
-\(k=l-\lfloor l/4\rfloor\) gaps satisfying
+Set \(k=l-\lfloor l/4\rfloor\). Expose the final k gaps
+of \(b_l(z')\), truncating their total excess at L.
+This costs \(O(e^{-c'L})\) for some absolute \(c'>0\)
+by SIBLINGS (6) and boundedness of the remaining row.
+
+For a retained legal suffix w, the inverse \(v=F_w^{-1}(z')\)
+is a **signed odd integer**. Indeed the denominator of \(z'\)
+divides \(2^{a_2+2+L}\), so \(2^{k+r(w)}z'\) is even.
+Subtracting the odd intercept numerator and dividing by \(3^k\)
+is integral by legality. Moreover
 \[
-                            F_w(-1)=z'                           \tag{6}
+  |z'|\ll2^{3L}(3/2)^{a_2},\qquad
+  |v|\le 2^L(1+(2/3)^k |z'|)\le2^{L+1}
 \]
-as dyadics. To see this, take \(H=32L\). Among the first
-\(l-k\) gaps there must be H consecutive gaps one for large l,
-since \(H(R_0+1)=o(l)\). The suffix v after this run has length
-\(i\ge k\), and \(F_v(-1)\equiv z'\bmod3^{i+H}\).
-The binary denominator of \(z'\) divides \(2^{a_2+2+L}\),
-and \(|z'|\ll 2^{3L}(3/2)^{a_2}\).
-Consequently \(2^{i+r(v)}\) clears both denominators and
-the absolute difference afterwards is bounded by
+by the intercept bound of SIBLINGS §2. If \(v\ne-1\),
+\(b_{l-k}(v)\) is exponentially small by SIBLINGS (7) since
+\(|v|\le e^{(l-k)/10}\). All coefficients sum to \(O(1)\).
+Hence only suffixes satisfying
 \[
-        2^{R_0}3^i(1+O(2^{3L}(2/3)^{i-a_2}))<3^{i+H}.
+                       F_w(-1)=z'                                \tag{6}
 \]
-Hence \(F_v(-1)=z'\). Starting with the first raw zero from
-\(-1\), each step doubles the reduced denominator. Therefore
-all extras of v lie in its last \(a_2+2+L<k\) raw steps.
-This proves (6), also when v has no extras.
+as dyadics can contribute beyond the exponential error.
 
 ### The three groups of positions
 
@@ -206,18 +236,39 @@ from its output end, ordered by increasing distance, and
                  +\tfrac14(3/2)^{a_2}\right)+m,\qquad
                  m=u+1-2^d(x+1).                                \tag{7}
 \]
-This is RANKS (4). Group the positions \(0,a_1,a_2,b_h\)
-by starting a new group after each gap larger than H.
-The identity holds separately on each group as in RANKS §2.
-Indeed at any cut after position b, the terms through b have
-denominators dividing \(2^{b+2L}\) for large l and absolute
-sum \(O((R_0+1)2^{3L}(3/2)^b)\).
-After clearing denominators the partial difference is an integer
-of magnitude \(<3^{b+H}\) divisible by \(3^{b+H}\) when
-the next group is farther than H away. Since there are at
-most \(R_0+3\) positions and \(H(R_0+3)=o(l)\), the positions
-\(0,a_1,a_2\) belong to three different groups. There are no
-other groups by positivity of the terms on the left.
+This is RANKS (4). We show exact equality separately on the
+three groups of distances cut at
+\(h_0=\lfloor l/8\rfloor,\ h_1=\lfloor3l/8\rfloor\),
+putting distances strictly below a cut on its lower side.
+The argument here also handles a number of extra halvings
+linear in l.
+
+Put \(a_0=0\),
+\(z_0=m-1,\ z_1=m-1+2^{d-1}(3/2)^{a_1}\). For \(i=0,1\),
+\(z_i\equiv z'\pmod{3^{a_{i+1}}}\). Thus the final
+\(a_{i+1}\) gaps of w are legal at \(z_i\).
+After the last \(h_i\) inverse gaps the argument \(v_i\)
+is a signed odd integer. In fact the denominator of \(z_i\)
+divides \(2^{a_i+1+L}\), and \(h_i>a_i+1+L\). Also
+\[
+  |v_i|\le 2^L(1+(2/3)^{h_i}|z_i|)\le2^{L+1},
+                   \qquad |z_i|\ll 2^{3L}(3/2)^{a_i}.
+\]
+There remain \(q=a_{i+1}-h_i\) legal inverse gaps with
+excess at most L at this signed integer. If \(v_i\ne-1\)
+their normalized coefficient is at most
+\[
+                          (3/4)^q|v_i|<2^{-L}.
+\]
+Indeed as in SIBLINGS (7) the product along this inverse
+word is at most \((9/8)^q\), since a negative path ending
+away from \(-1\) avoids it. Dividing by the source magnitude
+and normalizing by \((2/3)^q\) gives the bound.
+But the coefficient is \(2^{-r}\) with \(r\le L\).
+This contradiction gives \(v_i=-1\). Consequently the terms
+at distances below \(h_i\) on the left of (7) sum exactly to
+\(z_i+1\), proving the two partial identities. Subtraction
+gives the group identities.
 
 Let \(r_0,r_1,r_2\) count the individual extras in those three
 groups. Both \(r_1,r_2\) are positive. Erasing the extras
@@ -260,19 +311,20 @@ Indeed \(t_2=r_1-1\le0\) forces \(r_1=1\), and both maxima
 in (8) are attained. The only freedom after a first zero in
 a maximizing word is the second raw bit at \(-1/2\).
 Both suffixes are legal at Z, with inverse \(-1\).
-Restoring all prefixes costs only the original excess tail.
-The resulting sum is exactly
+The remaining \(l-k\) gaps for these suffixes therefore give
+exactly
 \[
                        (2^{-2}+2^{-3})b_{l-k}(-1)
 \]
-for the matching pair and zero otherwise, up to the tail.
+for the matching pair and zero otherwise, up to the exponential errors.
 Exponential convergence in PEAK §1 proves (5).
 
 The weights in (4) sum to \(O((1+L)^2)\) by \(U_t(u)/u\le1/u\).
-Apply (5) with \(B'>B+2\). The desired term at \(u=x,\ t=n\)
+Thus the errors in (5) remain exponentially small.
+The desired term at \(u=x,\ t=n\)
 belongs to the window unless \(U_n(x)/x<2^{-L}\), by the
 identity \(3^{Q_n(x)}2^{-n}/T^nx=U_n(x)/x\). In that case
-its omission costs \(O(2^{-L})\). This finishes (1).
+its omission costs \(O(2^{-L})\). This proves (1) and (1a), decreasing \(\rho\) as needed.
 
 ### Why a single extra can give a false algebraic match
 
@@ -390,3 +442,104 @@ have mass \((\bar U/3+o(1))\log X\). By (11) and monotonicity,
 replacing U by \(U_{n_l(x)}\) costs \(o(\log X)\) in the sum,
 using \(N=3^l\). Equation (1) with \(B>a+1\) now proves (10).
 An upper bound making either (9) or (10) vanish is still needed.
+
+## 5. A trit threshold distinguishing the standard cycle
+
+The elementary exponential estimate also permits a threshold
+which distinguishes extra cycles from convergence to 1. This uses
+a source-dependent translate. It is a finite trit representation,
+with no computational speed advantage claimed over iteration.
+
+Take \(l=n^2\) and any odd \(x\le 2^{n/2}\). Use the shift s
+from §1 and form
+\[
+ B_n(x)=x\sum_{j=1}^n\sum_{3^j 2^{-n}\le y\le3^j}
+             (2/3)^l \frac{|\Delta_{j+l}(y+3^js)|}{y}.
+\]
+There is an absolute \(c_1>0\) such that uniformly in these x,
+\[
+       B_n(x)=\tfrac38 c U_n(x)+O(e^{-c_1 n^2}).                  \tag{12}
+\]
+Indeed \(L\ge n\) for large n, so this is a restriction of
+(1a) multiplied by x. It retains the matching pair since
+\(U_n(x)/x\ge(3/4)^n2^{-n/2}\ge2^{-n}\).
+The absolute error in (1a) absorbs the factor x. The same
+argument shows that **the unique largest absolute entry** in
+this restricted sum is at \((Q_n(x),T^n x)\) for all sufficiently
+large n, uniformly over all these odd inputs.
+
+Put \(I_n(x)=\mathbf1_{B_n(x)>(7/8)^n}\). For large n we have
+\[
+ \begin{array}{c|c}
+ \text{No visit to 1 through n}&I_n(x)=1\\
+ \text{A visit to 1 by }\lfloor n/32\rfloor&I_n(x)=0 .
+ \end{array}                                                     \tag{13}
+\]
+Indeed a trajectory missing 1 has all odd states at least three
+and hence \(U_n(x)\ge(9/10)^n\). Upon reaching 1 it alternates
+between 1 and 2. Arrival by the earlier cutoff gives
+\(U_n(x)\le(3/4)^{\lfloor31n/64\rfloor}\), enough since
+\((3/4)^{31}<(7/8)^{64}\). Apply (12).
+In particular \(I_n(x)\) tends for every fixed odd x to the
+indicator of never reaching 1, including both other cycles
+and escape. No LP or asymptotic counting assumption is used
+through (13).
+
+### Ordinary proportion
+
+Write E for all positive starts never reaching 1. For any
+\(X_n\to\infty,\ X_n\le2^{n/10000}\) we have
+\[
+          \#\{x\le X_n,\ x\ {\rm odd}:
+                    I_n(x)\ne\mathbf1_E(x)\}=o(X_n).
+                                                                    \tag{14}
+\]
+Here we use only the record-cone upper count
+[FLOOR (4)](../slopes/FLOOR.md) at the fixed slope \(3/5\),
+whose proof uses [TAO (1)](../harmonic/TAO.md).
+With the existence of the ordinary density and positivity
+on failure from [RC as cited in OCTAVE §1](OCTAVE.md), this gives
+\[
+              \lim_n\frac2{X_n}
+                 \sum_{\substack{x\le X_n\\x\ {\rm odd}}} I_n(x)
+                                  =d_E,                            \tag{15}
+\]
+since \(2x\in E\) exactly when \(x\in E\).
+
+Here are details of (14). Let \(\beta=3/5\),
+\(\gamma=\log2-\beta\log3\), \(D_j=\beta j-Q_j\)
+and \(N=\lfloor n/64\rfloor\). Take a large fixed m.
+On a trajectory staying above m through N,
+\[
+    (\log3)D_j\le\log(x/m)-\gamma j+j/(3m)\qquad(j\le N)
+\]
+by multiplying the real corrections. Take \(m\ge1/\gamma\),
+so \(D_j<0\) for \(n/128\le j\le N\) because
+\((\log 2)/10000<(2\gamma/3)/128\).
+At the first maximum through N, the state z therefore has
+at least \(n/128-1\) steps left with \(Q_i(z)\ge\beta i\)
+at every such prefix. The preceding segment is strict in
+the sense of FLOOR §2. In particular
+\(m\le z\le X_n+C_\beta\), by the bounded additive correction
+at a strict record.
+
+In an octave \([Y,2Y)\) of possible z, take \(k=\lceil\log_2 Y\rceil\),
+which is at most \(n/128-1\) for large n. The binomial tail
+at k over a complete parity period bounds the number of z by
+\(O(Y^{1-\eta})\) with \(\eta=1-H_2(\beta)>0\) and binary
+entropy \(H_2\). At each candidate, FLOOR (4) bounds the
+preceding sources by \(O(X_n/z)\). Summing over octaves
+shows that the trajectories staying above m through N cost
+\(O(X_n m^{-\eta})\).
+
+Every convergent input visiting a state at most m by N reaches
+1 by \(\lfloor n/32\rfloor\) for sufficiently large n, since
+the finite set of convergent states through m has a finite
+largest hitting time. The failed inputs are always detected by
+(13) for large n. Thus the upper proportion of disagreements
+is \(O(m^{-\eta})\). Let m tend to infinity to prove (14).
+
+The remaining problem is an upper bound making the left side
+of (15) small. Formula (12) separates the potential limiting
+behaviors with an explicit trit statistic and does not decide
+which behaviors occur.

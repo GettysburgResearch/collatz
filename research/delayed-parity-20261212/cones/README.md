@@ -153,11 +153,14 @@ condition in SIBLINGS §8 to a two-way test.
 
 ### Recovering a prescribed input and date
 
-[Two extra halvings](DECODER.md) give a translated trit row
+[Two extra halvings](DECODER.md) give a translated trit array
 whose mass, up to a rapidly decreasing error in sum norm, is
 concentrated on the true pair \((Q_n(x),T^n x)\) with weight
 \((3c/8)U_n(x)/x\). This holds uniformly for \(n\ge\sqrt l\)
-and odd \(x\le 2^{\lfloor\sqrt l\rfloor}\). At an explicit
+and odd \(x\le 2^{\lfloor\sqrt l\rfloor}\). The stronger
+version uses \(L=\lfloor l/1024\rfloor\) and covers all odd
+\(x\le2^L,\ n\ge1\), with an elementary exponential error
+when \(n\le e^{0.4l}\). At an explicit
 date \(n_l(x)\in[3^l,3^{l+1})\) for each \(3\nmid x+1\)
 one can use the same neighboring block \(3^j+y\).
 
@@ -169,6 +172,14 @@ for \(x\le l^a\), divided by \(\log(l^a)\), tends to
 \(c\bar U/8\), with \(\bar U\) the logarithmic mean of the
 infinite survival product. Only polynomially many of the
 exponentially many dates are used.
+
+At \(l=n^2\), the source-dependent translate in DECODER §5
+also gives a threshold test for **every failure**, including
+additional cycles. The elementary estimate recovers the exact
+endpoint and grade as the unique peak, for all odd
+\(x\le2^{n/2}\) for sufficiently large n. Under the cited
+ordinary counting inputs, the fraction passing the total-mass
+threshold through \(2^{n/10000}\) tends to \(d_E\).
 
 ## Supporting arguments and first missing step
 
