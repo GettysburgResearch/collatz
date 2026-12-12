@@ -48,6 +48,13 @@ blocks and one more count reserving a fair interchange.
   infinite-measure limit by comparing local distributions
   under Gaussian observations.
 
+For a fixed multiplier \\(3^r/2^l<1\\), a separate
+[collision criterion](kepler/HOMOGENEOUS.md) gives
+\\(L^2\\) convergence for ternary laws without a reserved swap.
+The [infinite-measure proof](kepler/DITHER.md) uses
+[uniform noise](kepler/DITHER_SCALE.md) and
+[two observations](kepler/DITHER_JOINT.md).
+
 The norm estimate leaves open what happens at an individual
 positive integer.
 
