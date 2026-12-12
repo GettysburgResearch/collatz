@@ -4,6 +4,27 @@
 \(T(2u)=u,\ T(2u+1)=3u+2\), or to verify a counterexample.
 Both escape and a second cycle remain possible in the current arguments.
 
+## Two results on the distribution of paths
+
+* [Flat clocks](independent/FLAT.md) asks for the largest number of
+  length n paths reaching the same target when all partial odd counts
+  differ from their linear interpolation by o(n).
+  [Binary sums](independent/BINARY.md) gives the proposed exact natural
+  logarithmic rate \(h(r)-r\log 3\) when \(\max(r,1-r)\le 3^{-r}\),
+  including \(0.174\le r\le0.5478\). Here h is binary entropy in nats.
+  At \(r=0.6\) the upper bound is 0.027662 per step, with a gap to
+  the averaging lower bound 0.013844. [Lean](independent/Binary.lean)
+  checks concatenation, trit transfer and binary recovery.
+  [Finite checks](independent/check_binary.py) test the entropy argument.
+* For a hypothetical cycle whose odd states all lie in \([s,4s)\),
+  [signed pairs](curves/PAIRS.md) gives a proposed power bound for
+  how often the errors of the ordered labels can fit a polynomial
+  after normalization. [Accumulated corrections](curves/VARIATION.md)
+  gives the corresponding estimate over observation lengths, including
+  differences for neighbors in rank.
+  [Lean](curves/Calendar.lean) and [the enumeration](curves/check_calendar.py)
+  handle finite parts of the alphabet estimate.
+
 ## A deterministic reduction
 
 [Three-fifths graph](ladder/GRAPH.md) and [Lean proof](ladder/Ladder.lean)
@@ -63,6 +84,9 @@ competitors by the real correction to their limiting height on a
 hypothetical escape. [Full windows](coordinates/FULL_WINDOWS.md) and
 [Lean](coordinates/FullWindows.lean) relate saturation of the
 smaller windows to the occurrence of exponentially fast states.
+[Growth of minima](coordinates/GRADE_ENVELOPE.md) gives the relation
+with fluctuations in the counts. [Statistics in a shell](coordinates/SHELL_RIGIDITY.md)
+studies the distributions needed for nearly maximal growth.
 
 ## Constraints on a counterexample
 
@@ -81,7 +105,9 @@ smaller windows to the occurrence of exponentially fast states.
   a harmonic-mean hypothesis and a polynomial lower bound on sample
   length. [Lean](tensor/Riesz.lean) verifies a finite part.
   This uses the proposed quantitative estimate in PR 234.
-
+  [Rational frequencies](tensor/RAJCHMAN.md) gives a consequence
+  for growing denominators. [Real corrections](tensor/CORRECTIONS.md)
+  relates low information in the additive corrections to full entropy.
 * [Geometric recovery](rectangles/RECOVERY.md) recovers starts from one
   rectangle of observations on distinct segments of comparable height.
   [Lean](rectangles/Geometric.lean) checks the decoding inequality.
