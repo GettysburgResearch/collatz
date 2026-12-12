@@ -799,3 +799,9 @@ on a family of repeated pair differences in the fourfold setting.
 For the indicated range the signed differences leave fewer than
 $s^{0.4985}$ choices for the letters in each full block.
 [Lean](cycles/FreeLetters.lean) checks the count and the margins.
+
+[Common map](cycles/COMMON_MAP.md) gives a simultaneous fixed-point
+condition on at least $d+1$ labels for $2^d$ distinct rounding words
+with $d=2A-3p$, where A is the halving count and p the odd period of
+a fourfold cycle. [Lean](cycles/CommonMap.lean) checks the swaps,
+inverses on the indicated residue sets and the order comparison.
