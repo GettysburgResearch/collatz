@@ -617,3 +617,15 @@ calculation works simultaneously on separated binary and ternary
 intervals. [ShortFilter.lean](cycles/ShortFilter.lean) and
 [finite checks](cycles/check_short_filter.py) verify the arithmetic
 and the two probability ratios.
+
+## Polynomial prediction with the actual odd counts
+
+[Trend](phases/TREND.md) gives a power saving on dates of a
+distinct path at polynomial height that can be predicted to a
+small power of N by a piecewise polynomial times the exact
+multiplicative clock. The total number of polynomial coefficients
+can be as large as $N^{1-\eta}$, with arbitrary coefficients
+and adaptive cuts. Other states are unrestricted.
+[Lean](phases/Trend.lean) checks minimum selection and error
+transport. [Integer tests](phases/check_trend.py) replay the
+parity words and inequalities.
