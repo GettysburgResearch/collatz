@@ -111,3 +111,16 @@ Divide the logarithm by \(u^2\), use (5), then let d tend to zero and \(\lambda\
 ## 3. A parity consequence on shorter sampled integers
 
 Let \(\delta>0\) be fixed as above. Extract any ordered list of at most \(cn\) distinct interior digits, interpreting it as a binary integer in an order chosen in advance. The first r shortcut parities of that r-bit integer, using the even branch at zero, satisfy the **same** relative error for every parity word. The elementary parity bijection follows from \(T^j(v+2^j d)=T^j v+3^{Q_j(v)}d\) and the odd multiplier. The relative comparison permits union over an arbitrary set of words, including rare large deviations. For example the probability of at least \(3r/5\) odd ticks is \(O(e^{-c' r})\) for an absolute \(c'>0\). This applies to the extracted integer or any lift by \(2^r\) times an integer. The low bits of the original state are not in general such an extraction.
+
+## 4. Fixed deviations on an interior interval
+
+On any fixed positive-length fraction of the digits contained in \([\delta n,(1-\delta)n]\), let B denote the number of digits and U the signed sum on them. There is \(v_0>0\) depending only on \(\eta,\delta\) such that, for fixed \(0<v<v_0\),
+\[
+ \lim B^{-1}\log\Pr(\pm U\ge vB)=
+ -\frac{(1+v)\log(1+v)+(1-v)\log(1-v)}2 .
+\]
+Indeed (2) compares every moment through order \(\lfloor c_1 B\rfloor\) with its fair counterpart to absolute error \(B^j O(e^{-c_1B})\) in degree j. Thus for all real \(|t|\le t_0\) with \(t_0\) small enough,
+\[
+                 \mathbb E e^{tU}=(\cosh t)^B+O(e^{-c_2B}).
+\]
+The Taylor comparison costs \(O(e^{-(c_1-|t|)B})\), and the remaining tails are exponentially small by \(j!\ge(j/e)^j\). Take \(v_0=\tanh t_0\). The upper bound is Chernoff at \(t=\operatorname{arctanh}v\), with the sign incorporated in U. For the lower bound tilt by \(e^{t'U}\) for \(t<t'<t_0\). In that law \(U/B\) concentrates at \(\tanh t'\), by Chernoff with a sufficiently small increment of either sign and differentiability of \(\log\cosh\). Restricting to a small neighborhood above v and removing the tilt gives the matching rate as the neighborhood shrinks and \(t'\downarrow t\).
