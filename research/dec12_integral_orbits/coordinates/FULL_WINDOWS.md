@@ -262,3 +262,21 @@ Choose a grade i in the correct phase within two of
 The dichotomy identifies a stopping-time question for these
 specific negative basins. It does not decide which alternative
 holds or imply positivity of a formal reference.
+
+## Formal scope
+
+[FullWindows.lean](FullWindows.lean) checks finite arithmetic
+for the positive-direction interval transfer. The theorem
+`exceptional` bounds the number of inputs with any given set of
+length-m parity words in an interval. For a common total cost t
+and \(T_j\le 2j+e\) at all earlier dates, `affine` bounds the
+integer error by \(2^e(4^n-3^n)\). The theorems `image_size`
+and `image_spread` bound both the loss of distinct points
+and the diameter of their image. The binomial estimate, selection
+of the common clock, asymptotic arguments and inverse lower
+bound are written steps. From this directory with Lean and
+Mathlib 4.36.0 run
+
+~~~sh
+lean -DwarningAsError=true FullWindows.lean
+~~~
