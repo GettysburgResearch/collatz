@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can the missing integer be recovered from a finite observation?
+
+[Decoding a common integer translation](arithmetic/DECODER.md) proposes that the fractional part of R and the residue of \(Z-\lfloor R\rfloor\), both to precision n in the respective bases, determine the integer part with average error \(O((\log n)^2/n)\). Pairing possible lifts within a single cell controls the total ambiguity over all translations. [Lean](arithmetic/Decoder.lean) checks slice uniqueness and the affine comparison. The entropy and collision estimates require written inputs.
+
 ## Can a clock shift on a rational grid be ignored?
 
 [Multiplication by a power of two](pointwise/Pointwise63MeshJumps.md) proves a proposed obstruction to that shortcut. For every nonconstant binary label on odd outputs, the mean disagreement through \(\sqrt m\) doublings on a mesh with denominator \(3^m\) cannot decay at any polynomial rate. The result includes labels that need not be invariant. [Lean](pointwise/Pointwise63MeshJumps.lean) checks the path splitting and the mass contributed by units. The limiting estimate uses the joint approximation below.
