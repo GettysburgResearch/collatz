@@ -357,3 +357,12 @@ digit law. Even with proportional derivatives, distinct observations
 that never meet have positive lower disagreement density. See
 [Meeting.lean](directions/Meeting.lean) and
 [the finite tests](directions/check_meetings.py).
+
+## The real scale of a large angular coefficient
+
+[Local packets](translates/LOCAL_PACKETS.md) gives conditional
+concentration on real intervals for sums of independent samples
+if an angular coefficient persists. The positivity step removing
+the common phase is in [LocalPackets.lean](translates/LocalPackets.lean).
+The result does not require a polynomial relation between height
+and length.
