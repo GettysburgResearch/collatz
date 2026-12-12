@@ -269,3 +269,20 @@ representatives have zero probability of coincident states.
 In a nonergodic experiment one can use this conclusion in
 each ergodic component. This does not control the duration
 of approximate coincidences in a prelimit experiment.
+
+## 5. Finite verification
+
+[Directions.lean](Directions.lean) imports Linear and checks
+the finite comparison behind (3). The theorem compare uses
+two bijections P,Q on a finite alphabet, with $P\circ R=Q$.
+If the respective original laws are close to u and their
+pushforwards close to v, the sum of the four unnormalized
+total variation errors bounds the distance from u to its
+translate by R. The theorem swap checks the conjugation
+in §2 on nonnegative integral lifts, with slope difference
+$2^rw$. The same identities on arbitrary finite binary
+quotients follow by choosing nonnegative representatives big
+enough in precision before division. The theorems odd_output
+and reference check parity and cancellation of the translated
+terms after shifting the clocks. These do not formalize the
+entropy, stationarity or limiting arguments.

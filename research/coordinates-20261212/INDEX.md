@@ -410,7 +410,9 @@ still leaves a complete binary period.
 [A Haar input inside a biased family](section/DIRECTIONS.md)
 extends the stationary independence assertion to every finite
 number of outputs at arbitrary input bias. It uses a conditional
-translation from the first two input bits. The polynomial
+translation from the first two input bits. [Directions.lean](section/Directions.lean)
+checks the finite law comparison and the translation arithmetic.
+The polynomial
 application needs a separate estimate on near coincidences.
 
 [Common leading terms](section/BRANCHES.md) proposes a joint
@@ -640,6 +642,14 @@ identify a second contribution to the prime trace, still
 detecting escapes after the integer term is subtracted.
 
 ## Fourier moments for many inputs
+
+[Extra digits with a gap histogram](backward/OVERHANG.md)
+and [translated progressions](backward/SLIDING.md) apply
+the primitive estimate to joint distributions with the exact
+clock retained. For odd moduli through $\exp(m^{1-\delta})$
+they propose error $O_{A,\delta}(\exp(-A(\log m)^2))$, where
+m is the smaller of the observation time and the bit length
+of the interval.
 
 [Primitive trit phases](backward/HOT.md) proposes decay faster
 than $\exp(-A(\log h)^2)$ for each A at trit depth h, allowing
