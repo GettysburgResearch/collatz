@@ -99,8 +99,10 @@ to distinguish the two outcomes.
 ## A count from one stationary row
 
 [Ordinary minima](FLOOR.md) gives a power bound
-\(\#\{x\le X:\min_j T^j x\ge m\}\ll Xm^{-0.06538}\)
-using [two balanced cuts](FOLD.md) with
+\(\#\{x\le X:\min_j T^j x\ge m\}\ll Xm^{-0.06618}\)
+using [four Fourier factors](../tensor/FOURTH.md) and a
+[primitive moment estimate](../tensor/MOMENTS.md).
+An alternative with $\eta=0.06538$ uses [two balanced cuts](FOLD.md),
 [separated contributions](SEPARATED.md), the [signed estimate](BIAS.md)
 and the one-trit transfer.
 It retains the finite exponent through the

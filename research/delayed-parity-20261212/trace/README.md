@@ -217,3 +217,10 @@ conventions in (3). They do not address the open lower bound.
 [Real Fourier decay](FOURIER.md) gives a square-integrable
 density and all finite density moments for R, via geometric
 renewal and orthogonality within each grade.
+
+[Mixed Fourier decay](JOINT.md) bounds every primitive ternary
+coefficient at conductor $3^k$ by $O(1/k)$ in the presence of
+an arbitrary real frequency on R. Outside the central range of
+the two frequencies it also gives arbitrary polynomial savings.
+The bound does not by itself control the full sum at a fixed
+address.

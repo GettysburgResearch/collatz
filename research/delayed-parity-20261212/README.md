@@ -103,7 +103,9 @@ the obstacle is a large entry whose address moves with the date.
   dyadic rationals on the real line and modulo powers of three.
   At the single address 1, the scaled mass of a shrinking real
   interval determines the density reaching one. A second test
-  uses a pole of a Mellin transform.
+  uses a pole of a Mellin transform. [Mixed characters](trace/JOINT.md)
+  decay uniformly as $O(1/k)$ at ternary conductor $3^k$ even with
+  an arbitrary real frequency. Summing at one address is still open.
 
 * [One late grade](renewal/README.md) tests convergence by
   counting $q_n=n/2$ in an interval of ratio $4/3$ after a
@@ -111,8 +113,10 @@ the obstacle is a large entry whose address moves with the date.
   constant.
 * [Tensor costs](tensor/README.md) give the rank exponent
   at each chronological cut of the short suffix test under
-  failure. The three-block cost uses the OpenAI arithmetic
-  tensor theorem as a conditional input.
+  failure. The extension to arbitrary finite
+  [placements](tensor/PLACEMENT.md) uses the OpenAI arithmetic
+  tensor theorem as a conditional input. The four-way counting
+  bound below is independent of those preprints.
 * [Ternary oscillations](trits/README.md) study the density
   on shrinking ternary balls at the critical second moment.
 * [Local terminal laws](local/README.md) give one estimate
@@ -133,10 +137,12 @@ the obstacle is a large entry whose address moves with the date.
   fixed base on long paths of bounded spread. It uses a
   restriction estimate from PR 232.
 * [FLOOR (1)](slopes/FLOOR.md) bounds the number of starts
-  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.06538})$.
+  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.06618})$.
   Any simple path visits a translated interval of length L at
-  most $O(L^{0.93462})$ times. See the [two choices of cuts](slopes/FOLD.md)
-  and their dependencies on PRs 234, 236 and the Subspace Theorem.
+  most $O(L^{0.93382})$ times. See the [four-way count](tensor/FOURTH.md),
+  its [finite certificate](tensor/MOMENTS.md), and the inputs
+  from PR 236 and the Subspace Theorem. [Two choices of cuts](slopes/FOLD.md)
+  give an alternative exponent of 0.06538.
   This power saving allows a fixed exceptional minimum.
 * [FULL_DIGITS](grid/FULL_DIGITS.md) applies to **any fixed
   nonrepeating positive odd orbit**, with no growth hypothesis.
