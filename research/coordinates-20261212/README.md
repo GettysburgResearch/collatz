@@ -162,3 +162,9 @@ normalization. Its original unscaled frequency identification
 was incorrect. The correction and finite lift test are in
 [SUM §6](horizon/SUM.md#6-removing-the-clock-conditioning)
 and [check_sum.py](horizon/check_sum.py).
+
+[Disjoint differences](returns/AXES.md) proposes an upper bound
+below 0.393 on the limiting exponent of a cycle's odd period
+relative to its minimum, when all but a vanishing proportion of
+visits are within a factor $4+o(1)$ of this minimum. The numerical
+margins are checked by [AxisRates.lean](returns/AxisRates.lean).
