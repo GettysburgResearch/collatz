@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How long can a path stay within a factor of four of its minimum?
+
+[Two counts on normalized powers of three](arithmetic/SPREAD.md) gives an arithmetic condition for \(P\) consecutive odd states above \(P^3\) with almost all at most \((4+o(1))P^3\). The product of a count of near equalities between pair sums and a frequency multiplicity would have to exceed \(P^{2.04}\). These counts involve only \(3^j/2^{\lfloor j\log_2 3\rfloor}\). The estimate applies even if a cycle is traversed several times. [Lean](arithmetic/Spread.lean) checks the general finite energy inequality, one-letter counts and numerical margin. The analytic estimate is written and the needed upper bound on the product is open.
+
 ## Can many distant parts of a trajectory repeat?
 
 [Joint bounds on repeated factors](symbolic/Symbolic63Packing.md) In a window of \(O(\log X)\) steps at height \(X^{1+o(1)}\), mark a fixed number of points separated by at least \((1+\epsilon)\log_2 X\) steps. All copied forward lengths and the copied backward odd counts weighted by \(\log_2 3\) in two forests of matches together have proposed bound \((1+o(1))\log_2 X\). A two-point consequence also applies to growing windows and gives a superlinear lower bound for padding a copy of a specified word with even steps. [Lean](symbolic/Symbolic63Packing.lean) verifies the finite word implications. The asymptotic estimate uses the written primitive-minor argument and the p-adic Subspace Theorem.
