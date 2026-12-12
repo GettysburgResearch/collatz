@@ -6,6 +6,14 @@
 
 The starting branch is main at `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. [PR229](https://github.com/GettysburgResearch/collatz/tree/0ef38ad5a2843bd892590e89bf2aca6f3032a391/research/pursuit-20261211) is a separate exploratory source. Each argument states its own dependencies.
 
+## Suggested starting points for review
+
+* [The full entropy threshold](pressure/THRESHOLD.md) proposes absolute continuity of the geometric Syracuse law exactly for \(0<\theta<0.6090897679\ldots\), with the endpoint defined by the entropy equation. The [new count argument](pressure/OUTPUT.md) and its [Lean arithmetic](pressure/OutputCount.lean) address varying clocks.
+* [Sharp uniform inverse slopes](ramanujan/SUPPLIED.md) gives a separate proposed worst-case counting theorem, using prescribed totals.
+* [A restriction on critical forward paths](ramanujan/CRITICAL_CRT.md) uses an entropy loss on three consecutive blocks. [The polynomial obstruction](sparse/DEFECT.md) concerns a single fast-growing forward path.
+
+The major theorems here are written arguments. Only the specific declarations in the Lean files are formally checked.
+
 ## Fourier estimates and individual orbits
 
 [Uniform distribution of the cycle numerator and its derivatives](jets/MIXING.md) proposes a relative error bound smaller than any fixed inverse power of N for moduli up to exp(c N/log N). It uses a frequency change to bound both incoming and outgoing sums, then counts the block with the fewest visits. This is a written argument. It still leaves the residue zero at the full cycle determinant open.

@@ -1,8 +1,8 @@
 # A monotone clock for the infinite-measure reduction
 
-This is the assembly step of [GEOMETRIC](GEOMETRIC.md), isolating
-the local hypotheses about the real variable which still have to
-be supplied. The fixed-ratio counterpart is
+This is the assembly step of [GEOMETRIC](GEOMETRIC.md), using
+the strengthened obstruction of [CAUSAL](CAUSAL.md) and the
+local estimates of [LOCAL](LOCAL.md). The fixed-ratio counterpart is
 [RIGIDITY](../pressure/RIGIDITY.md). Use base-two entropies.
 
 Take the infinite-measure obstruction at the end of GEOMETRIC
@@ -133,13 +133,19 @@ Let \(G_N\) be the environmental event that
    (0\le i<j\le N,\ j-i\ge N^{1/2}),\qquad
    \max_{0\le i\le N}W_i\le N^{1/2}.
 \]
+Also require for every \(0\le i<N\) and integer \(L>N^{1/3}\)
+that all intervals in \([i,i+L]\) of length at least \(L^{1/3}\)
+have A-increment at least \(2d\) times their length. Thus the
+good event needed in [REVEAL](../iris/REVEAL.md) for the tail
+of length \(kn\) holds here for all large n.
 On almost every full path, **all** length N segments containing
 the origin satisfy the corresponding event for large N. Indeed
 use the growth statement of Section 1 on \([-4N,4N]\) with
-\(\beta=1/4\), which bounds the contribution to \(W_i\) by
-\(O(N^{1/4})\) for endpoints within that interval. For later
-endpoints L use the same statement on \([-L,L]\) to exclude a
-positive contribution. In particular the event is appropriate
+\(\beta=1/12\), which bounds the contribution to \(W_i\) by
+\(O(N^{1/12})\) for endpoints within that interval and gives
+the extra requirement since \(L^{1/3}>N^{1/9}\). For longer
+intervals use the same statement on \([-4L,4L]\) at the
+corresponding length or distance L. In particular the event is appropriate
 to stationarity when anchoring at an interior nonzero carry.
 
 For \(m_n=\lceil nt\log_2 3+N^{1/2}\rceil+2\) we claim that
@@ -192,11 +198,17 @@ entropy: at each site the weighted nonzero probability is at
 most one and the alphabet bounded. The flag in B costs at most
 v. Together these facts prove (5).
 
-## 4. Local hypotheses sufficient to conclude
+## 4. Using the local estimates
 
-On \(G_N\), \(m_n\le T_{n:N}\) for large n. For the laws of
-X given \(\mathcal E,B\), it would suffice to have both of the
-following, uniformly with weight v as above:
+On \(G_N\), \(m_n\le \lfloor T_{n:N}\rfloor\) for large n.
+Apply [LOCAL](LOCAL.md) to the tail of length \(kn\). Our
+restriction agrees with the full measure on nonempty tails,
+and the required observation cost is (4). The disclosure inputs
+there are supplied by [REVEAL](../iris/REVEAL.md), using the
+finite causal relative entropy from CAUSAL and the output
+estimate of [OUTPUT](../pressure/OUTPUT.md). For the laws of
+X given \(\mathcal E,B\) we thus have both of the following
+with weight v on \(G_N\):
 
 * The sum over dyadic scales through \(m_n\) of the mean conditional
   spread of X within a randomly shifted coarse cell is \(O_{A,\eta}(n)\),
@@ -205,13 +217,16 @@ following, uniformly with weight v as above:
   refinement entropy at least \(m-1\), again through \(m_n\),
   is \(o_m(1)n+o_{m}(n)\), where n tends to infinity first.
 
-Indeed [DEPENDENT](../iris/DEPENDENT.md) uses the representation
+Now [DEPENDENT](../iris/DEPENDENT.md) uses the representation
 of X only through that spread estimate. Its proof first fixes
 the relative error and then the spread cutoff parameters. The
 second bullet controls its U term with a constant independent
 of m. Its other terms vanish after division by n along (3) for
 each fixed parameter choice by (4) and \(v=o(n)\). Taking m
-large and the relative error small would contradict (5).
-The transformed coefficients in (1) need not come from a finite
-alphabet, so the two local hypotheses do require justification
-here.
+large and the relative error small contradicts (5).
+Thus the infinite-measure obstruction is impossible. Together
+with GEOMETRIC and CAUSAL this yields the proposed absolute
+continuity of the geometric law for every fixed
+\(0<\theta<1\) with \(h_2(\theta)>\theta\log_2 3\), including
+square-integrable densities after conditioning on the indicated
+paired-count environment almost surely.
