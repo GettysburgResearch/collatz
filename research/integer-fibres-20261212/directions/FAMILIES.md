@@ -202,3 +202,11 @@ bounded-ratio hypothesis is substantial. Most importantly, the
 estimates for polynomial images start at degree **two**. They
 give no such drop for X itself, and remain compatible with an
 unbounded family of extra cycles.
+
+[Families.lean](Families.lean) checks the transfer on positive
+integers. It proves the affine remainder upper bound
+\(3^n-2^n\) after clearing denominators, the descent inequality
+for any rational allowance given the two half-bounds, and the
+dependence of the odd count on just the initial residue. These
+finite statements were checked with Lean 4.36.0 and Mathlib
+with warnings as errors.
