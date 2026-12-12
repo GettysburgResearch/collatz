@@ -512,3 +512,17 @@ a specified budget. For every pair of distinct starts, long
 matching words are sparse. See the
 [Lean implications](cycles/ConditionalMoves.lean) and
 [finite checks](cycles/test_conditional_moves.py).
+
+[Separate.lean](theta/Separate.lean) checks the real coefficient
+profiles, shift and tail bounds, the stage translation, and numerical
+inequalities for the unequal-density example.
+
+## A moving boundary for whole rows
+
+[Reciprocal mass at a later grade](grades/FRONT.md) compares the mass
+of an entire later row with a log-height tail of the earlier row. The
+comparison holds simultaneously over every grade of every hypothetical
+escaping component. It identifies all finite polynomial moments of
+the later masses with logarithmic moments in one row, including a
+Shannon entropy criterion at order one. No lower growth rate along a
+chosen escaping path is assumed.
