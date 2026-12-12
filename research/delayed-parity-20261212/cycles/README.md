@@ -42,12 +42,12 @@ The period upper bounds use the classical rational Subspace Theorem. With the nu
 
 ## Shared primes and radicals
 
-* [INTERSECTIONS](INTERSECTIONS.md) strengthens the multiplicative estimates of LOG_DIVISORS by interpolating an auxiliary polynomial through the root grids of several gcd tests. For every fixed \(\delta>0\),
+* [INTERSECTIONS](INTERSECTIONS.md) strengthens the multiplicative estimates of LOG_DIVISORS by interpolating an auxiliary polynomial through the root grids of several gcd tests. Combined with [RETURN_HEIGHTS](RETURN_HEIGHTS.md), which bounds the distance in time between small nonlinear equations on two paths, this gives for every fixed \(\delta>0\)
   \[
       \sup_{0<h<p}\#\{i:\gcd(x_i,x_{i+h})\ge s^\delta\}
-            \ll_\delta M+s^{1/3-0.0001}+\frac{p}{\log\log s}.
+            \ll_\delta M+s^{1/3-0.0001}+\frac{p\log\log s}{\log s}.
   \]
-  This needs **no December 11 preprint**. With \(M=o(p)\) and the numerical period bound this gives \(o(p)\) at **every** nonzero shift. For any fixed list of irreducible polynomials evaluated on arbitrary shifts, group their values modulo S-units for a suitable fixed S. Outside \(o(p)\) dates the representatives have no multiplicative relation modulo S-units, with a nearly sharp weighted valuation bound. For repetitions of one irreducible polynomial of degree at least two on distinct shifts even the numerical period input drops out.
+  This needs **no December 11 preprint**. With \(M=o(p)\) and the numerical period bound this gives \(o(p)\) at **every** nonzero shift. For any fixed list of irreducible polynomials evaluated on arbitrary shifts, group their values modulo S-units for a suitable fixed S. Outside \(o(p)\) dates the representatives have no multiplicative relation modulo S-units, with a nearly sharp weighted valuation bound. For repetitions of one irreducible polynomial of degree at least two on distinct shifts even the numerical period input drops out. In this last case the elementary bound on two arbitrary odd trajectories is \(O(\log\log s)\) dates with such a large gcd and distinct states in the test range per \(\lfloor\log_2s\rfloor\) consecutive dates.
 * The ordinary **rational abc conjecture** together with INTERSECTIONS suffices for the corresponding near-full radicals and private primes in [CATALOG](CATALOG.md) and for the radical estimate in [NONCONCENTRATION](NONCONCENTRATION.md) under the same cycle hypotheses. The earlier proofs below used a stronger input.
 
 * [RAYS](RAYS.md) assumes [OpenAI, effective truncated Vojta inequality, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L252-L266). For \(M=o(p)\) and fixed \(\epsilon,\delta>0\), only boundedly many shifts h can have \(\gcd(x_i,x_{i+h})\ge s^\delta\) or \(\operatorname{rad}(x_i x_{i+h})\le s^{2-\delta}\) on at least \(\epsilon p\) dates. With the numerical period bound [NONCONCENTRATION](NONCONCENTRATION.md) removes all nonzero exceptional shifts.

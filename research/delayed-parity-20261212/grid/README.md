@@ -18,6 +18,24 @@ on odd states and \(\gamma=\log_2 3\).
   such run for each fixed \(0<\delta<1\). The proof tracks
   real rational centers across components of the orbit above
   varying height levels.
+* [G24](RATIONAL_BLOCKS.md) treats both bases 2 and 3. On every
+  nonrepeating positive odd orbit, for fixed \(\delta>0\) and
+  arbitrarily small \(\epsilon>0\), some \(\eta>0\) gives lower
+  density at least
+  \(1-(1-\delta)(\gamma-1/\gamma)-\epsilon\) of dates on which
+  **every** contiguous block of length \(l\ge\delta\log_b x_i\)
+  in **either** base \(b=2,3\) has no rational approximation of
+  denominator at most \(x_i^\eta\) within \(b^{-l}\), reading
+  the block as fractional digits. This includes avoiding small
+  periods throughout both entire expansions.
+* [G25](SUSTAINED.md) strengthens G23 and G24 by charging only
+  the positive variation of \(\log_3 x_i\) sampled at suitable
+  intervals. It also bounds the frequency by the positive
+  growth rates of components of any limiting empirical law
+  of the halving exponents. If \(\log x_i\) is asymptotic to
+  a nondecreasing sublinear function, long blocks matching
+  rational digits with denominators \(x_i^{o(1)}\) have zero
+  density in both bases.
 * [G21 and G22](RECTANGLE.md) give the sharp bound
   \((1-\delta)L/\gamma+o(L)\) on the total number of runs
   of length at least \(\delta L\) in the first L binary digits
@@ -39,6 +57,20 @@ These proofs use the classical rational S-adic Subspace Theorem.
 Their thresholds are ineffective. They restrict possible escapes
 and finite ordinary paths without excluding either an escape or
 a nontrivial cycle.
+
+Run `python -OB check_runs.py` here to check exact corrected
+mantissas for prescribed halving words, rational block witnesses
+and separation of neighboring centers. The bounded replay includes
+four-step words with exponents from one through four and the first
+eight odd states from each odd start below 128. One run gave
+
+~~~text
+prescribed-clock rows 3840
+binary block witnesses 21452 ternary 2830 neighboring distinct centers 3496
+~~~
+
+This checks finite identities only. The rank and asymptotic
+arguments are written proofs.
 
 ## Pairs of Haar parity tapes
 

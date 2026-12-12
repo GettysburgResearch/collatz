@@ -1,4 +1,4 @@
-# Harmonic mass at one prescribed odd count
+# Harmonic mass and the ternary density
 
 **PROPOSED written arguments. The Collatz conjecture remains open.**
 Use \(T(2x)=x,\ T(2x+1)=3x+2\), \(q_n(x)\) the number of odd inputs
@@ -35,7 +35,7 @@ start exists. No Lean verification is claimed here.
   least positive output r. The sum of \((-1)^{r+1}/r\)
   multiplied by \((3/4)^m\) converges. Its limit is positive
   exactly in case of escape.
-* [Synchronized families](FIBRES.md) bounds all starts in
+* [Synchronized families](FIBRES.md) bounds the mass of all starts in
   one escaping component that coalesce on the same date with
   equal odd counts. Their total reciprocal mass is at most
   \(O(d(md)^{-\eta})\), with d the component density,
@@ -44,6 +44,12 @@ start exists. No Lean verification is claimed here.
   \(d^2\). [Pointwise bounds](TARGET.md) give a power saving
   exceeding 0.1257 in the least ancestor for each single grade
   and each single increment at any nonperiodic target.
+* [First visits](FIRST.md) extends these pointwise estimates
+  to first arrivals at **every** target. It also proves a
+  uniform positive lower bound for the stationary row \(h(y)\)
+  on periodic points and counts the escaping components above
+  any prescribed density threshold by a finite sum.
+  There is no effective cutoff on the support of that sum.
 * [Two parity blocks](BALLOT.md) gives an exact positive limit.
   For even n let \(R=(4/3)^{n/2}\) and \(d=\lceil n^{2/3}\rceil\).
   On \(R2^{-d}<x\le R2^d\) retain \(q_n(x)=n/2\) and
@@ -83,6 +89,37 @@ mass test with two parity blocks would cover cycles as well.
 The first n bits are exactly fair on the full binary period.
 Their continuation has no such justification.
 
+## Results on the entire ternary space
+
+Write \(\alpha=\log_3 2\) and let m be Haar probability on
+the ternary integers. The following results use the signed
+comparison in TAO. They include addresses outside the positive
+integers.
+
+* [Relative variation](VARIATION.md) proves that the raw
+  and geometric trit rows have the same extended limit
+  \(D(z)\) at every z. At unit addresses each finite row
+  bounds the total variation up to that depth within an
+  absolute factor. D is lower semicontinuous, and every
+  point of finite value is a Lebesgue point.
+* [Inverse-square tail](TAIL.md) proves
+  \(m\{D>x\}\asymp x^{-2}\) for \(x\ge1\), a relative upper
+  bound on every cylinder, linear growth of both second
+  moments with leading constants in ratio four to three,
+  the exact limit of \(x^2m\{D>x\}\) from the raw second
+  moment constant, and sharp exponential rates above two. The same sharp
+  tail holds for the largest real intercept on a single
+  legal inverse path.
+* [Hausdorff dimensions](SPECTRUM.md) computes the dimension
+  of the divergence set \(D=\infty\) as \(H_2(\alpha)\).
+  The subset with \(\lim k^{-1}\log_3 W_k=\lambda\)
+  has dimension \((1-\lambda)H_2(\alpha/(1-\lambda))\)
+  for \(0\le\lambda\le1-\alpha\), including subexponential
+  divergence at zero.
+
+The pointwise results do not control the necessary combination
+of growing depths and moving ordinary addresses in the escape tests.
+
 ## Finite controls
 
 Run from this directory with Python 3.10 or later, standard library only.
@@ -97,6 +134,9 @@ python3 -B check_increments.py
 python3 -B check_energy.py
 python3 -B check_square.py
 python3 -B check_fibres.py
+python3 -B check_first.py
+python3 -B check_variation.py
+python3 -B check_tail.py
 ~~~
 
 The first checked 637 signed grade identities, 416 inverse row updates
@@ -114,5 +154,9 @@ The eighth checked 7,392 polarized telescoping identities,
 93,492 trit branch identities and 8 partial energy balances.
 The ninth checked 13,625 stopped labels, 8,505 predecessor
 relations and 3,780 integer energy lower bounds.
-These controls do not check the analytic
+The tenth checked 10,880 first-visit grades and 6,176 density
+boundary identities. The eleventh checked 58,975 legal word-address pairs,
+25,033 joins and 76,545 signed updates. The twelfth checked
+1,636 conditional cylinder bounds, 168 stopped bounds and 45
+raw moment comparisons. These controls do not check the analytic
 input, the limiting claims or the conjecture.
