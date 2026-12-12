@@ -235,3 +235,5 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 [The weak endpoint](grid/DYNAMICS_WEAK.md) gives two-sided tail bounds for the positive densities of [TILT](grid/TILT.md). In the example with exponent $3/2$, the measure of $\{h>z\}$ is of order $z^{-4}$ for $z\ge1$.
 
 [An angular Fourier estimate](grid/SPECTRAL_GRID.md) proposes a positive fraction of the compact grid from any segment of at least $\exp(k^{2/3}(\log k)^{1/3})$ consecutive true states in the stated logarithmic height window. It uses [strict fibre entropy](grid/STRICT_ENTROPY.md) with [the shorter rotation estimate](rotation/SUPERLOG.md).
+
+[Short pieces of a moving segment](grid/MOVING_GRID.md) reach the upper order of compact coverage on a positive fraction of the dates of a long high orbit. Here the denominator follows the height of each actual starting point. [DynamicsWeak.lean](grid/DynamicsWeak.lean) checks the finite layer estimate, split and coefficient identity in the weak endpoint argument.

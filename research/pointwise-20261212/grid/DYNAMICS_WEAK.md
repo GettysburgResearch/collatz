@@ -292,3 +292,11 @@ ternary cylinders have union of measure at least a constant times
 \]
 By (2), \(h\ge H_{|u|}\ge\epsilon R^t\) on every retained cylinder.
 Choosing \(R=(2z/\epsilon)^{1/t}\) proves the lower bound in (1).
+
+## 7. Lean scope
+
+[DynamicsWeak.lean](DynamicsWeak.lean) checks the finite weighted version
+of (5) under the two moment bounds and a binary logarithmic bound on
+the maximum, using dyadic layers and real exponents. It also checks the
+minimum split and coefficient identity of §5. The overlap estimates,
+path construction, limits, and theorem (1) are written proofs.
