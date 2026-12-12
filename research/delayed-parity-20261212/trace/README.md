@@ -192,6 +192,10 @@ of k modulo p. The singular test in (5) uses $R_k$.
 It does not follow from weak convergence against continuous
 functions of R.
 
+[The moving-scale bound](REAL.md) treats R itself with shrinking
+real radii, giving agreement outside a set of trit depths of
+upper density zero for $j=\lfloor\sqrt k\rfloor$, among other ranges.
+
 [The finite checks](check_trace.py) compare the gap recursion
 with the first hits, including lap summation and the boundary
 conventions in (3). They do not address the open lower bound.
