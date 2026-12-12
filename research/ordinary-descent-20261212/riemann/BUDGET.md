@@ -356,3 +356,18 @@ Every start used for the lower bound enters the enlarged set at
 a specified finite time. Neither the estimate nor its extension
 to budgets larger than the dyadic one implies a positive mass of
 infinite survivors.
+
+### Finite checks
+
+[Budget.lean](Budget.lean) verifies the sufficient trit precision
+for recovering the unresolved offset in PRELUDE, the exact quadratic
+energy loss under a one-digit trit convolution, and existence of
+an odd lift with the specified extra time via two inverse gaps.
+It also verifies the first-entry time shift for forward-invariant
+sets. Compile [TritTrace.lean](TritTrace.lean) to a local
+\(\texttt{TritTrace.olean}\) first.
+[check_budget.py](check_budget.py) checks the offset and source
+phase formulae and compares the extended first-crossing tests with
+exhaustive legal witnesses, including full-depth early merges. It
+also checks the exact date adjustment on ordinary integers. The
+entropy, discrepancy and asymptotic arguments are written proofs.

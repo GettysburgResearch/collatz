@@ -377,3 +377,19 @@ contribution to the right side of (4) is \(O_\eta(h^{2-\eta})\).
 The chosen interval pays this by (3). Divide by the number of
 laps and let it grow, since at most a bounded number of rows in
 the periodic extension precede the first lap. This proves (4).
+
+### Verification boundary
+
+[DenseResidue.lean](DenseResidue.lean) checks the finite arithmetic
+for the clipped blocks. It proves the nonzero assertions, size and
+product bounds, common congruence with the stated separation, and
+exclusion of every integral relation whose coefficient norm is small
+enough relative to the shortest participating block. For the last
+statement, `Runs.Block.excludes`, take the support of the relation
+and clear its denominators. The hypotheses \(2|s_i|2^{\ell_i}\le
+2^{v_i}\) and \(2|s|2^{\ell_i}\le 2^{v_i}\) follow immediately from
+the clipped endpoints. The external Subspace Theorem and the global
+counting and summation arguments of this note are outside Lean.
+[check_dense.py](check_dense.py) tests those local arithmetic properties
+on manufactured long births. It makes no assumption about the
+Subspace Theorem's threshold.
