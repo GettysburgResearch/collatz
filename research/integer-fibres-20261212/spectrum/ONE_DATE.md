@@ -229,3 +229,25 @@ For large m each pair supplies $\gg_b\beta 2^m/\sqrt m$
 cells in disjoint regions. Since J was arbitrary, this proves
 (1). The onset may depend on J. In particular no rate of
 divergence in (1) has been proved.
+
+## 5. Finite checks
+
+[OneDate.lean](OneDate.lean) verifies lift counts, the common
+residue test at unequal durations, transfer of the first visit
+under alignment, the two-date selection argument from the floor
+inequalities, and the exact multiplicative rounding factor in
+(4). The clock law, simultaneous fusion probability, singularity,
+support estimate and limiting deductions are written mathematics.
+Replay from this packet with Mathlib available and the working
+directory included in LEAN_PATH.
+
+~~~sh
+(cd translates && lean -DwarningAsError=true -o ../spectrum/Translate.olean Translate.lean)
+(cd spectrum && lean -DwarningAsError=true OneDate.lean && python -OB check_one_date.py)
+~~~
+
+[Exact finite script](check_one_date.py) checks 197,875
+suffix comparisons and 102,205 two-date instances. For
+$\delta=1/32$ the grid counts at $m=8,10,12,14,16$ were
+$48,176,646,2431,9350$, using dates $38,48,57,67,77$.
+These small octaves test the computation only.
