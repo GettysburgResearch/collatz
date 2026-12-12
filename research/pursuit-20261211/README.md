@@ -2,6 +2,8 @@
 
 **OPEN.** For the shortcut map on positive integers, the target is that every orbit reaches 1. The even branch sends x to x/2 and the odd branch sends x to (3x+1)/2.
 
+Start with [the status and review guide](STATUS.md) for the strongest bounds, their dependencies, and the exact estimates still needed.
+
 This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps the following questions separate.
 
 * Can an ordinary least counterexample survive all visits to a short interval above a power of two? Entering the interval alone would leave the descent step open.

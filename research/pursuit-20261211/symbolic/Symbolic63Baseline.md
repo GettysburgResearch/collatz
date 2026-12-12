@@ -15,7 +15,7 @@ congruent to \(Z_j\) modulo \(3^j\). Write
 \]
 Then \(v_j>0\), and for every fixed A,
 \[
-              B_j(0)=2j\ln2+\gamma_{\rm E}+\ln2+O_A(j^{-A})       \tag{1}
+              B_j(0)=2j\ln2+\gamma_{\rm E}+2\ln2+O_A(j^{-A})       \tag{1}
 \]
 with Euler's constant \(\gamma_{\rm E}\).
 
@@ -139,9 +139,10 @@ From (5),
 \[
  B_j(0)=2+2j\ln2+\sum_{m\ge1}(H_m-\ln2)+O_A(j^{-A}).
 \]
-The constant term is \(\gamma_{\rm E}+\ln2\), by evaluating
+The constant term is \(\gamma_{\rm E}+2\ln2\), by evaluating
 \(2\sum_{y<2^{M+1},\ y\text{ odd}}1/y-M\ln2\) and taking
-\(M\to\infty\). This proves (1).
+\(M\to\infty\). Indeed with \(L_n=\sum_{i=1}^n1/i\), the doubled odd sum is
+\(2L_{2^{M+1}}-L_{2^M}\). This proves (1).
 
 ## 3. The effect of a positive cutoff
 
