@@ -1,6 +1,6 @@
 # Iterated sums along one orbit attain exponents arbitrarily close to one
 
-**Proposed written theorem.** This strengthens the additive growth conclusion in [PR 230, SUMPRODUCT](https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/iris/SUMPRODUCT.md). The key is to take a smallest possible growth exponent over full-size subsets and transfer the short-shift dilations to a larger sumset. Coarse and fine interval bounds then come from different summands. The question about iterated sums arose in the boundary lane.
+**Alternative proof of an existing project theorem, with a proposed application in §5.** Equation (1) below is [PR 230, SUMPRODUCT §6, equation (14)](https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/iris/SUMPRODUCT.md). The key is to take a smallest possible growth exponent over full-size subsets and transfer the short-shift dilations to a larger sumset. Coarse and fine interval bounds then come from different summands. This version uses a convolution for the two scales. The earlier proof obtains both bounds on the uniform measure by a translation argument. See also its §8 on zero-entropy components.
 
 Fix \(0<a<1\), let \(X=2^L\to\infty\), and assume a segment
 \[
@@ -87,3 +87,9 @@ is at least \(X^{-b-o(1)}\). When \(|V-V'|\le\rho\), the cost of this restrictio
 ## 4. Remaining difficulty
 
 The assertion concerns ordinary integer sums. In particular if starts are restricted by freezing \(o(L)\) bits at a fixed number of cuts, a most frequent restriction still satisfies the theorem. This does not by itself generate a long arithmetic progression inside a prescribed order of sums. In a proposed use of high-order additive relations, the number of frozen bits needed to make the relations exact can depend on the order of the sums. Taking that order as a function of a density obtained *after* freezing can be circular. We claim neither a polynomial-length progression of prescribed order nor exclusion of a long trajectory from (1) alone.
+
+## 5. Consequence for projections of additive relations
+
+Apply [the erasure theorem](ERASURE_PROJECTIONS.md) to windows of length \(O(L)\) on the segment in §1. Discarding the final \(O(L)\) starts is harmless. For any subexponential order \(r_L\to\infty\) take its relation budget \(K=2r_L\). Intersect any set of starts of full exponent a with a most frequent partition class. There are still \(X^{a+o(1)}\) points and (1) still applies. Thus for every choice of blocks with total length above \((1+\epsilon)L\), the number of distinct coordinatewise sums of \(r_L\) projected numerator vectors is exactly \(X^{1+o(1)}\), in the sense of exponents. Both bounds follow from the equality with the number of ordinary sums of starts on the class.
+
+One can omit the low-residue records of \(Y_i\) in the partition for the basic zero-relation test. If one \(d_i=0\), the small sizes of \(z_j/2^{\ell_j}\) and of \(z_j/3^{q_j}\) propagate this equality to the two neighboring cuts by integrality, and hence to all cuts. This observation by itself does not remove the issue of choosing the precision in advance.
