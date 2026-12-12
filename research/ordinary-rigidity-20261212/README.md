@@ -264,3 +264,11 @@ At [abf6620](https://github.com/GettysburgResearch/collatz/commit/abf662001ea39c
 It sharpens the lower limit and sublinear upper bound of PR 215. The unrestricted collision energy is \(\mathcal D n+C_1+O_A(n^{-A})\) for every fixed A. These are written proofs, with the joint mixing and cubic cap taken from the cited literature. The tilt \(3/4\) is distinct from the entropy threshold for absolute continuity.
 
 [At a fixed total](pressure/ROWS.md) the same calculation predicts order \(n^{1/4}\) for the conditional mean at central totals under the tilt, with an explicit crossover to the much larger means from rare totals. [Lean](pressure/SplitTransfer.lean) verifies the finite inequality transferring the mixing estimate through restricted products. [An integer replay](pressure/check_clocks.py) checks the two-clock recurrences directly on 199,139 words through depth 10 with totals at most 18.
+
+## Finite numerators and an analytic formulation of full convergence
+
+[Additional ternary digits](noether/OVERHANG.md) concerns raw finite numerators beyond the number of odd steps. Positive entropy of the entering phase must be paid for again on disjoint windows of increasing length. The proposed bound includes an explicit cost for changing the source law.
+
+[The unweighted logarithmic input](ramanujan/HARDY.md) includes periodic components as well as escapes. Under the stated comparison input, convergence of every positive orbit to the cycle of 1 is equivalent to a subsequence of the indicated analytic iterates converging to zero in measure after the two trivial coefficients are removed. The proof does not establish that vanishing.
+
+At [6ca8182](https://github.com/GettysburgResearch/collatz/commit/6ca8182ce96986bbd78f3859e60e4b863261cd55) all 33 Lean files rebuilt with warnings treated as errors. There were 116 printed axiom checks and the checkout regressions passed.
