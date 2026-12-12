@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How much harmonic mass has reached 1?
+
+[Harmonic mass by time n](arithmetic/DELAY.md) Subtract the sum of \(1/x\) over starts reaching 1 by time n from \(\tfrac12 n\ln(4/3)\). The proposed result is that this difference either converges or tends to positive infinity. In the first case every start reaches 1. In the second, the unnormalized one-bit sum below must also diverge to positive infinity. The proof gives a positive kernel and charges a deduction to each start at most once. [Lean](arithmetic/Delay.lean) verifies the stopping and kernel identities. The limiting estimates are written. Sublinear growth of the difference is open.
+
 ## Would one final parity bit settle the entire question?
 
 [One terminal bit](arithmetic/ONEBIT.md) Weight \(1\le x\le2^{n+1}\) in proportion to \(1/x\). If every positive integer reaches 1, the proposed probability that \(T^n x\) is odd tends to one half. If a single positive counterexample exists, **the limit inferior is strictly greater than one half**. The same sum can be written entirely in terms of subset residues. [Lean](arithmetic/OneBit.lean) checks the bit flip and the physical growth inequality. The equivalence relies on written cancellation and density arguments. We have no proof of asymptotic balance.
