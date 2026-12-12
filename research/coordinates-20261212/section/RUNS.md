@@ -171,3 +171,19 @@ with no fixed vocabulary. The estimated constants are extremely
 small. None of these bounds gives a positive limiting proportion
 of even steps or rules out an aperiodic trajectory with enough
 interruptions. Universal convergence is **open**.
+
+## 5. Formal scope
+
+[Runs.lean](Runs.lean) verifies the finite implication of §1.
+The relation `Path x n p r y` uses exactly n positive odd
+transitions from x to y, p halvings and r transitions with
+extra halvings. Theorem `Path.terms` constructs the ordered
+list for (1) with the denominator cleared, coefficient bounds and
+costs in quarter bits. Theorem `interruptions` proves $K\le r$
+given the absence of the explicitly defined sample at this n.
+Positivity and the bound on the sum of the charges make every
+such sample a special case of SPANS (1), with cost at most
+$p-n/4$. The external interval bound for the samples, the
+variable-period case and the summation over scales are written
+arguments. [Spans.lean](Spans.lean) independently checks the
+finite signed selection in the general arithmetic argument.
