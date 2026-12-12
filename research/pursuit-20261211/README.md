@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can inverse rational paths rule out escape?
+
+[Critical rational strips](symbolic/Symbolic63Pressure.md) identifies a sharp obstruction. Even with an exact denominator of \(3^k\), a small positive interval of starts and a specified admissible first integer endpoint, the count at a specified critical clock has order \((3r)^k k^{-3/2}\) for the rate r defined in the note. The associated normalized limit would have unequal one-sided derivatives if any integer escaped. [Lean checks the arithmetic of the words and a rotation inequality](symbolic/Symbolic63Pressure.lean). The asymptotic bounds and analytic argument are written.
+
 ## How tightly can first arrivals concentrate?
 
 [Arbitrary stopping sets](arithmetic/STOPS.md) gives a uniform rate for the closed set of corrections when each start stops at its first visit to a fixed subset. One such set covers the corrections to the global minima of **all positive orbits simultaneously**. A more general version allows arbitrary continuation values below a threshold. [Lean checks the minimum characterization and the stopping identities](arithmetic/Stops.lean). The written argument uses the counted synchronization input below.
