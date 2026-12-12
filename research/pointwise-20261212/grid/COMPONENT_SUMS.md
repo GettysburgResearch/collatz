@@ -296,3 +296,91 @@ fraction of all progression differences in (2). A finite
 defect of the invariance equation can also be invisible to
 these asymptotic tests. The argument gives no proof that a
 nonstandard component or an escape is impossible.
+
+## 5. A larger class, including decaying defects and escape products
+
+In fact the same uniform conclusion (1) holds for all
+\(\|f\|_\infty\le1\) with
+\[
+             |f(n)-f(Tn)|\le C n^{-\delta}                         \tag{8}
+\]
+for fixed positive C and \(\delta\). In particular any fixed
+finite list of defective edges is allowed. The mean d again
+exists with uniform convergence. This needs an expansion
+over **nested** record cones in place of (3).
+
+First set \(f(2)=f(1)\), changing just one entry and enlarging
+C at most by a fixed amount depending on \(\delta\), since
+only bounded positive integers can map to two. For each Y put
+\[
+        s(Y)=\inf\{t\ge1:22t-35Q_t(Y)>0\},\qquad
+        b_Y=\begin{cases}
+           f(Y)-f(T^{s(Y)}Y)&s(Y)<\infty,\\
+           f(Y)-f(1)&s(Y)=\infty .
+        \end{cases}
+\]
+Then the modified f has the exact expression
+\[
+            f(n)=f(1)+\sum_{Y\ge3} b_Y 1_{A_Y}(n).                 \tag{9}
+\]
+Indeed, starting at n, list the strict upper record dates
+of the score, including time zero. From a record state Y,
+the next record is exactly \(s(Y)\) steps later if it exists.
+Being a record at date t means precisely positivity of every
+nonempty suffix score. For \(Y\ge3\) such an arrival occurs
+at most once for each n by RECORD_CONES §1. For a failure,
+the scores tend to minus infinity by that same section, so
+the list terminates. On an orbit reaching one, the list
+eventually stays on the standard cycle, and the two states
+there have equal f values. In both cases the successive
+differences telescope to (9).
+
+The coefficients satisfy
+\[
+               \sum_{Y\ge3}\frac{|b_Y|}{Y}<\infty
+\]
+with uniformly vanishing tails. To see this, in an octave
+\(M\le Y<2M\) take \(m=\lfloor(\log_2 M)/2\rfloor\).
+If \(s(Y)\le m\), all states through that date are at least
+\(\sqrt M\) since a step retains at least half the value.
+Thus \(|b_Y|\le Cm M^{-\delta/2}\). Otherwise
+\(Q_m(Y)\ge22m/35\), an event occupying \(O(M^{1-c})\)
+entries in the octave for some absolute \(c>0\). This is the
+binomial upper tail on complete binary periods, with an
+incomplete period of size at most \(2^m\). Use \(|b_Y|\le2\)
+on this second group and sum over octaves.
+
+RECORD_CONES (3) and the uniform count bound following it give
+\(\#(A_Y\cap[1,N])\ll N/Y\) for all Y and N. Therefore (9)
+can be truncated with uniformly small normalized absolute error,
+even before taking the limit. Every fixed cone has a natural
+density. This proves uniform existence of the means and permits
+the same reduction in §2, now using arbitrary Y with nonzero
+density. For (4), discard \(n<N^{3/4}\) and use the same
+fusion date m of §1. Both trajectories stay above \(N^{1/4}\)
+through date m. On fusion, the initial values of f differ by
+at most \(2CmN^{-\delta/4}\) by telescoping along the two
+trajectories. Thus (4) holds and the remainder of the proof
+of (1) applies unchanged.
+
+For one application put
+\[
+        U(n)=\prod_{i\ge0:\ T^i n\text{ odd}}
+                   \frac{3T^i n}{3T^i n+1}\in[0,1].
+\]
+It is zero on ultimately periodic orbits and bounded below
+by an absolute positive constant on escaping ones. The latter
+uses the uniform reciprocal sum on simple paths in RECORD_CONES
+§1, applied to arbitrarily long finite segments. Removing one
+factor gives \(|U(n)-U(Tn)|\le 1/(3n)\). Consequently (8)
+applies, with suitable normalization, to every fixed Lipschitz
+function of U. There is a limiting probability law on \([0,1]\)
+under uniform sampling of \([1,N]\), by compactness and
+uniqueness on the Lipschitz tests. Under either uncoloured
+sampling in (2), the three U values converge jointly to
+**three independent copies** of that law. Indeed the Fourier
+replacement in §4 works just as well for three bounded
+Lipschitz tests, and products of such tests determine the
+joint law by polynomial approximation. This controls the
+actual infinite-orbit products without deciding if the
+law has any mass away from zero.

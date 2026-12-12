@@ -279,3 +279,11 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## Contraction of a transformed biased input
 
 [The affine change](grid/DYNAMICS_SLOPE.md) bounds the odd frequency of an affine transform of a parity input with bias $3/4$, for slopes congruent to 5 or 7 modulo 8. It yields a descent estimate for typical numerators from untested branches at every specified positive seed. [DynamicsSlope.lean](grid/DynamicsSlope.lean) checks all 256 inequalities for the correction function by kernel reduction. [Simultaneous high counts](grid/DYNAMICS_PAIRS.md) proposes a uniform upper bound for two high odd counts at these slopes.
+
+## A boundary formula for both kinds of failure
+
+[The return series](periods/RETURN_SERIES.md) uses coefficients computed from finite parity words and the zeta function. At frequency one the radial limit after scaling gives the exact Dirichlet series of failures. The other frequencies detect additional cycle periods. Infinitely many such cycles would force a natural boundary. Under PR 231's record-cone law the joint limit at the typical descent scale is at least $1/2$, with equality precisely for universal convergence. The required upper bound is missing.
+
+[Polynomial tests §5](grid/COMPONENT_SUMS.md) extends the phase estimate to bounded functions with a power bound on the defect at an edge. For example, under uniform sampling of triples with sum N, the three infinite correction products have a proposed limit of three independent copies of a single law. The law could be concentrated at zero.
+
+[Terminal coefficients](capacity/LIFTED_PEAKS.md) proposes cancellation at all nonzero binary frequencies through a polynomial multiple of the native period. [Ordinary phases](capacity/ORDINARY_PHASES.md) applies this to the joint odd count and endpoint from any long interval of ordinary inputs, uniformly in its location.

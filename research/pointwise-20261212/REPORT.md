@@ -4,7 +4,7 @@
 A counterexample would either enter a positive cycle other than
 $1\leftrightarrow2$, or visit every state at most once and tend to
 infinity. This packet treats those two possibilities separately.
-No estimate below excludes both.
+Both possibilities remain open.
 
 ## A test for both kinds of failure
 
@@ -22,6 +22,15 @@ It uses the density of record cones in PR 231 and the new Fourier
 estimates for preimages. No forbidden triple pattern is known here.
 Agreement between the outcomes of nearby starts constrains only
 a small part of the count.
+
+[The return series](periods/RETURN_SERIES.md) gives a second test
+using finite comparisons. At time n it checks for a first repeat
+by then and for a return between times n and $2n$. Its scaled
+limit at frequency one is the exact Dirichlet series of failures.
+At other frequencies it detects additional cycles. The proposed
+joint limit at the typical descent scale equals $1-d_1/2$, where
+$d_1$ is the density of the usual basin. Its value would have to
+be $1/2$ for Collatz. The lower bound alone is automatic.
 
 ## Start with a fixed input
 
