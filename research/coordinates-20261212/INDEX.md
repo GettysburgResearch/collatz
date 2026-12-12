@@ -107,6 +107,14 @@ height ratios tending to nine along the indicated sequence.
 check the crossing inequalities, finite tables and certificates.
 [Finite tests](returns/test_span.py) check 477 examples.
 
+[Positive density of disagreements](returns/DENSITY.md)
+requires a positive fraction of unequal valuations at every
+nonzero shift of a primitive cycle with max/min ratio at
+most 6.5, using the stated irrationality measure. The ratio
+12 result includes an order hypothesis. [Density.lean](returns/Density.lean)
+and [numerical checks](returns/test_density.py) treat its
+finite inequalities.
+
 [Corrected cyclic tags](returns/TRANSLATE.md) excludes all
 sufficiently long cycles in the exponential family of SHARP
 from having integer states, using the indicated external
@@ -343,6 +351,11 @@ predicts $(3/2)^{k+o(k)}$ starts for k even departures and
 locates them on the exponential scale, using the inverse entropy
 arguments in PR 231.
 
+[Alternating.lean](horizon/Alternating.lean) and
+[finite tests](horizon/check_alternating.py) verify the
+residue arithmetic for redrawn blocks. [ThinWidth.lean](horizon/ThinWidth.lean)
+checks iteration of the displacement bound.
+
 [Revealing future bits](horizon/PREDICTION.md) gives a
 threshold for conditional decay as a function of frequency
 under the hypotheses of the real correction theorem.
@@ -422,6 +435,12 @@ binary digits. This applies also to polynomial images and in
 the opposite direction from a parity source to ordinary digits.
 The dimension argument uses two conditional futures at a cut.
 It does not establish normality for any ordinary integer.
+
+[Explicit deviation exponents](section/DEVIATIONS.md)
+bounds high odd counts under binary digit restrictions.
+For example, among the n-bit inputs with no adjacent binary
+ones, at most $2^{(0.644198+o(1))n}$ are at or above their
+original value after n steps.
 
 [A Haar input inside a biased family](section/DIRECTIONS.md)
 extends the stationary independence assertion to every finite

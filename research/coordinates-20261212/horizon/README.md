@@ -48,6 +48,32 @@ descent theorem is claimed.
 
 ## Positive entropy and arithmetic
 
+- [CORRECTION](CORRECTION.md) computes the entropy dimension
+  of the real correction for ergodic parity tapes of positive
+  entropy h and positive drift \(d=p\log3-\log2\).
+  It equals \(\min(1,h/d)\) even under arbitrary dependence.
+  The known past can be included in the conditioning.
+- [RAJCHMAN](RAJCHMAN.md) proves real Fourier decay of that
+  law for every \(h,d>0\), including the range \(h<d\).
+  [RECURRENT_SCALE](RECURRENT_SCALE.md) gives the passage from
+  full entropy dimension of a signed sum to decay at every high
+  frequency. [PREDICTION](PREDICTION.md) determines the threshold
+  \(\log|t|/d\) for predicting the phase at frequency t from
+  the next parity bits and the whole past.
+- Suppose the parity frequencies of one actual trajectory
+  converge to such an ergodic law. For an integer multiplier a
+  tending to infinity after the limit over dates,
+  [RAJCHMAN §8](RAJCHMAN.md#8-ordinary-integer-multipliers) gives
+  equidistribution of its multiplied corrected heights at
+  every fixed modulus. Therefore the upper fraction of dates
+  admitting a start of exactly that height with bounded
+  displacement tends to zero. [THIN_WIDTH](THIN_WIDTH.md)
+  allows a positive power of a in place of the fixed bound
+  when the entropy dimension is sufficiently large. Neither
+  conclusion proves the assumed parity law for any integer.
+- [TRIT_TAILS](TRIT_TAILS.md) and [SHIFTS](SHIFTS.md) give
+  alternative arguments under additional hypotheses for
+  powers of three.
 - [ALTERNATING](ALTERNATING.md) shows that a stationary
   ergodic ternary digit law with positive entropy forces
   full dyadic entropy dimension of the carry obtained by
@@ -150,8 +176,9 @@ In addition to the five-file build in [SAMPLES §5](SAMPLES.md#5-verified-lean-s
 with [Weight.lean](Weight.lean) and [Rectangle.lean](Rectangle.lean),
 then [Minimum.lean](Minimum.lean),
 from this directory run **lean -DwarningAsError=true** on
-[Endpoint.lean](Endpoint.lean), [Forced.lean](Forced.lean), [Reverse.lean](Reverse.lean) and
-[Transfer.lean](Transfer.lean)
+[Endpoint.lean](Endpoint.lean), [Forced.lean](Forced.lean), [Reverse.lean](Reverse.lean),
+[Transfer.lean](Transfer.lean),
+[Alternating.lean](Alternating.lean) and [ThinWidth.lean](ThinWidth.lean)
 separately, with Lean 4.36.0 and the imports indicated there.
 Use **python -B** on each check script. The arithmetic checks
 concern finite identities and bounds only.
@@ -166,3 +193,4 @@ concern finite identities and bounds only.
 | [check_reverse.py](check_reverse.py) | Terminal jumps to small phases and congruences at reverse cuts |
 | [check_grades.py](check_grades.py) | First-hit source, exact arrivals, split lists and primitive extra-trit lifts |
 | [check_transfer.py](check_transfer.py) | Rational transfer, pairing and the small fall counts |
+| [check_alternating.py](check_alternating.py) | Prefix bijection at fixed counts, signed compositions, real ends and alternating paths |

@@ -571,3 +571,15 @@ the limit over dates. It gives no frequency bound
 at growing moduli along a single finite sample. It
 does not imply that an escaping trajectory exists or
 has positive empirical entropy.
+
+## 10. Finite verification
+
+[Alternating.lean](Alternating.lean) proves the ordinary
+shortcut intercept identity, the prefix-residue equivalence
+at fixed counts, linearity under signed combinations with
+common counts, the real endpoint congruence using floors,
+and the telescoping congruence in the alternating path.
+[check_alternating.py](check_alternating.py) exercises these
+identities independently with exact rational endpoints.
+These checks do not include the entropy or limit arguments.
+See [README](README.md) for the build order.

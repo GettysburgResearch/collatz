@@ -281,3 +281,17 @@ At that date \(j\ge(1-\kappa)k/p\) and hence
 \]
 This contradicts \(D(y_j)>1\). Thus every date in
 (2) is exceptional and the claim follows.
+
+## 6. Finite verification
+
+[ThinWidth.lean](ThinWidth.lean) verifies the deterministic
+implication from the initial displacement bound and the
+interval growth inequalities to a witness for (6). Its
+theorem ordinary uses the actual shortcut odd counts and
+an abstract nonnegative log displacement satisfying the
+displayed interval bounds. The arithmetic constants A, B
+stand for \(\log 2,\log3\). It permits any positive tested
+length on the active part of the trajectory. For the
+probabilistic bounds and the hypotheses on the displacement
+we use the written proofs. See [README](README.md) for
+the build order.

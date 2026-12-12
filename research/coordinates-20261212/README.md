@@ -37,6 +37,23 @@ the proposed mathematical arguments that use them.
 | Can rotation comparisons rule out cycles? | [Two tracks](returns/LIFT.md) gives a quantitative restriction on mismatches. [Denominators](returns/PROJECTION.md) treats height ratios below four, with a specified approximation hypothesis for its first case. | Control the unrestricted valuations and excursions. |
 | Can the locations of rare even dates be arbitrary? | [Late intervals](horizon/NET.md) excludes concentration near one phase for a range of periods. [Lean](horizon/Rectangle.lean) checks the array obstruction. | Force enough even steps for descent on every trajectory. |
 
+## Positive entropy and normal parity blocks
+
+[Intersection dimension and normality](section/INTERSECTION.md)
+proposes an affirmative answer to the positive-entropy question
+in [rStation 301 v1, §9(c)](https://rstation.ai/problems/collatz/papers/301/v1).
+Take the ordinary binary digits, low ones first, from any
+stationary ergodic process of positive entropy. Almost surely
+each finite block of shortcut parities occurs with its fair
+frequency, jointly with the prescribed frequencies of the digit
+blocks. This also applies to fixed nonconstant integer polynomials
+of the input. The proof conditions on two futures from a common
+past and recovers an affine slope from their differences.
+[Finite exponents](section/DEVIATIONS.md) apply to digit
+languages. The limiting argument is written mathematics.
+Ordinary positive integers have eventually zero binary digits
+and fall outside the almost-sure result.
+
 ## Many powers of one input
 
 [Polynomial images](section/POLYNOMIAL.md) and
