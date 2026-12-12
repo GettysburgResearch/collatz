@@ -95,3 +95,11 @@ Use the [Mathlib v4.36.0 checkout](https://github.com/leanprover-community/mathl
 [Low-bit windows](iris/ADAPTIVE_WINDOW.md) gives a bound of four times the initial bit length on the time to see any fixed word on an odd state within positions A through 2A + C, assuming the trajectory stays above the indicated floor. The total count controls a harmonic sum along the path. [Lean](iris/AdaptiveWindow.lean) checks the moving precision argument and summation given the window estimates and cover.
 
 [Reuse after a signed orbit observation](ramanujan/ADAPTIVE.md) allows the spacing and offset of the second progression to depend on the state and count of the cofactor itself, or its negative, after a sufficiently long run. It gives a conditional Gaussian approximation and a comparison in total variation under the stated spacing restrictions.
+
+## The exact gauge for a fixed ordinary target
+
+[Exact gauge](fiber/EXACT.md) strengthens the zero-measure conclusion above. For a fixed nonperiodic odd target a coprime to three, let K be the closure of all normalized corrections of first arrivals at a. The proposed gauge for **positive finite** Hausdorff measure is
+
+    h(r) = r √(log(1/r) · log log log(1/r)).
+
+On every Borel subset of K this measure is comparable to the limiting frequency of its corrections, with that probability multiplied by the density of sources hitting a. [The lower estimate](fiber/LANDING.md) averages the threshold at which a path first passes below a given height. [The merger estimate](fiber/MEETING.md) controls synchronized predecessors across more grade levels than the typical square-root fluctuation. [Lean](fiber/Score.lean) checks ordering of the grades and reciprocal mass of the partially synchronized family. The upper estimate needs both a probability calculation and a cover of the remaining exceptional points. Those and the external analytic inputs are outside Lean.
