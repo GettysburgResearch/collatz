@@ -348,3 +348,12 @@ there are only 104. An ordinary survivor would generate two to
 eleven distinct escaping components among these maps, depending
 on its residue modulo 17. The all-depth proof uses [two finite
 checks](charts/check_lifts.py). Realization remains open.
+
+[Separating polynomial observations](directions/MEETINGS.md)
+rules out copies for every pair with nonproportional derivatives.
+Thus the shortcut tapes from $x,x^2,\ldots,x^d$ are jointly normal
+almost surely under every stationary ergodic positive-entropy binary
+digit law. Even with proportional derivatives, distinct observations
+that never meet have positive lower disagreement density. See
+[Meeting.lean](directions/Meeting.lean) and
+[the finite tests](directions/check_meetings.py).
