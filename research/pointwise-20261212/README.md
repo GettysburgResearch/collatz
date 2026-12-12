@@ -199,3 +199,11 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## Visits to arbitrary intervals
 
 [The two-block estimate](occupation/DYNAMICS_TWOBLOCK.md) gives a proposed upper bound of order $m^{0.9366}$ for the number of states in any interval of m consecutive positive integers along any finite path without repetitions. The bound also applies to the union of all positive cycles. This sharpens the exponent in the original occupation input of [SIMPLE](rotation/SIMPLE.md) and the interval argument in PR 229. [DynamicsTwoblock.lean](occupation/DynamicsTwoblock.lean) checks the local two-point inequality and arithmetic margin. The global counting argument uses the Subspace Theorem and is ineffective.
+
+## True segments and short intervals in the real coordinate
+
+[Coverage through the square-root scale](grid/SEGMENT_GRID.md) extends the typical-start estimate to all M. It also gives a proposed **positive fraction** of the dyadic grid for every prescribed polynomially long segment in a suitable height range. This uses [the strict record estimate on short intervals](grid/STRICT_WINDOWS.md). [StrictWindowCut.lean](grid/StrictWindowCut.lean) checks the last-score cut, the disjoint families, the grade and translation identities, and an overlap inequality.
+
+## Removing a separation restriction on tiles
+
+[The total side length](capacity/TILE_BUDGET.md) of all large tiles in the powers-of-three array has a proposed sharp upper bound, even when many right edges coincide. The proof applies the three-place estimate to dependencies among centers. It also gives an exponential integral along rays. [TileBudget.lean](capacity/TileBudget.lean) checks the finite pivot comparison, weight bound and numerical estimates.
