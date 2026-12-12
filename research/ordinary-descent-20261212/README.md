@@ -54,3 +54,5 @@ python -B riemann/check_record_cones.py
 [Pointwise ternary limits](riemann/TERNARY_TRACE.md) and [their dimension spectrum](riemann/TRIT_SPECTRUM.md) concern every ternary point, including exceptional ones. The inputs on the strict kernel and the scope of the finite formal checks are stated separately.
 
 [Cycle lengths for the two-branch map](dimer/LENGTHS.md) charges reciprocal weights to distinct endpoints and uses several low circuit starts. The proposed proof derives at least 2233 circuits and more than 3.30 × 10³¹ odd steps from the search input.
+
+[The ternary spectrum](kepler/SPECTRUM.md) studies eigenvectors in Haar spaces. [The collision limit](kepler/COLLISION.md) proposes an answer to the increment question in Weaver’s paper 146 using two residual addresses on each cylinder.

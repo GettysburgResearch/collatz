@@ -35,6 +35,10 @@ measurable A and every \(n\ge0\),
 \[
       R_p^n m(A)\le\int (K^n1_A)^p\,dm\le C_p R_p^n m(A).        \tag{1}
 \]
+Moreover the sharp power norm on every \(L^p\), \(1<p<\infty\), is
+\[
+               \|K^n\|_{p\to p}=\|W_n\|_p .                 \tag{1a}
+\]
 In particular \(R_p^{-n}\int W_n^p\,dm\) increases to a finite nonzero
 limit. This removes the polynomial factor in the upper estimate of
 [Weaver, paper 9, Theorem 9](https://rstation.ai/problems/collatz/papers/9).
@@ -120,6 +124,15 @@ geometric series uniformly in n. This proves (1). The monotonicity
 claim follows from \(\int (Kf)^p\,dm\ge R_p\int f^p\,dm\) for
 nonnegative f.
 
+To obtain (1a), pointwise Hölder on the positive kernel gives
+\[
+              |K^n f|^p\le W_n^{p-1}K^n(|f|^p).
+\]
+Since \(W_n^{p-1}\) only depends on n ternary digits,
+\(P^n(W_n^{p-1})\) is constant, with value \(\int W_n^p\,dm\) by
+duality. Integration proves the upper bound, attained by the constant
+input. See also [the spectrum calculation](SPECTRUM.md).
+
 ## 3. Uniqueness in the square-integrable class
 
 Write \(\mathcal F_j\) for the first j ternary digits. If v is a bounded
@@ -173,28 +186,35 @@ with words of length j. Hence
 The limit \(\tau\ge\sigma\) is a nonzero finite measure with
 \(K^*\tau=B\tau\).
 
-We need its **spatial regularity**, for which the set version of (1)
-is useful. For A measurable at depth j, \(K^n1_A\) is measurable at
-depth \(n+j\), so by Hölder, (1) and (5),
+We need the **spatial regularity** of this eigenmeasure. In fact it
+is a finite positive mixture of affine isometric images of \(\sigma\).
+To see this, evaluate \((K^*)^n\sigma\) using the n-letter decomposition
+of \(\sigma\). In each summand first apply a word map \(F_v\) of
+length n, then a legal inverse \(F_w^{-1}\) of length n. Legality is
+independent of the original point, since the maps have matching
+3-adic depth. Every nonempty pair gives the isometry
 \[
- \begin{split}
-  \tau_n(A)
-    &=B^{-n}\int (K^n1_A)V_{n+j}^{(t)}\,dm\\
-    &\le C_p B^{-n}R_p^{n/p}m(A)^{1/p}
-                      R_t^{-n-j}R_p^{(n+j)/p'}\\
-    &=C_p A_0^j m(A)^{1/p},\qquad A_0=R_p^{1/p'}/R_t .
- \end{split}                                                  \tag{6}
+       x\longmapsto (L_v/L_w)x+(Z_v-Z_w)/L_w
 \]
-The same is true for \(\tau\). In particular \(A_0\ge1\), taking A to
-be the whole space at every depth. Write
-\(T_j(y)=3^j\tau(y+3^j\mathbb Z_3)\). Applying (6) to level sets gives
+of \(\mathbb Z_3\). The coefficients of the images are positive and
+constant. For \(\tau_n\) their sum is the total mass, uniformly bounded.
+Thus the same mixture representation holds for \(\tau\) by weak
+compactness on the compact group of affine isometries. The norm bounds
+below also follow directly before taking the limit.
+
+Write \(T_j(y)=3^j\tau(y+3^j\mathbb Z_3)\). A trit cylinder of depth
+j maps bijectively onto another such cylinder under each isometry.
+The mixture and \(\tau\ge\sigma\) give for every \(1\le r\le\infty\)
 \[
-      m(T_j>v)\le\min\{1,(C_p A_0^j/v)^{p'}\},\qquad
-      \|T_j\|_{p'}\ll_p (j+1)^{1/p'} A_0^j .                  \tag{7}
+          \|V_j^{(t)}\|_r\le\|T_j\|_r\le
+          \tau(\mathbb Z_3)\|V_j^{(t)}\|_r .                 \tag{6}
 \]
-For the second bound integrate the tail only up to
-\(3^j\tau(\mathbb Z_3)\). Note the strict gain
-\(A_0/B=R_p^{-1/p}<1\).
+In particular (5) and (1) give
+\[
+       \|T_j\|_{p'}\ll_p R_t^{-j}\|W_j\|_p^t
+             \ll_p A_0^j,\qquad A_0=R_p^{1/p'}/R_t .         \tag{7}
+\]
+Note the strict gain \(A_0/B=R_p^{-1/p}<1\).
 
 ## 5. A Poisson equation with a constant right side
 
