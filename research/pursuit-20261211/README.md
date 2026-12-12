@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How long can a start avoid all the orbits out of a finite initial interval?
+
+[Whole-orbit avoidance](symbolic/Symbolic63Avoidance.md) proposes a matching lower bound for the question in [Paper 176, §5.5](https://rstation.ai/problems/collatz/papers/176). With odd starts weighted by \(1/x^2\), condition on avoiding every orbit from \([1,M]\) through time \(k=\lfloor\log_2 M\rfloor\). The proposed fraction still avoiding them s steps later is of order \(\rho^s\) with \(\rho=0.96590\ldots\), through a small constant times \((\ln k)^2/\ln\ln k\). It also controls the mass entering at the next exact step. [Lean](symbolic/Symbolic63Avoidance.lean) checks the paired congruence and prescribed prefix. The Fourier extension and counting argument need review.
+
 ## How much harmonic mass has reached 1?
 
 [Harmonic mass by time n](arithmetic/DELAY.md) Subtract the sum of \(1/x\) over starts reaching 1 by time n from \(\tfrac12 n\ln(4/3)\). The proposed result is that this difference either converges or tends to positive infinity. In the first case every start reaches 1. In the second, the unnormalized one-bit sum below must also diverge to positive infinity. The proof gives a positive kernel and charges a deduction to each start at most once. [Lean](arithmetic/Delay.lean) verifies the stopping and kernel identities. The limiting estimates are written. Sublinear growth of the difference is open.
