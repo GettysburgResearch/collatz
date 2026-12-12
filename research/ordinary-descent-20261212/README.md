@@ -202,9 +202,9 @@ The following notes give ways of testing that gap.
   width of exceptional intervals in a quantitative Subspace
   Theorem. Its lower bounds leave periods of unbounded length possible.
 * [The restricted two-branch search](dimer/SEARCH.md) tests
-  avoidance of 5 and 7 modulo 8 below \(2^{180}\).
+  avoidance of 5 and 7 modulo 8 below \(2^{190}\).
   [The cycle inequalities](dimer/LENGTHS.md) give at least
-  2543 circuits and more than \(6.16\cdot10^{35}\) odd steps
+  2645 circuits and more than \(2.24\cdot10^{37}\) odd steps
   from that search. The finite search is outside Lean.
 * [Max-plus ranks](pump/README.md), [context-free scores](pump/GRAMMAR.md),
   [avoiding 1](pump/ONE.md) and [avoiding 5](pump/FIVE.md)

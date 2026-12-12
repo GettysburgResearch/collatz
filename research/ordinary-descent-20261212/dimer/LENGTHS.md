@@ -2,12 +2,12 @@
 
 **Proposed written theorem with a finite input.** On the [two-branch map](SEARCH.md), take a positive simple H cycle, and suppose all its states are at least \(2^K\). Each word in U and V has binary and ternary lengths \(i=2\#U+3\#V\), \(j=\#U+2\#V\). Write S and R for the full-cycle lengths i and j, respectively. R is the number of odd states in the corresponding Syracuse cycle. Group the cyclic word into M circuits \(V^u U^v\) with both exponents positive. Both letters must occur by strict growth on V and strict decrease on U.
 
-With the computational input \(K=180\) we obtain
+With the computational input \(K=190\) we obtain
 \[
  \boxed{\begin{aligned}
-   R&\ge 616219698753481243571526657801145989,\\
-   S&\ge 976685114729955160403869689786568015,\\
-   M&\ge 2543.
+   R&\ge 22431534635635487631007267235817836787,\\
+   S&\ge 35553141231110051426342531401001981297,\\
+   M&\ge 2645.
  \end{aligned}}
 \]
 The R and S bounds use no external transcendence estimate. The M bound uses Rhin via Simons–de Weger for large minima. No verification range for unrestricted Collatz is assumed. A cycle meeting all three bounds has not been excluded.
@@ -96,8 +96,8 @@ But \(\Lambda<M/(2^h-1)\) and \(R<S\), so \(h-1-12 <13.3(201+\log_2 h)\), false 
 For a required \(0<S\log 2-R\log 3<e\), the function first returns a pair of adjacent fractions \(p/q<\log_2 3<a/b\) with \(aq-pb=1\), \(a\log2-b\log3>e\), and mediant error strictly between zero and e. Any solution has both coordinates in the basis \((p,q),(a,b)\) strictly positive. The second coefficient must be positive by the slope. A nonpositive first coefficient would give error at least that of the upper fraction. Unimodularity makes the coefficients integers. Thus \(S\ge p+a,\ R\ge q+b\). The program verifies these bracket properties at each call using the first 300 terms of the power series for \(2\operatorname{atanh}((n-1)/(n+1))\) and a geometric remainder. Selecting a bracket quickly is only an optimization.
 
 ~~~sh
-python -B lengths.py 180
-python -B survival.py 180
+python -B lengths.py 190
+python -B survival.py 190
 ~~~
 
 The first command reports (2) and (4), the second reports the stronger (3). These are arithmetic certificates conditional on the input K. The [separate search](SEARCH.md) supplies that input. The full cycle argument is a written proof. Only the affine code, its small-start consequence and basic map facts used here are covered by the indicated Lean files.

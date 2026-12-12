@@ -5,6 +5,16 @@
 #include <stdint.h>
 #include <inttypes.h>
 #include <assert.h>
+#ifndef JOIN_THREADS
+#define JOIN_THREADS 1
+#endif
+#if JOIN_THREADS > 1
+#include <pthread.h>
+#include <stdatomic.h>
+#define LOCAL _Thread_local
+#else
+#define LOCAL
+#endif
 typedef unsigned _BitInt(320) Wide;
 typedef __uint128_t Mid;
 typedef uint64_t Count;
@@ -17,9 +27,10 @@ static Cell *prefix;
 static Wide pow3[200];
 static Mid inv;
 static Index mask;
-static Count num=0,expect,suffixes,pairs,checked,extra;
-static unsigned longest;
-static Wide largest;
+static Count num=0,expect;
+static LOCAL Count suffixes,pairs,checked,extra;
+static LOCAL unsigned longest;
+static LOCAL Wide largest;
 
 static void putwide(Wide x) {
     if (x>=10) putwide(x/10);
@@ -100,6 +111,52 @@ static void follow(int k,int l,Mid u,Mid e,Mid a) {
     s=(7u-(unsigned)e)*(unsigned)a&7u;
     follow(k+3,l+2,u+((Mid)s<<k),9*((e+a*s)>>3)+8,9*a);
 }
+#if JOIN_THREADS > 1
+/* Each task is the first prefix of a suffix to consume 25 bits
+   (or H if smaller). The earlier of these cutoffs is included. */
+typedef struct {int k,l; Mid u,e,a;} Task;
+static Task tasks[65536];
+static unsigned total;
+static _Atomic unsigned cursor;
+static void split(int k,int l,Mid u,Mid e,Mid a) {
+    if (!valid[I+k][J+l]) return;
+    if (k>=H || k>=25) {
+        if (total >= sizeof(tasks)/sizeof(Task)) abort();
+        tasks[total++]=(Task){k,l,u,e,a}; return;
+    }
+    unsigned s=(0u-(unsigned)e)*(unsigned)a&3u;
+    split(k+2,l+1,u+((Mid)s<<k),3*((e+a*s)>>2),3*a);
+    s=(7u-(unsigned)e)*(unsigned)a&7u;
+    split(k+3,l+2,u+((Mid)s<<k),9*((e+a*s)>>3)+8,9*a);
+}
+typedef struct { Count leaves,hits,calls,steps; unsigned depth; Wide peak; } Result;
+static void *worker(void *target) {
+    for (;;) {
+        unsigned id=__c11_atomic_fetch_add(&cursor,1,__ATOMIC_RELAXED);
+        if (id>=total) break;
+        Task t=tasks[id];
+        follow(t.k,t.l,t.u,t.e,t.a);
+    }
+    *(Result*)target=(Result){suffixes,pairs,checked,extra,longest,largest};
+    return NULL;
+}
+static void run_suffixes(void) {
+    pthread_t thread[JOIN_THREADS];
+    Result rows[JOIN_THREADS];
+    split(0,0,0,0,1);
+    for(int i=0;i<JOIN_THREADS;++i)
+        if(pthread_create(thread+i,NULL,worker,rows+i)) abort();
+    for(int i=0;i<JOIN_THREADS;++i) {
+        if(pthread_join(thread[i],NULL)) abort();
+        Result z=rows[i];
+        suffixes+=z.leaves; pairs+=z.hits; checked+=z.calls; extra+=z.steps;
+        if(z.depth>longest) longest=z.depth;
+        if(z.peak>largest) largest=z.peak;
+    }
+}
+#else
+static void run_suffixes(void) { follow(0,0,0,0,1); }
+#endif
 int main(int argc,char**argv) {
     if (argc!=7) return 1;
     K=atoi(argv[1]);cap=atoi(argv[2]);I=atoi(argv[3]);J=atoi(argv[4]);
@@ -125,7 +182,7 @@ int main(int argc,char**argv) {
     }
     generate(0,0,0);
     if (num!=expect) abort();
-    if(I<K) follow(0,0,0,0,1);
+    if(I<K) run_suffixes();
     else suffixes=1;
     printf("%d %d %d %d %d %"PRIu64" %"PRIu64" %"PRIu64" %"PRIu64" %"PRIu64" %u ",
         K,cap,I,J,Q,num,suffixes,pairs,checked,extra,longest);
