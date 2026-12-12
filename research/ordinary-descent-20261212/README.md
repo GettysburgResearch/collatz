@@ -44,3 +44,7 @@ python -B riemann/check_record_cones.py
 [Translations of isolated branches](noether/ISOLATION.md#4-independence-over-the-rational-function-field) extend the conditional rank calculation to rational-function coefficients, via signed intercepts.
 
 [Ternary harmonic functions](kepler/HARMONIC.md) proposes a sharp threshold for signed fixed functions. The proof includes a supercritical moment bound, with the endpoint uniqueness and positive-measure conclusions relying on the separate inputs listed there.
+
+[Ordered heights and finite cuts](noether/GRADED.md) studies an arbitrary union of hypothetical escaping components. [A grammar lower bound](noether/GRADE_GRAMMAR.md) gives exponential growth in the inverse depth, including at ordinary fixed targets.
+
+[Adding log height to the transfer](kepler/FRONT.md) gives an invariant measure with unequal left and right limits. This example is off the positive integer diagonal.

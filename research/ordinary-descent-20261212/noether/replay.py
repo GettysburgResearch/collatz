@@ -1,4 +1,4 @@
-"""Rebuild the isolation proofs from clean sources and run the finite checks."""
+"""Rebuild the isolation and graded-cut proofs from clean sources and run the finite checks."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import os
@@ -11,11 +11,15 @@ ROOT = Path(__file__).resolve().parent
 MODULES = (
     "IsoBasic", "IsoSteer", "IsoBalance", "IsoPair",
     "IsoIsolation", "IsoRank", "IsoShift",
+    "GradedCut", "GradedWalk", "GradedCones",
 )
 PROOFS = {
     "freeze_band", "protected_tie", "balance", "uniform_merge", "reduce",
     "isolate", "isolate_values", "isolate_color", "zero_column",
     "coefficients", "canonical_pair", "shifted_separation", "shifted_coefficients",
+    "right_gap", "well_ordered", "finite_cut", "derivative", "slice_closure",
+    "omega_intersection", "late", "odd_derivative", "odd_finite_cut",
+    "cones", "unique_exit",
 }
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -42,7 +46,7 @@ def main():
             print(run.stdout, end="", flush=True)
             run.check_returncode()
             for name, declarations in re.findall(
-                r"'Iso\.([A-Za-z_0-9]+)' depends on axioms: \[([^\]]*)\]", run.stdout
+                r"'(?:Iso|GradedCut)\.([A-Za-z_0-9]+)' depends on axioms: \[([^\]]*)\]", run.stdout
             ):
                 unexpected = {x.strip() for x in declarations.split(",")} - ALLOW
                 if unexpected:
@@ -51,7 +55,8 @@ def main():
         if found != PROOFS:
             raise RuntimeError(("missing or unexpected axiom lists", found ^ PROOFS))
         print(len(found), "axiom lists checked", flush=True)
-    subprocess.run([sys.executable, "-B", "check_isolation.py"], cwd=ROOT, check=True)
+    for test in ("check_isolation.py", "check_graded.py"):
+        subprocess.run([sys.executable, "-B", test], cwd=ROOT, check=True)
 
 
 if __name__ == "__main__":
