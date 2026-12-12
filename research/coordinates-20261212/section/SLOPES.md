@@ -270,3 +270,40 @@ of cosets, must be uniform on every finite torus by stationarity,
 since the possible exponent increments include each positive
 and negative coordinate vector with positive probability. The
 vector of cosets itself can have any dependence.
+
+## 6. Finite contact count and Lean scope
+
+[Contact.lean](Contact.lean) checks a discrete replacement for
+the volume argument in §4. The theorem Erasure.Contact.pack
+takes a finite nonempty closed class, weighted transitions,
+a set of good sites containing the positive support of g,
+and $K^d$ real test functions. For each test, its one-step
+drops must have upper bounds called gaps with mean strictly
+below $g(x)$ at every site. Between any two tests at a site
+where $g(x)>0$, the difference of their gaps must be bounded by
+$Lr$ in magnitude and have second moment at least
+$\epsilon g(x)r^2$ for some $r>0$ with $\epsilon r\ge2L$.
+Under precisely these finite conditions Lean proves
+$K^d\le\# S$. It finds a maximum of each test and proves that
+the maximizing sites belong to S and must be distinct.
+
+To apply this formulation, take all grid points z of step
+$2aR/K$ on the slope torus and use the real test
+$$
+     W_z(x)=\max_{y\equiv x\bmod R}
+                         (u(y)-a|y|^2-z\cdot y).
+$$
+For each test and site choose any maximizing lift y in that
+definition. Use the gap $V(y)-V(y+D)+z\cdot D$ of (6).
+It upper bounds the drop because $y+D$ is an available lift
+at the next site. Its conditional mean is below $g(x)$.
+At a common site, subtracting two such expressions cancels
+the periodic u differences and the $a|D|^2$ terms, leaving
+$(z-z'+2a(y-y'))\cdot D$. The length r of the coefficient
+vector is at least $2aR/K$, since $y-y'$ is a multiple of R
+coordinatewise. This gives the two moment conditions by (4)
+when $K\le aR\epsilon/L$. Taking the integer part gives the
+bound of §4 when $aR\epsilon/L\ge2$. In the other case the
+same estimate follows from $|S|\ge1$ if $\bar g>0$.
+The construction of u and the tests, the stationary law and
+the entropy argument are written mathematics.

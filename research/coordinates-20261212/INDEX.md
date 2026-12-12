@@ -326,6 +326,12 @@ predicts $(3/2)^{k+o(k)}$ starts for k even departures and
 locates them on the exponential scale, using the inverse entropy
 arguments in PR 231.
 
+[Real correction entropy](horizon/CORRECTION.md) computes the
+entropy dimension of the limiting displacement of a stationary
+ergodic trajectory with excess odd steps. [Late grades](horizon/TRIT_TAILS.md)
+bounds the frequency of other integer states with the specified
+corrected heights and bounded displacement.
+
 [Auxiliary moduli](horizon/AUXILIARY.md) gives entropy dimension one
 away from two and three for any ergodic stationary process of
 positive parity entropy. It obtains a conditional Haar measure on
@@ -379,6 +385,9 @@ normality of the parity tapes of $x,x^2,\ldots,x^d$ on the first
 n dates for x uniform modulo $2^n$, and independent Brownian
 limits for their odd counts. [Stationary slopes](section/SLOPES.md)
 derives full independence using a finite torus maximum principle.
+[Contact.lean](section/Contact.lean) proves the finite contact
+count. [Checks](section/test_polynomial.py) cover the shifted
+Taylor formulas, including a signed cubic, and waiting classes.
 The two-coordinate version also allows an exact atypical
 odd count on x, including the range of net growth.
 
