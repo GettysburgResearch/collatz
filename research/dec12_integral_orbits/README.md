@@ -6,6 +6,13 @@ Both escape and a second cycle remain possible in the current arguments.
 
 ## How often can a polynomial launch behave atypically?
 
+* [Analytic sampling](curves/SAMPLING.md) proposes a sharp threshold
+  for comparing the exact odd count and endpoint on a sparse curve
+  with continuous sampling, in total variation. For example, one
+  may test the one-bit criterion of PR 237 on the integers
+  \(\lfloor v^{3/2}\rfloor\) up to a given height. This does not
+  supply the required upper bound. [Lean](curves/Sampling.lean)
+  checks exact alignment with signed carries.
 * [A typical clock](curves/FAIR_CLOCK.md) gives a proposed power
   saving for exceptions to descent by a factor \(M^{\rho-\epsilon}\).
   Launch a positive integer near \(P(v)\) for \(1\le v\le M\).

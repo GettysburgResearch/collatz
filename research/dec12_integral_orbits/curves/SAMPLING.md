@@ -78,6 +78,12 @@ derivatives at the sampling locations are very large.
 No ordinary mean or angular spectrum assumption on a terminal test
 is needed for (1).
 
+[Sampling.lean](Sampling.lean) checks the signed-carry identity (6)
+at the exact remaining time and both directions of the assertion
+that an effective-grade and endpoint match depends only on the
+binary residue of the anchor. The probability and analytic
+arguments are written mathematics.
+
 ## 1. Cancellation inside a cell
 
 Fix \(0<\kappa<1\), \(B<\infty\), and \(0<\delta<1-\kappa\).
