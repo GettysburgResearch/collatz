@@ -263,3 +263,19 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 [Fourfold differences](grid/FIBRE_SUMS.md) proposes an interval of exact integer differences for each allowed endpoint, time and grade, with a uniform estimate for the number of representations. In particular every integer admits a four-term representation inside any component containing a positive ternary unit of size at least three. [FibreFourier.lean](grid/FibreFourier.lean) checks the finite cancellation across a cut. [SpectralGrid.lean](grid/SpectralGrid.lean) checks estimates used in the earlier coverage arguments.
 
 [The pointwise formula](grid/DYNAMICS_TRACE.md) gives a version of the fixed density defined on positive dyadics for complex exponents of real part greater than one. On the positive integers its upper or lower envelope recovers the largest escape weight. [DynamicsTrace.lean](grid/DynamicsTrace.lean) checks the intercept spacing and tail majorant. The envelopes and additive limits are written arguments.
+
+## How frequently could an iterate have extra fixed points?
+
+[Cycle lengths](periods/CYCLE_LENGTHS.md) proposes that in every initial interval of iterate numbers, fewer than one in twenty million can have any positive fixed point beyond the usual pair. This uses convergence through $2^{71}-1$ and the joint charge calculation. It gives a separate sub-square-root count of distinct primitive periods using an external logarithm theorem. [CycleLengths.lean](periods/CycleLengths.lean) verifies the weighted packing alternative and finite bounds. Run [CheckCycleLengths.py](periods/CheckCycleLengths.py) with Python 3 to check the logarithm enclosures.
+
+## Additive tests for invariant functions
+
+[Polynomial phases and sums](grid/COMPONENT_SUMS.md) proposes uniform cancellation against polynomial phases of every fixed degree after centering any bounded invariant function. In particular, if even one positive integer fails to reach one, every sufficiently large N is a sum of three distinct failures from that same component. This result uses the written strict-cell estimates, including the earlier density theorem from PR 231.
+
+## The last parity bit
+
+[The arcsine law](capacity/TERMINAL_ARCSINE.md) proposes a quantitative limit for the logarithmic Fourier frequencies of the last bit on a random binary input. [Terminal tests](capacity/TERMINAL_PROJECTIONS.md) gives a version for arbitrary square-integrable observables with a common norm bound, summing the errors over all odd counts. [TerminalArcsine.lean](capacity/TerminalArcsine.lean) proves the iteration and no-wrap lemmas. [A polynomial peak](capacity/TERMINAL_PEAK.md) gives the order of the largest coefficient in each central grade. Run [CheckTerminalPeak.py](capacity/CheckTerminalPeak.py) with ordinary Python 3 to check the finite calculation.
+
+## Contraction of a transformed biased input
+
+[The affine change](grid/DYNAMICS_SLOPE.md) bounds the odd frequency of an affine transform of a parity input with bias $3/4$, for slopes congruent to 5 or 7 modulo 8. It yields a descent estimate for typical numerators from untested branches at every specified positive seed. [DynamicsSlope.lean](grid/DynamicsSlope.lean) checks all 256 inequalities for the correction function by kernel reduction. [Simultaneous high counts](grid/DYNAMICS_PAIRS.md) proposes a uniform upper bound for two high odd counts at these slopes.

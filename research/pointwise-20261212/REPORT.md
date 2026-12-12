@@ -6,6 +6,23 @@ $1\leftrightarrow2$, or visit every state at most once and tend to
 infinity. This packet treats those two possibilities separately.
 No estimate below excludes both.
 
+## A test for both kinds of failure
+
+[Polynomial tests and additive patterns](grid/COMPONENT_SUMS.md)
+gives the following proposed implication. Fix any positive integer
+that never reaches one. Call two starting values equivalent if their
+forward orbits meet. Then **every sufficiently large integer** is
+a sum of three distinct members of that one equivalence class.
+More precisely, if its density is d, the number of ordered triples
+with sum N is $d^3N^2/2+o(N^2)$, with $d>0$.
+
+The proposed proof establishes cancellation against all polynomial
+phases of each fixed degree for a centered invariant function.
+It uses the density of record cones in PR 231 and the new Fourier
+estimates for preimages. No forbidden triple pattern is known here.
+Agreement between the outcomes of nearby starts constrains only
+a small part of the count.
+
 ## Start with a fixed input
 
 Allow unrestricted choices of $F_0(y)=y/2$ or
@@ -92,8 +109,33 @@ orbit escapes. Each fixed contributing ray has zero scaled limit.
 The unanswered question is whether one can pass this vanishing
 through the infinite sum over rays.
 
+## How often can an iterate have extra fixed points?
+
+[Cycle lengths](periods/CYCLE_LENGTHS.md) proposes that for every
+N, fewer than $N/20\,000\,000$ of the integers $1\le n\le N$
+can satisfy $T^n(x)=x$ for some positive $x>2$. This counts
+**iteration numbers**. The bound uses the external verification
+through $2^{71}-1$ and the joint charge computation below.
+The argument groups cycles by their reduced ratio of odd steps to
+total steps. One divisibility test covers each group. The sum of
+the reciprocals of these reduced denominators is below the stated
+fraction.
+
+A separate estimate bounds the number of distinct least periods at
+most P by $O(P^{0.49168})$. This uses the proposed occupation bound
+and an external lower bound for linear forms in two logarithms.
+The [Lean proof](periods/CycleLengths.lean) covers the finite
+packing alternative and numerical inequalities. The conclusions
+about cycles use written arguments. A single very long cycle
+is consistent with both estimates.
+
 ## Results with a finite check
 
+* [Biased inputs](grid/DYNAMICS_SLOPE.md) gives exponential
+  concentration for the odd count after an affine change of a
+  random input with independent parity bits of bias $3/4$.
+  [DynamicsSlope.lean](grid/DynamicsSlope.lean) checks all 256
+  drift inequalities. A particular input might be exceptional.
 * [Products](products/PRODUCTS.md) gives an explicit lower bound
   on every allowed nonzero integer linear combination of normalized
   logarithms. [OrbitProducts.gap](products/OrbitProducts.lean)
