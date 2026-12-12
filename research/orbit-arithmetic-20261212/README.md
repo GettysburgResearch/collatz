@@ -83,3 +83,9 @@ in the length of the whole word. More generally both ends can
 advance independently. The proof uses the elementary
 [corner coefficient argument](marks/CORNERS.md). It allows
 nested exceptional intervals and does not exclude cycles.
+
+[Interpolation at fourteen sets of offsets](curvature/SPARSE_PACKETS.md)
+uses residue classes of allowed pair differences. It strengthens the
+entropy lower bound of PR 234 to log₂(3)/42 under the same
+irrationality exponent input. The entropy proof is written, with
+finite checks of the offsets and local residue obstruction.
