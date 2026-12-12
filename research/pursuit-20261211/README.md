@@ -9,6 +9,12 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How many ternary digits of the start can a landing forget?
+
+[An observation threshold for reversed gaps](symbolic/Symbolic63Horizon.md) proposes that a geometric Syracuse offset with q gaps admits extra uniform ternary digits, even retaining the sum of the gaps, at every fixed ratio below \(2/\log_2 3-1\). The reverse bound holds above that ratio. The argument uses two applications of the p-adic Subspace Theorem and external estimates for a random walk.
+
+[Transfer to ordinary integers](symbolic/Symbolic63Transfer.md) On any interval of \(2^m\) consecutive positive starts, the odd count and exact state after \(m\) steps jointly forget the first \(d\) ternary digits of the start on average over residues if \(d/m<1/\log_2 3-1/2\) with a fixed margin. The proposed threshold is sharp in this averaged sense. A smaller ratio works uniformly for each prescribed residue. [Lean](symbolic/Symbolic63Horizon.lean) checks six finite identities including the middle-block decomposition, injectivity and congruences. The probabilistic and asymptotic estimates are outside Lean.
+
 ## How long can a path stay within a factor of four of its minimum?
 
 [Two counts on normalized powers of three](arithmetic/SPREAD.md) gives an arithmetic condition for \(P\) consecutive odd states above \(P^3\) with almost all at most \((4+o(1))P^3\). The product of a count of near equalities between pair sums and a frequency multiplicity would have to exceed \(P^{2.04}\). These counts involve only \(3^j/2^{\lfloor j\log_2 3\rfloor}\). The estimate applies even if a cycle is traversed several times. [Lean](arithmetic/Spread.lean) checks the general finite energy inequality, one-letter counts and numerical margin. The analytic estimate is written and the needed upper bound on the product is open.
