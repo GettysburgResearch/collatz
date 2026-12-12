@@ -96,3 +96,5 @@ python -B riemann/check_bridge_trace.py
 [Deciding arrivals from a stationary value](kepler/REACH.md) proposes uniform reductions in both directions between reaching a fixed positive integer and computing either its arrival density or its stationary ternary trace. It gives analogous information for the survival mean.
 
 [First meeting with a smaller orbit](meeting/MEETING.md) gives a proposed leading factor and positive lower order on every sufficiently late one-step atom for Weaver’s paper 178, including proportional excess time in finite samples. It uses [an affine tail estimate at the terminal trit](meeting/TERMINAL.md) and [exact offset comparisons for ties](meeting/TIES.md).
+
+[Proportional orbit budgets](riemann/PROPORTIONAL_BUDGET.md) extends the adversarial estimate to the longer time window. It proposes a nonlinear rate for the logarithm of the minimal surviving mass, also for the first-entrance mass. A [Lean check](riemann/ProportionalBudget.lean) covers the competitor translation, residue condition, reverse seed congruence and branching inequality.
