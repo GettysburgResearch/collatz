@@ -64,7 +64,7 @@ drifts telescope up to bounded endpoints. Thus
                 \le M^{-1}+\sqrt{\log(1/\rho)/(2M)}=o(1).        \tag{2}
 \]
 The kernel transition from a positive level is the one in
-PAIR, without any ordering change until zero.
+PAIR, without reordering the coordinates on a step reaching zero.
 
 For each fixed r and each class a, the limiting upper bound
 on \(\eta\{k\equiv a\bmod 2^r\}\) is \(O_\rho((r+1)2^{-r})\).
