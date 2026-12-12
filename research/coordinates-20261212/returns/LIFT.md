@@ -346,3 +346,15 @@ a large opposing bit length at every cyclic start when the count
 is small. Neither (12) nor (14) excludes cycles with many scattered
 disagreements. The case of large individual jumps and arbitrarily
 chosen displacements remains open beyond these restrictions.
+
+## 7. Finite checks
+
+[Lift.lean](Lift.lean) verifies the choice of a common weighted
+level given the multiplicity bounds in §1, and exclusion of bounded
+integer relations among the separated power evaluations in §2.
+[test_lift.py](test_lift.py) builds actual finite odd paths by
+inversion and recomputes the paired evaluations and greedy rank
+estimates, both on all coordinates and after imposing equal-carry
+linear relations. Small boxes and distances in the tests exercise
+the identities. The descent, EF input, full size estimates and
+asymptotic applications remain written arguments.
