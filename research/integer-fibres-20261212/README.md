@@ -606,3 +606,14 @@ $0\le\theta\le0.213$, $z=0.0508-0.238\theta$. This forces large
 partial sums of the centered weighted tags in chronological order.
 [Lean](cycles/Deviation.lean) checks exponents and finite identities.
 The [arithmetic check](cycles/check_deviation.py) verifies the table.
+
+## Short filters with side information
+
+[Conditional information](cycles/SHORT_FILTER.md) shows that a
+random filter with one coefficient per trit of conditional spread
+retains the information in a signed sum of launches up to the
+readout capacity and an arbitrarily small logarithmic loss. The
+calculation works simultaneously on separated binary and ternary
+intervals. [ShortFilter.lean](cycles/ShortFilter.lean) and
+[finite checks](cycles/check_short_filter.py) verify the arithmetic
+and the two probability ratios.
