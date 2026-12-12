@@ -39,8 +39,9 @@ extra condition for a specified ordinary path.
 \]
 give the same assertion with \(P_s h=\lambda h\) and \(p_*\)
 as threshold. In fact there is no nonzero \(L^{p_*}\) eigenfunction
-even at any eigenvalue of modulus \(\lambda\). No weak endpoint
-assertion for the positive examples is made here.
+even at any eigenvalue of modulus \(\lambda\). The companion [tail proof](DYNAMICS_WEAK.md)
+gives two-sided bounds of order \(z^{-p_*}\) on \(m\{h>z\}\)
+for these same positive examples.
 
 ### Prior work
 
@@ -51,6 +52,11 @@ assertion for the positive examples is made here.
   give positive densities from the negative basin of \(-1\).
   At eigenvalue one that construction reaches all strong exponents
   below \(1/(1-s\log_3(3/2))\), strictly smaller than \(2/(2-s)\).
+* [PR 231, positive lifts](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/riemann/POSITIVE_LIFT.md)
+  already supplies atomic examples away from integer support with
+  additional real-height restrictions. Here we obtain examples
+  charging a prescribed trit point for almost every such point,
+  alongside the sharp integrability result for densities.
 * We adapt the moment method of
   [PR 231, HARMONIC §2](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/kepler/HARMONIC.md)
   and the nondecreasing ratio of

@@ -25,7 +25,7 @@ individual orbit even though the choices are unrestricted.
 |---|---|---|
 | Bounded, including any other cycle | \(\sqrt{k}\,d_k\to c>0\), with the same c for all such x | [Upper bound](grid/DYNAMICS_REACH.md) and [common output sets](grid/DYADIC_CORES.md) |
 | Escapes | For every \(\epsilon>0\), \(d_k\gg_\epsilon k^{-1/4-\epsilon}\) for every sufficiently large k | [Every scale](grid/DYADIC_DENSITY.md) |
-| Escapes | \(\max_{K/2\le k\le K} d_k\gg_\epsilon K^{-\epsilon}\) for every sufficiently large K | [Windows](grid/DYADIC_DENSITY.md) |
+| Escapes | \(d_k\gg_\epsilon K^{-\epsilon}\) throughout a block of order \(\sqrt{K\log K}\) consecutive k in every late \([K/2,K]\) | [Whole windows](grid/DYNAMICS_WINDOWS.md) |
 
 These are written arguments. For a shorter route to a weaker
 separation see [the first estimate](grid/DYNAMICS_REACH.md) and
@@ -43,13 +43,19 @@ the every-scale estimate. No such upper bound is established.
 coverage using only the first \(\lceil\sqrt{k}\rceil\) true states.
 An argument that treats the state at the crossing as an arbitrary
 integer in the same range loses essential information.
+[An angular Fourier estimate](grid/SPECTRAL_GRID.md) gives a
+positive fraction on any true segment of at least
+\(\exp(k^{2/3}(\log k)^{1/3})\) dates confined to
+\(\log_2 v=(1-\tfrac12\log_2 3)k+O(\sqrt k)\).
 
 ## Why a positive solution of the operator equation is insufficient
 
 The [weighted operator argument](grid/TILT.md) proposes a sharp
 threshold. For example, at exponent 3/2 there is a strictly positive
 density fixed by the adjoint action in every strong \(L^p\) below
-4 simultaneously. At 4 only the zero density is fixed. Purely
+4 simultaneously. At 4 only the zero density is fixed in the strong space.
+The example has [two-sided tails](grid/DYNAMICS_WEAK.md) of
+order \(z^{-4}\), attaining weak \(L^4\). Purely
 atomic fixed measures also exist through almost every 3-adic point.
 The ordinary problem requires positive odd **integer** support,
 which the construction does not give. Section 6 explains exactly
