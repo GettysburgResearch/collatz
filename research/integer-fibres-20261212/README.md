@@ -211,3 +211,17 @@ windows under a readout hypothesis.
 [test_many_tracks.py](cycles/test_many_tracks.py) exercises the readout.
 The same external two-logarithm input applies. Small-order shifts
 at large spread and cycles lacking close repeats remain open.
+
+## First entrance into a sparse set with two clocks
+
+[Entrance laws](bands/HEAT.md) gives a quantitative total variation
+estimate retaining the actual site and both time and odd count modulo
+m. The target can be infinite. Examples include arbitrary subsets of up
+to $X^c$ complete forward orbits for any fixed $c<1/40$, without a
+ceiling on the states. These cases allow a prescribed arithmetic
+progression of small power modulus. The result depends on the cited
+trit and logarithmic form estimates.
+[Heat.lean](bands/Heat.lean) and
+[check_heat.py](bands/check_heat.py) cover finite parts of the
+smoothing and counting proof. No lower bound for the mass of
+a specified hit is obtained.
