@@ -93,3 +93,15 @@ odd segment spends at least a fraction $1-10^{-6}$ below four times
 its lower bound. [Wiener.lean](cycles/Wiener.lean) checks the
 small-degree moment bounds. The missing estimate is an upper bound
 on that particular interval.
+
+## Uniform separation under changes of alignment
+
+[Two paths](phases/TWO_TRACK.md) proposes a bound of order
+$\log N\log\log N$ for disagreements at **every** nonzero shift
+of an integral cycle in shortcut time. More generally, n-column
+alignments with fewer than k errors occur on only $2^{O(k)}$
+dyadic scales under initial height and distinctness hypotheses.
+[TwoTrack.lean](phases/TwoTrack.lean) checks the block and
+divisibility identities, survival of the nonzero evaluation and
+partial summation. The rank proof, application of Evertse–Ferretti
+and descent are written.
