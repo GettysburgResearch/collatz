@@ -122,3 +122,21 @@ would need, for instance, a lower bound larger than (1) on the
 repeated prime contributions forced by a putative failure. Neither
 a typical factorization heuristic nor the identity closing a cycle
 gives such a bound here.
+
+## Formal check
+
+[Clock.lean](Clock.lean) proves the discrete summation step on the
+actual positive odd equations. Its hypothesis `localCost` applies
+to the list of selected dates. For (1) use the increasing list of
+exceptional dates. The window proof above gives this hypothesis
+with m as above, K an integer at least the reciprocal of c and C
+at least the bit length of the fixed threshold. For the terminal
+m dates the Lean proof pads the clock by the global bound, so no
+assumption about future dates is required. Floor logarithms cost
+at most one additional unit per date on returning to real logs.
+The cited height inequality, its polynomial application and the
+asymptotic consequences are outside Lean.
+
+Replay here with Lean 4.36.0 and Mathlib
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842` on LEAN_PATH
+using `lean -DwarningAsError=true Clock.lean`.
