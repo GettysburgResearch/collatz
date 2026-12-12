@@ -15,6 +15,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 [The finite gap test](measure/GATE.md) gives [Lean equivalences](measure/Gate.lean) for arrival of every integer and for a uniform logarithmic time bound. For the corresponding right-hand residue count the proposed written argument identifies **all positive moments** of the odd stopping time with weights \(x^{-2}\). Any exponential saving in the normalized count would force logarithmic stopping time, and even a vanishing factor would prove universal arrival. No such saving is assumed.
 
+## What period is possible at exactly fourfold spread?
+
+[A short interval with unique differences](measure/LOCAL_SIDON.md) combines strict convexity from this pass with the earlier prefix entropy bound. The proposed consequence for any primitive cycle with minimum s and all odd members below \(4s\) is \(p\le s^{0.48451}\) eventually, where p is its odd period. [Lean](measure/LocalSidon.lean) verifies the short interval, its Sidon property and the implication for tags under the finite lifted hypotheses. This still permits periods above the known lower range.
+
 ## How fast could the trit density increments decay?
 
 [Separated inverse paths](independent/Independent12Separated.md) retains the exponential competition bound on all long subwords of a large family. [Eigenfunctions and increments](independent/Independent12Disk.md) uses those families to propose Hölder eigenfunctions of the trit averaging operator throughout the open disk of radius \(0.94650457\ldots\), and a matching obstruction to fast convergence in mean absolute value. Both notes depend on the exponential comparison below. They concern the random trit operator.
