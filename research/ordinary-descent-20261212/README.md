@@ -98,3 +98,5 @@ python -B riemann/check_bridge_trace.py
 [First meeting with a smaller orbit](meeting/MEETING.md) gives a proposed leading factor and positive lower order on every sufficiently late one-step atom for Weaver’s paper 178, including proportional excess time in finite samples. It uses [an affine tail estimate at the terminal trit](meeting/TERMINAL.md) and [exact offset comparisons for ties](meeting/TIES.md).
 
 [Proportional orbit budgets](riemann/PROPORTIONAL_BUDGET.md) extends the adversarial estimate to the longer time window. It proposes a nonlinear rate for the logarithm of the minimal surviving mass, also for the first-entrance mass. A [Lean check](riemann/ProportionalBudget.lean) covers the competitor translation, residue condition, reverse seed congruence and branching inequality.
+
+[Tracing the forward eigenfunction](kepler/EIGEN_TRACE.md) proposes convergence of trit cylinder averages at every positive integer, and gives a direct construction of unique maximizing words on a positive mass set.
