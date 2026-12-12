@@ -163,3 +163,11 @@ one common translation for an arbitrary finite list of signed
 integer inputs, a prescribed initial length and any sufficiently
 large denominator exponent. The linear upper bound for the
 whole growing rectangle of inputs remains a written result.
+
+[Almost disjoint prime factors](marks/SEPARATION.md) bounds the
+number of pairs with large gcd on an ordinary odd segment of
+logarithmic length. The square-root threshold holds by the
+classical Subspace Theorem. With the Vojta input the threshold
+on bounded-spread segments is any positive power of the minimum.
+After bounded deletion, every selection of a fixed number of
+states then has private primes of exponent one for each member.
