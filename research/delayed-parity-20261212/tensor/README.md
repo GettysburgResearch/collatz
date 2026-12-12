@@ -17,6 +17,20 @@ exponents below for the short suffix event would imply full
 convergence, even along a subsequence. The missing step is
 finding such a saving for this specific event.
 
+* [PLACEMENT](PLACEMENT.md) gives the proposed sharp
+  **spectral** cost for any fixed partition and any Euclidean
+  placement, combining three results below. It is the
+  Gaussian integral of the ordinary rank exponents. A fixed
+  deficit forces exponentially small cosine against the
+  target, including arbitrary endpoint phases. This uses
+  the indicated results of Arithmetic tensor geometry.
+* [LATTICE](LATTICE.md) proposes the Gaussian cut formula
+  with bounded additive error for lattice points inside
+  symmetric boxes of arbitrary side lengths. The proof
+  copies a small fundamental domain by computing differences
+  in a finite group, with a separate estimate for the
+  boundary cells. It also gives an exact lower bound for
+  all spectral systems by gathering support words.
 * [PROFILE](PROFILE.md) computes the rank exponent at **every**
   individual chronological cut for any endpoint predicate with
   full exponential support. At a fraction r of the time the
@@ -89,3 +103,7 @@ Run `python3 -B check_entropy.py` for [controls](check_entropy.py)
 of the entropy decomposition on all 255 nonempty three-bit
 supports and of the signed contraction identity on a small
 lattice.
+
+Run `python3 -B check_lattice.py` for [controls](check_lattice.py)
+on a skew lattice with 841 points in a box and on the
+signed intercept congruence for three parity blocks.
