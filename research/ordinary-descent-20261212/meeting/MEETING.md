@@ -61,8 +61,8 @@ To specify \(\mathcal R\), take \(c_+\in(0,1]\) from
 \]
 The strict inequality and evaluation at the **actual phase**
 are part of the formula. The function has period one, is
-right-continuous, and has left limits. It has a nonzero jump at
-zero. Hence \(d_n/F(n)\) does not converge to a constant.
+right-continuous, and has left limits. It has jumps exactly at the countable dense set
+\(\{\alpha l\bmod1:l\in\mathbb Z_{\ge0}\}\). Hence \(d_n/F(n)\) does not converge to a constant.
 
 Here is the convergence justification. Every actual reverse
 prefix is legal, so \(B\ge\sup_i3^{S_i(f)}\ge1\). Thus
@@ -73,6 +73,10 @@ intervals. Each term with \(d=j-s\) is right-continuous and
 has a left limit given by replacing the strict inequality by
 a weak one. All jumps have the same sign. At \(s=0\) the term
 \(j=0\) has positive mass in its left limit by TERMINAL (1).
+More generally, every possible jump must have
+\(s=\alpha l\bmod1\) for a nonnegative maximizing length l,
+by TERMINAL §3 and (3). At **each** such phase the atom of gain
+\((3/2)^l\) from TERMINAL (5) gives a strictly negative jump.
 Since \(\alpha\) is irrational, the sampled phases approach zero
 from both sides. This proves the claimed oscillation once (1)
 is established.
@@ -280,3 +284,12 @@ Finally one can take X arbitrarily large at each n. The
 fixed-n densities therefore give (2). The result does not
 eliminate a set of zero density whose members never meet a
 smaller orbit.
+
+### Finite formal coverage
+
+[Meeting.lean](Meeting.lean) proves the affine formula, the
+source bound and distinctness at fixed grade in TERMINAL (4),
+the exact direction of the offset comparison, the endpoint
+criterion with **unbounded** visitor date, and the one-step
+meeting from the stated arithmetic hypotheses on y. It does
+not check the distribution of those hypotheses.

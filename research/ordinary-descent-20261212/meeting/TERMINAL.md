@@ -184,3 +184,44 @@ shows that almost surely there are only finitely many such
 words. Now exhaust by \(\Omega\) and K, using (2). In particular
 the distribution of B is concentrated on the countable group
 \(3^{\mathbb Z}2^{\mathbb Z}\).
+
+## 4. An explicit atom at every maximizing length
+
+For **every** integer \(r\ge0\) we have
+\[
+                   \mu_-\{B=(3/2)^r\}>0.                        \tag{5}
+\]
+To see this take the rational trit
+\[
+           Y=F_1^r(1)=2(3/2)^r-1,\qquad L=(3/2)^r .
+\]
+Its maximizing gain is L. Indeed no inverse word of at most r
+bits can do better. For any legal r-bit inverse with \(\delta\)
+**fewer** than r ones the preimage x is an ordinary integer,
+since \(2^rY\) is integral and legality supplies all needed
+divisibility by 3. Its gain is \(L3^{-\delta}\) and the forward
+intercept is at most \(L-1\), by starting at zero and replacing
+all bits by ones. Consequently
+\(3^\delta\le x<2\cdot3^\delta\). At \(\delta=0\) we have
+\(x=1,\ D(x)=1\). For \(\delta>0\), neither 1 nor 2 can reach
+\(x\ge3\), so \(D(x)\le x/3\). Thus even with arbitrarily
+many earlier letters the latter words give gain less than
+\(2L/3\). This proves \(D(Y)=L\).
+
+Now prefix f in reverse order by \(1^r(01)^m\), giving
+\[
+                    Y'=Y+L(3/4)^m(z(f)-1).
+\]
+The legal first r inverses are unchanged since \(Y'\) agrees
+with Y through \(m+r\) trits. At any such inverse the new
+point is \(x+3^\delta(3/4)^m(z(f)-1)\). Apply the argument of
+§2 separately at each of these finitely many positive x,
+stopping at \(m+\delta\) further ones. Before this stop all
+legalities for that many ones coincide with those at x. At
+the stop, of further length l, the slope on \(z(f)\) becomes
+\(2^{l-2m}\), a unit. The threshold for a further gain is
+\(3^\delta/G_v\) with \(G_v=3^{m+\delta}2^{-l}\), since
+\(D(x)\le3^\delta\). The same dominated convergence, with
+\(G_v\le x/x_v\), gives vanishing exceptional mass as m grows
+at fixed r. Thus a positive measure of prefixed words has no
+gain above L, and L itself is always legal. This proves (5).
