@@ -712,3 +712,14 @@ large families avoiding simultaneous short integer relations in
 the ranks and in the dates. [Lean](cycles/RankMoments.lean) checks
 finite parts of the selection. The remaining digits at finer
 resolution are still a barrier to exclusion.
+
+## What can be preserved through the cut
+
+[Seam maps](cycles/SEAM_MAPS.md) classifies the real functions
+on all ordinary paths in a prescribed window that preserve terminal
+pair equalities. Only a common affine function and two specified
+bits remain. An integer-valued correction at least two dates before
+the cut would need displacement of order the scale. This statement
+does not extend automatically to the paths on one hypothetical
+cycle. [Lean](cycles/SeamMaps.lean) checks the quartet continuations,
+vanishing weights and bit decoding.
