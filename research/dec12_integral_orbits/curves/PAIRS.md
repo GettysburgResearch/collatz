@@ -267,3 +267,17 @@ when the two observations are far apart in time. The possible
 range \(O(p)\) is much larger than the accuracy here. No upper
 bound on these fluctuations of the needed strength is known
 from this argument.
+
+## 6. Verification boundary
+
+[Calendar.lean](Calendar.lean) verifies that the subset recursion
+counts exactly the possible output strings of a finite
+time-dependent transition rule, starting with a nonempty set
+of states. In the application the states are the four tag pairs.
+The equivalent computation in Python groups prefixes by their
+current subset before processing the next symbol. The Lean file
+also checks that a common output and winding string fixes the
+terminal trit residue for integer measurements of either sign.
+The 945-cell calculation and numerical inequality in (5) are
+checked in Python. The cycle reduction and analysis are written
+arguments.
