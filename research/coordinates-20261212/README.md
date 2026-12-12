@@ -258,3 +258,9 @@ to moving tuples. At polynomial separations the binary experiment
 retains an arbitrary fixed fraction below one of the low source
 bits. At subpolynomial separations the leading cut constants apply
 with any sublinear prefix.
+
+[Conditioning on the clock total](horizon/BRIDGE.md) proposes
+a primitive Fourier bound of order at most the inverse square
+root of the precision, up to a subpower. This includes critical
+drift. [Resonances](horizon/RESONANCE.md), using [real frequencies](horizon/REAL.md),
+give a matching exponent on the specified side of the transition.
