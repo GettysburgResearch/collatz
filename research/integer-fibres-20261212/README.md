@@ -393,3 +393,14 @@ limiting tapes without an actual aligned meeting. Together with
 TWINS and MEETINGS this gives a single limiting partition for
 every finite family, almost surely. See [ClockMatch.lean](directions/ClockMatch.lean)
 and [the checks](directions/check_clock_match.py).
+
+## Exact integer power sums
+
+[Power sums](moments/POWER_SUMS.md) proposes that for distinct
+consecutive shortcut states of sizes $2^{L+o(L)}$ on a segment of
+length $2^{aL+o(L)}$, $0<a<1$, a fixed number of independent
+samples makes the entropy of their first d simultaneous power
+sums at least $(d(d+1)/2-\epsilon)L$. The proof uses the scalar
+growth argument of PR 230 and exact returns under affine branches.
+For bounded height ratios it works on any fixed positive
+fraction of the states.
