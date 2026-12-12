@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Could a cycle have a nearly constant correction to its rotation?
+
+[Discrepancy of a cycle](descent/DISCREPANCY.md) examines cumulative deviations of the normalized reciprocal states from their mean. The proposed bounds prevent these sums from concentrating in a short interval when most states are near the minimum. [Lean](descent/Direct63Discrepancy.lean) checks the residue rule and numerical inequalities. The Diophantine hypothesis and estimates on exponential sums are outside Lean. Excluding the large fluctuations allowed by this argument remains open.
+
 ## Can the full problem be tested at one point?
 
 [The cell at 1](arithmetic/DIAGONAL.md) counts binary words with an offset close to a power of two in both the real and ternary metrics. The proposed normalized count has a limit in \((0,1/2]\). Its deficit from one half is exactly the sum of the real density over all odd starts that never hit 1. [Lean](arithmetic/Diagonal.lean) checks that the ternary congruence gives a positive odd source following the prescribed gaps and verifies the necessary scale bound. The analytic input is the density theorem below. We do not know how to show that the limit is at least one half.

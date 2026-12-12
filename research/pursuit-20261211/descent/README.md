@@ -230,3 +230,13 @@ irrationality exponent input stated there, the mean multiplicity is
 subpolynomial on every interval of length at least \(P^{1.436}\).
 It also gives savings on substantial arithmetic progressions. The
 [rational packing step](Direct63ClusterBins.lean) is kernel checked.
+
+[Clock discrepancy](DISCREPANCY.md) gives a different necessary
+condition under the same irrationality exponent input. On a sequence
+of cycles with all but a vanishing fraction of sites near the fourfold
+range, the centered partial sums of \(s/x_j\) cannot spend a positive
+fraction of dates in any interval of radius \(s^{0.14/3}\). The note
+also covers much wider ranges at a smaller radius and gives a joint
+test with no occupation assumption. The
+[endpoint residue and numerical margins](Direct63Discrepancy.lean)
+are kernel checked. The distribution estimate is a written proof.
