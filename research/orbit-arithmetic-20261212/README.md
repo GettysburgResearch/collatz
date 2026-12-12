@@ -104,3 +104,8 @@ from failures of convergence using random dyadic angles at two radii.
 The negative inputs contribute a known constant in both cases. The
 remaining expectation is unknown. The finite replay compares
 residue enumeration to direct signed trajectories.
+
+[Distinct affine endpoints](adaptive/RANK.md) counts binary words
+whose prefixes yield many different maps of a common unknown seed.
+Its proposed sharp exponent uses the inputs in Adaptive probes.
+The concatenation and the matching lower bound are verified in Lean.

@@ -9,7 +9,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ORDER = {
-    "adaptive": ["Probe", "Quotient"],
+    "adaptive": ["Probe", "Quotient", "Rank"],
     "law": ["Reciprocal", "Peaks", "Atom"],
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
