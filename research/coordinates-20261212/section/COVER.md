@@ -68,3 +68,12 @@ Mathlib v4.36.0 with the current directory on the import path.
 lean -DwarningAsError=true -o Section.olean Section.lean
 lean -DwarningAsError=true Budget.lean
 ~~~
+
+## Relation to bounds on one orbit
+
+[PR 230, FIVE](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/noether/FIVE.md)
+proposes the stronger exponent $11/20$ for a **single** simple
+shortcut path avoiding 5 modulo 8. Its proof uses both past and future
+windows and the Subspace Theorem. The cover here is elementary and
+applies to an entire inverse tree with an erasure budget and to **all**
+sources satisfying the long-delay test, with no common orbit required.

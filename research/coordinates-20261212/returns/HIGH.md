@@ -83,3 +83,21 @@ charges up to a logarithm of the width to each high state, giving
 of \(9s+1\). The argument uses one full ordinary integer cycle.
 It is silent when \(g=1\), and it permits many visits above the
 threshold.
+
+## Kernel scope
+
+[HighVisits.lean](HighVisits.lean) proves (1) from a single supplied
+simple closed list of odd states. Its two clock totals factor as
+\(gP\) and \(gB\), so it works for every positive common divisor g,
+in particular the greatest one. The supplied s can be any positive
+lower bound for that list. In the formalization the labels are all
+multiplied by \(2^{gB}\) to remove dyadic denominators. The theorem
+uses indexed visits. Simplicity, which it assumes in the form of
+pairwise distinct cycle states, makes their values distinct.
+The rank crossing and the arithmetic transport to \(9s+2\) are
+included. The logarithmic inequality in SHEETS is a written argument.
+
+Run `lean -DwarningAsError=true HighVisits.lean` with Lean 4.36.0 and
+the imported Mathlib modules. The printed dependencies of
+`ReturnSheets.OddLap.high_visits` are `propext`, `Classical.choice`
+and `Quot.sound`.
