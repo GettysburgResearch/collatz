@@ -756,3 +756,15 @@ types. A separate argument classifies small linear relations on
 the synchronized windows up to half the ternary length.
 [Lean](cycles/AllSix.lean) checks the moment interpolation
 arithmetic and selection.
+
+## Predicting a shifted word
+
+[Moving lags](cycles/MovingLags.md) extends the fourfold
+classification to arbitrary varying lengths $1\le n\le\lceil
+\log_3 p\rceil$. At such lengths a shifted word has conditional
+entropy $o(n)$ given the original word exactly for shifts at
+distance $o(n)$ from a multiple of the period. This uses the
+external inputs specified in the note.
+[Lean](cycles/MovingLags.lean) checks the finite grid, axis,
+entropy and numerical certificates, with
+[tests](cycles/test_moving_lags.py) for the comparisons.
