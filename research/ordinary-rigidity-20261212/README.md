@@ -209,3 +209,9 @@ In particular if a binary label is invariant above a fixed height and has mean s
 ## A polynomial obstruction on forward corrections
 
 [The finite polynomial test](sparse/DEFECT.md) uses the same corrected height at the real place and at two. For an escape with positive lower exponential growth, an algebraic corrected height of degree d requires at least a constant times \(n^{1/(d+2)}\) even shortcuts before the nth odd successor. The finite inequality also applies to a different integer polynomial at each n. [Lean checks the integer support inequality and the supply of positive terms](sparse/Defect.lean). The argument leaves open the arithmetic nature of the limiting height.
+
+## A rate on the slow side and the geometric-law question
+
+[Individual inverse counts under a clock constraint](iris/GUARD.md) give matching exponential rates for ordinary first arrivals with total time per odd step in \([1.987,2]\) under the stated lower bound on reverse partial sums. [The long-excursion code](iris/Guard.lean) and [numerical margin](iris/GuardLog.lean) are in Lean.
+
+[The independent geometric-gap law](noether/GEOMETRIC.md) concerns a different question from the prescribed-total blocks above. A [rare interval estimate](noether/VISIT.md), [variable clock bounds](noether/VARIABLE.md) and [conditional collision entropy](noether/QUENCHED.md) reduce absolute continuity throughout the open supercritical range to excluding a specific infinite-measure process. These four pieces do not yet exclude that process.
