@@ -132,3 +132,7 @@ The bounded values of m can be absorbed by decreasing the constant. This proves 
 
 Apply [TRIANGLES, Sections 4–5](../iris/TRIANGLES.md) with the stronger estimate (1). In brief, the compact circle test for W transfers binary changes in a fixed integer multiple of the starting mantissa to occurrences in one of a bounded number of neighboring rows and cuts. The uniformity in the real mantissa in (1) allows this multiplication after removing a power of two. The error of discarding boundary rows and cuts is \(O_W(m)\), and each occurrence is charged boundedly often. In the specified leading digits, the accumulated relative corrections across the high odd steps are \(O(m2^{-4m})\), less than the tolerance of that test after rescaling. The resulting count is \(\gg_{\epsilon,W}m^{2-\epsilon}\) for sufficiently large m, taking a smaller positive epsilon first if needed. This transfer uses the qualitative two-multiplier circle argument proved there. The sole deep external input for the binary-change bound (1) is the Subspace Theorem.
 
+
+## Formal scope
+
+[Section.lean](Section.lean) checks the vertical-section geometry for the disjoint triangles, the unused length for an ordered list, the one- and multiple-interval estimates and the resulting power bound for up to 100 bins. The construction of the lists from the run geometry, the Subspace Theorem step, integration and selection of child squares are written arguments.
