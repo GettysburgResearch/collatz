@@ -157,3 +157,30 @@ including in clusters. Uniform inclusion probabilities on the
 dyadic bases are ruled out when every intervening binary clock has
 a positive normalized limit. The cases with unbalanced dependence
 remain open.
+
+[Simultaneous polynomial representatives](POLYNOMIAL.md) uses the
+[quotient estimate](../arithmetic/QUOTIENT.md) to retain every nonzero
+column. [The Wronskian argument](WRONSKIAN.md) uses this to exclude
+bounded disagreements under a proper rotation along primitive cycles
+of increasing period. [The binary two-basis proof](BINARY_BASES.md)
+gives a stronger bound independently, using the p-adic Subspace
+Theorem directly. For any fixed number of disjoint agreement intervals
+their combined length in odd steps has upper limiting fraction at most
+\(2(\gamma-1)/\gamma\), with \(\gamma=\log_2 3\).
+[Moving coefficients](SLOW.md) extends the two-basis method to
+slowly growing rational sequences and records a cost for using larger
+anchors.
+
+## Predecessors and occupation
+
+[The component-floor argument](BASIN.md) gives a proposed written
+upper bound below the cube-root exponent for distinct launches near the
+minimum of a positive component, with a sparse set of high excursions
+allowed. It checks 855 word exclusions by alternative odd predecessors,
+then uses a finite four-track count and arithmetic separation.
+Importing the stated irrationality exponent bound of three for
+\(\log_2 3\) gives positive asymptotic occupation above
+\((4+2^{-42})m\) in primitive cycles, where m is the smallest
+positive member of the whole predecessor basin. This statement
+distinguishes the basin minimum from the minimum along the cycle.
+The exact replay instructions are in the linked note.
