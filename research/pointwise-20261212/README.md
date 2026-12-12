@@ -2,6 +2,8 @@
 
 **OPEN.** We study positive integers under the shortcut map $T(2n)=n$, $T(2n+1)=3n+2$. The objective is to show that every such orbit hits 1 or to verify a counterexample. A limit theorem for independent bits alone cannot determine a prescribed ordinary orbit.
 
+[Read the short report](REPORT.md) for the fixed-input test, the evidence behind each main result and the two missing steps. The sections below give the full index.
+
 ## A numerical bound shared by disjoint paths
 
 [The ternary potential](charge/TERNARY_CHARGE.md) gives a proposed joint upper bound on the total natural logarithmic correction over disjoint simple rays, cycles and at most one finite simple path. For a floor of $2^{71}$ the bound is **0.015126**. It applies to all extra cycles together with one ray per escaping component if one imports the cited finite verification. The [integer recurrence](charge/TernaryCharge.cpp) and [rational upper sums](charge/TernaryCharge.py) are reproducible outside Lean. [BinaryChargeCover.lean](charge/BinaryChargeCover.lean) checks the finite covering argument. Arbitrarily small positive cycle gaps remain possible.
