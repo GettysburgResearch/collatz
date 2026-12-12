@@ -28,3 +28,7 @@ Two additional findings from the file comparison are preserved separately.
 
 * [Counting marked minima](marked/README.md) recovers an effective translated-interval theorem from the work on PR 231. The three Lean files passed a fresh local replay.
 * [A stationary obstruction](recovered/DOUBLING.md) and [forecast coding](recovered/FORECAST.md) are two further written drafts found alongside the work on [PR 230](https://github.com/GettysburgResearch/collatz/tree/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/noether). They address the distinction between controlling forecast intervals and proving finite mean return time. Both are proposals for review.
+
+## Interpolation at several centers
+
+[The packing bound](interpolation/CENTER_PACKING.md) studies one attempt to force longer odd periods by sharpening an irrationality exponent. It finds a restriction on full jet interpolation at centers built from powers of two and three. The limitation depends on explicit assumptions about the columns, the weights and the analytic comparison. [CenterPacking.lean](interpolation/CenterPacking.lean) checks the finite packing and moment identities.
