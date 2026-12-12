@@ -402,3 +402,10 @@ the added date \(\lfloor v+\gamma\min k_i\rfloor\) is the same
 for all arms, by the floor addition identity. This proves (10)
 at the same limiting probability. The strengthened version is
 useful for real corrections without passing to a circle.
+
+[Partners.lean](Partners.lean) formalizes this step. Given a menu
+description with absolute date, initial grade credit, the early
+nonvisit bounds, and a successful common counted test, it proves
+the exact first-visit equivalence and simultaneous equality of both
+clocks for every pair of members. The maps, analytic probability
+bounds, and asymptotic conclusions are written arguments.
