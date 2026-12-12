@@ -25,6 +25,17 @@ a different smooth displacement in each pair of clocks. It preserves
 actual endpoints and both clocks in aggregate. This includes the case
 of first arrivals. Formal and actual endpoints are distinguished throughout.
 
+For comparison, the [PR222 sparse-family bound](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/MIXED_AFFINE_FAMILIES.md)
+already gives simultaneous fusion for **all** prescribed shifts of
+size at most \(H\) in a list of length \(M\) when
+\(\log(2H)\log(2M)=o(\log X)\). In particular for
+\(\log D=O(\sqrt{\log X})\) and \(\log A=o(\sqrt{\log X})\)
+one can ask for every \(a\) and every \(d\), even without \(B\ge D\).
+Here one allows a vanishing exceptional proportion in each average,
+gaining a range such as \(A=D\) with
+\(\log D\asymp\log X/\log\log\log X\). The new input is the maximal
+inequality for these averages.
+
 ## A maximal inequality on ordinary blocks
 
 For \(0\le g\le1\) supported on \([X/2,3X]\), and an integer \(y\),
