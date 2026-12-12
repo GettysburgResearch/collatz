@@ -104,3 +104,5 @@ python -B riemann/check_bridge_trace.py
 [Block synchronization](synchronization/BLOCKS.md) proposes matching bounds for a growing family of D consecutive starts at every horizon. The median is of order (log D)². [Packing.lean](synchronization/Packing.lean) checks the finite packing and joint drift estimates. The [pair estimate](synchronization/PAIR.md) is included with attribution.
 
 [Envelope.lean](kepler/Envelope.lean) checks the normalized predecessor maximum and the equivalence between its convergence to zero and absence of any injective positive trajectory.
+
+[Binary patterns on ordinary trajectories](noether/PATTERNS.md) proposes a lower bound of (2^(-|w|) − o(1)) q log₂ q occurrences of each fixed word w over every simple odd trajectory of length q. The proof uses [inverse entropy on a punctured circle](noether/PUNCTURE.md), permitting infinite invariant measures.
