@@ -223,3 +223,10 @@ The test keeps pairs agreeing at many letters and takes the maximum
 weight on overlapping residue neighborhoods. The
 [finite comparison and margins](Direct63Tilt.lean) are kernel checked.
 An upper bound on the corresponding rotation counts remains open.
+
+[Short arithmetic progressions](PROGRESSIONS.md) reach the weighted
+sampling range by packing near-equal rational products. Using the
+irrationality exponent input stated there, the mean multiplicity is
+subpolynomial on every interval of length at least \(P^{1.436}\).
+It also gives savings on substantial arithmetic progressions. The
+[rational packing step](Direct63ClusterBins.lean) is kernel checked.

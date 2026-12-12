@@ -35,7 +35,7 @@ Every estimate below holds **uniformly** over
 in that signed cell. For every fixed integer R,
 \[
  \boxed{\displaystyle
- \sup_{\substack{n\ge0\\t-n\le R}}\ 
+ \sup_{\substack{n\ge0\\t-n\le R}}\
  \sum_{y:\ t(y)=t-n}
  \left\|\frac1{c b_t(q)}
              \sum_{\substack{x\in B_{t,q}\\ T^nx=y}}
