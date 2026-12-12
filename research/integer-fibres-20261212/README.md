@@ -263,3 +263,6 @@ fixed list of macroscopic input blocks. The proof combines the
 cited PR 230 and PR 212 results with transport between octaves,
 repeated independent resampling and duality of two heat kernels.
 The law also applies to labels with finite exceptions.
+
+[Walsh.lean](spectrum/Walsh.lean) verifies resampling on an
+arbitrary finite cube, finite dual composition and the interval test.

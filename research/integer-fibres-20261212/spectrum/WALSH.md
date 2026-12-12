@@ -243,7 +243,8 @@ $C=\lfloor cn\rfloor$. At A condition on the lower A bits of
 both inputs. Their grades $q_1,q_2$ are each $A/2+o(n)$ outside
 a negligible event. We will prove convergence of the transition
 to C along every deterministic sequence of such lower prefixes
-with $(q_2-q_1)/\sqrt n$ converging to a finite g. This suffices
+with $(q_2-q_1)/\sqrt n$ converging to a finite g and with
+$\max_{t\le A}|Q_t-t/2|=o(n)$ in both arms. This suffices
 to compose the kernels. The incoming differences are tight by
 the marginal binomial laws and the limiting kernels are continuous
 on bounded continuous tests. Continuity for the stopped motion
@@ -289,12 +290,7 @@ $$
           h_i=j/2+o(n),\qquad
           \log(2+|z_2-3^{h_2-h_1}z_1|)=o(n).                        \tag{6}
 $$
-Here a qualification about the given prefixes is needed. In
-addition to the grade estimates at A, require
-$$
-                 \max_{t\le A}|Q_t-t/2|=o(n)
-$$
-on each given prefix. This holds in probability by the marginal
+The maximal bound required above on the given prefixes holds in probability by the marginal
 uniformity and the maximal inequality, with deterministic vanishing
 relative tolerances. After A the same bound persists up to j
 with conditional probability tending to one. For an input y put
@@ -356,7 +352,9 @@ $3^{q_i}$ and length $2^{B-A}$. Its offset relative to the
 lower edge of the bin is $O(3^{q_i})$, by applying $T^A$
 to a prefix below $2^A$ and using the affine intercept bound
 $\frac12\sum_{r<q_i}3^r$. Moving the interval of comparison by
-this amount costs $O(2^{A-B})$. Use PAIR at a further date
+this amount costs $O(2^{A-B})$. Use the first point of the
+progression as the interval start in PAIR, with residue offset
+zero in its notation. Apply the comparison at a further date
 $\lfloor un\rfloor$, with
 $$
                  (1-\mu)a<\mu u<b-\mu a .
@@ -470,3 +468,16 @@ positive variance is already possible. They do not establish
 positive variance for any component indicator or show that every
 such indicator has zero variance. Excluding nontrivial components
 would need a further use of the invariance at the smallest states.
+
+### Lean scope
+
+[Walsh.lean](Walsh.lean) proves the exact resampling formula for
+arbitrary finite Boolean cubes and arbitrary blocks over a commutative
+ring. Both sides use raw sums. For the centered identity take the
+two functions to be a centered function and its complex conjugate,
+and divide by the square of the cube size. The file also proves
+the order reversal for composing finite dual kernels without a
+mass-preservation assumption, and the interval intersection test.
+The continuous kernels, measure limits, arithmetic inputs and
+asymptotic proof are written. Replay with Lean 4.36.0 and Mathlib
+using `lean -DwarningAsError=true Walsh.lean`.
