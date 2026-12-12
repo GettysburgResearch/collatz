@@ -370,3 +370,152 @@ Their union has size at most \(|(k+1)E|\le2^{dL+o(L)}\).
 This proves the required estimate on G. Applying §4 with d
 in place of a now gives the same contradiction, since
 \(1-\beta>d\) and \(c>\beta\). This proves (14).
+
+## 7. High min-entropy for sums, even with arbitrary coefficients
+
+The conclusion has a probabilistic strengthening. For every
+\(a,\varepsilon\) as in §6 there is a fixed even integer n
+such that the following holds. Take **independent** random
+variables \(X_i\) on the states in (1) with all point masses
+at most \(2^{-aL+o(L)}\), \(1\le i\le n\). For arbitrary
+nonzero integer coefficients \(c_i\),
+\[
+        \sup_z \Pr\left(\sum_{i=1}^n c_i X_i=z\right)
+                     \le 2^{-(1-\varepsilon)L}.                   \tag{15}
+\]
+The coefficients need not be bounded. In particular an interval
+of U consecutive integers has probability at most
+\(U 2^{-(1-\varepsilon)L}\).
+
+We first handle repeated copies of one law \(\mu\) and all
+coefficients one. If the assertion fails, use a diagonal
+sequence and write
+\[
+                  d_j=-L^{-1}\log\|\mu^{*j}\|_\infty .
+\]
+These quantities are nondecreasing in j and bounded above by
+\(1-\varepsilon\) eventually for every fixed j on this
+sequence. Passing to a subsequence, the limits exist for all
+fixed j and increase to \(d\in[a,1-\varepsilon]\).
+Take \(k\to\infty\) so slowly that \(d_k,d_{4k}\to d\).
+Then \(\nu=\mu^{*k}\) satisfies
+\[
+          \|\nu\|_\infty=2^{-dL+o(L)},\qquad
+          \nu^{*4}(z)=2^{-dL+o(L)}
+\]
+at some z. Retain \(S=\{x:\nu(x)\ge\nu^{*4}(z)/8\}\).
+Deleting the other sites from each factor loses at most
+\(\nu^{*4}(z)/2\), by summing over the other three variables.
+Hence \(N=|S|=2^{dL+o(L)}\), and there are at least
+\(2^{-o(L)}N^3\) quadruples in S summing to z, by the point
+mass bound. For a sufficiently small \(\tau=2^{-o(L)}\), the
+sums having at least \(\tau N\) representations by a pair in
+S form a set W of size \(\le N/\tau\) with at least
+\(\tau N^2\) pairs landing in W. Indeed the other sums on
+the first pair account for at most \(\tau N^3\) quadruples.
+
+Here are details of the elementary Balog–Szemerédi–Gowers
+step. Join two copies of S by edges \(x+y\in W\). Call a pair
+of left vertices bad if they have fewer than \(\sigma N\)
+common neighbors, where \(\sigma=\tau^3/256\). The neighborhood
+U of a random right vertex has expected size at least \(\tau N\).
+It has at most \(\sigma N^2\) bad ordered pairs in expectation.
+With probability at least \(\tau/2\) its size is at least
+\(\tau N/2\). Thus there is such a U with at most
+\(|U|^2/16\) bad ordered pairs, by Markov's inequality.
+Remove vertices in U with more than \(|U|/4\) bad partners
+in U, leaving \(G\subset S,\ |G|\ge3|U|/4\). For \(x,x'\in G\)
+at least \(|U|/2\) vertices \(y\in U\) form good pairs with both.
+Each gives at least \(\sigma^2 N^2\) paths \(x,b,y,b',x'\).
+The resulting representations
+\[
+               x-x'=(x+b)-(y+b)+(y+b')-(x'+b')
+\]
+by four members of W are distinct for fixed endpoints.
+Counting once for each difference gives
+\[
+           |G-G|\le\frac{4|W|^4}{\tau\sigma^2 N^3}
+                    \le 2^{dL+o(L)}.
+\]
+The minimization argument of §2, now minimizing
+\(|X+G|/|X|\) on nonempty \(X\subset -G\), implies
+\(|jG|\le2^{dL+o(L)}\) for every fixed j.
+
+By the threshold defining S we have \(\nu(G)\ge 2^{-o(L)}\).
+Fixing the other \(k-1\) summands shows some translate of G
+has \(\mu\)-mass at least \(2^{-o(L)}\). Its intersection
+with the orbit is a subset A as in (14) by the point mass bound
+on \(\mu\). All its fixed sumsets have upper exponent at most
+d, contradicting (14) with \(\varepsilon/2\).
+
+Finally let k be the fixed order just proved, and take \(n=2k\).
+For each law \(\mu_i\) in the statement,
+\[
+        \int_0^1|\widehat\mu_i(c_i t)|^{2k}\,dt
+             =\|\mu_i^{*k}\|_2^2\le\|\mu_i^{*k}\|_\infty ,
+\]
+where the Fourier transform uses \(e^{2\pi i t x}\), the
+two-norm on the right is on the integers, and multiplication
+by \(c_i\ne0\) preserves Haar probability on the circle.
+Fourier inversion and Hölder give (15).
+
+## 8. Restricting zero-entropy components
+
+In §5 write the ergodic decomposition of the stationary local
+law as \(\pi=\int \rho\,d\omega(\rho)\). Let \(\theta_\rho\)
+and \(h_\rho\) be respectively the one-bit mean and entropy
+rate in component \(\rho\). Then
+\[
+           \boxed{\displaystyle
+           \int_{h_\rho>0}\max(1,\gamma\theta_\rho)\,d\omega
+                                 \ \ge\ 1.}                        \tag{16}
+\]
+In particular the mass of zero-entropy components is at most
+\(1-1/\gamma\). If that mass is positive, some positive-entropy
+components must have mean strictly **above** \(1/\gamma\).
+These conclusions do not assume \(h=a\).
+
+There are sets \(F_b\) of \(2^{o(b)}\) words of length b covering
+all but vanishing mass of the zero-entropy part. For clarity,
+for any fixed \(\eta>0\) take a fixed m large enough that
+the entropy of the m-word marginal divided by m is below
+\(\eta\) for all but \(\eta\) of the zero-entropy mass.
+By the ergodic theorem and integration, the empirical overlapping
+m-word distribution has entropy below \(2\eta m\) except on
+mass at most \(\eta+o(1)\) from that part. By concavity of
+entropy, on some one of the m alignments the disjoint m-blocks
+have empirical entropy at most \(2\eta m\). At fixed alignment,
+specify the count of each possible m-block in \(O_m(\log b)\)
+bits. Its list can then be specified in at most \(2\eta b+1\)
+bits by the multinomial bound, and the two ends cost \(O(m)\).
+This proves the assertion by taking \(\eta\downarrow0\) slowly.
+
+For a b-word W charge zero if \(W\in F_b\), and otherwise
+charge \(\kappa(W)=\lceil\log(1+C_W)\rceil\), using the integer
+carry of §5. This is \(O(b)\) uniformly. On a sample from an
+ergodic component, all prefix counts up to b are
+\(\theta_\rho j+o(b)\) uniformly, almost surely. The largest
+summand in the carry is therefore at most
+\(2^{\max(1,\gamma\theta_\rho)b+o(b)}\), by maximizing
+\(i+\gamma\theta_\rho(b-i)\). Bounded convergence for the
+upper estimate shows the expected charge divided by b under
+\(\pi\) has limsup at most the left side of (16).
+
+Take consecutive full blocks through the first \(\lfloor L\rfloor\)
+steps as in §5. If (16) fails, then with a fixed positive
+probability their total charge is at most \((1-c)L\) for some
+\(c>0\), using \(b\to\infty\) slowly and Markov's inequality.
+Freeze the words from \(F_b\), the membership flags, the
+charges, all counts of ones, and the incomplete final word.
+This costs \(o(L)\) bits and leaves a set A of
+\(2^{aL+o(L)}\) distinct starting states. For every fixed k,
+the k-fold sum of the carries in a nonfrozen block costs at
+most \(\kappa(W)+O_k(1)\) bits. Concatenation and lifting as
+in §5 show \(|kA|\le2^{(1-c)L+o(L)}\), contradicting (14).
+This proves (16).
+
+**Scope.** These arguments need an exponentially long segment of
+distinct states at comparable logarithmic heights. They do not
+bound all excursions, and the entropy and component restrictions
+still allow, for example, a Bernoulli local law of mean \(1/\gamma\)
+when a is sufficiently small. They do not prove convergence.

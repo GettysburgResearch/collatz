@@ -176,3 +176,17 @@ degree cutoff. The same proof with (7) gives the equivalence
 in any finite Hardy norm for the full \(G_n\), by continuity
 of coefficients and their vanishing at infinity for each
 individual Hardy function.
+
+## Lean scope
+
+[Hardy.lean](Hardy.lean), importing [Window.lean](Window.lean),
+checks the parent formula, logarithmic seed, identity of the
+positive section's coefficients with the true n-fold pushforward,
+and the full coefficient criterion under two named inputs.
+`Tail` is the uniform high-source bound from summing (5).
+`Charge` asks for an eventual positive signed mass on every
+nonempty positive invariant set. For such a set, union of the
+appropriate component labels gives convergence by the joint
+sum norm statement, and at least one component contributes
+strictly positively. The analytic bounds, their inputs and the
+Hardy consequences are written arguments.

@@ -272,3 +272,5 @@ It sharpens the lower limit and sublinear upper bound of PR 215. The unrestricte
 [The unweighted logarithmic input](ramanujan/HARDY.md) includes periodic components as well as escapes. Under the stated comparison input, convergence of every positive orbit to the cycle of 1 is equivalent to a subsequence of the indicated analytic iterates converging to zero in measure after the two trivial coefficients are removed. The proof does not establish that vanishing.
 
 At [6ca8182](https://github.com/GettysburgResearch/collatz/commit/6ca8182ce96986bbd78f3859e60e4b863261cd55) all 33 Lean files rebuilt with warnings treated as errors. There were 116 printed axiom checks and the checkout regressions passed.
+
+The [Lean equivalence](ramanujan/Hardy.lean) checks the exact iterated coefficients and both logical directions assuming the two named inputs Tail and Charge. [Additive growth §§7–8](iris/SUMPRODUCT.md) now treats sums with arbitrary nonzero coefficients and limits the weight of zero-entropy components in the orbit's local law.
