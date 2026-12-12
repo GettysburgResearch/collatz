@@ -197,3 +197,17 @@ The improvement over PR 233 concerns small-order shifts.
 [EightRates.lean](cycles/EightRates.lean) checks the finite rates and
 [test_eight.py](cycles/test_eight.py) enumerates the 20-date transfer
 independently. This argument does not exclude high-distance cycles.
+
+## Shift comparisons at any fixed height ratio
+
+[Many tracks](cycles/ManyTracks.md) extends the comparison of
+PR 233 to an arbitrary fixed bound on the ratio of the largest to the
+smallest state. The shift must have sufficiently large order depending
+on that bound. A new step uses small integer linear forms to read the
+least exponent of two among many simultaneous states.
+[ManyTracks.lean](cycles/ManyTracks.lean) proves the finite bound on
+the number of classes, detection of the minimum, and recovery from two
+windows under a readout hypothesis.
+[test_many_tracks.py](cycles/test_many_tracks.py) exercises the readout.
+The same external two-logarithm input applies. Small-order shifts
+at large spread and cycles lacking close repeats remain open.
