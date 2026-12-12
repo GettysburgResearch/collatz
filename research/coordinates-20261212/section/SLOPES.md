@@ -50,6 +50,9 @@ the coefficients and C is needed.
 * For general p and $d=1$ the two tapes have the product law
   with parameters p and $1/2$, also independent of C.
 
+[DIRECTIONS](DIRECTIONS.md) extends the stationary theorem
+to arbitrary p and d using the two cases proved here.
+
 We first prove that enough entropy of the slopes suffices. We then
 derive that entropy, first for one slope and then for the vector.
 

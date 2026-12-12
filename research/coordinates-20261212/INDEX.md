@@ -343,6 +343,11 @@ predicts $(3/2)^{k+o(k)}$ starts for k even departures and
 locates them on the exponential scale, using the inverse entropy
 arguments in PR 231.
 
+[Fourier decay for real displacements](horizon/RAJCHMAN.md)
+uses [recurrence in scale](horizon/RECURRENT_SCALE.md) to
+propose decay at all real frequencies under positive entropy
+and excess odd steps, for arbitrary ergodic parity laws.
+
 [Multiplied corrected heights](horizon/SHIFTS.md) proposes
 equidistribution in moving averages over the grades, and for
 each late grade under a conditional uncertainty hypothesis
@@ -401,6 +406,12 @@ cancellation and counted merger contribute multiplicatively.
 still leaves a complete binary period.
 
 ## Neighboring starts and leading digits
+
+[A Haar input inside a biased family](section/DIRECTIONS.md)
+extends the stationary independence assertion to every finite
+number of outputs at arbitrary input bias. It uses a conditional
+translation from the first two input bits. The polynomial
+application needs a separate estimate on near coincidences.
 
 [Common leading terms](section/BRANCHES.md) proposes a joint
 law for terminal colors of any fixed list of positive-degree
@@ -629,6 +640,11 @@ identify a second contribution to the prime trace, still
 detecting escapes after the integer term is subtracted.
 
 ## Fourier moments for many inputs
+
+[Primitive trit phases](backward/HOT.md) proposes decay faster
+than $\exp(-A(\log h)^2)$ for each A at trit depth h, allowing
+a real Fourier test and arbitrary symmetric marks on gaps, with
+the stated Subspace Theorem inputs.
 
 [Wiener norm](backward/WIENER.md) proposes an exponential saving
 over the square-root scale for the Fourier one-norm of terminal
