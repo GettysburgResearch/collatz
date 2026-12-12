@@ -470,6 +470,14 @@ of the logarithm as specified there. See
 [Projectors.lean](cycles/Projectors.lean) and the
 [finite checks](cycles/check_projectors.py).
 
+[Mismatch at every cyclic lag](cycles/AllMismatch.md) proposes
+a positive entropy rate for the binary tape of unequal tags and
+for native valuation differences reduced modulo any $m\ge2$,
+uniformly over nonzero lags in the fourfold cycle setting.
+[AllMismatch.lean](cycles/AllMismatch.lean) and the
+[finite tests](cycles/test_all_mismatch.py) check the readout,
+the transition bound and constants.
+
 ## Finite imitation of growing schedules
 
 [Full minors and a shifted minimum](theta/MINORS.md) gives a proposed
@@ -480,10 +488,11 @@ range from 237 to 381. Arbitrary periodic coefficient changes are
 allowed through 242 at ratio $64/81$. See the
 [exact parameter and assignment checks](theta/check_minors.py).
 
-[Mismatch at every cyclic lag](cycles/AllMismatch.md) proposes
-a positive entropy rate for the binary tape of unequal tags and
-for native valuation differences reduced modulo any $m\ge2$,
-uniformly over nonzero lags in the fourfold cycle setting.
-[AllMismatch.lean](cycles/AllMismatch.lean) and the
-[finite tests](cycles/test_all_mismatch.py) check the readout,
-the transition bound and constants.
+[Separate divisibility constraints](theta/SEPARATE.md) supersedes the
+period and coefficient restrictions in the preceding schedule bound.
+It covers period 483 at ratio $64/81$, including zero coefficients,
+and $1.93/\delta^2$ for sufficiently small positive drift parameter
+$\delta=1-\log_{3^H}2^L$. Growing runs may have different words
+of the same density, arbitrary fixed decorations and different
+multiples of the basic length. See the [profile and affine
+checks](theta/check_separate.py) and [Minors.lean](theta/Minors.lean).
