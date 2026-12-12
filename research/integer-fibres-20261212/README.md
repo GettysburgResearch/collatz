@@ -300,3 +300,14 @@ dyadic extension of the tower argument in PR 232 and an
 extension of the two-path limit maps from PR 230 to individual
 flips. [Walsh.lean](spectrum/Walsh.lean) now includes the
 corresponding finite parity and inversion formulas.
+
+## A stronger bound from two successive carries
+
+[Adjacent carries](bands/CARRY_MARGIN.md) exploits an exact sign
+constraint at the next two input bits. With the arithmetic inputs
+of [KERNEL](bands/KERNEL.md) it improves the proposed translated
+orbit count to $O(H^{0.93588})$ and the infinite barrier exponent
+to 0.06411. [CarryMargin.lean](bands/CarryMargin.lean) gives the
+polynomial estimate after the signed matrix calculation, and
+[check_margin.py](bands/check_margin.py) checks the numerical
+margins by rational arithmetic.
