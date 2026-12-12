@@ -315,3 +315,9 @@ and calendar has success probability bounded by (6), by translating
 the list. These bounds allow substantial dependence among the
 outside words. They do not show that individual halving exponents
 are random, force the fourfold regime or exclude a cycle.
+
+[Normal.lean](Normal.lean) proves the two residue translations (7)
+from the three actual block equations, clock inequalities and
+congruences defining modular inverses. [test_normal.py](test_normal.py)
+tests the translations by exact arithmetic on realized finite paths.
+The calendar, Fourier and entropy estimates are written proofs.

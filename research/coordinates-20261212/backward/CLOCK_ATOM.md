@@ -305,3 +305,49 @@ still has odd sum $1/2$ but its integral is $\sinh(1)$
 and its unit periodization is not constant, so the
 exact grid formula (5) above uses the specified linear
 interpolation instead.
+
+## 5. Odd multiples of the grid and checks
+
+Let q be any odd positive integer. At a rational with odd
+denominator use the parity of its numerator and the same
+formulas for the shortcut and the odd map. In particular
+a physical odd step starting at $m/q$ uses the gap
+$v_2(3m+q)$ in its numerator. Then
+$$
+  O_D\langle q2^{k+1}\rangle-1
+     =\frac1q\sum_{m>0\ {\rm odd}}\phi(m/q)
+            \sum_{i=1}^D p_i(k,D)(g_i(m/q)-2).                  \tag{12}
+$$
+Indeed (4) now uses spacing $2^{l-k}/q$ and the same
+$a_w$. For $l\le k$ the reciprocal spacing is integral
+as before. For $l=k+r>k$ the numerators are now
+$m\equiv q a_w\bmod 2^r$, so the first r parities are
+the parities of $m/q$. The proof in §2 gives (12)
+using $\sum_{m>0\ {\rm odd}}\phi(m/q)=q/2$ from the
+constant value of $O_0$. A bound sufficient for absolute
+convergence at fixed q is
+$t_D(m/q)\le D\log_2(3+q)+\log_2 m$, by $3m+q\le(3+q)m$.
+There is no coprimality requirement at three. In particular
+one may also remove a factor of three using (3).
+The decision statement in (1) uses $q=1$ only.
+
+[ClockAtom.lean](ClockAtom.lean) checks (10), the exact
+zero test on the atom, and a finite form of the decreasing
+weight argument in §3, importing [Strip.lean](Strip.lean).
+It uses $7/4$ instead of $\eta$ and $x\le2^B$ instead of a
+logarithm for the size of the start. The result
+ClockAtom.sample_bound works with any nonnegative decreasing
+weights. For Lean and Mathlib 4.36.0 with this directory
+included on LEAN_PATH, run
+
+    lean -DwarningAsError=true -o Strip.olean Strip.lean
+    lean -DwarningAsError=true ClockAtom.lean
+
+The analytic projection and the regrouping in (5) are written
+arguments. [check_clock_atom.py](check_clock_atom.py) checks
+the finite arithmetic separately. It uses another piecewise
+linear seed with the same periodizations, now with finite
+support for exact summation. It compares direct enumeration
+of the affine words with forward clock samples at 128
+combinations of $D,q,k$, including the odd grids, with
+33,969 distinct words.
