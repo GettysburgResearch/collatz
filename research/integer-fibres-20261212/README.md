@@ -737,3 +737,13 @@ choice of multiplier detecting a deep odd crossing at the departure
 itself. [Lean](bands/Resonance.lean) checks the finite inequalities
 and [the tests](bands/check_resonance.py) include positive integer
 paths close to 25 signed cycles.
+
+[Exit word](bands/EXIT_WORD.md) uses repeated sightings forced
+at each departure from the signed cycles. For any fixed B and
+$\eta>0$, on N consecutive distinct states at most $N^B$, **each**
+fixed-width band starting at any $0\le A\le(1-\eta)\log_2 N$ has
+at least $\sigma N/\log_2 N$ odd states containing the prescribed
+word. The width and $\sigma>0$ depend only on B, $\eta$ and the
+word. This proposed theorem improves the power loss of BOTTOM.
+[Lean](bands/ExitWord.lean) checks the gap argument in parts.
+[Tests](bands/check_exit_word.py) include 14,080 releases.
