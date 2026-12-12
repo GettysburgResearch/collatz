@@ -131,12 +131,23 @@ individual valuations are unbounded.
 bound on the number of scales with few unequal valuations
 between two trajectories with distinct states.
 
+[Carry digits at several offsets](returns/NORMAL.md) uses
+the [real frequency estimate](section/DIGITS.md) to bound
+how much of the outside word must be retained to read
+specified binary and ternary blocks. [Normal.lean](returns/Normal.lean)
+checks the two carry translations.
+
 ## Finite and stationary real and ternary coordinates
 
 [The bounded-seed criterion](backward/Strip.lean) checks in Lean
 that convergence on odd starts is equivalent to arbitrarily late empty
 strip levels at every fixed cap. The probability integrals are separate
 written arguments.
+
+[One dyadic grid](backward/CLOCK_ATOM.md) proposes a
+test equivalent to the full conjecture. It also identifies
+the possible atom at zero on a rescaled real ray with the
+weighted set of failed odd starts.
 
 [Real trace](backward/REAL_TRACE.md) proposes
 a pointwise density on the odd ternary grids and a law of rational
