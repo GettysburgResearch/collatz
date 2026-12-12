@@ -132,6 +132,12 @@ the obstacle is a large entry whose address moves with the date.
 
 ## 2. What an ordinary counterexample must do
 
+* [Parity complexity](escape/FULL_LIMIT.md) proposes that on
+  every escape the number $p(n)$ of distinct length-n departure
+  parity strings satisfies $p(n)/n\to\infty$. A finite path
+  from at most $2^{Bn}$ with $p(n)\le Dn$ would stay below
+  $2^{C(B,D)n}$ throughout. This uses a common list of words
+  at many heights and the classical Subspace Theorem.
 * [Simultaneous digit bands](escape/README.md) proposes
   fair joint frequencies among shifted growing blocks in any
   fixed base on long paths of bounded spread. It uses a
@@ -269,7 +275,10 @@ ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a. References to other
 research branches are frozen at the linked versions. Each note
 retains the proof status and dependencies of its inputs.
 
-From this directory use Python 3.11+ and, for the second command,
+From this directory use Python 3.11+, a C++17 compiler supporting
+128-bit integers and about 1 GB of RAM for
+[the finite moment calculation](tensor/MOMENTS.md).
+For the second command also use
 Lean 4.36.0 with [Mathlib at the pinned revision](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
 on the import path.
 

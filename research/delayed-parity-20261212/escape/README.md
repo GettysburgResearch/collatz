@@ -5,6 +5,14 @@ $T(x)=(3^e x+e)/2$, $e=x\bmod2$. All growth assertions are
 asymptotic in the size of the tested positive states. Collatz
 remains open.
 
+* [FULL_LIMIT](FULL_LIMIT.md) proposes that on every escaping
+  trajectory the number $p(n)$ of length-n shortcut parity words
+  satisfies **$p(n)/n\to\infty$**. In fact, if a finite path
+  from at most $2^{Bn}$ uses only $Dn$ different n-blocks,
+  then every state on it is at most $2^{C(B,D)n}$ for large n.
+  The proof compares Laurent expressions from the last
+  crossings of many levels, using the same list of words
+  at all levels.
 * [COMPLEXITY](COMPLEXITY.md) proposes that on every escaping
   trajectory the number $p(k)$ of distinct length-k shortcut
   parity strings satisfies $\limsup p(k)/k=\infty$. A low
