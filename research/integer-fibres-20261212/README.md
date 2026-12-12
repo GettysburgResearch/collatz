@@ -404,3 +404,11 @@ sums at least $(d(d+1)/2-\epsilon)L$. The proof uses the scalar
 growth argument of PR 230 and exact returns under affine branches.
 For bounded height ratios it works on any fixed positive
 fraction of the states.
+
+[Families and ordinary starts](directions/FAMILIES.md) combines
+the second derivative argument with the matched-height result.
+It classifies arbitrary nonlinear polynomial families under
+positive-entropy shortcut input. With the ordinary input from
+PR 230 this gives simultaneous descent by any fixed factor for
+polynomial images of almost all states on long bounded-ratio
+segments. The degree-one case is excluded.
