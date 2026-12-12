@@ -424,3 +424,15 @@ weights, over arithmetic progressions.
 the number of mismatches of two shifted segments and the
 modular spacing of sparse mismatches on cycles. The
 [Lean file](returns/Spacing.lean) verifies the finite transfer.
+
+[Real translations](section/PLATEAU.md) proposes that each
+new trit layer on rational grids tends locally uniformly to
+the constant given by the escape deficit. The result is
+uniform over all denominators prime to six. The
+[noninteger test](backward/OFF_INTEGER.md) removes every
+integer sample. An integer escape would force at least
+order $d\log d$ in this cumulative prime trace.
+
+[Changing periods](returns/PIECES.md) gives a quantitative
+bound on mismatches of odd valuation words even when
+individual valuations are unbounded.
