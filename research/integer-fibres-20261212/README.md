@@ -691,3 +691,13 @@ irrationality exponent input. [Lean](cycles/EntropyLags.lean)
 checks a finite unit recurrence test and the numerical margins.
 See the [enumeration](cycles/test_entropy_lags.py) for further
 checks.
+
+[HalfEntropy](cycles/HalfEntropy.md) treats the remaining halves
+of bounded shifts. With the stated external inputs, zero entropy
+gain in a limit on fixed windows is now equivalent to the lag
+**itself** remaining bounded modulo the period. For escaping
+lags with bounded doubles the written argument gives more than
+0.006 bits of gain per date. [Lean](cycles/HalfEntropy.lean)
+checks the finite algebra, the cross-entropy inequality and the
+numerical margins. [Tests](cycles/test_half_entropy.py) include
+the exponents in the application of the Subspace Theorem.
