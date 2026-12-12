@@ -105,3 +105,14 @@ dyadic scales under initial height and distinctness hypotheses.
 divisibility identities, survival of the nonzero evaluation and
 partial summation. The rank proof, application of Evertse–Ferretti
 and descent are written.
+
+## A fixed width throughout the interior at every polynomial height
+
+[Interior positions](bands/INTERIOR.md) now allows every fixed
+$B>0$. For $A\ge\eta\log_2 N$, if a positive fraction of the
+distinct states reach $2^A N^\eta$, a positive fraction of N
+odd states display the prescribed word somewhere in $[A,A+C]$.
+[Interior.lean](bands/Interior.lean) checks the bound when the
+terminal real remainder is carried backwards.
+[Tests](bands/check_interior.py) include the greedy basis inequality.
+The compactness and Subspace Theorem arguments are written.
