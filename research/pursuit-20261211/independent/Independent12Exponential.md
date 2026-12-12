@@ -165,3 +165,12 @@ Take \(\zeta\le1\), sum by subadditivity and pass to the increasing limit. This 
 ## Open ordinary step
 
 The result controls blocks sampled from a positive-drift law. It leaves open whether any single ordinary start has an infinite trajectory retaining these estimates. Conversely a hypothetical escaping path need not have this drift or this distribution of competitors. No such characterization of ordinary paths is used.
+
+## Lean scope
+
+[Independent12Competition.lean](Independent12Competition.lean) verifies
+the shortcut equations, affine formula, offset spacing and the finite
+competing-source inequality. It also checks the last-gap recovery
+argument under the specified multiplier comparisons. Its lists are in
+reverse order. The probability estimates and the application to trit
+eigenfunctions are written arguments.
