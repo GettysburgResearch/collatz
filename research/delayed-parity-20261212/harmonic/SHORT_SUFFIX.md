@@ -204,3 +204,44 @@ on the denominator.
 [Finite checks](check_profile.py) compare direct and transported
 reciprocal sums grade by grade with suffix lengths 2, 3 and 8,
 including the cutoff edge. They do not verify the limits.
+
+## 4. Removing the terminal restriction
+
+In (2) we can condition **just on the central grade** in the
+same window. The numerator is unchanged. To keep the denominator
+bounded we need the following local estimate, uniform for $|k-t/2|\le2$,
+$$
+             \sum_{T^t x=4,\ q_t(x)=k}\frac1x\ll (1+t)^{-1/2}.
+$$
+Here is a direct argument. Use PROFILE (6) with
+$f_j(x)=\mathbf1_{\{T^jx=4\}}$ and cutoff $B=4$.
+Whenever this mask is one, $\lambda_j x\le4$, so the cutoff
+is automatic and the edge is zero. The initial term is at most
+$\max_k\pi_t(k)/4$. In the remaining sum over $j<t$, each x
+contributes at most once because 4 never returns to itself.
+
+On the octave of index i group all $j\le t/2$ together.
+The binomial factor is bounded by $O(t^{-1/2})$. On large
+octaves the unique visit cannot precede $r=\lfloor i/4\rfloor$
+since $T^h x\ge2^{-h}x$. Hence its time, grade and inclusion
+are all readable from $(q_r,T^rx)$. By TAO (1) and partial
+summation against $b(x)$ the octave costs
+$O((1+i)^{-2}t^{-1/2})$, using absolute values on bounded
+octaves. For $j>t/2$ use the same grouping on $i>c t$ for
+a sufficiently small fixed $c>0$, with the trivial binomial
+bound one and exponent three instead of two. This costs
+$O(t^{-2})$ summed over those octaves. On $i\le c t$ a hit
+requires $q_j(x)\ge\rho j-O(i+1)$ as in PROFILE (8).
+For $|k-t/2|\le2$ the residual binomial is exponentially
+small in t, so the total cost there is exponentially small
+as well. This proves the estimate **for $|k-t/2|\le2$**,
+which is the only range needed.
+
+Every sufficiently large x in the window ending in the
+standard pair passes 4 at some $t<n$. From 4 the subsequent
+odd count differs from half the remaining length by at most
+one, so $|q_t(x)-t/2|\le1$. The bound
+$x\le4\cdot2^t3^{-q_t(x)}$ and the lower window endpoint
+force $n-t=O_b(\sqrt n)$. Summing the local estimate over
+these times and the bounded number of grades costs $O_b(1)$,
+as required. This removes the terminal test from (2).

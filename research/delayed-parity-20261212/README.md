@@ -19,7 +19,7 @@ recent arithmetic assumptions from the classical inputs.
 further work is [the probability test (2)](harmonic/SHORT_SUFFIX.md).
 Take even n, $Y=(4/3)^{n/2}$, and sample integers with weights
 $1/x$ in $Y2^{-\sqrt n}<x\le Y2^{\sqrt n}$, conditioned on
-$R_n(x)=0$ and $T^n x>2$. Take $l=\lceil\log\log n\rceil$.
+$R_n(x)=0$ alone by §4. Take $l=\lceil\log\log n\rceil$.
 It would suffice to show on **any unbounded subsequence** that
 $$
              \Pr\{ R_{n+l}(x)>l^{2/3}\}\longrightarrow0.

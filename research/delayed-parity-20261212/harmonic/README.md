@@ -54,7 +54,7 @@ start exists. No Lean verification is claimed here.
   conditional probability tending to zero along a subsequence.
   Only the odd count in a second block of arbitrarily slowly
   growing length is needed after conditioning on the central
-  grade, a window of inputs and exclusion of the standard pair.
+  grade in a prescribed window of inputs by §4.
 * [Two parity blocks](BALLOT.md) gives an exact positive limit.
   For even n let \(R=(4/3)^{n/2}\) and \(d=\lceil n^{2/3}\rceil\).
   On \(R2^{-d}<x\le R2^d\) retain \(q_n(x)=n/2\) and
