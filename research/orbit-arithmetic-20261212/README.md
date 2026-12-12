@@ -126,3 +126,18 @@ gives a power saving for **any** fixed fractional loss in the radical
 of a long affine numerator. This last count assumes the rational-point
 case of Theorem A of the Vojta manuscript. The product set lower bound
 for rational odd trajectories with bounded valuations is unconditional.
+
+[Linear synchronization](linear/LINEAR.md) proves the proposed
+linear-length bound on the number of **chosen** bits needed to merge
+a whole finite rectangle of affine starts, simultaneously for every
+completion. [Rational translations](linear/TRANSLATIONS.md) then
+allows a single perturbation of all starts in an exponential interval
+to send them to a prescribed target. The perturbation has a growing
+power of three as denominator.
+
+[Prescribed lags](law/ROTATION.md) requires a ninefold ascent within
+a short relative time window on any subquadratic escape.
+[Cubic returns](marks/CUBIC_BAND.md) excludes repeated pairs
+satisfying the cubic tangency equation under a fourfold bound on
+the multipliers. Both use ordinary odd departures. Lean checks
+the threshold argument and the final cubic inequalities respectively.
