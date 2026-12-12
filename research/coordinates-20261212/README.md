@@ -368,3 +368,8 @@ logarithm to arbitrary powers with periods up to a fixed
 sublinear power of the horizon, on distinct paths with
 a power-saving clock discrepancy. [Blocks.lean](section/Blocks.lean)
 checks the exact sampled recurrence.
+
+[Samples.lean](horizon/Samples.lean) verifies propagation of
+the short integer relation and the finite upper bound for a
+late sample. [Scale.lean](horizon/Scale.lean) checks its use
+at a specific integral choice of sampling parameters.
