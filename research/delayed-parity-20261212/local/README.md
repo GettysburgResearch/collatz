@@ -27,6 +27,13 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
+* [TRIANGLES](TRIANGLES.md) proves a quantitative version of
+  Tao's white-point bound with error $O(\exp(-c\log^2 n))$,
+  including a truncated version. It gives a short proof of the
+  black triangle geometry and a new argument with nested covers
+  of the random exit coordinate after a long crossing.
+  [Exact checks](check_triangles.py) reconstruct the triangles
+  on finite rectangles and check sample cover intersections.
 * [FIVE](FIVE.md) uses uniform inputs from one through
   $2^m$, after $5m$ steps. A vanishing lower limit of the
   Cesàro frequency of the terminal residue **8 modulo 9**

@@ -60,5 +60,19 @@ None of them settles the Collatz conjecture.
   2,640 count classes, 1,023 compositions and a sufficient
   clock inequality with $L=514$, $p=11/20$, $v=4/3$.
 
+* [ENDPOINT](ENDPOINT.md) proposes sharp tail asymptotics for
+  biased trit densities at the strong threshold. Assume
+  $1/2<p$, $1<v<2$, $(1-p)^v+3^{v-1}p^v=1$ and the changed
+  bias $3^{v-1}p^v>\log_3 2$. Then $m(D_p>x)\asymp x^{-v}$
+  and the v-th projected moment grows linearly with an explicit
+  constant. The tail has an exact equivalent off the arithmetic
+  cases. Read [MASKS](MASKS.md) and [BARRIER](BARRIER.md)
+  first. These extend the CLOCKS argument to control the law
+  restricted to a uniform upper barrier on odd-bit frequency.
+  The new step codes the two kinds of phase at small extra
+  cost, allowing recovery of preceding labels by real expansion.
+  [Finite tests](check_endpoint.py) check 2,032 phase identities,
+  37,344 recovered lifts and 8,887 cuts of 8,191 words.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.

@@ -17,6 +17,14 @@ odd departures on n steps. Use natural logarithms.
   The count test uses no subsequent steps. Its proof goes through
   a joint limit at four. The upper bound with the displayed
   constant follows from the limit. The lower bound is open.
+* [One fixed window](WINDOW.md) moves both sample endpoints
+  by constants from the natural central scale
+  $R=(4/3)^{n/2}$. In $(R(3/4)^{320},R(3/4)^{64}]$ keep
+  $q_n=n/2$. Give the next parity bit score 11 if even and
+  $-9$ if odd. Full convergence is equivalent to the limsup of
+  the reciprocal score sum times $\sqrt{\pi n/2}/(256\log(4/3))$
+  reaching one. The fixed offsets exclude even arbitrarily
+  long finite delays without repetitions.
 * [Small intervals](INTERVALS.md) bounds the concentration of
   the real coordinate at any first-arrival target y and fixed
   pair of clocks below a subcritical slope. The exponent can
@@ -67,4 +75,6 @@ and grouped trit labels. Run with `python3 -B check_cone.py`.
 [Pressure checks](check_pressure.py) enclose the numerical
 tangents with rationals and test the record splits and stopped
 multipliers. Run with `python3 -B check_pressure.py`.
+[Window checks](check_window.py) verify the finite reciprocal
+packing sum and cycle margins. Run with `python3 -B check_window.py`.
 No computation here verifies an analytic limit.
