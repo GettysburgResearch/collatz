@@ -289,3 +289,13 @@ This is a restriction on a hypothetical segment or lap.
 Large fibres of exact sums are still compatible with the
 bounds proved here. Excluding them, or deriving additional
 incompatible structure from them, remains open.
+
+[TripleCarry.lean](TripleCarry.lean) checks (4) given the
+log parameter, the run inequalities, integer powers for the
+log comparisons, the algebra of the weighted saving, and the
+uniqueness of the lift by modular cancellation. For the power
+comparisons its tighter rational bounds are
+\(1054/665<\gamma<485/306\) and respective lower savings
+from the maxima of \(52/579,253/895\) bits. The enumeration,
+entropy arguments and passage to long segments are outside
+these Lean declarations.
