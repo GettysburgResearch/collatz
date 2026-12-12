@@ -21,6 +21,8 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 ## Can mass flow to infinity on an escape?
 
+[Changes at later odd counts](symbolic/Symbolic63Tail.md) bounds the sum of the changes of the weighted distribution functions by a constant times \(M_j^{-0.053}\), where \(M_j\) is the least positive state at or beyond grade j. The sum of the masses themselves remains uncontrolled. [Lean](symbolic/Symbolic63Tail.lean) checks the finite comparisons of paths and sibling branches.
+
 [A summable defect](symbolic/Symbolic63Defect.md) compares a local ternary weight to the sum over all immediate odd predecessors. On any nonempty collection of escaping components the errors would be absolutely summable with a strictly negative signed total. The proposed limits of the weighted mass are different at opposite ends of the odd clock. [Lean](symbolic/Symbolic63Defect.lean) checks the finite recursion, counting and signed sum identities. The limiting argument is written. A uniform comparison between the local weight and the density of all predecessors along the escape is missing.
 
 ## How many different parity blocks must occur together?
