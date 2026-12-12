@@ -128,3 +128,9 @@ each even-moment exponential rate of the binary and ternary laws.
 An excess above the uniform rate would admit a finite witness
 using an exact rational sum with equal grades. The result
 does not assert summability at the critical rate.
+
+[High moments](horizon/HIGH.md) proposes a strict saving for exact
+rational target sums of sufficiently many independent arms in
+the real contraction regimes. Combined with the pressure identity,
+some finite convolution power has full collision dimension, even
+for dyadic biases strictly above $\log_3 2$.
