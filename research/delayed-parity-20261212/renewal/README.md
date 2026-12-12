@@ -31,6 +31,16 @@ odd departures on n steps. Use natural logarithms.
   $0\le p<1/(1-\eta)$, with $\eta$ from the preceding result.
   The sharp logarithmic entropy term also follows with the
   neighborhood estimate of PR 229.
+* [Gaussian tails](TAILS.md), [mergers](MERGERS.md) and
+  [sharp moments](SHARP.md) give matching upper and lower bounds
+  at each strict record target coprime to three. The limiting
+  displacement measure $\Lambda_z$ has maximum interval mass
+  comparable to $\delta\log(2/\delta)$, and the $L^p(\Lambda_z)$
+  norm of the mass near the sampled point is comparable to
+  $\delta\sqrt{L\min(p,L)}$, $L=\log(2/\delta)$, uniformly in p.
+  The proof gives estimates for the probability of many merged
+  grade levels up to a linear fraction of the binary length.
+  The lower bounds use the extra inputs in SHARP and MERGERS.
 * [Fourier decay](FOURIER.md) gives $O((\log T)^{-1/2})$ at
   high frequency T for smooth phases with nonzero derivative.
   It uses counted synchronization and the PR 225 comparison on
