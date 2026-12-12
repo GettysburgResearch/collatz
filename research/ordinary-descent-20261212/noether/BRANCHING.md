@@ -244,3 +244,13 @@ zero proves (1).
 Only fixed ratios of the scales are required at any one
 use of MACRO. The statement gives no prescribed rate of
 convergence of the exceptional fraction.
+
+### Verification boundary
+
+[Branching.lean](Branching.lean) checks (6) from the actual
+binary bits, including the stronger assertion that the
+same list of at most \(3N_L(t)\) blocks contains all active
+blocks throughout those L steps. [check_macro.py](check_macro.py)
+tests propagation on finite arrays. The local branching,
+uniformity in the scales and logarithmic count are written
+mathematics.

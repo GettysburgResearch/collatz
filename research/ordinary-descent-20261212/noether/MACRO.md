@@ -205,3 +205,18 @@ strictly decrease.
 No effective dependence of the threshold on B and
 \(\epsilon\) is needed here. The bound does not require that
 the initial multiplier have a small binary length.
+
+### Verification boundary
+
+[Macro.lean](Macro.lean) checks the finite arithmetic in
+§§1–3 for arbitrary labels satisfying the center equation,
+time bounds, indivisibility and size bound. In its notation
+\(\texttt{Launch.close_excludes}\) rules out a relation
+within a band when the coefficient norm plus two, times
+the relative power of three, fits under the appropriate
+power of two. The lemma \(\texttt{Launch.far_excludes}\)
+checks that no earlier band can cancel that sum under the
+displayed modulus gap. The Subspace Theorem, subsequence
+argument and packing estimates are written proofs.
+[check_macro.py](check_macro.py) tests the run chains,
+clipped labels and separation on finite arrays.

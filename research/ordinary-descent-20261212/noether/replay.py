@@ -12,7 +12,7 @@ MODULES = (
     "IsoBasic", "IsoSteer", "IsoBalance", "IsoPair",
     "IsoIsolation", "IsoRank", "IsoShift",
     "GradedCut", "GradedWalk", "GradedCones",
-    "RunTransfer", "RunSum", "DenseResidue", "Puncture",
+    "RunTransfer", "RunSum", "DenseResidue", "Puncture", "Macro", "Branching",
 )
 PROOFS = {
     "freeze_band", "protected_tie", "balance", "uniform_merge", "reduce",
@@ -26,6 +26,10 @@ PROOFS = {
     "Puncture.no_return", "Puncture.disjoint",
     "Block.nonzero", "Block.size", "Block.weight", "Block.separated",
     "Block.ratio", "Block.volume", "Block.excludes",
+    "Launch.nonzero", "Launch.common", "Launch.distinct",
+    "Launch.separated", "Launch.ratio", "Launch.close_excludes",
+    "Launch.far_excludes", "Branch.step", "Branch.predecessor", "Branch.within",
+    "Branch.growth",
 }
 ALLOW = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -62,7 +66,7 @@ def main():
             raise RuntimeError(("missing or unexpected axiom lists", found ^ PROOFS))
         print(len(found), "axiom lists checked", flush=True)
     for test in ("check_isolation.py", "check_graded.py", "check_runs.py", "check_dense.py",
-                 "check_patterns.py"):
+                 "check_patterns.py", "check_macro.py"):
         subprocess.run([sys.executable, "-B", test], cwd=ROOT, check=True)
 
 
