@@ -584,3 +584,13 @@ short interval itself. For strict fourfold cycles it forces
 many large values of a complete exponential sum on the real
 rank grid. See [Compress.lean](cycles/Compress.lean) for the
 general finite lemma and the numerical exponents.
+
+## Removing the diagonal in the rank test
+
+[An expanded split of each letter](cycles/PairCoupling.md) gives a
+mask whose short first moment is at most $p^{0.491}$ and short
+second moment at most $p^{1.992}$. Now the equal-rank terms cannot
+account for the required mean square. The remaining question compares
+distinct ranks with a near ratio of frequencies. The finite checks
+are in [PairCoupling.lean](cycles/PairCoupling.lean) and
+[test_pair_coupling.py](cycles/test_pair_coupling.py).
