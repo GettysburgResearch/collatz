@@ -7,7 +7,7 @@ integer digit D, and let \(\mu\) be the real law of
 \(\sum_{j\ge0}\lambda^j D_j\). Suppose distinct digit words
 of each fixed length give distinct finite sums and
 \[
-                   \sum_d\Pr(D=d)^2<\lambda .                   \tag{1}
+                   \kappa=\sum_d\Pr(D=d)^2<\lambda .                   \tag{1}
 \]
 Then the proposed conclusion is that \(\mu\) has a density
 in \(L^2(\mathbb R)\) and, writing \(\rho=1/\lambda\),
@@ -343,3 +343,19 @@ the bound \(O(|h|^{1/2})\) for the change of phase below
 it. In particular the conclusion applies to unbiased
 binary digits for every rational \(1/\sqrt2<\lambda<1\),
 including the two-bit Collatz ratio \(3/4\).
+
+## Verification boundary
+
+[Rounding.lean](Rounding.lean) proves the transport equations,
+nonvanishing after a first jump, a size bound, and the
+Q-adic depth restriction used in (7). The last statement
+has the exact form
+\[
+ Q^{s+d}\mid N_0,\quad Q^d\mid N_s,\quad a_0\ne0
+             \quad\Longrightarrow\quad Q^{s+d}\le M^s
+\]
+for positive s under the displayed recursions and centered
+phase bounds. It also checks the divisibility from a run
+of zero labels used in SPARSE. These are finite arithmetic
+statements. The Diophantine, entropy and Fourier arguments
+in these notes are written proofs only.

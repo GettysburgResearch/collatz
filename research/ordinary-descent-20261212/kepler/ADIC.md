@@ -429,7 +429,8 @@ number of final positions since \(m(B)=o(n)\).
 
 Fix l. At each start \(j\le m'-l\) use the same definitions
 as in §6, with an l-digit block in place of each next digit
-in the vectors p,q and their refinements. Thus \(q^P\)
+in the vectors p,q and their refinements. Keep the single-digit
+entropy \(b_j\) from §6. Thus \(q^P\)
 is a translate of \(p^P\) by the l-digit V block plus
 the known carry. The sum of integrated divergences is
 still \(o(n)\) at fixed l, by the chain rule, counting
