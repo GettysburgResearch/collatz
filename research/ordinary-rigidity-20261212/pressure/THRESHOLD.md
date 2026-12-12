@@ -22,6 +22,10 @@ unconditional square integrability. The statement is about random
 inverse inputs. In particular it does not exclude one exceptional
 positive integer or primitive cycle.
 
+[Power integrability](../noether/POWER.md) proposes the stronger
+unconditional result \(f\in L^{1+\delta(\theta)}\) for some
+\(\delta(\theta)>0\) in the open interval. It uses an
+[exponential bound on exceptional intervals](../noether/DEFECT.md).
 [Log moments](MOMENTS.md) gives a further proposed bound on
 the density throughout the first range, including finite relative
 entropy. The prior comparison for the open interval is
