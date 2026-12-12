@@ -9,3 +9,19 @@ This exploratory branch starts at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a
 [Novelty in a parity prefix](path/NOVELTY.md) counts the union of all long factors that occurred before, allowing overlaps and copying from a small period. The proportion bound requires the stated growth conditions.
 
 [Isolation of one affine branch](noether/ISOLATION.md) gives a deterministic merging argument, then uses an external separation theorem to deduce conditional rank statements for a hypothetical nonconstant coloring.
+
+[An arithmetic derivative on one component](path/DIFF.md) treats a single integer-valued product rule compatible with every odd equation of that component. [Lean proves the rigidity theorem](path/Derivative.lean) with no bound on the prime values. The two extensions beyond the component are separate written arguments.
+
+[Endpoint distributions](riemann/TERMINAL_SHIFTS.md) compare the joint odd count and landing point at two slightly different times. A proposed formula recovers the full exceptional density from the asymptotic total variation for a specific shift. The proof of vanishing total variation is missing.
+
+[Minima before first arrival](kepler/Marked.lean) and [an explicit translated interval bound](kepler/Uniform.lean) concern the first visit to a forward set on which the map is injective.
+
+## Replay
+
+Use Lean 4.36.0 with compiled [Mathlib v4.36.0](https://github.com/leanprover-community/mathlib4/tree/v4.36.0). Run these commands from this directory. The first script uses a fresh output directory for each group, makes warnings fatal and inspects the printed axiom lists. Only the displayed formal theorems are covered. The next two scripts exercise finite examples.
+
+```sh
+python -B replay.py --mathlib /absolute/path/to/mathlib4
+python -B noether/check_isolation.py
+python -B riemann/check_terminal_shifts.py
+```
