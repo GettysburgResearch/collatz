@@ -18,6 +18,8 @@ The key counting result is [WEDGE](WEDGE.md). The number of ordinary odd starts 
 * [WEDGE](WEDGE.md) takes the union over **all** partners and slopes. Both odd paths start in \([s,4s)\), stay above or at s for \(L\lfloor\log_3s\rfloor\) steps and have at most \(\kappa\lfloor\log_3s\rfloor\) marked dates there. For each \(\eta>0\) some L and \(\kappa>0\) give at most \(s^{0.528/\gamma+\eta}\) starts x with a partner y and a positive rational \(q\notin\langle2,3\rangle\) of height at most \(s^\kappa\) satisfying \(|y-qx|\le s^\kappa\). Here \(0.528/\gamma<0.33314\). This uses [FREQUENCIES §2](FREQUENCIES.md) and the classical Subspace Theorem. No period hypothesis is needed.
 * [NONCONCENTRATION](NONCONCENTRATION.md) removes \(O(M+s^{1/3-0.0001})\) dates so **every** distinct pair of remaining states has gcd below \(s^{1-\xi}\) for some \(\xi>0\). At every nonzero shift and for any rational q, exact ratios \(x_{i+h}=q x_i\) occur \(O(M+s^{1/3-0.0001}+p/\log s)\) times. This is \(o(p)\) under the numerical period bound and \(M=o(p)\). It supersedes the earlier \(1/6+o(1)\) bound of [RATIO_WORDS](RATIO_WORDS.md) for these synchronized exact ratios.
 
+* [ALMOST_ALL_SHIFTS](ALMOST_ALL_SHIFTS.md) handles any fixed number m of columns. For each \(\epsilon>0\), only \(o(p^{m-1})\) tuples of relative shifts admit **any** nonzero bounded-degree polynomial capturing \(\epsilon p\) dates in the fourfold range. This even tests affine planes chosen for each tuple. The proof uses stationary limits of independent starting dates and irrational rotation. It needs no period bound, Subspace Theorem or recent preprint.
+
 The next three results assume \(M=o(p)\) and the numerical period bound, with no December 11 preprint input. Call shifts separated if their pairwise differences have distance tending to infinity from \((p/g)\mathbb Z\). Below eightfold spread \(g=1\).
 
 * [Plane curves](NONCONCENTRATION.md) of bounded degree contain only \(o(p)\) pairs of states at separated shifts, even with coefficients varying by cycle.
@@ -48,11 +50,14 @@ The period upper bounds use the classical rational Subspace Theorem. With the nu
             \ll_\delta M+s^{1/3-0.0001}+\frac{p\log\log s}{\log s}.
   \]
   This needs **no December 11 preprint**. With \(M=o(p)\) and the numerical period bound this gives \(o(p)\) at **every** nonzero shift. For any fixed list of irreducible polynomials evaluated on arbitrary shifts, group their values modulo S-units for a suitable fixed S. Outside \(o(p)\) dates the representatives have no multiplicative relation modulo S-units, with a nearly sharp weighted valuation bound. For repetitions of one irreducible polynomial of degree at least two on distinct shifts even the numerical period input drops out. In this last case the elementary bound on two arbitrary odd trajectories is \(O(\log\log s)\) dates with such a large gcd and distinct states in the test range per \(\lfloor\log_2s\rfloor\) consecutive dates.
+* [RECTANGLES](RECTANGLES.md) bounds all the tested pairs in the Cartesian product of two windows of \(H=\lfloor\log_2s\rfloor\) dates, with \(O(\log H)\) exceptions after the common deletion in NONCONCENTRATION. Under \(s^{0.32}\le p\le s^{0.39}\), [THIN_CURVES](THIN_CURVES.md) gives **\(O(p/H)\) large-gcd pairs summed over any H consecutive nonzero shifts** after the same deletion. For each fixed shift a power-saving fraction of dates suffices to cover the union of all nonlinear irreducible equations of bounded degree and sufficiently small power-law coefficient growth.
 * The ordinary **rational abc conjecture** together with INTERSECTIONS suffices for the corresponding near-full radicals and private primes in [CATALOG](CATALOG.md) and for the radical estimate in [NONCONCENTRATION](NONCONCENTRATION.md) under the same cycle hypotheses. The earlier proofs below used a stronger input.
 
 * [RAYS](RAYS.md) assumes [OpenAI, effective truncated Vojta inequality, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L252-L266). For \(M=o(p)\) and fixed \(\epsilon,\delta>0\), only boundedly many shifts h can have \(\gcd(x_i,x_{i+h})\ge s^\delta\) or \(\operatorname{rad}(x_i x_{i+h})\le s^{2-\delta}\) on at least \(\epsilon p\) dates. With the numerical period bound [NONCONCENTRATION](NONCONCENTRATION.md) removes all nonzero exceptional shifts.
 * [CATALOG](CATALOG.md) under the same two inputs and \(M=o(p)\) treats a fixed list of irreducible polynomials on arbitrary shifts. Group the values modulo S-units for a suitable fixed S. Outside \(o(p)\) dates the representatives have nearly full radicals, private primes and no multiplicative relation modulo S-units. For repetitions of one irreducible polynomial of degree at least two on distinct shifts, that proof of independence requires only Theorem A.
 * [NORMS](NORMS.md) and [PAIRS](PAIRS.md) assume [OpenAI, moving binary forms over number fields](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L166-L201). For two arbitrary odd trajectories, test pairs in \([s,4s)^2\) in a square of side \(\lfloor\log_2 s\rfloor\) dates. Any squarefree integral homogeneous form of fixed degree k and sufficiently small power-law coefficient growth has radical above \(s^{k-\delta}\) apart from a power-saving fraction of the square, even for differences of powers. NORMS gives a synchronized window estimate with a gcd correction for forms without positive rational roots prime to six. With the gcd bound of INTERSECTIONS, the numerical period bound and \(M=o(p)\) it gives nearly full radicals for every power sum \(x_i^k+x_{i+h}^k\) outside \(o(p)\) dates at **each** nonzero shift.
+
+* [DIFFERENCES](DIFFERENCES.md) assumes Theorem A for an upper bound on low-radical differences from **any** fixed integer \(z\) with \(|z|\le4s\). With \(H=\log_2s\), the limsup exponents in H for \(\operatorname{rad}(y_j-z)\le s^{0.9}\) in a tested row and for differences across a square are \(1-1/\mu_*\) and \(2-1/\mu_*\), where \(\mu_*\) is the actual irrationality exponent of \(\log_2 3\). Matching elementary lower examples require no preprint and can have an entire interval of low radicals at a selected nonzero shift.
 
 ## Sparse carry relations and effectivity
 
@@ -63,7 +68,7 @@ The period upper bounds use the classical rational Subspace Theorem. With the nu
 
 ## Reproduction
 
-Run the seven Python scripts below from this directory with assertions enabled and Python 3.10 or newer. They use standard library integer and rational arithmetic. All passed in this checkout. These are finite checks accompanying written arguments.
+Run the eight Python scripts below from this directory with assertions enabled and Python 3.10 or newer. They use standard library integer and rational arithmetic. All passed in this checkout. These are finite checks accompanying written arguments.
 
 ~~~sh
 python3 -B check_grouped.py
@@ -73,6 +78,7 @@ python3 -B check_mixed.py
 python3 -B check_affine.py
 python3 -B check_rays.py
 python3 -B check_ratio_transfer.py
+python3 -B check_differences.py
 ~~~
 
 * The grouped test retained seven words with three long returns and one with four. Both endpoints of the final rate comparison were below 0.38997.
@@ -82,3 +88,4 @@ python3 -B check_ratio_transfer.py
 * The affine test checked prime dilations and elimination on 2,178 cyclic arrays, plus 1,836 lifted grade identities.
 * The ratio test certified the phase-weighted upper rate below 0.528 bits per date for all 675 candidate slopes through five-step returns. It also checked 100 lifts of a two-step local example.
 * The transfer test checked 477 direct cases and twelve delayed bounds on blocks of four to seven dates. The direct upper rate was 0.654176 and the maximum delayed rate before the endpoint allowance was 0.658989. All certified bounds were below 0.660.
+* The differences test constructed examples at \(H=240,984,6996\) with 26, 126 and 6,792 qualifying unordered pairs. The last example had 822 consecutive hits at shift 53.
