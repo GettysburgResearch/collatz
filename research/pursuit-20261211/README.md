@@ -11,6 +11,14 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## What controls the one-sided bias?
+
+[Balance](weights/BALANCE.md) constructs a distribution invariant under multiplication by both two and three. Its two orientations at zero detect the difference between the ordinary convergence question and the unconditional obstruction on negative inputs. [Profile energy](weights/PROFILE_ENERGY.md) proposes \(\sum_{1\le c\le2^n,\,(c,6)=1}|G_c|^2\ll\sqrt{n\log(2n)}\) for the primitive profile constants. This mean square estimate has yet to decide the positive orientation.
+
+## Do unequal rank intervals always compare the same way?
+
+[The sign result](independent/Independent12Sign.md) extends strict convexity to unequal adjacent intervals of ranks. In the proposed theorem, on every sufficiently short packet of a fourfold cycle, the lengths compare according to the ideal geometric sequence, up to a specified set of possible ties. [Lean](independent/Independent12Sign.lean) checks the sign alternative with a finite separation hypothesis on the rank rotation.
+
 ## Can one force descent by finding a shorter walk?
 
 [Shortest walks](orbit/CLOCKS.md) relates escape to all-time survival of two tests. Every prefix must have multiplier at least one and admit no shorter path to the same terminal with the same odd count. A positive integer passing the two tests forever would escape. The proposed converse selects a start minimizing a corrected height. The note shows why a count of formal survivors faces a limit. Adding the shortest-path test still allows the full Hausdorff dimension permitted by the multiplier test. [Lean](orbit/Orbit12Clocks.lean) verifies finite rival, repair and counting steps. The infinite and probabilistic arguments are written mathematics.
