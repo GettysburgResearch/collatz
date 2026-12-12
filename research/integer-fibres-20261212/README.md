@@ -534,3 +534,10 @@ total number of distinct configurations next to arbitrarily many
 shared words. A single integer recovers an entire tuple of lists
 by mixed radix decoding. See [WindowCodes.lean](cycles/WindowCodes.lean)
 for the counting theorem.
+
+[A count of ordinary integers](grades/PHYSICAL.md) uses the proposed
+marked mixing result from PR 233. For every lower grade cutoff, the
+fraction of ordinary integers below X in the selected half of the
+component is determined, up to explicit relative and absolute errors,
+by the reciprocal tail above X of the boundary row alone. This counts
+even and odd inputs at their actual sizes.
