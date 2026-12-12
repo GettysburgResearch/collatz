@@ -55,6 +55,8 @@ The examples and proofs in these directories are exploratory. Each result needs 
 
 [The component bound](descent/BASIN.md) takes m to be the least positive odd integer whose path meets a proposed cycle, which can be smaller than its least cycle member. In all but finitely many primitive positive cycles, the proposed result puts more than a fraction \(2^{-42}\) of odd states above \((4+2^{-42})m\). It uses 855 exclusions from alternate inverse paths, a finite C++ and Python replay, the p-adic Subspace Theorem and the cited irrationality bound. No period cutoff is known.
 
+[Counting repeated differences](descent/DIRECTIONS.md) uses the minimum s **on the cycle itself**. If the fraction of odd dates above \((4+o(1))s\) tends to zero on distinct cycles, the proposed limit superior of \(\log p/\log s\) is below 0.397 for their odd periods p. Three-coordinate separation on a remote window allows the multiplicity argument to repeat. [Lean checks the weighted letter estimates and numerical rate](descent/Direct63Directions.lean). This leaves a gap to the cube-root threshold.
+
 ## Comparing cycles with their rotations
 
 [A direct argument using the classical p-adic Subspace Theorem](descent/BINARY_BASES.md) bounds how much of a possible cycle can agree with a proper rotation in a fixed number of consecutive stretches. As the odd period grows, these stretches together can cover at most about 73.82% of the odd departures and 60.20% of the division steps in the limit. This allows arbitrarily many disagreements outside the chosen stretches. The argument uses two bases of the same vector space and bypasses the polynomial construction. The percentages are asymptotic upper bounds. Typical short, scattered matches are outside this restriction.

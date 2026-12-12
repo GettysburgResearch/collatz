@@ -184,3 +184,13 @@ Importing the stated irrationality exponent bound of three for
 positive member of the whole predecessor basin. This statement
 distinguishes the basin minimum from the minimum along the cycle.
 The exact replay instructions are in the linked note.
+
+[Repeated differences](DIRECTIONS.md) uses the actual cycle minimum s
+and allows arbitrary predecessor basins. If the fraction of sites
+above \((4+o(1))s\) tends to zero along distinct cycles, the proposed
+bound on \(\limsup\log p/\log s\) is below 0.397. This argument
+allows integer pair differences to have high multiplicities and
+controls their representations by applying the same count on earlier
+dates. [The Lean file](Direct63Directions.lean) checks the two finite
+weighted calculations and the numerical rate. The asymptotic
+inequality, including arithmetic separation, is a written proof.
