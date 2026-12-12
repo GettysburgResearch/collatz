@@ -1,0 +1,100 @@
+# Strict-majority starts and the ordinary failure density
+
+**PROPOSED, source-qualified written arguments. Universal convergence
+remains open.** We use the positive shortcut map \(T(2u)=u,\ T(2u+1)=3u+2\).
+Let \(Q_j\) count odd departures through j steps, \(R_j=2Q_j-j\)
+and \(D_j=22j-35Q_j\). All tests concern true ordinary trajectories.
+The cited sources below are exploratory written work. No new Lean
+verification is claimed here.
+
+## Main finite tests
+
+[One octave](OCTAVE.md) proposes that the fraction of the octave
+\([2^m,2^{m+1})\) satisfying
+\[
+   R_j>0\quad (1\le j\le10m),\qquad R_{10m}\ge m
+\]
+is \(\sqrt{\nu/(2\pi\log2)}\,d_E/\sqrt m+o(m^{-1/2})\).
+Here \(\nu=\tfrac12\log(4/3)\) and \(d_E\) is the ordinary
+density of starts missing 1. Under the stated inputs any failure
+forces \(d_E>0\). A saving to little-o on a subsequence is sufficient.
+The leading term also holds on every prescribed class modulo an
+odd integer \(2^{o(m)}\). The proof transfers an elapsed-time
+martingale limit on previous records to a uniform source octave.
+An adaptively selected block allows an ordinary progression
+comparison even at the rare \(m^{-1/2}\) ballot scale.
+
+[One extra odd step](ONE_EXCESS.md) gives a different, thinner
+test averaged over \(M\le m<2M\). Stop at the first D maximum
+through \(10m\) steps. The word ending there must have strict odd
+majority throughout and finish with **exactly one** extra odd
+departure. With the stated unit, height, time and subsequent
+trajectory restrictions, the average fraction over m has scale
+\(M^{-3/2}\) in the presence of failure, and little-o of that scale
+otherwise. The proof also shows why simply ruling out realization
+of the core words at tiny targets cannot succeed. **Every** fixed
+target prime to three at least 3, even 4, supports the full count
+order with its target factor if one ignores the subsequent orbit.
+The analytic input for this second route is RC alone.
+
+[The integrated clock law](FINITE_CLOCK.md) studies \(R_j\ge\phi j\)
+up to \(c\log x/\nu\) for fixed \(c>1\). The limiting harmonic
+mass with normalization \(2\phi/\nu\) is
+\[
+               d_E+(1-d_E)(2/c-1/c^2).
+\]
+The second term comes from convergent starts. At \(c=2\)
+the outstanding upper bound is \(3/4\). The mechanism is a
+Brownian last minimum in reversed time, with the remaining delay
+on the standard pair determined by the depth of that minimum.
+
+## Supporting arguments and first missing step
+
+[Small positive drift](SMALL_DRIFT.md) derives the two bounded
+martingale correctors from the signed arrays in RC, computes the
+uniform small-drift cone expansion and gives the ternary weight.
+[The parity gap](PARITY_GAP.md) removes this weight on the rare
+all-time root set using LP. The proof of OCTAVE can also be read
+directly with the abbreviated dependency list in its §1.
+
+The region past the coarse record is where the two ordinary
+possibilities differ. Up to that date the path limits are common.
+A proof still needs a sharp upper bound on the starts with persistent
+late odd excess or another argument forcing \(d_E=0\).
+Treating all \(10m\) bits as independent on one m-bit octave
+has no justification. A further necessary check on any proposed
+argument is that it preserve the core-word counts at the standard
+target 4.
+
+* **RC.** [PR 231, signed record estimates, weights and ordinary counts](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/riemann/RECORD_CONES.md)
+  including the stated local trit and counting inputs.
+* **LP.** [PR 225, local progression comparison (1)](https://github.com/GettysburgResearch/collatz/blob/bdcaaa01525a00fa1b07e5758eb42dbe7867e597/research/astra-open-range-20261130/explorer_a/LOCAL_TERNARY_PROGRESSION_LAWS.md)
+  including its cited mixing inputs. All uses of LP here retain
+  the prescribed odd modulus and actual endpoint with grade.
+
+## Reproduction and limits
+
+All three standard-library scripts were executed from this directory.
+
+~~~sh
+python -X utf8 -B check_cones.py
+python -X utf8 -B check_octave.py
+python -X utf8 -B check_one_excess.py
+~~~
+
+* [Record controls](check_cones.py) checked 98,292
+  source/slope combinations, including 5,070 reversed-minimum
+  ties and 1,114 stopped roots. The exact Haar checks covered
+  24 combinations of length and slope.
+* [Octave controls](check_octave.py) compared direct iteration
+  and independent binary lifting on every octave \(m=2,\ldots,16\).
+  At \(m=16\) there were 6,435 native strict words, 2,737 unbroken
+  through \(10m\), and 833 also passing the final count. All 833
+  were found to reach 4, including 589 by date \(10m\).
+  Thus the event is an asymptotic population test.
+* [One-excess controls](check_one_excess.py) compared forward and
+  inverse counts on 288 target/length pairs, and tested the terminal
+  cut on 14,256 first passages, including 8,123 nonempty cuts.
+
+These finite controls do not test the analytic inputs, distributional
+limits, constants in the limiting bounds, or conjecture.
