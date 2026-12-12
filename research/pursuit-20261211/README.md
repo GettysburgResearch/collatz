@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can the start of a first arrival be prescribed?
+
+[First arrivals from above](arithmetic/LOCAL.md) For every positive y prime to three, prescribe n odd departures and \(s=2n+O(\sqrt n)\) steps, and put \(Y=2^s/3^n\). Fix a small constant \(\eta>0\). In \(((y-\eta)Y,yY)\) the proposed lower bound is \(\gg Y/\sqrt n\) odd sources reaching y with those exact clocks and staying above it until arrival. These starts are equidistributed to high relative accuracy in **every** class modulo \(3^d\) for \(d\le0.045n\). A variant prescribes initial parity bits as well. [Lean](arithmetic/Local.lean) verifies reverse-word realization, uniqueness and first arrival. The written estimates use the transfer below and Wren's selected joint atoms.
+
 ## How many ternary digits of the start can a landing forget?
 
 [An observation threshold for reversed gaps](symbolic/Symbolic63Horizon.md) proposes that a geometric Syracuse offset with q gaps admits extra uniform ternary digits, even retaining the sum of the gaps, at every fixed ratio below \(2/\log_2 3-1\). The reverse bound holds above that ratio. The argument uses two applications of the p-adic Subspace Theorem and external estimates for a random walk.
