@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How far away can all other ancestors be?
+
+[Strict comparisons](orbit/ANCHORS.md) constructs sets of words of positive probability at every bias above the zero-drift threshold. They are strictly optimal at the fixed trits 0 and 1. At finite prefixes, actual lifts have an explicit gap to other ancestors for the indicated range of odd counts. [Lean](orbit/Orbit12Anchors.lean) checks the offset and comparison arithmetic.
+
 ## Which rational changes preserve part of the trit law?
 
 [Affine comparisons](measure/AFFINE_CUTS.md) proposes an exact criterion for biased addresses with positive logarithmic drift. A rational affine transform can have a nonsingular overlap only by replacing one finite outer word by another and retaining the tail. The argument gives exponential separation for a growing set of maps. [Lean](measure/AffineCuts.lean) checks the affine identities. A nonzero integer translation always gives mutually singular laws.
