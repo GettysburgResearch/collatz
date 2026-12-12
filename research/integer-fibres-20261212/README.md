@@ -824,3 +824,10 @@ entropy rate of arbitrarily many columns at one lag for the fourfold
 problem. The proposed supremum is infinite for every lag tending to
 infinity with size $p^{o(1)}$. See also the [finite algebra](cycles/AllColumns.lean)
 and the [tests](cycles/test_all_columns.py).
+
+[Pair grid](cycles/PAIR_GRID.md) uses $p^{0.998}$ arbitrary
+launches in the specified fourfold regime. On the selected rows
+and columns the only small sparse integer combinations of labels
+come from forced common differences, with a different rule on
+dates and ranks. [Lean](cycles/PairGrid.lean) checks the array
+identities, spacing and arithmetic.
