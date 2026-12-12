@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Do negative fluctuations identify the cycles?
+
+[The count of odd departures](arithmetic/LOWER_TAIL.md) Near \(X=(2/\sqrt3)^n\) a sufficiently large deficit \(n-2Q_n(x)\) proves that x has already repeated a state. [Lean](arithmetic/LowerTail.lean) proves the finite certificate. The proposed limiting probabilities on the negative side give a mixture of normal tails with one scale per distinct cycle odd fraction. At deviations \(a_n\sqrt n\) for \(a_n\to\infty\) as large as any fixed multiple of \(\sqrt{\ln n}\), the ratio to the corresponding fair-binomial tail tends to the density of the basin of 1. The distributional assertions use written transfer and density arguments. Proving ratio one remains open.
+
 ## Can we just count the odd results?
 
 [Equal weights at a single time](pointwise/Pointwise63Critical.md) Put \(X=(2/\sqrt3)^n\). Count the integers \(X\le x<3X\) for which \(T^nx\) is odd. The proposed theorem says the fraction tends to one half under Collatz and has limit inferior strictly above one half given any counterexample. The two parts of the interval can give exact cancellation at the worst allowed odd frequency of an escape. To rule that out the proof constructs two families on opposite sides of \(2X\) that reach the **same** escaping state at the **same** time. [Lean](pointwise/Pointwise63Critical.lean) checks finite steps including separation, equal signs and the strict gain. The transfer, limiting estimates and simultaneous arrival counts are written. We have no proof of the upper bound on the odd fraction.
