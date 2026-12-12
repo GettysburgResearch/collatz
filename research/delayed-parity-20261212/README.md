@@ -15,6 +15,19 @@ recent arithmetic assumptions from the classical inputs.
 
 ## 1. The short route to the open question
 
+**Two counts, with a short second block.** My first choice for
+further work is [the probability test (2)](harmonic/SHORT_SUFFIX.md).
+Take even n, $Y=(4/3)^{n/2}$, and sample integers with weights
+$1/x$ in $Y2^{-\sqrt n}<x\le Y2^{\sqrt n}$, conditioned on
+$R_n(x)=0$ and $T^n x>2$. Take $l=\lceil\log\log n\rceil$.
+It would suffice to show on **any unbounded subsequence** that
+$$
+             \Pr\{ R_{n+l}(x)>l^{2/3}\}\longrightarrow0.
+$$
+This uses the transport argument below. Every possible failure
+would give a strictly positive lower limit. There is no test of
+the intermediate dates. The part above $2Y$ alone detects escape.
+
 **One central odd count.** For even n put $Y=(4/3)^{n/2}$ and
 $l=\lceil n^{2/3}\rceil$. The proposed limit in
 [Two parity blocks, (Z)](harmonic/BALLOT.md) is
@@ -51,11 +64,10 @@ the limit as an absolutely convergent energy balance.
 
 **The missing estimate.** A subsequence tending to zero would
 suffice for each of these normalized tests, for its stated
-purpose. My first choice for further work is the two-block test
-because its summands are positive and its split handles the two
-failure modes separately. The starts have only about $0.208n$
-bits. Treating the next $2n$ parity decisions as independent
-would assume the main missing cancellation. On the ternary side
+purpose. In the first two tests the starts
+have only about $0.208n$ bits. Treating the parity decisions
+after step n as independent fair bits under the conditioning
+would assume the main missing estimate. On the ternary side
 the obstacle is a large entry whose address moves with the date.
 
 ## 2. What an ordinary counterexample must do

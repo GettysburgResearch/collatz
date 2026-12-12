@@ -50,6 +50,11 @@ start exists. No Lean verification is claimed here.
   on periodic points and counts the escaping components above
   any prescribed density threshold by a finite sum.
   There is no effective cutoff on the support of that sum.
+* [Short suffix](SHORT_SUFFIX.md) reduces convergence to a
+  conditional probability tending to zero along a subsequence.
+  Only the odd count in a second block of arbitrarily slowly
+  growing length is needed after conditioning on the central
+  grade, a window of inputs and exclusion of the standard pair.
 * [Two parity blocks](BALLOT.md) gives an exact positive limit.
   For even n let \(R=(4/3)^{n/2}\) and \(d=\lceil n^{2/3}\rceil\).
   On \(R2^{-d}<x\le R2^d\) retain \(q_n(x)=n/2\) and
