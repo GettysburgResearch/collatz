@@ -768,3 +768,16 @@ external inputs specified in the note.
 [Lean](cycles/MovingLags.lean) checks the finite grid, axis,
 entropy and numerical certificates, with
 [tests](cycles/test_moving_lags.py) for the comparisons.
+
+## Length of neighborhoods of the full correction set
+
+[Octave](spectrum/OCTAVE.md) gives inverse moments for the
+number of partners in an octave, using initial times of both
+signs. [Content](spectrum/CONTENT.md) applies this to the
+**whole closed** log correction set of every fixed odd unit
+target b. Its proposed r-neighborhood length is asymptotic
+to $2(1-\frac12\log_2 3)^{3/2} d(b)/\sqrt{\pi\log_2(1/r)}$,
+where $d(b)$ is the natural density of starts visiting b.
+This uses both Maxwell arguments from PR 230. In particular
+the constant for $b=1$ would detect any exception, but its
+independent determination is open.
