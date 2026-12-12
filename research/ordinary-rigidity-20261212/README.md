@@ -5,3 +5,9 @@
 [Deforming a cycle equation](jets/README.md) gives a proposed exact formula for all Taylor denominators of a fixed word with coprime clocks, and a Lean check of the coefficient arithmetic. A word giving an integer cycle only needs to pass the order-zero test. The higher orders measure additional restrictions that need their own justification.
 
 The starting branch is main at `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. [PR229](https://github.com/GettysburgResearch/collatz/tree/0ef38ad5a2843bd892590e89bf2aca6f3032a391/research/pursuit-20261211) is a separate exploratory source. Each argument states its own dependencies.
+
+## Fourier estimates and individual orbits
+
+[Uniform distribution of the cycle numerator and its derivatives](jets/MIXING.md) proposes a relative error bound smaller than any fixed inverse power of N for moduli up to exp(c N/log N). It uses a frequency change to bound both incoming and outgoing sums, then counts the block with the fewest visits. This is a written argument. It still leaves the residue zero at the full cycle determinant open.
+
+[Seven consecutive bits](iris/SevenBand.lean) supplies a Lean-checked one-step inequality for actual odd steps whose endpoints avoid adjacent ones in a specified binary window. It includes unrestricted halving counts. The effect of visits on the total change in height is an additional question.
