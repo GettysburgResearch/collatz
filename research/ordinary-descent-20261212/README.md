@@ -66,6 +66,8 @@ problem is that many words can cover the same residue.
    laws. The [Rényi spectrum](kepler/FLATTENING.md) also gives the
    intermediate count norms. [Positive roots](kepler/EXCURSIONS.md)
    require their own estimate because the real states are integers.
+   [Saturation on the slow side](kepler/DELAY.md) characterizes
+   the remaining obstacle to a strict power saving.
 5. [Ordinary examples](trit/ORDINARY.md) uses an
    [elementary congruence construction](trit/STEERING.md).
    For growing moduli use [Fourier lifts](trit/LIFTS.md),
@@ -100,6 +102,11 @@ The following notes give ways of testing that gap.
   escape weights. [Uncorrected limits](riemann/UNCORRECTED.md)
   and [phase tests](riemann/TRACE_PHASE.md) also see cycles.
   No vanishing of these failure terms is assumed.
+* [A signed divisor sum](riemann/RETURN_TRACE.md) separates
+  escape and nonstandard cycles at a central binomial clock.
+  [Simultaneous returns](riemann/MULTIPLIERS.md) gives a necessary
+  divergence of every higher moment of a fixed-point count under escape.
+  A uniform bound for even one such moment would rule out escape.
 * [Endpoint distributions](riemann/TERMINAL_SHIFTS.md) identify a
   missing total variation estimate. [The trit likelihood ratio](riemann/BRIDGE_TRACE.md)
   detects escape. [Positive-height lifts](riemann/POSITIVE_LIFT.md)

@@ -355,3 +355,51 @@ large real offset and small ordinary representative of its
 full terminal trit class. Ignoring the real mark, or replacing
 the full class by a bounded number of terminal trits, would
 not establish (3).
+
+## 7. Separating the two failure mechanisms
+
+Split every sum in (2) by whether
+\[
+               \frac{k}{2^s K}\ge \exp(-n^{1/4})              \tag{16}
+\]
+or the reverse strict inequality holds. There are separate
+limits:
+\[
+ \begin{split}
+  M_n(0;\text{(16)})-\sum_{s\ge1}M_n(s;\text{(16)})
+            &\longrightarrow
+        \sum_{a\ \mathrm{odd,\ escaping}}\frac{H(a)}{a(3a+1)},\\
+  M_n(0;\text{complement})-\sum_{s\ge1}M_n(s;\text{complement})
+            &\longrightarrow
+        \sum_{\substack{a\ \mathrm{odd,\ bounded}\\
+                       a\text{ never reaches 1}}}\frac{H(a)}{a(3a+1)} .
+ \end{split}                                                    \tag{17}
+\]
+Each part separately gives the same vanishing test as (3)
+with \(M_n(0)\) restricted accordingly. Here escape means
+the positive trajectory is unbounded, hence simple and tending
+to infinity.
+
+Indeed the extra threshold in (9) for the first part is
+\(K y\exp(-n^{1/4})\), still within the range used in (10)
+when at most aR. For an escaping a the product \(V_j\)
+stays bounded below by an absolute positive constant on all j,
+by [RECORD_CONES §1](RECORD_CONES.md). Thus (13) still applies,
+and the unsigned complementary mass for a fixed such a
+vanishes by the optional lower restriction in (7). For a fixed
+a entering a cycle, \(V_j\ll_a e^{-c_a j}\) with \(c_a>0\)
+because every positive cycle has an odd departure. Thus (16)
+restricts any contributing j to \(O_a(1+n^{1/4})\), costing
+\(o(1)\) after (12). The same tail domination proves (17)
+and the unsigned assertions.
+
+## Finite verification
+
+[ReturnTrace.lean](ReturnTrace.lean) proves the integral word
+equivalence, including the shifted denominator in (1), the
+marking telescope and weight, and the discrete centered step
+and telescope. [check_return_trace.py](check_return_trace.py)
+checks all balanced words up to n equal to 9 against direct
+integer paths, and checks the two marking identities with
+rational arithmetic. The analytic bounds and limits are written
+proofs.
