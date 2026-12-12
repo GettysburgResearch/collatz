@@ -62,3 +62,5 @@ python -B riemann/check_record_cones.py
 [Stationary parity with a biased driver](path/BIASED.md) replaces the uniform driving bits by a Bernoulli law. Under the stated entropy inequality, including bias 3/4, it proposes a classification for any finite number of arms. The two-coordinate statement allows every nondegenerate bias.
 
 [Distinct terminal gaps](kepler/TRANSVERSE.md) uses the exponential late-merge estimate to obtain an integrability gain for collision terms. [The finite-depth tail](kepler/CUTOFF.md) derives a Gaussian transition under the stated analytic inputs.
+
+[Local minima on unrestricted cycles](climbs/SCALES.md) proposes a lower bound of order log S times log log S for the number of local minima in a positive cycle of least shortcut period S. The same method treats all climbs, with variable short periods allowed in place of constant runs.
