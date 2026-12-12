@@ -99,6 +99,13 @@ height ratios tending to nine along the indicated sequence.
 check the crossing inequalities, finite tables and certificates.
 [Finite tests](returns/test_span.py) check 477 examples.
 
+[Nine aligned visits](returns/ALIGN.md) gives a choice between
+visits above a specified multiple of the minimum and many copies
+of a nine-state configuration near the fourfold threshold.
+[Align.lean](returns/Align.lean) and its
+[finite test](returns/test_align.py) verify the table, local
+constraints and numerical comparisons.
+
 [Multiple cycle clocks](returns/SHEETS.md) proposes a strict reciprocal
 sum inequality at every cut of the sorted dyadic labels in a noncoprime
 cycle. It does not exclude the coprime case.
