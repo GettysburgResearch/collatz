@@ -328,3 +328,13 @@ A missing step for ordinary convergence would be to control a
 **specified completion**, in particular the all-zero high tail
 of a positive ordinary start. The existence theorem supplies
 no choice of those digits for a prescribed start.
+
+## Lean scope
+
+[Pair](Pair.lean), [Drive](Drive.lean) and [Fuse](Fuse.lean), in
+that order, prove the deterministic two-arm estimate of §§1–2 in
+Lean 4.36.0 with Std. In particular `AffinePair.pair_bound` gives
+a uniform cylinder with common grade and state after at most
+$4g+3+5(1+\lfloor\log_2(|D|+3^g)\rfloor)$ steps.
+These files do not formalize the probability estimates or the
+multi-arm argument in §§3–5.
