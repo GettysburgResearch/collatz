@@ -272,3 +272,19 @@ conditional exponential moments have the stated bound.
 The expected code length is therefore
 \(O(B+K+\log(n+1))\). Finally
 \(I(k;\mathbf t)\le D_*\). This and (6) prove (4).
+
+## 6. Finite arithmetic checks
+
+[Forced.lean](Forced.lean) proves the integer discrepancy update,
+its iteration, exact gap divisibility and the congruence forced
+by two identical look-ahead label strings. It includes the two
+coprimality specializations. These are the finite arithmetic
+steps before applying the multiplicative orders and probability
+bounds.
+
+[check_forced.py](check_forced.py) compares the clock maps to
+the original one-letter maps, checks normalization of the
+representatives, distinguishes forced jumps from side exits
+and tests (8). It covers four bit pairs and three gap pairs
+with gap-pair sums at most five in the latter case. The only
+floating-point comparison is for the digit masks.

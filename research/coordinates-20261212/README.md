@@ -221,3 +221,11 @@ every fixed bias in $(0,1)$, including critical drift. For high
 enough powers the summed decay improves with the power. This result
 concerns independent copies. [Forced.lean](horizon/Forced.lean)
 checks the arithmetic for detecting and testing a forced jump.
+
+[Neighboring orbits](section/NEIGHBORS.md) proposes an asymptotic
+formula for how often two starts reach **different components**.
+Their separation may grow to a power of the starting height.
+The formula compares the actual decision with failure to meet at
+equal counts on a specified binary horizon. It uses a conditional
+[progression argument](section/GRIDS.md). The unknown component
+probabilities appear in the leading coefficient.
