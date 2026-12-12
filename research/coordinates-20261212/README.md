@@ -298,3 +298,13 @@ unconditional scale-count theorem.
 [All denominators](backward/ALL_DENOMINATORS.md) proposes a
 cubic logarithmic excess from even one escaping odd rational.
 The reverse estimate for the finite sum is open.
+
+[Frequency cancellation](section/FREQUENCIES.md) gives an
+exact identity for every fixed numerator after removing powers
+of two and three. Summation at fixed trit precision instead
+recovers the escape deficit. There is no justification here
+for exchanging those limits.
+
+[Critical decay](horizon/CRITICAL.md) and [reverse lifts](horizon/REVERSE.md)
+propose an additional inverse square root in the Fourier bound
+at zero real drift, up to subpowers.
