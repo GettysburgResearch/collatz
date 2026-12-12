@@ -574,3 +574,13 @@ This excludes every fixed shift order at least three from such
 a family. The [Lean checks](cycles/RankPacking.lean) and
 [finite computations](cycles/test_rank_packing.py) cover the
 arithmetic steps specified there.
+
+## A large Fourier sum on the rank grid
+
+[Compression of matchings](cycles/COMPRESS.md) bins the two
+summands of each admissible word, preserving a convolution bound
+at every selected target. This controls the first moment on the
+short interval itself. For strict fourfold cycles it forces
+many large values of a complete exponential sum on the real
+rank grid. See [Compress.lean](cycles/Compress.lean) for the
+general finite lemma and the numerical exponents.
