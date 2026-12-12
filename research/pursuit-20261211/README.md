@@ -15,6 +15,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 [The finite gap test](measure/GATE.md) gives [Lean equivalences](measure/Gate.lean) for arrival of every integer and for a uniform logarithmic time bound. For the corresponding right-hand residue count the proposed written argument identifies **all positive moments** of the odd stopping time with weights \(x^{-2}\). Any exponential saving in the normalized count would force logarithmic stopping time, and even a vanishing factor would prove universal arrival. No such saving is assumed.
 
+## Can three ranks give a stronger bound?
+
+[Encoding the second difference](measure/TRIPLE_CODES.md) improves the exponent below to **0.43355**. At the end of a short time interval, the three final labels need only supply a small integer because the linear part cancels. Their tags can then be recovered up to a common offset by decoding backwards. [Lean](measure/TripleCodes.lean) checks the ambiguity tables, paired congruence and cubic bound. The sampling, entropy argument and application to cycles are written mathematics.
+
 ## What period is possible at exactly fourfold spread?
 
 [A short interval with unique differences](measure/LOCAL_SIDON.md) combines strict convexity from this pass with the earlier prefix entropy bound. The proposed consequence for any primitive cycle with minimum s and all odd members below \(4s\) is \(p\le s^{0.48451}\) eventually, where p is its odd period. [Lean](measure/LocalSidon.lean) verifies the short interval, its Sidon property and the implication for tags under the finite lifted hypotheses. This still permits periods above the known lower range.
