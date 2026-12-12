@@ -194,3 +194,8 @@ extension to arbitrary heights uses the signed trit estimate.
 [Digit ranks](backward/DIGIT_RANKS.md) tests potential descent
 functions. The proposed obstruction covers sums of costs on digit
 blocks in any finite set of bases, with a bounded perturbation.
+
+[Curved phases](section/CURVE.md) extends the high-digit argument to
+functions of the correction product with nonvanishing second derivative.
+An elementary descent estimate on a single octave makes it possible
+to count the parameters left after the early paths meet.
