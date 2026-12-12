@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can one still decode a ternary address at zero drift?
+
+[Critical records](measure/CRITICAL_RECORDS.md) extends the rational affine classification to bias \(\log_3 2\). Comparing both running maxima at matched odd counts recovers the two clocks within \(O(\log N)\) at a record. For the identity map the proposed recovery error for h outer letters from \(2N\) trits is \(O((\sqrt h+\log N)/\sqrt N)\). [Lean](measure/CriticalRecords.lean) checks the slot and interval counts.
+
 ## How far away can all other ancestors be?
 
 [Strict comparisons](orbit/ANCHORS.md) constructs sets of words of positive probability at every bias above the zero-drift threshold. They are strictly optimal at the fixed trits 0 and 1. At finite prefixes, actual lifts have an explicit gap to other ancestors for the indicated range of odd counts. [Lean](orbit/Orbit12Anchors.lean) checks the offset and comparison arithmetic.
