@@ -246,3 +246,11 @@ At commit [ea2d7af](https://github.com/GettysburgResearch/collatz/commit/ea2d7af
 [Simultaneous congruences](ramanujan/FLAGS.md) records what would be required for a critical forward family to saturate its entropy bound when the local law is a mixture. It gives an example showing why the congruences in isolation do not suffice.
 
 [Two simultaneous congruence tests](iris/HEX.md) supplies a nonresonant pair of parameters when an entire strip of slopes is available. The argument uses the grid crossing lemma. A single prescribed trajectory may have too little freedom to select such parameters.
+
+## Single forward orbits and analytic increments
+
+[Additive growth](iris/SUMPRODUCT.md) applies to a single trajectory with \(2^{aL+o(L)}\) distinct states of size \(2^{L+o(L)}\), for \(0<a<1\). Every subset of the same size exponent expands by a power under addition. In particular, the parity entropy of a local limiting process must strictly exceed a under the stated assumptions. The hypotheses do not cover arbitrary escapes.
+
+[The fair physical-clock increment](ramanujan/INCREMENTS.md) describes the one-sided generating function of consecutive inverse densities after dividing each coefficient by its positive index. The proposed moving contributions come from escaping components. A zero lower limit of the indicated norm still needs to be proved.
+
+At [abf6620](https://github.com/GettysburgResearch/collatz/commit/abf662001ea39c91708d8970b8b1810c64aea9aa), the clean replay passed 32 of 32 Lean modules with 111 printed axiom checks, and the checkout regression suite passed.

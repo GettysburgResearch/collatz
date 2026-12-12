@@ -1,0 +1,372 @@
+# Additive growth along a long orbit of comparable heights
+
+**Proposed written theorem.** Use the shortcut map
+\(T(2v)=v,\ T(2v+1)=3v+2\). All logarithms are binary.
+Fix \(0<a<1\). Let L tend to infinity, and suppose
+\[
+ \begin{split}
+   y_i&=T^i y_0,\quad 0\le i<P,\qquad
+       P=2^{aL+o(L)},\\
+   2^{L-o(L)}&\le y_i\le2^{L+o(L)}
+          \qquad(0\le i<P)
+ \end{split}                                                       \tag{1}
+\]
+with all these positive integers distinct. For **every** subset
+\(A\subset\{y_0,\ldots,y_{P-1}\}\) with \(|A|=2^{aL+o(L)}\),
+\[
+                 |A+A|\ge 2^{c_a L}|A|                            \tag{2}
+\]
+eventually, with \(c_a>0\) depending only on a. The assumption on
+A means it may consist of a vanishing fraction of the positions.
+
+The proof uses the logarithmic forms bound of
+[CASCADE §1](../altitude/CASCADE.md). No assumption on parity
+statistics is needed. The result is useful with
+[FLAGS](../ramanujan/FLAGS.md), since the sparse additive sets
+obtained from equality in a parity entropy bound then cannot
+be typical on a single such orbit. We give a direct consequence
+for parity entropy in §5.
+
+The key point is that many short shifts send a large part of
+A back near A under different dilations. If A has small
+doubling, these comparisons can be added and multiplied a
+bounded number of times. We obtain nearly a full interval's
+worth of different multipliers at a precision where the
+accumulated errors are still harmless.
+
+## 1. Angles and short shifts
+
+It suffices to rule out sequences satisfying (1) and
+\[
+                   |A+A|\le 2^{o(L)} |A| .                        \tag{3}
+\]
+Indeed, failure of a uniform positive constant in (2) would
+give such a sequence by diagonal selection, making the normalized
+errors in (1) and in the size of A tend to zero too.
+By keeping a most populated dyadic octave we may suppose that
+all members of A lie in \([H,2H)\), \(H=2^{L+o(L)}\).
+This costs only a factor \(2^{o(L)}\), preserving (3). Scale
+members of A by H, writing \(E=H^{-1}A\subset[1,2)\).
+
+Index the observations by the grade
+\[
+                    g_i=\#\{j<i:y_j\ {\rm odd}\}.
+\]
+Each grade occurs on \(O(L+1)\) consecutive sites since the
+states are positive and the maximum in (1) is at most \(2^{2L}\)
+eventually. Keep just one member of A of each represented grade,
+retaining the size exponent and (3). For \(i<i'\) with
+\(q=g_{i'}-g_i\) we have
+\[
+       \log(y_{i'}/y_i)=q\gamma-(i'-i)+O(q2^{-L+o(L)}),
+                \qquad \gamma=\log 3,                            \tag{4}
+\]
+by adding the errors \(\log(1+1/(3y_j))\) at odd dates.
+
+There is a fixed \(c>0\), smaller than \(a/4\), such that for the
+uniform law \(\mu\) on E and every interval I of length
+\(r\ge2^{-cL}\),
+\[
+                             \mu(I)\le 2^{o(L)} r .                \tag{5}
+\]
+Indeed choose a representative of each grade of the whole path,
+using the selected member at grades in A. By (4) their angles
+modulo one differ by \(O(P2^{-L+o(L)})\) from the pure rotation
+with increment \(\gamma\). The number of grades is
+\(2^{aL+o(L)}\). The [Baker–Wüstholz bound used in CASCADE (3)](https://webspace.science.uu.nl/~beuke106/diophantine/LinearForms.pdf)
+gives \(\|q\gamma\|\ge C q^{-B}\) for fixed \(C>0,\ B\ge1\).
+Consequently the interval discrepancy on the first U rotation
+dates is \(O(U^{-c_0})\) for some \(c_0>0\). To see this, reduce
+a pigeonhole approximation \(p/q\) with
+\(q\le\sqrt U,\ \|q\gamma\|\ll U^{-1/2}\). The denominator is
+\(\gg U^{1/(2B)}\). On each complete block of q dates compare
+to a translated rational grid, and discard the final incomplete
+block. This gives the bound. Take c sufficiently small in terms
+of \(a,c_0,1-a\). Restricting to the selected grades costs a
+factor \(2^{o(L)}\), and log on \([1,2]\) has bounded derivative,
+which proves (5). We will also use the trivial estimate
+\[
+                  \mu(I)\le (1+Hr)/|A|                            \tag{6}
+\]
+at any positive r.
+
+Fix \(0<\beta<\min(c,1-a)/4\), and set
+\[
+           \delta=2^{-(1-\beta)L},\qquad Q=\lfloor2^{\beta L/3}\rfloor .
+\]
+There are at least \(Q2^{-o(L)}\) different \(1\le q\le Q\),
+each with at least \(2^{aL-o(L)}\) pairs of selected grades at
+distance q. Indeed partition the grade axis into intervals of Q
+successive integers. Cauchy–Schwarz bounds the number of ordered
+increasing pairs within the same interval below by
+\(\tfrac12(|A|^2/\lceil(P+1)/Q\rceil-|A|)\), and no q accounts
+for more than \(|A|\) pairs. Keeping q with at least half
+the average gives the claim.
+
+For each such q use (4) on its pairs. Since the two values
+are in a common octave, there is a single integer k from
+a bounded list for which
+\[
+                  \lambda_q=2^k 2^{\{q\gamma\}},
+           \qquad \lambda_q E_q\subset E+[-\delta,\delta]          \tag{7}
+\]
+with \(E_q\subset E,\ |E_q|=2^{aL+o(L)}\). Here take the most
+frequent \(k=\lfloor q\gamma\rfloor-(i'-i)\) at each q.
+Then keep a most frequent k over the q's. In particular the
+slopes are uniformly bounded, positive and bounded away from
+zero. The error in (7) follows from
+\(Q2^{-L+o(L)}=o(\delta)\).
+
+## 2. Approximate dilations close under bounded algebraic operations
+
+Write \(N_\delta(F)\) for the number of intervals of length
+\(\delta\) needed to cover a set F. From (3), for every fixed
+nonnegative integers \(k,l\),
+\[
+                     |kE-lE|\le 2^{aL+o(L)}.                      \tag{8}
+\]
+Here kE means sums of k elements, with \(0E=\{0\}\).
+We recall the elementary proof. Minimize
+\(K=|X+E|/|X|\) over nonempty \(X\subset E\); then \(K\le2^{o(L)}\).
+For any finite nonempty C, \(|X+E+C|\le K|X+C|\). Indeed
+adjoin the translates \(X+c\) one at a time. If
+\(X'\subset X\) consists of elements whose new translate
+is already covered by the preceding union, then \(X'+E+c\)
+is already covered on the sum side too, costing at least
+\(K|X'|\) of the \(K|X|\) possible elements there.
+Iterate with C a sum of copies of E. Finally
+\(|kE-lE|\,|X|\le |kE+X||lE+X|\) by choosing one representation
+per difference and adding a common element of X to the two
+terms. This proves (8).
+
+For each q in (7), a maximal list of pairwise disjoint
+translates \(s+E_q,\ s\in E\) has length at most
+\(|E+E|/|E_q|=2^{o(L)}\). Maximality gives
+\(E\subset S+E_q-E_q\) for the list S. Hence
+\[
+               \lambda_q E\subset \lambda_q S+E-E+[-2\delta,2\delta].
+                                                                    \tag{9}
+\]
+For any fixed bound on the number of additions, subtractions
+and multiplications, every real number z obtained from the
+available slopes by these operations satisfies
+\[
+                    N_\delta(E+zE)\le 2^{aL+o(L)}.                \tag{10}
+\]
+Indeed by induction \(zE\) is contained in \(2^{o(L)}\)
+translates of \(kE-lE+[-C\delta,C\delta]\) for constants
+\(k,l,C\) depending only on the operation bound. For a sum
+or difference use the two containments. For a product \(zz'\)
+apply z to the containment of \(z'E\), then use the containment
+of \(zE\) for each summand. All scalars stay bounded. Equation
+(8) proves (10), uniformly in the choices made.
+
+## 3. Increasing the number of slopes
+
+Take a fixed integer J so large that
+\[
+            (1-\beta)/J<c_0\beta/4,\qquad r=\delta^{1/J}.
+\]
+By the rotation discrepancy estimate, every interval of length r
+contains \(O(Qr)\) of the slopes \(2^k2^{\{q\gamma\}}\) even
+before restricting the q's. Thus we can take an r-separated
+subset C of the available slopes with
+\[
+                       |C|\ge r^{-1}2^{-o(L)} .
+\]
+Let g be its least gap, so \(r\le g\le r\,2^{o(L)}\). Choose
+a \(10(1+\operatorname{diam}C)g\)-separated subset \(C'\)
+still of cardinality at least \(r^{-1}2^{-o(L)}\), by the
+spacing of C. Form
+\[
+                       D=\sum_{i=0}^{J-1} g^i C'
+\]
+where \(g^i\) is scalar multiplication. Distinct digit lists
+differ by at least \(g^J\ge\delta\). In fact after the first
+different digit the sum of the later errors is at most
+\(\operatorname{diam}(C)g/(1-g)\) in units of the first
+different place. Consequently D is bounded and
+\[
+                      |D|\ge\delta^{-1}2^{-o(L)}.                 \tag{11}
+\]
+Since g is the difference of two available slopes, (10) holds
+for every member of D. No approximation with unbounded
+coefficients was used.
+
+## 4. The projection estimate
+
+Take \(X,X',Y,Y'\) independent with law \(\mu\), and z uniform
+on D, independently. Write \(U=X-X'\) and \(V=Y-Y'\).
+By (10), subdividing the support for each z into a measurable
+partition with at most \(2^{aL+o(L)}\) parts of diameter
+\(\le\delta\), Cauchy–Schwarz gives
+\[
+                \Pr\{|U+zV|\le\delta\}\ge2^{-aL-o(L)}.            \tag{12}
+\]
+For an upper bound split \(2\delta\le |V|\le1\) into dyadic
+ranges \(|V|\asymp s\). The event requires \(|U|\le C s\).
+By (11) and separation the conditional chance over z is
+\(O(2^{o(L)}\delta/s)\). If \(s\ge2^{-cL}\), use (5) on
+both differences. This range costs at most \(2^{o(L)}\delta s\)
+per shell. For smaller s use (5) at length \(O(2^{-cL})\)
+on one difference and (6) on the other. Since \(s\ge\delta\),
+the resulting bound per shell is
+\[
+         2^{o(L)}(\delta/s)\,2^{-cL}s 2^{(1-a)L}
+                   =2^{o(L)}\delta\,2^{(1-a-c)L}.
+\]
+The range \(|V|<2\delta\) has this same bound, directly from
+\(|U|\le C\delta\), independence and (5)–(6).
+There are \(O(L)\) shells. The upper bound is therefore
+\(2^{-\min(1-\beta,a+c-\beta)L+o(L)}\), contradicting
+(12). This proves (2).
+
+## 5. Strict loss against the local parity entropy
+
+Suppose that in (1) the local law at a uniformly random
+date of the parity process converges to \(\pi\), in the sense of
+all fixed finite windows. Then \(\pi\) is stationary, of mean
+\(\alpha=1/\gamma\), and its entropy rate h satisfies
+\[
+                         a<h.                                    \tag{13}
+\]
+There is no ergodicity assumption. Stationarity follows by the
+vanishing boundary error, and the mean by (4).
+
+To prove (13), let \(m=\lceil L/2\rceil\), take a uniformly
+random starting date leaving room for \(3m\) steps, and take the
+three successive m-step parity words \(P_1,U,V\). The local law
+in each word separately converges to \(\pi\) since even a shift
+by \(3m\) changes the law of the starting date by \(o(1)\) in
+total variation. Thus each of the three entropies is at most
+\(hm+o(m)\) by subadditivity on fixed-length blocks. Together
+the first two words specify the starting state modulo \(2^{2m}\),
+leaving only \(2^{o(m)}\) choices, and hence
+\(H(P_1,U)\ge 2am-o(m)\). In particular \(h\ge a\).
+
+Suppose equality holds. Apply the arithmetic construction of
+[CRITICAL_CRT §1](../ramanujan/CRITICAL_CRT.md) without first
+restricting to a single pair of counts. Its uniform clock bound
+(2) holds here deterministically on all three blocks by (4) and
+the height bounds. Its two summands A and B are defined using
+the actual pair of counts \(p,q\), a variable of entropy
+\(O(\log m)\). Given those counts the arithmetic proof there
+recovers the corresponding word from each summand to within
+\(o(m)\) bits, uniformly, since any violating choices of counts
+would give a violating subsequence in the same Subspace Theorem
+argument. Consequently
+\[
+ H(A)=hm+o(m),\quad H(B)=hm+o(m),\quad
+ H(A,B)=2hm+o(m).
+\]
+The remaining term \(K=3^{p+q}k\bmod 2^m\) in that construction
+still has entropy \(o(m)\), by conditioning on \(p,q\).
+The finite lemma of CRITICAL_CRT §2 applied to V therefore gives
+\(\pi\ge h\beta\) for the fair Bernoulli law \(\beta\).
+Since \(h=a<1\), this means
+\(\pi=h\beta+(1-h)\rho\), with \(\rho\) stationary of entropy
+rate zero. Indeed the mixture indicator costs at most one bit
+on a block of any length.
+
+Here the freezing in [FLAGS §1](../ramanujan/FLAGS.md) only
+needs a one-sided estimate for the marked length. In the first
+\(n=\lfloor L\rfloor\) dates use consecutive full blocks of
+length \(b\to\infty\) with \(b=o(L)\). Choose b slowly enough that
+their marginal laws are uniformly \(o(1)\) in total variation
+from the b-bit marginal of \(\pi\). This is possible by the same
+shift observation. There is a collection of at most \(2^{o(b)}\)
+words of \(\rho\)-mass \(1-o(1)\), by Markov's inequality on
+information content. Mark words outside that collection for
+which every prefix of length j has \(j/2+O(b^{2/3})\) ones.
+Treat the words in neither class as exceptions. Fair independent
+bits pass the prefix test with probability tending to one by
+the maximal inequality. Thus the expected marked length is
+\(\le hL+o(L)\) and the expected exceptional length is \(o(L)\).
+With probability \(2^{-o(L)}\) or more, both lengths satisfy
+the same respective upper bounds. For instance take a tolerance
+\(\eta\downarrow0\) slowly enough that the normalized errors
+are \(o(\eta^2)\), then use Markov at \(h+\eta\) and \(\eta\).
+
+Freeze all the classes, the words in the small collection,
+the exceptional words, the final incomplete block, and the
+total number of ones for each marked block. This costs
+\(o(L)+O((L/b)\log b)=o(L)\) bits. We obtain a set S
+of \(2^{aL+o(L)}\) distinct starting states. The integer carry
+of a word W with q ones is
+\[
+         C_W=\sum_{i:W_i=1}2^i3^{\#\{j>i:W_j=1\}},
+     \qquad 2^{|W|}T^{|W|}x=3^q x+C_W .
+\]
+For a marked block the carry is \(\le 2^{b+o(b)}\), since
+the number of later ones at index i is
+\((b-i)/2+o(b)\) and \(\gamma/2<1\).
+Even sums of two such carries have at most \(2^{b+o(b)}\)
+possibilities. As all counts are fixed, concatenation is
+linear with common coefficients, so sums of full n-step
+carries have at most \(2^{hL+o(L)}\) values. These determine
+the corresponding sums of states modulo \(2^n\), leaving
+\(2^{o(L)}\) lifts. Thus \(|S+S|\le 2^{aL+o(L)}\), contradicting
+(2). This proves (13).
+
+## 6. A bounded number of summands gives almost full size
+
+For every \(0<a<1\) and \(\varepsilon>0\) there is a fixed
+integer \(k=k(a,\varepsilon)\) such that, under (1), for every
+A as in the opening theorem,
+\[
+                         |kA|\ge 2^{(1-\varepsilon)L}              \tag{14}
+\]
+eventually. We provide the uniformity argument because it is
+important that the many overlapping subsets survive the passage
+from A to kA.
+
+Suppose not. By diagonal selection there is a sequence of
+counterexamples with \(|jA|\le 2^{(1-\varepsilon)L}\) for
+each fixed j eventually, using monotonicity in j. Carry out
+the octave and grade restrictions of §1. Among all subsequences
+and all subsets E of these rescaled sets retaining
+\(|E|=2^{aL+o(L)}\), take the infimum d of
+\[
+                   \sup_{j\ge1}\limsup_{L\to\infty}
+                                  L^{-1}\log|jE|.
+\]
+Thus \(a\le d\le1-\varepsilon\). A diagonal selection realizes d,
+by taking from the sequence approximating d to within \(1/u\)
+a sufficiently late example satisfying
+\(L^{-1}\log|uE|\le d+2/u\) and
+\(|L^{-1}\log|E|-a|\le1/u\), with indices strictly increasing.
+
+Use §1 on this realizing E, producing (5) and (7) with the
+same parameters except that we take
+\(0<\beta<\min(c,\varepsilon,1-a)/4\). Choose
+\(k=k(L)\to\infty\) so slowly that \(\log k=o(L)\) and
+\(|2kE|\le2^{dL+o(L)}\), possible by the definition of d.
+Then, uniformly in every q retained in (7),
+\[
+                   |kE_q|=2^{dL+o(L)} .
+\]
+Indeed if the lower bound were false along a subsequence,
+the corresponding \(E_q\) would be admissible, and by
+monotonicity every fixed sum order there would have upper
+exponent strictly below d.
+
+Let G be the set of all averages of k elements of E,
+and \(G_q\) the corresponding set for \(E_q\). Then
+\[
+ \begin{gathered}
+ G\subset [1,2],\qquad |G_q|,\ |G|,\ |G+G|=2^{dL+o(L)},\\
+                    \lambda_q G_q\subset G+[-\delta,\delta].
+ \end{gathered}
+\]
+The argument of §§2–3 applies to G with exponent d and
+the original slopes. The uniform measure on G also satisfies
+(5) and (6) with the obvious changes in the latter to
+\((1+kHr)/|G|\), by the grid spacing. For (5), given an
+interval I of length r, translate \(I\cap G\) by the elements
+of \(E/k=\{x/k:x\in E\}\). By (5) on E one can choose at
+least \(2^{-o(L)}/r\) translations with disjoint intervals,
+greedily removing intervals of length \(2kr\) in E.
+Their union has size at most \(|(k+1)E|\le2^{dL+o(L)}\).
+This proves the required estimate on G. Applying §4 with d
+in place of a now gives the same contradiction, since
+\(1-\beta>d\) and \(c>\beta\). This proves (14).
