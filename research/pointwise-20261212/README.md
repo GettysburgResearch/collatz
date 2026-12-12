@@ -95,3 +95,11 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 * [Scattered digits](rotation/SCATTERED_DIGITS.md) strengthens the digit theorem to a linear number of adaptive queries in the interior, with exponentially small relative error. It also gives both tails throughout the moderate-deviation range.
 * [A cubic threshold](boundary/CUBIC.md) reduces the exponential bound for the prefix classification above to $(R+4)R(R+1)$. [PolynomialCut.lean](boundary/PolynomialCut.lean) gives the Lean proof.
 * [The intrinsic rank bound](interpolation/INTRINSIC_WINDOW.md) measures the loss against the product of the two actual ranks. [IntrinsicWindow.lean](interpolation/IntrinsicWindow.lean) checks the scalar estimates.
+
+## Sparse integer descriptions along the path
+
+[Removing one summand at a time](sparsity/SPARSE_STATES.md) gives a proposed dichotomy for states expressible as short signed sums of products of powers of fixed primes, including 2 and 3. A small common list of additional coefficients is allowed. Except for a power saving in the number of dates, such states lie on long intervals of periodic parity with a short period. When the odd counts are close to the growth-neutral rate on every interval, only the exceptional dates remain. This has no upper bound on the initial number of digits. [SparseStates.lean](sparsity/SparseStates.lean) proves the simultaneous passage to a signed path with fewer summands from the matched groups. The two S-unit estimates and the covering proof are external to Lean.
+
+[Addition in residue groups](sums/ERASURE_SMOOTHING.md) bounds point probabilities when combining independent launches observed at disconnected dates. [ErasureSmoothing.lean](sums/ErasureSmoothing.lean) gives the finite counting lemmas.
+
+[The tilted ternary potential](grid/DYNAMICS_RIESZ.md) isolates escape in the tail of a single nonnegative random variable. Vanishing of the weak first-moment tail remains open. [DynamicsRiesz.lean](grid/DynamicsRiesz.lean) checks the finite pole separation, clipping and crossing arguments.

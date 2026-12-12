@@ -131,3 +131,7 @@ This contradicts (3) for large N. Hence the cover has no intervals, proving the 
 ## Scope
 
 These results constrain the arithmetic size of a description of the **states**, even on short segments of very large states. The general theorem permits high concentrations when small periodic patterns persist. For instance the values \(3^i2^{m-i}-1\) for \(0\le i<m\) are a simple all-odd segment with two terms per date. Conversely a trajectory with many complicated states need not decrease by this argument. The constants in the use of the Subspace Theorem are ineffective.
+
+## Lean scope
+
+[SparseStates.lean](SparseStates.lean) proves the simultaneous removal step. The theorem `SparseStates.remove_one` takes the selected initial summands, their nonzero total, the original signed path, and the matching zero groups for each observation. The observations can include time zero by matching the selected terms to themselves there with odd count zero. The conclusion supplies one signed integer trajectory, preserves the parities through the last transition, and gives a strictly shorter sublist of summands at each mark. In particular, it uses the last match to prove divisibility **before** defining the shortened observations. The existence of suitable groups from Evertse's theorems and the multiscale count remain written arguments.
