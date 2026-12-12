@@ -26,6 +26,8 @@ def run() -> None:
             work = Path(tmp) / directory.relative_to(ROOT)
             work.mkdir(parents=True, exist_ok=True)
             sources = sorted(directory.glob("*.lean"))
+            if directory == ROOT / "grid":
+                sources.sort(key=lambda p: p.stem != "DynamicsReach")
             if directory == ROOT / "marked":
                 names = ["Marked", "Uniform", "Window"]
                 sources.sort(key=lambda p: names.index(p.stem))

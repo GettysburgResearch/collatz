@@ -155,3 +155,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## Shorter intervals at high altitude
 
 [Progressions and digits](rotation/SUPERLOG.md) proposes a power saving for the fraction of odd states in any one residue class modulo d on an orbit segment of length at least $S^\eta$ confined between S and a constant times S, for $S^\epsilon\le d\le S$ and fixed positive $\eta,\epsilon$. It also gives estimates for shorter segments by combining bilinear exponential sums with the rotation argument. [SuperlogWords.lean](rotation/SuperlogWords.lean) verifies the exact continuation formula under a fixed low prefix and the weighted parity count used for the saving.
+
+## A larger gap between bounded and escaping paths
+
+[Two simultaneous parity counts](grid/BRIDGES.md) proposes an improvement of the gain for escaping paths in [Reachable values](grid/DYNAMICS_REACH.md) from $\sqrt{\log k}$ to $k^\delta$ for some absolute $\delta>0$. On a shared random input the two individual conditional probabilities are martingales. Their geometric mean loses a fixed proportion in expectation on many scales for most pairs. [BridgeLoss.lean](grid/BridgeLoss.lean) checks the shared residue implication, parity comparison, an affine identity and the single-bit inequality. The multiscale estimates are written proofs using two results from PR 230. An upper bound for every fixed starting integer and the exclusion of extra cycles remain open.
