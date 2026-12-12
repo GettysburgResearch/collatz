@@ -1,4 +1,4 @@
-"""Exact finite controls for PROFILE.md. Run with python3 -B check_profile.py.
+"""Exact finite controls for PROFILE.md and SHORT_SUFFIX.md. Run with python3 -B check_profile.py.
 
 All harmonic quantities use a common denominator. Binomial mass and tail
 use a common power of two. No analytic limit is tested.
@@ -8,18 +8,28 @@ from math import comb, lcm
 from check_current import require, step
 
 
+def suffix_test(y, length):
+    """Exact strict excess test, with no floating point threshold."""
+    excess = 0
+    for _ in range(length):
+        excess += 2 * (y & 1) - 1
+        y = step(y)
+    return int(excess ** 3 > length ** 2)
+
+
 def check_profile(a, b, N):
-    """Test both versions of (6) with cutoff B=a/b."""
+    """Test (6) with cutoff B=a/b and several terminal functions."""
     high = a * (1 << N) // b + 1
     unit = lcm(*range(1, 2 * high + 1))
     states = list(range(high + 1))
     grades = [0] * (high + 1)
     checks = 0
     edges = [0, 0]
-    forcing = [[], []]
+    lengths = (2, 3, 8)
+    forcing = [[] for _ in range(2 + len(lengths))]
     for n in range(N + 1):
-        direct = [[0] * (n + 1) for _ in range(2)]
-        rhs = [[0] * (n + 1) for _ in range(2)]
+        direct = [[0] * (n + 1) for _ in forcing]
+        rhs = [[0] * (n + 1) for _ in forcing]
         for x in range(1, high + 1):
             if states[x] <= 2:
                 continue
@@ -32,7 +42,8 @@ def check_profile(a, b, N):
             s = 2 * (states[x] & 1) - 1
             if edge and odd_weight and n < N:
                 edges[int(s > 0)] += 1
-            for idx, f in enumerate((1, s)):
+            suffixes = tuple(suffix_test(states[x], l) for l in lengths)
+            for idx, f in enumerate((1, s) + suffixes):
                 if inside:
                     direct[idx][h] += f * (unit // x)
                     rhs[idx][h] += f * diff
@@ -40,7 +51,7 @@ def check_profile(a, b, N):
                     rhs[idx][h] += f * odd_weight
         if n == 0:
             base = [v[0] for v in direct]
-        for idx in range(2):
+        for idx in range(len(forcing)):
             for k in range(n + 1):
                 expected = comb(n, k) * base[idx]
                 for j, row in enumerate(forcing[idx]):

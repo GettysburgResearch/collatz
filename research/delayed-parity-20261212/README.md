@@ -8,7 +8,7 @@ we use $2^{a_i}x_{i+1}=3x_i+1$, with $x_i$ odd, and
 $\gamma=\log_2 3$.
 
 A failure would either reach an extra cycle or escape to infinity.
-The first section gives two tests for both failures and a separate
+The first section gives tests for both failures and a separate
 test for escape. The next two sections give restrictions on what
 a counterexample could look like. The last section separates the
 recent arithmetic assumptions from the classical inputs.

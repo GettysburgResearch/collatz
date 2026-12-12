@@ -197,7 +197,10 @@ escape after dropping finitely many dates at fixed x.
 
 Letting c increase to b gives a lower bound on the unnormalized
 liminf of $\nu d_E[2\Phi((2\rho-1)b)-1]$, or its escape analogue.
-This proves (2). The exclusion of the standard pair in the
-conditioning for the full window matters because the denominator
-must stay bounded. The central grade and input restriction are
-both essential to the stated sampling law.
+This proves (2). The standard-pair restriction in the full
+window lets us use PROFILE (3) for a uniform upper bound
+on the denominator.
+
+[Finite checks](check_profile.py) compare direct and transported
+reciprocal sums grade by grade with suffix lengths 2, 3 and 8,
+including the cutoff edge. They do not verify the limits.
