@@ -17,7 +17,7 @@ For fixed \(y>0\) let
  h_n(y)=\sum_k A_n(k,y),\quad h(y)=\lim_n h_n(y),\qquad
  d=h(y)+1/y.
 \]
-Take \(\eta=0.06412\) with the analytic inputs of
+Take \(\eta=0.06500\) with the analytic inputs of
 [FLOOR](../slopes/FLOOR.md), or any
 \(0<\eta<1-H_2(\log_3 2)\) with just [TAO](TAO.md).
 Assume throughout that **y is nonperiodic**. In particular
@@ -41,7 +41,7 @@ For odd y, the bound in the box also holds for
 \(\sup_j |W_{j+1}(y)-W_j(y)|/y\) in the geometric-gap rows of
 [INCREMENTS](INCREMENTS.md), with the sum over j bounded by
 \(O(d)\). The displayed power \(2\eta-\eta^2\) is **greater
-than 0.124** for the stated stronger inputs.
+than 0.1257** for the stated stronger inputs.
 
 For positive integer b put
 \[
@@ -106,9 +106,8 @@ This proves the upper part of (3). Conversely the estimate of
 \(h_n(y)\) by \(O(\sum_{z\in{\cal R}_y}1/z)\) follows from
 [FLOOR §4](../slopes/FLOOR.md), or the bound below on the total
 variation. Since the root sum is \(O(m^{-\eta})\) by FLOOR §4,
-the upper estimate on d follows. The minimum m belongs to
-\({\cal R}_y\) if it satisfies its full grade test. In general
-one can simply use the cone argument at m itself if it is
+the upper estimate on d follows. For the lower bound on d,
+use the cone argument at m itself if it is
 a unit, and at \(Tm\le 2m\) otherwise if \(m\ne y\).
 Only one cone is needed for this lower bound and no score
 restriction after its target matters. If \(m=y\), use \(1/y\).

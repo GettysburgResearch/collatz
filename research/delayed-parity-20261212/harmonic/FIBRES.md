@@ -33,7 +33,7 @@ divisible by three, since the minimum is odd.
 Take an exponent \(\eta\) from [FLOOR §1](../slopes/FLOOR.md).
 The elementary choice permits **any** \(0<\eta<1-H_2(\log_3 2)\)
 and requires only [TAO](TAO.md) as analytic input here.
-The stronger inputs specified in FLOOR permit \(\eta=0.06412\).
+The stronger inputs specified in FLOOR permit \(\eta=0.06500\).
 The implicit constants can depend on the choice.
 
 ## 1. Results
@@ -77,6 +77,13 @@ representatives of each synchronization class, followed by an
 estimate on the heat kernel in a height strip. Applying an
 ordinary count separately in a full octave of each representative
 would miss the factor depending on \(md\).
+
+[PR215, signed reciprocal heat](https://github.com/GettysburgResearch/collatz/blob/4f33ecc2de6f0ccf605a68c28da5abea0348e47b/research/astra-nine-hour-20261128/escape/phase6/SIGNED_RECIPROCAL_HEAT.md)
+previously expressed the complete \(1/x\) rows on these clocks
+as a binomial convolution with an absolutely summable signed
+source. Its physical clock has the opposite sign from t below.
+Here the survival product gives a different weighting. The
+width argument gives the quantitative saving in (1) and (2).
 
 ## 2. The width restriction
 

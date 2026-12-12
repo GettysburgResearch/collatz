@@ -35,6 +35,15 @@ start exists. No Lean verification is claimed here.
   least positive output r. The sum of \((-1)^{r+1}/r\)
   multiplied by \((3/4)^m\) converges. Its limit is positive
   exactly in case of escape.
+* [Synchronized families](FIBRES.md) bounds all starts in
+  one escaping component that coalesce on the same date with
+  equal odd counts. Their total reciprocal mass is at most
+  \(O(d(md)^{-\eta})\), with d the component density,
+  m its minimum and \(\eta=0.06500\) using [BIAS](../slopes/BIAS.md).
+  The same saving applies to adjacent grade energy relative to
+  \(d^2\). [Pointwise bounds](TARGET.md) give a power saving
+  exceeding 0.1257 in the least ancestor for each single grade
+  and each single increment at any nonperiodic target.
 * [Two parity blocks](BALLOT.md) gives an exact positive limit.
   For even n let \(R=(4/3)^{n/2}\) and \(d=\lceil n^{2/3}\rceil\).
   On \(R2^{-d}<x\le R2^d\) retain \(q_n(x)=n/2\) and
@@ -87,6 +96,7 @@ python3 -B check_trit.py
 python3 -B check_increments.py
 python3 -B check_energy.py
 python3 -B check_square.py
+python3 -B check_fibres.py
 ~~~
 
 The first checked 637 signed grade identities, 416 inverse row updates
@@ -102,5 +112,7 @@ entries. The seventh checked 83,653 trit endpoint expansions,
 3,402 binomial derivative identities and 13,648 shift expansions.
 The eighth checked 7,392 polarized telescoping identities,
 93,492 trit branch identities and 8 partial energy balances.
+The ninth checked 13,625 stopped labels, 8,505 predecessor
+relations and 3,780 integer energy lower bounds.
 These controls do not check the analytic
 input, the limiting claims or the conjecture.

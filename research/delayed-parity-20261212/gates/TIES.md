@@ -275,3 +275,111 @@ uniqueness, compactness and lower semicontinuity.
 The count ties here are for a randomized input and a fixed finite
 horizon. The replacement in (6) only preserves the required parity
 prefix. It need not produce equality of the original two states.
+
+## 6. A simultaneous rate for all exponents from zero to one
+
+The same geometry gives joint upper-tail counts for any fixed
+finite collection of fractional moments and the exact tie test.
+Let \(0<\rho\le1\), set \(K_\rho=\Gamma((1+\rho)/2)/\sqrt\pi\)
+and write
+\[
+ \begin{split}
+   D_{\rho,k}(g)&=1-
+     \frac{\mathbb E_x|Q_{a+k}(y)-Q_{a+k}(x)|^\rho}
+          {K_\rho k^{\rho/2}}, \qquad D_{0,k}(g)=P_k(g),\\
+   G_\rho(v)&=\frac{\int_0^v u^{(\rho-1)/2}(1-u)^{-1/2}\,du}
+                    {\int_0^1 u^{(\rho-1)/2}(1-u)^{-1/2}\,du}
+           \qquad(0\le\rho\le1),\\
+   L_\rho(m,C)&=\mathbb E G_\rho((m-\tau_C(Z))_+).
+ \end{split}
+\]
+Thus \(G_0=G\), while \(G_1(v)=1-\sqrt{1-v}\) gives the
+absolute-gap curve of DEVIATIONS.
+
+For a nonempty finite set \(S\subset[0,1]\) and positive constants
+\(a_\rho\) define
+\[
+           Y_k=\min_{\rho\in S}\frac{D_{\rho,k}}{a_\rho},
+       \qquad R_S(m)=\max_C\min_{\rho\in S}
+                                  \frac{L_\rho(m,C)}{a_\rho}.
+\]
+Then the large deviation assertion of §1 holds for \(Y_k\) with
+\(R_S\) in place of R. In particular for \(0<m<1\),
+\[
+  \#\{g\bmod2^k\text{ odd}:\
+       D_{\rho,k}(g)\ge a_\rho R_S(m)\ \text{for all }\rho\in S\}
+                 =2^{(1-m+o(1))k}.                               \tag{7}
+\]
+Again there is exponential concentration on the single final
+triangle (3), using the unique joint maximizing center in place
+of \(C_m\).
+
+**Conditional comparison.** Keep the notation \(F,j,D\) of §2.
+For \(0<\rho\le1\), Itô's formula applied to the heat convolution
+of \(|x|^\rho\) with variance \((\epsilon+1-t)/2\) at \(X(t)\)
+gives
+\[
+ \frac{\mathbb E(|X(1)|^\rho\mid Z=z)}{K_\rho}
+    =\frac{\rho}{2}\int_0^1 (1-j(t))(1-t)^{\rho/2-1}\,dt
+    =\frac{\int_{[0,1)}(1-s)^{(\rho-1)/2}\,dF(s)}
+           {\int_{[0,1)}(1-s)^{(\rho-1)/2}\,d\sqrt s}.
+\]
+Indeed the heat convolution at zero is
+\(K_\rho(\epsilon+1-t)^{\rho/2}\). The drift lost to freezing
+uses only the derivative of this expression there. Let
+\(\epsilon\downarrow0\) by the integrable power kernel.
+For the second equality insert the Abel expression for \(1-j\)
+and interchange the nonnegative kernels. The inner integral is
+a beta integral times \((1-s)^{(\rho-1)/2}\), with the constant
+fixed by free Brownian motion \(F(s)=\sqrt s\).
+
+The last integrand is nondecreasing in s. The same stochastic
+comparison as in (5) bounds the numerator below by its value for
+\(d\sqrt s\) stopped at \(1-D(z)\). Consequently the conditional
+deficit is at most \(G_\rho(D(z))\). Equality holds for one final
+triangle. For a single triangle ending before 1, strictness on
+a set of positive probability follows from the strict Jensen
+comparison in DEVIATIONS §2, since there \(F(1)>\sqrt{1-D(z)}\).
+For \(\rho=0\) use (4)–(5).
+
+**One center for all tests.** The construction in §3 dominates
+\(D(z)\) after interval translations by a single function
+\((m-\tau_C(z))_+\) independently of the test. Each \(G_\rho\)
+has derivative bounded below by a positive constant, so the
+strict area gap there applies to each test. For countable lists
+use finite truncations and a common convergent subsequence of
+the enclosing centers, which lie in \([-Bm,Am]\) since their
+intervals contain zero. Hence for every limiting list the
+deficits are simultaneously bounded above by \(L_\rho(m,C)\)
+for one common C. The bounds are strict for all the tests if
+the list has positive cost and is not a single final triangle.
+In the tie case these assertions concern the upper bound by the
+terminal atom. For positive exponents actual moments converge
+by G14 and uniform integrability, using the second moment bound
+\(\mathbb E_x(Q_{a+k}(y)-Q_{a+k}(x))^2\le k\).
+
+Each \(L_\rho(m,C)\) for \(m>0\) is strictly increasing then
+strictly decreasing in C, by the derivative test after (1)
+with weight \(G_\rho'(m-t)\). Each individual maximum lies in
+the same compact range. The minimum of finitely many normalized
+profiles has a unique maximizing center. Indeed between any two
+distinct centers with all profiles above or equal to a positive
+level, every profile is strictly above the level. Also \(R_S\)
+increases strictly and continuously, by the argument for (1).
+For individual tests the maximizing centers are strictly decreasing
+in \(\rho\). If \(\rho<\rho'\), the weight ratio is proportional
+to \((m-t)^{(\rho-\rho')/2}\), strictly increasing with t.
+At the center maximizing the \(\rho'\) integral, the integrand
+of its derivative changes sign from negative to positive, so
+this reweighting gives a strictly positive derivative.
+
+For any prescribed center of a final triangle, §4 realizes the
+tie upper bound simultaneously with all the limiting fractional
+moments. Its proof uses only the full precision and the interior
+margins. Thus the upper and lower arguments of §5 apply to
+\(Y_k\), using the upper semicontinuous limiting terminal atom
+for exponent zero and the continuous limiting moments otherwise.
+All subsequential limits of the deficits are nonnegative by the
+first integral above and the definition of the tie probability.
+The strict comparisons and center uniqueness give the claimed
+concentration. This proves (7).

@@ -15,8 +15,10 @@ possibly on a different clock.
   disagreement count. A single initial precision range is optimal.
   [Terminal ties](TIES.md) gives the corresponding cost for
   increasing the probability of exact count equality, or of
-  any gap of size \(o(\sqrt{k})\) or less. Here a single final
-  precision range is optimal.
+  any gap of size \(o(\sqrt{k})\) or less. It also gives joint
+  rates for any finite selection of absolute moments of orders
+  from zero through one. Here a single final precision range
+  is optimal.
 * [Inverse branching](BRANCHING.md) gives at least a constant
   times \((743/500)^s\) odd starts in \((N-2^s,N)\) that meet
   \(N-2^s\) at date \(2s\) with s odd moves, for every sufficiently

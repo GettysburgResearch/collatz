@@ -8,7 +8,7 @@ through j steps, and put
    \kappa=1-H_2(\alpha)=0.050044\ldots ,
 \]
 where \(H_2\) is binary entropy in bits. Other unmarked logarithms
-are natural. We take \(\eta=0.06440>\kappa\) for the following
+are natural. We take \(\eta=0.06500>\kappa\) for the following
 uniform estimates. All scales are at least one.
 
 * For \(M(x)=\min_{j\ge0}T^jx\),
