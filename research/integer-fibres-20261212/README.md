@@ -73,3 +73,14 @@ excludes such a sequence. This is a restriction on two observables
 together. The [Lean certificate](cycles/FourfoldRates.lean) covers
 finite rate calculations and concatenation. The arithmetic injection,
 recursive counting and limiting arguments are written.
+
+## Reading the same remainder backwards
+
+[Reverse decoding](bands/REVERSE.md) now gives a positive fraction
+of visits in a fixed-width band at all
+$0\le A\le (B/4)\log_2N$ when $B<4$, and through a smaller
+positive multiple of $\log_2 N$ for $B\le6.8073$. The further
+extension to $B\le7.3414$ assumes an inverse theorem in PR 231.
+[ReverseRemainder.lean](bands/ReverseRemainder.lean) verifies
+the remainders' interval bounds and the relation between the two
+coding costs.
