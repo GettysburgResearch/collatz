@@ -50,3 +50,14 @@ smaller positive fraction of $\log_2 N$. The exact
 [prediction](bands/DelayedParity.lean) is checked in Lean.
 [CurvatureAverages.lean](cycles/CurvatureAverages.lean) checks
 the finite array bound used in the cycle calculation above.
+
+## Distance to periodic words
+
+[Changing the periodic reference](phases/EDITS.md) proposes an
+elementary lower bound of order $(\log N)^2$ on the edit distance
+of a simple length-$N$ parity tape from any periodic target of
+period at most $N^\theta$, with $\theta<1$ fixed and initial bit
+length at most $N^\theta$. The argument also treats different
+periodic pieces under a cumulative odd-count hypothesis.
+[Variable.lean](phases/Variable.lean) checks the finite moving
+exponents and obstruction using a pinned lemma from PR 233.
