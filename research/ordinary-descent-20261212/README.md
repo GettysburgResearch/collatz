@@ -58,3 +58,5 @@ python -B riemann/check_record_cones.py
 [The ternary spectrum](kepler/SPECTRUM.md) studies eigenvectors in Haar spaces. [The collision limit](kepler/COLLISION.md) proposes an answer to the increment question in Weaver’s paper 146 using two residual addresses on each cylinder.
 
 [Exponential cost of late merging](path/LATE.md) uses one biased parity driver in the positive-drift regime, with a second arm on the same affine chart. The exact terminal equality and the exclusion of early agreement are essential.
+
+[Stationary parity with a biased driver](path/BIASED.md) replaces the uniform driving bits by a Bernoulli law. Under the stated entropy inequality, including bias 3/4, it proposes a classification for any finite number of arms. The two-coordinate statement allows every nondegenerate bias.
