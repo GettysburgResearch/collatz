@@ -1,5 +1,10 @@
 # Almost disjoint prime factors on an ordinary orbit
 
+**Update.** [Interpolation](INTERPOLATION.md) removes the external
+hypothesis from (7) and from the multiplicative independence
+assertion. The stronger prime budget (4) and the private-prime
+assertion still use that hypothesis.
+
 **Proposed written results.** The algebraic independence assertion below
 and the large-threshold argument in §5 use the classical p-adic Subspace
 Theorem. The general prime factor bound uses the rational-point case of

@@ -171,3 +171,10 @@ classical Subspace Theorem. With the Vojta input the threshold
 on bounded-spread segments is any positive power of the minimum.
 After bounded deletion, every selection of a fixed number of
 states then has private primes of exponent one for each member.
+
+[Unconditional interpolation](marks/INTERPOLATION.md) removes
+the Vojta hypothesis from the large-gcd count and gives a lower
+bound for the logarithmic height of every multiplicative
+combination of a fixed number of surviving states. The argument
+works for arbitrarily large signed exponents. The stronger
+private-prime assertion still uses the preprint.
