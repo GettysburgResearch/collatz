@@ -302,3 +302,62 @@ compatible with a zero eventual row at every fixed integer, since
 the height at which a nonzero row can occur grows with k. Neither
 the Haar spectral radius nor (8) alone compares that moving height
 with the masses of the actual positive trit cylinders.
+
+## 5. Positive trit atoms away from the integer diagonal
+
+For **each** \(p>0\) there is a nonzero finite positive purely
+atomic measure on the trits fixed by \(R_p^*\), supported on
+irrational trits of finite stationary trace. One may take a common
+support for all p. In particular even existence at small p, with
+finite traces imposed, cannot on its own show that (3) is empty.
+
+Use the all-one spine \(v_t=(r_t,z_t)\) of
+[POSITIVE_LIFT](../riemann/POSITIVE_LIFT.md), §§1–4, with its
+generic trit chosen so \(G(2z_t)\ll(1+t)^2\) there. Call a point
+of that graph a record when all nonempty forward shortcut multipliers
+exceed one. This includes the whole spine, and every record has
+chosen next bit 1. Every point eventually reaches the spine. At
+the successive 1 sites the proof of §1 therefore applies verbatim
+with corrected height \(h(v)=r(v)/U(v)\), using U in the notation
+of the lift. This height is exactly multiplicative along the
+chosen edges and has the form \(h(v_t)=c(3/2)^t\) on the spine.
+The trit projection is injective and the graph is closed under
+every legal inverse. Thus on the trits it suffices to sum
+\(h(v)^{-p}\delta_{z(v)}\) over the records, provided the total
+is finite.
+
+Among preimages of \(v_0\), only finitely many records are
+possible by (2) of the lift, since their multipliers to \(v_0\)
+are at least one. Apart from the spine, all others first arrive
+at \(v_t\), \(t\ge1\), through its even sibling with trit
+\(2z_t\). Their multipliers to that sibling must exceed two.
+There are \(O((1+t)^2)\) such points by the same count, and
+those multipliers are \(O((1+t)^2)\) by (1) of the lift. Their
+total cost, including the spine point, is
+\(O_p((1+t)^{2+2p}(2/3)^{tp})\). This proves the result.
+
+## 6. Lean scope
+
+[Ladder.lean](Ladder.lean), after [Marked](Marked.lean) and
+[Uniform](Uniform.lean), proves the shortcut versions of the
+ordinary record facts. The file deduces a uniform reciprocal sum
+on positive injective trajectories from the translated counting
+estimate, bounds the affine distortion by a constant and proves
+that the homogeneous multiplier tends to infinity on such paths.
+It also proves finiteness of every ordinary bridge row, its gain
+bound and strict increase, the unique next record on a record
+path, the equivalence between injectivity and unboundedly many
+record dates, and the equivalence between absence of escape and
+pointwise bounded lengths of chains of bridges.
+
+In that file a bridge is a nonempty forward shortcut block of
+total gain greater than one and smaller than each of its proper
+nonempty forward partial gains. For odd source and target this
+is just the condition \(w\in\mathcal P\) in reverse word order.
+Indeed within an odd gap the positive-date gains decrease down to
+the next odd date. Records necessarily start at an odd site.
+The finite-row result even allows an arbitrary positive shortcut
+endpoint. This correspondence, the measure classification,
+summability by binary entropy, operator estimates and the trit
+example are written arguments only. No assertion of the
+pointwise chain bound or of cycle exclusion is made.

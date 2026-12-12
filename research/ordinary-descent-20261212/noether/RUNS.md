@@ -320,3 +320,28 @@ at most \(r=\lfloor D/(4\log D)\rfloor\) changes is at most
 \((\lfloor D^2\rfloor+2)^r=o(q)\), by listing change positions
 with a spare marker for padding. Consequently the total changes
 are \(\gg qD/\log D\). Combining the two lower bounds gives (3).
+
+### Verification and an explicit constant
+
+[RunTransfer.lean](RunTransfer.lean) proves `Runs.orbit_transfer`
+from the unfolded orbit equation and the actual flat bit block.
+The theorem gives exact agreement of the indicated changed-bit tests
+in each row. [RunSum.lean](RunSum.lean) proves the summation estimate
+`Runs.Counts.area_bound` and its consequence `Runs.Counts.low_bound`
+from the numerical count identities and the band inequality (11).
+The finite array arguments producing those identities and the
+packing and cycle conclusions are written mathematics.
+[check_runs.py](check_runs.py) checks the window inequalities,
+disjoint bands, and orbit transfer on concrete arrays.
+
+In detail \(T_1\le16F+K\) directly by (11) and \(N_1\le F\).
+Also \(T_{J+1}\le(1+1/J)T_J\) since \(2JN_{J+1}\le S_J\).
+For \(J\ge30\), subtract \(3KJ\) from \(T_J\) in (12).
+The new quantity grows by at most the same factor, without the
+additive error. This factor is at most
+\(\sqrt{(J-28)/(J-29)}\) by squaring. Induction from 30 gives
+\(S_K\le480F\sqrt K+3K^2\) for all \(K\ge1\).
+In particular \(m\sqrt K\le7680F\) for \(8\le K\le m/64\).
+Restricting to \(\lfloor\min(m,K)/64\rfloor\) and using the
+bottom change for \(\min(m,K)<512\), one can take \(10^{-5}\)
+as the absolute constant in (4).
