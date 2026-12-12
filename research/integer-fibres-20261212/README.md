@@ -127,3 +127,15 @@ The [Lean check](translates/LateHamming.lean) covers the
 deterministic gap and two-branch restrictions. The probability
 proof is written, and the further density consequence has
 external inputs. A delayed finite path can give a false positive.
+
+## Sums of leading parts on a very high segment
+
+[Counting near an exponential relation](waves/FEW_SUMS.md)
+uses Habegger's approximation theorem for definable families.
+On a length-n segment above a sufficiently large power of n,
+each target has at most $O(n^\epsilon)$ representations by a
+fixed number of positive weighted leading parts, even after
+rounding to a sufficiently fine grid of polynomial size.
+This gives high moments for a range of frequencies.
+[FewSums.lean](waves/FewSums.lean) checks separation on a piece,
+the rounded count and a symmetric kernel inequality.
