@@ -28,3 +28,14 @@ and the requirement to find such a pair remain explicit.
 small integer whose residues over time separate ranks up to
 logarithmic ambiguity on a proposed cycle confined to a factor
 of four. This uses the strict order argument in PR 229.
+
+[Adaptive probes](adaptive/CAUSAL.md) proposes zero entropy of the
+binary words read out from invariant colorings by arbitrary fixed
+schedules of finite-state gates with affine floor probes. This
+argument uses forward normality from PR 230, a counted fusion input
+and Host's theorem. Two Lean files check the finite identities.
+
+[Stationary peaks](law/PEAKS.md) proposes a single random process
+that detects both cycles and unbounded counterexamples through
+individual atoms of its stationary law. Ruling out those atoms is
+open. The proof of the equivalence here is written.
