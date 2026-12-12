@@ -66,3 +66,7 @@ python -B riemann/check_record_cones.py
 [Local minima on unrestricted cycles](climbs/SCALES.md) proposes a lower bound of order log S times log log S for the number of local minima in a positive cycle of least shortcut period S. The same method treats all climbs, with variable short periods allowed in place of constant runs.
 
 [Harmonic profiles at ordinary integers](riemann/HARMONIC_PROFILE.md) identifies which trit cylinders would carry extra mass from escaping paths. The explicit finite tests remain compatible with positive extra mass.
+
+[Strict multiplier records](kepler/LADDER.md) gives an exact ordinary atomic criterion for escape and a spectral radius formula on ternary Haar spaces. The two types of support require separate arguments.
+
+[Sampling a surviving multiplier word](path/BALLOT.md) and [its ordinary neighbors](path/CLUSTERS.md) give a proposed local law at the critical bias. Except on a quantified small fraction, all nearby survivors have coalesced at the same count by an early date. The limit also classifies all surviving rational affine relatives almost surely. Section 3 treats critical late merging.
