@@ -209,3 +209,15 @@ each fixed y along some unbounded sequence. The adjacent tests
 give no such interpolation. In fact at y equal to 1 the response
 on the negative side of (7) already precludes uniform continuity
 in the denominator on a fixed scale as d grows.
+
+## Lean scope
+
+[Weights12Mesh.lean](Weights12Mesh.lean) proves the central test
+for the actual rounded grid. The theorem `odd_mesh_test` says
+that every positive integer reaches 1 if and only if for every
+positive odd y there are arbitrarily large d with at most half
+of the N samples flagged. The proof uses the exact first two
+moments on the grid. Its explicit bounds in the two cases are
+\(2/d\) and \(1-2/d\) for all sufficiently large d depending on y.
+The exponential estimates, the comparison away from the central
+denominator and the real parameter limit are written arguments.
