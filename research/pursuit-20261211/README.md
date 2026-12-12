@@ -47,6 +47,8 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 ## How long can a path stay within a factor of four of its minimum?
 
+[Weighting repeated letters](descent/TILT.md) raises the required product exponent to \(2.172\) after changing the sampling lengths. The proof uses a lower tail estimate for the number of matching letters under a reweighted distribution on two launches, and takes a maximum on overlapping intervals. [Lean](descent/Direct63Tilt.lean) checks monotonicity and the numerical comparisons. An upper bound for the rotation counts remains open.
+
 [Two counts on normalized powers of three](arithmetic/SPREAD.md) gives an arithmetic condition for \(P\) consecutive odd states above \(P^3\) with almost all at most \((4+o(1))P^3\). The product of a count of near equalities between pair sums and a frequency multiplicity would have to exceed \(P^{2.04}\). These counts involve only \(3^j/2^{\lfloor j\log_2 3\rfloor}\). The estimate applies even if a cycle is traversed several times. [Lean](arithmetic/Spread.lean) checks the general finite energy inequality, one-letter counts and numerical margin. The analytic estimate is written and the needed upper bound on the product is open.
 
 [Crowded frequencies](descent/CROWDING.md) In the absence of many near equalities of pair sums, the average number of neighboring frequencies grows more slowly than any positive power. A path satisfying the fourfold condition would have to place almost all its sampled fourth-power Fourier mass on a sparse subset. [Lean](descent/Direct63Cluster.lean) checks the exact rational product identity. Bounding the mass on those frequencies is open.

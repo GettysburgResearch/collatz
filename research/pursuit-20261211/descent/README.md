@@ -214,3 +214,12 @@ The proof uses a two-coordinate p-adic Subspace Theorem estimate and
 [three kernel-checked calculations](Direct63Mask.lean) with no axioms.
 The bound controls a comparison distribution even if the actual
 launches use only a small fraction of its words.
+
+[The weighted pair test](TILT.md) changes both sampling lengths.
+For the same physical windows it requires
+\(E(P)M_*(P)\ge P^{2.172}\), where \(M_*\) now uses
+\(P^{0.718}\) shifts and multipliers through \(P^{1.564}\).
+The test keeps pairs agreeing at many letters and takes the maximum
+weight on overlapping residue neighborhoods. The
+[finite comparison and margins](Direct63Tilt.lean) are kernel checked.
+An upper bound on the corresponding rotation counts remains open.
