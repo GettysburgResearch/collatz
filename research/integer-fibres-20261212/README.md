@@ -39,3 +39,14 @@ distinct inputs along a trajectory bounded by $N^B$ for any fixed
 $B$. [Residual.lean](intersection/Residual.lean) checks the exact
 finite counting step. A positive frequency for every word in a band
 does not specify the parity bias.
+
+## Prediction inside a moving band
+
+[Delayed parity](bands/DELAY.md) uses a bit determined by rounding
+at an earlier date. It increases the range for a positive fraction
+of visits to a **fixed-width** moving band to $B\le 3.3954$
+for $0\le A\le (B/5)\log_2 N$, or $B\le 3.9028$ for a
+smaller positive fraction of $\log_2 N$. The exact
+[prediction](bands/DelayedParity.lean) is checked in Lean.
+[CurvatureAverages.lean](cycles/CurvatureAverages.lean) checks
+the finite array bound used in the cycle calculation above.
