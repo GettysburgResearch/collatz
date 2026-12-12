@@ -21,6 +21,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 [One terminal bit](arithmetic/ONEBIT.md) Weight \(1\le x\le2^{n+1}\) in proportion to \(1/x\). If every positive integer reaches 1, the proposed probability that \(T^n x\) is odd tends to one half. If a single positive counterexample exists, **the limit inferior is strictly greater than one half**. The same sum can be written entirely in terms of subset residues. [Lean](arithmetic/OneBit.lean) checks the bit flip and the physical growth inequality. The equivalence relies on written cancellation and density arguments. We have no proof of asymptotic balance.
 
+## How much of a random parity word can an exact observation recover?
+
+[Stationary real and ternary coordinates](pointwise/Pointwise63Join.md) gives a proposed separation of all the components in the binomial identity for the projected stationary law. An exact observation after multiplying by \(2^n\) recovers the number of ones and the entire tail, leaving a uniform ordering of the n bits at that count. A further m bits on a dyadic cover have an explicit conditional distribution. [Lean](pointwise/Pointwise63Join.lean) checks finite word separation and synchronization. The entropy and measure arguments are written. The conclusion for random inputs does not identify the label of an ordinary integer.
+
 ## Can one detect escape using only finite recursions?
 
 [Fixed residue test](pointwise/Pointwise63Trace.md) The proposed criterion for eventual cycling of every positive orbit uses a rational recursion and its sums in each fixed residue class modulo \(2^k\). If any orbit escapes, one fixed modulus must register repeated changes bounded away from zero. [Moving point masses](pointwise/Pointwise63Atoms.md) gives the underlying approximation of the entire signed vector, and a uniform description of its large peaks. [Lean checks the reverse tree](pointwise/Pointwise63Atoms.lean) and [finite parity implications](pointwise/Pointwise63Trace.lean). The limiting estimates are written. Convergence of the test and exclusion of additional cycles remain open.

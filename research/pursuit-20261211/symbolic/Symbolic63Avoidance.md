@@ -229,7 +229,7 @@ specifies how the altered parameters enter that proof.
    good count of each completed episode, now indexing by episode.
    From (24) and Lemma 6, for absolute \(c_1>0,C_1\ge1\),
    \[
-   \Pr_{E_L}\!\left(\exists j:\ 
+   \Pr_{E_L}\!\left(\exists j:\
      c_1\sum_{i\le j}\log(s_i+1)-j\log C_1-\sum_{i\le j}G_i\ge z
       \right)\ll e^{-z}\quad (z\ge0),                              \tag{9}
    \]
