@@ -89,3 +89,12 @@ uses residue classes of allowed pair differences. It strengthens the
 entropy lower bound of PR 234 to log₂(3)/42 under the same
 irrationality exponent input. The entropy proof is written, with
 finite checks of the offsets and local residue obstruction.
+
+[All long intervals](marks/POWERS.md) includes nested intervals
+when the radical is at most the numerator to a power strictly below
+two thirds. In particular at most O(N/M) intervals of length at least
+M in a bounded word of length N have a perfect power as their affine
+numerator. [The rational-point argument](marks/RATIONAL.md) reduces
+the deep input for both moving-end results to Theorem A of the
+Vojta preprint over the rationals. Lean verifies the last
+divisibility and order implications.
