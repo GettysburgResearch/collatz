@@ -191,3 +191,111 @@ of three z use \(4z+1\) instead, an odd unit with
 most five in weight. This proves the assertion by separating units
 and multiples of three. Use simultaneous disjointness in (5) on
 this fixed finite set to obtain the lower bound of (2).
+
+## 5. Square sampling and the formalized implication
+
+For each fixed positive integer A, \(n_m=A m^2\) and
+\(1/2<\beta<\rho\), the criterion can be thinned to **square dates**.
+For any \(k_m=\beta n_m+O(1)\),
+\[
+ \begin{split}
+  \text{all positive starts visit 1}
+   &\Longleftrightarrow\liminf_m M_{n_m}(k_m)=0\\
+   &\Longleftrightarrow
+       M^{-1}\sum_{m=1}^M M_{n_m}(k_m)\longrightarrow0.              \tag{6}
+ \end{split}
+\]
+The direction from thinness is immediate from the simultaneous
+lower bound in §4. The proof of the converse below uses the
+margin \(\beta<\rho\) and does not assert a square-date conclusion
+at \(\beta_*\).
+
+Let \(t(x)\) be the first visit to 1, allowing infinity. Split
+\(S_j\) at \(t(x)=j\), grouping the sources with \(t(x)>j\) by grade
+\(q_j(x)\) as before, and the others by \((t(x),q_{t(x)}(x))\).
+Each of these two signed arrays has tail above X of sum norm
+\(O_B((1+\log X)^{-B})\) for every B, uniformly in j. This holds
+for the second array even without an upper time cutoff on finite t.
+
+Indeed, in an octave of index l, take \(d=\lfloor l/4\rfloor\).
+At sufficiently large l there can be no visit through d by the
+height lower bound. The entire remaining clock and grade upon
+arrival are functions of \((T^d x,q_d(x))\), as are the required
+pre-arrival observations if \(j\ge d\). Apply
+[PR225, local progression law (1)](https://github.com/GettysburgResearch/collatz/blob/bdcaaa01525a00fa1b07e5758eb42dbe7867e597/research/astra-open-range-20261130/explorer_a/LOCAL_TERNARY_PROGRESSION_LAWS.md)
+at modulus three on subintervals of length at least \(2^{l/2}\).
+Use trivial bounds on shorter intervals, partial summation with
+\(b_x=(3\mathbf1_{x\equiv2\ (3)}-1)/(2x)+O(x^{-2})\), and sum the
+resulting arbitrary inverse powers over octaves. For \(j<d\) the
+pre-arrival label is just the grade and one can use the complete
+period \(3\cdot 2^j\) directly.
+
+In the renewal formula, consider first a finite arrival label
+\((t,g)\). At all \(j\ge t\) the grade equals
+\(g+\lceil(j-t)/2\rceil\). Writing \(v=\beta-1/2\) and
+\(D'=g-t/2\), the binomial point bound and summation over
+\(t\le j<n_m\) give a contribution per unit signed mass at most
+\[
+     C m\exp\big(-c(vA m^2-D')^2/m^2\big).
+\]
+In fact the displacement from the binomial center is
+\(vA m^2-D'+O(1)\), and the sum of the inverse square roots of
+one plus the residual times is \(O(m)\). The exponential is bounded
+by \(C\exp(-c'(m-m_0)^2)\) with
+\(m_0=\sqrt{\max(D',0)/(vA)}\). Thus the sum over \(m\le M\) is
+\(O(M)\) uniformly in the label and \(O_{t,g}(1)\) for each fixed
+label. Its average tends to zero by absolute summability over labels.
+
+For the pre-arrival part fix \(v/(\rho-1/2)<\sigma<1\).
+Terms with \(j\ge\sigma n_m\) contribute less than every inverse
+power of m. For \(x\le\exp(\delta n_m)\), with sufficiently small
+\(\delta>0\), we have
+\[
+ q_j(x)-j/2\ge(\rho-1/2)j-\log x/\log(10/3)
+                        \ge (v+c')n_m
+\]
+for a fixed positive \(c'\). Binomial suppression is exponential
+and the absolute sum of \(|b_x|\) in this cutoff is \(O(n_m)\).
+For larger x use the uniform signed-array tail above.
+
+For the remaining terms and each j, uniformly over grades r,
+\[
+ \sum_{m\le M:\,j<\sigma n_m}\pi_{n_m-1-j}(k_m-1-r)
+                          \ll (1+j)^{-1/2}.                         \tag{7}
+\]
+Here the same Gaussian estimate with \(D'=r-j/2\) applies.
+The prefactor for each m is now \(O(1/m)\), since the remaining
+time plus one is comparable to \(m^2\), and
+\(m\gg\sqrt{1+j}\). Summing the Gaussian proves (7).
+Thus the cost of deleting \(x>X\) in the pre-arrival part of the
+average over squares is
+\[
+  O_B\left(\frac{(1+\log X)^{-B}}{M}
+                    \sum_{j\le AM^2}(1+j)^{-1/2}\right)
+               =O_B((1+\log X)^{-B}).
+\]
+Under convergence each retained x contributes at only finitely
+many pre-arrival dates j, giving zero normalized limit by (7).
+The elementary terms of RENEWAL vanish exponentially along these
+grades. This proves (6).
+
+### Lean scope
+
+[Ray.lean](Ray.lean) checks the implication from a zero liminf to
+convergence on **exactly** the subsequence
+\(n_m=112m^2,\ k_m=63m^2\), of slope \(9/16\). It uses only the
+stated hypothesis `OrdinaryRay.Arrival`, a central first-arrival
+floor for each supplied positive ternary unit y. This is furnished
+in the written argument by [FLOOR (1)–(2)](../arrival/FLOOR.md).
+Indeed \(7m^2\le s\le112m^2\), \(|2r-s|\le m+1\) give
+\(r\asymp m^2\) and \(|2r-s|\ll\sqrt r\). With \(Y=2^s/3^r\)
+there are \(\gg Y/\sqrt r\) first arrivals in the interval there,
+each of reciprocal weight at least \(1/(Y y)\) and within the
+finite cutoff \(2^s y\).
+
+The Lean result uses \(2^7>(10/3)^4\) to force a crossing before
+\(105m^2\) on any avoiding start, leaving at least \(7m^2\) dates
+for inverse arrivals. It also checks selection of a ternary unit,
+the exact parity arithmetic, disjointness and reciprocal summation.
+The analytic arrival input, the reverse implication and the
+asymptotic statements of this note are written mathematics.

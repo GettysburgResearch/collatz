@@ -222,3 +222,88 @@ This gives convergence of the v moment, proving sufficiency.
 No polynomial time bound or vanishing of the scalar deficit is
 assumed in (1)–(2). This argument does not establish (7) or
 universal convergence.
+
+## 5. A further restriction to the least members of local meeting classes
+
+In fact one may use the much smaller set
+\[
+     D_g^*=\{x\in P:\ \text{there are no } z<x,\quad z>0,\quad
+                       i,j\le g(x)\text{ with }T^i x=T^j z\}.
+\]
+The quantifier is over nonnegative dates, which may be different.
+In particular **all conclusions (1)–(2) and (7) hold with**
+\(D_g^*\) **in place of** \(D_g\).
+For example every sufficiently large selected x is odd and cannot
+be 2 modulo 3. The further tests include all other ways of joining
+x at an early state. At equal dates and equal odd counts, a smaller
+z might be extremely close to x. In this case bounding the number
+of consecutive moves is essential.
+
+Whenever a replacement of x is available, use the smallest such z
+and keep a pair of witnessing paths. This stays in P. Every state
+on both paths is at least z. On the path from x this follows by
+taking the state itself as the other source. On the path from z
+use its remaining distance to the meeting. At each step both
+paths of the replacement are thus entirely above or at the new
+minimum.
+
+Consider only successive replacements with both endpoints in
+\([U,2U)\) for large dyadic U, and put \(G=\max_{w\le2U}g(w)\).
+Write \(p,q\) for the respective odd counts of the two paths.
+Then
+\[
+ \left|\log(x/z)-(i-j)\log2+(p-q)\log3\right|
+                           \le 2G/(3U).                            \tag{8}
+\]
+Whenever \((i,p)\ne(j,q)\), the logarithmic forms bound makes the
+positive logarithmic decrease at least \(c(1+G)^{-B}\), since
+\(G=U^{o(1)}\). There are at most \(O((1+G)^B)\) such moves
+inside this octave.
+
+Consider one consecutive run with the two clocks equal on
+each move. Let l be the greatest common meeting date used
+by any of its moves, so \(l\le G\). At l all members in the run
+have the same state and odd count by continuing the shorter
+meetings synchronously. In fact all their states through l are
+at least U. To see this at date \(t\le l\), connect neighbors
+along the run if their meeting date is less than t. Inside each
+connected interval all states at t agree. There is an edge with
+date at least t, so each such interval has a member incident to
+one of these edges. That member has a witness through t staying
+at least U, as required. Apply the logarithmic correction bound
+at date l to the largest and smallest members of the run.
+Their log ratio is \(O(G/U)\), so the run has length \(O(1+G)\)
+by strict decrease in integers.
+
+There is at most one exit from each octave. Thus at most
+\(O((1+G)^{B+1})\) moves start there, counting also the possible
+exit, each costing at most \(2G\) steps. Small octaves cost a
+constant. Starting at any \(x\le X\), the total cost is bounded by
+\[
+          J=O_g((1+\log X)(1+\max_{w\le 2X}g(w))^{B+2})
+                     =X^{o(1)}.
+\]
+Let y be the final member in \(D_g^*\).
+All these paths compress to one meeting
+\(T^i x=T^j y\), \(i,j\le J\), with all states on both paths
+at least y. Indeed two successive meetings can be combined at
+the later of the two dates on their shared path. Continue the
+earlier meeting along the intervening portion of that path, so
+no additional states are needed. Apply this inductively.
+
+On \(x\in[U,2U)\), for fixed y and given \(i-j,p-q\), (8) now
+holds with right side \(2J/(3y)\). If \(y\ge J\) the possible
+sources are contained in an interval of length \(O(JU/y)\).
+Summing over the two integer differences and using \(y<2U\)
+gives \(O((1+J)^3 U/y)\) possible sources per y. When \(y<J\)
+this is already trivial. Their total \(x^{-u}\) weight is
+\(O_u((1+J)^3 y^{-u})\) for \(u\ge1\).
+
+In the tail proof of §2, take \(X=N^C\), so \(J=N^{o(1)}\).
+If \(s(x)>N\), the initial path has not yet visited the pair,
+and \(s(y)>N-J\) by the meeting. The last weight bound and
+summation over the octaves again cost only \(N^{o(1)}\).
+This proves equality of the tail exponents between \(D_g\)
+and \(D_g^*\) including \(u=1\). Use inclusion for (5) and
+the same moment argument in §4 for (7). The restriction does
+not rule out an absolute component minimum different from 1.
