@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## What would the full terminal distribution look like on an escape?
+
+[Pair of signed clocks](pointwise/Pointwise63Profile.md) gives a proposed formula for any fixed number of terminal bits in one escaping component near the expected arrival time. The formula averages the bits of one trajectory against a distribution of real corrections. The support contains at least two distinct phases, giving a second proof of the strict gain in the equal-weight test below. [Lean](pointwise/Pointwise63Profile.lean) checks the finite recursions and sign identity. Estimating the full signed sum still requires information about that ordinary trajectory.
+
 ## Do negative fluctuations identify the cycles?
 
 [The count of odd departures](arithmetic/LOWER_TAIL.md) Near \(X=(2/\sqrt3)^n\) a sufficiently large deficit \(n-2Q_n(x)\) proves that x has already repeated a state. [Lean](arithmetic/LowerTail.lean) proves the finite certificate. The proposed limiting probabilities on the negative side give a mixture of normal tails with one scale per distinct cycle odd fraction. At deviations \(a_n\sqrt n\) for \(a_n\to\infty\) as large as any fixed multiple of \(\sqrt{\ln n}\), the ratio to the corresponding fair-binomial tail tends to the density of the basin of 1. The distributional assertions use written transfer and density arguments. Proving ratio one remains open.
