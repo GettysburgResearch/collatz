@@ -310,3 +310,197 @@ giving (3) by the usual half-integer gamma identities.
 These statements concern finite-seed endpoint laws. They do
 not turn a sampled multiplicity bound into a pointwise bound
 for an ordinary integer orbit.
+
+## 6. The accelerated joint affine walk
+
+Use the same D and m, now with maps
+\(F_e(v)=(3v+1)/2^e\) and independent positive gaps of
+probabilities \(2^{-e}\). Write \(\mathcal M_k\) for the
+multiplicity of the images of D under the length-k gap words
+and \(\mathcal S_k=\{\mathcal M_k>0\}\). As in
+[Weaver 19, §8](https://rstation.ai/problems/collatz/papers/19/v2),
+the density of the endpoint is \(\mathcal M_k\). The same
+conclusions hold under the substitutions
+\[
+                M_n\mapsto\mathcal M_k,\quad
+                S_n\mapsto\mathcal S_k,\quad n\mapsto 2k.
+\]
+In particular
+\(m(\mathcal S_k)\sim\sqrt{2/(\pi k)}\). Here the probability
+in the small-class estimate is averaged over the random real
+seed. We supply the changes needed because the set of eligible
+arms is now itself random and depends on the common source.
+
+Take U odd Haar, independent of the seed \((x,z)\) as before.
+Run the genuine shortcut from U, writing D' for the physical
+time of the kth subsequent odd state, i.e. the total of the
+first k gaps. The gaps have the required independent geometric
+law. Use the signed **physical** shifts of Weaver's baker map
+in §8.3 of that paper, including times between returns. Write
+the shift s as
+\[
+      \tau_s(v)=2^{-s}(v+h_s),\qquad
+      \begin{cases}
+      h_s\in[0,2^s)\cap\mathbb Z,\quad
+             h_s\equiv-U\bmod2^s,&s\ge0,\\
+      h_s=-2^s\lfloor 2^{-s}x\rfloor,&s<0 .
+      \end{cases}
+\]
+Then \(U_s=\tau_s(U)\) is dyadically integral, and the
+transformed seed lies in D. An arm s is eligible when \(U_s\)
+is odd. Apart from zero, these events are independent fair
+bits. For \(s>0\), \(U_s\) is one plus the dyadic tail above
+the first s digits of U, while for negative s the test is
+the \((-s)\)th real binary digit of x.
+
+Start arm s at **absolute date s** with grade zero, and at
+absolute dates \(t\ge s\) put
+\[
+       V_s(t)=T^{t-s}U_s,\qquad
+       J_s(t)=\#\{\text{odd departures in these }t-s\text{ steps}\}.
+\]
+Fusion requires equality of state and grade at a common date.
+The exact analogue of (4) now counts eligible arms fused with
+the central arm by D', at which the central state is odd and
+its grade is k. To verify it, any such fusion gives exactly
+k gaps from \(U_s\), with physical total \(D'-s\), and
+equality of affine slopes gives the covering word. Conversely
+a covering word of total \(D''\) has seed preimage given by
+the affine comparison at \(s=D'-D''\). When \(s\ge0\) its
+shift \(h_s\) is integral by the ternary inclusion and lies
+in \([0,2^s)\) by the real inclusion. The binary inverse
+from the common final odd state forces \(U+h_s\) divisible
+by \(2^s\). When \(s<0\) the ternary and real inclusions
+uniquely specify the inverse shift in the formula above.
+In both cases the binary inverse is odd and uniquely has
+the specified k gaps. This also proves uniqueness for each
+s, as in Weaver 19 (A11)–(A12).
+
+### Diffusive limit and moments
+
+For finitely many distinct nonzero shifts
+\(s_i/\sqrt{2k}\to u_i\), condition on their eligibility.
+This event has probability \(2^{-l}\), where l is the number
+of shifts. Include also the central arm at zero. Start comparing
+all of them at \(t=\lceil k^{3/4}\rceil\), revealing the
+entire seed and U through its low t bits. For an unconditioned
+Haar U and random seed, each \(U_s\) is Haar, since for
+\(s<0\) its low \(-s\) bits come uniformly from x and its
+higher bits from U. Starting with odd U and imposing the l
+eligibilities therefore costs at most a factor \(2^{l+1}\)
+in any single-arm upper probability bound. Thus
+\[
+       J_s(t)=(t-s)/2+o_{\Pr}(\sqrt k)
+\]
+jointly, and all real affine offsets from the \(t-s\) steps
+have logarithm \(o_{\Pr}(k)\) after adding two to the offset.
+The latter uses the fractional moment bound of §3.
+
+With \(U=r+2^t v\), the fresh Haar coefficients are
+\(3^{J_s(t)}\), the remaining terms being
+\(2^{-t}3^{J_s(t)}(r+h_s)+D_s\), with \(D_s\) the real
+affine offset on that arm. Subtract the common minimum grade
+P by changing to \(3^P v+\lfloor3^P r/2^t\rfloor\) as in §3.
+The resulting offsets are integers, since \(r+h_s\) is
+divisible by \(2^s\) in the rationals with integral quotient
+when \(s<0\), and the divisibility for \(s\ge0\) holds as
+\(t\ge s\). More explicitly for negative s,
+\(2^{-s}(r+h_s)=2^{-s}r-\lfloor2^{-s}x\rfloor\) is integral.
+Their absolute values are bounded by
+\[
+              3^{J_s(t)-P}+2^{-t}3^{J_s(t)}|h_s|+D_s.
+\]
+Thus on a set of probability tending to one their logarithms
+after adding two are \(o(k)\).
+
+Apply the coalescing limit on the fresh tail, as in §2.
+The initial grades divided by \(\sqrt{2k}\), up to common
+translation, tend to \(-u_i/2\). The terminal time satisfies
+\(D'/(2k)\to1\) in conditional probability. This random time
+can be used by squeezing between two fixed scaled horizons
+tending to one, by persistence of fusion. The limiting joint
+inclusion probability, **including** the eligibility tests, is
+\[
+        2^{-l}\operatorname{erfc}
+          \left(\frac{\max(0,u_i)-\min(0,u_i)}2\right).
+\]
+Repeated indices and zero have measure zero in the moment
+integrals. Domination follows by the same count argument
+as (6). For a single represented shift s, the two k-gap
+totals differ by s, forcing one of them at least
+\(|s|/2\) from \(2k\). The single-arm domination by twice
+unconditioned Haar and the Chernoff bound for geometric sums
+give \(C\exp(-c\min(s^2/k,|s|))\). In the resulting integrals
+make the substitution \(u_i=2v_i\). The Jacobian cancels
+\(2^{-l}\), giving precisely the moments of (1) at normalization
+\(\sqrt{2k}\).
+
+### Small classes
+
+We detail the lower tail since it is not valid just to
+condition on eligibility of an increasing number of arms and
+then assume the original Haar estimates with unchanged constants.
+Use a threshold \(s_0\ge1\) and times
+\(t_j=(s_0 K^j)^2\) with integer \(s_0\). Use the annuli
+of §3 for the **signed physical shifts**, testing dates through
+\(t_{j+1}\le k\le D'\). Start at the first j with
+\(\sqrt{t_j}\ge4B\), omitting a bounded number of scales.
+Call an annulus deficient if fewer than one quarter of its
+indices are eligible. Each deficiency has probability
+\(O(e^{-cB\sqrt{t_j}})\) by the fair-bit description. Both
+deficiencies are known by \(t_j\) in the filtration revealing
+the seed at the outset and the low dyadic bits of U successively.
+
+Choose one index in each annulus independently as before.
+For the test at j accept if either annulus is deficient, or if
+both sampled arms avoid central fusion through \(t_{j+1}\),
+testing the unthinned arms whether eligible or not. If the
+final class has size less than \(s_0\), on any nondeficient
+annulus a fraction at least \(1/4-2/(BK^j)\ge1/8\) of indices
+are eligible and avoid fusion through D', taking \(B\ge16\).
+Thus given the whole sample, the chance all tests accept is
+at least \(64^{-J}\) when J scales were tested.
+
+Fix the chosen indices. For an arm s use deviations
+\[
+       Z_j(s)=|J_s(t_j)-(t_j-s)/2|/\sqrt{t_j}
+                    \quad\text{if }t_j\ge s,
+\]
+and zero for an arm yet to start. Define \(V_j\) as in §4.
+It satisfies (9). Indeed one-arm initial moments use the
+random seed and the domination by twice unconditioned Haar.
+For a future negative s with \(|s|\gg t_j\) this gives a
+normalized rth moment bound
+\(O_r((1+|s|/t_j)^{r/2})\), which by itself would not be
+summable with the weights of §4. **Accordingly replace the
+weights** \(2^{j-\ell}\) there by \(K^{-\lambda(\ell-j)}\)
+with \(\lambda\) chosen just above \(r/2\), say \(3r/4\).
+Since \(|s|/t_j\le 2B K^{\ell-j}/\sqrt{t_j}\) and
+\(\sqrt{t_j}\ge4B\), even the \(L^b\) norms of the terms
+are summable with an absolute bound depending on r,b.
+The conditional moment inequality of (9) now has
+\(K^{-r/4}\) in place of \(K^{-r}\), accounting for the
+increase of a weight on passage to the next date. For
+already active arms each marginal has fresh fair bits at
+absolute dates after \(t_j\) by the common-tail formula.
+For an arm started in the future, its marginal after starting
+is Haar conditional on the history through \(t_j\), by the
+positive shift description. This proves the modified (9).
+
+Call the three grades good when these deviations are at most
+\(B/8\); their neighboring actual grade gaps are then between
+\((B/4)\sqrt{t_j}\) and \(2B\sqrt{t_j}\). The conditional
+affine normalization above applies verbatim at \(t_j\),
+with \(|s|\le 2B\sqrt{t_j}\), giving (8) outside the
+deficiencies and the real-offset exceptional event. The latter
+costs \(O(e^{-c\sqrt{t_j}})\) unconditionally by the marginal
+domination, as before. Bad grades imply \(V_j\ge(B/8)^r\).
+Consequently §4 gives the same bound \(C K^{-p'J}\) on the
+chance of acceptance at all tests, for any fixed \(p'<3\),
+choosing r with both \(\eta r>p'\) and \(r/4>p'\).
+All choices are uniform in the selected indices. For \(p<p'<3\)
+take K also large enough that \(64K^{-p'}\le K^{-p}\).
+The sampling loss is then absorbed. Since \(K^J\) is comparable
+to \(\sqrt k/s_0\) up to constants depending on p, this gives
+(7) with the required normalization. The conclusions of §5
+follow as before.
