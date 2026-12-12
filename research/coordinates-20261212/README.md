@@ -352,3 +352,13 @@ of height ratio strictly below four. Its first case uses the
 specified irrationality-measure input. The projection inequality,
 moment bounds and rate arithmetic have a separate
 [Lean proof](returns/Projection.lean).
+
+[Even departures](horizon/SAMPLES.md) gives an elementary
+proposed lower bound of order $(\log N)^2$ on every ordinary
+trajectory, counting even steps with multiplicity. This
+strengthens the near-origin window in TRIT_WINDOWS. The
+earlier RUNS result still treats the number of distinct
+interrupted odd transitions and varying powers.
+[The logarithmic multiplier](backward/LOG_MULTIPLIER.md)
+treats the real and ternary terms in a prime-power decomposition
+while leaving the dyadic and large-prime contributions open.

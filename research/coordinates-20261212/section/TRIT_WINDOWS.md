@@ -6,12 +6,12 @@ positive integer see if it reads consecutive entries of the
 ternary Syracuse law at a very fine precision? We give the
 uniform threshold for mean one, the limiting shapes at that
 threshold, and a smaller scale near the origin using the
-unconditional [interruption bound](RUNS.md).
+unconditional [even-step bound](../horizon/SAMPLES.md).
 
 For the joint series of [FREQUENCIES](FREQUENCIES.md) put
 $$
      \rho_n(z)=3^n\Pr(Z\equiv z\bmod3^n),\qquad
-                  R_n=(3/2)^n,\qquad L_n=\log_2 n\log_2\log_2 n
+                  R_n=(3/2)^n,\qquad L_n=(\log_2 n)^2
 $$
 (the last notation is used only for large n). Use unit steps
 in the trits, or equivalently a periodic list indexed by signed
@@ -224,32 +224,18 @@ halvings, counted with multiplicity. If any step reaches $-1$
 then $v=-1$. No trajectory beginning at a nonzero signed integer
 can reach zero, by the two shortcut branches.
 
-Here are details of the use of [RUNS](RUNS.md) for either sign.
-Write $X_j$ for the consecutive odd states beginning at x,
-$2^{1+u_j}X_{j+1}=3X_j+1$, $u_j\ge0$. If the trajectory
-avoids $-1$ through the word, all $X_j+1$ are nonzero.
-For negative inputs $|X_j|\le(3/2)^j |x|$, for positive
-inputs $X_j+1\le(3/2)^j(x+1)$. On every window of odd dates
-$[l,2l)$, $l=2^j$ with
-$$
-        \lceil(2/3)\log_2 n\rceil\le j,\qquad 2l\le i-1,
-$$
-we have $\log_2 |X_l+1|\le3l/4$ by (9). The total number p
-of halvings on this window is at most $l+K\le3l$.
-Use the identity (1) in RUNS §1 with the possibly signed
-initial term $X_l+1$. Every partial sum before or after
-deleting zero coefficients is nonzero, since it equals a
-nonzero power ratio times a shifted state. Thus fewer than M
-interruptions in this window give a signed sample of size at
-most M and log cost $\le p-l/4$, exactly as in that proof.
-
-There are at least $J=\lfloor(\log_2 n)/4\rfloor$ such windows
-for all sufficiently large n, with distinct dyadic scales.
-Take $M=\lfloor(\log_2 J)/320\rfloor$. By SPANS (2) at most
-$2^{160M}\le\sqrt J$ can have fewer than M interruptions.
-Consequently $k\ge M(J-\sqrt J)>c_4 L_n$ for all large n,
-for example with $c_4=10^{-5}$. This is a contradiction.
-Thus all the retained terms in $\mathcal I_n$ are at $-1$.
+Use [SAMPLES (2)](../horizon/SAMPLES.md) on the raw
+shortcut trajectory from x through the first i dates. For a
+negative x whose path avoids $-1$, the identical proof applies
+to $-(1+T^t(x))$ in place of $1+T^t(x)$. These integers remain
+positive, the additive errors change sign and the growth
+upper bound still holds because the errors are nonpositive.
+Thus on each disjoint window $[N/2^{20},N)$ with $N=2^{20j}$
+and $n^{2/3}\le N\le i$, there are more than
+$(\log_2 N)/64$ even departures, using (9) to check the input
+bound. There are at least $(\log_2 n)/80$ such windows
+eventually. This gives $k>10^{-5} L_n$, a contradiction for
+$c_4=10^{-5}$. Thus the retained terms are all at $-1$.
 
 Apply (5) to I, subtract the short contribution at $-1$ if
 present, and apply (7) to everything else. The total error
