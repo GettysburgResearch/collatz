@@ -175,3 +175,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ### What remains true for sparse seeds
 
 [One prescribed grade](grid/GRID_BRIDGE.md) gives a proposed limiting probability of covering a target by independently sampled seeds via the conditional clock estimate from PR 231. [SeedHitVariance.lean](grid/SeedHitVariance.lean) checks a covariance identity, the finite variance bound and seed extraction. [Sparse seed sets](grid/SPARSE_GRID.md) gives the threshold for sets with a power bound on the number of seeds and locates the contributing ordinary states on any hypothetical escape. Even a set growing more slowly than every positive power can eventually cover every unit target if the allowed seeds are large enough. Controlling only the size of the orbit as a set therefore leaves a major gap.
+
+## Counting words with their derivatives
+
+[Incoming mass from the integer orbit](grid/DYNAMICS_INFLOW.md) counts every word separately at a specified denominator, with a weight from the derivative of the entire composition. Its proposed exponential rate detects the growth exponent of a hypothetical escaping orbit. For a subpower counting function the limiting shape after normalization is the fair real and ternary series with a further integral in the real variable. [DynamicsInflow.lean](grid/DynamicsInflow.lean) checks the finite multiplicative and tilting identities.
