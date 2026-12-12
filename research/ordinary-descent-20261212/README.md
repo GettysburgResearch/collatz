@@ -26,14 +26,19 @@ This exploratory branch starts at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a
 
 [Avoiding 1 modulo 8](pump/ONE.md) proposes an unconditional obstruction for the arctic proof method under property (R1), including both orientations and rule removal. This addresses a restriction in Wren’s paper 40.
 
+[Strict record times](riemann/RECORD_CONES.md) partition any failures into disjoint incoming sets. The last-record equivalence and uniqueness compile in Lean. The uniform local and relative cancellation estimates are written arguments.
+
+[The inverse information law](kepler/INFORMATION.md) uses fast first passages to bound right exponential moments.
+
 ## Replay
 
-Use Lean 4.36.0 with compiled [Mathlib v4.36.0](https://github.com/leanprover-community/mathlib4/tree/v4.36.0). Run these commands from this directory. The first script uses a fresh output directory for each group, makes warnings fatal and inspects the printed axiom lists. Only the displayed formal theorems are covered. The next two scripts exercise finite examples.
+Use Lean 4.36.0 with compiled [Mathlib v4.36.0](https://github.com/leanprover-community/mathlib4/tree/v4.36.0). Run these commands from this directory. The first script uses a fresh output directory for each group, makes warnings fatal and inspects the printed axiom lists. Only the displayed formal theorems are covered. The remaining scripts exercise finite examples.
 
 ```sh
 python -B replay.py --mathlib /absolute/path/to/mathlib4
 python -B noether/check_isolation.py
 python -B riemann/check_terminal_shifts.py
+python -B riemann/check_record_cones.py
 ```
 
 [Translations of isolated branches](noether/ISOLATION.md#4-independence-over-the-rational-function-field) extend the conditional rank calculation to rational-function coefficients, via signed intercepts.

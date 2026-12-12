@@ -14,6 +14,14 @@ gives a limit in every finite \(L^p\). The lifting of the last odd value
 by a power of two makes this work even for arbitrary sets of very small
 landing values.
 
+The real-fiber estimate and the freezing argument in §2 adapt
+[Weaver, paper 9, Theorems 16 and 18, Appendices B–C](https://rstation.ai/problems/collatz/papers/9).
+That work gives all finite ternary moments under a bounded real-offset
+restriction and even retains central exact clocks. Here the restriction
+tests the entire incoming path and still permits arbitrarily large total
+real offsets. The applications use the stopped density in the actual
+integer landing law.
+
 ## 1. The conclusions
 
 Write \(T(x)=x/2\) for even x, \(T(x)=(3x+1)/2\) for odd x, and
@@ -99,6 +107,20 @@ letters are recovered by the forward valuations. Fix \(d_n=s\), so
   3^n\Pr(d_n>8n)\le(3(1+\sqrt2)/16)^n
 \]
 by the exponential moment at \(\sqrt2\). This proves (4).
+
+The finite integer version is [Killed.lean](Killed.lean), especially
+`safe_of_odd`, `Fiber.bound`, `Fiber.tail` and `killed_bound` in namespace
+Kepler.Marked. For any finite collection with \(d_n\le h\), put the
+corresponding \(x_n\)'s in \(J_s\) for each total s. The barrier on
+all odd suffixes implies the barrier on every shortcut suffix. The
+formal bound is
+\[
+      \sum_{s=0}^h 2^{h-s}3^n|J_s|
+                 \le (8n(n+1)+4)2^h .
+\]
+It uses the binomial bound on parity masks for the tail. The identification
+of the geometric words with the fibers and the limiting probability
+statements are written arguments.
 
 A key use of mixing is the following uniform bound, in Haar norm,
 \[
