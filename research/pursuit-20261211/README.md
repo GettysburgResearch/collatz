@@ -15,6 +15,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 [The finite gap test](measure/GATE.md) gives [Lean equivalences](measure/Gate.lean) for arrival of every integer and for a uniform logarithmic time bound. For the corresponding right-hand residue count the proposed written argument identifies **all positive moments** of the odd stopping time with weights \(x^{-2}\). Any exponential saving in the normalized count would force logarithmic stopping time, and even a vanishing factor would prove universal arrival. No such saving is assumed.
 
+## How fast could the trit density increments decay?
+
+[Separated inverse paths](independent/Independent12Separated.md) retains the exponential competition bound on all long subwords of a large family. [Eigenfunctions and increments](independent/Independent12Disk.md) uses those families to propose Hölder eigenfunctions of the trit averaging operator throughout the open disk of radius \(0.94650457\ldots\), and a matching obstruction to fast convergence in mean absolute value. Both notes depend on the exponential comparison below. They concern the random trit operator.
+
 ## How large can a competing predecessor be?
 
 [Competing inverse branches](independent/Independent12Exponential.md) starts with independent geometric gaps of positive logarithmic drift. With exponentially high probability, **every** alternative inverse word of at most the same depth, reaching the same ternary cylinder with a different final gap, has an exponentially smaller multiplier. The proposed proof uses the late-merger estimate in PR231. It applies to every ordinary lift of a successful finite word and leaves the issue of a single infinite trajectory unresolved.
