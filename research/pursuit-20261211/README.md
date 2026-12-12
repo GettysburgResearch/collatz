@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can many distant parts of a trajectory repeat?
+
+[Joint bounds on repeated factors](symbolic/Symbolic63Packing.md) In a window of \(O(\log X)\) steps at height \(X^{1+o(1)}\), mark a fixed number of points separated by at least \((1+\epsilon)\log_2 X\) steps. All copied forward lengths and the copied backward odd counts weighted by \(\log_2 3\) in two forests of matches together have proposed bound \((1+o(1))\log_2 X\). A two-point consequence also applies to growing windows and gives a superlinear lower bound for padding a copy of a specified word with even steps. [Lean](symbolic/Symbolic63Packing.lean) verifies the finite word implications. The asymptotic estimate uses the written primitive-minor argument and the p-adic Subspace Theorem.
+
 ## Can all adjacent integers meet with similar clocks?
 
 [A parity bias in the terminal clock](arithmetic/PARITY.md) sharpens both bounds below. On **every sufficiently large octave** the fraction of even starts whose right neighbors cannot meet them with both clocks within a small constant times \(\sqrt m\) is of order \(1/\sqrt m\). The proof gives a signed first-order term for the difference between even and odd starts reaching any fixed target within a chosen normalized clock range. [Lean](arithmetic/Parity.lean) verifies the reverse-gap sign, signed Pascal identity and centering bound. The rest uses external joint mixing, synchronization and Gaussian estimates.
