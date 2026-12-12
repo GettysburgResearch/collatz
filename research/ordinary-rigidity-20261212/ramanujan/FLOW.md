@@ -249,3 +249,7 @@ All states through this prefix exceed the fixed boundary for large \(V\). The ne
 ## Scope
 
 The Subspace Theorem is used at increasing but individually fixed dimensions, taking the scale limit first. This gives no uniform control as \(C\to\infty\). Nor does (1) include a spacing with an arbitrary exponentially large part outside a fixed set of primes, such as an unrestricted \(2^H+1\) with \(H\) proportional to \(\log V\). At the ordinary endpoint the argument retains a large real cell population. It does not prove descent of the individual completion of a prescribed prefix.
+
+## Machine-checked finite calculation
+
+[LowDegree.lean](LowDegree.lean) proves the finite expectation calculation in §1 over any linearly ordered field. Given orthogonal expansions, zero means of the omitted terms, influence bounds, and factorization of the indicated low-degree terms and their pairs, `independence_error` bounds the product-expectation error by the number of factors times the individual truncation tolerance. This applies directly to finite probability spaces. Lean 4.36.0 with Mathlib and warnings treated as errors reports only `propext`, `Classical.choice` and `Quot.sound`. The construction of the projections and the probabilistic, number-theoretic and limiting arguments in this note are written proofs.
