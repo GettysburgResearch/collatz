@@ -2,6 +2,10 @@
 
 **OPEN.** We study positive integers under the shortcut map $T(2n)=n$, $T(2n+1)=3n+2$. The objective is to show that every such orbit hits 1 or to verify a counterexample. A limit theorem for independent bits alone cannot determine a prescribed ordinary orbit.
 
+## Timing errors at near-floor states
+
+[The clock estimate](rotation/CLOCK.md) proposes a power bound on how often the accumulated logarithmic correction can track an affine function when the current state lies between S and $S^{1+\epsilon}$. It works on any sufficiently long high segment. The more general estimate compares all interval sums against arbitrary separate lists associated with starting points and lengths. Its key step uses 32 near-aligned observations to exploit sparse **low** residues. [Floor.lean](rotation/Floor.lean) checks the short continuation and counting argument. The simultaneous Fourier step and the asymptotic estimates are written. A bound in the other direction for actual fluctuations is missing.
+
 ## Digit fluctuations in a long high orbit
 
 [Cancellation down to almost unit precision](rotation/ROTATION.md) gives a proposed Fourier estimate on every segment of at least $S^\eta$ odd states above S, for fixed $\eta>0$. This localizes the near-return argument from [PR 230](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/altitude/CASCADE.md). [The digit theorem](rotation/DIGITS.md) gives a Brownian limit for the first $\lfloor\log_2 S\rfloor$ binary digits after the leading one of a uniformly chosen row. The hypotheses hold on a full lap of any family of distinct positive cycles with S their actual minima. The last bits controlling the next departure remain out of range.
