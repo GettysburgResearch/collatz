@@ -184,3 +184,18 @@ count of possible b on regular paths and then the summation
 proves the assertion. The square root is taken **before** the
 sum and applied to the exponential moment, so it does not cost
 the square root of the size of the frequency interval.
+
+## 5. Odd progression steps
+
+The conclusion of §4 is uniform if all the odd numerators b are
+replaced by \(b p^{-1}\) at the binary moduli, with the same
+positive odd \(p\le2^{\delta n}\) for all of them. Decrease
+\(\delta\) if needed. Indeed RUN_COST applies unchanged with any
+odd representative modulo \(2^m\). The label K now satisfies
+\(pK\equiv b\pmod {2^{d_t}}\). In §1 take X to be **p times**
+the label difference at i, still equal to p times the difference
+at j. All divisibilities persist, and the size bound and hence
+the product estimate gain at most a factor \(2^{\delta n}\).
+Take \(\delta<\min(1/20,\gamma/4)\). The archimedean ratio
+argument is unchanged. Identification and summation apply with
+p fixed, with all constants uniform in p.
