@@ -263,3 +263,11 @@ without any irrationality exponent input. The
 [local agreement and numerical checks](Direct63PrefixSpread.lean)
 are finite formal results. The local estimate is a written theorem
 using Dobrowolski's lower bound.
+
+[One exceptional date](SEAM.md) shows a boundary of the
+backward argument at ratio four. Four distinct ordinary
+trajectory segments can have a single date of three tags
+in an arbitrarily long window and matching pair sums on both
+sides, yet unequal sums inside. The
+[local table](Direct63Seam.lean) is kernel checked. These
+segments do not provide four shifts on a common cycle.

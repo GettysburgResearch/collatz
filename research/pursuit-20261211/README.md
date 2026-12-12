@@ -9,6 +9,18 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Is counting the occupied residues enough?
+
+[Consecutive weights at an identical offset](arithmetic/RUNS.md) uses two mergers of ordinary neighbors to lower the number of ones by one while keeping the entire affine offset unchanged. It gives a proposed \(O(j^{-1/2})\) bound on the fraction of occupied residues in the short interval of [Residual](symbolic/Symbolic63Residual.md). A little-oh improvement even on a subsequence would be equivalent to Collatz. One can restrict to the maximum over individual weights in \([64.1j,64.6j]\) for words of length \(128j\). [Lean](arithmetic/Runs.lean) checks the word replacement, including the arbitrary common suffix.
+
+## What is the reciprocal moment before the cutoff?
+
+[Least positive odd lift](symbolic/Symbolic63Baseline.md) proposes a linear asymptotic including the constant term for the unregularized reciprocal. A positive cutoff at different exponential rates separates the contributions from cycles. An upper estimate at one rate remains open. [Lean](symbolic/Symbolic63Baseline.lean) checks the least representative and the tail inequality.
+
+## Can one exceptional date be ignored in the cycle argument?
+
+[One date with three tags](descent/SEAM.md) constructs four genuine finite segments for which agreement of pair sums on both sides of a short interval fails to imply agreement inside it. [Lean](descent/Direct63Seam.lean) verifies the finite table. A common cycle for the four segments is not asserted.
+
 ## Are many paths with the same endpoint enough to detect escape?
 
 [Reflected trajectories](pointwise/Pointwise63Reflected.md) proposes that an escape forces large concentrations on finer ternary grids at almost all dates. The corresponding number of coincidences for the map taking the odd part of \(3x-1\) already occurs for the ordinary cycle of 1. The real weight in the test is essential. [Lean](pointwise/Pointwise63Reflected.lean) checks the signed path comparison and integer part.
