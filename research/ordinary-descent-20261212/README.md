@@ -200,6 +200,9 @@ The following notes give ways of testing that gap.
   give the order of the simultaneous clock. [The pair clock](synchronization/CLOCK.md),
   [the range law](synchronization/RANGE.md), and [the extremes](synchronization/EXTREMES.md)
   give the relative asymptotic used in [the explicit limit](trit/CONSEQUENCES.md).
+  [Two starts at large separation](synchronization/DISPLACEMENT.md)
+  gives a sharp arcsine law on the smaller scale log D, both
+  for the worst tail and for almost every shift in an octave.
 * [First landings](kepler/LANDING.md), [histories before entry](kepler/LABELS.md)
   and [the information law](kepler/INFORMATION.md) study stopped
   distributions. [Harmonic functions](kepler/HARMONIC.md) and
