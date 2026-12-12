@@ -120,4 +120,6 @@ in its residue. This last case does not use the Subspace Theorem.
 
 The result concerns the information at a finite depth, before adding
 any independent tail. It requires [PROJECTION](PROJECTION.md) and
-the indicated Subspace Theorem.
+the indicated Subspace Theorem. The passage to the infinite law is
+in [DENSITY](DENSITY.md).
+
