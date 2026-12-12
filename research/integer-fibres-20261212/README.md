@@ -225,3 +225,16 @@ trit and logarithmic form estimates.
 [check_heat.py](bands/check_heat.py) cover finite parts of the
 smoothing and counting proof. No lower bound for the mass of
 a specified hit is obtained.
+
+## Polynomial spread and winding of the shifted columns
+
+[Winding](cycles/WINDING.md) uses one polynomial evaluated on several
+shifts of the lifted columns. Under the same logarithmic form input,
+each fixed-order shift with $p/\gcd(p,lA)\ge38$ has a positive
+proportion of disagreements even for height ratios up to $p^{1/100000}$.
+Here l is the shift, p is the odd period and A is the total exponent
+of two. Raising the threshold to 800 allows $p^{1/20}$. There is
+a separate estimate for varying orders.
+[Winding.lean](cycles/Winding.lean) checks the finite valuation
+argument and numerical margins. Resonances of small denominator
+remain outside this argument.
