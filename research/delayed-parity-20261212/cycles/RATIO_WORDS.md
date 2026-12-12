@@ -78,7 +78,7 @@ This exceeds \(1-\gamma/3\) precisely in the stated open range \(2/\sqrt[3]3<q<3
 
 ## 3. Testing all possible short returns
 
-Suppose two dates in \(E(q,h)\) are separated by \(1\le t\le5\) odd steps. Their two length-t **native** words u,v must have the same sum, since the ratio of the products of endpoints on the two tracks is the same and the affine terms may otherwise only permit bounded starts for a fixed q and fixed words. More explicitly, the two return equations are
+Suppose two dates in \(E(q,h)\) are separated by \(1\le t\le5\) odd steps. For their two length-t **native** words u,v the return equations are
 \[
        2^{\sum u}x_{i+t}=3^t x_i+C(u),\qquad
        2^{\sum v}q x_{i+t}=3^t q x_i+C(v),
@@ -113,3 +113,13 @@ All tests use integer arithmetic. Equations (4) and (1) now give the second and 
 ## Corollary with the additional Vojta hypothesis
 
 Under both (1) and the separate hypothesis in [RAYS](RAYS.md), for every fixed \(\delta>0\) every nonzero shift h has at most \((1/6+o(1))p\) dates with \(R(x_i x_{i+h})\le s^{2-\delta}\). The same holds with the condition \(\gcd(x_i,x_{i+h})\ge s^\delta\). Indeed any sequence violating either bound would have the same excess on one exact ratio per shift up to \(o(p)\) exceptions, by RAYS. Larger-spacing returns at other rational slopes remain possible by this argument.
+
+## Extension to a vanishing proportion of large visits
+
+Under (1) allow \(o(p)\) marked states \(x_i\ge4s\), without bounding their heights. Conclusions 1 and 3, the \(o(p)\) bound for each of the 675 candidate ratios and its reciprocal, and the radical corollary all persist. For conclusion 2 require both short paths to be free of marks. The proof for varying q still uses two short gaps of the same native words, since only \(o(p)\) of the gaps of at most five steps can meet a mark in either column.
+
+Here are the changes to §1. Discard \(o(p)\) potential hit dates to have both columns unmarked at dates \(0,\pm N\) relative to the hit and only \(o(N)\) marks in both full windows together. This follows by averaging the number of marks over **all** p starts and taking the cutoff to zero sufficiently slowly as a fraction of N. The count (4) applies to the retained dates.
+
+On every site fold by a possibly negative integral grade g, with \(Y=2^g x\in[2s,4s)\). The phase updates and bounds on b and k persist. In (2) replace each \(1+w\) by the actual tag \(2^g\). The quantity D may be dyadic at marked dates. Record all marked positions and grades at cost \(2^{o(N)}\) choices. Indeed each run of r marks has first grade \(-1\). Each next grade falls by at most one since \(a_i\ge1,\ b_i\le2\). The nonnegative deficits from a fall of one sum to at most r over a run, yielding at most \(4^r\) choices by the composition bound. The masks have subexponential count by the binomial bound.
+
+Use the modular multiplicity estimates only on n-blocks whose departures and both endpoints are unmarked in both columns. There are \(o(N)\) other blocks for fixed n. Their remaining bits can be given explicitly at cost \(2^{o(N)}\), propagating D by the exact dyadic recurrence across them in either direction. The divisibility test recovering \(Y_0\) still works since equal tags cancel and the full segment has integer endpoints. This proves the extension, using the corresponding [RAYS extension](RAYS.md#extension-to-a-vanishing-proportion-of-large-visits) for the final radical implication.

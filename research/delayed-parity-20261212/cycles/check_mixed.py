@@ -69,6 +69,8 @@ def orders():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled.")
     wrap_table()
     operators()
     orders()

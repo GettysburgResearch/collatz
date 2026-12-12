@@ -105,6 +105,8 @@ def certify(prepared,words,word_tilt,energy_tilt,rate):
         print("certified",word_tilt,energy_tilt,"length",n,"rate",rate)
 
 if __name__=='__main__':
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled.")
     cube_polynomial()
     words=calendar()
     prepared=transfers()

@@ -100,6 +100,8 @@ def check_cuts(block):
 
 
 if __name__=="__main__":
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled.")
     check_cuts([2,1,2,2,2,1,2])
     print("All 972 words agree at all eight CRT cuts")
     verify([2,1,2])

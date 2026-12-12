@@ -20,8 +20,7 @@ def steering_word(gap, offset, first):
         offset = (3**f * offset + f - 3**gap * e) // 2
         word.append(e)
 
-    step(first)
-    while gap:
+    def standard():
         v = valuation(3**gap - 1)
         if offset and valuation(offset) <= v:
             wait = valuation(offset)
@@ -32,6 +31,53 @@ def steering_word(gap, offset, first):
             step(0)
         assert offset & 1
         step(1)
+
+    def pair():
+        assert gap > 0 and gap % 2 == 0
+        v = valuation(3**gap - 1)
+        begin = len(word)
+        if offset and valuation(offset) < v:
+            wait = valuation(offset)
+            standard()
+            for _ in range(v - 1 - wait):
+                if offset & 1:
+                    break
+                step(0)
+            standard()
+        else:
+            a = -offset >> v
+            r = (3**gap - 1) >> v
+            if a & 1:
+                ones = () if a % 4 == 3 else (2,)
+            elif (3 * a + r) % 4 == 3:
+                ones = (0,)
+            else:
+                second = 2 if v == 3 or (9 * a + 7 * r) % 8 == 7 else 3
+                ones = (0, second)
+            for i in range(v):
+                step(int(i in ones))
+            assert -offset % 4 == 3
+            step(1)
+            assert offset & 1
+            step(1)
+            if v >= 4 and len(ones) == 2:
+                assert offset & 1
+        assert len(word) - begin <= v + 2
+        return 3 * sum(word[begin:]) - (len(word) - begin)
+
+    step(first)
+    while gap % 4:
+        standard()
+    while gap:
+        start, index = len(word), gap
+        if pair() == 4 and len(word) == start + 2:
+            standard()
+            standard()
+        else:
+            pair()
+        assert gap == index - 4
+        assert len(word) - start <= 11 + valuation(index // 4)
+        assert 3 * sum(word[start:]) - (len(word) - start) <= 10
     while offset:
         if offset % 2 == 0:
             step(0)
@@ -53,7 +99,7 @@ def compile_class(h, s, u=1):
     offset = -1 - 3 ** (gap - max(s - q, 0)) * n
     word = steering_word(gap, offset, (n + 1) & 1)
     length = len(word)
-    assert 2 * length <= 7 * (h + s) + 80
+    assert length <= 3 * (h + s) + 30
     modulus = 1 << length
     x = 0
     inv = pow(3, -1, modulus)

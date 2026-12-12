@@ -7,8 +7,8 @@ possibly on a different clock.
 
 * [Prescribed descent](STEER.md) constructs an infinite class
   of Mersenne exponents k for every requested delay h and reduction
-  s. It counts at most \(7(h+s)/2+40\) further steps after the delay.
-  For every \(\alpha<2/7\) there are exponents with mandatory
+  s. It counts at most \(3(h+s)+30\) further steps after the delay.
+  For every \(\alpha<1/3\) there are exponents with mandatory
   logarithmic delay for all counted siblings where the construction
   still lowers the ordinary odd source by a factor \(>k^\alpha\).
 * [Exponent windows](EXPONENTS.md) reduces **all** counted
@@ -74,5 +74,5 @@ enabled in this directory.
   native date \(k+64+2879\).
 * `python3 -B steer_exponents.py` built and checked 4,608 exponent
   classes plus three CRT intersections. For \(h=J=64,\ s=256\)
-  the constructed k has 710 bits and its counted merger uses 546
+  the constructed k has 661 bits and its counted merger uses 496
   dates after the delay.

@@ -72,7 +72,23 @@ def test(q,n):
 
 
 if __name__=="__main__":
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled.")
     assert 2**1584 < 3**1000
+    # Check 100 lifts of the local example in RAYS.
+    def first_two(z):
+        out=[]
+        for _ in range(2):
+            v=3*z+1
+            out.append((v&-v).bit_length()-1)
+            z=v>>out[-1]
+        return z,out
+    for z in range(15,1600,16):
+        x,u=first_two(5*z)
+        y,v=first_two(7*z)
+        assert u==[1,2] and v==[2,1] and 5*y==7*x
+    assert not slopes(1)
+    expected={2:(3,6),3:(18,7),4:(110,8),5:(544,11)}
     seen=set()
     for t in range(2,6):
         counts=Counter()
@@ -83,5 +99,6 @@ if __name__=="__main__":
                     break
             else:
                 raise AssertionError(("uncertified slope",q))
+        assert (sum(counts.values()),max(counts))==expected[t]
         print("length",t,"new slopes",sum(counts.values()),"block lengths",sorted(counts.items()))
         seen.update(slopes(t))

@@ -4,7 +4,7 @@
 \[
   \boxed{\quad \#\{i:(\Delta_h\Delta_k a)_i\ne0\}\ \ge\ \delta p .\quad} \tag{1}
 \]
-Equivalently the difference between two valuation columns, separated by such an h, changes on a positive proportion of dates when displaced by any such k. The two shifts may coincide. There is no restriction on their angular separation.
+Equivalently the difference between two valuation columns, separated by such an h, changes on a positive proportion of dates when displaced by any such k. The two shifts may coincide. There is no restriction on their angular separation. Section 6 proves the same conclusion with a larger order cutoff using only classical Diophantine bounds.
 
 There is a four-column consequence. For any four dates \(t_1,\ldots,t_4\) with **pairwise differences of order at least 13**,
 \[
@@ -101,3 +101,54 @@ Thus (2) holds whenever at least one right side has both shift orders at least f
 If all pairwise differences have order at least 13, both b and c qualify. Should the first two right sides fail the test, the shifts \(a+c-b\) and \(a+b-c\) would have orders at most three. Their sum \(2a\) would then have order dividing six, forcing \(12a=0\), a contradiction.
 
 The remaining cases include products involving order two or three. No argument here bounds the number of exact pair coincidences at a specific launch. The single-date and long-orbit problems remain distinct.
+
+## 5. Unbounded excursions on a vanishing proportion of dates
+
+Here is a version for cycles with only \(o(p)\) visits at or above \(4s\), with those heights unrestricted. Define \(A=\sum_i a_i,\ g=\gcd(A,p)\), and
+\[
+              \sigma(h)=\min_{1\le j\le3}\|jh A/p\|_{\mathbb R/\mathbb Z}.
+\]
+The conclusion (1) holds, with an absolute positive lower fraction in the limit, whenever
+\[
+                     s\,\sigma(h)\sigma(k)\ge200p .                \tag{6}
+\]
+This suffices for every h with \(\sigma(h)>0\) and all but \(o(p)\) choices of k, uniformly in such h. Indeed \(\sigma(h)\ge g/p\) when positive. The phases \(kA/p\bmod1\) form a grid repeated g times, so for fixed h the number failing (6) is \(O(g+p^3/(sg))=o(p)\). Here \(p/g\to\infty\) by \(A/p\to\gamma\), and \(p^2=o(s)\) by [GROUPED](GROUPED.md), using the classical Subspace Theorem. Only \(O(g)\) shifts h have \(\sigma(h)=0\).
+
+**Proof.** Suppose instead that there is a sequence with (6) and \(o(p)\) nonzero mixed differences. As in §2 take signed multiples u,v with multipliers of magnitude at most three and \(x=\{uA/p\},y=\{vA/p\}\) satisfying \(0<y\le x\le1/4\), interchanging the shifts if necessary. Then \(R=sxy\ge200p\) and \(\Delta_u\Delta_v a\) remains nonzero only on \(o(p)\) dates.
+
+Start at \(x_0=s\), use \(\theta_i=\{iA/p\}\), \(b_i=\lfloor(i+1)A/p\rfloor-\lfloor iA/p\rfloor\) and write
+\[
+ \begin{split}
+  g_i &=1+\sum_{j<i}a_j-\lfloor iA/p\rfloor,\\
+  Y_i &=2^{g_i}x_i=2s\,2^{\theta_i+E_i},\\
+  E_i &=\sum_{j<i}\log_2(1+1/(3x_j))-i(A/p-\gamma), \qquad |E_i|\le p/s.
+ \end{split}
+\]
+All these arrays extend periodically from \(0\le i<p\). Mark any date with \(x_i\ge4s\) or \(\theta_i\) within \(2p/s\) of a phase endpoint, in total \(o(p)\) dates by the same grid count. Away from marks \(g_i=0,1\). At marks \(g_i\le2\), possibly arbitrarily negative.
+
+For \(t=0,u,v,u+v\) put \(d=\{tA/p\}=0,x,y,x+y\), respectively. Use lifted columns \(2^{I_i(d)}Y_{i+t}\), with \(I_i(d)=\lfloor\theta_i+d\rfloor\), and lifted grades \(g_i(d)=I_i(d)+g_{i+t}\). The two identities (4) hold with these columns and grades by subtraction of floors. Thus the same signed \(D_i,G_i,F_i\) have the recurrence in §1 and the sparse grade changes of §2. The F's are uniformly bounded even on marks. Most importantly
+\[
+ D_i=2s\,2^{\theta_i}(2^x-1)(2^y-1)+O(p),\qquad
+                         R/2\le D_i\le20R .
+\]
+Indeed every column is \(2s\,2^{\theta_i+d+E_{i+t}}\). Each error is at most \(12p\) for large s, and \(2(\ln2)^2>0.8\). This replaces the use of strict convexity.
+
+Take \(T_0=\lfloor R^{0.32}\rfloor=o(p)\). On any \(T_0\) consecutive dates the values of D are distinct. The real discrepancy calculation of §1 applies to dyadic values as well, since a repeat at distance j gives \(\|j\gamma\|\ll j/R\) and \(3\cdot0.32<1\). Set \(m=\lceil\log_3(128R)\rceil\). All but \(o(p)\) length-m windows have all four columns unmarked at both endpoints and only \(o(m)\) marks and changes of G inside, by averaging with a cutoff tending sufficiently slowly to zero. Some \(T_0\) consecutive starts therefore contain at least \(T_0/2\) good windows.
+
+Count the words of \((b,F)\) on these windows. The n-word cut count in §2 now costs \(O(m+1)\) choices, with the same proof for rotation by \(A/p\). The relative frequencies of the four angular intervals differ from their lengths by \(o(1)\) uniformly over starting phases and cuts. Indeed the geometric sum for each fixed nonzero Fourier mode divided by m tends to zero since \(A/p\to\gamma\) irrational. Interval uniformity follows by approximation on a fixed fine grid. The clipped G values in \([-16,16]\) change \(o(m)\) times, costing \(2^{o(m)}\) choices. These give the correct values wherever no column is marked. Record marks and their underlying grades at the same cost. In any column the grade falls by at most one per date. On a run of r marks the first grade is between \(-1\) and 2, and the total excess of the ensuing increments over \(-1\) is at most \(r+3\), so the composition bound costs \(O(1)^r\). Other grades at dates meeting a mark can be given explicitly. The wrap table on the remaining dates leaves at most \(2^{(1/2+o(1))m}\) words in total.
+
+Each such word recovers the initial D within this interval of starts. Indeed its endpoints are integers, so a repeated word would force a difference divisible by \(2^{\sum b}\ge3^m/2\), hence zero by the size bound. This contradicts the distinctness just proved, since \(\log_2(T_0/2)/m\to0.32\gamma>1/2\).
+
+This argument also extends §4 whenever at least one right-hand mixed pair satisfies (6). Apply the operator identities to the array with all valuations above three replaced by one. This changes at most \(o(p)\) entries, because each such departure needs \(x_i\ge4s\). The support bounds for every fixed four-term translate combination change by at most \(o(p)\), uniformly in the shifts, and the norm comparison once again uses bounded values.
+
+## 6. Removing the recent irrationality-exponent assumption at growing orders
+
+The positive-density conclusions for **all shifts of sufficiently large order** already follow from classical finite Diophantine type. In particular, no proposed preprint bound is needed when both shift orders in (1), or all six pairwise orders in (2), tend to infinity.
+
+To see this, take any finite \(\mu\ge2\) such that \(\|t\gamma\|\gg_\epsilon t^{1-\mu-\epsilon}\) for each \(\epsilon>0\). Such a constant follows from the classical [Baker–Wüstholz bound as in ORDER](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/orbit/ORDER.md#why-the-finite-hypothesis-holds-for-large-minima). Fix an integer
+\[
+                         M\ge4,\qquad 2/M<\gamma/\mu .
+\]
+Then (1) holds whenever both orders are at least M. In (2) it suffices that all pairwise orders exceed \(2(M-1)^2\). Indeed, if both auxiliary shifts \(a+c-b,\ a+b-c\) have orders at most \(M-1\), the order of their sum \(2a\) is at most \((M-1)^2\).
+
+The product identity now gives \(p\ge s^{1/\mu-o(1)}\). Run §1 with \(\alpha<1/\mu\), obtaining \(\gamma/\mu\) on the right of (3). In §2 the first M multiples including zero give signed multipliers of size at most \(M-1\) with normalized steps \(0<y\le x\le1/M\). The upper cost in (5) drops to \(2/M\), still strictly below the lower bound. Section 3 is unchanged. In the sparse-excursion case of §5 use the minimum over \(1\le j<M\) in \(\sigma\) and replace \(0.32\) by any fixed \(\alpha\) with \(2/M<\alpha\gamma<\gamma/\mu\). The same counting proof works, including the \(o(p)\) exceptional choices of k uniformly for h of winding order at least M. This last version still uses the ordinary Subspace Theorem for the period upper bound. No explicit small value of M is claimed from classical finite type.

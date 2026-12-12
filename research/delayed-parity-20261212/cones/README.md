@@ -48,6 +48,34 @@ the outstanding upper bound is \(3/4\). The mechanism is a
 Brownian last minimum in reversed time, with the remaining delay
 on the standard pair determined by the depth of that minimum.
 
+## Unbounded trajectories and common return times
+
+[Common return times](PACKETS.md) treats escape separately from
+extra cycles. For every sufficiently small fixed \(h>0\), take one
+octave \(K\le k<2K\) and prescribe **any** class mod \(D\le K^h\).
+An escaping orbit would supply \(\asymp\log K\) different high
+targets v along that orbit such that for a positive proportion
+of k in the class, \(\gg\log K\) of these targets have
+\[
+             T^t(kv)=v,\qquad t\le 2K^h
+\]
+by simple paths with correction product bounded away from 0 and 1.
+They occur in groups of at least \(c\sqrt{\log K}\) distinct targets
+sharing both time and grade. If every orbit is bounded all qualifying
+targets are bounded. The proof uses a window before a first upward
+crossing and counts first arrivals over varying clocks, including
+the dependence on prescribed binary digits. It adds the neighborhood
+bound SHARP cited in that note to RC and LP. Section 8 still gives
+unbounded group sizes with the time cap reduced to
+\(2\exp((\log K)^{1/3+\epsilon})\) for any fixed
+\(0<\epsilon<1/6\).
+
+A control in §7 shows why uniform asymptotic independence of
+first-arrival times would be too strong. Even at target 4,
+nonsmooth rational slope ratios with polynomially growing heights
+can give a positive-probability diagonal atom after centering and
+scaling. The later return to the large targets is essential here.
+
 ## Supporting arguments and first missing step
 
 [Small positive drift](SMALL_DRIFT.md) derives the two bounded
@@ -74,12 +102,13 @@ target 4.
 
 ## Reproduction and limits
 
-All three standard-library scripts were executed from this directory.
+All four standard-library scripts were executed from this directory.
 
 ~~~sh
 python -X utf8 -B check_cones.py
 python -X utf8 -B check_octave.py
 python -X utf8 -B check_one_excess.py
+python -X utf8 -B check_packets.py
 ~~~
 
 * [Record controls](check_cones.py) checked 98,292
@@ -95,6 +124,11 @@ python -X utf8 -B check_one_excess.py
 * [One-excess controls](check_one_excess.py) compared forward and
   inverse counts on 288 target/length pairs, and tested the terminal
   cut on 14,256 first passages, including 8,123 nonempty cuts.
+* [Return controls](check_packets.py) checked 63,500 progression
+  lifts and 40,946 normalized first arrivals at 4. On the ten-target
+  all-odd segment in the script, 2,825 of the 4,096 multipliers
+  gave at least three arrivals with common shifted time and grade.
+  The pair at indices 7 and 8 shared them for 654 multipliers.
 
 These finite controls do not test the analytic inputs, distributional
 limits, constants in the limiting bounds, or conjecture.

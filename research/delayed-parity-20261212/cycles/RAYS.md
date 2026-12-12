@@ -1,6 +1,6 @@
 # Shared prime factors between two distant parts of the same cycle
 
-**PROPOSED, conditional on an external preprint.** Use the effective truncated Vojta inequality as stated in [OpenAI, Theorem A, December 11, 2026 version](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L252-L266). The argument below uses its statement on \(\mathbb P^1\times\mathbb P^1\) over \(\mathbb Q\), without needing the effectiveness. We have not verified the external proof. No numerical bound on the irrationality exponent of \(\log_2 3\) is used.
+**PROPOSED, conditional on an external preprint.** Use the effective truncated Vojta inequality as stated in [OpenAI, Theorem A, December 11, 2026 version](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L252-L266). The argument below uses its statement on \(\mathbb P^1\times\mathbb P^1\) and \(\mathbb P^1\) over \(\mathbb Q\), without needing the effectiveness. We have not verified the external proof. No numerical bound on the irrationality exponent of \(\log_2 3\) is used.
 
 Write \(R(n)\) for the product of the distinct prime divisors of n. Consider a primitive positive ordinary cycle
 \[
@@ -28,7 +28,7 @@ In particular a date with \(\gcd(x_i,x_{i+h})\ge s^\delta\) is bad at threshold 
 * The number of these shifts h is bounded solely in terms of \(\epsilon\). None has bounded additive order as \(s\to\infty\). More precisely, let \(A=\sum_i a_i\) and let H be the least nonnegative residue of \(h A\bmod p\). Then
   \[
           \left\|H/p-\log_2 q\right\|_{\mathbb R/\mathbb Z}
-                              \ll p/s\ll 1/p .                      \tag{3}
+                              \ll p/s=o(1) .                      \tag{3}
   \]
   In particular for any fixed order bound, all shifts below that bound have \(o(p)\) bad dates.
 
@@ -84,12 +84,22 @@ For every fixed h and i, summing the real identity for the next \(0<h<p\) steps 
       \equiv h\log_2 3 +O(p/s)
       \equiv hA/p+O(p/s) \pmod1 .
 \]
-By [PR 229, ORDER](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/orbit/ORDER.md), \(\gcd(A,p)=1\) and \(p^2\ll s\). Its numerical growth input is only the classical finite Diophantine type of \(\log_2 3\). This proves (3). Different positive ratios of odd integers cannot have the same logarithm modulo one. Thus for large s there is at most one occurring ratio for h in any fixed finite list.
+For the last estimate in (3) there is a short elementary argument. Set \(n=\lceil\log_2(4s)\rceil,\ m=\lceil3n/5\rceil\). At a uniform start the next m native valuations sum to \(m A/p\) in expectation, which is less than \(0.96n\) for large s. At least \(0.04p\) starts therefore have at least m odd departures in their first n shortcut steps, each step being \(x/2\) at even x and \((3x+1)/2\) at odd x. The number of such parity words is at most \(2^{H_2(3/5)n}\), where \(H_2\) is binary entropy. A word determines the launch modulo \(2^n\) by iterating the difference of two realizations and using coprimality with three. Hence each word accounts for at most one launch below \(4s\), and \(p=O(s^{H_2(3/5)})=o(s)\).
+
+Different positive ratios of odd integers cannot have the same logarithm modulo one. Thus for large s there is at most one occurring ratio for h in any fixed finite list.
 
 Apply §2 first with \(\rho=\epsilon/2\). At least \(\epsilon p/2\) of the bad dates have the same ratio q, with \(q\ne1\) by primitivity. A pair of these dates has positive spacing \(t\le\lceil2/\epsilon\rceil\) on the cycle. Their two values initially satisfy \(y=qx\), and after t odd steps satisfy the same relation. For the finite set of pairs of words and slopes, any such two-hit solution at arbitrarily large x requires equal multipliers in (4), because otherwise the relation determines x uniquely. With equal multipliers the intercepts have ratio q, giving the displayed list. Repeating §2 with any smaller fixed \(\rho\) and taking a union of its slopes with the first list forces the same ratio q by (3). This proves the \(o(p)\) improvement.
 
-For fixed q, (3) allows only \(O(1)\) residues H, each from one h by coprimality. This gives the bound on the number of shifts. If the shift order were bounded, the limiting fractional logarithm of q would be rational. A positive rational with rational binary logarithm must be an integral power of two by prime factorization, incompatible with odd numerator and denominator and \(q\ne1\).
+For each fixed q, the sets \(\{i:x_{i+h}=q x_i\}\) are disjoint across shifts h, since the odd states on the cycle are distinct. Thus at most \(2/\epsilon\) shifts per listed q have the required number of hits. If the shift order were bounded, the limiting fractional logarithm of q would be rational. A positive rational with rational binary logarithm must be an integral power of two by prime factorization, incompatible with odd numerator and denominator and \(q\ne1\).
 
 ## Limitation
 
 The exceptional ratios are genuine short-word possibilities. For example the words \(1,2\) and \(2,1\) have carries 5 and 7. From \(x=5z,\ y=7z\) with \(z\equiv15\bmod16\), both words occur and the terminal ratio is again \(7/5\). These local returns do not furnish a cycle. Excluding positive-density recurrence of all the surviving rational ratios on one cycle remains open.
+
+## Extension to a vanishing proportion of large visits
+
+Suppose only \(o(p)\) odd states are marked, with a mark at \(x_i\ge4s\). All the claims persist, including the bound on the number of exceptional shifts in terms of \(\epsilon\) alone. No assumption on maximum height is needed.
+
+For the proof, ignore dates with a mark in either of the fixed-length windows in §1. This costs \(o(p)\) uniformly in h, since the window length is fixed before the cycle tends to infinity. The same deletion applies to the bounded-length returns in §2 and to the proof for individual radicals. Thus the finite slope conclusion is unchanged. Apply it with \(\rho=\epsilon/4\). Among at least \(3\epsilon p/4\) hits at the common ratio q, at most \(\epsilon p/2\) consecutive gaps have length exceeding \(\lceil2/\epsilon\rceil\). The remaining gaps include some with no marks in either column, so the same finite list applies. The gcd-to-radical implication is used only when both endpoints are unmarked, also losing \(o(p)\) dates.
+
+For §3 the real logarithmic summation uses only \(x_i\ge s\). In the parity count discard the \(o(p)\) marked launches from the \(0.04p\) or more with many odd steps, preserving the bound \(p=o(s)\). The disjointness for each q uses only primitivity, and the denominator of \(hA/p\) divides the order of h as before.

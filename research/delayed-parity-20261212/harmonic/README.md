@@ -7,6 +7,21 @@ Write \(d_E\) for the logarithmic density of starts never reaching 1.
 The proofs below give existence and strict positivity if any such
 start exists. No Lean verification is claimed here.
 
+* [The largest ternary increment](INCREMENTS.md) gives a
+  nonnegative test for escape. Let \(W_j\) be the density of the
+  ordinary geometric-gap law modulo \(3^j\).
+  The supremum over odd positive y of
+  \((W_{j+1}(y)-W_j(y))/y\) converges and is positive exactly
+  in case of escape. Each **fixed** address tends to zero
+  unconditionally. The same holds for rows built with a finite
+  two-branch recursion, now over all positive y.
+* [One central ternary grid](TRIT.md) detects escape using just
+  modular arithmetic. Read each binary word with m ones and m
+  zeros from left to right, starting at zero and applying
+  \(r\mapsto(3^b r+b)/2\bmod3^m\) for each bit b. Use the
+  least positive output r. The sum of \((-1)^{r+1}/r\)
+  multiplied by \((3/4)^m\) converges. Its limit is positive
+  exactly in case of escape.
 * [Two parity blocks](BALLOT.md) gives an exact positive limit.
   For even n let \(R=(4/3)^{n/2}\) and \(d=\lceil n^{2/3}\rceil\).
   On \(R2^{-d}<x\le R2^d\) retain \(q_n(x)=n/2\) and
@@ -40,19 +55,23 @@ start exists. No Lean verification is claimed here.
   analytic input is [Tao, arXiv:1909.03562v7](https://arxiv.org/pdf/1909.03562v7),
   Proposition 7.3.
 
-The missing estimate in the first test is an upper bound \(o(1)\)
-on an unbounded sequence of dates. The first n bits are exactly fair
-on the full binary period. Their continuation has no such justification.
+The missing estimate in either of the first two tests is an upper
+bound \(o(1)\) on an unbounded sequence of dates. The positive
+mass test with two parity blocks would cover cycles as well.
+The first n bits are exactly fair on the full binary period.
+Their continuation has no such justification.
 
 ## Finite controls
 
-Run from this directory with Python 3.9 or later, standard library only.
+Run from this directory with Python 3.10 or later, standard library only.
 
 ~~~sh
 python3 -B check_current.py
 python3 -B check_profile.py
 python3 -B check_ballot.py
 python3 -B check_shell.py
+python3 -B check_trit.py
+python3 -B check_increments.py
 ~~~
 
 The first checked 637 signed grade identities, 416 inverse row updates
@@ -62,5 +81,8 @@ and 29,696 stopped binomial identities. The third checked 49,152
 finite future minima and the parity counts on full periods containing
 65,534 starts in total. The fourth checked 1,290 small-target
 identities, 760 shell identities and 139 eligible first crossings.
+The fifth checked 16,383 trit words and 3,968 survival identities.
+The sixth checked 363 geometric trit entries and 9,840 raw-date
+entries.
 These controls do not check the analytic
 input, the limiting claims or the conjecture.

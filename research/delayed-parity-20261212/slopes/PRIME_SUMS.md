@@ -48,8 +48,15 @@ then be prime members of the failing component, two following
 the \(1,2\) cycle in parity for the prescribed duration. For
 another example, take \(n=2^k-3\) and \(h=\lfloor k^{9/10}\rfloor\).
 All three words can consist entirely of ones since \(-1\) is
-fixed by the signed shortcut. The long initial rises in that
-example give no upper bound on the number of later failures.
+fixed by the signed shortcut. Equivalently put \(p_i=2^h u_i-1\).
+Then
+\[
+       u_1+u_2+u_3=2^{k-h},\qquad T^h(p_i)=3^h u_i-1 .
+\]
+A failure therefore forces these three ordinary values
+\(3^h u_i-1\) to lie in its component for some such partition,
+with all three \(2^h u_i-1\) prime, at every sufficiently large k.
+The long initial rises give no upper bound excluding those triples.
 
 ## 2. Lifting the small transform error
 
@@ -147,7 +154,7 @@ The very small inputs can be omitted as in §2. For the non-reduced
 classes there are no large primes. The multiplier on \(V(t)\) is
 \[
         \frac{\phi(q)}{\phi(Q)}
-            \sum_{\substack{s\bmod b\\(qs+r,Q)=1}} e(as/b).           \tag{6}
+            \sum_{\substack{s\bmod b\\ (qs+r,Q)=1}} e(as/b).           \tag{6}
 \]
 If b is even the summands cancel in pairs \(s,s+b/2\). For odd b
 change variables to the reduced classes \(qs+r\bmod b\), obtaining
