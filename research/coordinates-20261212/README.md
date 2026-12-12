@@ -264,3 +264,11 @@ a primitive Fourier bound of order at most the inverse square
 root of the precision, up to a subpower. This includes critical
 drift. [Resonances](horizon/RESONANCE.md), using [real frequencies](horizon/REAL.md),
 give a matching exponent on the specified side of the transition.
+
+[The complete cycle denominator](returns/RATIONAL.md) treats
+positive rational cycles confined to less than four times their
+minimum. It separates an unconditional inequality from explicit
+consequences conditional on an irrationality exponent.
+[Chord.lean](returns/Chord.lean) checks the finite chord
+calculation, multiplicity and margins. [The tests](returns/test_rational.py)
+include repeated differences.
