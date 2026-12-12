@@ -70,3 +70,5 @@ python -B riemann/check_record_cones.py
 [Strict multiplier records](kepler/LADDER.md) gives an exact ordinary atomic criterion for escape and a spectral radius formula on ternary Haar spaces. The two types of support require separate arguments.
 
 [Sampling a surviving multiplier word](path/BALLOT.md) and [its ordinary neighbors](path/CLUSTERS.md) give a proposed local law at the critical bias. Except on a quantified small fraction, all nearby survivors have coalesced at the same count by an early date. The limit also classifies all surviving rational affine relatives almost surely. Section 3 treats critical late merging.
+
+[Whole smaller-orbit avoidance](avoidance/AVOIDANCE.md) proposes the matching lower bound asked for in Weaver's paper 176 §5.5. It gives both the reciprocal-square mass still outside every smaller orbit and the mass entering at a specified time. The argument combines [two intervals for conditional Fourier decay](avoidance/EXCHANGE.md) with [localization of full-depth inverse tests](avoidance/VETO.md). It uses external analytic results, including the complete-clock estimate of paper 91, and is outside Lean.
