@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How often must a low binary pattern occur?
+
+[Visits near the low end](pointwise/Pointwise63Frequency.md) For every nonempty word W and fixed integer \(A\ge0\), the proposed lower bound is \((1/3200-o(1))\log_2 N\log_2\log_2 N\) odd states showing W entirely in bit positions \([A,3A+C_W]\) by time N on any escape. The width works for all trajectories. [Lean](pointwise/Pointwise63Frequency.lean) checks the sparse clock, finite propagation and central rounding implication. The proof imports the arithmetic interval argument below.
+
 ## How often must a parity word differ from a shifted copy?
 
 [An interval argument](pointwise/Pointwise63Intervals.md) proposes a lower bound of \((1/100-o(1))\log_2 R\log_2\log_2 R\) mismatches for every shift \(p<N\) on a simple prefix as \(R=N/(p+\log_2(x+1))\) tends to infinity. It bounds the number of scales that admit too few changes of template. [Lean](pointwise/Pointwise63Intervals.lean) checks the minimal zero-sum selection and affine identities. The asymptotic proof uses the quantitative Subspace Theorem.
