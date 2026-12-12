@@ -207,3 +207,10 @@ large primitive cycle contains at least $Q^{0.0649-o(1)}$ visits
 above $R$ times its minimum, for each fixed $R<4$, with $Q$ the
 reduced denominator of the gap average. Lean checks the finite
 spectral bound and numerical constants.
+
+[The product itself](section/LINEAR.md) has a different proposed
+Fourier estimate, of order $1/\sqrt{\log |t|}$, retaining both
+shortcut clocks and each target. An exact shift lets trit
+cancellation and counted merger contribute multiplicatively.
+[Linear.lean](section/Linear.lean) checks that freezing the trit
+still leaves a complete binary period.
