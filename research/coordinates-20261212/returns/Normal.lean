@@ -76,3 +76,84 @@ theorem fromRight (center : 2^E * y = 3^l * x + F) (right : 2^A * z = 3^h * y + 
 #print axioms fromLeft
 #print axioms fromRight
 end ReturnNormal
+namespace ReturnNormal
+
+/-! Height cancellation between the two probes in SHORT_CARRY.md. -/
+
+variable {y z h A C l r u : ℕ}
+
+/-- A shortcut string with h odd departures, clock A and carry C. -/
+inductive Shortcut (y : ℕ) : ℕ → ℕ → ℕ → ℕ → Prop where
+  | nil : Shortcut y y 0 0 0
+  | even {z a h c} : Shortcut y (2*z) a h c → Shortcut y z (a+1) h c
+  | odd {z a h c} : Shortcut y (2*z+1) a h c →
+      Shortcut y (3*z+2) (a+1) (h+1) (3*c + 2^a)
+
+theorem affine (path : Shortcut y z A h C) :
+    2^A * z = 3^h * y + C ∧ C < 2^A * 3^h := by
+  induction path with
+  | nil => simp
+  | @even z a h c _ ih =>
+    constructor
+    · rw [pow_succ, Nat.mul_assoc, ih.1]
+    · have he : 2^(a+1) * 3^h = 2 * (2^a * 3^h) := by ring
+      rw [he]
+      omega
+  | @odd z a h c _ ih =>
+    constructor
+    · calc
+        _ = 3 * (2^a * (2*z+1)) + 2^a := by ring
+        _ = _ := by rw [ih.1]; ring
+    · have he : 2^(a+1) * 3^(h+1) = 6 * (2^a * 3^h) := by ring
+      have hp : 2^a ≤ 2^a * 3^h := Nat.le_mul_of_pos_right _ (Nat.pow_pos (by decide))
+      rw [he]
+      omega
+
+theorem rounded (path : Shortcut y z A h C) :
+    y / 2^A ≤ z / 3^h ∧ z / 3^h ≤ y / 2^A + 1 := by
+  have e := affine path
+  have two : 0 < 2^A := Nat.pow_pos (by decide)
+  have three : 0 < 3^h := Nat.pow_pos (by decide)
+  constructor
+  · apply (Nat.le_div_iff_mul_le three).mpr
+    apply Nat.le_of_mul_le_mul_left _ two
+    calc
+      _ = 3^h * (y / 2^A * 2^A) := by ring
+      _ ≤ 3^h * y := Nat.mul_le_mul_left _ (Nat.div_mul_le_self _ _)
+      _ ≤ _ := by rw [e.1]; omega
+  · apply Nat.le_of_lt_succ
+    apply (Nat.div_lt_iff_lt_mul three).mpr
+    apply Nat.lt_of_mul_lt_mul_left (a := 2^A)
+    have he : y < (y / 2^A + 1)*2^A :=
+      (Nat.div_lt_iff_lt_mul two).mp (Nat.lt_succ_self _)
+    calc
+      _ = 3^h * y + C := e.1
+      _ < 3^h * ((y / 2^A + 1)*2^A) + 2^A * 3^h :=
+        Nat.add_lt_add_of_le_of_lt (Nat.mul_le_mul_left _ he.le) e.2
+      _ = _ := by rw [Nat.succ_eq_add_one]; ring
+
+theorem trit (path : Shortcut y z A h C)
+    (res : 2^A * r ≡ C [MOD 3^(h+l)]) (move : 2^A * u ≡ y [MOD 3^l]) :
+    z / 3^h ≡ r / 3^h + u [MOD 3^l] := by
+  exact fromRight (x := 0) (E := 0) (F := y) (t := y) (by simp)
+    (affine path).1 (by simp; exact Nat.ModEq.refl _) res move
+
+/-- A shorter prefix of clock A and a longer one of clock A+d.
+The common starting height disappears from the output relation. -/
+theorem eraseHeight {d z' C' h' r' : ℕ}
+    (long : Shortcut y z (A+d) h C) (short : Shortcut y z' A h' C')
+    (res : 2^(A+d) * r ≡ C [MOD 3^(h+l)])
+    (res' : 2^A * r' ≡ C' [MOD 3^(h'+l)])
+    (move : 2^(A+d) * u ≡ y [MOD 3^l]) :
+    z' / 3^h' + 2^d * (r / 3^h) ≡
+      r' / 3^h' + 2^d * (z / 3^h) [MOD 3^l] := by
+  have a := trit long res move
+  have b := trit short res' (u := 2^d * u) (by rw [← mul_assoc, ← pow_add]; exact move)
+  calc
+    _ ≡ r' / 3^h' + 2^d*u + 2^d * (r / 3^h) [MOD 3^l] := b.add_right _
+    _ = r' / 3^h' + 2^d * (r / 3^h + u) := by ring
+    _ ≡ _ [MOD 3^l] := (a.symm.mul_left _).add_left _
+
+#print axioms rounded
+#print axioms eraseHeight
+end ReturnNormal

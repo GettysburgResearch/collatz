@@ -160,3 +160,14 @@ An arbitrary high excursion can make an $A_j$ very large. The
 conclusion does not bound the entropy rate per shortcut step of
 such strings. The lower bound is tied to the minimum and to the
 specific cut used for each string. It does not exclude a cycle.
+
+## 3. Checkable finite kernel
+
+[Normal.lean](Normal.lean) defines shortcut strings inductively.
+Its theorems `rounded` and `eraseHeight` prove the floor comparison
+in §1 and the two-probe cancellation in §2 for arbitrary such
+strings, respectively. [test_short.py](test_short.py) checks the
+carry bound, floors, congruences and 189430 short/long pairs over
+$1\le y<1024$, $1\le l\le5$, and clocks from zero through
+$\lfloor\log y\rfloor$. The analytic and entropy bounds are
+written arguments.
