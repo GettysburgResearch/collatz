@@ -95,6 +95,9 @@ problem is that many words can cover the same residue.
    laws. The [Rényi spectrum](kepler/FLATTENING.md) also gives the
    intermediate count norms. [Positive roots](kepler/EXCURSIONS.md)
    require their own estimate because the real states are integers.
+   [Strict inverse words](riemann/STRICT_PRESSURE.md) have the
+   same upper and lower count exponents at every unit up to
+   odd frequencies of 0.502, under the three-fifths prefix ceiling.
    [Saturation on the slow side](kepler/DELAY.md) characterizes
    the remaining obstacle to a strict power saving.
 5. [Ordinary examples](trit/ORDINARY.md) uses an
