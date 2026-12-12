@@ -2,6 +2,12 @@
 
 **OPEN.** We study positive integers under the shortcut map $T(2n)=n$, $T(2n+1)=3n+2$. The objective is to show that every such orbit hits 1 or to verify a counterexample. A limit theorem for independent bits alone cannot determine a prescribed ordinary orbit.
 
+## Digit fluctuations in a long high orbit
+
+[Cancellation down to almost unit precision](rotation/ROTATION.md) gives a proposed Fourier estimate on every segment of at least $S^\eta$ odd states above S, for fixed $\eta>0$. Repeating near-returns with successively larger shifts controls the accumulated angular error. [The digit theorem](rotation/DIGITS.md) gives a Brownian limit for the first $\lfloor\log_2 S\rfloor$ binary digits after the leading one of a uniformly chosen row. The hypotheses hold on a full lap of any family of distinct positive cycles with S their actual minima. The last bits controlling the next departure remain out of range.
+
+[Rotation.lean](rotation/Rotation.lean) checks the finite shift bound and the cost of iterating it. The Fourier and probability proofs are written. Replay with `lean Rotation.lean` using the same environment as [the marked minima theorem](marked/README.md).
+
 ## Recovery
 
 Seven proposed proofs about the real random intercept survived in the local work from [PR 231](https://github.com/GettysburgResearch/collatz/pull/231) outside its checkout. They were absent from the [inspected head](https://github.com/GettysburgResearch/collatz/tree/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212). Only the relative links into that packet have been changed. These are unreviewed written arguments. No part of the full conjecture is being assumed from them.
