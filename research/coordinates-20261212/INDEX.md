@@ -299,7 +299,10 @@ entire layer of predecessors for $3x+a$ with one for $3x-a$.
 and a deadline for the $3x-1$ arrivals. [Finite checks](section/test_reflection.py)
 compare the two inverse trees. The written application gives a
 convolution for synchronous counts if the minimum rises at
-asymptotic frequency one.
+asymptotic frequency one. [Size of the reflected layers](section/EVEN_SHELLS.md)
+predicts $(3/2)^{k+o(k)}$ starts for k even departures and
+locates them on the exponential scale, using the inverse entropy
+arguments in PR 231.
 
 [High-frequency cancellation](section/PHASE.md) proposes bounds
 smaller than every inverse power of the log of the frequency for
