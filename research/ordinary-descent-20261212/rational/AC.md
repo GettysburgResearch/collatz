@@ -181,3 +181,12 @@ All these analytical arguments are written proofs subject
 to review. The external inputs, including the Gaussian
 information identity and the two Diophantine estimates,
 are identified at their uses.
+
+[ClockLift.lean](ClockLift.lean) checks the transport identity
+and the persistent nonzero difference after a first disagreement
+at a common clock, even with different future clocks.
+[ExitTest.lean](ExitTest.lean) checks the depth bound in
+integer coordinates and the modular exclusion in the middle
+exit test, given the stated small-error inequality. These checks
+do not formalize the estimates for probabilities of the tests,
+the Subspace Theorem argument, or the information inequalities.
