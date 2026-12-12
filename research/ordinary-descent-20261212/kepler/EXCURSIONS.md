@@ -287,3 +287,17 @@ particular, an asymptotic mean just above \(\lambda\)
 may still have a contribution from intervals of nearly zero
 growth in (2). The bound (1) at that end only limits their
 multiplicity.
+
+## 5. Finite Lean scope
+
+[Excursion.lean](Excursion.lean) checks the finite diameter,
+rank bound and interval selection used in §1.
+The dates in `return_cold` are the shortcut dates
+\(\tau_j=L_n-L_j\) from the final arrival. With \(H=L_n\)
+the integer score \(3^{Q_{\tau_j}}2^{H-\tau_j}\) equals
+\(3^n e^{S_j}\), so the same strict return test applies.
+The rank bound in `cold_count` is \(1+\lfloor m/3\rfloor\).
+For arbitrary ordered scores, `maximal_disjoint`,
+`maximal_cost` and `Returns.cover` give disjointness,
+the cardinality cap and the late-minimum test.
+The asymptotic and entropy arguments remain written proofs.
