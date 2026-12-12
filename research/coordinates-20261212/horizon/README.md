@@ -6,6 +6,14 @@ descent theorem is claimed.
 
 ## Pointwise statements
 
+- [SAMPLES](SAMPLES.md) proves that every fixed positive
+  trajectory has at least a constant times the square of the
+  logarithm in even shortcut steps. The elementary proof counts
+  simultaneous approximations and propagates one short integer
+  relation. [EvenSquare.lean](EvenSquare.lean) verifies the bound
+  for ordinary parities, with its full build in
+  [SAMPLES §5](SAMPLES.md#5-verified-lean-statement).
+
 - [ENDPOINT](ENDPOINT.md) controls the sum of distances of
   \((2/3)^s(1+T^N(x))\) from integers using the locations of
   even departures on the actual trajectory. This gives a lower
@@ -17,7 +25,8 @@ descent theorem is claimed.
   algebraic of degree d, then \(r_n/n^{1/(d+2)}\to\infty\) for
   the number of even departures through n odd steps. Removing
   the algebraicity hypothesis is open. See also the independent
-  unconditional scale bound in [SPANS](../section/SPANS.md).
+  unconditional bound for the number of interrupted runs
+  in [SPANS](../section/SPANS.md).
 
 ## Probabilistic statements
 
@@ -70,7 +79,8 @@ specified residue of a single ordinary trajectory.
 
 ### Checks
 
-From this directory run **lean -DwarningAsError=true** on
+In addition to the five-file build in [SAMPLES §5](SAMPLES.md#5-verified-lean-statement),
+from this directory run **lean -DwarningAsError=true** on
 [Endpoint.lean](Endpoint.lean), [Forced.lean](Forced.lean) and
 [Reverse.lean](Reverse.lean)
 separately, with Lean 4.36.0 and the imports indicated there.

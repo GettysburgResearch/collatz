@@ -193,3 +193,49 @@ Indeed the exact product includes the extra factor
 \(\prod_{j<n}(1+1/(3x_j))\) with \(x_j\) distinct positive
 odd states. Its log is \(O(\log n)\) by the harmonic sum
 even without an interval packing estimate.
+
+## 5. Verified Lean statement
+
+[EvenSquare.lean](EvenSquare.lean) proves the following precise
+version of (1) for the ordinary shortcut map. For integers
+\(m\ge10,\ x\ge0,\ n\ge2^{40m}\),
+\[
+      x+1\le 2^{2^{20m}}\qquad\Longrightarrow\qquad
+                         E_n(x)\ge m^2 .
+\]
+It also proves that more than j new even departures occur
+between \(2^{20j}\) and \(2^{20(j+1)}\) for \(j\ge10\)
+and \(x+1\le 2^{2^{20j}}\). These are
+Horizon.EvenSquare.square and Horizon.EvenSquare.annulus.
+The Lean proof uses a slightly different selection of periods
+and constants from (2). It verifies the square lower bound
+through to ordinary parities. The growth corollary and (2) at
+arbitrary N above are written arguments.
+
+With Lean and Mathlib 4.36.0 on the paths, compile from this
+directory in the following order, writing the indicated local
+module files for import by the next steps.
+
+```sh
+lean -DwarningAsError=true -o Samples.olean Samples.lean
+lean -DwarningAsError=true -o Scale.olean Scale.lean
+lean -DwarningAsError=true -o Lattice.olean Lattice.lean
+lean -DwarningAsError=true -o Compression.olean Compression.lean
+lean -DwarningAsError=true -o EvenSquare.olean EvenSquare.lean
+```
+
+- [Samples.lean](Samples.lean) proves §1 with signed integer
+  samples and errors, using \(B^d\) as the common denominator.
+- [Scale.lean](Scale.lean) specializes to a period \(64h\),
+  \(8d+1\) positive samples and errors at most \(2^{10h}\).
+- [Lattice.lean](Lattice.lean) finds the simultaneous
+  approximation and rounds to a multiple of 64.
+- [Compression.lean](Compression.lean) proves that the avoidance
+  of the middle \(59h\) positions in each period gives the
+  prohibited sampled recurrence.
+- [EvenSquare.lean](EvenSquare.lean) supplies the physical
+  scaled recurrence from the count of even departures, and
+  sums over the disjoint intervals.
+
+Both named final theorems report only propext,
+Classical.choice and Quot.sound as axioms.

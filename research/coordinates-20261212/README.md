@@ -4,6 +4,16 @@
 the shortcut map $T(2n)=n$, $T(2n+1)=3n+2$. This is an exploratory packet.
 A proof about an orbit must keep the same positive integer at every depth.
 
+## A fully checked lower bound on even steps
+
+[EvenSquare.lean](horizon/EvenSquare.lean) proves that the first
+$n$ shortcut steps from $x$ contain at least $m^2$ even departures if
+$m\ge10$, $x+1\le 2^{2^{20m}}$ and $n\ge 2^{40m}$. In particular this
+is $\Omega((\log n)^2)$ on every fixed positive trajectory.
+[The proof and build order](horizon/SAMPLES.md) use elementary
+integer sampling. This still allows zero asymptotic frequency of
+even steps.
+
 ## A test at the real and ternary places
 
 [One-sided strip](backward/STRIP.md) gives a proposed exact identity.
@@ -373,3 +383,7 @@ checks the exact sampled recurrence.
 the short integer relation and the finite upper bound for a
 late sample. [Scale.lean](horizon/Scale.lean) checks its use
 at a specific integral choice of sampling parameters.
+
+[Dyadic valuation weights](backward/DYADIC_TOWER.md) expresses
+a Fourier sum over the powers of two using the original orbit
+followed by a fair binary walk.
