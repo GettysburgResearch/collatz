@@ -385,3 +385,15 @@ It controls addition of many independent samples from an
 actual trajectory. In particular (2) is not an exclusion of
 a long trajectory as in (1), and does not treat a trajectory
 whose height is superpolynomial in its observed length.
+
+### Formal scope
+
+[PowerSums.lean](PowerSums.lean) proves the all-degree expansion
+of the leading power after the cancellation in (9), and the
+recovery and constant-direction statements in §5. It centers
+the return at its actual fixed point and uses the binomial
+theorem to undo the centering. The zeroth row in the Lean
+statement is automatic for samples of the same size. Local
+replay used Lean 4.36.0 and Mathlib with warnings as errors.
+The additive growth, information inequalities and subsequence
+arguments are written proofs.
