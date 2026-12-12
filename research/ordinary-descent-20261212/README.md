@@ -78,3 +78,7 @@ python -B riemann/check_bridge_trace.py
 [The trit likelihood ratio](riemann/BRIDGE_TRACE.md) characterizes escape along an ordinary odd orbit and has a bounded fractional moment for the finite multiplier-survivor law. [Positive-height lifts](riemann/POSITIVE_LIFT.md) realize the bounded-ratio words in two coordinates, without requiring a common ordinary integer.
 
 [Binary changes on high odd trajectories](noether/RUNS.md) extends a digit estimate of Liu to arbitrary odd multipliers in low windows and transfers it to every segment of H odd states with at least H bits each.
+
+[An almost quadratic digit bound](noether/DENSE.md) proposes a stronger exponent for the binary changes of powers of three and for high segments of odd Collatz paths. It uses a qualitative Subspace Theorem on the earlier rows of a run, with no effective constant claimed.
+
+[The phase of whole-orbit avoidance](avoidance/PHASE.md) proposes the leading term, including a nonconstant periodic factor and an exact first-entry analogue. It uses a [two-ended limit](avoidance/BOUNDARY.md) and a [local description of competing orbits](avoidance/LOCAL.md).
