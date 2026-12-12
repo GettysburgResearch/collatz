@@ -191,3 +191,10 @@ pairs of distinct states with gcd at least any prescribed power
 of the minimum. The deletion cost includes all large visits
 and an \(X^{1/3-0.0001}\) term. See the precise quantifiers
 and inputs there.
+
+[The order on an escaping component](law/COMPONENT.md) assigns
+a real coordinate to every odd trit unit in the component. The
+successive derived sets of the resulting compact ordered set
+correspond to successive integer grades. [Ordered](law/Ordered.lean)
+checks the topology under explicit assumptions and the arithmetic
+at changes of minimizing states.
