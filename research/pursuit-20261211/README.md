@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Which decay rate would give a worst-case time bound?
+
+[The finite gap test](measure/GATE.md) gives [Lean equivalences](measure/Gate.lean) for arrival of every integer and for a uniform logarithmic time bound. For the corresponding right-hand residue count the proposed written argument identifies **all positive moments** of the odd stopping time with weights \(x^{-2}\). Any exponential saving in the normalized count would force logarithmic stopping time, and even a vanishing factor would prove universal arrival. No such saving is assumed.
+
 ## How large can a competing predecessor be?
 
 [Competing inverse branches](independent/Independent12Exponential.md) starts with independent geometric gaps of positive logarithmic drift. With exponentially high probability, **every** alternative inverse word of at most the same depth, reaching the same ternary cylinder with a different final gap, has an exponentially smaller multiplier. The proposed proof uses the late-merger estimate in PR231. It applies to every ordinary lift of a successful finite word and leaves the issue of a single infinite trajectory unresolved.
