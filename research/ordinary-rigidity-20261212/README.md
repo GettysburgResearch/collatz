@@ -27,3 +27,7 @@ Thus every fixed such band sees the pair with positive lower frequency on an esc
 [The disagreement criterion](noether/ROTATION.md) gives a proposed necessary divergence with weights 1/(n √log(2n)) for three kinds of disagreement under a nonconstant orbit coloring. The argument compares entire logarithmic profiles at selected scales and uses the stated analytic inputs. Finiteness for the actual convergence indicator remains open.
 
 [The seven-bit argument and replay](iris/SEVEN_BAND.md) explain the one-step potential, the exact bound in Lean, and its consequences for possible escaping orbits.
+
+[Lean checks the arithmetic](jets/FORMAL.md) of the compressed frequency code and the clock congruences at both ends of a cold run. A [written reconstruction](noether/EXPONENTIAL_REVIEW.md) checks the scalar argument at the specified file hash.
+
+[Simultaneous coefficients at exponential moduli](noether/JET_EXTENSION.md) extends the scalar estimate to each fixed order of the two-variable numerator using integer lattices for the two divisibility tests. It supersedes the smaller modulus range above for fixed order. The exponents of the modulus and the polynomial precision are not uniform in that order.
