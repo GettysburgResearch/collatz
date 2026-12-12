@@ -139,3 +139,14 @@ rounding to a sufficiently fine grid of polynomial size.
 This gives high moments for a range of frequencies.
 [FewSums.lean](waves/FewSums.lean) checks separation on a piece,
 the rounded count and a symmetric kernel inequality.
+
+## Accuracy in the exponential relation
+
+[Quantitative counting](waves/QUANTITATIVE.md) proposes a uniform
+dependence on the residual precision for the preceding argument.
+It bounds the number of integer exponent tuples by
+$(W\log(2T))^A T^{A/W}$ when exponents have size at most T
+and cancellation is accurate through $W^A\log T$ natural-log
+units, subject to explicit lower bounds on proper subsums.
+The proof uses algebraic curves and smooth parametrization of
+restricted Pfaffian sets. It is written mathematics.
