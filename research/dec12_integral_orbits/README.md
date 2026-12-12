@@ -19,6 +19,11 @@ Both escape and a second cycle remain possible in the current arguments.
   [Record heights](independent/RECORDS.md) transports the estimate to
   bridges with nonlinear odd counts. [Three windows](independent/TRIANGLE.md)
   studies the critical case at arbitrary translations.
+  [Sums of contributions](independent/TRANSFERS.md) gives an upper
+  exponent 0.93413140 in that case and 0.9349763 for the barrier
+  through 1.8 times the binary length. [Joint recovery](curves/JOINT.md)
+  and [Lean](curves/Joint.lean) describe how several independent
+  contributions survive in one binary residue.
 * For a hypothetical cycle whose odd states all lie in \([s,4s)\),
   [signed pairs](curves/PAIRS.md) gives a proposed power bound for
   how often the errors of the ordered labels can fit a polynomial
@@ -67,9 +72,10 @@ cycles and escape via the limiting correlations.
 
 [The uphill search](coordinates/GROWTH.md) proves the exact connection
 to a first 00 or 010 in the parity tape. The finite search through
-80 bits of u, including a repeat that checks ties, puts the first
-such word at date at most 177 for every positive input below 2 to
-the power 82. An explicit input attains 177.
+86 bits of u, including checks for ties, gives exact maxima of 177
+and 199 for the first such date on positive inputs below \(2^{82}\)
+and \(2^{88}\), respectively. These are dates in the shortcut parity
+tape, counting the first departure as date zero.
 
 ## Same odd time, different binary costs
 
@@ -124,6 +130,11 @@ studies the distributions needed for nearly maximal growth.
   relates low information in the additive corrections to full entropy.
   [Every length](tensor/EVERY_LENGTH.md) obtains an
   anticoncentration statement in the limiting process.
+  [Prescribed displacements](tensor/DISPLACEMENTS.md) rules out
+  frequent partners near a given intermediate displacement.
+  [Two tracks](tensor/TWO_TRACKS.md) controls agreement of the
+  halving counts through unrestricted excursions between low visits.
+  [Lean](tensor/RunRecord.lean) checks the finite coding estimates.
 * [Geometric recovery](rectangles/RECOVERY.md) recovers starts from one
   rectangle of observations on distinct segments of comparable height.
   [Lean](rectangles/Geometric.lean) checks the decoding inequality.

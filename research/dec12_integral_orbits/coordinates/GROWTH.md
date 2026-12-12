@@ -13,6 +13,7 @@ gives an exact maximum.
 | --- | --- | --- | --- |
 | 67 | 149 | 112280107909113686471 | [growth67.txt](growth67.txt) |
 | 80 | 174 | 260480571520609270144063 | [growth80.txt](growth80.txt) |
+| 86 | 196 | 29254970568851687660263687 | [growth86.txt](growth86.txt) |
 
 For each row with maximum L **every positive** \(x<2^{K+2}\)
 has 00 or 010 **starting** at some shortcut date at most \(L+4\),
@@ -21,8 +22,11 @@ sharpened to the **exact maximum 177** by the tie check below.
 At \(x=2083844572164874161152502\), the first mark is 010 beginning
 at date 177. One even step brings it to the 80-bit row's example on
 the section, which takes 84 moves A and 30 moves B before failure.
-This bounds a single run of increasing edges.
-It leaves open arbitrary starts and infinitely many alternating
+At K equal to 86 the tie check gives an **exact maximum of 199**
+for \(x<2^{88}\), attained with the first mark 00 at
+\(x=234039764550813501282109494\).
+These results bound a single run of increasing edges.
+They leave open arbitrary starts and infinitely many alternating
 increases and decreases. The map here differs from the map
 \(4v\mapsto3v,\ 8v+7\mapsto9v+8\) of
 [PR 231](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/dimer/SEARCH.md).
@@ -86,6 +90,45 @@ python3 -B check_ties.py
 The last command by itself checks the recorded maxima and the
 witness. Completeness relies on the full C join. This is a second
 execution of the same algorithm with modified output and pruning.
+
+### The 86-bit row
+
+The full two-thread join counted 174,899,601,358 suffix
+addresses and 73,920,779,479 positive joins. The only group
+whose recorded maximum reaches 196 is \((p,q)=(51,40)\).
+Here we repeated just that entire group, logging every exit of
+cost at least 196 in [ties86.txt](ties86.txt). In this group
+the cost through the join is at most \(51+61+2=114\).
+The short-tail lookup can skip at most 13 more units of cost.
+It therefore cannot prune a maximizer, even with the original
+nonstrict comparison.
+
+The repeat gives the single maximizing u in the table.
+The two-step entrance is again impossible because that u is
+1 modulo 3. The value
+\(x=234039764550813501282109494=8u-2<2^{88}\) gives
+a one-step entrance, then 79 moves A and 39 moves B.
+The **first** mark is 00 beginning at date **199**.
+Thus 199 is the exact maximum first date below \(2^{88}\).
+
+[check_ties86.py](check_ties86.py) selects every maximal group
+from the full transcript. It inserts the group filter and exit
+logging into the C join and replaces the final full-run count
+assertion by a check of the maximum. The commands below use Bash.
+The displayed row comparison retains the original two-worker order.
+
+~~~sh
+python3 -B check_ties86.py --source > /tmp/ties86.c
+clang -std=c23 -O3 -Wall -Wextra -Werror -isystem "$(gcc -print-file-name=include)" -c /tmp/ties86.c -o /tmp/ties86.o
+gcc -pthread /tmp/ties86.o -o /tmp/ties86
+/tmp/ties86 86 51 0 2 > /tmp/repeat86.txt 2> /tmp/ties86.txt
+python3 -B check_ties86.py --rows | diff - <(sed '1d;$d' /tmp/repeat86.txt)
+cmp /tmp/ties86.txt ties86.txt
+python3 -B check_ties86.py
+~~~
+
+The last command checks the recorded exits and the witness.
+Completeness uses the full join and the restricted repeat.
 
 ## 2. A pair of sparse sets
 
@@ -212,6 +255,7 @@ clang -std=c23 -O3 -Wall -Wextra -Werror -isystem "$(gcc -print-file-name=includ
 gcc -pthread /tmp/growth.o -o /tmp/growth
 /tmp/growth 67 46 0 2 | diff - growth67.txt
 /tmp/growth 80 51 0 2 | diff - growth80.txt
+/tmp/growth 86 51 0 2 | diff - growth86.txt
 python -B check_growth.py /tmp/growth
 lean -DwarningAsError=true Growth.lean
 lean -DwarningAsError=true GrowthCode.lean
