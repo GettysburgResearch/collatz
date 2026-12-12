@@ -69,6 +69,10 @@ The [support bound for general rank](descent/PLUCKER.md) gives a [height cap for
 
 The [return calculation](descent/README.md#the-actual-return-clocks) sharpens the gap for an orbit avoiding 1. A return can always be selected after 41 or 53 odd departures. The first positive return can only take 12, 41 or 53 odd departures. The table also specifies exactly how many elapsed shortcut steps force a drop for each type.
 
+## Crossing a common level on escaping orbits
+
+[Normalized heights](symbolic/Symbolic63Crossings.md) select at most one crossing per distinct height even when all possible escaping components are included. The sum of reciprocal heights at these crossings tends to zero as the level tends to one. Controlling the probability mass in the predecessor sets needs a separate argument. [Lean](symbolic/Symbolic63Crossings.lean) verifies an elementary translated interval count for the labels.
+
 ## Real and 2-adic sums
 
 [Real fibers](arithmetic/REAL_FIBERS.md) constructs a set of parity words of Hausdorff dimension about 0.950 for **every** prescribed real inverse-series value below −1. The exact dimension is the binary entropy at log₃ 2. Even the same limiting proportion of ones can be imposed throughout this set. The 2-adic starting points remain distinct. The [explicit example with real starting value −5](symbolic/Symbolic63Series.md) has a [Lean check of the aperiodicity, repeated states, real error bound and disagreement modulo 128](symbolic/Symbolic63Series.lean). The example contradicts the initial distinctness assertion in Lemma 24 of López and Stoll (2021, v1). [Lean proves eventual injectivity](arithmetic/Corrected.lean) for rational inputs and checks [the block choice](arithmetic/RealBlocks.lean). Existence of an ordinary positive starting point in any such fiber is a separate question.
