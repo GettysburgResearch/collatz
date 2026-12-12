@@ -327,3 +327,9 @@ needed convergence from the extra-trit argument in MARKED.
 locations and proposes limiting constants for high moments
 in the specified noncritical regimes. [Farey checks](backward/check_farey.py)
 cover the arithmetic with both denominator factors.
+
+[Primitive fractions](backward/PRIMITIVE.md) tests one
+denominator in windows approaching inverse trit precision.
+[Local limits at rational angles](backward/MICROSCOPE.md)
+identifies the signed shell difference with the inward flux.
+Both arguments use (S).
