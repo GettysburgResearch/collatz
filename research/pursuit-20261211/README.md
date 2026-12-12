@@ -13,6 +13,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 [A summable defect](symbolic/Symbolic63Defect.md) compares a local ternary weight to the sum over all immediate odd predecessors. On any nonempty collection of escaping components the errors would be absolutely summable with a strictly negative signed total. The proposed limits of the weighted mass are different at opposite ends of the odd clock. [Lean](symbolic/Symbolic63Defect.lean) checks the finite recursion, counting and signed sum identities. The limiting argument is written. A uniform comparison between the local weight and the density of all predecessors along the escape is missing.
 
+## How many different parity blocks must occur together?
+
+[Counting exceptional length scales](pointwise/Pointwise63Greedy.md) gives a proposed double exponential bound in C for the number of dyadic intervals that can fail the arithmetic input to the [finite prefix theorem](complexity/PREFIX.md). On a density-one set of dyadic intervals common to all escapes, the first \(O(n(\log\log\log n)^2)\) parity bits would already contain \(\gg n\log\log\log n\) distinct length-n blocks. [Lean](pointwise/Pointwise63Greedy.lean) checks finite steps of the basis and counting arguments. The proof uses external quantitative results on rational subspaces and unit equations.
+
 ## How often must a low binary pattern occur?
 
 [Visits near the low end](pointwise/Pointwise63Frequency.md) For every nonempty word W and fixed integer \(A\ge0\), the proposed lower bound is \((1/3200-o(1))\log_2 N\log_2\log_2 N\) odd states showing W entirely in bit positions \([A,3A+C_W]\) by time N on any escape. The width works for all trajectories. [Lean](pointwise/Pointwise63Frequency.lean) checks the sparse clock, finite propagation and central rounding implication. The proof imports the arithmetic interval argument below.
