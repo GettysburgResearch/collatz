@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How large can a competing predecessor be?
+
+[Competing inverse branches](independent/Independent12Exponential.md) starts with independent geometric gaps of positive logarithmic drift. With exponentially high probability, **every** alternative inverse word of at most the same depth, reaching the same ternary cylinder with a different final gap, has an exponentially smaller multiplier. The proposed proof uses the late-merger estimate in PR231. It applies to every ordinary lift of a successful finite word and leaves the issue of a single infinite trajectory unresolved.
+
 ## What would a cycle confined below four times its minimum look like?
 
 [Strict convexity at fourfold spread](orbit/ORDER.md) folds each odd member into the interval from twice to four times the minimum. For a sufficiently large minimum, the proposed theorem forces the gaps between the sorted folded values to grow strictly, even across the wrap where the scale doubles. The [finite theorem in Lean](orbit/Orbit12Order.lean) takes the order, the exact tagged recurrence and a condition on the visits to the cut as hypotheses. The reduction from cycles and the logarithmic estimate are on paper.
