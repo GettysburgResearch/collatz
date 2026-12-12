@@ -16,7 +16,8 @@ gives an exact maximum.
 
 For each row with maximum L **every positive** \(x<2^{K+2}\)
 has 00 or 010 **starting** at some shortcut date at most \(L+4\),
-with the initial date zero. At K equal to 80 this gives date 178.
+with the initial date zero. At K equal to 80 this gives date 178,
+sharpened to the **exact maximum 177** by the tie check below.
 At \(x=2083844572164874161152502\), the first mark is 010 beginning
 at date 177. One even step brings it to the 80-bit row's example on
 the section, which takes 84 moves A and 30 moves B before failure.
@@ -49,6 +50,42 @@ the first two parities 11, 01, 10. In particular \(u\le 2^K\)
 when \(x<2^{K+2}\). [Growth.lean](Growth.lean) checks the exact
 location, both directions of the infinite-path equivalence on the
 section, the entrance and the transfer of a finite cutoff.
+
+### All maximizers at K equal to 80
+
+A repeat of the C join with one worker logged **every** exit at
+cost at least 174 in [ties80.txt](ties80.txt). The maximum length
+before the direct tail is only 108, including the possible overshoot,
+so every maximizer must reach the tail. The short lookup may now
+skip a case only at length strictly less than 174. Both exits
+can be inverted uniquely through the full length, since an A output
+is zero modulo 3 and a B output is 8 modulo 9. This gives exactly
+\[
+      u=260480571520609270144063,\qquad
+      u=847434199170829174735420.
+\]
+Both are 1 modulo 3. To attain date 178 would require two initial
+steps and \(L(u)=174\). The two-step entrance requires
+\(3x+5=16u\), hence \(u=2\bmod 3\). This rules it out. The
+one-step entrance from \(8u-2\) for the smaller u gives 177.
+
+For the repeat, [check_ties.py](check_ties.py) inserts exactly the
+extra pruning condition and an exit print into the C source.
+From this directory the commands are
+
+~~~sh
+python3 -B check_ties.py --source > /tmp/ties.c
+clang -std=c23 -O3 -Wall -Wextra -Werror -isystem "$(gcc -print-file-name=include)" -c /tmp/ties.c -o /tmp/ties.o
+gcc -pthread /tmp/ties.o -o /tmp/ties
+/tmp/ties 80 51 0 1 > /tmp/run80.txt 2> /tmp/ties80.txt
+cmp /tmp/run80.txt growth80.txt
+cmp /tmp/ties80.txt ties80.txt
+python3 -B check_ties.py
+~~~
+
+The last command by itself checks the recorded maxima and the
+witness. Completeness relies on the full C join. This is a second
+execution of the same algorithm with modified output and pruning.
 
 ## 2. A pair of sparse sets
 

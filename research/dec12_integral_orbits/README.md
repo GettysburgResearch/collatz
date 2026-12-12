@@ -34,8 +34,9 @@ cycles and escape via the limiting correlations.
 
 [The uphill search](coordinates/GROWTH.md) proves the exact connection
 to a first 00 or 010 in the parity tape. The finite search through
-80 bits of u puts the first such word at date at most 178 for every
-positive input below 2 to the power 82. One input attains 177.
+80 bits of u, including a repeat that checks ties, puts the first
+such word at date at most 177 for every positive input below 2 to
+the power 82. An explicit input attains 177.
 
 ## Same odd time, different binary costs
 
@@ -53,6 +54,14 @@ of PR 231. A separate elementary argument gives exponent 0.97.
 
 ## Constraints on a counterexample
 
+* [Geometric recovery](rectangles/RECOVERY.md) recovers starts from one
+  rectangle of observations on distinct segments of comparable height.
+  [Lean](rectangles/Geometric.lean) checks the decoding inequality.
+  [Three-bit bands](rectangles/BANDS.md) extends the entropy method to
+  normalized leading prefixes with no upper height bound.
+* [Excess trit precision](independent/OVERHANG.md) controls the cost of
+  inspecting extra trits of a random inverse address, averaged over
+  targets and allowing schedules of heterogeneous blocks.
 * [Local digit tests](excursions/LOCAL.md) bounds the fraction of dates
   near a lower barrier from which any prescribed band sees too few hits
   of a fixed binary word in the next logarithmically many steps. The band
