@@ -152,3 +152,7 @@ The same conclusion holds for any nonconstant primitive circular parity pattern 
 ## 4. What remains
 
 For a fixed period bound P, a prospective primitive cycle with b pieces must satisfy \(\log S\ll b/\log b\) and hence \(\log x_{\min}\ll b/\log b\). In particular, a **uniform** lower bound \(\log x_{\min}=\omega(b/\log b)\) on the proposed cycles would reduce that family to finitely many possible periods. An explicit bound on all survivors and a finite exclusion would still be needed. The argument above proves no such lower bound. For the two-branch problem this quantifies what a growing lower floor might accomplish in combination with [the finite tests](../dimer/SEARCH.md). It gives no contradiction for a cycle with many short runs.
+
+## Formal scope
+
+[Periodic.lean](Periodic.lean) proves the repeated-word formula, the two boundary terms before the common clock factors are applied, (8), and the divisibility and size inequality for a nonfixed one-copy action. [Mesh.lean](Mesh.lean) checks the rounding inequalities, total weight, centering bound and negative exponent calculation in (5)–(6). These are finite algebraic statements. The extraction from a positive trajectory, absence of a zero subsum, interval theorem, scale count and final asymptotics are written arguments. A shorter parity period d dividing S would yield a fixed point of an iterate of the positive-slope d-step affine map. Since that map is strictly increasing, the point would already be fixed by one copy, contradicting minimality of S.
