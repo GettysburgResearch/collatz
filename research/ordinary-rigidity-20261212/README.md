@@ -303,3 +303,11 @@ The last full replay at [e777025](https://github.com/GettysburgResearch/collatz/
 [HighSources.lean](pressure/HighSources.lean) derives the full signed estimate Tail by partial summation and an octave telescope. Its sole hypothesis is an unweighted comparison for the starting trit and an arbitrary terminal set.
 
 [Every dyadic fibre](iris/SOLENOID.md) proposes a uniform version of the class-size law including the zero fibre. In particular this predicts \(2^{n+1}/\sqrt{\pi n}\,(1+o(1))\) distinct residues of the affine numerator modulo \(2^n\), with all normalized moments on the occupied set of orders above \(-2\).
+
+## A fixed positive test and a converse about delayed starts
+
+[AtFour.lean](pressure/AtFour.lean) checks an alternative conditional equivalence with the same two inputs. It uses only the sum \(c_n\) of reciprocal starts arriving at 4 after n shortcut steps. [Four](pressure/FOUR.md) gives a written proof that the changes in this sequence are absolutely summable and that its limit is \(\frac12\log(4/3)\) times the logarithmic density of the usual basin. Achieving the full constant remains open.
+
+[Late visits](pressure/LATE.md) uses a moving cutoff in the arrival time. A single start x surviving through \(2N\) forces a weighted average of the deficits over \([N,2N]\) to be at least a constant times \(1/x\) up to an error smaller than any fixed inverse power of N. The proof also applies to very slow starts in the usual basin when the comparison uses the actual limit.
+
+[Middle grades](noether/RENEWAL.md) gives a separate test on just the binary words of weight \(\lfloor n/2\rfloor\). The written argument gives a local limit and a moderate-deviation correction.
