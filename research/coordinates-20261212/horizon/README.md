@@ -1,0 +1,78 @@
+# Forward orbits and high Fourier moments
+
+These are **proposed** research arguments. The finite statements
+in the two Lean files have been checked separately. No universal
+descent theorem is claimed.
+
+## Pointwise statements
+
+- [ENDPOINT](ENDPOINT.md) controls the sum of distances of
+  \((2/3)^s(1+T^N(x))\) from integers using the locations of
+  even departures on the actual trajectory. This gives a lower
+  bound for the Fourier transform of a fixed biased Bernoulli
+  convolution at that endpoint. A useful power upper bound
+  there remains open.
+- [LOCAL](LOCAL.md) improves a polynomial obstruction for
+  exponentially growing trajectories. If the corrected height is
+  algebraic of degree d, then \(r_n/n^{1/(d+2)}\to\infty\) for
+  the number of even departures through n odd steps. Removing
+  the algebraicity hypothesis is open. See also the independent
+  unconditional scale bound in [SPANS](../section/SPANS.md).
+
+## Probabilistic statements
+
+The [two laws](PRESSURE.md) are the dyadic shortcut starting
+residue with sign reversed and its ternary counterpart in reverse
+time. The common bias p is the one-bit probability of an odd
+departure. Put \(\alpha=\log_3 2\). The number n below is the
+exponent of the order of a character. All moment bounds require
+a sufficiently large fixed real power r depending on p.
+
+| Regime | Result for the sum of r-th powers of the moduli at order \(d^n\) |
+|---|---|
+| All \(0<p<1\) | [ALL](ALL.md) gives \(O(n^{-c r})\) without a Subspace Theorem. [BRIDGE](BRIDGE.md) gives \(n^{-(r-1)/2+o(1)}\) as an upper bound. |
+| \(d=2,\ p>\alpha\) or \(d=3,\ p<\alpha\) | [SUM](SUM.md) beats every inverse power of n for a single fixed r. |
+| \(d=2,\ p<\alpha,\ p\ne1/2\) or \(d=3,\ p>\alpha\) | [RESONANCE](RESONANCE.md) gives the matching exponent \(-(r-1)/2\) and a local limit for large individual frequencies. |
+| \(d=2,\ p=1/2\) | Every nontrivial coefficient is zero by the parity-word bijection. |
+
+For sufficiently many independent copies with arbitrary unit
+multipliers, these imply a continuous density and uniform relative
+error from Haar measure exponentially small in the number of
+copies, even at individual residues of arbitrarily large depth.
+There is no established transfer of these estimates to the
+specified residue of a single ordinary trajectory.
+
+### Dependencies
+
+1. [CARRY](CARRY.md) obtains a strict gain on **exact** rational
+   four-word sums under a finite drift test. [PRESSURE](PRESSURE.md)
+   relates exact rational energies at a common grade to the
+   exponential rate of the congruence energies. [HIGH](HIGH.md)
+   proves a strict saving at exact targets with many independent
+   arms under real contraction. These are separate from the
+   summability arguments.
+2. [SPARSE](SPARSE.md) supplies the arithmetic input to
+   [SUM](SUM.md). [MASK](MASK.md) supplies the mixed-pair
+   occupation argument for [ALL](ALL.md).
+3. [BRIDGE](BRIDGE.md) modifies the estimates in ALL and MASK
+   after conditioning on total clock time. It uses the arithmetic
+   separation in [SEPARATION](SEPARATION.md).
+4. [REAL](REAL.md) uses the arithmetic lemma of SEPARATION for a
+   real Fourier bound. RESONANCE uses REAL and SUM to control
+   the tails of a line sum over solenoid characters.
+
+### Checks
+
+From this directory run **lean -DwarningAsError=true** on
+[Endpoint.lean](Endpoint.lean) and [Forced.lean](Forced.lean)
+separately, with Lean 4.36.0 and the imports indicated there.
+Use **python -B** on each check script. The arithmetic checks
+concern finite identities and bounds only.
+
+| Check | Scope |
+|---|---|
+| [check_endpoint.py](check_endpoint.py) | Shifted endpoint identity and integer exceptions |
+| [check_carry.py](check_carry.py) | Four-arm drift certificates at block lengths 1 and 5 |
+| [check_sum.py](check_sum.py) | Paired lifts, masks and first disagreements |
+| [check_forced.py](check_forced.py) | Reverse lifts and forced-gap congruences |
+| [check_resonance.py](check_resonance.py) | Rational reversal and phase identity, with floating samples of the local limit |

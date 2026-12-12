@@ -279,3 +279,12 @@ interval, except at a power-saving fraction of the dates on
 a sufficiently long stretch. It uses a real phase estimate far
 beyond the frequency range from rotation discrepancy alone.
 It does not cover short passages through a height band.
+
+[Stripping powers of three](backward/THREE_FACTORS.md) extends
+the centered rational sum to all odd denominators. An escape
+would give a squared logarithm in the proposed lower bound
+for its aggregate excess.
+
+[Clock entropy](horizon/CLOCK.md) removes subpower factors
+from the primitive Fourier upper bounds by a quantitative
+two-list version of the signed scale argument.
