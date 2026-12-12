@@ -3,6 +3,7 @@
 #include <cassert>
 #include <cstdint>
 #include <iostream>
+#include <map>
 #include <vector>
 
 using U = std::uint32_t;
@@ -14,7 +15,13 @@ using namespace std;
 #error This checker requires assertions
 #endif
 
+#ifdef TERNARY_ANCESTORS
+constexpr int d = 10, h = 512, L = 800, H = h*21;
+constexpr bool extended = true;
+#else
 constexpr int d = 8, h = 512, L = 800, H = h*25;
+constexpr bool extended = false;
+#endif
 constexpr W S = 1<<20, b = 6*S;
 constexpr U A = (1U<<31)-1;
 
@@ -37,6 +44,24 @@ vector<W> potential(int j){
     return B;
 }
 
+// Lower bound for the maximum gain over legal inverse paths.
+// Start from one, then multiply by 3/2^t at a legal incoming odd step.
+// Values are rounded down in units of 1/S.
+vector<W> gain(int j){
+    if (j==0) return {S};
+    auto prev=gain(j-1);
+    int M=prev.size()*3;
+    vector<W> G(M,S);
+    for(int r=0;r<M;r++){
+        int y=r;
+        for(int t=1;t<=8;t++){
+            y=2*y%M;
+            if(y%3==1) G[r]=max(G[r], (3*prev[y/3])>>t);
+        }
+    }
+    return G;
+}
+
 void output(I n){
     if(n>=10)output(n/10);
     cout<<int(n%10);
@@ -45,6 +70,8 @@ void output(I n){
 int main(){
     auto B=potential(d);
     int M=B.size();
+    auto gains=gain(d);
+    map<W,size_t> groups;
     assert((4*S)%h==0);
     assert(*max_element(B.begin(),B.end())<=1023*S);
     // Grid values and raw updates all share the potential denominator.
@@ -59,7 +86,7 @@ int main(){
         assert(i<h || even[i]==G[i-h]);
     }
     struct Res {int r,e,o,ie,io;};
-    struct Cell {int r,i; W width;};
+    struct Cell {int r,i; W width; size_t group;};
     vector<Res> residues;
     vector<Cell> cells;
     auto half=[M](int x){x%=M;return x%2?(x+M)/2:x/2;};
@@ -76,7 +103,10 @@ int main(){
         assert(lo>2*G[0] && hi<=2*G.back());
         for(int i=index(G, (lo+1)/2); i<H && 2*G[i-1]<hi;i++){
             W l=max(lo,2*G[i-1]),u=min(hi,2*G[i]);
-            if(u>l)cells.push_back({o,i,u-l});
+            if(u>l){
+                auto it=groups.emplace(gains[r],groups.size()).first;
+                cells.push_back({o,i,u-l,it->second});
+            }
         }
     }
     // a stores A times an upper survival probability for m-1 bits.
@@ -87,10 +117,21 @@ int main(){
         z[r.r].assign(H+1,A);
     }
     cout<<d<<" "<<M<<" "<<h<<" "<<L<<" "<<A<<" "<<S<<" "<<cells.size()<<" "<<*max_element(B.begin(),B.end())<<endl;
+    if(extended){
+        for(auto kv:groups) cout<<kv.first<<" ";
+        cout<<'\n';
+    }
     for(int m=1;m<=L;m++){
         I t=0;
-        for(auto c:cells)t+=I(c.width)*a[c.r][c.i];
-        cout<<m<<" "; output(t); cout<<'\n';
+        vector<I> tg(groups.size(),0);
+        for(auto c:cells){
+            I v=I(c.width)*a[c.r][c.i];
+            tg[c.group]+=v;
+            t+=v;
+        }
+        cout<<m<<" "; output(t);
+        if(extended) for(auto kv:groups){cout<<" ";output(tg[kv.second]);}
+        cout<<'\n';
         if(m==L)break;
         for(auto r:residues){
             auto* E=a[r.e].data();auto* O=a[r.o].data();auto* out=z[r.r].data();
