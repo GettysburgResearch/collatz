@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How far beyond the first fair bits does a bias appear?
+
+[The mesh clock](measure/MESH_CLOCK.md) studies the mean excess of odd over even inputs in the first \(N+m\) steps from positive numerators through \(2^N\) with denominator \(3^{N/2}\), N even. The first N parities are [exactly fair in Lean](measure/MeshClock.lean). The proposed estimate for \(m\to\infty,\ m=o(\sqrt N)\) is \(O(m^2/\sqrt N)\). A single positive counterexample would attain this order, while universal convergence would give little-o. The proof retains the count at time N in the approximation by the one-sided Fourier profile.
+
 ## How soon must an ordinary orbit enter the interval?
 
 [The short window argument](arithmetic/SHORT_BAND.md) and [Lean proof](arithmetic/ShortBand.lean) sharpen the earlier bounds here to 167 odd departures from every positive start and 52 anywhere on an orbit avoiding 1. The change in height across visits remains open.
