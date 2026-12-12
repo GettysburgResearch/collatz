@@ -60,3 +60,5 @@ python -B riemann/check_record_cones.py
 [Exponential cost of late merging](path/LATE.md) uses one biased parity driver in the positive-drift regime, with a second arm on the same affine chart. The exact terminal equality and the exclusion of early agreement are essential.
 
 [Stationary parity with a biased driver](path/BIASED.md) replaces the uniform driving bits by a Bernoulli law. Under the stated entropy inequality, including bias 3/4, it proposes a classification for any finite number of arms. The two-coordinate statement allows every nondegenerate bias.
+
+[Distinct terminal gaps](kepler/TRANSVERSE.md) uses the exponential late-merge estimate to obtain an integrability gain for collision terms. [The finite-depth tail](kepler/CUTOFF.md) derives a Gaussian transition under the stated analytic inputs.
