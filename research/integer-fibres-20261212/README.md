@@ -61,3 +61,15 @@ length at most $N^\theta$. The argument also treats different
 periodic pieces under a cumulative odd-count hypothesis.
 [Variable.lean](phases/Variable.lean) checks the finite moving
 exponents and obstruction using a pinned lemma from PR 233.
+
+## A gap for the simultaneous fourfold and valuation restrictions
+
+[Fourfold](cycles/Fourfold.md) gives a proposed period bound
+$p\le s^{133/400+o(1)}$ along any sequence of primitive cycles with
+minimum $s$ in which all but $o(p)$ odd departures have both
+$x_i<4s$ and $a_i\le 2$. The exponent is strictly below $1/3$.
+Combining this with the external two-logarithm estimate in that note
+excludes such a sequence. This is a restriction on two observables
+together. The [Lean certificate](cycles/FourfoldRates.lean) covers
+finite rate calculations and concatenation. The arithmetic injection,
+recursive counting and limiting arguments are written.
