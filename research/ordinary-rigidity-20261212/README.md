@@ -6,6 +6,14 @@
 
 The starting branch is main at `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. [PR229](https://github.com/GettysburgResearch/collatz/tree/0ef38ad5a2843bd892590e89bf2aca6f3032a391/research/pursuit-20261211) is a separate exploratory source. Each argument states its own dependencies.
 
+## A single finite sum for universal convergence
+
+[CollatzSign.reduction](pressure/CertifiedReduction.lean) proves a conditional equivalence in Lean. Assuming the two counting estimates detailed in [the proof guide](pressure/FORMAL.md), all positive orbits hit 1 if and only if
+\[
+  \limsup_{n\to\infty}\frac1n\sum_{x=1}^{2^n}\frac{(-1)^{T^n x}}{x}\ge0.
+\]
+Every term uses exactly n shortcut steps. The Lean statement writes the upper-limit condition with explicit quantifiers. The analytic inputs are a [trit comparison](pressure/HighSources.lean) and a [visiting bound](pressure/Visits.lean). Both have written sources outside the formal proof. The sign bound itself is open.
+
 ## Suggested starting points for review
 
 * [The sharp moment criterion through order two](pressure/SHARP.md) proposes the exact upper range of strong powers above one for biases at least one half. [Lean](pressure/Moment.lean) verifies the finite count and mixing inequalities.
