@@ -1,6 +1,6 @@
 # An exact search for the two-branch problem
 
-**Computational result.** Every positive \(Q<2^{160}\) eventually leaves the domain of
+**Computational result.** Every positive \(Q<2^{180}\) eventually leaves the domain of
 \[
          H(4b)=3b\quad (U),\qquad H(8b+7)=9b+8\quad (V).
 \]
@@ -10,7 +10,7 @@ The target is [Yolcu, Aaronson and Heule, Conjecture 4.14, p. 32](https://d-nb.i
 \[
     48b+43\to72b+65\to108b+98\to54b+49 .
 \]
-An infinite positive H path gives a shortcut trajectory that avoids 1, 5 mod 8 and 7 mod 8. Conversely an infinite such trajectory from x gives a positive infinite H path from some \(Q\le x\). [TwoBranch.lean](TwoBranch.lean) proves the two directions for sets of states closed under the relevant steps, the entrance bound, and injectivity of H. One can use the set of states on an infinite path, or iterate the unique successor in a nonempty such set. The result also rules out a nonconvergent shortcut trajectory avoiding 5 and 7 modulo 8 from every \(x<2^{160}\).
+An infinite positive H path gives a shortcut trajectory that avoids 1, 5 mod 8 and 7 mod 8. Conversely an infinite such trajectory from x gives a positive infinite H path from some \(Q\le x\). [TwoBranch.lean](TwoBranch.lean) proves the two directions for sets of states closed under the relevant steps, the entrance bound, and injectivity of H. One can use the set of states on an infinite path, or iterate the unique successor in a nonempty such set. The result also rules out a nonconvergent shortcut trajectory avoiding 5 and 7 modulo 8 from every \(x<2^{180}\).
 
 ## First loss of slope
 
@@ -56,8 +56,10 @@ Compile with a C23 Clang supporting unsigned 320-bit integers and a GCC linker, 
 sh build.sh
 python -B join.py 136 254 > run136.txt
 python -B join.py 160 295 > run160.txt
+python -B join.py 180 315 > run180.txt
 diff j136.txt run136.txt
 diff j160.txt run160.txt
+diff j180.txt run180.txt
 ~~~
 
 Alternatively, the following **only check the counts and transcript structure** plus the small-input and dilation checks. They do not replay the joins.
@@ -65,9 +67,10 @@ Alternatively, the following **only check the counts and transcript structure** 
 ~~~sh
 python -B join.py 136 254 --read j136.txt
 python -B join.py 160 295 --read j160.txt
+python -B join.py 180 315 --read j180.txt
 ~~~
 
-Rows list K, split threshold, i, j, q, prefix count, suffix count, bucket probes that inspected a stored item, direct calls, total additional steps, longest such tail, and largest exit. The final line gives the dilation maximum, totals of columns six through ten, and greatest additional length. At K = 160 the computation tested 131,501,742 prefixes and 290,740,938 suffixes in groups, making 120,587,096 direct calls. The longest additional tail had 23 steps.
+Rows list K, split threshold, i, j, q, prefix count, suffix count, bucket probes that inspected a stored item, direct calls, total additional steps, longest such tail, and largest exit. The final line gives the dilation maximum, totals of columns six through ten, and greatest additional length. At K = 160 the computation tested 131,501,742 prefixes and 290,740,938 suffixes in groups, making 120,587,096 direct calls. The longest additional tail had 23 steps. At K = 180 the corresponding counts were 476,896,167 prefixes, 10,402,636,241 suffixes, 4,180,256,245 direct calls and a longest additional tail of 21 steps.
 
 ## Separate elementary search
 

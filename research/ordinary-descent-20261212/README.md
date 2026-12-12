@@ -51,11 +51,11 @@ python -B riemann/check_bridge_trace.py
 
 [Adding log height to the transfer](kepler/FRONT.md) gives an invariant measure with unequal left and right limits. This example is off the positive integer diagonal.
 
-[The two-branch map](dimer/SEARCH.md) treats avoidance of 5 and 7 modulo 8. Lean checks the relation to shortcut trajectories. An independent C and Python computation gives termination for this restricted map through all positive inputs below 2^160.
+[The two-branch map](dimer/SEARCH.md) treats avoidance of 5 and 7 modulo 8. Lean checks the relation to shortcut trajectories. An independent C and Python computation gives termination for this restricted map through all positive inputs below 2^180.
 
 [Pointwise ternary limits](riemann/TERNARY_TRACE.md) and [their dimension spectrum](riemann/TRIT_SPECTRUM.md) concern every ternary point, including exceptional ones. The inputs on the strict kernel and the scope of the finite formal checks are stated separately.
 
-[Cycle lengths for the two-branch map](dimer/LENGTHS.md) charges reciprocal weights to distinct endpoints and uses several low circuit starts. The proposed proof derives at least 2233 circuits and more than 3.30 × 10³¹ odd steps from the search input.
+[Cycle lengths for the two-branch map](dimer/LENGTHS.md) charges reciprocal weights to distinct endpoints and uses several low circuit starts. The proposed proof derives at least 2543 circuits and more than 6.16 × 10³⁵ odd steps from the search input.
 
 [The ternary spectrum](kepler/SPECTRUM.md) studies eigenvectors in Haar spaces. [The collision limit](kepler/COLLISION.md) proposes an answer to the increment question in Weaver’s paper 146 using two residual addresses on each cylinder.
 
