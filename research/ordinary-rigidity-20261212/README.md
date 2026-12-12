@@ -193,3 +193,5 @@ In particular if a binary label is invariant above a fixed height and has mean s
 [Long small phases](iris/CARRIES.md) force many nonzero integer carries after a departure, with a bound on the sum of logarithmic costs even for overlapping time intervals. This is a possible way to control rare frequencies.
 
 [Rotation of a ternary window](ramanujan/ROTATE.md) proves a conditional smoothing inequality with a cost proportional to the remaining entropy deficit. It includes a direct proof of a power bound on refinement information for homogeneous blocks with surplus entropy. The additional random rotation and high-probability spreading hypotheses in the last section are separate conditions.
+
+[Fourier reduction](pressure/TRANSFER.md) studies a different family with independent blocks of prescribed total. Failure of square integrability would yield an invariant measure of infinite mass with positive uncertainty in its next choice, even given the entire state history. Nonzero carries would be recurrent but of zero frequency. This isolates an entropy problem on a bounded real recurrence.
