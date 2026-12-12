@@ -333,3 +333,9 @@ denominator in windows approaching inverse trit precision.
 [Local limits at rational angles](backward/MICROSCOPE.md)
 identifies the signed shell difference with the inward flux.
 Both arguments use (S).
+
+[The second maximum](section/RUNNER_UP.md) reduces all
+second places of the Syracuse trit distribution to one
+explicit family, with a bounded number of candidates at
+each depth. Its strict comparison uses two finite integer
+checks and no strict-column assumption.
