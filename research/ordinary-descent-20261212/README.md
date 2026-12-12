@@ -52,3 +52,5 @@ python -B riemann/check_record_cones.py
 [The two-branch map](dimer/SEARCH.md) treats avoidance of 5 and 7 modulo 8. Lean checks the relation to shortcut trajectories. An independent C and Python computation gives termination for this restricted map through all positive inputs below 2^160.
 
 [Pointwise ternary limits](riemann/TERNARY_TRACE.md) and [their dimension spectrum](riemann/TRIT_SPECTRUM.md) concern every ternary point, including exceptional ones. The inputs on the strict kernel and the scope of the finite formal checks are stated separately.
+
+[Cycle lengths for the two-branch map](dimer/LENGTHS.md) charges reciprocal weights to distinct endpoints and uses several low circuit starts. The proposed proof derives at least 2233 circuits and more than 3.30 × 10³¹ odd steps from the search input.
