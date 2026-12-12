@@ -341,11 +341,17 @@ of the non-shortcut map do not change the minimum.
 
 ## Checks
 
-[Kernel.lean](Kernel.lean) checks the determinant identity,
-the bilinear estimate and the induction on two binary set trees
-against an arbitrary tree of four-way orientation choices, given
-the scalar inequality (6) for the weights. The scalar calculus,
-Subspace Theorem application and asymptotics are written arguments.
+[Kernel.lean](Kernel.lean) proves (5) on two binary set trees
+against an arbitrary tree of four-way orientation choices. This
+includes the scalar maximum (6) for the weights, for all $r>1$
+with the corresponding $d,\Lambda$. To check monotonicity of
+$(t^{100}-1)/(t^{87}-t^{13})$, Lean uses the derivative numerator
+$t^{12}H(t^2)$ with
+$H(y)=13(y^{87}-1)-87(y^{50}-y^{37})$. Here $H(1)=0$,
+$H'(y)=87y^{36}G(y)$, $G(y)=13y^{50}-50y^{13}+37$,
+$G(1)=0$ and $G'(y)=650y^{12}(y^{37}-1)\ge0$ on $y\ge1$.
+The CRT reduction, Subspace Theorem application and asymptotics
+are written arguments.
 [check_kernel.py](check_kernel.py) certifies the logarithmic
 bounds by rational arithmetic and exercises the moving cut,
 CRT equations and triangular output rule on short paths.

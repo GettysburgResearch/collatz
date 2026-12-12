@@ -275,7 +275,7 @@ of length H. Its stopping argument gives an exponent 0.06325 for the
 finite barrier estimate, and 0.06324 for the relative number of starts
 up to X whose entire trajectories stay above R via the cited transfer
 theorem. The proof uses a moving split and a weighted binary matrix.
-[Kernel.lean](bands/Kernel.lean) proves the finite induction given the
+[Kernel.lean](bands/Kernel.lean) proves the finite induction and the
 scalar inequality. [check_kernel.py](bands/check_kernel.py) provides
 rational enclosures. The implicit constants are ineffective.
 
