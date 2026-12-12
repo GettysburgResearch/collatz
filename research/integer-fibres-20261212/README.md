@@ -526,3 +526,11 @@ escaping component. It identifies all finite polynomial moments of
 the later masses with logarithmic moments in one row, including a
 Shannon entropy criterion at order one. No lower growth rate along a
 chosen escaping path is assumed.
+
+## Repeated words on one calendar
+
+[Simultaneous neighbor codes](cycles/WINDOW_CODES.md) bounds the
+total number of distinct configurations next to arbitrarily many
+shared words. A single integer recovers an entire tuple of lists
+by mixed radix decoding. See [WindowCodes.lean](cycles/WindowCodes.lean)
+for the counting theorem.
