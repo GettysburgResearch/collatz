@@ -1,6 +1,6 @@
-# Review guide for the eight-hour pass
+# Review guide for the December 11–12 passes
 
-**Collatz remains open.** We have neither a proof nor a counterexample. The [index](README.md) records the investigations, including weaker bounds superseded below. The first section here gives a formally checked result about every ordinary positive integer. The remaining sections describe proposed arguments for review. The Lean files associated with those notes verify particular steps. No priority claim is intended.
+**Collatz remains open.** We have neither a proof nor a counterexample. The [index](README.md) records the investigations, including weaker bounds superseded below. The entry and return section gives a formally checked result about every ordinary positive integer. Other sections distinguish proposed arguments from formally checked steps. The Lean files associated with those notes verify particular steps. No priority claim is intended.
 
 ## Entry and return above powers of two
 
@@ -9,6 +9,46 @@ Use the shortcut map \(T\) and count steps with an odd input. From every positiv
 On that hypothetical orbit one can then choose a return after **41 or 53** odd departures. The [return proof](descent/Direct63Return.lean) records the change in k exactly. If a is the total number of shortcut steps, the change is \(65-a\) or \(84-a\), respectively. The choices depend on the actual trajectory. To use `Direct63.convergence_of_drops`, prove that a finite string of these returns from each section point has negative total change or encounters the checked low range. **This premise remains open.** Small gaps between visits alone do not imply a drop.
 
 Run `python3 research/pursuit-20261211/replay.py` from the repository root with Lean 4.36.0 on PATH to replay all the Lean files, including the finite check below 2048.
+
+## Second eight-hour pass
+
+* **The full convergence question.** [The gap test](measure/GATE.md)
+  translates all-start arrival, and separately logarithmic time, into
+  finite exclusions with explicit bounds. [Lean](measure/Gate.lean)
+  checks both equivalences. Proving the required exclusion over all
+  input scales is the missing step. The proposed moment estimates
+  in §2 of the note rely on the analytic results below.
+* **Escape and competitors.** [All clocks](measure/ALL_CLOCKS.md)
+  allows arbitrary odd counts and joining dates, starting from
+  [shorter paths](orbit/CLOCKS.md). Formula (4) bounds the union
+  of exceptional ternary classes without a factor for the length
+  of observation. In the written argument the binary series K
+  converges exactly on ordinary escaping trajectories. The
+  formal survival theorem uses independently chosen binary
+  and ternary inputs. The positive-integer pairing is essential.
+  [Lean](measure/AllClocks.lean) checks the integer comparisons.
+  [The clock spectrum](orbit/SPECTRUM.md) uses two estimates from
+  PRs 230 and 231. Only §6 of All clocks relies on those inputs.
+* **The analytic approach.** [An invariant distribution](weights/BALANCE.md)
+  gives the two endpoint tests and [the square sum](weights/PROFILE_ENERGY.md)
+  controls the primitive Fourier coefficients in aggregate. Neither
+  determines the individual positive endpoint. [A discrete
+  count](weights/PAIR_CHECK.md) is checked independently of the
+  analytic estimates. [The isolated grid](weights/MESH.md)
+  distinguishes the critical denominator from nearby shifts.
+* **Cycles.** [Order](orbit/ORDER.md) and [unequal rank
+  intervals](independent/Independent12Sign.md) impose finite
+  geometric restrictions at exactly fourfold spread. In conjunction
+  with entropy, [coding a triple](measure/TRIPLE_CODES.md) gives a
+  written upper period exponent below 0.434 without the Subspace
+  Theorem. [The previous argument](descent/DIRECTIONS.md)
+  using that theorem still gives the stronger exponent below
+  0.397. An exponent strictly below one third would suffice here
+  with the logarithm ratio input in Parity rank.
+
+Refer to the [index](README.md) for the separate results and to the
+[PR description](https://github.com/GettysburgResearch/collatz/pull/229)
+for the commit of the most recent complete replay.
 
 ## A counting target for full convergence
 
