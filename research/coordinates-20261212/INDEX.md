@@ -90,6 +90,15 @@ unconditional scale-count theorem.
 
 ## Cycles and two trajectories
 
+[Clock discrepancy on signed rational cycles](returns/SPAN.md)
+gives an order test at the actual reduced denominator.
+[Examples attaining the bound](returns/SHARP.md) exhibit
+exponentially many primitive positive rational cycles with
+height ratios tending to nine along the indicated sequence.
+[Span.lean](returns/Span.lean) and [Sharp.lean](returns/Sharp.lean)
+check the crossing inequalities, finite tables and certificates.
+[Finite tests](returns/test_span.py) check 477 examples.
+
 [Multiple cycle clocks](returns/SHEETS.md) proposes a strict reciprocal
 sum inequality at every cut of the sorted dyadic labels in a noncoprime
 cycle. It does not exclude the coprime case.
@@ -379,6 +388,9 @@ the multiplicity exponents and the joint law of the nearest
 changes to the left and right. Two blocks of matching log
 width have exactly the same sets of early counted classes
 with probability tending to one in the specified regime.
+[Landscape.lean](section/Landscape.lean) proves the first
+contraction window and grade-contact lemmas. [Exact tests](section/test_landscape.py)
+check the slides and the contraction estimates.
 
 [Moving configurations](section/MOVING.md) extends the fixed
 cuts of [PR 230, INTERFACE](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/iris/INTERFACE.md)
