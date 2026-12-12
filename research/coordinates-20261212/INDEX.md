@@ -13,6 +13,15 @@ Return to the [packet overview](README.md) for the main results, starting eviden
 
 ## Individual trajectories and sparse departures
 
+[Three parity words](returns/CUBIC.md) gives a lower bound of
+order $n^{1/0.9346}$ for every fixed positive power mean of n
+consecutive distinct shortcut states. It also proves a bound on
+the number of starts in a translated interval whose trajectories
+neither halve nor rise by the stated factor at the sample dates.
+[Cubic.lean](returns/Cubic.lean) verifies the moment inequality
+and exponent comparison. The [finite checks](returns/test_cubic.py)
+cover the carry identity and numerical moments.
+
 [Even departures](horizon/SAMPLES.md) gives an elementary
 proposed lower bound of order $(\log N)^2$ on every ordinary
 trajectory, counting even steps with multiplicity. This
