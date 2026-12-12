@@ -151,3 +151,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## How many dyadic rationals are reachable?
 
 [Reachable values](grid/DYNAMICS_REACH.md) considers the two affine maps with no parity restriction. Count distinct outputs in $[1,4)$ of exact denominator $2^k$, over arbitrary finite words starting at one positive integer x. The proposed upper bound for a bounded ordinary orbit is $O_x(2^k/\sqrt k)$. An escape forces at least a further factor of order $\sqrt{\log k}$. [DynamicsReach.lean](grid/DynamicsReach.lean) verifies the denominator split and the finite counting arguments. The required general upper bound and exclusion of extra cycles remain open.
+
+## Shorter intervals at high altitude
+
+[Progressions and digits](rotation/SUPERLOG.md) proposes a power saving for the fraction of odd states in any one residue class modulo d on an orbit segment of length at least $S^\eta$ confined between S and a constant times S, for $S^\epsilon\le d\le S$ and fixed positive $\eta,\epsilon$. It also gives estimates for shorter segments by combining bilinear exponential sums with the rotation argument. [SuperlogWords.lean](rotation/SuperlogWords.lean) verifies the exact continuation formula under a fixed low prefix and the weighted parity count used for the saving.
