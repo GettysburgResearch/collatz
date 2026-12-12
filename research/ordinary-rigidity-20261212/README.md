@@ -262,3 +262,5 @@ At [abf6620](https://github.com/GettysburgResearch/collatz/commit/abf662001ea39c
      \mathbb E K_n=\mathcal D\sqrt{n/(2\pi)}+C_0+O(n^{-1/2}).
 \]
 It sharpens the lower limit and sublinear upper bound of PR 215. The unrestricted collision energy is \(\mathcal D n+C_1+O_A(n^{-A})\) for every fixed A. These are written proofs, with the joint mixing and cubic cap taken from the cited literature. The tilt \(3/4\) is distinct from the entropy threshold for absolute continuity.
+
+[At a fixed total](pressure/ROWS.md) the same calculation predicts order \(n^{1/4}\) for the conditional mean at central totals under the tilt, with an explicit crossover to the much larger means from rare totals. [Lean](pressure/SplitTransfer.lean) verifies the finite inequality transferring the mixing estimate through restricted products. [An integer replay](pressure/check_clocks.py) checks the two-clock recurrences directly on 199,139 words through depth 10 with totals at most 18.

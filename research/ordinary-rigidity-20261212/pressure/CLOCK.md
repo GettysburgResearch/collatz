@@ -156,3 +156,31 @@ summing (6) at d zero through \(\lfloor nx\rfloor\), including the
 mass one of identical words. The second follows from (2).
 Neither selects a smaller ordinary start on a prescribed orbit.
 
+
+## 3. Formal check of the product estimate
+
+[SplitTransfer.lean](SplitTransfer.lean) proves a version of the
+estimate for (4) on any finite set of indices, with any allowed
+subset of ordered pairs and any nonnegative cell weights. Take
+the indices to be (gap, clock), the allowed pairs to have different
+gaps, and write \(U,V\) for the two mass functions and \(X,Y\)
+for the corresponding sums of allowed products at each cell.
+For \(B,T>0\) and the exponent of SPLIT (1), the total absolute
+error **before** forgetting the indices and integrating in z is
+bounded in integrated norm by
+\[
+ B \|\text{input discrepancy}\|_1+
+ (2T/B)\int(U+V)\,dm+
+ T^{-\epsilon}\int(X^{1+\epsilon}+Y^{1+\epsilon})\,dm.
+\]
+Use \(T=\sqrt B\) and \(B=j^K\) for sufficiently large K.
+Exhaust the countable indices by finite subsets, using monotone
+convergence on the left and the same full right hand bound.
+Thus the transfer also holds while the residue and both first
+letters are retained. The passage to the limit, SPLIT and the
+mixing and Fourier arguments are written proofs.
+
+[Fixed rows](ROWS.md) disintegrates the result by the common
+clock. At typical totals under Q the conditional mean grows
+only like \(n^{1/4}\).
+
