@@ -84,3 +84,12 @@ extension to $B\le7.3414$ assumes an inverse theorem in PR 231.
 [ReverseRemainder.lean](bands/ReverseRemainder.lean) verifies
 the remainders' interval bounds and the relation between the two
 coding costs.
+
+## A Fourier condition near the minimum
+
+[Short frequencies](cycles/WIENER.md) gives a necessary concentration
+of an explicit product on the initial frequency interval if a long
+odd segment spends at least a fraction $1-10^{-6}$ below four times
+its lower bound. [Wiener.lean](cycles/Wiener.lean) checks the
+small-degree moment bounds. The missing estimate is an upper bound
+on that particular interval.
