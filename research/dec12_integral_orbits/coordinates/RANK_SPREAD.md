@@ -388,3 +388,26 @@ from $t$ incur a charge up to $\log q$ each.
 The conclusion concerns exponential resolution. It does not give a
 positive fraction of any prescribed fixed residue, an average
 valuation above $\log_2 3$, or termination.
+
+## 6. Formal scope
+
+With Lean 4.36.0 and Mathlib,
+`lean -DwarningAsError=true RankSpread.lean` checks the following
+parts in [RankSpread.lean](RankSpread.lean).
+
+* `glue` checks the exact-modulus cancellation in §2.
+* `binary_gain` sums the rank identities (8) to get the cost
+  improvement at 2 in (9). The theorem indexes each cut by the
+  block immediately to its right.
+* `join_groups` bounds the rank lost on joining the cheap groups
+  of §4, using just monotonicity and submodularity of rank. In
+  this application the full lists at each cut span the $Y$ forms
+  on either side. Include all the selected forms on their own
+  sides in those lists, which leaves the spans unchanged.
+* `weight_gain` obtains (11) from the threshold counts for integer
+  weights. The finite real list follows by approximating its distinct
+  weights in order by rationals, shifting a common lower bound to
+  zero and clearing denominators, then taking limits.
+
+The real linear algebra application, asymptotic steps and external
+Subspace Theorem remain written arguments.
