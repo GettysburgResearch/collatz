@@ -50,3 +50,7 @@ Two additional findings from the file comparison are preserved separately.
 ## Checking the Lean portion
 
 With Lean 4.36.0 and the Mathlib environment specified in [the marked-interval replay](marked/README.md), run `python -B replay.py` from this directory. It compiles the Lean sources in temporary directories and examines the printed axiom lists. It requires no generated files in the checkout. The printed lists cover selected theorems. The script does not verify the asymptotic proofs or the recovered Markdown drafts.
+
+## Tracking corrections on entire components
+
+[Composition on odd integers](grid/DYNAMICS_OPERATORS.md) proposes a limit theorem for a finite rational array. At exponent two the normalized sum would diverge in the presence of an extra cycle. In the absence of extra cycles it would converge to the sum of squared relative corrections over escaping components. The proof uses the same trace inputs as the grid law. An upper estimate tending to zero would settle the problem and remains open.
