@@ -89,3 +89,9 @@ Use the [Mathlib v4.36.0 checkout](https://github.com/leanprover-community/mathl
 ## Size of the closed set of real corrections
 
 [Infinite upper density](fiber/DENSITY.md) and [the entire closed set](fiber/COVER.md) propose zero Hausdorff measure for the gauge r√log(1/r) at the exact critical power. The first argument repeatedly locates large families of genuine synchronized predecessors. The second uses a bound on the number of surviving labels in sliding intervals and a localized version of PR229's sharp neighborhood estimate. The endpoint conclusion includes the closure of all simple-segment corrections. [Lean checks](fiber/Rectangle.lean) the arithmetic and reciprocal weight of a family of distinct synchronized ancestors. It does not exclude escaped paths. Both arguments depend on the indicated earlier analytic and probabilistic results.
+
+## Conditioning on trajectory data
+
+[Low-bit windows](iris/ADAPTIVE_WINDOW.md) gives a bound of four times the initial bit length on the time to see any fixed word on an odd state within positions A through 2A + C, assuming the trajectory stays above the indicated floor. The total count controls a harmonic sum along the path. [Lean](iris/AdaptiveWindow.lean) checks the moving precision argument and summation given the window estimates and cover.
+
+[Reuse after a signed orbit observation](ramanujan/ADAPTIVE.md) allows the spacing and offset of the second progression to depend on the state and count of the cofactor itself, or its negative, after a sufficiently long run. It gives a conditional Gaussian approximation and a comparison in total variation under the stated spacing restrictions.
