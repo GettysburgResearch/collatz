@@ -5,6 +5,19 @@ $T(2n)=n$ and $T(2n+1)=3n+2$. There are two ways to fail. One would
 be an additional cycle, the other a path tending to infinity. All
 claims in this packet are exploratory.
 
+## Two finite sums that test the two failures separately
+
+[Balanced](spectrum/BALANCED.md) uses all n-element subsets of
+$\{0,\ldots,2n-1\}$ and a single modular inversion. The proposed
+criterion detects additional cycles and escaping orbits separately
+by two bounded nonnegative rational sums. Each type of exception
+would force a strictly positive lower limit for its own sum.
+Finding a subsequence tending to zero for each remains open.
+[Lean](spectrum/Balanced.lean) covers the finite decoding and
+injections. The proof uses the written whole-grade estimate of PR 233
+and earlier outside inputs. [Exact tests](spectrum/check_balanced.py)
+cover 956,382 words.
+
 ## Starting evidence
 
 [Recovery and replay](RECOVERY.md) identifies results saved from earlier
