@@ -97,7 +97,13 @@ after step n as independent fair bits under the conditioning
 would assume the main missing estimate. On the ternary side
 the obstacle is a large entry whose address moves with the date.
 
-## Further results on the central odd count
+## Further tests and distribution results
+
+* [One random series](trace/README.md) reads the same series of
+  dyadic rationals on the real line and modulo powers of three.
+  At the single address 1, the scaled mass of a shrinking real
+  interval determines the density reaching one. A second test
+  uses a pole of a Mellin transform.
 
 * [One late grade](renewal/README.md) tests convergence by
   counting $q_n=n/2$ in an interval of ratio $4/3$ after a

@@ -1,0 +1,197 @@
+# A single random series in two absolute values
+
+**PROPOSED written results.** We study a binary random series
+simultaneously on the real line and over the 3-adic integers.
+The test in (1) below reads **one** ternary address. Its
+other observation is a short real interval. The missing step
+is a lower bound for the mass of this interval.
+
+Let the independent positive integer gaps $G_i$ have
+$\Pr(G_i=g)=2^{-g}$. Use the same gaps to define
+$$
+   S_j=\sum_{i\le j}G_i,\qquad R_k=\sum_{j=1}^k3^{j-1}2^{-S_j},
+   \qquad R=\lim_{\mathbb R}R_k,\qquad Z=\lim_{\mathbb Z_3}R_k.
+$$
+The series converges over the reals by $S_j/j\to2$, and over
+the 3-adic integers by divisibility. Its first k trits there
+are exactly those of the dyadic rational $R_k$, by inverting
+two. Expectations use the original probability on the gaps,
+without any conditioning normalization.
+
+## 1. A criterion on one annulus
+
+Use $T(2x)=x,\ T(2x+1)=3x+2$, $d_1$ the logarithmic density
+of starts reaching one, $v=3/4$ and $\nu=\frac12\log(4/3)$.
+For **any** sequence of integers $j=j(k)$ with
+$j\to\infty,\ k-j\to\infty$ put
+$$
+ \boxed{\displaystyle
+    3^k\,\mathbb E\left[
+      \frac{\mathbf1_{\{v^{j+1}<1-R_k\le v^j\}}}{1-R_k}
+            \mathbf1_{\{Z\equiv1\bmod 3^k\}}
+                        \right]\longrightarrow \nu d_1 .}         \tag{1}
+$$
+An expression with an indicator is taken to be zero off
+its indicated set. The claim allows multiplying both radii
+by an arbitrary common factor in $[v,1]$. One can take
+$j=\lfloor k/2\rfloor$. The sum can be made finite by keeping
+only $S_k\le 20k$. Indeed the exponential moment
+$\mathbb E(3/2)^{G_i}=3$ makes the omitted expectation
+after scaling at most
+$3^{2k}v^{-k-2}(3/2)^{-20k}=o(1)$.
+
+It would suffice for convergence to prove the left side
+is at least $\nu-o(1)$ on **any subsequence**. The matching
+upper bound follows from (1). Positivity of the density
+of failures in the event of a single counterexample follows
+from [TAO (2)](../harmonic/TAO.md), applied after an odd step
+of that trajectory. The input for (1) is
+[the marked first-visit theorem](FIRST.md) using
+[Tao's Proposition 7.3](https://arxiv.org/pdf/1909.03562v7).
+The open lower bound might equivalently be attacked by
+the transform in §4.
+
+## 2. Positive addresses and the limiting measure
+
+Fix an odd integer $y\ge1$. Use natural logs and define
+$$
+   \mu_{k,y}(A)=3^k\Pr(Z\equiv y\bmod3^k,\ (y-R_k)/y\in A).
+$$
+Its unmarked mass is the trit row $W_k(y)$ of
+[VARIATION](../harmonic/VARIATION.md). If y is periodic
+under T write L for the period, p for the odd count in it
+and $v=3^p2^{-L}<1$. For a measure $\lambda$ let $D_a\lambda$
+denote its pushforward under $t\mapsto at$, and let
+$t\,C$ denote the measure with density t against C. Then
+$$
+ \begin{split}
+     \mu_{k,y}&=y\sum_{0\le i\le k/p}
+                v^i D_{v^i}\big(t\,C_{k-ip,y}\big),\\
+     \mu_y&=y\sum_{i\ge0}v^i D_{v^i}\big(t\,C_y\big).             \tag{2}
+ \end{split}
+$$
+For nonperiodic y retain just the $i=0$ terms. Here $C_{k,y}$
+and $C_y$ are the first-visit measures of [FIRST](FIRST.md).
+The first line is exact. The second is the interval-norm
+limit. The measure $\mu_y$ is atomless, supported on $[0,1]$,
+and the same limit holds with **R itself** in place of $R_k$
+in the definition of $\mu_{k,y}$. In particular (2) gives
+a pointwise version of a conditional real law at an individual
+positive ternary address, with the address density left in
+the measure. The statement about full R here concerns convergence
+in interval norm, without division by a shrinking radius.
+
+For the proof note that $u\mapsto(3u+1)/2^g$ is an odd
+departure followed by $g-1$ halvings on its ordinary branch.
+On the address event the k gaps read back from y specify
+a unique positive odd precursor
+$$
+                 x=(y-R_k)2^{S_k}/3^k .
+$$
+Indeed $2^{G_1}y\equiv1\bmod3$, so its predecessor
+$(2^{G_1}y-1)/3$ is positive and odd, and the remaining
+congruence has one fewer trit at that predecessor. The
+intermediate steps are actual integers, and the gaps give
+the successive odd dates exactly. Conversely every odd x
+arriving at y after k such gaps specifies one term. Its
+weight $3^k2^{-S_k}$ is $(y-R_k)/x$. Splitting off all
+laps at y gives the first identity in (2). In particular
+$R_k<y$ on the address event. By FIRST (1), the measures
+$C_{k,y}$ are uniformly bounded, and converge uniformly
+on intervals for fixed y. Multiplication by t on $[0,1]$
+preserves convergence by partial summation. Sum the
+geometric tail to obtain (2) and atomlessness.
+
+For R the extra term in the series is $3^k2^{-S_k}R'$
+with $R'$ independent of the first k gaps and distributed
+as R. For fixed y the maximum of $3^k2^{-S_k}$ on its
+address event tends to zero. For $x>M$ the weight is
+$\le y/M$, and for the finitely many other x there is
+either no arrival for large k or the weight tends to zero
+by repeated laps. Thus the extra term tends to zero in
+measure even after weighting by $3^k$ on the address
+event, since the total mass there stays bounded. The
+limit has no atoms, which implies uniform convergence
+on intervals by a finite partition.
+
+## 3. Exact repetition at a periodic address
+
+For any periodic odd y and $0<r<c_0$ with the absolute
+constant of FIRST,
+$$
+                 \int_{(vr,r]} \frac{d\mu_y(t)}{yt}=\nu d_y .     \tag{3}
+$$
+In fact for each $u\in[c_0,1]$ exactly one $i\ge0$ satisfies
+$vr<v^i u\le r$. In (2) the factor $v^i u$ cancels and
+the sum is the full mass $C_y(\mathbb R)$, equal to $\nu d_y$
+by FIRST (2). Here $d_y$ is the logarithmic density reaching y.
+For a nonperiodic address the measure is zero below $c_0$.
+
+For the first line of (2) take $r=v^j b$, $v\le b\le1$.
+If $j\to\infty$ and $k-pj\to\infty$, the integral in (3)
+still tends to $\nu d_y$ with $\mu_{k,y}$ replacing $\mu_y$.
+Only boundedly many indices $i=j+O_y(1)$ can contribute,
+and every $k-ip$ in this range tends to infinity.
+Use interval-norm convergence of $C_{k-ip,y}$ before
+applying the same partition. This proves (1) since $y=1$
+has $p=1,\ v=3/4$. No rate of convergence in FIRST was
+needed even at this exponentially small real resolution.
+
+## 4. A transform with a pole at each periodic point
+
+For $\operatorname{Re}s<1$ form
+$$
+  H_y(s)=\frac1y\int t^{-s}\,d\mu_y(t),\qquad
+  L_y(s)=\int t^{1-s}\,dC_y(t).
+$$
+The latter is entire since the support stays in $[c_0,1]$.
+For nonperiodic y these transforms coincide. For periodic y,
+summing (2) gives a meromorphic continuation
+$$
+     H_y(s)=\frac{L_y(s)}{1-v^{1-s}},\qquad
+       \lim_{s\to1}(1-s)H_y(s)
+                   =\frac{\nu d_y}{\log(1/v)}.                   \tag{4}
+$$
+This limit is strictly positive by [TAO (2)](../harmonic/TAO.md)
+for $y\ge3$ on a cycle, since such a y must be coprime to
+three. At $y=1$ use the target 4 instead and the limit is
+$d_1/2$. Consequently a lower bound of $1/2$ on the
+limsup in (4) at one, even along the real axis, would settle
+convergence. The denominator has no zeros off
+$1+2\pi i\mathbb Z/\log(1/v)$. Its nonreal zeros need not
+all be poles by this argument.
+
+One additional input gives infinitely many genuine poles
+at every periodic odd y. Use the nullity of the closed set of
+logarithmic corrections in
+[PR 234, CONTENT (1)](https://github.com/GettysburgResearch/collatz/blob/5d9522ba4b2f602a228cb3560ee9b20d4cf57dff/research/integer-fibres-20261212/spectrum/CONTENT.md)
+with the dependencies specified there. This set differs
+from the closure of the values of $\log_2 V$ at first hits
+only by translation, with V as in FIRST. It thus supports
+the corresponding translate of $(\log_2)_* C_y$. In particular
+the pushforward of $C_y$ by
+$t\mapsto\log t/\log(1/v)\bmod 1$ is a nonzero singular
+measure. If only finitely many poles remained in (4), the
+Fourier coefficients of this last measure would vanish
+outside a finite set. Uniqueness of Fourier coefficients
+would then make it a measure with trigonometric polynomial
+density, a contradiction.
+
+The finite-k transform has another expression right at
+$s=1$. Formula (2) and convergence in FIRST give
+$$
+  \lim_{k\to\infty}\frac1{ky}
+               \int t^{-1}\,d\mu_{k,y}(t)
+       =
+        \begin{cases}\nu d_y/p& y\text{ periodic},\\
+                       0& y\text{ nonperiodic} .
+        \end{cases}                                               \tag{5}
+$$
+This is just Cesàro convergence on each residue class
+of k modulo p. The singular test in (5) uses $R_k$.
+It does not follow from weak convergence against continuous
+functions of R.
+
+[The finite checks](check_trace.py) compare the gap recursion
+with the first hits, including lap summation and the boundary
+conventions in (3). They do not address the open lower bound.

@@ -15,6 +15,17 @@ remains open.
   The more general statement tests rational approximations
   at varying smooth place values. It uses the classical
   Subspace Theorem and [G25](../grid/SUSTAINED.md).
+* [LIBRARIES](LIBRARIES.md) extends the same bounds to
+  matches from any comparison language with $o(m^2)$ distinct
+  length-m factors. Both positions can be chosen freely. The
+  comparison can be any fixed automatic sequence, for example.
+* [TARGETS](TARGETS.md) gives an elementary zero-density
+  estimate for matches to prefixes of a fixed irrational of
+  finite irrationality exponent. For example, on any fixed
+  nonrepeating positive odd path, only $O(N/\log N)$ of the
+  first N odd rows can contain the initial decimal digits
+  after the point of $\sqrt 2$ for at least a fixed positive
+  fraction of the row length.
 * [BANDS](BANDS.md) gives fair frequencies in **any fixed
   integer base** on a long path in $[S,C S]$ with fixed C.
   For example, take the lowest W digits of an odd state and a
@@ -52,8 +63,9 @@ remains open.
   exponentially few exceptions in W at fixed tolerance.
 * [check_circle.py](check_circle.py) checks finite examples of
   the multipliers on preimage fibers, truncated variation and
-  recovery of center residues. Run with Python 3. These are
-  sanity checks only.
+  recovery of center residues. [check_smooth.py](check_smooth.py)
+  checks weighted clocks and matching digit pairs. Run these
+  finite checks with Python 3. They do not verify the theorems.
 
 BANDS requires a sufficiently long path relative to the floor,
 for instance a lap of a primitive cycle with bounded spread.
