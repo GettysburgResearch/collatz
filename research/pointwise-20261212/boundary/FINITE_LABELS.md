@@ -1,6 +1,6 @@
 # Exactly which binary expansions use finitely many balanced classes?
 
-**Proposed unconditional written theorem.** A positive real has finitely many balanced classes among its successive lower binary truncations **if and only if** the chosen binary expansion ends in zeros or eventually alternates. The expansion ending in ones at a dyadic rational does not qualify. There is an effective finite rigidity estimate for the parity counts below. [PrefixRigidity.lean](PrefixRigidity.lean) proves the positive-numerator and forbidden-residue estimates in §2. The classification and the remaining steps are written arguments.
+**Proposed unconditional written theorem.** A positive real has finitely many balanced classes among its successive lower binary truncations **if and only if** the chosen binary expansion ends in zeros or eventually alternates. The expansion ending in ones at a dyadic rational does not qualify. There is an effective finite rigidity estimate for the parity counts below. [PrefixRigidity.lean](PrefixRigidity.lean) proves the numerator and residue estimates. [PrefixWindow.lean](PrefixWindow.lean) proves the full finite bound (1) of §2, including the power-of-two lifting, and the implication from uniformly bounded counts to the two eventual patterns. The equivalence with finitely many balanced classes is a written argument.
 
 The labels here are finer than invariant component colors. The result allows hypothetical extra cycles and escapes.
 
