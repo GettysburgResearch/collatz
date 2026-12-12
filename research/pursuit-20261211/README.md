@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How close to four can the threshold be taken?
+
+[Entropy of the ordered differences](descent/PREFIX_SPREAD.md) strengthens the cycle estimate below. The proposed number of odd visits above \((4-s^{-0.01})s\) exceeds \(s^{0.0036}\) for sufficiently large cycle minimum s. At a fixed ratio below four the exponent improves to \(0.0136\). There is also an estimate on finite distinct segments independent of a cycle. [Lean](descent/Direct63PrefixSpread.lean) checks the letter frequencies, the signed digit step and the numerical margins.
+
 ## Can rare high multiplicities account for the entire obstruction?
 
 [Multiplicity of a binary residue](symbolic/Symbolic63Residual.md) counts words at a uniformly chosen residue in a short interval. The proposed count tends to zero in probability. Its expectation tends to the sum of f over odd starts avoiding 1. Any counterexample would force multiplicity at least \(c\sqrt j\) on a fraction at least \(c/\sqrt j\) at **every** sufficiently large depth j. [Lean](symbolic/Symbolic63Residual.lean) checks the congruence, distinctness at fixed count and the finite concentration inequality. Ruling out that much concentration remains open.

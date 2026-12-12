@@ -252,3 +252,14 @@ estimate for a finite sign string and a four-term recurrence.
 The [sign lift, transfer and constants](Direct63ParityRank.lean)
 have finite kernel checks. No effective threshold on s or
 positive fraction of excursions follows.
+
+[Conditioning on a shorter prefix](PREFIX_SPREAD.md) raises that
+count above \(s^{0.0136}\), and above \(s^{0.0036}\) even at
+the moving ratio \(4-s^{-0.01}\). It also gives a local estimate
+for any segment of distinct odd states. In particular, at arbitrarily
+large scales B, for every fixed \(R<4\), the number of consecutive
+distinct odd states staying in \([B,RB]\) is \(O_R(B^{0.32})\)
+without any irrationality exponent input. The
+[local agreement and numerical checks](Direct63PrefixSpread.lean)
+are finite formal results. The local estimate is a written theorem
+using Dobrowolski's lower bound.
