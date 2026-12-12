@@ -99,3 +99,17 @@ Taylor estimate. This completes (1).
 missing. The estimates permit averages that are nearly constant and do
 not exclude a cycle. No conclusion is drawn for excursions outside the
 specified fourfold window.
+
+## Lean scope
+
+[CurvatureAverages.lean](CurvatureAverages.lean) proves the finite
+uniform estimate before choosing \(k\). Take \(u(i,t)=u_{r+i+tA}\)
+and \(h(i,t)=h_{r+i+tA}\). Then `CycleCurvature.uniform` controls
+the difference of **sums** at neighboring ranks after multiplying by
+\(k\). Divide by \(kq\) and use
+\(2(\xi-1)(\xi+3)\le10/p\). The rank reduction, curvature bound,
+mean version, change of weights and asymptotic estimates are written.
+The Lean file uses Mathlib. The command
+`lean -DwarningAsError=true CurvatureAverages.lean` passed on Lean
+4.36.0. The printed results list only `propext`, `Classical.choice`
+and `Quot.sound`.
