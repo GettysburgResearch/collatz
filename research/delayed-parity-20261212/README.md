@@ -70,6 +70,19 @@ after step n as independent fair bits under the conditioning
 would assume the main missing estimate. On the ternary side
 the obstacle is a large entry whose address moves with the date.
 
+## Further results on the central odd count
+
+* [Local terminal laws](local/README.md) give one estimate
+  controlling every bounded test of the final integer, including
+  tests varying with n, with a smooth input window. They separate
+  a short evolution of ordinary inputs from contributions of
+  individual components.
+* [The boundary correction](bit/CORRECTION.md) constructs a
+  positive atomless measure of total mass $\nu d_C$ in each
+  escaping component C, where $\nu=\tfrac12\log(4/3)$.
+  It keeps track of the affine correction which can move inputs
+  across a sharp cutoff.
+
 ## 2. What an ordinary counterexample must do
 
 * [FLOOR (1)](slopes/FLOOR.md) bounds the number of starts
