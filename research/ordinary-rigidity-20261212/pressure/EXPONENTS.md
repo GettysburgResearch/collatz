@@ -114,3 +114,24 @@ exceptional count. Take the exponent A in the error larger than
 \(a/\theta\). This gives the requested \(O(n^{-a})\) one-sided
 rate. Vary b and a to obtain (1), including the endpoint conventions.
 
+
+## A stronger numerical constant using the preceding project pass
+
+Using also the proposed [PR229 barrier estimate (1)](https://github.com/GettysburgResearch/collatz/blob/735897e4fb16f4d3f71b384c94b79c97a8bb320c/research/pursuit-20261211/arithmetic/BARRIER.md),
+the lower constant \(\kappa_*\) in (1) can be replaced by
+\(0.06102\). This version uses the finite-time inequality there,
+without the transfer to infinite minimum events.
+Indeed fix \(a<0.06102/b\), choose \(u<1/b\) with
+\(0.06102u>a\), then \(0<\theta<1\) with
+\(2\theta<0.06102u-a\). Apply (2) at
+\(Y=2^M,\ M=\lfloor n^\theta\rfloor\). Up to
+\(O(M^2\,2^{-0.06102\lfloor u\log_2 n\rfloor})\) relative error,
+the starts descend below \(n^u\) within \(200000 M\) steps.
+The right endpoint change costs \(O(1/Y)\). The remaining time
+for starts in P is at most \(O(n^{ub})\). Together the two times
+are \(o(n)\), and the exceptional mass is \(O(n^{-a})\), as required.
+This improvement is conditional on the written barrier proof.
+
+[The normalized clock](CLOCK_MOMENTS.md) gives an exact
+interpretation of \(\alpha\) as a positive moment threshold.
+
