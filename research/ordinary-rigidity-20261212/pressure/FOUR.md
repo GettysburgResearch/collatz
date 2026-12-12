@@ -107,6 +107,10 @@ integration. [Variation.lean](Variation.lean)
 proves the bounded variation assertion, in the form of one uniform
 bound for the sum of absolute differences over **every finite set**
 of dates. Its only hypothesis is HighSources.Progression.
+[LimitFour.lean](LimitFour.lean) additionally proves actual convergence,
+the limiting deficit formula, and the equivalence using the explicit
+real logarithms. It evaluates the seed along multiples of three by
+the exact flux formula and the harmonic-number asymptotic.
 The identification of the limiting constant with a density,
 the arbitrary logarithmic rates and the polynomial conclusions are
 written arguments.

@@ -307,3 +307,59 @@ This proves equality of the tail exponents between \(D_g\)
 and \(D_g^*\) including \(u=1\). Use inclusion for (5) and
 the same moment argument in §4 for (7). The restriction does
 not rule out an absolute component minimum different from 1.
+
+## 6. A bound using only distances to smaller integers
+
+For \(x>2\) in P put
+\[
+    r(x)=\min\{\max(i,j):T^i x=T^j z,\quad 1\le z<x\},
+    \qquad
+    b_*=\inf\{b>0:r(x)=O_b(x^b)\text{ on this domain}\}.
+\]
+Use infinity at an empty minimum. The inequality \(r(x)\le s(x)\)
+is immediate on this domain. The reverse bound at the level
+of powers is
+\[
+                     b_*\le\beta\le(B+2)b_* .                     \tag{9}
+\]
+In particular, for the all-positive population, a uniform
+subpower distance to *any smaller meeting partner* is equivalent
+to a uniform subpower time to 1. Testing \(r(x)>n\) uses only
+the dates through n on the integers through x.
+
+In fact suppose all these distances through X are at most R,
+with \(R\ge1\). Starting from any \(x\le X\) in P repeat §5
+with this fixed cap until reaching the pair. A smaller member
+meeting an integer in P is still in P, since membership is
+invariant under T. In each octave with
+\(U\ge C(1+R)^{B+1}\) the same proof works, taking C large enough
+that \(2R/(3U)\) in (8) is less than half the lower bound from
+logarithmic forms. There are \(O((1+R)^{B+1})\) moves per such
+octave. In all the remaining octaves together there are also
+\(O((1+R)^{B+1})\) moves, simply by strict decrease in integers.
+Compress the paths into one meeting. The pair \(\{1,2\}\) is
+forward invariant, so
+\[
+         \max_{x\in P,\ x\le X}s(x)
+                \ll(1+R)^{B+2}(1+\log X).
+\]
+This proves (9), including the possibility of a nonterminating
+component.
+
+There is a moment version involving only the local test r. Define
+\[
+     a_*=\sup\left\{v>0:
+       \sum_{\substack{x\in P,\ x>2\\ r(x)>g_0(x)}}
+                                      \frac{r(x)^v}{x}<\infty\right\}.
+\]
+Then
+\[
+                 \frac{\kappa a_*}{B+2}\le\alpha\le a_* .           \tag{10}
+\]
+For the upper bound use (1) on \(D_{g_0}^*\) and \(r\le s\).
+Finiteness at v in the definition of \(a_*\) implies
+\(b_*\le1/v\), using also the logarithmic bound on the omitted
+terms. Now (9) and \(\alpha\ge\kappa/\beta\) give the first bound.
+The latter inequality follows from (2) by dividing by u and
+letting u grow, or directly by combining (5) with any polynomial
+time bound. This does not establish a positive v in (10).
