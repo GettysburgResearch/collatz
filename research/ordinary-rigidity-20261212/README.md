@@ -254,3 +254,11 @@ At commit [ea2d7af](https://github.com/GettysburgResearch/collatz/commit/ea2d7af
 [The fair physical-clock increment](ramanujan/INCREMENTS.md) describes the one-sided generating function of consecutive inverse densities after dividing each coefficient by its positive index. The proposed moving contributions come from escaping components. A zero lower limit of the indicated norm still needs to be proved.
 
 At [abf6620](https://github.com/GettysburgResearch/collatz/commit/abf662001ea39c91708d8970b8b1810c64aea9aa), the clean replay passed 32 of 32 Lean modules with 111 printed axiom checks, and the checkout regression suite passed.
+
+## At the critical integer-translation bias
+
+[Distinct first gaps](pressure/SPLIT.md) give a uniform \(L^{1+\epsilon}\) bound on the fair collision interaction, using a fractional real moment for matched trajectories and a record-height decomposition. [The exact critical clock law](pressure/CLOCK.md) uses this bound to pass joint mixing through the product. The proposed result for the population at bias \(3/4\) is
+\[
+     \mathbb E K_n=\mathcal D\sqrt{n/(2\pi)}+C_0+O(n^{-1/2}).
+\]
+It sharpens the lower limit and sublinear upper bound of PR 215. The unrestricted collision energy is \(\mathcal D n+C_1+O_A(n^{-A})\) for every fixed A. These are written proofs, with the joint mixing and cubic cap taken from the cited literature. The tilt \(3/4\) is distinct from the entropy threshold for absolute continuity.
