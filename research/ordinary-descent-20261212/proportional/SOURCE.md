@@ -204,14 +204,24 @@ by the nonnegative affine offset. If \(T^i x\ge x\) up to j then
 \]
 by multiplying the exact corrections \(1+1/(3T^i x)\) at odd
 steps. For \(S_j<0,\ j\le n\), the positive linear form
-\(j\log2-Q_j\log3\) is \(\gg (1+n)^{-C}\) by
-[Rhin via Simons–de Weger, Lemma 12](https://www.impan.pl/shop/publication/transaction/download/product/82263?download.pdf=#page=11)
-when \(Q_j\) is large. For bounded \(Q_j\), the positive values
-have a fixed positive lower bound. Thus only polynomially many
-small x could give a discrepancy in either test. The main term
-in (1) is exponentially large for the indicated small c, so
-these exceptions are harmless both in count and in total
-variation. This proves §1.
+\(j\log2-Q_j\log3\) is bounded below by \(2^{-n/10}\) for all large n. We recall
+a qualitative proof covering both signs. In fact for any fixed
+\(\eta>0\), uniformly for \(0\le u,v\le n\) not both zero,
+\[
+                 |u\log2-v\log3|>2^{-\eta n}                    \tag{7}
+\]
+eventually. Otherwise use \(X=2^u,\ Y=3^v\) and the Subspace
+Theorem with the forms in FREQUENCIES §1. The product is
+\(|X-Y|/Y\ll2^{-\eta n}\) at height at most \(3^n\). This
+forces finitely many lines, impossible with \(X/Y\to1\) off
+the diagonal. This use of the same theorem suffices here.
+A stronger polynomial lower bound follows from classical
+linear forms in logarithms.
+
+Thus only \(O(n2^{n/10})\) small x could give any discrepancy
+in either test. The main term in (1) exceeds \(2^{n/2}\) for
+large n and the indicated small c, so these exceptions are
+harmless both in count and in total variation. This proves §1.
 
 ## Scope of the gain
 

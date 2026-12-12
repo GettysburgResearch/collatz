@@ -94,3 +94,5 @@ python -B riemann/check_bridge_trace.py
 [Binomial counts at proportional delay](proportional/COUNTS.md) uses the [forward](proportional/DRIFT.md) and [reverse](riemann/REVERSE.md) versions of the source argument to count each prescribed odd total of density bounded away from 0 and 1. [Transport.lean](proportional/Transport.lean) checks the arithmetic of the short descriptions and the exclusion of finite families of lines at sufficient scale.
 
 [Deciding arrivals from a stationary value](kepler/REACH.md) proposes uniform reductions in both directions between reaching a fixed positive integer and computing either its arrival density or its stationary ternary trace. It gives analogous information for the survival mean.
+
+[First meeting with a smaller orbit](meeting/MEETING.md) gives a proposed leading factor and positive lower order on every sufficiently late one-step atom for Weaver’s paper 178, including proportional excess time in finite samples. It uses [an affine tail estimate at the terminal trit](meeting/TERMINAL.md) and [exact offset comparisons for ties](meeting/TIES.md).
