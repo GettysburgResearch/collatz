@@ -174,3 +174,15 @@ at the units bit. This is a frequency **within** the band.
 [Absolute.lean](bands/Absolute.lean) checks the carry and
 interval estimates. [Finite tests](bands/check_absolute.py)
 also exercise the passage to sums.
+
+## A test at the transition from rational to integral inputs
+
+[Crossing](translates/CROSSING.md) proposes the first trit
+Fourier coefficient for the smoothed experiment with denominator
+$3^k$ and numerator of order $4^k2^{s\sqrt{2k}}$.
+Under the stated landing-law and strict-column inputs,
+a nonempty invariant set of sufficiently large minimum would
+force a strictly positive leading coefficient at scale $k^{-1/2}$.
+An upper bound contradicting this is open.
+[Crossing.lean](translates/Crossing.lean) checks the affine word
+formula, the interval and congruence tests and uniqueness.
