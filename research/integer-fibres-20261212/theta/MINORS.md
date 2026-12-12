@@ -360,3 +360,13 @@ schedule. Even a chart survivor with completely irregular dates
 is outside the argument. The constants depend on the fixed
 template, so varying the template with x does not give a global
 stopping bound.
+
+## Checks
+
+[Minors.lean](Minors.lean) proves the finite assignment bound on
+each side of the zero weight and the shifted minimum lemma, given
+the exposed diagonal, row cancellation and quadratic cost bound.
+[check_minors.py](check_minors.py) verifies the parameter margins
+by rational arithmetic and compares the exact width to enumeration
+for 129 small rectangles and choices of center. The lattice,
+valuation and analytic arguments are written.
