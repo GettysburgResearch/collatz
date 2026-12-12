@@ -2,6 +2,10 @@
 
 **OPEN.** We study positive integers under the shortcut map $T(2n)=n$, $T(2n+1)=3n+2$. The objective is to show that every such orbit hits 1 or to verify a counterexample. A limit theorem for independent bits alone cannot determine a prescribed ordinary orbit.
 
+## A numerical bound shared by disjoint paths
+
+[The ternary potential](charge/TERNARY_CHARGE.md) gives a proposed joint upper bound on the total natural logarithmic correction over disjoint simple rays, cycles and at most one finite simple path. For a floor of $2^{71}$ the bound is **0.015126**. It applies to all extra cycles together with one ray per escaping component if one imports the cited finite verification. The [integer recurrence](charge/TernaryCharge.cpp) and [rational upper sums](charge/TernaryCharge.py) are reproducible outside Lean. [BinaryChargeCover.lean](charge/BinaryChargeCover.lean) checks the finite covering argument. Arbitrarily small positive cycle gaps remain possible.
+
 ## Timing errors at near-floor states
 
 [The clock estimate](rotation/CLOCK.md) proposes a power bound on how often the accumulated logarithmic correction can track an affine function when the current state lies between S and $S^{1+\epsilon}$. It works on any sufficiently long high segment. The more general estimate compares all interval sums against arbitrary separate lists associated with starting points and lengths. Its key step uses 32 near-aligned observations to exploit sparse **low** residues. [Floor.lean](rotation/Floor.lean) checks the short continuation and counting argument. The simultaneous Fourier step and the asymptotic estimates are written. A bound in the other direction for actual fluctuations is missing.
