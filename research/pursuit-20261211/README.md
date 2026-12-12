@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How often must neighbors disagree about reaching 1?
+
+[An invariant binary label](pointwise/Pointwise63Boundary.md) If a single positive counterexample exists, let \(V_m\) be the fraction of starts in \([2^m,2^{m+1})\) that disagree with their right neighbor on whether they reach 1. The proposed result gives \(\sum_i\min_{2^i\le m<2^{i+1}}\sqrt m V_m=\infty\), so the upper exponent \(-1/2\) would have to be sharp on a subsequence. The argument relates labels on different octaves using a stopped random walk. [Lean](pointwise/Pointwise63Boundary.lean) checks the finite tests. The progression estimate and limiting argument are written.
+
 ## Must nearby branches that merge have comparable predecessor densities?
 
 [A polynomial separation](arithmetic/POWER.md) improves both logarithmic rates below. For every fixed odd target prime to three, each sufficiently large \([R,2R]\) contains at least \(R^{0.95}\) odd units x visiting it whose consecutive exponent-one ascent reaches \(x^{1.01}\) or more while predecessor density grows by a relative amount at most \(x^{-0.01}\). The unit sibling has density at most \(x^{-0.01}\) times that of x. The proof splits the path at its minimum and uses a smooth first-passage comparison. [Lean](arithmetic/ClimbMass.lean) checks finite path bounds and the numerical margins. External inputs and the limiting estimates are written.
