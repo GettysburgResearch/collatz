@@ -337,3 +337,14 @@ valuation field sampled along suitable near returns. The near-return
 argument uses the cited external input. The finite progression theorem
 is in [PolynomialPackets.lean](cycles/PolynomialPackets.lean), with
 [small checks](cycles/test_polynomial_packets.py).
+
+## Rational functions of the centered chart
+
+[The classification](charts/LIFTS.md) finds all rational functions
+with an ordinary integer value taking each step of a fixed iterate
+of the full centered chart to finitely many shortcut steps. Even
+with arbitrary grouping and variable elapsed times, up to reflection
+there are only 104. An ordinary survivor would generate two to
+eleven distinct escaping components among these maps, depending
+on its residue modulo 17. The all-depth proof uses [two finite
+checks](charts/check_lifts.py). Realization remains open.
