@@ -5,6 +5,13 @@ $T(x)=(3^e x+e)/2$, $e=x\bmod2$. All growth assertions are
 asymptotic in the size of the tested positive states. Collatz
 remains open.
 
+* [COMPLEXITY](COMPLEXITY.md) proposes that on every escaping
+  trajectory the number $p(k)$ of distinct length-k shortcut
+  parity strings satisfies $\limsup p(k)/k=\infty$. A low
+  complexity graph decomposes long prefixes into variable
+  powers from a bounded collection. The argument from TILES
+  then bounds state heights on arbitrarily large fixed multiples
+  of the chosen scale, contradicting binary precision.
 * [TILES](TILES.md) concerns the **parity tape itself**. For
   fixed r and B a parity prefix from a start at most $2^{BL}$
   cannot consist of arbitrarily many tiles from a list of

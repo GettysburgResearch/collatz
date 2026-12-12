@@ -36,6 +36,15 @@ results awaiting review. The Collatz conjecture remains open.
   of the random exit coordinate after a long crossing.
   [Exact checks](check_triangles.py) reconstruct the triangles
   on finite rectangles and check sample cover intersections.
+* [PROGRESSIONS](PROGRESSIONS.md) gives the dependence on
+  the odd modulus in the law of an exact grade and endpoint
+  on any one prescribed class. It includes a growing vector
+  of additive gap marks. [Exact checks](check_progressions.py)
+  cover the inverse formula and mixed conductors.
+* [PREFIX](PREFIX.md) gives the one-bit criterion on every
+  individual class of modulus up to a small power of the
+  population size. This includes arbitrary prescribed initial
+  parity words, with a date adjustment for their odd count.
 * [FIVE](FIVE.md) uses uniform inputs from one through
   $2^m$, after $5m$ steps. A vanishing lower limit of the
   Cesàro frequency of the terminal residue **8 modulo 9**
