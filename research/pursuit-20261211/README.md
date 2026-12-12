@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can one compare the middle two weights?
+
+[Adjacent central weights](measure/SPLIT_CLOCK.md) cuts the word problem down to the two middle layers of the binary cube of dimension \(2v^2+1\). In a short residue interval the heavier layer would have to win by a relative margin of order \(1/v\) for **every** sufficiently large v if even one start failed to converge. Equivalently a one-sided estimate at the constant \(1/2\) on just one layer would suffice. The [Lean file](measure/SplitClock.lean) checks the interpretation on actual signed trajectories and the finite formula for the difference between the middle layers. The asymptotic analysis is written mathematics and the required inequality remains open.
+
 ## How far beyond the first fair bits does a bias appear?
 
 [The mesh clock](measure/MESH_CLOCK.md) studies the mean excess of odd over even inputs in the first \(N+m\) steps from positive numerators through \(2^N\) with denominator \(3^{N/2}\), N even. The first N parities are [exactly fair in Lean](measure/MeshClock.lean). The proposed estimate for \(m\to\infty,\ m=o(\sqrt N)\) is \(O(m^2/\sqrt N)\). A single positive counterexample would attain this order, while universal convergence would give little-o. The proof retains the count at time N in the approximation by the one-sided Fourier profile.
