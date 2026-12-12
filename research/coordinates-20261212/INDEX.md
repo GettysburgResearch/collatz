@@ -319,6 +319,12 @@ predicts $(3/2)^{k+o(k)}$ starts for k even departures and
 locates them on the exponential scale, using the inverse entropy
 arguments in PR 231.
 
+[Alternating digit blocks](horizon/ALTERNATING.md) uses
+both directions of a stationary law of ternary digits to prove
+full entropy dimension of the dyadic carry when the digit process
+is ergodic with positive entropy. This restricts the grades capable
+of bounded displacement.
+
 [Corrected displacements](horizon/WIDTH.md) gives counts
 in exponential distance bands below each corrected height,
 for a row whose minimum has strictly positive lower growth
@@ -355,6 +361,14 @@ cancellation and counted merger contribute multiplicatively.
 still leaves a complete binary period.
 
 ## Neighboring starts and leading digits
+
+[Uniform Fourier convergence](section/BOUNDARY.md) proposes
+uniform convergence on the whole circle for the harmonic series
+of a centered invariant mark. It uses a
+[dyadic approximation test](section/DYADIC_ARCS.md) for
+a large correlation with any joint endpoint and count test.
+The two-lift comparison there is based on the Subspace Theorem
+and the S-unit equation theorem.
 
 [Neighboring orbits](section/NEIGHBORS.md) proposes an asymptotic
 formula for how often two starts reach **different components**.
