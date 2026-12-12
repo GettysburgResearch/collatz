@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## What does the finite sum look like just below 1?
+
+[One logarithmic interval](arithmetic/ANNULUS.md) computes a proposed limit from j independent geometric gaps, with a congruence at 1. In a factor-\(4/3\) interval of distances below 1, weighting by reciprocal distance gives a limit of \(\frac12\ln(4/3)\) times the density of starts reaching 1. Removing that weight and counting the entire interval up to a cutoff gives a nonconstant logarithmically periodic profile with mean half the density. [Lean](arithmetic/Annulus.lean) checks the finite identities. This argument avoids the real density theorem, using cancellation in fixed residue classes, ternary smoothing and first-visit geometry. The sharp lower bound remains open.
+
 ## How often must a cycle rise to nearly four times its minimum?
 
 [Signs and short recurrences](descent/PARITY_RANK.md) proposes that for every fixed \(R<4\), a cycle with sufficiently large minimum s must have more than \(s^{0.002}\) odd states above \(Rs\). A collision between two sums of words gives a recurrence, whose specialization at minus one has very small Mahler measure. Lifting from signs to the original words constrains the possible periods. [Lean](descent/Direct63ParityRank.lean) checks the sign lift, the transfer and the numerical margins. The proof uses two external number-theoretic results and does not exclude cycles with many larger visits.
