@@ -112,7 +112,8 @@ It remains to bound long match intervals. Delete the first $V$
 dates, truncating any interval crossing the cut, and discard the
 first $L$ matches of each original wait as in (3). Pieces of length
 less than $L$ after these deletions can instead be charged by
-using $2L$ in (3), with unchanged estimates. The remaining intervals
+allowing a total of $2L$ matches per visit in (3), irrespective of
+where the deleted fragment lies. The remaining intervals
 are disjoint, have constant $s$, length at least $L$, and start at
 $t\ge v_t$. Bounds below apply to any such intervals.
 
@@ -144,6 +145,7 @@ the ordered endpoints of at most $8n/L$ intervals, allowing
 equal endpoints for adjacent intervals. Choose $A_\delta$ large.
 This argument avoids applying a marginal tail estimate at
 a selected date.
+
 ## 3. Recovering digits earlier on the same input
 
 Specify the times $t$, lengths $r$ and both counts $p_t,q_t$ at

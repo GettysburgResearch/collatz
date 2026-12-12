@@ -8,6 +8,7 @@ The two affine arms can have identical slopes at $\tau$ even
 if their values differ. All observations before $\tau$ are included.
 For a positive integer $h\le n$ let $P_h$ be the empirical law of the
 pairs of length-$h$ parity words starting at dates $0\le t\le N-h$.
+Define it arbitrarily when $N<h$.
 Write $U_h$ for uniform probability on the $4^h$ possible pairs.
 
 For fixed $\alpha,\epsilon>0$ and fixed $h$, assuming the largest
@@ -23,7 +24,7 @@ supremum of event differences.
 There is also a growing-word version. If $V=O(\log n)$, then
 for $h\le b=\lfloor(\log_2 n)/8\rfloor$,
 $$
- \Pr\left\{N\ge\alpha n,\ 
+ \Pr\left\{N\ge\alpha n,\
  \|P_h-U_h\|_{\rm TV}>
  C_\alpha\sqrt{h\log(2b)/b}\right\}\le\exp(-n^{2/3})                \tag{2}
 $$
