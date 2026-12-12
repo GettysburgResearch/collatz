@@ -41,6 +41,12 @@ odd departures on n steps. Use natural logarithms.
   The proof gives estimates for the probability of many merged
   grade levels up to a linear fraction of the binary length.
   The lower bounds use the extra inputs in SHARP and MERGERS.
+* [Strict inverse pressure](PRESSURE.md) gives an exponential-scale
+  count at a fixed odd proportion p up through $.50349$ at
+  record slope $.565$, uniformly in every target prime to three.
+  It gives exponentially small errors for empirical pattern
+  tests on macroscopic pieces of the path. Both bounds are
+  conditional on research inputs from PR 230 detailed there.
 * [Fourier decay](FOURIER.md) gives $O((\log T)^{-1/2})$ at
   high frequency T for smooth phases with nonzero derivative.
   It uses counted synchronization and the PR 225 comparison on
@@ -56,4 +62,7 @@ translates including endpoints and check the word cuts. Run
 from this directory with `python3 -B check_grade.py`.
 [Cone checks](check_cone.py) compare the exact threshold balances
 and grouped trit labels. Run with `python3 -B check_cone.py`.
+[Pressure checks](check_pressure.py) enclose the numerical
+tangents with rationals and test the record splits and stopped
+multipliers. Run with `python3 -B check_pressure.py`.
 No computation here verifies an analytic limit.

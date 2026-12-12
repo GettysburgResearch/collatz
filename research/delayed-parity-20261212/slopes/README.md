@@ -99,9 +99,10 @@ to distinguish the two outcomes.
 ## A count from one stationary row
 
 [Ordinary minima](FLOOR.md) gives a power bound
-\(\#\{x\le X:\min_j T^j x\ge m\}\ll Xm^{-0.06500}\)
-using [a stronger adjacent-carry estimate](BIAS.md) in the
-translated-interval argument of PR234 and the one-trit transfer.
+\(\#\{x\le X:\min_j T^j x\ge m\}\ll Xm^{-0.06538}\)
+using [two balanced cuts](FOLD.md) with
+[separated contributions](SEPARATED.md), the [signed estimate](BIAS.md)
+and the one-trit transfer.
 It retains the finite exponent through the
 passage to infinite avoidance. Section 4 bounds the supremum of
 the rows at nonperiodic outputs in terms of the smallest possible

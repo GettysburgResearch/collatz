@@ -111,10 +111,10 @@ the obstacle is a large entry whose address moves with the date.
   fixed base on long paths of bounded spread. It uses a
   restriction estimate from PR 232.
 * [FLOOR (1)](slopes/FLOOR.md) bounds the number of starts
-  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.065})$.
+  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.06538})$.
   Any simple path visits a translated interval of length L at
-  most $O(L^{0.935})$ times. See the [rational certificate](slopes/BIAS.md)
-  and its dependencies on PR 234 and the Subspace Theorem.
+  most $O(L^{0.93462})$ times. See the [two choices of cuts](slopes/FOLD.md)
+  and their dependencies on PRs 234, 236 and the Subspace Theorem.
   This power saving allows a fixed exceptional minimum.
 * [FULL_DIGITS](grid/FULL_DIGITS.md) applies to **any fixed
   nonrepeating positive odd orbit**, with no growth hypothesis.

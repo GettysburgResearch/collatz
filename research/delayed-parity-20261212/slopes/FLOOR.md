@@ -8,7 +8,7 @@ through j steps, and put
    \kappa=1-H_2(\alpha)=0.050044\ldots ,
 \]
 where \(H_2\) is binary entropy in bits. Other unmarked logarithms
-are natural. We take \(\eta=0.06500>\kappa\) for the following
+are natural. We take \(\eta=0.06538>\kappa\) for the following
 uniform estimates. All scales are at least one.
 
 * For \(M(x)=\min_{j\ge0}T^jx\),
@@ -41,7 +41,8 @@ uniform estimates. All scales are at least one.
   \]
   Each output may choose its own date and source cutoff.
 
-The translated interval estimate uses [BIAS](BIAS.md), improving
+The translated interval estimate uses [FOLD](FOLD.md), including
+[SEPARATED](SEPARATED.md) and [BIAS](BIAS.md), improving
 the numerical constants in
 [PR234, CARRY_MARGIN](https://github.com/GettysburgResearch/collatz/blob/1aec311038e8e896d6873e11f5689331ed4f4aeb/research/integer-fibres-20261212/bands/CARRY_MARGIN.md)
 and [KERNEL (1)](https://github.com/GettysburgResearch/collatz/blob/1aec311038e8e896d6873e11f5689331ed4f4aeb/research/integer-fibres-20261212/bands/KERNEL.md)
@@ -61,7 +62,7 @@ We give the upper bound at any fixed slope below \(\alpha\) using
 ## 1. The translated interval input
 
 For \(Y\ge2\), set \(k=\lceil\log_2 Y\rceil\),
-\(n=2k\). By [BIAS (1)](BIAS.md) there is a fixed
+\(n=2k\). By [FOLD (1)](FOLD.md) there is a fixed
 \(\delta=\alpha\,10^{-7}>0\)
 such that on every interval I of at most \(2^k\) positive integers,
 \[
