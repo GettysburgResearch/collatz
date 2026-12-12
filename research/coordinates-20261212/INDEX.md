@@ -379,6 +379,9 @@ and the S-unit equation theorem.
 bound outside rational arcs for any bounded endpoint and grade
 test, and proposes uniform harmonic convergence on the full
 two-parameter torus for centered marks with decaying errors.
+[Quadratic.lean](section/Quadratic.lean) proves an exact energy
+identity with the full remaining binary suffix visible. This
+also controls blocks of high binary digits of a quadratic.
 
 [Disk algebra tests](section/DISK.md) express the full question
 as a kernel problem and the escape question as range membership
@@ -571,6 +574,8 @@ detecting escapes after the integer term is subtracted.
 [Wiener norm](backward/WIENER.md) proposes an exponential saving
 over the square-root scale for the Fourier one-norm of terminal
 parity, even summing the norms at separate grades.
+[Wiener.lean](backward/Wiener.lean) checks the finite energy
+identities by Parseval with the character conditions stated.
 [Finite checks](backward/check_wiener.py) verify the matrix
 identities, including carries.
 

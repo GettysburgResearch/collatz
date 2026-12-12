@@ -101,6 +101,86 @@ character, to which [BOUNDARY (5)](BOUNDARY.md) applies. This
 second bound also applies with $j=0$, omitting the quadratic
 term. The trivial bound one always applies.
 
+### Exact energy with the full suffix retained
+
+Here is a stronger form and a second proof of (3).
+Put $N=2^J$, $2l<j\le J$, $z=e(b/2^j)$ with b odd,
+$w=e(m/N)$. On $x\bmod N$ set
+$$
+      L(x)=(Q_l(x),T^l x\bmod 2^{J-l}),\qquad
+      F(x)=z^{x^2}w^x .
+$$
+The label determines the entire suffix of the length-J
+parity word after l, and also the total count $Q_J$. We have
+the exact identity
+$$
+    \boxed{\quad
+       \sum_y\left|\sum_{x<N:L(x)=y} F(x)\right|^2=N.
+    \quad}                                                        \tag{3a}
+$$
+Here and in the rest of the section a full residue sum starts
+at zero. [Quadratic.lean](Quadratic.lean) proves (3a) as the
+expanded pair sum, assuming the elementary unit and root
+conditions on z and w. The theorem is Erasure.Quadratic.energy,
+with b there denoting the **number of suffix bits**.
+
+For clarity, translate both members of every pair in the
+energy expansion by $2^l k$. Equality of their labels is
+preserved in both directions since at common grade r the
+endpoints increase by the same $3^r k$. The phase product
+gains $z^{2^{l+1}(x-x')k}$. Its average over k modulo N
+vanishes unless $2^{j-l-1}\mid x-x'$, hence $2^l\mid x-x'$.
+On such a pair the higher $(J-l)$ bits of the two inputs
+must also agree, since $3^r$ is invertible modulo $2^{J-l}$.
+Only the diagonal survives. The proof still works if one
+adjoins **any** statistic of the first l input bits to the
+label, since these bits are unchanged by the translations.
+
+For any bounded weight of modulus at most one on L, the
+normalized correlation with F is thus at most
+$\sqrt{(l+1)2^{-l}}$ by Cauchy–Schwarz. Taking
+$l=\lfloor(j-1)/2\rfloor$ gives (3) even with arbitrary
+weights on the retained suffix. The identity applies to
+the complete period. The true integer endpoint beyond the
+suffix bits is not part of L.
+
+### A block of quadratic digits
+
+For x uniform modulo N consider the top k bits Y of
+$(b x^2+m x)\bmod N$, b odd, $1\le k\le J-2l$.
+Adjoin to L any statistic of the first l bits with at most
+D values and call the resulting label Z. In total variation,
+$$
+ d_{\rm TV}\big(\mathcal L(Z,Y),
+          \mathcal L(Z)\otimes {\rm Unif}(\{0,\ldots,2^k-1\})\big)
+                \ll (1+J)\sqrt{D(l+1)2^{k-l}} .                  \tag{3b}
+$$
+In particular, up to any fixed fraction strictly below one
+third of all bits can be extracted with exponentially small
+error when $D=1$ and l is chosen just below $(J-k)/2$.
+
+Put $B=2^k$ and write $a_h$ for B times the normalized
+Fourier coefficient at h of the first interval $[0,N/B)$
+on the N-cycle. For $h\ne0$ in centered representatives,
+$|a_h|\ll\min(1,B/|h|)$ by geometric summation. Also
+$a_0=1$ and $a_h=0$ on all other multiples of B.
+Set
+$$
+      u_h(y)=N^{-1}\sum_{x<N:Z(x)=y}e(h(bx^2+mx)/N).
+$$
+For $h$ not divisible by B, $J-v_2(h)>2l$, so (3a) gives
+$\|u_h\|_2=N^{-1/2}$. By Fourier expansion the vector of
+differences in joint probabilities at output bin i is
+$$
+        B^{-1}\sum_{r=1}^{B-1} e(-ri/B)
+                         \sum_{h\equiv r\bmod B}a_h u_h.
+$$
+Each inner vector has norm at most $C(1+J)N^{-1/2}$ by
+summing over a progression. By Parseval over i the sum of
+the squared norms over bins is $O((1+J)^2/N)$.
+The number of cells is at most $B D(l+1)2^{J-l}$. This
+proves (3b) by Cauchy–Schwarz.
+
 ## 3. Removing a rational quadratic phase
 
 Write a reduced rational as $a/q$, $q=s2^j$ with s odd and

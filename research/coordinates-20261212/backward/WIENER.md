@@ -234,3 +234,35 @@ this follows from $v_2(3^{2^j}-1)=j+2$ for $j\ge1$.
 Neither (1) nor (12) gives a pointwise saving for all slopes
 and translations. The identity map itself retains full
 correlation.
+
+## 6. Independent checks of the energy step
+
+[Wiener.lean](Wiener.lean) proves (5) in raw normalization by
+a different argument. Write $u_e=u(3^{-e})$ and
+$z_{e,j}=\overline{\chi_j(3^{-e})}$ for the lift indexed by j.
+Assume the unit, root and finite orthogonality equations of
+these phases. Orthogonality at one row is proved for a rotated
+geometric list of all M-th roots, assuming the root powers are
+distinct. The vector and its shifted supports are covered by
+finite index sets. In this notation
+$$
+    a_e(x)=v_{e+Q_m(x)}\,u_{e+Q_m(x)}^{T^m x},
+       \qquad \sqrt M W_e(j)=
+          \sum_{x<M}a_e(x)z_{e,j}^x .
+$$
+The last identity with the word form is
+`TerminalWiener.matrix_word`. The summand has period M.
+Multiplying the raw transform by $z_{e,j}^d-1$ gives, up to
+a unit phase, the transform of $a_e(x)-a_e(x+d)$. This
+difference vanishes on counted agreement. Apply finite Parseval,
+then sum over e. The theorems `TerminalWiener.energy` and
+`TerminalWiener.difference_bound` retain the square of the
+vector norm and use ordinary sums over lifts. Lean also checks
+the arithmetic formula for concatenating consecutive words.
+The lift construction, blocking and exponential estimate remain
+written arguments.
+
+[check_wiener.py](check_wiener.py) checks the Fourier identity,
+matrix composition and the expanded complex correlation in §2
+using exact arithmetic for small power-of-two cyclotomic fields,
+including negative grades and shifts across multiple periods.
