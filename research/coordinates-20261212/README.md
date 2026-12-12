@@ -436,3 +436,9 @@ order $d\log d$ in this cumulative prime trace.
 [Changing periods](returns/PIECES.md) gives a quantitative
 bound on mismatches of odd valuation words even when
 individual valuations are unbounded.
+
+[Height profile](section/PROFILE.md) approximates the
+cumulative real fold on its full period by the decreasing
+tail of a positive distribution of orbit heights. Integrated
+absolute error with logarithmic measure is $O(D)$ at depth
+D, uniformly in the denominator.
