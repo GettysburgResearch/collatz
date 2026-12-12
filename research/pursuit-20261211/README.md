@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Is one interval near the expected arrival time enough?
+
+[Critical terminal parity](arithmetic/CRITICAL.md) Take \(X=(2/\sqrt3)^n\), sample \(X\le x<3X\) in proportion to \(1/x\) and test if \(T^n x\) is odd. The proposed answer tends to one half if every start reaches 1. A single failure forces a limit inferior strictly above one half. This tests starts all of comparable size. [Lean](arithmetic/Critical.lean) checks the key finite averaging identity and positive half of the variance. The written argument uses the harmonic criterion and a random walk on logarithms. The missing estimate is the upper bound on the chance of an odd result.
+
 ## How long can a start avoid all the orbits out of a finite initial interval?
 
 [Whole-orbit avoidance](symbolic/Symbolic63Avoidance.md) proposes a matching lower bound for the question in [Paper 176, §5.5](https://rstation.ai/problems/collatz/papers/176). With odd starts weighted by \(1/x^2\), condition on avoiding every orbit from \([1,M]\) through time \(k=\lfloor\log_2 M\rfloor\). The proposed fraction still avoiding them s steps later is of order \(\rho^s\) with \(\rho=0.96590\ldots\), through a small constant times \((\ln k)^2/\ln\ln k\). It also controls the mass entering at the next exact step. [Lean](symbolic/Symbolic63Avoidance.lean) checks the paired congruence and prescribed prefix. The Fourier extension and counting argument need review.
