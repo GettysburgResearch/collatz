@@ -42,3 +42,7 @@ Two additional findings from the file comparison are preserved separately.
 ## A two-sided test on shrinking intervals
 
 [The proposed grid law](grid/DYNAMICS_GRID.md) separates the density of starts reaching 1 from a weighted mass of individual failures, using the real and ternary values of a common random series. It depends on the results pinned in §5. The proposed criterion needs a pointwise bound that remains open. [DynamicsGrid.lean](grid/DynamicsGrid.lean) checks the finite arrival identities and inequalities.
+
+## Checking the Lean portion
+
+With Lean 4.36.0 and the Mathlib environment specified in [the marked-interval replay](marked/README.md), run `python -B replay.py` from this directory. It compiles the Lean sources in temporary directories and examines the printed axiom lists. It requires no generated files in the checkout. The printed lists cover selected theorems. The script does not verify the asymptotic proofs or the recovered Markdown drafts.
