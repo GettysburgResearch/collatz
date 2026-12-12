@@ -151,3 +151,38 @@ That stronger assertion in [Separation §6](SEPARATION.md) still
 uses the external preprint. All the results concern windows of
 length logarithmic in the height. In particular they leave open
 the possibility of a much longer nonrepeating component.
+
+## 3. Lean bridge
+
+[SmallForms.lean](SmallForms.lean) gives a finite quantitative
+variant of the auxiliary polynomial argument. Use D monomials
+of total degree at most d. Let V be their integer values at x,y
+and A the integer matrix of their values at the m points after
+clearing the denominators row by row. A common denominator
+\(q_i\) for row i can be supported on 2 and 3, so
+\(A_{ij}\equiv q_i V_j\bmod g_i\), with \(q_i\) coprime to
+\(g_i\). Suppose \(|A_{ij}|\le R,\ |V_j|\le T\). The theorem
+**OrbitAuxiliary.joint** assumes
+\[
+                      (2DMR+1)^m < (M+1)^D
+\]
+and the absence of a nonzero relation on V with integer
+coefficients of absolute value at most M. It produces one positive
+integer \(N\le DMT\) divisible by every \(g_i\). To apply it take
+\(D>m\) fixed, \(R\ge1\) with \(\log R=o(H)\) and, for example,
+\(M=(4DR)^{m+1}\). Indeed \(M^{D-m}>(3DR)^m\).
+The absence of such relations along the ultrafilter follows from
+independence over k, since any witness has height \(o(H)\).
+
+[Interpolation.lean](Interpolation.lean) checks the product
+estimate directly by divisibility, even when there are repetitions
+in the list of divisors. **OrbitInterpolation.interpolation_budget**
+proves \(\prod g_i\mid N\prod_{i<j}\gcd(g_i,g_j)\).
+**OrbitInterpolation.retain** proves the cancellation step
+\(x^L\mid N(\prod_j y_j)^L\Rightarrow
+  x^L\mid N(\prod_j\gcd(x,y_j))^L\) for \(x>0\).
+For (3), take x to be the state of maximal positive exponent,
+N the reduced numerator and the other states as the list.
+The excluded primes 2 and 3 do not divide x.
+The separation lemma, moving-point identities, asymptotics
+and curve case remain written arguments.
