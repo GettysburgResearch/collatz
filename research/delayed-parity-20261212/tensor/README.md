@@ -74,6 +74,9 @@ finding such a saving for this specific event.
   The proof uses the modular flats and high precision result
   of Arithmetic tensor geometry. It applies directly to the
   ordinary parity test with any placement of its registers.
+* [WEIGHTS](WEIGHTS.md) gives variants with arbitrary local
+  weights and a stronger cosine estimate using orthogonal
+  projection.
 * [High-output coincidences](../grid/TENSOR_GRID.md) use a
   different array. Each register there gets a whole arbitrary
   affine history and the test compares answer labels.

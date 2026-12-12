@@ -22,6 +22,11 @@ results awaiting review. The Collatz conjecture remains open.
   in that one-bit test by a positive constant times the 21st
   power of the failure density. A least failure m would force
   an excess $\gg 1/m^2$.
+* [EARLIER](EARLIER.md) moves the test earlier by order
+  $\sqrt{(\log X)\log\log X}$. Its comparison error is
+  relative to a normal tail as small as any prescribed inverse
+  power of n. A joint law covers growing suffixes and terminal
+  congruences on the same sample.
 * [FIVE](FIVE.md) uses uniform inputs from one through
   $2^m$, after $5m$ steps. A vanishing lower limit of the
   Cesàro frequency of the terminal residue **8 modulo 9**

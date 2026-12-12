@@ -5,6 +5,16 @@ $T(x)=(3^e x+e)/2$, $e=x\bmod2$. All growth assertions are
 asymptotic in the size of the tested positive states. Collatz
 remains open.
 
+* [SMOOTH](SMOOTH.md) applies to all digits on any fixed
+  nonrepeating positive odd trajectory. For any fixed finite
+  collection of bases coprime to three, the upper density of
+  odd dates with a block of length at least $\delta\log_b x$
+  and period $o(\log_b x)$ in **any** listed base b is at most
+  $(1-\delta)(1-1/\log_2 3)$. This extends the binary bound
+  to decimal and arbitrarily many other bases together.
+  The more general statement tests rational approximations
+  at varying smooth place values. It uses the classical
+  Subspace Theorem and [G25](../grid/SUSTAINED.md).
 * [BANDS](BANDS.md) gives fair frequencies in **any fixed
   integer base** on a long path in $[S,C S]$ with fixed C.
   For example, take the lowest W digits of an odd state and a
