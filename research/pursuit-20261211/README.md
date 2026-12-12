@@ -11,6 +11,14 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## What if a competitor can use any odd count?
+
+[All clocks](measure/ALL_CLOCKS.md) compares against **all** paths to the same terminal at **any** future date. On the ordinary diagonal, finiteness of a binary series K is equivalent to escape. For any fixed binary word with finite K, the proposed Hausdorff dimension of ternary inputs allowing arbitrarily many extra odd moves at a gain is \(H_2(1/\log_2 3)\). For independent biased bits and Haar ternary input, positive probability remains of passing every comparison. [Lean](measure/AllClocks.lean) checks finite arithmetic in the proof. The diagonal problem remains open.
+
+[The shortest clock spectrum](orbit/SPECTRUM.md) identifies the proposed critical bias for saving a positive fraction of time at the same odd count and counts the surviving starts on every translated dyadic interval. It uses the two outside inputs linked there.
+
+[The pair count](weights/PAIR_CHECK.md) and [Lean proof](weights/Weights12Pair.lean) check the fixed-count arithmetic in the profile energy argument below.
+
 ## What controls the one-sided bias?
 
 [Balance](weights/BALANCE.md) constructs a distribution invariant under multiplication by both two and three. Its two orientations at zero detect the difference between the ordinary convergence question and the unconditional obstruction on negative inputs. [Profile energy](weights/PROFILE_ENERGY.md) proposes \(\sum_{1\le c\le2^n,\,(c,6)=1}|G_c|^2\ll\sqrt{n\log(2n)}\) for the primitive profile constants. This mean square estimate has yet to decide the positive orientation.
