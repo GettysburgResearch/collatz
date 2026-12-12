@@ -15,8 +15,15 @@ recent arithmetic assumptions from the classical inputs.
 
 ## 1. The short route to the open question
 
-**Two counts, with a short second block.** My first choice for
-further work is [the probability test (2)](harmonic/SHORT_SUFFIX.md).
+**A single next bit.** [The sharp window test](bit/README.md)
+is now the shortest continuation. With the sampling below, it
+would suffice to prove that the conditional probability of an
+odd input at step $n+1$ has lower limit at most $1/2$. Even
+one counterexample would force a strict bias. The proof uses a
+pairing of crossings and [a law for sharp cutoffs](bit/SHARP.md).
+
+**Two counts, with a short second block.** See
+[the probability test (2)](harmonic/SHORT_SUFFIX.md).
 Take even n, $Y=(4/3)^{n/2}$, and sample integers with weights
 $1/x$ in $Y2^{-\sqrt n}<x\le Y2^{\sqrt n}$, conditioned on
 $R_n(x)=0$ alone by §4. Take $l=\lceil\log\log n\rceil$.
@@ -72,6 +79,16 @@ the obstacle is a large entry whose address moves with the date.
 
 ## Further results on the central odd count
 
+* [One late grade](renewal/README.md) tests convergence by
+  counting $q_n=n/2$ in an interval of ratio $4/3$ after a
+  longer wait. This leaves a lower bound with a specified
+  constant.
+* [Tensor costs](tensor/README.md) give the rank exponent
+  at each chronological cut of the short suffix test under
+  failure. The three-block cost uses the OpenAI arithmetic
+  tensor theorem as a conditional input.
+* [Ternary oscillations](trits/README.md) study the density
+  on shrinking ternary balls at the critical second moment.
 * [Local terminal laws](local/README.md) give one estimate
   controlling every bounded test of the final integer, including
   tests varying with n, with a smooth input window. They separate

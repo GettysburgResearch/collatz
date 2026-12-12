@@ -1,0 +1,31 @@
+# Harmonic counts at one late date
+
+**PROPOSED research. The conjecture remains open.** These investigations
+extend the [short suffix argument](../harmonic/SHORT_SUFFIX.md)
+at [PR 237, d9b487bf](https://github.com/GettysburgResearch/collatz/tree/d9b487bf25dd975afe0392a36cfac3581cc0cad1/research/delayed-parity-20261212/harmonic).
+The map is the shortcut $T(2x)=x,\ T(2x+1)=3x+2$ and $q_n$ counts
+odd departures on n steps. Use natural logarithms.
+
+* [One odd count](ONE_GRADE.md) proposes an exact local Gaussian
+  law on $X<x\le4X/3$. Take any even $n\ge12\log X$. It would
+  suffice to establish, along a sequence $X\to\infty$,
+  $$
+   \sum_{\substack{X<x\le4X/3\\q_n(x)=n/2}}\frac1x
+         \ \ge\ (1-o(1))
+                    \sqrt{\frac{(\log(4/3))^3}{\pi\log X}} .
+  $$
+  The count test uses no subsequent steps. Its proof goes through
+  a joint limit at four. The upper bound with the displayed
+  constant follows from the limit. The lower bound is open.
+* [Small intervals](INTERVALS.md) bounds the concentration of
+  the real coordinate at any first-arrival target y and fixed
+  pair of clocks below a subcritical slope. The exponent can
+  exceed 0.05 using Tao's Proposition 7.3 through [TAO](../harmonic/TAO.md).
+  The alternative 0.065 uses the additional inputs in
+  [FLOOR](../slopes/FLOOR.md).
+
+[Finite controls](check_grade.py) use exact rational arithmetic
+for the real edges in the first-visit formula, verify the two
+translates including endpoints and check the word cuts. Run
+from this directory with `python3 -B check_grade.py`.
+No computation here verifies an analytic limit.

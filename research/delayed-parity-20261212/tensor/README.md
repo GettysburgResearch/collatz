@@ -1,0 +1,52 @@
+# Parity tests as tensors
+
+**Research proposals. Convergence remains open.** These notes
+split each *ordinary* n-bit parity word into consecutive blocks.
+There is one local register per block. A word gets entry one
+when its unique start in the prescribed interval has exactly
+$n/2$ odd departures and its endpoint passes a chosen test.
+We work from the shortcut map and the proposed
+[short suffix criterion](../harmonic/SHORT_SUFFIX.md)
+at [PR 237, d9b487bf](https://github.com/GettysburgResearch/collatz/blob/d9b487bf25dd975afe0392a36cfac3581cc0cad1/research/delayed-parity-20261212/harmonic/SHORT_SUFFIX.md).
+
+The question is how much information must be shared by the
+registers to represent the test up to an error tending to zero
+relative to the central reference. The support of a dense test
+forces particular labels to be shared. Any fixed saving in the
+exponents below for the short suffix event would imply full
+convergence, even along a subsequence. The missing step is
+finding such a saving for this specific event.
+
+* [PROFILE](PROFILE.md) computes the rank exponent at **every**
+  individual chronological cut for any endpoint predicate with
+  full exponential support. At a fraction r of the time the
+  exponent is $\min(ar,c(1-r))$, where
+  $a=(\log_2 3)/2,\ c=1-a$. Its maximum is $ac$.
+  This computation including the lower bound with a large
+  divisible error and a small norm error uses elementary
+  counting and the determinant argument there.
+* [WIRES](WIRES.md) puts three block registers at arbitrary
+  points in the plane. Two independent shared indices are
+  recoverable together, with only a subexponential number of
+  restrictions. The resulting sharp cost lower bound permitting
+  both errors uses the recent planar theorem of
+  [OpenAI, Arithmetic tensor geometry](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L281),
+  treated as an unverified external input. A separate rank bound
+  at each cut can miss this obstruction.
+* [High-output coincidences](../grid/TENSOR_GRID.md) use a
+  different array. Each register there gets a whole arbitrary
+  affine history and the test compares answer labels.
+
+The statements about the short suffix event also use the
+dependencies of SHORT_SUFFIX, particularly the transfer from
+Tao's Proposition 7.3. The structural statements for tests of
+prescribed support size do not require this input.
+
+## Finite checks
+
+Run `python3 -B check_wires.py` here with Python 3.11+.
+This [control](check_wires.py) reconstructs the marked triples
+from local registers and compares them with ordinary iteration
+in four small windows. It also tests the disjoint middle
+projections on all 63 nonempty graphs on a two-by-three grid.
+All asymptotic reasoning is written mathematics.

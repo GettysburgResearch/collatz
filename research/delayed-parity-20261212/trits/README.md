@@ -1,0 +1,28 @@
+# Local concentration on the ternary integers
+
+**PROPOSED written results.** Uses the shortcut map
+$T(2v)=v,\ T(2v+1)=3v+2$. See the [harmonic guide](../harmonic/README.md)
+for the finite ternary rows and their relation to escape. In
+particular the geometric row $W_k$ is a conditional average of
+the Haar density D on the first k trits. The claims here require the
+stated inputs, including [Tao's Proposition 7.3](../harmonic/TAO.md).
+None of them settles the Collatz conjecture.
+
+* [OSCILLATION](OSCILLATION.md) proves a critical weak-$L^2$
+  estimate for the entire density. For any ternary unit y, measure
+  the weak second moment of $D-W_k(y)$ on the depth-k ball about
+  y using normalized Haar and take its square root. The sum of
+  these numbers through depth n is comparable to $W_n(y)$.
+  Consequently weak-$L^2$ differentiation holds at **every**
+  finite address even though the true second moment on every
+  such unit ball is infinite. The theorem uses a decomposition
+  by the first score maximum in a specified suffix.
+  [Exact finite tests](check_oscillation.py) check 409 roots,
+  2,611 suffix cuts, 220 conditional cells and 4,588 spacings.
+  They do not check any limiting or uniform estimate.
+
+The moving-address issue is essential. An escape would make
+the weighted increments at some sequence of positive integer
+addresses stay large by [INCREMENTS](../harmonic/INCREMENTS.md).
+Convergence at every fixed address alone allows that behavior.
+Use Python 3.11+ for the finite tests.
