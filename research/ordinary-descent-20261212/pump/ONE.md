@@ -150,5 +150,54 @@ family reaching the other three open modulo-8 systems and explains
 why its two valuation blocks do not reach this case. The distinction
 here is the expanding block chosen *after* the strict name is known
 and a free final halving count chosen by a ternary congruence.
-No novelty claim beyond the specified comparison is made. The full
-rule-selection and grammar arguments here are written mathematics.
+No novelty claim beyond the specified comparison is made. The grammar and
+valuation-alphabet arguments here are written mathematics.
+
+## Formal theorem, with a different choice of padding
+
+The Lean proof [PumpOne.lean](PumpOne.lean) now includes the
+stage selection and passage from individual allowed raw steps to
+an expanding block. The theorem is
+`OrdinaryDescent.Pump.Word.no_max_plus_stages`.
+It quantifies over a stage index for each parity word, arbitrary
+stage ranks, and finite state types allowed to vary by stage.
+The hypotheses require nonincrease on a kept departure at each
+stage through its assigned index, and strict decrease at that
+index. They require the machine property for the values
+\(x\mapsto V_i(2^g x)\) on ternary units. In the usual automaton
+case append g fixed zeros to the canonical expansion of x and
+absorb these transitions into the terminal weights, then use the
+domain restriction and trimming described in [README](README.md).
+For a finite list of stages the unused subsequent indices can
+have zero rank and a machine for the constant zero function.
+
+Here a tile is any concatenation of 1, 00 and 000. Every run of
+two or more zeros can be built this way. The stage-selection proof
+uses all g-bit factors of tiles. [PumpWindows.lean](PumpWindows.lean)
+excludes 101 on a tile, checks that such factors avoid the
+forbidden departure residue, and accumulates one strict and the
+remaining weak inequalities over a realized segment. The
+membership test at its final departures uses g actual following
+bits, so it does not freely replace the future of any source.
+
+The formal proof chooses a repeated block starting with **g even
+steps**, followed by enough odd steps, followed by a tile containing
+a first removed word. It starts at \(2^g x\) and ends at
+\(2^g y\), so all joins have g zeros available. If the part
+after the g initial zeros has binary length s and odd count q,
+the exact equation is
+\[
+                     2^{s+g}y=3^q x+C .
+\]
+[PumpWord.lean](PumpWord.lean) checks that the numerical equation
+forces every parity in the word. [PumpAffine.lean](PumpAffine.lean)
+applies the repeated inverse block with the integral coordinate
+\((3^q-2^{s+g})x+C\). Additional halving steps have all-zero
+windows until reaching the padded terminal value. This version
+does not require a guess about the parity of an unpadded endpoint.
+
+The conversion of a particular string system satisfying (R1) to
+the stated numerical stage hypotheses, the correspondence between
+automaton presentations, and the context-free extension are written
+arguments. We do not claim a Lean formalization of the external
+rewriting framework.
