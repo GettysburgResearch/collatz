@@ -30,6 +30,15 @@ places as stated in
 It enters only in §1. There is no claim of an effective
 threshold for (2).
 
+This calculation overlaps the arithmetic in
+[PR 234, KERNEL §§1–2](https://github.com/GettysburgResearch/collatz/blob/1aec311038e8e896d6873e11f5689331ed4f4aeb/research/integer-fibres-20261212/bands/KERNEL.md)
+and the subsequent
+[BIAS](https://github.com/GettysburgResearch/collatz/blob/88e89e1291d5dfb5d6bf8dc8f60e327bd98e9431/research/delayed-parity-20261212/slopes/BIAS.md).
+Here we include a fixed intervening word M and give a
+conditional entropy version. [TRANSFERS](TRANSFERS.md)
+uses their signed estimate to improve the numerical bounds
+and extends the arithmetic to arbitrary prescribed pieces.
+
 ## 1. An injective translation up to negligible multiplicity
 
 For a word V write \(D_V\) for its integer numerator, so
