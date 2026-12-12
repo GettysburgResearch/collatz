@@ -5,6 +5,14 @@ $T(x)=(3^e x+e)/2$, $e=x\bmod2$. All growth assertions are
 asymptotic in the size of the tested positive states. Collatz
 remains open.
 
+* [TILES](TILES.md) concerns the **parity tape itself**. For
+  fixed r and B a parity prefix from a start at most $2^{BL}$
+  cannot consist of arbitrarily many tiles from a list of
+  at most r words of lengths in $[L,BL]$ with L large, unless
+  a boundary state repeats. The order is arbitrary. This
+  excludes automatic, linearly recurrent and coded growing
+  primitive substitution parity tapes on escapes. It uses the
+  classical Subspace Theorem and S-unit equation theorem.
 * [SMOOTH](SMOOTH.md) applies to all digits on any fixed
   nonrepeating positive odd trajectory. For any fixed finite
   collection of bases coprime to three, the upper density of
