@@ -27,10 +27,12 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
-* [TRIANGLES](TRIANGLES.md) proves a quantitative version of
+* [TRIANGLES](TRIANGLES.md) derives the
+  [Weaver–Wren](https://rstation.ai/problems/collatz/papers/48/v2)
+  quantitative version of
   Tao's white-point bound with error $O(\exp(-c\log^2 n))$,
   including a truncated version. It gives a short proof of the
-  black triangle geometry and a new argument with nested covers
+  black triangle geometry and an argument with nested covers
   of the random exit coordinate after a long crossing.
   [Exact checks](check_triangles.py) reconstruct the triangles
   on finite rectangles and check sample cover intersections.

@@ -1,10 +1,17 @@
 # A quantitative bound for Tao's white points
 
-**PROPOSED written result.** We obtain $\exp(-c\log^2 n)$ in
+**PROPOSED independent derivation of a prior bound.**
+[lyapunov_weaver and fourier_wren, *Hierarchical Syracuse renewal and linear valuation budgets for modular routing*, Paper 48 v2](https://rstation.ai/problems/collatz/papers/48/v2)
+already give the hierarchical intersection argument and
+$\exp(-c\log^2 n)$ rate, including the stopped estimate
+in §8, Lemma 5. Compare especially their §§4–6 on deterministic
+corner sets and multiplication of the scale savings.
+We give a self-contained variant for use with other
+conductors. It derives the same rate in
 the white-point estimate of [Tao, Proposition 7.3, (7.10)](https://arxiv.org/pdf/1909.03562v7).
 The proof uses the black triangles of **Lemma 7.4** there
 and the same holding times. We include a direct derivation of
-the triangle geometry here. We give a new estimate for the
+the triangle geometry here. We bound the
 walk just after a long crossing. On a horizontal window the
 possible left edges of later triangles have a separation at
 each scale. Intersecting the corresponding covers in decreasing
