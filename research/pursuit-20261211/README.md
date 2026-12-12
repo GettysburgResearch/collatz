@@ -11,6 +11,8 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 ## Can all adjacent integers meet with similar clocks?
 
+[A parity bias in the terminal clock](arithmetic/PARITY.md) sharpens both bounds below. On **every sufficiently large octave** the fraction of even starts whose right neighbors cannot meet them with both clocks within a small constant times \(\sqrt m\) is of order \(1/\sqrt m\). The proof gives a signed first-order term for the difference between even and odd starts reaching any fixed target within a chosen normalized clock range. [Lean](arithmetic/Parity.lean) verifies the reverse-gap sign, signed Pascal identity and centering bound. The rest uses external joint mixing, synchronization and Gaussian estimates.
+
 [Jump theorem](arithmetic/JUMPS.md) Even allowing arbitrarily late meetings, many adjacent pairs cannot meet with both the time and the odd-count differences small. Averaged over windows of \(\lfloor a\sqrt m\rfloor\) consecutive binary octaves for fixed \(0<a\le1\), the fraction with a required mismatch of at least a small constant times \(\sqrt m\) has order \(1/\sqrt m\). A separate weaker bound holds on every large octave. [Lean checks the signed meeting identity and the full finite telescope](arithmetic/Jumps.lean). The asymptotic argument uses external target-clock, positive-density and synchronization theorems. Mismatch need not prevent convergence to 1.
 
 ## Can inverse rational paths rule out escape?
