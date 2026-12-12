@@ -92,3 +92,5 @@ python -B riemann/check_bridge_trace.py
 [A pointwise ternary eigenfunction](kepler/INTEGER_EIGEN.md) is positive on every positive integer. Its sharp lower envelope is determined by the supremum of the ordinary survival product divided by the starting integer.
 
 [Binomial counts at proportional delay](proportional/COUNTS.md) uses the [forward](proportional/DRIFT.md) and [reverse](riemann/REVERSE.md) versions of the source argument to count each prescribed odd total of density bounded away from 0 and 1. [Transport.lean](proportional/Transport.lean) checks the arithmetic of the short descriptions and the exclusion of finite families of lines at sufficient scale.
+
+[Deciding arrivals from a stationary value](kepler/REACH.md) proposes uniform reductions in both directions between reaching a fixed positive integer and computing either its arrival density or its stationary ternary trace. It gives analogous information for the survival mean.
