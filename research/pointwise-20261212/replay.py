@@ -29,6 +29,9 @@ def run() -> None:
             if directory == ROOT / "marked":
                 names = ["Marked", "Uniform", "Window"]
                 sources.sort(key=lambda p: names.index(p.stem))
+            if directory == ROOT / "boundary":
+                names = ["BoundaryCollision", "PrefixRigidity", "PrefixWindow", "PolynomialCut"]
+                sources.sort(key=lambda p: names.index(p.stem))
             env = os.environ.copy()
             paths = [str(work)] + [
                 str(Path(p).resolve()) for p in env.get("LEAN_PATH", "").split(os.pathsep)
