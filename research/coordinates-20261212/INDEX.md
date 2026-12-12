@@ -135,6 +135,12 @@ the number of mismatches of two shifted segments and the
 modular spacing of sparse mismatches on cycles. The
 [Lean file](returns/Spacing.lean) verifies the finite transfer.
 
+[Order of the shift](returns/ORDER.md) gives a lower bound
+on discrepancies for every shift of growing order, including
+cycles with large individual valuations. [Order.lean](returns/Order.lean)
+and [finite tests](returns/test_order.py) cover the combinatorial
+steps.
+
 [Changing periods](returns/PIECES.md) gives a quantitative
 bound on mismatches of odd valuation words even when
 individual valuations are unbounded.
