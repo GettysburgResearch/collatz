@@ -1,0 +1,17 @@
+# Pointwise Collatz research, December 12
+
+**OPEN.** We study positive integers under the shortcut map $T(2n)=n$, $T(2n+1)=3n+2$. The objective is to show that every such orbit hits 1 or to verify a counterexample. A limit theorem for independent bits alone cannot determine a prescribed ordinary orbit.
+
+## Recovery
+
+Seven proposed proofs about the real random intercept survived in the local work from [PR 231](https://github.com/GettysburgResearch/collatz/pull/231) outside its checkout. They were absent from the [inspected head](https://github.com/GettysburgResearch/collatz/tree/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212). Only the relative links into that packet have been changed. These are unreviewed written arguments. No part of the full conjecture is being assumed from them.
+
+Start with [the proposed dichotomy](recovered/REAL_TILT.md). The argument partitions the Bernoulli digits into equal-length blocks and conditions on the odd count of each block. It seeks a bound on a small moment of a sum over rounded Fourier paths. The following notes contain the steps to check.
+
+1. [Entropy with known clocks](recovered/REAL_RELATIVE.md) and [rounded paths](recovered/REAL_CONTEXT.md).
+2. [Jump gaps](recovered/REAL_COST.md), [prediction of jump dates](recovered/REAL_MARKS.md) and [infinite components](recovered/REAL_INFINITE.md).
+3. [The proposed Fourier bound](recovered/REAL_PRESSURE.md). The dependence on the clock laws and the limiting infinite measures needs particular scrutiny.
+
+## Starting points
+
+The three latest source packets at the start of the investigation were [short bands and single-bit tests](https://github.com/GettysburgResearch/collatz/tree/735897e4fb16f4d3f71b384c94b79c97a8bb320c/research/pursuit-20261211), [the fixed target 4](https://github.com/GettysburgResearch/collatz/tree/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212) and [inverse entropy and digit changes](https://github.com/GettysburgResearch/collatz/tree/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212). This branch starts at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. The older proposals retain their individual review and evidence boundaries.
