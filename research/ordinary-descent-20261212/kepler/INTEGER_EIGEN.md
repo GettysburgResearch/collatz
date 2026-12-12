@@ -548,3 +548,18 @@ proving (4) and the asserted convergence. Neither (2) nor the
 Haar positivity rules out pointwise decay on a subsequence at
 the finite-envelope rate. Excluding that possibility would still
 be required to prove absence of escape this way.
+
+## 8. Formalized portion
+
+[Envelope.lean](Envelope.lean), importing [Ladder.lean](Ladder.lean),
+formalizes the integer argument in the first paragraph of §7.
+Here D in Lean is defined by actual natural-number predecessors.
+The quantity called `rate x t` is the finite product ratio
+\(C_t/(T^t x)\), and `survival x` is its infimum over t.
+The proof checks convergence of these ratios for each positive
+input, positivity of the limit exactly on injective trajectories,
+attainment in every positive row, attainment of a positive
+global supremum, the exact limsup of the normalized row maxima,
+and convergence to zero exactly when all trajectories repeat.
+No boundary-measure argument or trit dictionary is used in
+this Lean portion.
