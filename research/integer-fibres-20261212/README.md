@@ -453,3 +453,10 @@ of the unwrapped tags whenever the two multisets of shifts
 differ. It uses binary disagreement and a fifth-power
 identity. [FourForms.lean](cycles/FourForms.lean) and
 [the tests](cycles/test_four_forms.py) check finite steps.
+
+[Repeated differences](cycles/PAIR_FIBRES.md) gives a positive
+fraction of starts with at least $S^{0.012}$ partners, each
+difference identically repeated on at least $S^{0.01}$ disjoint
+pairs of windows of radius $\lfloor S^{0.001}\rfloor$. This uses
+a fourfold segment of length at least $S^{1/3-o(1)}$. See the
+[Lean checks](cycles/PairFibres.lean).
