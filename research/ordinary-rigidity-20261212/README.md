@@ -8,6 +8,7 @@ The starting branch is main at `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. [PR22
 
 ## Suggested starting points for review
 
+* [The sharp moment criterion through order two](pressure/SHARP.md) proposes the exact upper range of strong powers above one for biases at least one half. [Lean](pressure/Moment.lean) verifies the finite count and mixing inequalities.
 * [The full entropy threshold](pressure/THRESHOLD.md) proposes absolute continuity of the geometric Syracuse law exactly for \(0<\theta<0.6090897679\ldots\), with the endpoint defined by the entropy equation. The [new count argument](pressure/OUTPUT.md) and its [Lean arithmetic](pressure/OutputCount.lean) address varying clocks.
 * [Sharp uniform inverse slopes](ramanujan/SUPPLIED.md) gives a separate proposed worst-case counting theorem, using prescribed totals.
 * [A restriction on critical forward paths](ramanujan/CRITICAL_CRT.md) uses an entropy loss on three consecutive blocks. [The polynomial obstruction](sparse/DEFECT.md) concerns a single fast-growing forward path.
@@ -243,3 +244,5 @@ At commit [ea2d7af](https://github.com/GettysburgResearch/collatz/commit/ea2d7af
 [Pointwise pressure at each ordinary root](noether/ROOTS.md) gives a proposed dichotomy between two right derivatives at 1. At the root 1 the distinction depends on a logarithmic upper bound for the stopping times of starts that do terminate. No such upper bound is assumed or obtained here.
 
 [Simultaneous congruences](ramanujan/FLAGS.md) records what would be required for a critical forward family to saturate its entropy bound when the local law is a mixture. It gives an example showing why the congruences in isolation do not suffice.
+
+[Two simultaneous congruence tests](iris/HEX.md) supplies a nonresonant pair of parameters when an entire strip of slopes is available. The argument uses the grid crossing lemma. A single prescribed trajectory may have too little freedom to select such parameters.

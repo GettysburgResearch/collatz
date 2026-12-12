@@ -22,6 +22,8 @@ unconditional square integrability. The statement is about random
 inverse inputs. In particular it does not exclude one exceptional
 positive integer or primitive cycle.
 
+[The sharp criterion through power two](SHARP.md) uses a different
+organization of this proof and covers the entire open range.
 [Power integrability](../noether/POWER.md) proposes the stronger
 unconditional result \(f\in L^{1+\delta(\theta)}\) for some
 \(\delta(\theta)>0\) in the open interval. It uses an

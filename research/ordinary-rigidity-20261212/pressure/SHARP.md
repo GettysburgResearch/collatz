@@ -29,6 +29,15 @@ entropy is insufficient. [INNOVATIONS](INNOVATIONS.md) and
 such expense. The order of the two averages, over block counts
 and over paths, matters.
 
+[Moment.lean](Moment.lean) verifies the strict inequality on
+overlap in §1 and two finite estimates in §2. The theorem
+`binomial_bound` bounds the qth power of the unpaired
+sum. The theorem `mix` transfers the conditional second
+moment bound to a bound for the unconditional q-norm on a
+finite quotient, with W equal to its cardinality. The estimates
+on the path partition sum that permit this transfer are written
+arguments.
+
 ## 1. Necessity
 
 The two maps for the first Bernoulli bit are \(x/2\) and
@@ -80,7 +89,10 @@ mean of d is positive. The prior means of \(t\log2-r\log3\)
 and of \(a(D)=t\log2-D\log3\) are also positive, since
 \(\theta\log3<h(\theta)\le\log 2\) and t is large.
 
-Use the circle paths in the traversal order of GEOMETRIC §2.
+Use the circle paths in the traversal order of GEOMETRIC §2,
+reindexing the steps as \(i=0,\ldots,n-1\). Thus our i
+corresponds to \(n-i\) in the decreasing one-based indexing of
+VISIT and DEFECT, or \(n-1-i\) with zero-based original blocks.
 At each step the circle state changes by
 \(3^{r_i}y_{i+1}=P y_i\bmod1\) starting at zero.
 Project to centered \(x_i=M y_i\bmod1\), with integer carry
@@ -154,7 +166,8 @@ bound.
 
 Use one family of seeds in [VISIT](../noether/VISIT.md), with
 growth test \(a(D)=t\log2-D\log3\) for the interval forecasts.
-For large dyadic integers m a seed at i means
+For large dyadic integers m a seed at i uses the m steps
+beginning there, in this reindexed traversal. The test is
 \[
             \sum_{j=i}^{i+m-1}d(D_j)<0
 \]
@@ -289,18 +302,14 @@ finite-coordinate events in the enlarged space. Pass to the
 limit and then take m large, X large and s small. Fatou on the
 event of eventually unmarked seeds gives the assertion.
 
-Let \(\mathcal A\) be the invariant environmental event that the
-forward mean \(\bar d\) exists and either \(\bar d\ge0\), or
-\(\bar d<0\) and **some** finite translate of the origin has
-marks for infinitely many m. When a limit rather than a
-subsequence is needed below, use the following refinement.
 Choose a fixed subsequence \(m_j\to\infty\) with summable
 nonexceptional seed masses in \(\rho\), possible by the previous
-paragraph. In defining \(\mathcal A\) require marks for all
-sufficiently large \(m_j\) at that translate in the negative
-case. Also include all paths without a forward mean in
-\(\mathcal A\). This version has full \(\rho\)-mass by
-Borel–Cantelli.
+paragraph. Define the invariant environmental event \(\mathcal A\)
+as follows. When the forward mean \(\bar d\) exists and is
+negative, require **some fixed finite translate** of the origin
+to have marks for all sufficiently large \(m_j\). Include all
+other environments without restriction. This event has full
+\(\rho\)-mass by Borel–Cantelli.
 
 ## 6. Paying for the finite components
 

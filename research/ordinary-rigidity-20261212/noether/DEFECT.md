@@ -24,8 +24,9 @@ Call a site i a terminal exception for this parameter if
           1\le i\le 20\cdot2^{A_j^{1/4}}
                          \quad\text{for some }j\ge0.               \tag{1}
 \]
-For each family fix a bad-interval test on D such that the
-probability a specified interval of length m is bad is
+For each family fix a bad-interval test depending only on
+the independent D variables inside the interval. Require
+that the probability a specified interval of length m is bad is
 \(\le e^{-c m}\). Finite unions of such tests are allowed
 with a decrease of c for large m. An interval I is a witness
 if, for **some** family and parameter, it is bad for that test,

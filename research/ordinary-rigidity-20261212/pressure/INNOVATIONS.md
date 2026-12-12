@@ -103,7 +103,12 @@ follows a random walk in \(\log_2|x|\) until crossing zero. The
 number \(M(h)\) of visits to \([-h,0)\) before crossing has mth
 norm \(O_m(h^4)\) by [OCCUPATION](../noether/OCCUPATION.md)
 (condition on D under the prior) and restarting after a visit
-to count ordered tuples. At zero use zero visits. Thus
+to count ordered tuples. Alternatively the prior here is iid
+with strict positive drift. Restart at the first visit to the
+interval. At any delay \(j\ge 2h/\bar a+1\) from that visit
+the probability of still being below zero before the crossing
+is \(O(e^{-c j})\) by the bounded-increment deviation inequality.
+Thus the norm is even \(O_m(1+h)\). At zero use zero visits. Thus
 \(F=1+\sum_{h\ge X} h^{-6}M(h)\) has
 \(\log\mathbb E_{\rm prior}F^m=o_X(1)\), also with any truncation.
 After each run, including its final pulse, extend the pairs by
