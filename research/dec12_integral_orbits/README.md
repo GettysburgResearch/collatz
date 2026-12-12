@@ -4,7 +4,21 @@
 \(T(2u)=u,\ T(2u+1)=3u+2\), or to verify a counterexample.
 Both escape and a second cycle remain possible in the current arguments.
 
-## Two results on the distribution of paths
+## How often can a polynomial launch behave atypically?
+
+* [A typical clock](curves/FAIR_CLOCK.md) gives a proposed power
+  saving for exceptions to descent by a factor \(M^{\rho-\epsilon}\).
+  Launch a positive integer near \(P(v)\) for \(1\le v\le M\).
+  A single coefficient of order r has size \(M^{\rho-r+o(1)}\),
+  \(0<\rho\le r\). The other real coefficients can be arbitrarily
+  large, with fixed degree. The estimate controls every allowed
+  rounding and every fixed parity word across the descent.
+* [Contact times](curves/CONTACT_TIMES.md) allows larger coefficients
+  and bounds the time spent near the original height, including a
+  consequence for cycles. [Lean](curves/Contacts.lean) checks
+  arithmetic parts of the argument.
+
+## Multiplicities and fourfold cycles
 
 * [Flat clocks](independent/FLAT.md) asks for the largest number of
   length n paths reaching the same target when all partial odd counts
@@ -21,7 +35,12 @@ Both escape and a second cycle remain possible in the current arguments.
   studies the critical case at arbitrary translations.
   [Sums of contributions](independent/TRANSFERS.md) gives an upper
   exponent 0.93413140 in that case and 0.9349763 for the barrier
-  through 1.8 times the binary length. [Joint recovery](curves/JOINT.md)
+  through 1.8 times the binary length. [Smoothing](independent/SMOOTHING.md)
+  improves those figures to 0.93331323 and 0.934948.
+  [Ternary recovery](independent/RUNS.md) gives a restriction on
+  equality in the second binary bound. [Lean](independent/RunCapacity.lean)
+  checks prefix trimming and separation.
+  [Joint recovery](curves/JOINT.md)
   and [Lean](curves/Joint.lean) describe how several independent
   contributions survive in one binary residue.
 * For a hypothetical cycle whose odd states all lie in \([s,4s)\),
@@ -104,6 +123,18 @@ studies the distributions needed for nearly maximal growth.
 
 ## Constraints on a counterexample
 
+* [Short algebraic relations](curves/FLATS.md) bound the dates with
+  a sparse binary description on an odd path, or a sparse ternary
+  description on a shortcut path. [Lean](curves/DateSet.lean) checks
+  finite steps. [Linear spread](coordinates/RANK_SPREAD.md) treats
+  residues and boxes at exponential resolution.
+  [Block entropy](coordinates/HALF_ENTROPY.md) gives a strict
+  surplus over linear interpolation on every polynomial-height
+  simple path. [Lean](coordinates/HalfEntropy.lean) checks parts of
+  the proof.
+* [Translated ranks](tensor/SHIFTS.md) and a
+  [polynomial product](tensor/PADE.md) constrain sparse even dates.
+  Neither argument proves a positive density of even dates.
 * [Simultaneous positions](excursions/DIFFERENCES.md) gives a proposed
   difference-set result for N distinct states of polynomial height.
   At height at most \(N^{20}\), any given binary word appears in
