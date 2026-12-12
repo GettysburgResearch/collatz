@@ -64,3 +64,7 @@ With Lean 4.36.0 and the Mathlib environment specified in [the marked-interval r
 [The distance theorem](distances/SECTIONS.md) rules out three distinct folded paths staying within any fixed diameter for a sufficiently long common rotation schedule. It works by showing that any linear identity among the bounded rounded distances has coefficient sum zero. [Seam.lean](distances/Seam.lean) verifies the obstruction for profiles on the circle and the rounding step. The proof leaves open distances growing with the length.
 
 [Separation at the end of a fourfold run](distances/CUT.md) does not assume matching schedules. For sufficiently large S, after 5000 odd steps in the interval from S to 4S, each interval of length $2^{24}$ contains at most two distinct folded terminal labels. With a stated irrationality exponent input we get at most one after $S^{0.10722}$ steps, or $S^{0.064327}$ with further inputs. The numerical check goes through all $2^{32}$ starting distances on one rotation block. [Triangle.lean](distances/Triangle.lean) checks the local exclusions.
+
+## Ordinary samples of the ternary density
+
+[Sampling](grid/DYNAMICS_SAMPLING.md) proposes convergence in distribution and for small positive moments of the trace on ordinary odd integers. The elementary counting part controls the proportion of labels receiving a large contribution from long inverse words of a given kind. [DynamicsSampling.lean](grid/DynamicsSampling.lean) verifies the score inequalities. Exceptional labels could still determine the first moment.
