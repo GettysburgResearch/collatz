@@ -76,3 +76,15 @@ cycle. It does not exclude the coprime case.
 that convergence on odd starts is equivalent to arbitrarily late empty
 strip levels at every fixed cap. The probability integrals are separate
 written arguments.
+
+[All-time residue cover](section/COVER.md) and
+[Budget.lean](section/Budget.lean) bound every translated interval
+of inputs hitting a prescribed target with few erasures, together
+with all inputs remaining below that erasure budget through the
+specified horizon. Only the erasures are budgeted on a successful path.
+
+[High visits](returns/HIGH.md) bounds the gcd of the two cycle clocks
+by one plus the number of visits to odd states at least nine times
+the minimum plus two. [Real trace](backward/REAL_TRACE.md) proposes
+a pointwise density on the odd ternary grids and a law of rational
+landings conditional on a Fourier estimate in the recovered notes.
