@@ -13,6 +13,13 @@ remains open.
   The proof compares Laurent expressions from the last
   crossings of many levels, using the same list of words
   at all levels.
+* [HEIGHT_COST](HEIGHT_COST.md) gives an explicit asymptotic
+  coefficient in the finite height bound. For fixed start and
+  $p_N(n)\le Dn$, through date $N-n$ the binary log height
+  is at most $(\gamma(2\gamma-1)D+o(1))n$, $\gamma=\log_2 3$.
+  The threshold remains ineffective. The proof uses a weighted
+  Subspace Theorem estimate for all translates of a primitive
+  Laurent polynomial relation.
 * [COMPLEXITY](COMPLEXITY.md) proposes that on every escaping
   trajectory the number $p(k)$ of distinct length-k shortcut
   parity strings satisfies $\limsup p(k)/k=\infty$. A low

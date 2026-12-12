@@ -224,3 +224,9 @@ an arbitrary real frequency on R. Outside the central range of
 the two frequencies it also gives arbitrary polynomial savings.
 The bound does not by itself control the full sum at a fixed
 address.
+
+[Two sides of one Fourier series](SIGNED.md) proposes a proof that
+this order is sharp. Contrasting odd and even representatives turns
+the Fourier question into a sum of terminal parity biases. One side
+of a narrow test detects positive Collatz. The other side has
+strictly positive normalized growth using negative inputs.

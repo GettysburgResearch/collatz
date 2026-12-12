@@ -247,8 +247,10 @@ Fix m and take j sufficiently large that every monomial
 of every $V_{m,j}^{-1}F_{m,s}$ has weight below
 $w_{P Q_m}-C'$, with $w_{P Q_m}$ the least weight of the
 product and $C'$ from (6). This is possible since
-$w(V_{m,j})\to\infty$. By integrality on the left of (8)
-and (6), every such term disappears after collection.
+$w(V_{m,j})\to\infty$. The left side of (8) is eventually nonzero. By integrality
+of the state and (6), every such term disappears after
+collection. Multiplication by the inverse prefix multiplier
+translates the classes injectively.
 In particular **each monomial class of $F_{m,s}$ must also
 occur among the correction terms inside the parentheses
 for that same s**. By (4), every such monomial has real

@@ -105,7 +105,9 @@ the obstacle is a large entry whose address moves with the date.
   interval determines the density reaching one. A second test
   uses a pole of a Mellin transform. [Mixed characters](trace/JOINT.md)
   decay uniformly as $O(1/k)$ at ternary conductor $3^k$ even with
-  an arbitrary real frequency. Summing at one address is still open.
+  an arbitrary real frequency. [A signed sum](trace/SIGNED.md)
+  gives a proposed matching lower bound and a one-sided test
+  for convergence. Its required upper bound remains open.
 
 * [One late grade](renewal/README.md) tests convergence by
   counting $q_n=n/2$ in an interval of ratio $4/3$ after a
@@ -138,6 +140,8 @@ the obstacle is a large entry whose address moves with the date.
   from at most $2^{Bn}$ with $p(n)\le Dn$ would stay below
   $2^{C(B,D)n}$ throughout. This uses a common list of words
   at many heights and the classical Subspace Theorem.
+  See [the height cost](escape/HEIGHT_COST.md) for an
+  explicit asymptotic coefficient with ineffective onset.
 * [Simultaneous digit bands](escape/README.md) proposes
   fair joint frequencies among shifted growing blocks in any
   fixed base on long paths of bounded spread. It uses a
