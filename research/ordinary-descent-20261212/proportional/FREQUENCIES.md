@@ -199,3 +199,16 @@ the product estimate gain at most a factor \(2^{\delta n}\).
 Take \(\delta<\min(1/20,\gamma/4)\). The archimedean ratio
 argument is unchanged. Identification and summation apply with
 p fixed, with all constants uniform in p.
+
+## Finite formal checks
+
+[Transport.lean](Transport.lean) checks zero carry for adjacent
+black vertices, compression of a chain, and transport of differences
+between **two different** paths with the same condensed edge data.
+It verifies both prime-power divisibilities and the archimedean
+size bound, including an odd progression step. The final theorem
+uses as hypothesis the exceptional-line conclusion with a bound
+on the second coefficient of the line. A finite union gives just
+such a bound after choosing integral equations for the lines.
+The Subspace Theorem, passage to sufficiently large n, counting
+of descriptions and the probabilistic argument are outside Lean.
