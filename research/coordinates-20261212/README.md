@@ -466,3 +466,9 @@ identify a second contribution to the prime trace, still
 detecting escapes after the integer term is subtracted.
 [Rectangle.lean](horizon/Rectangle.lean) verifies the
 algebraic obstruction for an array of samples.
+
+[A real window that isolates the cycle of one](section/WINDOW.md)
+proposes a fixed-width logarithmic test for the entire
+conjecture, plus a formula separating basins by their
+cycle rates. [Window.lean](section/Window.lean) checks
+the exclusion and exact two-step rescaling on the ray.
