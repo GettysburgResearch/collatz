@@ -278,6 +278,7 @@ Before it all intervening grade-zero holds have lengths below
 \(L_0\). Outside the two exceptions above, encode the path from the
 end of the initial quiet run to this arrival by giving
 
+
 * the at most \(J+\delta\log l\) pairs of bits at marks and
   off-zero quiet dates, and
 * the positions, lengths and shared counts of at most J intervening
@@ -379,3 +380,14 @@ No limiting law here supplies a lower bound for the number of actual
 escaping ordinary starts. A single thin path could lie in the exceptional
 sets at every tested scale. The late-merge estimate (9) requires exact
 terminal slope and offset equality, even at the critical bias.
+
+### Formal coverage
+
+[Cluster.lean](Cluster.lean) proves the common-word integer divisibility,
+the bound on \(3V\) from the multiplicative prefix inequalities,
+and the distance bound at a merge with equal multiplier.
+[OrderThree.lean](OrderThree.lean) checks the order divisibility and
+uniqueness of the candidate count in §5, given the two congruences
+with unit coefficient. The laws, stopping arguments, ballot limits
+and passage from the rational chart to those residue conditions are
+written arguments.
