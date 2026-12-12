@@ -723,3 +723,17 @@ the cut would need displacement of order the scale. This statement
 does not extend automatically to the paths on one hypothetical
 cycle. [Lean](cycles/SeamMaps.lean) checks the quartet continuations,
 vanishing weights and bit decoding.
+
+## Negative periodic points and a missing word
+
+[Resonance](bands/RESONANCE.md) gives a proposed alternative
+at every position $A$ sufficiently close to the units bit on the
+logarithmic scale. Either a fixed-width band has at least
+$\sigma N/(1+A)$ odd hits, or a positive fraction of dates are
+close to a finite family of negative rational periodic points
+at *both* primes. A binary-only version forces about $2.7095A$
+places of agreement. This uses an entropy price for exits and a
+choice of multiplier detecting a deep odd crossing at the departure
+itself. [Lean](bands/Resonance.lean) checks the finite inequalities
+and [the tests](bands/check_resonance.py) include positive integer
+paths close to 25 signed cycles.
