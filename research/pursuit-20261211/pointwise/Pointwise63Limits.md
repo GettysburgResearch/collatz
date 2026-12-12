@@ -1,5 +1,11 @@
 # Consequences of omitted fixed bands for an escaping integer
 
+**Superseded by [the sliding argument](Pointwise63Slide.md).**
+The later proof rules out unbounded widths of omitted bands on an
+escape and gives recurrence for every fixed bit position. The earlier
+conditional implications below are retained to record the signed
+cycle and entropy analysis.
+
 **PROPOSED written results.** Use the shortcut map, number bits from
 the least significant end, and count an occurrence only at an **odd**
 state. All observations of a word are from high to low bits. Call a
