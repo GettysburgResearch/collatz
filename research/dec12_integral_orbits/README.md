@@ -16,6 +16,9 @@ Both escape and a second cycle remain possible in the current arguments.
   the averaging lower bound 0.013844. [Lean](independent/Binary.lean)
   checks concatenation, trit transfer and binary recovery.
   [Finite checks](independent/check_binary.py) test the entropy argument.
+  [Record heights](independent/RECORDS.md) transports the estimate to
+  bridges with nonlinear odd counts. [Three windows](independent/TRIANGLE.md)
+  studies the critical case at arbitrary translations.
 * For a hypothetical cycle whose odd states all lie in \([s,4s)\),
   [signed pairs](curves/PAIRS.md) gives a proposed power bound for
   how often the errors of the ordered labels can fit a polynomial
@@ -74,6 +77,8 @@ the power 82. An explicit input attains 177.
 an uphill path has the unique smallest start and cost among all paths
 to its endpoint at equal odd depth. A suffix bound allows a larger
 family. A checked example breaks both conclusions on relaxing 7 to 7.001.
+[A short additive basis](coordinates/SUFFIX_BASIS.md) gives a separate
+test using signed sums of the last odd states modulo the endpoint.
 
 [All first meetings](ladder/COMPETITORS.md) gives a proposed sharp
 uniform exponent \(0.86013445\ldots\) for the number of rivals at
@@ -103,6 +108,12 @@ studies the distributions needed for nearly maximal growth.
   [recurrent large falls](excursions/DRAWDOWN.md) starting in long
   even stretches. [Reflection](excursions/Reflection.lean) checks
   the finite optimization behind the cost.
+  [Pricing both directions](excursions/SHIFT_PRICE.md) and
+  [summing over several bands](excursions/MERGED_MASK.md) sharpen the
+  bounds. A single prescribed small shift is covered through height
+  \(N^{7.4886}\), or \(N^{7.5298}\) using the interval bound from PR 237.
+  [ShiftPrice.lean](excursions/ShiftPrice.lean) and
+  [MergedMask.lean](excursions/MergedMask.lean) cover finite steps.
 * [Fourier cancellation](tensor/ENDPOINT.md) treats every growing
   distance from the units in a **normalized** prefix, subject to
   a harmonic-mean hypothesis and a polynomial lower bound on sample
@@ -111,6 +122,8 @@ studies the distributions needed for nearly maximal growth.
   [Rational frequencies](tensor/RAJCHMAN.md) gives a consequence
   for growing denominators. [Real corrections](tensor/CORRECTIONS.md)
   relates low information in the additive corrections to full entropy.
+  [Every length](tensor/EVERY_LENGTH.md) obtains an
+  anticoncentration statement in the limiting process.
 * [Geometric recovery](rectangles/RECOVERY.md) recovers starts from one
   rectangle of observations on distinct segments of comparable height.
   [Lean](rectangles/Geometric.lean) checks the decoding inequality.

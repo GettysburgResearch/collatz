@@ -46,3 +46,19 @@ assert entropy_upper("0.8") < F("0.8")
 assert F("0.18")*ln(F(50, 9))[1] < F("0.45")*lo
 assert F("0.82")**50 * 3**9 < 1
 assert ln(F(3))[0] > 1
+
+# Lower bounds for MERGED_MASK. A tangent estimate for H(1/gamma)
+# at 0.631 bounds its reciprocal from below.
+x = F("0.631")
+alpha_hi = hi/(hi + cl)
+alpha_lo = lo/(lo + ch)
+h0 = lo / ((1-alpha_lo)*ln(1/(1-x))[1] + alpha_hi*ln(1/x)[1])
+delta_hi = ch/(lo+ch)
+base = [F(b) for m, _, b in rows if isinstance(m, int)]
+merged = ("7.4886", "10.3408", "13.1163", "15.8637", "18.5979", "21.3247")
+floor = ("7.5298", "10.3865", "13.1620", "15.9093", "18.6435", "21.3704")
+for i, (r, f) in enumerate(zip(merged, floor)):
+    add = 1/(delta_hi*(ch/lo)) if i == 0 else base[i-1]
+    assert max(base[i], add + h0/delta_hi) > F(r)
+    assert add + 1/F("0.935")/delta_hi > F(f)
+    print("Merged masks", i+1, r, f)
