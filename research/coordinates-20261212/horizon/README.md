@@ -14,11 +14,21 @@ descent theorem is claimed.
   for ordinary parities, with its full build in
   [SAMPLES §5](SAMPLES.md#5-verified-lean-statement).
 
+- [WEIGHT](WEIGHT.md) deals with the odd-step valuations
+  \(1+u_i\). The sum of their logarithms is bounded below by
+  a constant times \((\log n)^2\), with a complete formal proof
+  in [Weight.lean](Weight.lean). If all valuations up to n are
+  at most \(n^{1-\delta}\) for fixed \(\delta>0\), the number
+  of interrupted odd steps also satisfies this lower bound,
+  with a constant depending on \(\delta\).
+
 - [ENDPOINT](ENDPOINT.md) controls the sum of distances of
   \((2/3)^s(1+T^N(x))\) from integers using the locations of
   even departures on the actual trajectory. This gives a lower
   bound for the Fourier transform of a fixed biased Bernoulli
-  convolution at that endpoint. A useful power upper bound
+  convolution at that endpoint. [LOG_DECAY](LOG_DECAY.md)
+  gives a uniform upper bound that beats every inverse power
+  of the logarithm for this real convolution. A power upper bound
   there remains open.
 - [LOCAL](LOCAL.md) improves a polynomial obstruction for
   exponentially growing trajectories. If the corrected height is
@@ -79,7 +89,8 @@ specified residue of a single ordinary trajectory.
 
 ### Checks
 
-In addition to the five-file build in [SAMPLES §5](SAMPLES.md#5-verified-lean-statement),
+In addition to the five-file build in [SAMPLES §5](SAMPLES.md#5-verified-lean-statement)
+and [Weight.lean](Weight.lean),
 from this directory run **lean -DwarningAsError=true** on
 [Endpoint.lean](Endpoint.lean), [Forced.lean](Forced.lean) and
 [Reverse.lean](Reverse.lean)

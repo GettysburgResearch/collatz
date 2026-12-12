@@ -83,9 +83,10 @@ theorem panel {z : ℕ → ℕ} {S : Finset ℕ} {s h a : ℕ} (ap : 0 < a)
   apply Nat.eq_of_mul_eq_mul_left (show 0 < 2^(59*h) by positivity)
   rw [equality, first, mul_left_comm]
 
-theorem contradiction {s j : ℕ} (S : Finset ℕ) (z : ℕ → ℕ)
-    (jp : 10 ≤ j) (size : s = 2^(20*j))
-    (inRange : ∀ t ∈ S, t ≤ Lattice.C*s) (few : S.card ≤ j)
+theorem strong {s j k : ℕ} (S : Finset ℕ) (z : ℕ → ℕ)
+    (jp : 10 ≤ k) (size : s = 2^(20*k))
+    (inRange : ∀ t ∈ S, t ≤ Lattice.C*s) (few : S.card ≤ k)
+    (cost : j+2 ≤ 2^(7*k+40))
     (zp : 0 < z 0) (small : z 0 ≤ 2^(2*s))
     (slow : Slow z j (1025*s))
     (ordinary : ∀ t < 1025*s, t ∉ S → 2*z (t+1) = 3*z t) : False := by
@@ -152,5 +153,15 @@ theorem contradiction {s j : ℕ} (S : Finset ℕ) (z : ℕ → ℕ)
       rw [pow_mul, pow_mul]
       exact Nat.pow_le_pow_left (by decide) _
     exact ⟨compressed.1, compressed.2.trans (Nat.add_le_add_left cost _)⟩
+
+theorem contradiction {s j : ℕ} (S : Finset ℕ) (z : ℕ → ℕ)
+    (jp : 10 ≤ j) (size : s = 2^(20*j))
+    (inRange : ∀ t ∈ S, t ≤ Lattice.C*s) (few : S.card ≤ j)
+    (zp : 0 < z 0) (small : z 0 ≤ 2^(2*s))
+    (slow : Slow z j (1025*s))
+    (ordinary : ∀ t < 1025*s, t ∉ S → 2*z (t+1) = 3*z t) : False := by
+  apply strong S z jp size inRange few _ zp small slow ordinary
+  have bound := Nat.lt_two_pow_self (n := 7*j+40)
+  omega
 
 end Horizon.Compression

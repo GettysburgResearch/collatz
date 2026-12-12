@@ -51,3 +51,71 @@ order, have squared moduli
 Each date of (2) therefore gives a factor of modulus at most
 \(\sqrt{1-p(1-p)}<1\). The rest have modulus at most one.
 This proves (1).
+
+## Extension to rational powers
+
+In fact (2) holds with \(3/2\) replaced by
+\(\beta=a/b\), where a and b are coprime positive integers
+with \(b<a<b^2\). Replace \(1/6\) by \(1/(a+b)\) and take
+\(1\le t<\beta\). Thus (1) holds for every rational Bernoulli
+parameter \(1/2<\lambda<1\) by taking \(\beta=1/\lambda\).
+All constants in this extension may depend on a and b.
+
+Here are the choices for that claim. Put
+\[
+  \rho=\log\beta,\quad \sigma=\log b,\quad
+  \eta=(\sigma-\rho)/8>0 .
+\]
+Choose \(0<\tau<1/4\) with
+\(\tau(\rho+\log a)<\rho/3\). Choose an integer \(Q\ge64\)
+so large that \(5\log a/Q<\eta\), and an integer \(C>10\)
+so large that \(2\rho/C<\tau\eta/2\).
+
+On \([s,N)\) with \(s=\lfloor N/C\rfloor\), suppose the
+number k of nonzero integer labels \(b z_{i+1}-a z_i\)
+is at most \((\log N)/(10\log Q)\). As in SAMPLES §3
+apply simultaneous approximation to their dates with Q bins
+and a multiplier up to \(Q^k\). Take
+\(L=\lfloor N/(rC\log N)\rfloor\) with \(1\le r\le Q^k\),
+using \(C\log N\) in place of C **only** in the numbers
+approximated and the definition of L. Since
+\(N/L^2=o(1)\), all dates relative to s have distance
+at most \(2/Q\) from multiples of L after division by L.
+Put \(h=\lceil 2L/Q\rceil,\ w=2h+1\) and take
+the same \(b_j,l\) as in SAMPLES §3. Then
+\[
+         L\gg N^{9/10}/\log N,\qquad
+         lL=(1-1/C+o(1))N,\qquad l\longrightarrow\infty .
+\]
+All estimates are uniform in t.
+
+Each \(y_j=z_{s+b_j}/a^{L-w}\) is an integer.
+The labels have absolute value at most \((a+b)/2\),
+so
+\[
+ |b^L y_{j+1}-a^L y_j|
+ \le (a+b)\frac{a^w-b^w}{2(a-b)}
+ \le M=\lfloor\exp(\eta L)\rfloor
+\]
+for large N. Apply SAMPLES §1 with \(A=a^L,B=b^L\),
+\(d=\lfloor\tau l\rfloor,\ m=l-d\) and
+\(R=\lfloor\exp((\sigma-2\eta)L)\rfloor\).
+We have \(dRM<B\), since \(\log d=o(L)\).
+Moreover \(Y=\max_{0\le j<d}y_j\) satisfies
+\[
+ \log(2dRY+1)\le \rho N/C+\rho dL+o(N)
+               <(\rho+2\eta)dL<d\log R.
+\]
+Here \(\rho N/C<\eta dL\) for large N by the choice
+of C. On the other hand,
+\[
+ \log y_m\ge \rho(l-d)L-O(L)
+      > dL\log a+o(N)=\log(d^2RM A^d),
+\]
+with a strict margin proportional to N by the choice
+of \(\tau\). This is the required contradiction.
+Summing on geometric intervals again gives (2).
+The factor bound is now
+\(\sqrt{1-4p(1-p)\sin^2(\pi/(a+b))}\).
+The condition \(a<b^2\) was used in choosing the coefficient
+range R strictly between \(\beta^L\) and \(b^L\) on a log scale.

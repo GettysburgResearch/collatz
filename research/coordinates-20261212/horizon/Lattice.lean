@@ -97,7 +97,7 @@ theorem room {j a : ℕ} (jp : 10 ≤ j) (small : a ≤ 64^j) :
 
 theorem avoid {s j : ℕ} (S : Finset ℕ) (jp : 10 ≤ j)
     (size : s = 2^(20*j)) (inRange : ∀ t ∈ S, t ≤ C*s) (few : S.card ≤ j) :
-    ∃ a h : ℕ, 0 < a ∧ j+2 ≤ h ∧ 128*a ≤ h ∧
+    ∃ a h : ℕ, 0 < a ∧ 2^(7*j+40) ≤ h ∧ 128*a ≤ h ∧
       64 * a * h ≤ s ∧ s < 64 * a * (h+1) ∧
       ∀ t ∈ S, ∀ i : ℕ, ¬ (64*h*i + 3*h ≤ t ∧ t < 64*h*i + 62*h) := by
   have sp : 0 < s := by rw [size]; positivity
@@ -111,12 +111,10 @@ theorem avoid {s j : ℕ} (S : Finset ℕ) (jp : 10 ≤ j)
     rw [mul_comm (2^(7*j+40)) (64*a)]
     exact le.trans (le_of_eq size.symm)
   have bound := large.trans hl
-  have hp : j+2 ≤ h := by
-    have := Nat.lt_two_pow_self (n := 7*j+40)
-    omega
+  have hp := Nat.lt_two_pow_self (n := 7*j+40)
   have low := Nat.mul_div_le s (64*a)
   have high := Nat.lt_mul_div_succ s p
-  refine ⟨a,h,ap,hp,?_,low,high,?_⟩
+  refine ⟨a,h,ap,hl,?_,low,high,?_⟩
   · unfold C at bound
     omega
   intro t ht i

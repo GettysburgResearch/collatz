@@ -398,3 +398,9 @@ trajectory with a fair continuation.
 of interrupted odd transitions from the sum of their logarithmic
 costs. [Real Fourier decay](horizon/LOG_DECAY.md) applies the
 same sampling method to the ratio 2/3 with any fixed bit bias.
+
+[Weight.lean](horizon/Weight.lean) verifies the stronger
+product lower bound on the odd clock. The real Fourier note
+also treats a range of rational contractions. The
+[absolute prime trace](backward/UNSMOOTHED.md) now removes
+the last smoothing requirement in PRIME_TRACE.

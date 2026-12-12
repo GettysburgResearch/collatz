@@ -105,3 +105,30 @@ In particular a sequence of prefixes with
 \(M_n\ge n^{1-o(1)}\). This is a statement about a single
 very large halving run somewhere in each prefix, distinct
 from the count of even departures in (1) of SAMPLES.
+
+## 3. Checked version of the product bound
+
+[Weight.lean](Weight.lean) proves a variant with explicit integer
+constants. For arbitrary natural sequences satisfying
+\(2^{1+u_i}x_{i+1}=3x_i+1\), integers \(m\ge10\) and
+\(n\ge2^{40m}\), it gives
+\[
+ x_0+1\le 2^{2^{20m}}
+ \qquad\Longrightarrow\qquad
+             \prod_{i<n}(1+u_i)\ge 2^{m^2}.
+\]
+In particular no extra assumption on the initial odd state
+or the length of the valuations is needed. The intermediate
+result Horizon.Weight.segment says that for \(s=2^{20j}\),
+\(j\ge10\) and \(x_0+1\le 2^{2s}\), the first \(1025s\)
+odd steps have more than j interruptions or \(1+R\ge2^{7j+40}\),
+with R the total of those extra halvings. The proof of (3) and
+the constants in (1) at arbitrary scales remain written arguments.
+
+After the build in [SAMPLES §5](SAMPLES.md#5-verified-lean-statement),
+run
+
+    lean -DwarningAsError=true -o Weight.olean Weight.lean
+
+Both Horizon.Weight.segment and Horizon.Weight.square use only
+propext, Classical.choice and Quot.sound as axioms.
