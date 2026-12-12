@@ -235,3 +235,11 @@ In particular if a binary label is invariant above a fixed height and has mean s
 At commit [ea2d7af](https://github.com/GettysburgResearch/collatz/commit/ea2d7af04161862a210cdeca0fb0765b9f7f5649) the fresh replay built 31 of 31 Lean modules with warnings treated as errors and 107 printed axiom checks. The repository checkout regression suite passed separately. Those tests do not certify the written analytic results.
 
 [Power integrability](noether/POWER.md) strengthens the unconditional conclusion to \(f\in L^{1+\delta(\theta)}\) for some \(\delta(\theta)>0\) everywhere below the entropy threshold. It replaces the length of an exceptional terminal interval with the [total length of disjoint witnesses](noether/DEFECT.md). Neither this argument nor log moments gives an explicit value of the power or a bound on an individual prescribed integer.
+
+## Sharper density powers and the pointwise pressure question
+
+[The moment criterion](pressure/SHARP.md) proposes the sharp strong \(L^q\) condition for \(1<q\le2\), namely \((1-\theta)^q+3^{q-1}\theta^q<1\). It includes all finite powers above one when \(1/2\le\theta<\theta_*\), since the condition is necessary even for \(q>2\). The proof keeps the divergence of the altered environment. [Chronological predictions](pressure/INNOVATIONS.md) give the needed input bound and [forward control](pressure/FORWARD.md) handles terminal disclosures when only the drift to the right is known. This is a written result for review.
+
+[Pointwise pressure at each ordinary root](noether/ROOTS.md) gives a proposed dichotomy between two right derivatives at 1. At the root 1 the distinction depends on a logarithmic upper bound for the stopping times of starts that do terminate. No such upper bound is assumed or obtained here.
+
+[Simultaneous congruences](ramanujan/FLAGS.md) records what would be required for a critical forward family to saturate its entropy bound when the local law is a mixture. It gives an example showing why the congruences in isolation do not suffice.
