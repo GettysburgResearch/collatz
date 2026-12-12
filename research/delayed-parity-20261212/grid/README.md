@@ -72,6 +72,24 @@ binary block witnesses 21452 ternary 2830 neighboring distinct centers 3496
 This checks finite identities only. The rank and asymptotic
 arguments are written proofs.
 
+## Simultaneous equations on two ordinary paths
+
+**[G26](SHORT_PERIODS.md), PROPOSED.** Take any two positive
+odd paths of \(N\ge s^\epsilon\) states all at least s.
+For any single complex polynomial of bounded degree without
+linear factors, chosen even after seeing both paths, the number
+of paired dates in \([s,Cs]^2\) on that curve is
+\(O(Ns^{-\xi})\) for some \(\xi>0\) at fixed degree,
+\(\epsilon>0\) and \(C>1\). A power saving also holds for
+the union of the nonlinear irreducible integer equations with
+coefficients at most \(s^\kappa\) for sufficiently small
+\(\kappa>0\). On a primitive cycle with minimum s this holds
+for every shift with no restriction on period or spread.
+The proof uses finite Diophantine type of \(\log_2 3\),
+Hermite interpolation and integer determinants. Its large-gcd
+corollary retains the additional inputs of
+[THIN_CURVES](../cycles/THIN_CURVES.md).
+
 ## Pairs of Haar parity tapes
 
 **PROPOSED written results.** Use \(T(2u)=u,\ T(2u+1)=3u+2\),

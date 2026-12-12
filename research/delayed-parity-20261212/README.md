@@ -91,6 +91,15 @@ For a primitive cycle write s for the minimum, p for the odd
 period, $H=\log_2 s$, and M for the number of odd states at or
 above $4s$. The following results have different scopes.
 
+* [Nonlinear equations](grid/SHORT_PERIODS.md) apply on **every**
+  primitive cycle at every shift h. Among dates with both states
+  in $[s,4s)$, any given nonzero polynomial equation in
+  $x_i,x_{i+h}$ of bounded degree without a complex linear factor
+  holds at most $O(p s^{-\xi})$ times for some $\xi>0$. The
+  coefficients are unrestricted. The proof uses integer
+  determinants along progressions on which the logarithms
+  rotate slowly. It also applies to two paths staying above s
+  for at least $s^\epsilon$ consecutive dates.
 * [WEDGE](cycles/WEDGE.md) counts ordinary odd starts in $[s,4s)$
   having **any** partner y with $|y-qx|\le s^\kappa$ for a
   positive rational q of height at most $s^\kappa$ outside
@@ -103,9 +112,11 @@ above $4s$. The following results have different scopes.
   are the critical steps. No period assumption enters this count.
 * [INTERSECTIONS](cycles/INTERSECTIONS.md) combines interpolation
   from PR 235 with this partner bound. [RECTANGLES](cycles/RECTANGLES.md)
-  counts all pairs in two windows at once. Under
-  $s^{0.32}\le p\le s^{0.39}$, [THIN_CURVES](cycles/THIN_CURVES.md)
-  gives, uniformly in every nonzero shift h and fixed $\delta>0$,
+  counts all pairs in two windows at once. Applying
+  [the nonlinear incidence bound](grid/SHORT_PERIODS.md) to
+  [THIN_CURVES](cycles/THIN_CURVES.md) removes the period
+  restriction from the estimate. Uniformly in every nonzero
+  shift h and fixed $\delta>0$,
   $$
    \#\{i:\gcd(x_i,x_{i+h})\ge s^\delta\}
             \ll_\delta M+s^{1/3-0.0001}+p/H.
@@ -135,6 +146,14 @@ have not been independently verified here.
 | Short logarithmic tangent vectors | [TANGENT](cycles/TANGENT.md) derives an effective Subspace Theorem for rational points with algebraic forms. | The effective exceptional subspaces depend on this separate theorem. |
 | Moving binary forms over number fields | [NORMS](cycles/NORMS.md) treats power sums at every shift under the cycle hypotheses. [PAIRS](cycles/PAIRS.md) handles differences averaged over pairs. | The power sum proof pays for common prime factors separately. |
 | Theorem A on a fixed total space | [DIFFERENCES](cycles/DIFFERENCES.md) gives sharp limiting exponents for exceptionally small radicals of differences. | The elementary examples include an entire interval of exceptions at a chosen shift. |
+
+The bounded-degree extension in [POLYNOMIALS](cycles/POLYNOMIALS.md)
+allows polynomially large coefficients changing with each window.
+For a fixed polynomial [ROOTS](cycles/ROOTS.md) gives a different
+conclusion using only the rational moving-forms input. The global
+bound on the weighted count of small radicals holds exactly when
+no root is a periodic rational for the odd map. The obstruction
+uses ordinary finite starts and no preprint.
 
 For the gcd result above an earlier argument used the Vojta
 preprint. The interpolation proof removes that dependence.

@@ -26,6 +26,8 @@ The next three results assume \(M=o(p)\) and the numerical period bound, with no
 * [MULTICOLUMN](MULTICOLUMN.md) extends the test to any fixed number of separated shifts. A relation of bounded degree capturing positive density must contain a rational affine two-plane projecting onto every coordinate pair. This rules out irreducible nonlinear surfaces in three coordinates.
 * [LOG_DIVISORS](LOG_DIVISORS.md) allows **any** fixed number of distinct shifts. Outside \(o(p)\) dates, all nontrivial integer monomials simultaneously have rational height greater than \(\epsilon_s\sqrt s\) for any prescribed \(\epsilon_s\to0\). Also, the states are multiplicatively independent modulo any fixed finite set of primes, with a uniform lower bound on weighted sums of valuations. This extends to irreducible polynomial values on separated shifts and describes the short-branch relations when \(g=1\).
 
+[G26](../grid/SHORT_PERIODS.md) strengthens THIN_CURVES below. The power saving holds on **any** primitive cycle and **every** shift, with the two tested coordinates in the specified range. It covers one arbitrary fixed-degree complex equation with no linear factor, and separately the union of small irreducible integral equations. In particular the gcd application of THIN_CURVES no longer needs its numerical period restriction.
+
 ## Period, valuations and short Fourier means
 
 For the first two estimates assume \(M=o(p)\).
@@ -58,6 +60,9 @@ The period upper bounds use the classical rational Subspace Theorem. With the nu
 * [NORMS](NORMS.md) and [PAIRS](PAIRS.md) assume [OpenAI, moving binary forms over number fields](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L166-L201). For two arbitrary odd trajectories, test pairs in \([s,4s)^2\) in a square of side \(\lfloor\log_2 s\rfloor\) dates. Any squarefree integral homogeneous form of fixed degree k and sufficiently small power-law coefficient growth has radical above \(s^{k-\delta}\) apart from a power-saving fraction of the square, even for differences of powers. NORMS gives a synchronized window estimate with a gcd correction for forms without positive rational roots prime to six. With the gcd bound of INTERSECTIONS, the numerical period bound and \(M=o(p)\) it gives nearly full radicals for every power sum \(x_i^k+x_{i+h}^k\) outside \(o(p)\) dates at **each** nonzero shift.
 
 * [DIFFERENCES](DIFFERENCES.md) assumes Theorem A for an upper bound on low-radical differences from **any** fixed integer \(z\) with \(|z|\le4s\). With \(H=\log_2s\), the limsup exponents in H for \(\operatorname{rad}(y_j-z)\le s^{0.9}\) in a tested row and for differences across a square are \(1-1/\mu_*\) and \(2-1/\mu_*\), where \(\mu_*\) is the actual irrationality exponent of \(\log_2 3\). Matching elementary lower examples require no preprint and can have an entire interval of low radicals at a selected nonzero shift.
+
+* [POLYNOMIALS](POLYNOMIALS.md) extends the sharp bound to primitive squarefree polynomials of bounded degree with coefficients of polynomial size, using Theorem A for bounded-degree points. [ROOTS](ROOTS.md) uses rational moving forms to characterize the fixed squarefree polynomials with a global logarithmically weighted estimate, including on paths with no imposed size range. The obstruction comes from periodic rational roots of either sign.
+* [Clocks.lean](Clocks.lean) verifies that a halving word with odd final quotient specifies one residue class. See [DIFFERENCES §4](DIFFERENCES.md#4-why-there-really-is-a-loss-at-one-target) for the exact finite examples and Lean command.
 
 ## Sparse carry relations and effectivity
 
