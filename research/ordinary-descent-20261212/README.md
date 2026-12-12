@@ -48,3 +48,5 @@ python -B riemann/check_record_cones.py
 [Ordered heights and finite cuts](noether/GRADED.md) studies an arbitrary union of hypothetical escaping components. [A grammar lower bound](noether/GRADE_GRAMMAR.md) gives exponential growth in the inverse depth, including at ordinary fixed targets.
 
 [Adding log height to the transfer](kepler/FRONT.md) gives an invariant measure with unequal left and right limits. This example is off the positive integer diagonal.
+
+[The two-branch map](dimer/SEARCH.md) treats avoidance of 5 and 7 modulo 8. Lean checks the relation to shortcut trajectories. An independent C and Python computation gives termination for this restricted map through all positive inputs below 2^160.
