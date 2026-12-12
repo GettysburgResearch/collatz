@@ -472,3 +472,9 @@ proposes a fixed-width logarithmic test for the entire
 conjecture, plus a formula separating basins by their
 cycle rates. [Window.lean](section/Window.lean) checks
 the exclusion and exact two-step rescaling on the ray.
+
+[Exact predecessor counts](horizon/GRADES.md) identifies
+the central binomial profile at a fixed first target,
+retaining both shortcut steps and odd departures. There
+is also a version for signed differences in these two
+counts in a hypothetical escaping component.
