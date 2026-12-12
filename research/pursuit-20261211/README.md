@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## What happens at a fixed ordinary input?
+
+[The inverse maximum](measure/MAX_TAIL.md) proposes an exact quadratic tail with positive constant for the best multiplier at a Haar ternary point. [The cut at a fixed integer](measure/TRIT_CUT.md) applies it with **the actual binary word held fixed**. At a hypothetical escape, the leading coefficient for variation of the trit input above depth N is the sum of squared height ratios of all odd members in a single grade, times a universal constant. These coefficients are summable in N. The proof accounts for overlaps by comparing with one late terminal at a time. [Lean](measure/TritCut.lean) checks the finite arithmetic of the cut.
+
 ## What if a competitor can use any odd count?
 
 [All clocks](measure/ALL_CLOCKS.md) compares against **all** paths to the same terminal at **any** future date. On the ordinary diagonal, finiteness of a binary series K is equivalent to escape. For any fixed binary word with finite K, the proposed Hausdorff dimension of ternary inputs allowing arbitrarily many extra odd moves at a gain is \(H_2(1/\log_2 3)\). For independent biased bits and Haar ternary input, positive probability remains of passing every comparison. [Lean](measure/AllClocks.lean) checks finite arithmetic in the proof. The diagonal problem remains open.
