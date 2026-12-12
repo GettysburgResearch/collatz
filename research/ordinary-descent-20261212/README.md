@@ -18,6 +18,8 @@ This exploratory branch starts at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a
 
 [Joint parity without joint sampling](path/KAKEYA.md) classifies stationary laws on binary affine lines in all finite dimensions. The written argument uses a prime-power Kakeya theorem. Its ordinary-integer consequences use earlier pair and first-passage estimates.
 
+[Distribution of first landings](kepler/LANDING.md) derives a proposed limiting density and entropy deficit. The moment estimates for the limit and for actual finite landing laws have different ranges. The argument uses an external joint mixing bound and a previous proposed finite-time estimate.
+
 ## Replay
 
 Use Lean 4.36.0 with compiled [Mathlib v4.36.0](https://github.com/leanprover-community/mathlib4/tree/v4.36.0). Run these commands from this directory. The first script uses a fresh output directory for each group, makes warnings fatal and inspects the printed axiom lists. Only the displayed formal theorems are covered. The next two scripts exercise finite examples.
