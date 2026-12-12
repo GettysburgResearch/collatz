@@ -39,3 +39,15 @@ and Host's theorem. Two Lean files check the finite identities.
 that detects both cycles and unbounded counterexamples through
 individual atoms of its stationary law. Ruling out those atoms is
 open. The proof of the equivalence here is written.
+
+[The full logarithmic scale](marks/GRID.md) uses the Vojta preprint
+to handle any prescribed radius coefficient and a moving pool of
+primes. Its grid argument treats coincident clocks. The other test
+uses a binary cancellation condition for prescribed stretches. Lean
+checks both algebraic steps.
+
+[Reciprocal.lean](law/Reciprocal.lean) proves the uniform bound 134
+on the sum of reciprocals on every finite nonrepeating orbit segment
+whose start has an injective infinite orbit. [Peaks.lean](law/Peaks.lean)
+proves the deterministic likelihood criterion in the stationary
+argument. The probability and limit arguments for the law are written.
