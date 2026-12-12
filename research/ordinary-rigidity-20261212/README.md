@@ -115,3 +115,5 @@ On every Borel subset of K this measure is comparable to the limiting frequency 
 ## Ternary offsets
 
 [Fourier powers on the ternary group](jets/TERNARY.md) gives the counterpart to the dyadic result for the Syracuse offset of geometric gaps at any fixed interior bias. The estimate retains the exact gap total. The code now ends at a random unbounded date. As with the dyadic theorem, continuous density is asserted only after a sufficient number of independent sums.
+
+[Uniform bound for stopping sets](fiber/STOPPING.md) deduces an absolute upper bound for the exact-gauge Hausdorff measure of the closed set for any one stopping rule. The argument pays for each inverse prefix by its actual density and includes infinite simple paths when there is no hit. It does not require that an escaping path exists.
