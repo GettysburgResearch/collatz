@@ -20,6 +20,10 @@ This exploratory branch starts at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a
 
 [Distribution of first landings](kepler/LANDING.md) derives a proposed limiting density and entropy deficit. The moment estimates for the limit and for actual finite landing laws have different ranges. The argument uses an external joint mixing bound and a previous proposed finite-time estimate.
 
+[Histories before first entry](kepler/LABELS.md) treats an arbitrary simultaneous choice of a forward ray in each escaping component and all cycles. [Killed.lean](kepler/Killed.lean) supplies finite bounds for the stopped density.
+
+[An obstruction to descent ranks](pump/README.md) uses growing ordinary segments. It allows a fixed loss on each halving step.
+
 ## Replay
 
 Use Lean 4.36.0 with compiled [Mathlib v4.36.0](https://github.com/leanprover-community/mathlib4/tree/v4.36.0). Run these commands from this directory. The first script uses a fresh output directory for each group, makes warnings fatal and inspects the printed axiom lists. Only the displayed formal theorems are covered. The next two scripts exercise finite examples.
