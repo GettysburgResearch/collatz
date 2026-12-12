@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Does the elapsed time reveal the intermediate rational label?
+
+[Endpoint and elapsed time](symbolic/Symbolic63Conditioning.md) proposes a joint approximation by a product law after k odd steps when the assigned denominator is \(3^r\) with \(r\ge3k/2\). It allows a different exceptional set of endpoints at each time. The elapsed time and endpoint together still give the source modulo \(3^{r-k}\). This is a written extension of the real mixing estimate.
+
 ## What happens when all the denominator factors have been removed?
 
 [Real mixing and rational meshes](symbolic/Symbolic63Meshes.md) proposes convergence in total variation for smooth densities under independent geometric gaps and for the integer reached from an odd numerator over \(3^r\) after r odd steps. Its law in the stated range approaches \(2f(y)\) on odd y, where f is the real density. This gives both contributions to the one-sided parity profile. [The transition at numerator size \(4^r\)](arithmetic/TRANSITION.md) proposes the full distribution across the critical window and the leading change from doubling the numerator scale. The two odd residue classes modulo four remain distinguishable to order \(r^{-1/2}\). [Lean](arithmetic/Transition.lean) checks the correspondence between gap words and input labels. These are rational starts, and the limiting distribution of the first integer does not determine its long-run fate.
