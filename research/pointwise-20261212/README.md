@@ -211,3 +211,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## Digits at a change of parity pattern
 
 [Mixed bases](periods/RADIX.md) proposes an elementary lower bound of order $(\log N)^2$ for the number of periodic pieces needed to describe the first N base-six digits of the state that breaks a repeated parity pattern containing N odd steps. Both kinds of period can grow like $N^\theta$ for fixed $0<\theta<1$. The same argument gives that many nonzero decimal digits for $5^N$. [Radix.lean](periods/Radix.lean) checks the final auxiliary polynomial obstruction. The proof builds on the simultaneous sampling idea in the parallel coordinates branch.
+
+## Reachability at every scale and over a window
+
+[Density on an escape](grid/DYADIC_DENSITY.md) gives a proposed lower bound $N_k(a) / 2^k \gg_\epsilon k^{-1/4-\epsilon}$ at every sufficiently large k, and at least $K^{-\epsilon}$ up to a constant somewhere in every late $[K/2,K]$, for each positive $\epsilon$. Here $N_k$ counts reachable values in $[1,4)$ of exact denominator $2^k$ using unrestricted branches. The bounded-orbit order is $k^{-1/2}$. The proof combines [a pair of count bridges](grid/SILENT_INTERVALS.md), [conditional tests on intervals](grid/HORIZONTAL_TESTS.md) and the side budget above. [DyadicSweep.lean](grid/DyadicSweep.lean) checks finite comparisons in the induction, the record count and a scalar drift inequality. The global estimates rely on written stochastic and arithmetic arguments. A universal upper bound strong enough to exclude an escape remains open.
