@@ -166,3 +166,14 @@ Taking \(m=4^j\), the sum without the factor two thus differs
 from \(H_{j+1}(4^{j+1})-H_j(4^j)\) by at most \(2^{1-j}\).
 This step requires neither an infinite-series interchange nor
 a comparison theorem.
+
+[Fate.lean](Fate.lean) bounds the parity sign sum on every orbit
+missing one, using the fourth power of the step bound to get the
+rational inequality \(7\sum_{j<t}(-1)^{T^j x}\le 8x-t\).
+It also compares paths which merge at different dates.
+[OneAverage.lean](OneAverage.lean) then controls the difference
+between the single-date harmonic sum and a sum over a fixed
+finite set of trajectories. For a tail tolerance \(\epsilon\)
+at cutoff X the cost is \(O_X(1)+4\epsilon n\). This uses the
+uniformity of Tail in the terminal set, once for even values
+and once for odd ones.
