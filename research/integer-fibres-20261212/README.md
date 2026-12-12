@@ -311,3 +311,17 @@ to 0.06411. [CarryMargin.lean](bands/CarryMargin.lean) gives the
 polynomial estimate after the signed matrix calculation, and
 [check_margin.py](bands/check_margin.py) checks the numerical
 margins by rational arithmetic.
+
+## Dependent input tapes and joint output parities
+
+[Two conditional futures](directions/TWINS.md) extends the proposed
+multiple-output theorem of PR 233. For ordinary binary digits sampled
+by any stationary ergodic positive-entropy law, polynomial images
+have limiting empirical shortcut tapes given by mixtures of independent
+fair tapes and copies, independent of the input. For instance the
+images $x,5x$ are jointly normal. A shortcut parity source allows
+a further alternative at equal mean drift, realized by $5x+45$
+on explicit supercritical blocks. [Twins.lean](directions/Twins.lean)
+verifies the algebra and the block cylinders. This random-source
+result does not apply to the eventually zero binary digits of a
+fixed positive integer.
