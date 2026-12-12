@@ -168,3 +168,10 @@ below 0.393 on the limiting exponent of a cycle's odd period
 relative to its minimum, when all but a vanishing proportion of
 visits are within a factor $4+o(1)$ of this minimum. The numerical
 margins are checked by [AxisRates.lean](returns/AxisRates.lean).
+
+[The smooth source](backward/BARRIER.md) converts the strict-column
+estimate (S) into a conditional positive current identity on each
+rational lattice. Its sign gives inward flux. On a simple ray the
+tail of the source equals the incoming weight plus all subsequent
+sibling weights. A uniform bound on the limiting potential along
+all large nonperiodic states is still missing.
