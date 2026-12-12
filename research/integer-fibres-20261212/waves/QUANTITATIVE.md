@@ -17,7 +17,7 @@ in [Few sums](FEW_SUMS.md). Write $z=(p_i,q_i)_{i=1}^r$,
 $L_i(z)=\beta_1p_i+\beta_2q_i$ and $L_0=0$.
 
 For every fixed $a\ge1$ there exists A depending only on the fixed
-data with the following property. Take arbitrary real $T,W\ge2$
+data, including $\beta$, with the following property. Take arbitrary real $T,W\ge2$
 and arbitrary real coefficients $|c_i|\le1$. The number of
 integer z with $\|z\|_\infty\le T$ satisfying
 $$

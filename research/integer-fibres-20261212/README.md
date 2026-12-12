@@ -150,3 +150,15 @@ and cancellation is accurate through $W^A\log T$ natural-log
 units, subject to explicit lower bounds on proper subsums.
 The proof uses algebraic curves and smooth parametrization of
 restricted Pfaffian sets. It is written mathematics.
+
+## Cancellation down to any logarithmic distance from the floor
+
+[Simultaneous translation](waves/COEFFICIENT.md) proposes
+$D(v)=o(1)$ for a prescribed growing frequency up to
+$S/(\log S)^\kappa$, for every fixed $\kappa>0$ and every
+odd segment of length at least $S^\eta$ above S. It uses
+the quantitative theorem, and applies also to the ternary
+leading parts in shortcut time. [Packets.lean](waves/Packets.lean)
+checks multiplicities of ordered lists of exponents and the
+final ratio inequality. This remains short of a result at
+a bounded distance from the floor.
