@@ -181,3 +181,7 @@ In particular if a binary label is invariant above a fixed height and has mean s
 [Binary autocorrelations](ramanujan/HOLDER.md) reduces the hidden entropy bound to an asymptotic norm inequality for the correlations of two sets of parity words. It includes a finite test at any fixed block size. The desired sharp estimate remains open.
 
 [Rényi dimensions of p-adic series](noether/PADIC.md) proposes a direct proof using finite cyclic groups for a class of separated systems with a subexponential number of slopes. For geometric Syracuse gaps with parameter θ, the largest residue probability modulo 3^m has exponential rate **max(θ, 1/3)**. This is a dimension statement and allows unbounded densities.
+
+[Stationary gap processes](surplus/ERGODIC.md) extend the information formula to correlated, even nonergodic, positive gaps of finite mean. Given n trits, the residual entropy per gap tends to the mean of the positive part of the component entropy rate minus log 3. A uniform target bound follows by applying this result to the statistics of subwords.
+
+[Exact exponent at any escaping grade](noether/LADDER.md) combines the stationary formula with a decomposition at successive maxima of the adjusted halving count. For a hypothetical escaping component, it matches the earlier lower bound from PR215 for the counting exponent at any fixed grade, expressed solely in terms of the lower growth rate of the later grade minima. The proof permits a range of such rates and does not imply that an escape exists.
