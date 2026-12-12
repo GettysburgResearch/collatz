@@ -159,3 +159,19 @@ In particular the suffixes have the same reduced numerator
 N, and \(U_t+r\) is common. Part 1 bounds the number of
 lengths. Since \(U_j=U_t+r+e\) with
 \(0\le e<t_{j-1}\ll(\log n)^2\), this proves both assertions.
+
+## 3. Finite checks
+
+[Reverse.lean](Reverse.lean) derives the reverse numerator
+identity from the scaled phase recurrence. It verifies the
+modular tail in (3), nonvanishing from the terminal label,
+the congruence of two lengths with unit powers cleared in
+(4), and nonvanishing under a size comparison. It does not
+formalize the Subspace Theorem or the packing argument.
+
+[check_reverse.py](check_reverse.py) builds rational examples
+by prescribing a small nonzero terminal phase and a common
+numerator. It tests the identities independently with exact
+rational arithmetic on 5,154 segments, including 184,124
+comparisons of two reverse cuts. The lengths go through
+four pairs and the geometric pair sums through five.

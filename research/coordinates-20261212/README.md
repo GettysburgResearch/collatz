@@ -308,3 +308,9 @@ for exchanging those limits.
 [Critical decay](horizon/CRITICAL.md) and [reverse lifts](horizon/REVERSE.md)
 propose an additional inverse square root in the Fourier bound
 at zero real drift, up to subpowers.
+
+[Left Farey arcs](backward/FAREY.md) localizes a hypothetical
+aggregate escape excess to at most one close approximation
+per word. [Reverse.lean](horizon/Reverse.lean) and
+[the congruence checks](horizon/check_reverse.py) treat the finite
+arithmetic of the reverse frequency lifts.

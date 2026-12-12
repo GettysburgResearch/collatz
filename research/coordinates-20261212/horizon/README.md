@@ -1,7 +1,7 @@
 # Forward orbits and high Fourier moments
 
 These are **proposed** research arguments. The finite statements
-in the two Lean files have been checked separately. No universal
+in the Lean files have been checked separately. No universal
 descent theorem is claimed.
 
 ## Pointwise statements
@@ -30,9 +30,10 @@ a sufficiently large fixed real power r depending on p.
 
 | Regime | Result for the sum of r-th powers of the moduli at order \(d^n\) |
 |---|---|
-| All \(0<p<1\) | [ALL](ALL.md) gives \(O(n^{-c r})\) without a Subspace Theorem. [BRIDGE](BRIDGE.md) gives \(n^{-(r-1)/2+o(1)}\) as an upper bound. |
+| All \(0<p<1\) | [ALL](ALL.md) gives \(O(n^{-c r})\) without a Subspace Theorem. [CLOCK](CLOCK.md) gives \(O_r(n^{-(r-1)/2})\). |
 | \(d=2,\ p>\alpha\) or \(d=3,\ p<\alpha\) | [SUM](SUM.md) beats every inverse power of n for a single fixed r. |
-| \(d=2,\ p<\alpha,\ p\ne1/2\) or \(d=3,\ p>\alpha\) | [RESONANCE](RESONANCE.md) gives the matching exponent \(-(r-1)/2\) and a local limit for large individual frequencies. |
+| \(d=2,\ p<\alpha,\ p\ne1/2\) or \(d=3,\ p>\alpha\) | [RESONANCE](RESONANCE.md) gives a matching lower bound. [PEAKS](PEAKS.md) gives the exact limiting constant after multiplication by \(n^{(r-1)/2}\). |
+| \(p=\alpha\) | [CRITICAL](CRITICAL.md) gives an individual bound \(n^{-1+o(1)}\), hence \(n^{-r+O_p(1)}\) for the moment. |
 | \(d=2,\ p=1/2\) | Every nontrivial coefficient is zero by the parity-word bijection. |
 
 For sufficiently many independent copies with arbitrary unit
@@ -60,11 +61,18 @@ specified residue of a single ordinary trajectory.
 4. [REAL](REAL.md) uses the arithmetic lemma of SEPARATION for a
    real Fourier bound. RESONANCE uses REAL and SUM to control
    the tails of a line sum over solenoid characters.
+5. [CLOCK](CLOCK.md) uses the quantitative version of SEPARATION
+   and BRIDGE. [REVERSE](REVERSE.md) uses SEPARATION with the
+   prime roles exchanged. [CRITICAL](CRITICAL.md) combines
+   REVERSE with the centered clock walk, BRIDGE and CLOCK.
+6. [PEAKS](PEAKS.md) uses CLOCK, the bridge gap test and RESONANCE
+   to localize the large frequencies and sum their limiting profile.
 
 ### Checks
 
 From this directory run **lean -DwarningAsError=true** on
-[Endpoint.lean](Endpoint.lean) and [Forced.lean](Forced.lean)
+[Endpoint.lean](Endpoint.lean), [Forced.lean](Forced.lean) and
+[Reverse.lean](Reverse.lean)
 separately, with Lean 4.36.0 and the imports indicated there.
 Use **python -B** on each check script. The arithmetic checks
 concern finite identities and bounds only.
@@ -76,3 +84,4 @@ concern finite identities and bounds only.
 | [check_sum.py](check_sum.py) | Paired lifts, masks and first disagreements |
 | [check_forced.py](check_forced.py) | Reverse lifts and forced-gap congruences |
 | [check_resonance.py](check_resonance.py) | Rational reversal and phase identity, with floating samples of the local limit |
+| [check_reverse.py](check_reverse.py) | Terminal jumps to small phases and congruences at reverse cuts |
