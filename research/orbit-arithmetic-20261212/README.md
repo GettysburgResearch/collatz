@@ -141,3 +141,12 @@ a short relative time window on any subquadratic escape.
 satisfying the cubic tangency equation under a fourfold bound on
 the multipliers. Both use ordinary odd departures. Lean checks
 the threshold argument and the final cubic inequalities respectively.
+
+[Ordinary intervals](linear/ORDINARY.md) combines the linear
+synchronization with three inputs from PR 231. It gives a proposed
+power-width interval of **ordinary integer** predecessors of every
+small target prime to three, with a common first visit time and
+number of odd steps. In fact it supplies many disjoint such
+intervals. Any failure of convergence would therefore persist over
+whole intervals of this width. It remains open here how to rule
+out those intervals.
