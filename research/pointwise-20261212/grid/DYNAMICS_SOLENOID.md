@@ -19,6 +19,15 @@ depths. One part of that formula is a random affine image of the
   convergence. At ratios at least 2 the mass tends to one regardless
   of the behavior of individual orbits.
 
+**Concurrent work.** Compare
+[CLOCK_ATOM](https://github.com/GettysburgResearch/collatz/blob/4d4d47c15a71610a33f0326758662e28e8bfba70/research/coordinates-20261212/backward/CLOCK_ATOM.md),
+which has the analogous single-depth scalar criterion using odd
+representatives and a different seed. In particular its all-integer
+partial-gap decoding and binomial argument correspond closely to
+(3) and §7 here. We retain the locations throughout the transition
+formula, so we can analyze the shapes and entropy components as
+well as the total mass.
+
 ## 1. Definitions and results
 
 Let \(f_b(v)=(3^b v+b)/2\) for \(b=0,1\). Compose independent fair
@@ -457,3 +466,40 @@ triangular shift bound and endpoint summation by parts used in
 §§3–4, and the binary lift identity and high-block injectivity
 used in §5. The transfer identities, stationary-law inputs,
 entropy arguments and asymptotic claims are written mathematics.
+
+## 7. The boundary at one trit depth
+
+At **one** depth j without triangular averaging put
+\[
+       P_j=4^{-j}\sum_{a=0}^{4^j-1}D_j(\tau(a/4^j)).
+\]
+The spacing in the jth circle projection is \(4^{-j}\), or
+\((3/4)^j\) in its unscaled real coordinate. This single-depth grid
+detects every failure.
+Writing \(\Delta\) for the nonnegative subtracted term on the
+right of (5), we have
+\[
+                \limsup_j P_j\le 1-\Delta/2 ,
+           \qquad P_j\longrightarrow1
+                \quad\text{under universal convergence}.
+\]
+
+Indeed take \(k=2j\) in (4). The second line contributes
+\(1/2+o(1)\) by symmetry and the vanishing binomial maximum,
+using the bounded Riemann sums tending to one. For the first
+line put
+\[
+ d_n=\sum_{x>0\ {\rm odd}} f(x)(L_n(x)-L_{n-1}(x)),\qquad
+ p_n=4^{-j}\binom{2j}{j-n}\quad(1\le n\le j),\qquad p_{j+1}=0.
+\]
+The contribution is
+\[
+      \sum_{n=1}^j p_n d_n =
+      \sum_{n=1}^j n(p_n-p_{n+1})
+             \left(\frac1n\sum_{l=1}^n d_l\right).
+\]
+The parenthesized means have limsup at most \(1-\Delta\) and
+tend to one under universal convergence, by the same individual
+clock bound as in §4. The weights are nonnegative, tend to zero
+at each fixed n and sum to \(1/2+o(1)\). This proves the claims.
+A lower estimate at this particular grid remains open.
