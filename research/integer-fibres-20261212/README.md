@@ -831,3 +831,9 @@ and columns the only small sparse integer combinations of labels
 come from forced common differences, with a different rule on
 dates and ranks. [Lean](cycles/PairGrid.lean) checks the array
 identities, spacing and arithmetic.
+
+[Progressions](cycles/Progressions.md) gives a proposed full
+entropy rate per site at generic arithmetic progressions of lags
+among fourfold cycles, including across arbitrarily slowly growing
+intervals. It also treats finite rectangles with growing sides.
+See [Lean](cycles/Progressions.lean) and [tests](cycles/test_progressions.py).
