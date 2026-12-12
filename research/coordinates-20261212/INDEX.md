@@ -397,6 +397,13 @@ still leaves a complete binary period.
 
 ## Neighboring starts and leading digits
 
+[Common leading terms](section/BRANCHES.md) proposes a joint
+law for terminal colors of any fixed list of positive-degree
+polynomial inputs. It extends PR230 to the cases where the
+leading coefficients agree up to powers of two and three.
+For the indicator of reaching one, with natural density p,
+consecutive squares disagree with limiting density $p(1-p)$.
+
 [Polynomial images](section/POLYNOMIAL.md) proposes joint
 normality of the parity tapes of $x,x^2,\ldots,x^d$ on the first
 n dates for x uniform modulo $2^n$, and independent Brownian

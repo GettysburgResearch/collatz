@@ -1,5 +1,11 @@
 # Joint parity statistics of polynomial images of one integer
 
+For a longer-horizon Brownian limit and terminal labels see
+[PR230](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/ramanujan/POLYNOMIAL.md)
+and [the extension to common leading terms](BRANCHES.md).
+The point here is simultaneous block frequencies with an error
+estimate and the option of conditioning on an atypical grade.
+
 **Proposed written theorem.** Let $P_0(X)=X$ and let
 $P_1,\ldots,P_d\in\mathbb Z[X]$ be nonconstant. Assume that
 no two derivatives are constant multiples of one another.
