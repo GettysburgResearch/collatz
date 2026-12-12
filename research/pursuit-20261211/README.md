@@ -9,6 +9,12 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Could a single light residue class certify universal convergence?
+
+[Conditioning at an integer](symbolic/Symbolic63Singular.md) gives a proposed recovery of the integer, a power of two and the whole reverse path almost surely from one ternary observation. At resolution r each law loses \(\frac12\ln r+O(1)\) of entropy relative to the uniform distribution. [Lean](symbolic/Symbolic63Singular.lean) checks the finite path and clock comparisons.
+
+Mix the observations \(x-Z\) at odd x with weights \(2f(x)\). Condition on j leading ternary zeros and multiply by \((4/3)^j\) to obtain \(V_j\). [The average through time N](arithmetic/SHELLS.md) proposes that a single counterexample forces the average to dominate a fixed positive fraction of the uniform law on every grid with \(3^r=o(N)\). A single cell of mass \(o(3^{-r})\) along a subsequence would suffice for the conjecture. [Lean](arithmetic/Shell.lean) verifies the sweep through unit residues. [Successive observations](pointwise/Pointwise63Tangent.md) proposes that even zero lower mean variation at each fixed depth would suffice. [Lean](pointwise/Pointwise63Tangent.lean) checks the finite variation argument. Both estimates needed to conclude universal arrival are open.
+
 ## Can the missing integer be recovered from a finite observation?
 
 [Decoding a common integer translation](arithmetic/DECODER.md) proposes that the fractional part of R and the residue of \(Z-\lfloor R\rfloor\), both to precision n in the respective bases, determine the integer part with average error \(O((\log n)^2/n)\). Pairing possible lifts within a single cell controls the total ambiguity over all translations. [Lean](arithmetic/Decoder.lean) checks slice uniqueness and the affine comparison. The entropy and collision estimates require written inputs.
