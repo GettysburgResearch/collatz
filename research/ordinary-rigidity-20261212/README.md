@@ -19,3 +19,11 @@ The strengthened theorem `SevenBand.seven_positions` in that file now counts vis
 Thus every fixed such band sees the pair with positive lower frequency on an escape. The bound still allows the pair to move within the seven bits.
 
 [Information in the final digits](ramanujan/CONDUCTORS.md) compares an orbit label on progressions modulo q with the same label after deleting its last H binary or ternary digits of precision. For the stated range of H, the conditional mean-square change vanishes as the number of integers per class increases, however slowly. The asymptotic result uses a counted-merger estimate. [Lean](ramanujan/Conductor.lean) checks the discrete orthogonality step.
+
+## Individual moduli up to an exponential in word length
+
+[The scalar theorem](jets/EXPONENTIAL.md) proposes relative equidistribution of the cycle numerator to any fixed polynomial accuracy for every modulus d coprime to six with d ≤ exp(c N). The constant depends on the desired accuracy and the density interval. The proof encodes a frequency using long stretches without a wrap and estimates the costs of these stretches in both directions. It concerns uniform words of prescribed weight. It does not settle the zero residue at the full determinant.
+
+[The disagreement criterion](noether/ROTATION.md) gives a proposed necessary divergence with weights 1/(n √log(2n)) for three kinds of disagreement under a nonconstant orbit coloring. The argument compares entire logarithmic profiles at selected scales and uses the stated analytic inputs. Finiteness for the actual convergence indicator remains open.
+
+[The seven-bit argument and replay](iris/SEVEN_BAND.md) explain the one-step potential, the exact bound in Lean, and its consequences for possible escaping orbits.
