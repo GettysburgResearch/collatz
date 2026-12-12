@@ -513,3 +513,15 @@ The result gives a strict local entropy improvement over the
 state-coding bound. It permits positive-entropy families with
 the critical odd frequency and gives no exclusion of an arbitrary
 cycle or escape.
+
+## Formal scope
+
+[HalfEntropy.lean](HalfEntropy.lean) checks the arithmetic of (6),
+(7), (8) for collisions and (10), the two-record congruence in
+§4, and the finite sumset bound from (10) to (11). In `sumsets`,
+one index represents a whole tuple of $h$ selected dates and the
+parameter $c$ represents the inverse of $M_2$ modulo $R_1$.
+The file runs with Lean 4.36.0 and Mathlib using
+`lean -DwarningAsError=true HalfEntropy.lean`. The entropy argument,
+Fourier estimates, additive selection and Subspace Theorem remain
+written mathematics.
