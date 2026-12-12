@@ -448,3 +448,169 @@ The high-depth patterns in (12) are a way to read a trace from
 unmarked support. Even a typical anchor contains the complete
 arithmetic test, and typicality of the anchor by itself gives
 no independence of the successive membership tests in (12).
+
+## 7. Exact two-sided gap law in the support
+
+There is a sharper version. Write \(E(x)=\operatorname{erfc}(x)\)
+for \(x\ge0\). Given b uniformly chosen from \(A_k\), for fixed
+\(r,s\ge0\) the probability that
+\[
+       3^j b\notin A_k\qquad
+       (-r\sqrt k\le j\le s\sqrt k,\ j\in\mathbb Z\setminus\{0\})
+\]
+has limit
+\[
+       \boxed{\quad E(r)e^{-s^2}+E(s)e^{-r^2}-E(r+s).\quad}        \tag{15}
+\]
+This is strictly positive since \(E(r+s)\le E(r)e^{-s^2}\),
+by translating the defining integral. In particular (12) holds
+at an explicit positive limiting fraction
+\(2E(r)e^{-r^2}-E(2r)\) of anchors among all occupied labels,
+in the sense of the two anchor conditions, if \(n/\sqrt k\to r\).
+The lift exceptions still have relative frequency \(o(1)\).
+Thus for every fixed \(\epsilon>0\) a single zero-fibre support
+at depth \(n+\lceil\epsilon n^2\rceil\) contains such complete
+copies for all sufficiently large n. This argument gives no
+effective threshold.
+
+### From finite samples to the whole support
+
+Use the same Haar U and F as in §6. The occupied process
+\[
+      \Xi_k=\left\{\frac{j-k/2}{\sqrt k}:
+        -3^j U\bmod 2^k\in A_k,\quad j\in\mathbb Z\right\}
+           =\left\{\frac{F(a)-k/2}{\sqrt k}:a\in\mathbb Z\right\}
+\]
+is stationary under mesh translations, since tripling U
+preserves Haar measure. Its expected point count in any fixed
+interval J tends to \(\lambda |J|\), \(\lambda=2/\sqrt\pi\),
+by (1). For any fixed finite sample of starting points \(x_i\)
+use \(a_i=\lfloor x_i\sqrt k\rfloor\) in F. The sample of
+rescaled endpoints converges to the time-one endpoints of
+coalescing Brownian motions of variance rate \(1/4\) started
+at the \(x_i\), by PR212 as above. This includes convergence
+of coincidences, so the expected number of **distinct** sample
+points in J converges also. Fixed interval boundaries have zero
+probability under each Brownian marginal.
+
+Choose a grid \(x_i=ih+\theta\), h positive,
+\(\theta\) uniform on \([0,h)\) independently, initially with
+\(|i|\le R\). Integrate the finite-sample convergence over
+\(\theta\). As R tends to infinity, the limiting expected count
+in J tends to
+\[
+                   |J|\frac{1-E(h)}h .
+\]
+Indeed the endpoints are ordered. Count a point only if its
+endpoint differs from that of the preceding starting point.
+The leftmost endpoint contributes a probability tending to
+zero as R tends to infinity. Summing the remaining probabilities
+and integrating over \(\theta\) gives \(1/h\) times the
+integral over all starting positions x of the probability that
+the motion from x ends in J and has not joined the one from
+\(x-h\). By translation invariance and Fubini this integral
+is \(|J|(1-E(h))\), by reflection. Consistency for the pair
+holds even in a larger sample, since the motions are independent
+Brownian motions until meeting, then identical.
+
+As \(h\downarrow0\), this expected count approaches
+\(\lambda|J|\). The sample is a subset of \(\Xi_k\), so the
+probability that an unsampled endpoint in J alters any void
+test is at most the difference of the expected counts there.
+Here an unsampled endpoint means a point missed by the sample.
+Consequently void probabilities for a fixed finite union of
+bounded intervals can be computed by the three successive limits
+of these samples, first k, then R, then \(h\downarrow0\).
+
+### The two void formulas
+
+For the dense sample limit, the probability that the endpoints
+avoid \((x_1,x_2)\), or both \((x_1,x_2)\) and \((x_3,x_4)\)
+with \(x_1<x_2<x_3<x_4\), is respectively
+\[
+          E_{12},\qquad
+          E_{12}E_{34}-E_{13}E_{24}+E_{14}E_{23},
+               \qquad E_{ij}=E(x_j-x_i).                          \tag{16}
+\]
+Here is a derivation of the duality used in this formula. In
+the lattice approximation place independent fair left/right
+arrows on the vertices \((i,j)\) with \(i+j\) even, pointing
+up by one time step and to \(i\pm1\). Forward paths coalesce.
+From a gap y at the next time level, trace a dual path down by
+one step to \(y-\xi\), where \(\xi=\pm1\) is the arrow at y at
+the previous level. The points whose forward image lies to the
+left of the gap are exactly the points to the left of this
+predecessor gap. The dual paths themselves are coalescing
+simple walks, since different gaps use independent arrows.
+Reading membership in the intervals backwards therefore gives
+the probability that no *starting* sample point lies between
+the corresponding pairs of dual endpoints.
+
+For finite point sets this identity passes to the coalescing
+Brownian limit. More explicitly, use N steps of size
+\(1/(2\sqrt N)\), rounding to the respective point or gap
+lattices. Independent walks until first meeting converge by the
+invariance principle, including their first meeting time
+truncated at one. The lattice paths cannot cross without
+meeting, and the independent Brownian difference crosses
+immediately after hitting zero. There are almost surely no
+simultaneous first meetings, by the polarity of a point for
+two-dimensional nondegenerate Brownian motion, and no first
+meeting exactly at the terminal time by reflection. Continuing
+by merging a pair and using the independent future increments
+gives the finite system by induction. Comparisons with the
+fixed sample or gap boundaries pass to the limit by continuity
+of individual marginals. Now let R grow and h decrease. A
+positive-length dual interval must eventually contain a grid
+point. A zero-length one is empty. The desired probability is
+therefore that the dual paths from each designated pair have
+coalesced by time one.
+
+For a single pair this is reflection. For two pairs replace
+each argument in the second formula of (16) by
+\((x_j-x_i)/\sqrt t\), where t is the remaining time. The
+result solves the backward expectation equation
+\(\partial_t f=\frac18\sum_{i=1}^4\partial_{x_i}^2 f\)
+before any meeting, since each product uses disjoint pairs
+and each factor solves its pair equation. On the boundary
+\(x_1=x_2\) it reduces to the meeting probability for 3,4,
+and similarly on \(x_3=x_4\). On \(x_2=x_3\) it reduces to
+the one for 1,4, since then every path between these two must
+join them for both designated meetings to occur. At zero
+remaining time it vanishes for distinct starts. Stopping the
+bounded time-reversed heat solution at the first meeting or
+just before the terminal date, then taking the limit, proves
+(16).
+
+### Conditioning on an occupied point
+
+Assume \(r,s>0\). Look for a point in \([0,u]\) with no
+neighbors within r on the left or s on the right, for small
+\(0<u<\min(r,s)\). There is at most one such point. By mesh
+stationarity its expected number equals
+\[
+     (\lfloor u\sqrt k\rfloor+O(1))\,\frac{|A_k|}{2^k}
+                  \times\text{the probability in (15) at depth k}.
+\]
+This event requires no points in \((u-r,0)\cup(u,s)\), and
+follows if the inner interval contains a unique point and
+\((-r,0)\cup(u,s+u)\) is empty. Choices of open or closed
+outer ends cost \(O(k^{-1/2})\) by stationarity. Replacing
+uniqueness by nonemptiness for the lower bound has limiting
+error at most
+\(\lambda u-(1-E(u))=O(u^3)\), by the expected count and the
+single void formula. For outer intervals \((-a,0)\cup(u,b)\)
+the probability of the two voids and a nonempty inner interval
+has limit
+\[
+    E(a)E(b-u)-E(a+u)E(b)+E(a+b)E(u)-E(a+b).
+\]
+At \(u=0\) this is identically zero for all positive a,b. Its
+derivative with a,b fixed at r,s is \(\lambda\) times (15),
+and the same derivative results under either \(O(u)\) adjustment
+of the outside boundaries. Divide by \(\lambda u\) and let
+\(u\downarrow0\) to obtain (15). Zero values of r or s follow
+by squeezing, since the chance of a neighbor on either side
+within \(\eta\) tends to zero as \(\eta\downarrow0\) by the
+already proved symmetric formula. The same continuity argument
+allows converging scaled cutoffs in place of fixed cutoffs.
