@@ -19,7 +19,10 @@ For **every** positive odd y prime to three, every odd
 is a q-gap inverse word of cost H from y to an integer
 \(x\equiv u\bmod d\). This includes arbitrary ternary
 precision up to a small constant times n. Both the number
-of gaps and their sum are fixed in advance. The constants
+of gaps and their sum are fixed in advance. Every gap is at most
+**210**, independently of n and d. See
+[LOGARITHMIC](LOGARITHMIC.md) for the earlier logarithmic
+routing result of PR215. The constants
 are chosen for a proof of existence, without optimization.
 
 We give an explicit finite family with asymptotically uniform
@@ -41,7 +44,9 @@ In the outermost block only, replace the last rule for
 \(E_1\) by a single fixed choice in \([211,228]\), specified
 below. After all the blocks append one final one of duration
 one. The clock through this final odd arrival is exactly H,
-including all earlier trailing zeros.
+including all earlier trailing zeros. The gaps within a block
+are at most 174 and 210, respectively. Between blocks the
+gap is at most 52+20, and the last gap is at most 53.
 
 With the numerator convention of [INVERSE](INVERSE.md),
 the intercept digit of a block is
@@ -184,3 +189,16 @@ The argument used only that \(2^{211}\) is invertible on
 the initial odd modulus and that both displacement lists
 are complete modulo Q. It permits divisibility of d by
 arbitrarily high powers of three in the asserted range.
+
+
+## Formal scope
+
+[Masks.lean](Masks.lean) verifies both complete residue lists by
+kernel reduction. It also checks the order of positions, the
+intercept decomposition, the outer unit choice and the passage
+from the last congruence to the prescribed output.
+[LiftGrid.lean](LiftGrid.lean) checks that adjacent small phases
+force a zero carry, and that equal compressed edge data on a
+sufficiently expanding interval identify the initial numerator.
+The Fourier estimates, probabilistic bounds and time-scale
+selection are written arguments.

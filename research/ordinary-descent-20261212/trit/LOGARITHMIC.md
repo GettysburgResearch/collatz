@@ -22,7 +22,15 @@ For the underlying sufficiency result see
 [Kenneth M. Monks, The sufficiency of arithmetic progressions](https://monks.scranton.edu/content/pubs/SufficiencyRev4.pdf).
 For a quantitative bound on the number of odd inverse moves,
 see [Monks, Monks, Monks and Monks §4](https://arxiv.org/pdf/1204.3904#page=8).
-Here the bound also includes the even steps. The input is
+The [earlier progression argument in PR215](https://github.com/GettysburgResearch/collatz/blob/8a50018b6a861e810b18512fdd59aaf45214bba1/research/astra-nine-hour-20261128/machinery/ARITHMETIC_PROGRESSION_FLOOR.md)
+already gives logarithmic total cost, with an exact mean gap
+of two for odd moduli and an upper bound on the largest gap
+growing as the logarithm of the grade. It also supplies a
+strong density result. Here we give a separate construction
+with common clocks even when d is even. For odd d and odd y,
+[MASKS](MASKS.md) directly gives logarithmic cost with an
+**absolute** upper bound 210 on every gap. That construction
+has a larger mean gap. The input for (1) is
 [MASKS](MASKS.md), which uses the independent Fourier
 lift estimate [LIFTS](LIFTS.md). This statement concerns
 a predecessor lying in the progression. It does not require
