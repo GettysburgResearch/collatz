@@ -54,3 +54,5 @@ With Lean 4.36.0 and the Mathlib environment specified in [the marked-interval r
 ## Tracking corrections on entire components
 
 [Composition on odd integers](grid/DYNAMICS_OPERATORS.md) proposes a limit theorem for a finite rational array. At exponent two the normalized sum would diverge in the presence of an extra cycle. In the absence of extra cycles it would converge to the sum of squared relative corrections over escaping components. The proof uses the same trace inputs as the grid law. An upper estimate tending to zero would settle the problem and remains open.
+
+[The operator replay](grid/DynamicsOperators.lean) checks the finite telescoping identity and the quadratic estimate on the tail of the paths. The limit arguments remain written mathematics.
