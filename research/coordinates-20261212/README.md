@@ -288,3 +288,13 @@ for its aggregate excess.
 [Clock entropy](horizon/CLOCK.md) removes subpower factors
 from the primitive Fourier upper bounds by a quantitative
 two-list version of the signed scale argument.
+
+[Effective cutoff](section/EFFECTIVE.md) is **conditional on the
+announced effective Subspace Theorem**. A coordinate basis chosen
+after each rank drop allows the announced conclusion to be reused
+on signed samples. The resulting cutoff is separate from the
+unconditional scale-count theorem.
+
+[All denominators](backward/ALL_DENOMINATORS.md) proposes a
+cubic logarithmic excess from even one escaping odd rational.
+The reverse estimate for the finite sum is open.
