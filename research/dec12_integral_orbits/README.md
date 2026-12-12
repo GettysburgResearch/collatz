@@ -130,6 +130,13 @@ studies the distributions needed for nearly maximal growth.
 
 ## Constraints on a counterexample
 
+* [Heights in rational recurrences](curves/HEIGHT.md) gives a
+  proposed \(\gg(\log n)^2\) bound on nonzero digits in a
+  nonterminating greedy expansion of a rational number in any
+  nonintegral rational base above one. Applied to signed periodic
+  patterns it improves the second term of PR 234's fixed-width
+  word bound to \(\log^2(2+A)/\log N\).
+  [Lean](curves/Height.lean) checks finite parts of the proof.
 * [Short algebraic relations](curves/FLATS.md) bound the dates with
   a sparse binary description on an odd path, or a sparse ternary
   description on a shortcut path. [Lean](curves/DateSet.lean) checks

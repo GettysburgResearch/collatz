@@ -41,6 +41,14 @@ while its evaluation imposes an incompatible height rate.
 There is no appeal to a uniform Subspace Theorem for growing
 dimensions.
 
+[Height.lean](Height.lean) checks the dimension and alphabet
+inequalities in (5), the small-kernel pigeonhole step with
+bounded evaluation rows, the height inequality after clearing
+denominators, the degree and valuation error accounting after
+rescaling, and the arithmetic impossibility in (9). The
+polynomial constructions, resultants, sampling and asymptotic
+claims are written arguments.
+
 ## 1. A height comparison with one growing degree
 
 Let \(L\to\infty\). Let \(m\to\infty\) with \(m=o(L)\).
@@ -178,11 +186,11 @@ Form
 \]
 where v is the greatest common X-power in the substituted
 coefficients. This polynomial is irreducible over \(\mathbb Q\):
-over \(\mathbb Q(X)\) the change is invertible, and away from X
-its inverse has integral coefficients over the localization of
-\(\mathbb Q[X]\) at that prime. Equivalently it is an automorphism
-over \(\mathbb Q[X,X^{-1}]\); stripping all X-powers leaves a
-primitive polynomial. We have
+the change is an automorphism in the polynomial ring in Y over
+the Laurent ring \(\mathbb Q[X,X^{-1}]\). The original R is
+irreducible there since it has positive Y-degree and X does
+not divide it. Removing all common X-powers then leaves an
+irreducible polynomial over \(\mathbb Q\). We have
 \[
                R_*(x,y_m)=0,\qquad \deg_Y R_*=r,\qquad
                        \log\|R_*\|=o(L).
@@ -240,7 +248,8 @@ choose \(1\le a\le H^k\) so that
                   \|a H t_i/N\|_{\mathbb R/\mathbb Z}\le1/H
 \]
 for all i. For \(k=0\) use \(a=1\). This follows by putting
-\(0,\ldots,H^k\) multiples of the vector in \(H^k\) equal boxes.
+\(0,\ldots,H^k\) multiples of the vector modulo one in \(H^k\)
+cubes of side \(1/H\).
 Take \(L=\lfloor N/(aH)\rfloor\). Thus \(L=N^{1-o(1)}=o(N)\)
 and \(\|t_i/L\|\le2/H\) eventually, since the rounding costs
 \(O(N/L^2)\).
