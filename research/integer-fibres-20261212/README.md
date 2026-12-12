@@ -677,3 +677,17 @@ $\operatorname{erfc}(\lambda)$. The expected number of distinct
 endpoints tends to $1+2\lambda/\sqrt\pi$. This uses the stated
 coalescing path input. [Finite tests](spectrum/check_towers.py)
 include the exceptional block at date 16.
+
+## Entropy at distant lags
+
+[EntropyLags](cycles/EntropyLags.md) proposes a rigidity theorem
+for the tag process of a sequence of primitive cycles with
+$\max x < 4\min x$. If in a limit on fixed windows the tape
+shifted by $l$ dates adds zero entropy per date, then $2l$
+stays within bounded distance of zero modulo the period.
+The conclusion holds for the native valuations too. This uses
+[RankPacking](cycles/RankPacking.md), including its external
+irrationality exponent input. [Lean](cycles/EntropyLags.lean)
+checks a finite unit recurrence test and the numerical margins.
+See the [enumeration](cycles/test_entropy_lags.py) for further
+checks.
