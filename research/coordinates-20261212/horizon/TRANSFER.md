@@ -229,3 +229,22 @@ of intervening falls. A density-one conclusion for a fixed
 test gives no uniform bound for these increasing tests.
 In particular (7) does not show that a hypothetical sparse
 sequence of falls is impossible.
+
+## 5. Finite checks
+
+[Transfer.lean](Transfer.lean), compiled with
+**lean -DwarningAsError=true Transfer.lean**, checks (6) in
+integers by keeping an arbitrary fixed positive odd denominator
+D for the V state. The transport equality itself also allows
+negative odd D. The file proves the backwards bound on any
+successful V state, the comparison \(3^h<2^{h+f}\) from the
+two costs starting at the common first odd date, and the
+pairing calculation with the exact difference of one in
+the two even counts. The use of the row hypotheses, the
+passage to (5), and the case analysis in (8) are written
+proofs.
+
+[check_transfer.py](check_transfer.py) independently evaluates
+(6) with exact rational arithmetic and tests the pairing,
+a finite range of the two-fall exclusions, and the cost
+example for three falls.

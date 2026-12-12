@@ -58,6 +58,11 @@ descent theorem is claimed.
   growth rate of the minimum heights in later rows. This uses
   the entropy bounds in PR 231. The finite rank and diameter
   statements are verified in [Minimum.lean](Minimum.lean).
+- [TRANSFER](TRANSFER.md) proves that each fixed synchronized
+  row contains only finitely many of the translates
+  \(3^h(z+1)-1\) of a fixed integer z. It gives an exact
+  transfer rule on regular intervals and the pairing of
+  successive translates. See [Transfer.lean](Transfer.lean).
 - [TWO_LISTS](TWO_LISTS.md) gives a lower bound uniform over
   targets for actual arrivals at every central grade with
   bias \(h(p)>2p\log3\). In particular, for each nonrepeating
@@ -125,8 +130,8 @@ In addition to the five-file build in [SAMPLES §5](SAMPLES.md#5-verified-lean-s
 with [Weight.lean](Weight.lean) and [Rectangle.lean](Rectangle.lean),
 then [Minimum.lean](Minimum.lean),
 from this directory run **lean -DwarningAsError=true** on
-[Endpoint.lean](Endpoint.lean), [Forced.lean](Forced.lean) and
-[Reverse.lean](Reverse.lean)
+[Endpoint.lean](Endpoint.lean), [Forced.lean](Forced.lean), [Reverse.lean](Reverse.lean) and
+[Transfer.lean](Transfer.lean)
 separately, with Lean 4.36.0 and the imports indicated there.
 Use **python -B** on each check script. The arithmetic checks
 concern finite identities and bounds only.
@@ -140,3 +145,4 @@ concern finite identities and bounds only.
 | [check_resonance.py](check_resonance.py) | Rational reversal and phase identity, with floating samples of the local limit |
 | [check_reverse.py](check_reverse.py) | Terminal jumps to small phases and congruences at reverse cuts |
 | [check_grades.py](check_grades.py) | First-hit source, exact arrivals, split lists and primitive extra-trit lifts |
+| [check_transfer.py](check_transfer.py) | Rational transfer, pairing and the small fall counts |

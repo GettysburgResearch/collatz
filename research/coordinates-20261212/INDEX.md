@@ -314,7 +314,10 @@ arguments in PR 231.
 finitely many translates of a fixed starting point can lie in a
 single synchronized row. In the stated ranges it carries the
 membership tests between two groups of grades by a signed
-rational trajectory.
+rational trajectory. [Transfer.lean](horizon/Transfer.lean)
+checks the signed arithmetic, the comparison of the costs and
+the pairing rule. [Finite tests](horizon/check_transfer.py) use
+exact rational numbers.
 
 [High-frequency cancellation](section/PHASE.md) proposes bounds
 smaller than every inverse power of the log of the frequency for
@@ -353,6 +356,11 @@ colors. Three colors have smaller order. [Neighbors.lean](section/Neighbors.lean
 proves the finite first and second moment identities underlying
 the binary constants. [The enumeration](section/check_neighbors.py)
 also checks full oriented states through 13 bits.
+
+[Survival of several arms](backward/SURVIVE.md) gives upper
+bounds up to arbitrarily small losses in the exponent
+$d(d-1)/4$ for d affine copies. For three starts the octave
+frequencies of complete separation are summable.
 
 [Moving configurations](section/MOVING.md) extends the fixed
 cuts of [PR 230, INTERFACE](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/iris/INTERFACE.md)
