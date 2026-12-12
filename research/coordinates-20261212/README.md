@@ -181,3 +181,16 @@ obstruction for an exponentially growing odd path. If its corrected
 height is algebraic of degree $d$, the number of extra halvings
 through odd date $n$, divided by $n^{1/(d+2)}$, must tend to infinity.
 Algebraicity is an extra hypothesis.
+
+[High-frequency cancellation](section/PHASE.md) proposes bounds
+smaller than every inverse power of the log of the frequency for
+the actual log corrections. This works even in the sum of absolute
+values over all target and clock labels of a sparse stopping set.
+It includes all minima at once. The power saving in the starting
+window uses an elementary second moment over high digits. The
+extension to arbitrary heights uses the signed trit estimate.
+[Phase.lean](section/Phase.lean) checks the integer grouping.
+
+[Digit ranks](backward/DIGIT_RANKS.md) tests potential descent
+functions. The proposed obstruction covers sums of costs on digit
+blocks in any finite set of bases, with a bounded perturbation.
