@@ -272,3 +272,10 @@ consequences conditional on an irrationality exponent.
 [Chord.lean](returns/Chord.lean) checks the finite chord
 calculation, multiplicity and margins. [The tests](returns/test_rational.py)
 include repeated differences.
+
+[Digits at comparable heights](section/DIGITS.md) proposes
+ordinary word frequencies in every sufficiently long digit
+interval, except at a power-saving fraction of the dates on
+a sufficiently long stretch. It uses a real phase estimate far
+beyond the frequency range from rotation discrepancy alone.
+It does not cover short passages through a height band.

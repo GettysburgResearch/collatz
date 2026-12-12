@@ -254,3 +254,25 @@ The proof detects a nonzero line, without specifying its
 smallest numerator. The exceptional frequencies describe
 a distribution of many paths, not a fixed ordinary forward
 trajectory.
+
+## 5. Finite checks
+
+See [check_resonance.py](check_resonance.py). It checks
+2,960 exact rational instances of the reversal and character
+identities leading to (3), using all words through length four
+with gaps at most four in the gap case. It also computes
+a floating-point profile directly from the f recursions.
+For \(d=3\) the geometric recursion is cut at multiplier index
+\(-2N\), \(N=512\). The resulting error at any nonnegative m
+before multiplication by the inverse Gaussian factor is at most
+\(\Pr(S_N\ge 2N)\le(4p(1-p))^N\), using the exponential moment
+at \(-\log(2(1-p))\) for the two sample values \(p>1/2\).
+The binary recursion needs no truncation.
+
+For example at \(d=2,p=1/4,a=1\) the central value of the
+left side of (8) divided by the Gaussian factor was
+\(0.428438+0.286796i\) at \(n=64\) and
+\(0.398651+0.284599i\) at \(n=512\). Some of the other sample
+profiles still depend strongly on the offset at these depths.
+These computations neither prove convergence nor identify a
+particular nonzero line rigorously.
