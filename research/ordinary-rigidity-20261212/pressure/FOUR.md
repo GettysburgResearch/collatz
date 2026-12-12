@@ -111,9 +111,9 @@ of dates. Its only hypothesis is HighSources.Progression.
 the limiting deficit formula, and the equivalence using the explicit
 real logarithms. It evaluates the seed along multiples of three by
 the exact flux formula and the harmonic-number asymptotic.
-The identification of the limiting constant with a density,
-the arbitrary logarithmic rates and the polynomial conclusions are
-written arguments.
+[LogDensity.lean](LogDensity.lean) proves the identification with
+logarithmic density by a second, discrete argument below. The arbitrary
+logarithmic rates and the polynomial conclusions are written arguments.
 
 For a further equivalent analytic test define the polynomials
 \[
@@ -127,3 +127,39 @@ infinity. On any fixed disk, the logarithm after subtracting
 These errors are summable in n. In particular the full conjecture
 is equivalent to \(\liminf p_n(1)\le\sqrt3/2\).
 
+## 4. A discrete proof of the density formula
+
+For an invariant class $D$, suppose $B(D\cap[1,n])\to w$. Let
+$H_D(n)$ and $H(n)$ be the reciprocal sums over D and over all
+positive integers up to n. For real u and v with $uw+v\nu<0$,
+put $f(n)=uH_D(n)+vH(n)$. By the exact flux identity, for some
+$\delta>0$ and all large n,
+
+$$
+  2 f(2n)+3\delta\le f(n)+f(3n).
+$$
+
+The changes in f in one step tend to zero. On any interval
+$[x,2x]$ with positive x, the oscillation is at most $|u|+|v|$.
+
+Suppose that f is unbounded above. Take a sufficiently late record
+x, meaning that $f(i)\le f(x)$ for all $i\le x$. Initially set $k=0$.
+We maintain the stronger bound $f(i)+k\delta\le f(x)$ for all
+$i\le\lceil x/2\rceil$. Put $n=\lceil x/2\rceil$. The one-step
+estimate gives $f(2n)\ge f(x)-\delta$. Therefore
+
+$$
+  f(3n)\ge f(x)+(k+1)\delta.
+$$
+
+Choose y maximizing f through $3n$. It satisfies $x<y\le 2x$.
+In particular $\lceil y/2\rceil\le x$, so the record property of x
+proves the stronger bound at y with $k+1$. Iteration contradicts
+the bound on the oscillation in an octave. Thus f is bounded above.
+
+For $a>w/\nu$ use $(u,v)=(1,-a)$ and for $a<w/\nu$ use
+$(u,v)=(-1,a)$. Since $H(n)\to\infty$, the ratio $H_D(n)/H(n)$
+tends to $w/\nu$. Apply this to the starts missing one, with
+$w=\nu-c$ from [LimitFour.deficit](LimitFour.lean). Taking the
+complement gives [LogDensity.basin](LogDensity.lean). The visiting
+bound is absent throughout this proof.

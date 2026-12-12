@@ -1,4 +1,4 @@
-# A uniform multiplicity law on every dyadic fibre
+# Multiplicities, tripling gaps and reconstruction on dyadic fibres
 
 **Proposed written theorem.** Use the physical affine walk of
 [MAXWELL](MAXWELL.md). Put
@@ -52,6 +52,21 @@ and [PR226, stationary decoder](https://github.com/GettysburgResearch/collatz/bl
 The issue here is that fixing \(\psi\) makes the seed depend on
 the entire parity count. We use an early comparison under Haar
 measure to handle that dependence.
+
+The later sections use these estimates to recover ordinary dynamics.
+
+* §§4–5 recover every grade through depth n from just the parities
+  of the unmarked counts on one depth-\(n+O(\log n)\) zero fibre.
+  The proof uses finite polynomial arithmetic.
+* §§6–8 give a support-only reconstruction and sign formula,
+  with its exact finite implication checked in Lean, and the
+  limiting distribution of the available tripling gaps.
+* §§9–10 prove a local coupling across arbitrary fibres. At depth
+  \(N\ge256m^2+4m\) on **any** prescribed fibre, for all sufficiently
+  large m even the unordered list of support rows of width \(4m\)
+  bits, each shifted independently, recovers all m-step grades.
+* §11 gives two convergence criteria using one sparse row of
+  the zero fibre. The requisite bounds on those rows are open.
 
 ## 1. Same grade versus full fusion
 
@@ -168,7 +183,7 @@ Write \(M=2^n\). For \(a\in\mathbb Z\) choose the point
 \(\psi_a=\pi(0,-a)\) and identify its fibre by
 \[
            P_a(b)=\pi\left(\frac bM,\frac{b-a}M\right),
-                      \qquad b\in\mathbb Z/M .
+                      \qquad b\in\mathbb Z/M .                                  \tag{4}
 \]
 Changing b by M translates both coordinates by one. The \(M\)
 points are distinct and exhaust the fibre. Write \(L^a_n(b)\)
@@ -646,3 +661,333 @@ all \(p,q\le n\) and \(a\in A_k\), the congruence
 The Lean result assumes the finite tests on z, with no analytic
 hypotheses. The limit law guaranteeing an abundance of choices
 for z is a written argument.
+
+## 9. Coupling the whole local pattern across prescribed fibres
+
+The gap law (15) actually holds from a uniform occupied P of
+**any prescribed fibre** \(\psi\), with \(3^jP\) now tested
+in the fibre \(3^j\psi\). The sequence of prescribed fibres
+may be arbitrary. Here is a stronger statement.
+
+Write \(L_k^\xi\) for the multiplicity function on
+\(\mathcal B_k(\xi)\). Sample the **same uniform k-word w**
+on the fibres \(\psi\) and zero, and denote the resulting points
+by \(P^\psi,P^0\). For \(\xi=\psi,0\) put
+\[
+       M_j^\xi=L_k^{3^j\xi}(3^j P^\xi),\qquad j\in\mathbb Z.
+\]
+At each fixed \(A>0\),
+\[
+ \begin{split}
+ \mathbb E\sum_{|j|\le A\sqrt k}
+        |{\bf1}_{M_j^\psi>0}-{\bf1}_{M_j^0>0}|&\longrightarrow0,\\
+ \frac1{\sqrt k}\mathbb E\sum_{|j|\le A\sqrt k}|M_j^\psi-M_j^0|
+                                      &\longrightarrow0.          \tag{18}
+ \end{split}
+\]
+In particular the **exact support patterns** agree with
+probability tending to one. There is also a coupling with
+agreement probability tending to one when both initial points
+are sampled **uniformly on the occupied sets**.
+
+### Counting all the arms
+
+Use \(U\) dyadic Haar, w its word, \(Q=Q_k(U)\), and
+\(X=X_Q\) the selected seed on \(\psi\). As in MAXWELL §1 put
+\(U_d=\sigma_d(U)\). Define
+\[
+           J^\psi(d)=d+Q_k(U_d)-Q .
+\]
+Then
+\[
+                 M_j^\psi=\#\{d:J^\psi(d)=j\}.                    \tag{19}
+\]
+Indeed for arm word v of grade p, \(d+p=Q+j\) implies that
+\(\sigma_d(X)\) is the representative of \(3^{-p}3^j\psi\).
+The affine difference \(f_v\sigma_d-3^j f_w\) has zero slope
+and constant in \(\mathbb Z[1/6]\). Evaluation on U shows this
+constant is integral at two, hence in \(\mathbb Z[1/3]\).
+This gives the required quotient equality. Conversely a word v
+at \(3^jP^\psi\) of grade p specifies \(d=Q+j-p\). Now the
+quotient equality puts the same constant in \(\mathbb Z[1/3]\),
+so evaluating at U shows \(f_v(U_d)\) is dyadically integral.
+It follows v is the true arm word.
+
+There is a uniform bound
+\[
+             \mathbb E\big[(M^\psi_{J^\psi(d)})^{-2}\big]
+                                  \ll 1/k                         \tag{20}
+\]
+for **every** d. Indeed, every arm fully fused with arm d by
+\(t=\lfloor k/2\rfloor\) contributes to that multiplicity in (19).
+For fixed seed \(X_q\), the fused class around d at t has the
+distribution of the central class for seed \(\sigma_d(X_q)\)
+and Haar input \(\sigma_d(U)\). This is because reindexing by d
+composes the affine maps according to the unique representatives.
+The estimate MAXWELL (7) is uniform in that new seed, with
+no restriction on d. The class at t is a prefix event for the
+first t digits of U. Transfer it to the selected seed exactly
+as in §3, choosing a final small-class exponent strictly between
+two and three. This gives (20).
+
+### Gaussian tails with a selected seed
+
+Uniformly in d, the selected arm satisfies
+\[
+        \Pr\{|Q_k(U_d)-k/2|>u\sqrt k\}\le C e^{-c u^2}
+                       \qquad (u\ge1).                            \tag{21}
+\]
+Indeed restrict to \(|Q-k/2|\le u\sqrt k\), with a binomial
+tail error. Partition the k dates using successive remaining
+lengths \(m_i=\lfloor k2^{-i}\rfloor\), starting at \(m_0=k\).
+For fixed \(X_q\) the count on block i of length
+\(m_i-m_{i+1}\) is binomial by Haar invariance, and the event
+that its centered deviation exceeds \(c_0 u\sqrt k\,2^{-i/4}\)
+is known by the first \(k-m_{i+1}\) digits of U. Its probability
+is at most \(2\exp(-c_1u^2 2^{i/2})\), since the length is at
+most \(k2^{-i}\). Requiring \(Q=q\) costs a factor
+\(C/\sqrt{m_{i+1}+1}\) by the unseen binomial tail's largest
+point mass. Summing over the retained q values introduces a
+combined factor at most \(Cu2^{i/2}\). Take
+\(c_0=(\sum_{i\ge0}2^{-i/4})^{-1}\) and sum over the
+nonempty blocks to obtain (21).
+
+### Missing a whole point
+
+For each fixed B and \(|d|\le B\sqrt k\), the comparison in
+§2 gives
+\[
+                   \Pr(J^\psi(d)\ne J^0(d))=o_B(1)
+\]
+uniformly. By (21) and the tail for Q, for
+\(|d|>(2A+4)\sqrt k\) we have
+\[
+                  \Pr(|J^\psi(d)|\le A\sqrt k)\ll e^{-c d^2/k}.
+\]
+These estimates summed over d prove the second part of (18)
+by (19), counting only discordant arms whose index on one
+of the two fibres lies in the desired window.
+
+If a point j in the window is occupied only on the \(\psi\)
+side, **every** arm arriving at j is discordant. Thus the count
+of such points is at most
+\[
+       \sum_d
+          \frac{{\bf1}_{|J^\psi(d)|\le A\sqrt k}
+                {\bf1}_{J^\psi(d)\ne J^0(d)}}{M^\psi_{J^\psi(d)}} .
+\]
+Apply Cauchy–Schwarz in expectation on each summand, using (20).
+The sum of the terms at \(|d|\le B\sqrt k\) is \(o_B(1)\) for
+fixed B. The remainder is bounded by a Gaussian tail tending to
+zero as B tends to infinity. Interchanging the two fibres proves
+the first part of (18).
+
+Finally weighting the word law by \(1/M_0^\xi\) and normalizing
+makes the occupied label uniform on fibre \(\xi\).
+The two weights \(\sqrt k/M_0^\xi\) are uniformly integrable
+by §3 and their difference tends to zero in probability by (18)
+and the positive Maxwell limit. Their expectations tend to the
+same nonzero constant by (1). The normalized laws on words
+therefore differ by \(o(1)\) in total variation. Couple them
+by using the common mass on identical words, then use uniform
+integrability again to transfer agreement of the support pattern.
+This gives the claimed uniform-label coupling and proves (15)
+on every prescribed fibre.
+
+## 10. A single arbitrary fibre, with unordered and independently shifted rows
+
+There is a reconstruction that needs no choice of an anchor and
+no prescribed phase. Set
+\[
+                 n=4m,\qquad k\ge16n^2,\qquad N=k+n .
+\]
+Let \(\psi\) be **arbitrary**, and partition \(\mathcal A_N(\psi)\)
+into rows by \(Y\mapsto 2^n Y\). A row is a subset of a torsor
+for \(\mathbb Z/2^n\), with the coordinate identified by diagonal
+translation by \(1/2^n\). Retain its shape up to cyclic translation.
+Forget the row indices, the phase, and all multiplicities at the
+points, keeping just the **multiset of the nonempty row shapes**.
+
+For all sufficiently large m, uniformly over k and \(\psi\), these
+data recover every \(Q_m(t)\), and hence all earlier grades and
+signs. The recovery consists of modular counts, choosing the most
+frequent shape passing a test, and a triangular recurrence. It
+does not use any shorter support, matching of rows, or prefix-word
+table.
+
+### Rows from a single grade
+
+Write
+\[
+     D_p=\{c_w\bmod 2^n:|w|=n,\ \#1(w)=p\},
+         \qquad d_p=|D_p|=\binom np .
+\]
+For each p let the prefix fibre be \(\xi_p=3^{-p}\psi\). Each
+prefix word u of length k and grade q has an actual lifted endpoint
+\[
+         \widehat P=f_u(X_{q+p}),\qquad
+         X_{q+p}\in D\ \text{representing }3^{-(q+p)}\psi .
+\]
+Its projection P belongs to \(\mathcal A_k(\xi_p)\). Appending
+all suffixes of grade p contributes a translate of \(D_p\) to the
+row \(R=3^pP\). In fact their endpoints are the projections of
+\((3^p\widehat P+\Delta c_w)/2^n\), where \(\Delta c_w\) denotes
+the diagonal pair. Any two choices of origin in this row differ
+by a cyclic translation. Every row is the union of precisely
+such contributions, allowing overlaps.
+
+Put \(H=2^{k+1}/\sqrt{\pi k}\). In each prefix fibre the number
+of occupied P is \((1+o(1))H\), and the number of distinct
+**actual lifts** is also \((1+o(1))H\), uniformly. To check the
+second assertion, the multiplicity of an actual lift at a uniform
+word is exactly the fully fused class for the selected seed,
+as in (2) with zero constant affine difference required.
+In fact if another word has the same actual lift, its grade
+determines the other seed and gives an affine difference of
+slope zero, hence identically zero, proving full fusion.
+The converse follows by the same affine identity. The comparison
+of §2 applies to the fully fused indicators themselves, since
+the two d-arms being compared have equal grade and state by
+half-time on success. The tail (3) applies by inclusion.
+For the negative moments the prefix argument of §3 applies
+unchanged, since fusion at half-time suffices for full fusion
+at k. Thus the reciprocal expectation for the actual lift has
+the same asymptotic as for its projection. Counting distinct
+lifts by this reciprocal expectation proves the assertion.
+
+Call a prefix point good at p if it has just one actual lift and
+if every \(3^jP\) with \(0<|j|\le n\) is unoccupied in its
+corresponding fibre \(3^j\xi_p\) at depth k. Its row consists
+exactly of a translate of \(D_p\). Indeed any contribution of
+another grade l would require the occupied prefix point
+\(3^{p-l}P\) in \(\xi_l\). Different good points, across all
+p, have different rows. By §§7 and 9 and the negligible lift
+exceptions, there are at least \((g-o(1))H\) good points at
+each p, where
+\[
+               g=2E(1/4)e^{-1/16}-E(1/2)>3/4 .
+\]
+Here \(n\le\sqrt k/4\). For the strict inequality put
+\(\lambda=2/\sqrt\pi<4/3\) and use
+\(E(1/4)\ge1-\lambda/4,\ e^{-1/16}\ge15/16\),
+\(E(1/2)\le1-3\lambda/8\). The total number of actual lifts
+at p belonging to nongood points is at most
+\((1-g+o(1))H\), by subtracting the good points from the
+actual lift count. All errors here are uniform in p.
+
+### Identifying a most frequent shape
+
+Only \(1\le p\le m\) are needed, and we set \(D_0=\{0\}\)
+directly. For each such p, retain the rows of size \(d_p\) whose
+histogram modulo four matches that of \(D_p\) up to translation.
+The latter histogram is available without the word table. For
+first two bits \(00,01,10,11\), in that order, the residues and
+counts are
+\[
+ \begin{array}{c|c|c}
+   &\text{residue modulo four}&\text{count}\\ \hline
+ 00&0&\binom{n-2}p\\
+ 01&2&\binom{n-2}{p-1}\\
+ 10&3^{p-1}&\binom{n-2}{p-1}\\
+ 11&3^{p-1}+2&\binom{n-2}{p-2}
+ \end{array}
+\]
+with impossible binomials zero. These four residues are distinct.
+Among good rows of size \(d_p\), the only other possible grade
+is \(n-p\), and its histogram fails this test. The unique largest
+entry at 00 for p would have to move to 11 for \(n-p\), and the
+10 entry would then move to 01 by parity and its count. Hence a
+translation a would have to satisfy
+\[
+              a\equiv3^{n-p-1}+2,\qquad
+              a+3^{p-1}\equiv2\pmod4 .
+\]
+This is impossible since n is even.
+
+The good rows of grade p all pass. The total number of other
+passing rows is at most
+\[
+                 2(1-g+o(1))H\,\frac{\sum_{q=0}^p d_q}{d_p}
+                     \le (3(1-g)+o(1))H .
+\]
+Indeed any row of size \(d_p\) can involve only grades q with
+\(d_q\le d_p\), so \(q\le p\) or \(q\ge n-p\). For a nongood
+row all its prefix lifts are nongood. Sum their contributions
+to row sizes, counting overlaps as often as needed for the upper
+bound, and divide by \(d_p\). The geometric estimate uses
+\(d_{q-1}/d_q=q/(n-q+1)\le1/3\) for \(q\le p\).
+As \(g>3(1-g)\), a strict majority of the passing rows have the
+shape of \(D_p\). This recovers each required shape, uniformly
+in p, for all sufficiently large m.
+
+### Removing translations and the excess suffix
+
+The sum of the elements of \(D_p\) modulo \(2^n\) is known
+directly:
+\[
+ S_p=\sum_{i=0}^{n-1}2^i
+          \sum_{j=0}^{p-1}3^j
+              \binom{n-i-1}j\binom{i}{p-1-j}\pmod{2^n}.
+\]
+This counts the terms of the numerator with a one at i and j
+later ones. If a representative of the most frequent shape is
+\(D_p+a\), its sum minus \(S_p\) determines \(d_p a\bmod2^n\).
+Consequently it determines a modulo \(2^{n-v_2(d_p)}\).
+Here \(v_2(d_p)\le\lfloor\log_2 n\rfloor\) by the factorial
+valuation formula, since each summand at a power of two in
+the difference of three floor functions is at most one.
+In particular a is known modulo \(2^m\).
+
+Translate back and retain the histogram \(V_p(c)\) of \(D_p\)
+modulo \(2^m\). Write \(B_{m,q}\) for the grade indicator in
+§4 at depth m. Splitting after the first m bits gives
+\[
+          V_p(c)=\sum_{r=0}^p
+                    \binom{n-m}r B_{m,p-r}(3^{-r}c).
+\]
+The r zero term is the desired \(B_{m,p}(c)\). Solve in increasing
+order from p zero through m, and apply (5). This proves the
+reconstruction from the claimed unordered data. Even though the
+phase and row indices can be lost, the resulting most frequent
+shapes retain the full short ordinary dynamics.
+
+Two details of this extraction can be checked separately.
+
+* If an adversary inserts, removes or replaces at most \(\epsilon H\)
+  row shapes, the conclusion survives for every fixed
+  \(\epsilon<(4g-3)/2\). For each p the difference between the true
+  and all other passing counts starts at least
+  \((4g-3-o(1))H\), and one edit changes it by at most two.
+* The standard-library checker from §5 also tests the histogram
+  filter, translation removal and triangular recurrence at
+  \(1\le m\le5\), using independently shifted true and mirrored
+  shapes generated from the numerator definition. These tests
+  concern the finite extraction after the majority argument.
+
+## 11. One positive statistic on one row
+
+There is a direct way to use the supercentral-grade criterion
+of [RAY](../noether/RAY.md) without the full extraction in §10.
+Fix \(k=16n^2\), \(N=k+n\), and take **any** z passing the two
+support tests of §6 on the depth-N zero fibre. Such choices exist
+for all sufficiently large n by §7. Write
+\[
+         W_n(p)=\sum_{t=1}^{2^n}
+             \frac{{\bf1}_{A_N}(3^p(z-2^k t))}{t} .
+\]
+All these points lie in the one row \(3^p z\bmod 2^k\).
+Formula (12) gives the exact equality \(W_n(p)=M_n(p)\)
+in the notation of RAY, independently of the choice of z.
+Consequently, using the written inputs of that note,
+\[
+ \begin{split}
+   \text{all positive starts reach one}
+       &\iff \liminf_n W_n(\lceil 4n/7\rceil)=0,\\
+   \text{all positive starts are bounded}
+       &\iff \liminf_n W_n(\lceil n\log_3 2\rceil)=0 .
+ \end{split}
+\]
+The entire row contains only \(\binom np\) occupied entries
+out of \(2^n\), an exponentially small fraction at either p.
+That gives no bound on the required one-sided harmonic sum
+near its prescribed origin. The limit tests remain unresolved.
