@@ -422,3 +422,15 @@ expand (3) through n. Each product of consecutive slopes
 is bounded by \(\exp(o(n))\) by this last assertion, the
 translations are bounded, and there are at most n of them.
 This proves the subexponential height claim.
+
+## 8. Finite verification
+
+[BinaryRigidity.lean](BinaryRigidity.lean) proves affine
+splitting, recovery of a remaining real correction from
+the endpoint, composition of the chart relation, the
+integer-noise binary translation and correction identities,
+and existence of the forced even prefix with the lower bound
+used in §7. [check_binary_rigidity.py](check_binary_rigidity.py)
+checks the identities on rational slopes including a negative
+one, the noise construction, and finite parity coding.
+The entropy and stationary arguments are written proofs.
