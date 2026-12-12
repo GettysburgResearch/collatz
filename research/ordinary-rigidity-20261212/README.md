@@ -53,3 +53,7 @@ python -B research/ordinary-rigidity-20261212/replay.py --mathlib /absolute/path
 Use the [Mathlib v4.36.0 checkout](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with compiled dependencies. The script builds the local files into a fresh temporary directory with warnings as errors and checks the printed axiom lists. Omitting the Mathlib argument runs the stock Lean subset and reports skips. The checks apply only to the stated formal theorems. They do not check analytic estimates in the Markdown files.
 
 [The discrete packing proof](iris/ChangeBoard.lean) checks in Lean that the sum of the padded binary change counts in the first 2^k powers of three is at least 3^k/13 for every natural k. This has its own constant and uses a discrete board. The arbitrary-length continuous estimates above are separate.
+
+[The formal high-state result](iris/CHANGE_BOARD.md) now includes rational seeds and a statement directly on ordinary inputs. For m = 2^k odd states all at least 4^m, Lean checks at least 3^k/2^52 total digit changes in the specified leading prefixes, and the same lower bound over the whole states.
+
+[The inverse parity law](jets/DYADIC.md) proposes a summable Fourier power estimate on the entire dyadic character group, uniformly on any compact interval of biases inside (0,1). It implies that sufficiently many independent additive copies have a continuous density. The argument follows a lifted frequency past a return to ordinary size and uses a classical two-logarithm bound.

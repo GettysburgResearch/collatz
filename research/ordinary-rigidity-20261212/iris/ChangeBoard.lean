@@ -1076,3 +1076,368 @@ theorem powers (k : ℕ) : 3^k ≤ 13 * ∑ t ∈ range (2^k), changes (3^t) := 
 
 #print axioms powers
 end ChangeBoard
+open Finset
+namespace ChangeBoard
+set_option maxHeartbeats 1000000
+
+theorem cost_area {P : Finset Tile} {m : ℕ} (h : Packing P m) :
+    2*cost P m ≤ 4 * mass P m + m*m := by
+  have ht (p : Tile) (hp : p ∈ P) :
+      2 * penalty p m ≤ 4 * band p.side m + m*p.wait := by
+    have hg := h.1 p hp
+    unfold Tile.Good at hg
+    have hr : p.side<m := by omega
+    unfold penalty band
+    rw [ite_eq_left hr, Nat.sub_eq_zero_of_le hr.le,Nat.zero_mul,Nat.sub_zero]
+    have hh := Nat.mul_le_mul_right p.wait (show p.wait≤m by omega)
+    zify at hh ⊢
+    nlinarith [sq_nonneg (2*(p.side:ℤ)-(p.wait:ℤ))]
+  have hu := sum_le_sum ht
+  rw [sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,←Finset.mul_sum] at hu
+  have hw := Nat.mul_le_mul_left m (waits h)
+  unfold cost mass
+  omega
+
+theorem mass_doubling {P : Finset Tile} (j : ℕ) :
+    mass P (2*j) ≤ 2 * mass P j := by
+  unfold mass
+  rw [Finset.mul_sum]
+  apply sum_le_sum
+  intro p _
+  have h₁ := band_id p.side j
+  have h₂ := band_id p.side (2*j)
+  by_cases ha : p.side≤j
+  · rw [Nat.sub_eq_zero_of_le ha] at h₁
+    omega
+  by_cases hb : p.side≤2*j
+  · have he : p.side-j+j=p.side := by omega
+    have hf : 2*(p.side-j) ≤ p.side := by omega
+    have hg := Nat.mul_le_mul hf hf
+    nlinarith only [h₁,h₂,hg,Nat.zero_le ((p.side-2*j)*(p.side-2*j))]
+  · have he : p.side-j+j=p.side := by omega
+    have hf : p.side-2*j+2*j=p.side := by omega
+    nlinarith [congrArg (fun n : ℕ => n*n) he,congrArg (fun n : ℕ => n*n) hf]
+
+/-- The wait charge accumulated separately by each rectangle. -/
+def bill (p : Tile) : ℕ → ℕ
+  | 0 => 0
+  | k+1 => 2 * bill p k + penalty p (2^(k+1))
+
+def account (P : Finset Tile) (k : ℕ) : ℕ := ∑ p ∈ P, bill p k
+
+theorem account_rec (P : Finset Tile) (k : ℕ) :
+    account P (k+1) = 2 * account P k + cost P (2^(k+1)) := by
+  simp only [account,bill, cost, sum_add_distrib, Finset.mul_sum]
+
+theorem bill_zero {p : Tile} {k : ℕ} (h : 2^k ≤ p.side) : bill p k=0 := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    have hu : 2^k ≤ p.side := by rw [pow_succ] at h;omega
+    rw [bill,ih hu,penalty,ite_eq_right (Nat.not_lt_of_ge h)]
+
+theorem bill_le (p : Tile) (k : ℕ) :
+    bill p k + penalty p (2^k) ≤ 4*2^k*p.wait := by
+  induction k with
+  | zero =>
+    unfold penalty
+    rw [bill,pow_zero]
+    split
+    · rw [show p.side=0 by omega]
+      simp
+    · simp
+  | succ k ih =>
+    rw [bill]
+    by_cases hh : p.side<2^k
+    · have hh' : p.side<2^(k+1) := by rw [pow_succ];omega
+      unfold penalty at *
+      rw [ite_eq_left hh] at ih
+      rw [ite_eq_left hh',pow_succ]
+      nlinarith only [ih]
+    · rw [bill_zero (Nat.le_of_not_gt hh)]
+      unfold penalty
+      split
+      · rename_i hs
+        have hu := Nat.mul_le_mul_right p.wait hs.le
+        nlinarith only [hu]
+      · simp
+
+theorem account_bound {P : Finset Tile} {m : ℕ} (h : Packing P m) (k : ℕ) :
+    account P k ≤ 4*2^k*m := by
+  have hh := sum_le_sum (s:=P) (fun p _ => bill_le p k)
+  rw [sum_add_distrib, ←Finset.mul_sum] at hh
+  have ht := Nat.mul_le_mul_left (4*2^k) (waits h)
+  unfold account
+  omega
+
+def enlarged (P : Finset Tile) (m k : ℕ) := mass P (2^k) + debt P m + m
+
+theorem enlarged_rec {P : Finset Tile} {m : ℕ} (h : Packing P m) (k : ℕ) :
+    3*enlarged P m (k+1) ≤ 4*enlarged P m k + cost P (2^(k+1)) := by
+  unfold enlarged
+  rw [pow_succ' 2]
+  have := packing_scale h (2^k)
+  omega
+
+theorem enlarged_doubling (P : Finset Tile) (m k : ℕ) :
+    enlarged P m (k+1) ≤ 2*enlarged P m k := by
+  unfold enlarged
+  rw [pow_succ' 2]
+  have := mass_doubling (P:=P) (2^k)
+  omega
+
+theorem enlarged_lower {P : Finset Tile} {n : ℕ} (h : Packing P (2^n)) :
+    4^n ≤ 6*enlarged P (2^n) n := by
+  unfold enlarged
+  have hh := board_area h
+  have he := cost_area h
+  rw [show (4:ℕ)^n=2^n*2^n by rw [←mul_pow];rfl]
+  have helper (a b c d : ℕ) (hu : c*c≤a+b+c+d) (hv : 2*d≤4*a+c*c) : c*c≤6*(a+b+c) := by omega
+  exact helper _ _ _ _ hh he
+
+theorem account_growth {P : Finset Tile} {m : ℕ} (h : Packing P m) (k : ℕ) :
+    3^k * enlarged P m k ≤ 4^k * enlarged P m 0 + 3^k * account P k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have hu := Nat.mul_le_mul_left (3^k) (enlarged_rec h k)
+    rw [account_rec,pow_succ 3,pow_succ 4]
+    nlinarith only [ih,hu,Nat.zero_le (3^k * account P k),
+      Nat.zero_le (3^k*cost P (2^(k+1)))]
+
+theorem high_scales {P : Finset Tile} {m : ℕ} (h : Packing P m) (s q : ℕ) :
+    (q+2)*enlarged P m (s+q) ≤ 2^(q+1)*enlarged P m s + account P (s+q) := by
+  induction q with
+  | zero => simp
+  | succ q ih =>
+    rw [←Nat.add_assoc s q 1,account_rec,pow_succ 2 (q+1)]
+    have hl := Nat.mul_le_mul_left q (enlarged_doubling P m (s+q))
+    have hu := enlarged_rec h (s+q)
+    nlinarith only [ih,hl,hu]
+
+theorem root_bound {P : Finset Tile} {s : ℕ} (h : Packing P (2^(s+76))) :
+    3^(s+76) ≤ 2^46 * enlarged P (2^(s+76)) 0 := by
+  let m := 2^(s+76)
+  let X := enlarged P m
+  have h₁ : 4^(s+76) ≤ 6*X (s+76) := enlarged_lower h
+  have h₂ : 78 * X (s+76) ≤ 2^77 * X s + account P (s+76) := high_scales h s 76
+  have h₃ : 3^s * X s ≤ 4^s * X 0 + 3^s * account P s := account_growth h s
+  have ht : 2^(s+76)*m=4^(s+76) := by unfold m;rw [←mul_pow];rfl
+  have h₄ : account P (s+76) ≤ 4 * 4^(s+76) := by
+    have hh := account_bound h (s+76)
+    rw [Nat.mul_assoc,ht] at hh
+    exact hh
+  have h₅ : 2^77*account P s ≤ 8 * 4^(s+76) := by
+    calc
+      _ ≤ 2^77*(4*2^s*m) := Nat.mul_le_mul_left _ (account_bound h s)
+      _ = _ := by rw [←ht,pow_add 2 s]; ring
+  have hl : 3^s * 4^(s+76) ≤ 2^77 * (4^s * X 0) := by
+    have h₆ := Nat.mul_le_mul_left (3^s) h₄
+    have h₇ := Nat.mul_le_mul_left (3^s) h₅
+    have h₈ := Nat.mul_le_mul_left (3^s) h₁
+    have h₉ := Nat.mul_le_mul_left (3^s) h₂
+    nlinarith only [h₃,h₆,h₇,h₈,h₉]
+  apply Nat.le_of_mul_le_mul_left _ (by positivity : 0<4^s)
+  rw [pow_add 4 s] at hl
+  rw [pow_add 3 s]
+  change 4^s*(3^s*3^76) ≤ 4^s*(2^46 * X 0)
+  nlinarith only [hl,Nat.zero_le (4^s*X 0)]
+
+end ChangeBoard
+open Finset
+namespace ChangeBoard
+set_option maxHeartbeats 1000000
+
+theorem prime_compare {a b : ℕ} (h : a ≤ b) :
+    3^a * 2^b ≤ 3^b * 2^a := by
+  induction b, h using Nat.le_induction with
+  | base => exact le_rfl
+  | succ b _ ih => rw [pow_succ,pow_succ]; nlinarith only [ih,Nat.zero_le (3^a * 2^b)]
+
+/-- Dyadic bound with arbitrary initial mantissa P/Q in [1,2). -/
+theorem rational (k P Q : ℕ) (hq : 0<Q) (hl : Q≤P) (hp : P<2*Q) :
+    3^k ≤ 2^50 * total P Q (2^k) := by
+  obtain ⟨hm,hs,hc⟩ := controls (m:=2^k) hq hp hl (by positivity)
+  by_cases hk : k≤76
+  · have hh := prime_compare hk
+    apply Nat.le_of_mul_le_mul_left _ (by decide : 0<2^76)
+    nlinarith only [hh,hm,Nat.zero_le (2^k)]
+  · obtain ⟨s,rfl⟩ := Nat.exists_eq_add_of_le' (show 76≤k by omega)
+    have h₁ := root_bound (s:=s) (build_packing hq hp _)
+    have h₂ := start_mass (family P Q (2^(s+76)))
+    unfold enlarged at h₁
+    rw [pow_zero] at h₁
+    nlinarith only [h₁,h₂,hm,hs,hc,Nat.zero_le (total P Q (2^(s+76)))]
+
+#print axioms rational
+end ChangeBoard
+open Finset
+namespace ChangeBoard
+set_option maxHeartbeats 1000000
+
+theorem prefix_changes (x r : ℕ) : changes (x/2^r) ≤ changes x + 1 := by
+  have hh : (marks (x/2^r)).card ≤ (marks x).card := by
+    apply card_le_card_of_injOn (fun i : ℕ => r+i)
+    · intro i hi
+      change i∈marks (x/2^r) at hi
+      change r+i∈marks x
+      rw [mem_marks] at hi ⊢
+      unfold mark at *
+      rw [pow_add, ←Nat.div_div_eq_div_mul]
+      exact hi
+    · exact fun _ _ _ _ he => Nat.add_left_cancel he
+  unfold changes
+  omega
+
+theorem mark_lost {z i : ℕ} (h : mark z i) (hn : ¬mark (z+1) i) :
+    i = (z+1).factorization 2 := by
+  have hp := Nat.two_pow_pos i
+  have hi := Nat.div_le_div_right (show z≤z+1 by omega) (c:=2^i)
+  have hu : (z+1)/2^i≤z/2^i+1 := by
+    rw [←Nat.lt_succ_iff,Nat.div_lt_iff_lt_mul hp,Nat.mul_comm, Nat.mul_succ]
+    have hv := (Nat.div_lt_iff_lt_mul hp).mp (Nat.lt_succ_self (z/2^i))
+    rw [Nat.succ_eq_add_one] at hv
+    rw [mul_comm] at hv
+    omega
+  unfold mark at *
+  have he : (z+1)/2^i=z/2^i+1 := by omega
+  have hv := (Nat.div_lt_iff_lt_mul hp).mp (Nat.lt_succ_self (z/2^i))
+  rw [Nat.succ_eq_add_one] at hv
+  have hx := Nat.div_mul_le_self (z+1) (2^i)
+  rw [he] at hx
+  have hy : z+1=2^i*(z/2^i+1) := by rw [Nat.mul_comm];omega
+  have hd : 2^i ∣ z+1 := ⟨_,hy⟩
+  have hn' : ¬2^(i+1) ∣ z+1 := by
+    rintro ⟨u,hu⟩
+    rw [pow_succ, Nat.mul_assoc] at hu
+    have hz := Nat.eq_of_mul_eq_mul_left hp (hy.symm.trans hu)
+    omega
+  rw [Nat.prime_two.pow_dvd_iff_le_factorization (by omega : z+1≠0)] at hd hn'
+  omega
+
+theorem round_changes (z : ℕ) : changes z ≤ changes (z+1) + 2 := by
+  have hs : marks z ⊆ insert ((z+1).factorization 2) (marks (z+1)) := by
+    intro i hi
+    by_cases hh : i ∈ marks (z+1)
+    · exact mem_insert_of_mem hh
+    · rw [mem_marks] at hi hh
+      exact mem_insert.mpr (Or.inl (mark_lost hi hh))
+  have hc := (card_le_card hs).trans (card_insert_le _ _)
+  unfold changes
+  omega
+end ChangeBoard
+open Finset
+namespace ChangeBoard
+set_option maxHeartbeats 1000000
+
+def height (e : ℕ → ℕ) (t : ℕ) := ∑ i ∈ range t, e i
+def lifted (x e : ℕ → ℕ) (t : ℕ) := 2^height e t * x t
+
+theorem lift_step {x e : ℕ → ℕ} {t : ℕ} (h : 2^(e t)*x (t+1)=3*x t+1) :
+    lifted x e (t+1)=3*lifted x e t + 2^height e t := by
+  unfold lifted height
+  rw [sum_range_succ,pow_add,mul_assoc,h]
+  ring
+
+theorem lift_bounds {x e : ℕ → ℕ} {m B : ℕ}
+    (hh : ∀ t<m, B≤x t) (hb : 0<B)
+    (hs : ∀ t, t+1<m → 2^(e t)*x (t+1)=3*x t+1) (t : ℕ) (ht : t<m) :
+    lifted x e t ≤ 4^t * x 0 ∧ x 0 * 3^t ≤ lifted x e t ∧
+      B*lifted x e t ≤ B*(x 0 * 3^t) + 4^t*x 0 := by
+  induction t with
+  | zero => simp [lifted,height]
+  | succ t ih =>
+    have ht' : t<m := by omega
+    obtain ⟨hu,hl,hv⟩ := ih ht'
+    have h₁ := Nat.mul_le_mul_left (2^height e t) (hh t ht')
+    have h₂ : 2^height e t ≤ lifted x e t := by
+      exact Nat.le_mul_of_pos_right _ (hb.trans_le (hh t ht'))
+    change _ ≤ lifted x e t at h₁
+    rw [lift_step (hs t ht),pow_succ 4,pow_succ 3]
+    refine ⟨?_,?_,?_⟩
+    · nlinarith only [hu,h₂]
+    · nlinarith only [hl,Nat.zero_le (2^height e t)]
+    · nlinarith only [hu,hv,h₁]
+
+/-- Integer value of the aligned leading binary prefix at time t. -/
+def head (x e : ℕ → ℕ) (t : ℕ) := x t / 2^((x 0).log2-height e t)
+
+theorem head_approx {x e : ℕ → ℕ} {m : ℕ}
+    (hh : ∀ t<m, 4^m≤x t)
+    (hs : ∀ t, t+1<m → 2^(e t)*x (t+1)=3*x t+1) (t : ℕ) (ht : t<m) :
+    height e t ≤ (x 0).log2 ∧
+      let z := x 0*3^t/2^(x 0).log2
+      (head x e t = z ∨ head x e t = z+1) ∧ head x e t < 4^m := by
+  let Q := 2^(x 0).log2
+  have hq := Nat.two_pow_pos (x 0).log2
+  have hp : x 0<2*Q := by
+    unfold Q
+    rw [←pow_succ']
+    exact Nat.lt_log2_self
+  have hu : 4^t*x 0 < 4^m * Q := by
+    calc
+      _ < 4^t*(2*Q) := Nat.mul_lt_mul_of_pos_left hp (by positivity)
+      _ ≤ 4^(t+1)*Q := by rw [pow_succ]; nlinarith only [Nat.zero_le (4^t*Q)]
+      _ ≤ _ := Nat.mul_le_mul_right Q (Nat.pow_le_pow_right (by decide) ht)
+  obtain ⟨h₁,h₂,h₃⟩ := lift_bounds hh (by positivity) hs t ht
+  have he : height e t ≤ (x 0).log2 := by
+    apply (Nat.pow_le_pow_iff_right (by decide : 1<2)).mp
+    have hx := Nat.mul_le_mul_left (2^height e t) (hh t ht)
+    rw [mul_comm] at hx
+    exact Nat.le_of_mul_le_mul_left ((hx.trans h₁).trans hu.le) (by positivity)
+  have hy : head x e t = lifted x e t/Q := by
+    unfold head lifted Q
+    have hu' : (x 0).log2=height e t+((x 0).log2-height e t) :=
+      (Nat.add_sub_of_le he).symm
+    have hz : 2^(x 0).log2=2^height e t * 2^((x 0).log2-height e t) := by
+      rw [←pow_add,←hu']
+    rw [hz,Nat.mul_div_mul_left _ _ (Nat.two_pow_pos (height e t))]
+  refine ⟨he,?_⟩
+  dsimp only
+  rw [hy]
+  change (_=x 0*3^t/Q ∨ _=x 0*3^t/Q+1) ∧ _
+  refine ⟨?_,(Nat.div_lt_iff_lt_mul hq).mpr (h₁.trans_lt hu)⟩
+  have h₄ : lifted x e t < x 0*3^t+Q := by
+    apply Nat.lt_of_mul_lt_mul_left (a:=4^m)
+    rw [mul_add]
+    exact h₃.trans_lt (Nat.add_lt_add_left hu _)
+  have h₅ := Nat.div_le_div_right h₂ (c:=Q)
+  have h₆ := Nat.div_le_div_right h₄.le (c:=Q)
+  rw [Nat.add_div_right _ hq] at h₆
+  dsimp only [Q] at h₅ h₆ ⊢
+  omega
+
+/-- Every dyadic high segment has many binary changes, even in the aligned
+prefixes shorter than 2m+1 bits. The exponent function may be unbounded. -/
+theorem odd_high (k : ℕ) (x e : ℕ → ℕ)
+    (hh : ∀ t<2^k, 4^(2^k)≤x t)
+    (hs : ∀ t, t+1<2^k → 2^(e t)*x (t+1)=3*x t+1) :
+    (3^k ≤ 2^52 * ∑ t ∈ range (2^k), changes (head x e t)) ∧
+     3^k ≤ 2^52 * ∑ t ∈ range (2^k), changes (x t) := by
+  have hq := Nat.two_pow_pos (x 0).log2
+  have hx (t : ℕ) (ht : t<2^k) : 0<x t := (by positivity : 0<4^(2^k)).trans_le (hh t ht)
+  have hl := Nat.log2_self_le (hx 0 (by positivity)).ne'
+  have hp : x 0<2*2^(x 0).log2 := by rw [←pow_succ'];exact Nat.lt_log2_self
+  have hu := rational k _ _ hq hl hp
+  have hm (t : ℕ) (ht : t<2^k) :
+      changes (x 0*3^t/2^(x 0).log2) ≤ 4*changes (head x e t) ∧
+      changes (x 0*3^t/2^(x 0).log2) ≤ 4*changes (x t) := by
+    have ha := prefix_changes (x t) ((x 0).log2-height e t)
+    change changes (head x e t) ≤ changes (x t)+1 at ha
+    have hb := one_mark (hx t ht)
+    have hc := round_changes (x 0*3^t/2^(x 0).log2)
+    have hd : 0 < x 0*3^t/2^(x 0).log2 :=
+      Nat.div_pos (hl.trans (Nat.le_mul_of_pos_right _ (by positivity))) hq
+    have he := (head_approx hh hs t ht).2.1
+    have hf := one_mark (z:=head x e t) (by omega)
+    rcases he with he|he
+    · rw [←he];omega
+    · rw [←he] at hc;omega
+  have hv := sum_le_sum (s:=range (2^k)) (fun t ht => (hm t (mem_range.mp ht)).1)
+  have hw := sum_le_sum (s:=range (2^k)) (fun t ht => (hm t (mem_range.mp ht)).2)
+  rw [←Finset.mul_sum] at hv hw
+  unfold total at hu
+  constructor <;> omega
+
+#print axioms odd_high
+end ChangeBoard
