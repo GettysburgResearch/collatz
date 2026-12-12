@@ -781,3 +781,21 @@ where $d(b)$ is the natural density of starts visiting b.
 This uses both Maxwell arguments from PR 230. In particular
 the constant for $b=1$ would detect any exception, but its
 independent determination is open.
+
+## An occupancy criterion at one date
+
+[One date](spectrum/ONE_DATE.md) uses only the octave
+$[2^m,2^{m+1})$ and $t=\lfloor m/(1-\frac12\log_2 3)\rfloor$.
+Compute $2^t T^t x/(3^{Q_t(x)}x)$ and divide out powers of $4/3$
+to lie in $[1,4/3)$. Away from the two ends count occupied
+cells of width $2^{-m}$. The proposed equivalence gives
+$O(2^m/\sqrt m)$ cells on each such compact subinterval under
+universal convergence. Any exception would force an unbounded
+factor tending to infinity on some such interval. The independent
+upper bound remains open.
+
+[Free letters](cycles/FREE_LETTERS.md) strengthens the constraints
+on a family of repeated pair differences in the fourfold setting.
+For the indicated range the signed differences leave fewer than
+$s^{0.4985}$ choices for the letters in each full block.
+[Lean](cycles/FreeLetters.lean) checks the count and the margins.
