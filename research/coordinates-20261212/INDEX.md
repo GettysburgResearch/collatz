@@ -374,6 +374,14 @@ still leaves a complete binary period.
 
 ## Neighboring starts and leading digits
 
+[Polynomial images](section/POLYNOMIAL.md) proposes joint
+normality of the parity tapes of $x,x^2,\ldots,x^d$ on the first
+n dates for x uniform modulo $2^n$, and independent Brownian
+limits for their odd counts. [Stationary slopes](section/SLOPES.md)
+derives full independence using a finite torus maximum principle.
+The two-coordinate version also allows an exact atypical
+odd count on x, including the range of net growth.
+
 [Uniform Fourier convergence](section/BOUNDARY.md) proposes
 uniform convergence on the whole circle for the harmonic series
 of a centered mark with power-decaying errors along edges. It uses a

@@ -37,6 +37,19 @@ the proposed mathematical arguments that use them.
 | Can rotation comparisons rule out cycles? | [Two tracks](returns/LIFT.md) gives a quantitative restriction on mismatches. [Denominators](returns/PROJECTION.md) treats height ratios below four, with a specified approximation hypothesis for its first case. | Control the unrestricted valuations and excursions. |
 | Can the locations of rare even dates be arbitrary? | [Late intervals](horizon/NET.md) excludes concentration near one phase for a range of periods. [Lean](horizon/Rectangle.lean) checks the array obstruction. | Force enough even steps for descent on every trajectory. |
 
+## Many powers of one input
+
+[Polynomial images](section/POLYNOMIAL.md) and
+[stationary slopes](section/SLOPES.md) propose that the shortcut
+parities of $x,x^2,\ldots,x^d$ have the joint empirical block
+frequencies of independent fair bits on the first n dates,
+apart from an $O(\exp(-c n^{1/3}))$ fraction of x modulo $2^n$
+at fixed tolerance and block length. For a single higher power
+this still gives its fair frequencies on conditioning x to have
+an atypical odd fraction in a fixed compact subinterval of
+$(0,1)$. This is a written argument. It leaves the behavior of
+an individual input open.
+
 ## Replay
 
 Run the following from this directory with Python 3.10 or later,
