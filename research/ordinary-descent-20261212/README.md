@@ -106,3 +106,5 @@ python -B riemann/check_bridge_trace.py
 [Envelope.lean](kepler/Envelope.lean) checks the normalized predecessor maximum and the equivalence between its convergence to zero and absence of any injective positive trajectory.
 
 [Binary patterns on ordinary trajectories](noether/PATTERNS.md) proposes a lower bound of (2^(-|w|) − o(1)) q log₂ q occurrences of each fixed word w over every simple odd trajectory of length q. The proof uses [inverse entropy on a punctured circle](noether/PUNCTURE.md), permitting infinite invariant measures.
+
+[A hitting law for simultaneous fusion](synchronization/RANGE.md) gives a proposed relative asymptotic uniformly over all times, in terms of the range of odd counts at a single observation date. It includes [a uniform pair clock argument](synchronization/CLOCK.md) and [bounds on the range](synchronization/EXTREMES.md) using the Haar inverse-path threshold.

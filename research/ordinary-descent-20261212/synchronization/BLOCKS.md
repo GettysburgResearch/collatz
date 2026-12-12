@@ -15,7 +15,7 @@ order \((\log D)^2\). For \(0<p<1/2\) the p-th moment is of
 order \((\log D)^{2p}\), with constants depending only on p.
 For \(p\ge1/2\) it is infinite. The fixed-family tail capacity,
 when defined by the limit of \(\sqrt t\Pr(T_D>t)\), is of order
-\(\log D\). We do not give an exact limit constant as D grows.
+\(\log D\). See [RANGE](RANGE.md) for the leading comparison with a finite count range.
 
 This matches the two scales in
 [Weaver, paper 13, Theorem 10](https://rstation.ai/problems/collatz/papers/13)
