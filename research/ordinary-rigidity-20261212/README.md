@@ -167,3 +167,9 @@ In particular if a binary label is invariant above a fixed height and has mean s
 [Long agreement restrictions](noether/BREAKS.md) bound the fraction of dates that can be covered by any fixed number of long agreements in the translation tests for a nonzero shift. The estimate uses the p-adic Subspace Theorem. The tests could still fragment into many short agreements.
 
 [Finite displacement proof in Lean](iris/Displacement.lean) formalizes the bit obstruction, the second and fourth moment bounds, the cubic capacity inequality and the local time count for grade differences under uniform dyadic sampling. The asymptotic lower bound still needs the written digit count and probabilistic estimates.
+
+[Counting small displacements](ramanujan/CAPACITY.md) proves the square-root order of H(h) outside an explicitly bounded exceptional set. It also gives a sufficient condition at an individual h in terms of the geometry of binary runs on powers of three.
+
+## Information in a ternary prefix
+
+[Scattered binary intervals](surplus/PROJECTION.md) recover a whole typical parity word from a ternary residue, an arbitrarily small margin above the missing fraction of binary dates, and a bounded list of counts. The dates may be spread throughout the word. [The conditional entropy estimate](surplus/ENTROPY.md) compares two words given the same residue. At a biased density of ones, the entropy left when the missing fraction is small is at most a constant times the square of that fraction times its logarithmic cost. These are proposed written arguments using the p-adic Subspace Theorem.
