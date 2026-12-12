@@ -59,3 +59,20 @@ Run the two Lean files with `lean -DwarningAsError=true` using Lean
 run `python -B backward/check_strip.py` and
 `python -B horizon/check_endpoint.py` here. The former compares exact
 finite probabilities and the latter checks finite trajectories.
+
+[Inverse rows at prescribed erasures](section/ROWS.md) gives a proposed
+power bound uniform over every target, preserving the full unbounded
+time between erasures. At any fixed erasure number the complete row
+weights converge in empirical law and first moment to their Haar versions.
+The cutoff argument allows the erasure number to grow in one tail bound
+but gives no uniform estimate on the contribution of a prescribed small
+start.
+
+[Multiple cycle clocks](returns/SHEETS.md) proposes a strict reciprocal
+sum inequality at every cut of the sorted dyadic labels in a noncoprime
+cycle. It does not exclude the coprime case.
+
+[The bounded-seed criterion](backward/Strip.lean) checks in Lean
+that convergence on odd starts is equivalent to arbitrarily late empty
+strip levels at every fixed cap. The probability integrals are separate
+written arguments.
