@@ -35,3 +35,9 @@ Thus every fixed such band sees the pair with positive lower frequency on an esc
 [Endpoint codes and path mass](jets/AMPLIFICATION.md) give a shorter final argument for the exponential range, including [a Mathlib proof of the finite combination](jets/Amplitude.lean). [Local laws](jets/LOCAL.md) apply the coefficient estimates to the rational periodic point itself. Congruences at every rotation through arbitrarily many prescribed orders can coexist with a nonintegral cycle.
 
 [Triangle packing](iris/TRIANGLES.md) proposes a bound of at least m^(log₂ 3)/16 on the total count of binary digit changes in the first m powers of three. The argument extends to arbitrary real starting mantissas and implies a superlinear total count of any fixed binary word in the leading digits of high odd trajectories. No claim about halving frequency follows from this alone.
+
+## Exact cancellation and observations inside a long trajectory
+
+[Counting divisibility by every divisor](jets/DIVISOR.md) proves a finite bound with the binary entropy of the row as exponent. [Lean](jets/Divisor.lean) verifies the cut and recovery argument. Repeated words attain the exponent up to polynomial factors. Combining this with the scalar estimate gives a proposed law for the exact gcd of the numerator and determinant, with a relative error for small gcd and control of fractional moments. Extending the uniform comparison beyond the entropy threshold on primitive words is open.
+
+[Sampling the parity path](ramanujan/WINDOW.md) gives a proposed joint approximation on any translated interval of length U. A positive fraction of actual bits, the odd counts at those dates, a final odd count and a delayed continuation can be retained in total variation. The comparison uses the linked progression law. Its scale is controlled by U, so it does not decide an individual initial condition.
