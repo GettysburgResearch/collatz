@@ -478,3 +478,10 @@ essential to the proof, in both factors of the scalar in (11).
 It gives no pointwise randomness assertion for a particular
 ordinary integer. The argument above also does not separate
 two nonlinear observations with proportional derivatives.
+
+[Curvature.lean](Curvature.lean) checks the finite entropy
+decrement from the coding bound, the tail descent from the
+stationary inequality, the leading-term transformation in (11),
+a Taylor identity in degree three and the determinant obstruction.
+It uses Lean 4.36.0 with Mathlib, warnings as errors. The entropy,
+stationarity and analytic assertions above are written proofs.
