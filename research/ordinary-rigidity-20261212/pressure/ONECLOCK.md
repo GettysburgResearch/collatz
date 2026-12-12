@@ -177,3 +177,9 @@ finite set of trajectories. For a tail tolerance \(\epsilon\)
 at cutoff X the cost is \(O_X(1)+4\epsilon n\). This uses the
 uniformity of Tail in the terminal set, once for even values
 and once for odd ones.
+
+[OneClock.lean](OneClock.lean) proves the scalar equivalence from the
+two explicit hypotheses Tail and DensityInput. Its proof only needs
+the uniform comparison with sums through a fixed finite cutoff, plus
+the fourth-power bound on an orbit avoiding 1. It does not rely on the
+moving-window theorem (1).
