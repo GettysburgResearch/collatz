@@ -33,6 +33,8 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 ## How often can a path avoiding 7 modulo 8 stay small?
 
+[Four bits of signed carry](pointwise/Pointwise63Carry.md) sharpens the power below to 53/200, or 0.265. In any interval of X integers a simple trajectory has at most \(C X^{0.265}+34\,077\,120\,000 J\) visits, where J counts all hits of 7 modulo 8 along the trajectory. [Lean checks the arithmetic and iteration](pointwise/Pointwise63Carry.lean) and [the C++17 certificate](pointwise/Pointwise63Carry.cpp) verifies 17,808 cells. Arithmetic separation and the asymptotic deductions remain written.
+
 [The occupation argument](arithmetic/SEVEN.md) proposes an upper bound of \(O(X^{3/10})\) on the number of distinct terms at most X in any simple positive trajectory avoiding 7 modulo 8. In particular, the largest term in n consecutive distinct steps of such a path must be at least a constant times \(n^{10/3}\). The proof uses arithmetic separation and four simultaneous parity words. [Lean checks the finite potential and numerical inequalities](arithmetic/Seven.lean). The bound allows rapid escape, and the constant is ineffective.
 
 [Translated intervals and rare visits](arithmetic/RARE.md) extend the proposed bound to any X consecutive integers, allowing an additional explicit linear cost in the number of hits of 7 modulo 8. [Lean checks the new four-word estimate](arithmetic/Rare.lean). In a family of cycles avoiding the class, using an external irrationality bound gives a limit inferior of at least 7/6 for the ratio of the logarithms of the maximum and minimum.
