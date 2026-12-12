@@ -31,3 +31,7 @@ Thus every fixed such band sees the pair with positive lower frequency on an esc
 [Lean checks the arithmetic](jets/FORMAL.md) of the compressed frequency code and the clock congruences at both ends of a cold run. A [written reconstruction](noether/EXPONENTIAL_REVIEW.md) checks the scalar argument at the specified file hash.
 
 [Simultaneous coefficients at exponential moduli](noether/JET_EXTENSION.md) extends the scalar estimate to each fixed order of the two-variable numerator using integer lattices for the two divisibility tests. It supersedes the smaller modulus range above for fixed order. The exponents of the modulus and the polynomial precision are not uniform in that order.
+
+[Endpoint codes and path mass](jets/AMPLIFICATION.md) give a shorter final argument for the exponential range, including [a Mathlib proof of the finite combination](jets/Amplitude.lean). [Local laws](jets/LOCAL.md) apply the coefficient estimates to the rational periodic point itself. Congruences at every rotation through arbitrarily many prescribed orders can coexist with a nonintegral cycle.
+
+[Triangle packing](iris/TRIANGLES.md) proposes a bound of at least m^(log₂ 3)/16 on the total count of binary digit changes in the first m powers of three. The argument extends to arbitrary real starting mantissas and implies a superlinear total count of any fixed binary word in the leading digits of high odd trajectories. No claim about halving frequency follows from this alone.
