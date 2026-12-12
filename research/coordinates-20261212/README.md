@@ -175,3 +175,9 @@ rational lattice. Its sign gives inward flux. On a simple ray the
 tail of the source equals the incoming weight plus all subsequent
 sibling weights. A uniform bound on the limiting potential along
 all large nonperiodic states is still missing.
+
+[A local integer recurrence](horizon/LOCAL.md) proposes a stronger
+obstruction for an exponentially growing odd path. If its corrected
+height is algebraic of degree $d$, the number of extra halvings
+through odd date $n$, divided by $n^{1/(d+2)}$, must tend to infinity.
+Algebraicity is an extra hypothesis.
