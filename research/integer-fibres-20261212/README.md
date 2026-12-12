@@ -437,3 +437,12 @@ lattice count controls the number of near ratios in the logarithmic
 grid. A cycle in the stated range would force one of two power
 excesses. [RankMask.lean](cycles/RankMask.lean) checks the numerical
 inputs with no axioms.
+
+[Short blocks](cycles/SHORT_BLOCKS.md) gives an exact comparison
+between short and complete frequency averages for products
+supported on a bounded number of intervals of total relative
+length below $\log_Q K$, away from a short terminal strip.
+The same proof bounds scattered agreements between two actual
+folded launches. [ShortBlocks.lean](cycles/ShortBlocks.lean)
+checks the rank inequality from the cut bounds and integrality
+of backward steps.
