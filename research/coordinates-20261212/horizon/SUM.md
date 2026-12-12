@@ -79,10 +79,14 @@ positions from one. In both cases the mean of
 \(\log M-\log Q\) is strictly positive by (1).
 Write \(\pi_c\) for the clock law. Call t=1 active and put
 \[
- f_t(x)=\begin{cases}\cos^2(\pi x),&t=1,\\
+ f_t(x)=\begin{cases}\cos^2(\pi \|x\|/M_t),&t=1,\\
                        1,&t\ne1.\end{cases}
 \]
-This is the squared modulus of the conditional digit transform.
+Here \(\|x\|\) denotes distance to the nearest integer. At
+a digit phase y use \(x=M_t y\bmod1\). Then \(f_t(x)\)
+majorizes the squared modulus of the digit transform,
+since \(\|y\|\ge\|x\|/M_t\) and the mixed pair gives
+\(\cos^2(\pi y)\). The rescaling is important when M varies.
 
 In the lift model of SPARSE §1, for fixed clocks of length n,
 define
@@ -302,14 +306,16 @@ projection modulo \(P_n=\prod_{i<n}Q_i\). For a frequency
                 \frac{j P_i}{P_n}R_{i+1}^{-1}\bmod1,
           \qquad R_{i+1}=\prod_{l\le i}M_l ,
 \]
-where the inverse is modular. Reading these phases from
-\(i=n-1\) down to 0 gives exactly the lifts of SPARSE with
-reversed clocks. They exhaust the lifts since the last phase
+where the inverse is modular. Multiply each phase by its own \(M_i\),
+so the rescaled phase is \(x_{n-i}=jP_i R_i^{-1}/P_n\bmod1\).
+Reading these rescaled phases from \(i=n-1\) down to 0
+gives exactly the lifts of SPARSE with reversed clocks, since
+\(Q_i x_{n-i}=M_i x_{n-i-1}\bmod1\) with \(x_0=0\). They exhaust the lifts since the last phase
 in this order distinguishes all j modulo \(P_n\). The
 primitive ones are the frequencies of order dividing \(P_n\)
 but not \(P_{n-1}\), since the first lifted phase vanishes
 exactly for \(Q_{n-1}\mid j\). Consequently \(Z_n(m)\) with
-reversed clocks is the sum of \(|\widehat\mu_\omega|^{2m}\)
+reversed clocks majorizes the sum of \(|\widehat\mu_\omega|^{2m}\)
 on that new band. Reversal preserves the product clock law.
 
 Take an even integer \(r\ge\max(2m,q)\). For any positive
@@ -326,6 +332,14 @@ On a single band the r-th power is bounded by the sum of the
 \(2m\)-th powers because coefficients have modulus at most
 one. Jensen and (4) give decay faster than every inverse
 power, proving (2) after summation over levels.
+
+[check_sum.py](check_sum.py) checks the two-phase normalization,
+the active mask bound, and the comparison of Fourier increments
+with direct additive collisions through four pairs. It also
+checks the two-path integer discrepancy in SPARSE §2 for all
+two-clock continuations at three prescribed starting phases.
+The trigonometric comparisons use floating point. These are
+finite checks of the setup.
 
 The method does not specify a usable numerical r. The
 single-arm ordinary Collatz question remains open. A positive

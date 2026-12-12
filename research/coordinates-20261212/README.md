@@ -146,3 +146,19 @@ uniform congruence estimates for sufficiently many independent
 samples. The summed Fourier tail at some finite even moment
 is proposed to beat every inverse power of trit or binary
 depth. The moment is not numerically specified.
+
+[Interruptions on each path](section/RUNS.md) and
+[signed sparse sums](section/SPANS.md) propose an effective
+$\gg\log N\log\log N$ lower bound on the number of odd
+departures with at least one extra halving. The same order
+applies to the number of pieces of a simple parity prefix when
+the pieces may have arbitrary periods up to $N^\theta$, for
+each fixed $\theta<1$. The input is the quantitative Subspace
+Theorem of Evertse and Ferretti. The result still permits zero
+limiting frequency of extra halvings.
+
+The summability calculation uses a clock-dependent phase
+normalization. Its original unscaled frequency identification
+was incorrect. The correction and finite lift test are in
+[SUM §6](horizon/SUM.md#6-removing-the-clock-conditioning)
+and [check_sum.py](horizon/check_sum.py).
