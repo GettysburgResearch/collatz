@@ -41,6 +41,13 @@ finding such a saving for this specific event.
   transfers this lower bound through local restrictions of
   subexponential density by an integer polynomial and random
   character tests.
+* [BLOCKS](BLOCKS.md) computes the sharp cost for arbitrarily
+  many consecutive registers whose lengths satisfy the scale
+  conditions there. The two halves have different encodings.
+  A nested sum of ternary groups records the prefix. A list of
+  preimage ranks records the tail. A fixed cost deficit also
+  forces exponentially small Frobenius cosine with the parity
+  tensor, including for phases depending on the final state.
 * [High-output coincidences](../grid/TENSOR_GRID.md) use a
   different array. Each register there gets a whole arbitrary
   affine history and the test compares answer labels.

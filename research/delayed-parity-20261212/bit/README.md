@@ -33,6 +33,11 @@ gives (1) for absence or existence of extra cycles.
 No input is classified by its eventual fate in any of the tests.
 Proving the required upper bound is open.
 
+**Smaller samples.** [NARROW](NARROW.md) extends the sufficient
+direction of the full test to log radii growing arbitrarily
+slowly. The proof uses a positive sum over [strict cells](CELLS.md)
+with a bounded error at the scale of one octave.
+
 ## 1. Size of the bias
 
 Let $S_n$ be the signed reciprocal sum in the full test, with

@@ -21,6 +21,10 @@ would suffice to prove that the conditional probability of an
 odd input at step $n+1$ has lower limit at most $1/2$. Even
 one counterexample would force a strict bias. The proof uses a
 pairing of crossings and [a law for sharp cutoffs](bit/SHARP.md).
+[The narrow test](bit/NARROW.md) lets us replace the log radius
+$\sqrt n\log 2$ in the sufficient direction by **any** diverging
+$B\le\sqrt n$, for example $\log\log n$. A positive bias only
+at these smaller widths could also come from long finite delays.
 
 **Two counts, with a short second block.** See
 [the probability test (2)](harmonic/SHORT_SUFFIX.md).
@@ -133,6 +137,10 @@ For a primitive cycle write s for the minimum, p for the odd
 period, $H=\log_2 s$, and M for the number of odd states at or
 above $4s$. The following results have different scopes.
 
+* [Two Fourier windows](period/README.md) give a specific
+  decorrelation target for excluding long paths with few
+  high visits. It would be enough to save on a single
+  near-return lag in the range there.
 * [Nonlinear equations](grid/SHORT_PERIODS.md) apply on **every**
   primitive cycle at every shift h. Fix $0<\tau<1$ and test dates
   with $x_ix_{i+h}\le s^{3-\tau}$. Any given nonzero polynomial in

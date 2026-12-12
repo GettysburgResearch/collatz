@@ -1,0 +1,22 @@
+# The remaining period range
+
+**PROPOSED, 12–13 December 2026.** We use positive odd paths
+$2^{a_i}x_{i+1}=3x_i+1$, $a_i\ge1$. A primitive odd cycle of
+minimum s and period p has $0<p^{-1}\sum_i a_i-\log_2 3\ll1/s$.
+The bound $p\ge s^{1/3-o(1)}$ would follow from the separate,
+unverified exponent-three result in [Chudnovsky, Theorem 11.1](https://arxiv.org/html/2610.28079v1#S11).
+Our starting point is [the cycle program](../cycles/README.md).
+Neither a period lower bound strong enough for its present
+upper estimates nor a general exclusion has been established here.
+
+* [TWO_WINDOWS](TWO_WINDOWS.md) takes two disjoint windows on
+  a path with $M\ge s^{1/3-o(1)}$ distinct states and $o(M)$ at or
+  above $4s$. In any specified mechanical calendar, two copies of
+  the same Fourier mask have a large correlation at **each**
+  near-return lag of order $\log s$ in the indicated range.
+  The lower mean exceeds the independent average by a factor
+  $s^{0.0379-o(1)}$ at one choice of lengths. A single sharp
+  upper bound at one such lag would exclude these paths. The
+  unweighted count uses the classical Subspace Theorem. For
+  the inherited complete mean certificate see
+  [RECIPROCITY](../cycles/RECIPROCITY.md) and its integer tests.
