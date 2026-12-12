@@ -8,7 +8,7 @@ Then, with \(g(r)=r\sqrt{\log(1/r)}\) at small distances,
 \[
                         \boxed{\quad\mathcal H^g(K(S))=0 .\quad}     \tag{1}
 \]
-In fact this holds simultaneously for the union of these closed sets, without taking a further closure of the union. This includes all infinite corrections on escaping paths. It does not imply that such paths do not exist.
+In fact (1) holds for the **closure of the union** over all S, equivalently for the closure of corrections on all finite simple shortcut segments. This includes all infinite corrections on escaping paths. It does not imply that such paths do not exist.
 
 This addresses the **endpoint gauge** left open in [PR222, ordinary real fibre](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/ORDINARY_REAL_FIBRE_DIMENSION.md). [PR229, sharp neighborhoods](https://github.com/GettysburgResearch/collatz/blob/46657d97a124a06125db19a9890f46edc367a3a3/research/pursuit-20261211/arithmetic/SHARP.md) gives an upper bound of order \(1/\sqrt{\log(1/r)}\) for the length of the r-neighborhood of each set, and a matching lower order for any fixed singleton target prime to three. Together these statements would give a strict difference at the endpoint between covers at one uniform scale and unrestricted fine covers.
 
@@ -45,7 +45,7 @@ Write \(J=\log_2(1/r)\) and take \(Q=\lceil r^{-1/\sigma}\rceil\) with \(\sigma>
                                    {\rm at\ odd\ count}\ n}}
                  [R_x-u b_x,R_x+u b_x],\qquad u\ge1.
 \]
-At each covered point and n choose a representative x of least first-hit time h. Analyze these representatives on octaves \([X,2X)\), \(X=2^j\), \(0\le j\ll J\). For large j set \(m=\lfloor\lambda j\rfloor\) with the small fixed \(\lambda\) from [DENSITY (5)](DENSITY.md), and
+At each covered point and n choose a representative x of least first-hit time h, taking the least x in a tie. Analyze these representatives on octaves \([X,2X)\), \(X=2^j\), \(0\le j\ll J\). For large j set \(m=\lfloor\lambda j\rfloor\) with the small fixed \(\lambda\) from [DENSITY (5)](DENSITY.md), and
 \[
          L=\min(\lfloor u\rfloor,\lfloor 2^{\sqrt j}\rfloor).
 \]
@@ -88,7 +88,7 @@ We give the details adapting [PR229, SHARP §§1 and 4](https://github.com/Getty
 \]
 All denominators \(y-R_v\) exceed r, so the terms for \(v>Q\) cost \(O(1)\) by (2) of DENSITY. The remaining odd departures have distinct positive remaining odd counts to a.
 
-For clarity, take \(\alpha=10^{-4}\), \(m_0=\lfloor J/8\rfloor\). Discard any y with \(p_v(y)>\alpha J\) for some \(H<v\le Q\), at cost \(O(J2^{-\alpha J})\) since \(b_v\le 1/v\). Also discard y with \(p_v(y)\ge M\) there for a v whose first \(m_0\) bits have more than \(0.55m_0\) ones, lack a one at offsets at least \(0.99m_0\), or have total internal gaps of size at least M exceeding \(\alpha J\). Here gaps are the distances between consecutive ones, and the sum is over gaps of length at least M. For sufficiently large fixed M these exceptions cost \(O(J e^{-cJ})\). In full binary octaves meeting the indicated range the bits are fair, the first two tests have exponential tails and the third follows by Chernoff on \(m_0\) independent positive geometric gaps truncated to zero below M. Their truncated mean tends to zero. Multiply the exceptional counts by the interval length \(O(1/v)\) at the octave scale.
+For clarity, take \(\alpha=10^{-4}\), \(m_0=\lfloor J/8\rfloor\). Discard any y with \(p_v(y)>\alpha J\) for some \(H<v\le Q\), at cost \(O(J2^{-\alpha J})\) since \(b_v\le 1/v\). Also discard y with \(p_v(y)\ge M\) there for a v whose first \(m_0\) shortcut parity bits have more than \(0.55m_0\) ones, lack a one at offsets at least \(0.99m_0\), or have total internal gaps of size at least M exceeding \(\alpha J\). Here gaps are the distances between consecutive ones, and the sum is over gaps of length at least M. For sufficiently large fixed M these exceptions cost \(O(J e^{-cJ})\). In full binary octaves meeting the indicated range the bits are fair, the first two tests have exponential tails and the third follows by Chernoff on \(m_0\) independent positive geometric gaps truncated to zero below M. Their truncated mean tends to zero. Multiply the exceptional counts by the interval length \(O(1/v)\) at the octave scale.
 
 Group the sites with \(H<v\le Q,\ p_v(y)\ge M\) on this path. Begin at the first such site and include all of them in the following \(m_0\) dates counting that start. Repeat at the first uncovered site. Each group costs at most \(2\alpha J\). The first term costs at most \(\alpha J\). For each later term at w with preceding odd departure v at distance e in this block we have \(y-R_w\ge b_v/3\) and \(b_w=2^e b_v/3\), so \(p_w(y)\le\log_2(1+2^e/3)\le e\). These gaps are covered by the third test. A subsequent group requires a complete preceding block. At the last odd departure v in that block the slope \(b_v\) has increased by a factor at least \(2^{0.1m_0}\) from the block start, using the first two tests and \(0.99-0.55\log_2 3>0.1\). Any next group start u satisfies \(b_u\ge b_v\) because \(y-R_u\ge b_v/3\) and \(p_u(y)\ge1\). All group starts have \(r<b_u\le1\). Hence at most 100 groups are possible for large J. Their total cost is at most \(J/50\).
 
@@ -96,10 +96,19 @@ Equation (6) now forces \(P_M(y)\ge J/5\) outside the discarded sets for large J
 
 ## 5. All stopping sets
 
-First consider a limit of stopped corrections for a fixed S. All these stopped paths are simple, including their final state when present. Pass to a subsequence on which either a fixed nonperiodic odd departure v occurs on every path or the minimum of the nonperiodic odd departures tends to infinity, with empty minimum allowed.
+Consider a convergent sequence of stopped corrections, allowing S to vary at every term. This covers the closure of the union by approximating each term of a sequence in that union within a vanishing error. Every finite simple segment is attained by taking S to be its singleton endpoint. Infinite simple paths are limits of finite prefixes. All these stopped paths are simple, including their final state when present. Pass to a subsequence on which either a fixed nonperiodic odd departure v occurs on every path or the minimum of the nonperiodic odd departures tends to infinity, with empty minimum allowed.
 
-In the first case the tail from v is fixed by S and the deterministic map. The part before v is a finite first visit to v. For \(3\nmid v\) the closure of such prefix corrections is \(K_v\), and for \(3\mid v\) all arriving starts are dyadic multiples, giving correction zero. Appending the fixed tail sends a prefix correction R to \(1-(1-R)(1-R_{\rm tail})\), an affine map.
+In the first case take a subsequence with a fixed tail from v or one with tail lengths tending to infinity. In the latter case the forward trajectory of v is simple at every finite time, hence its entire product gives the limiting tail. The part before v is a finite first visit to v. For \(3\nmid v\) the closure of such prefix corrections is \(K_v\), and for \(3\mid v\) all arriving starts are dyadic multiples, giving correction zero. Appending the limiting tail sends a prefix correction R to \(1-(1-R)(1-R_{\rm tail})\), an affine map.
 
 In the second case the nonperiodic departures have negligible correction by the uniform reciprocal tail. If the minimum of the periodic odd departures also tends to infinity the whole correction tends to zero. Otherwise pass to a fixed periodic odd departure on a further subsequence. There are only finitely many possible periodic suffixes on its cycle, by simplicity. The limit must be the correction of one such suffix.
 
 Thus the limits belong to a countable collection of singletons and affine images of \(K_v\) at nonperiodic odd units. The collection can be taken countable even over S because the possible tails at any one state are merely its finite prefixes or its whole simple infinite trajectory. Lipschitz images preserve zero Hausdorff g-measure. This proves (1).
+
+## 6. What changes if repetitions are allowed?
+
+Let \(K^*\) be the closure of corrections over **all finite** positive shortcut segments, including repetitions. There is a dichotomy.
+
+* If there are finitely many positive cycles then \(\mathcal H^g(K^*)=0\).
+* If there are infinitely many positive cycles then \(K^*=[0,1]\).
+
+Indeed a repeated vertex puts the remainder on its cycle. For finitely many cycles pass to one with fixed entrance vertex, and count full laps after entrance. If the number stays bounded, pass to a fixed suffix and use the affine image of the simple-segment result. Otherwise the limiting correction is one, since a complete cycle has an odd departure and its product is strictly below one. These possibilities give countably many images and one additional point. Conversely, distinct cycles have minima tending to infinity. Over one lap the product tends to one by (2) of DENSITY, using the distinct departures of that lap. If these products are \(p_j<1\) with \(p_j\to1\), then \(1-p_j^{k_j}\) approximates any prescribed point of \([0,1]\) by appropriate nonnegative integer choices of \(k_j\). This implication uses only the elementary reciprocal tail. The dichotomy does not establish which alternative holds.

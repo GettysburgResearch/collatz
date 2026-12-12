@@ -96,3 +96,7 @@ The constant here is independent of A. By (3), \(g(2b_x)\asymp\sqrt j/x\). Inter
 Finally the **set of infinite upper g-density** of a finite Borel measure has zero Hausdorff g-measure, even when its probability is one. Indeed, at every fine scale select disjoint balls of ratio above M whose fivefold dilates cover that set. By doubling of g, their total dilated cost is \(O(1/M)\). Let the mesh tend to zero and then \(M\to\infty\). This proves the null-carrier assertion. By equivalence of the inverse laws cited in Section 1 the same carrier works for the canonical law, with the usual countable mixture after exiting a cycle at a periodic unit.
 
 The proof uses genuine precursor frequencies and limiting measures, without asserting that the forward trajectory of any given positive source visits a specified small target.
+
+## Formal checks for the synchronized family
+
+[Rectangle.lean](Rectangle.lean) imports the ordinary shortcut functions used in the first-arrival proof. For natural-number inputs Lean checks preservation of the first-hit time under the stated agreement and scale conditions, and incomparability at equal first-hit time for a nonperiodic target. It verifies a distinct subfamily of odd units \(3^{i+2}x+6j+2\) for odd x and \(0\le j<3^i\), the bound on the shift of the centers, and total reciprocal weight at least \(D/(9(x+1))\) on the first D such levels. The estimates on the inverse law, recurrence of the family and the Hausdorff argument are written.
