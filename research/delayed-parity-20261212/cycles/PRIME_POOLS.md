@@ -111,3 +111,15 @@ hits by LINES, proving (1) with $\xi=\xi_0/2$.
   one point. The [synchronized estimate](INTERSECTIONS.md) treats
   a different question, with only one partner prescribed for
   each successive point and a possibly exceptional shift.
+
+## 4. Larger test range
+
+Take $\kappa=\min(1/2,\delta/(2d))$. In (1) we may test
+$x_i\le s^{1+\kappa/2}$, possibly reducing $\eta,\xi$.
+Use the enlarged range of [LINES §5](LINES.md) for the
+progressions in §2, since each has $B\ge s^{\delta/d}\ge
+s^\kappa$. Choose $\xi_0$ from that estimate before choosing
+$\tau,\eta$ in §2. The counting argument is unchanged.
+For §3 one can use a common smaller range and exponents for
+the finitely many thresholds involved. Each selected state
+still has $O(H)$ prime factors.

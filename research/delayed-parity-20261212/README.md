@@ -68,7 +68,7 @@ the obstacle is a large entry whose address moves with the date.
   This power saving allows a fixed exceptional minimum.
 * [FULL_DIGITS](grid/FULL_DIGITS.md) applies to **any fixed
   nonrepeating positive odd orbit**, with no growth hypothesis.
-  For each fixed $\delta>0$, the upper density of dates with
+  For each fixed $0<\delta<1$, the upper density of dates with
   any run of at least $\delta\log_2 x_i$ identical bits is at
   most $(1-\delta)(1-1/\gamma)$. The proof covers the full
   expansion, including both ends. [RATIONAL_BLOCKS](grid/RATIONAL_BLOCKS.md)
@@ -92,20 +92,21 @@ period, $H=\log_2 s$, and M for the number of odd states at or
 above $4s$. The following results have different scopes.
 
 * [Nonlinear equations](grid/SHORT_PERIODS.md) apply on **every**
-  primitive cycle at every shift h. Among dates with both states
-  in $[s,4s)$, any given nonzero polynomial equation in
+  primitive cycle at every shift h. Fix $0<\tau<1$ and test dates
+  with $x_ix_{i+h}\le s^{3-\tau}$. Any given nonzero polynomial in
   $x_i,x_{i+h}$ of bounded degree without a complex linear factor
-  holds at most $O(p s^{-\xi})$ times for some $\xi>0$. The
+  vanishes at most $O(p s^{-\xi})$ times for some $\xi>0$. The
   coefficients are unrestricted. The proof uses integer
   determinants along progressions on which the logarithms
   rotate slowly. It also applies to two paths staying above s
   for at least $s^\epsilon$ consecutive dates.
-* [LINES](cycles/LINES.md) treats the exceptions and shows that
-  a frequently hit line needs small rational slope and intercept.
-  Its progression estimate also bounds the fraction of states
-  in this range with a large part supported on **any one**
-  [chosen set of primes](cycles/PRIME_POOLS.md), even a set
-  chosen after seeing the path.
+* [LINES](cycles/LINES.md) treats linear factors when both states
+  lie in $[s,Cs]$ for fixed C. A frequently hit line needs small
+  rational slope and intercept. Its progression estimate also
+  bounds the fraction of states up to $s^{1+c}$ with a large part
+  supported on **any one** [chosen set of primes](cycles/PRIME_POOLS.md),
+  even a set chosen after seeing the path. Here $c>0$ depends
+  on the threshold for the size of the part.
 * [WEDGE](cycles/WEDGE.md) counts ordinary odd starts in $[s,4s)$
   having **any** partner y with $|y-qx|\le s^\kappa$ for a
   positive rational q of height at most $s^\kappa$ outside

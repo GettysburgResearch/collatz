@@ -85,6 +85,8 @@ the union of the nonlinear irreducible integer equations with
 coefficients at most \(s^\kappa\) for sufficiently small
 \(\kappa>0\). On a primitive cycle with minimum s this holds
 for every shift with no restriction on period or spread.
+Section 5 widens the range in both estimates to
+\(X_iY_i\le s^{3-\tau}\) for any fixed \(0<\tau<1\).
 The proof uses finite Diophantine type of \(\log_2 3\),
 Hermite interpolation and integer determinants. Its large-gcd
 corollary retains the additional inputs of

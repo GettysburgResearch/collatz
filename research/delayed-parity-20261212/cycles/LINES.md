@@ -246,3 +246,41 @@ the orientation, with slope \(1/q\) and intercept \(-u/q\)
 of size \(O(s^\kappa)\) since \(q\gg1\) at a hit. This
 exception is necessary since
 the graph of a single short branch can carry many hits.
+
+## 5. Larger states and leading digits
+
+The progression bound (1) is uniform in the location of the
+test interval. Keep s as the lower bound for the **whole path**.
+For every $U\ge s$ and $B\ge U s^{-1+\kappa}$,
+$$
+ \#\{i:U\le X_i\le CU,
+            \operatorname{dist}(X_i,u+B\mathbb Z)
+                         \le\min(B,U)s^{-\kappa}\}
+                         \ll N s^{-\xi}.                           \tag{7}
+$$
+Indeed use $t_i=\log_2(X_i/U)$ and $W=U/B$ in §1.
+Formula (2) has the identical error, controlled by the floor s.
+We still have $w=\max(0,\log_s W)\le 1-\kappa$. After dividing
+the radius by B we get $W s^{-w-\kappa}$, as before. These
+are the only size estimates used in (3) and the determinant
+argument. The implied constant and exponent are independent of U.
+
+In particular (1) holds with the test $X_i\le s^{1+\kappa/2}$
+and a possibly smaller exponent. Partition into octaves starting
+at s. Each lower endpoint U has $U s^{-1+\kappa/2}\le s^\kappa$.
+Use (7) with parameter $\kappa/2$ and absorb $O(\log s)$ octaves.
+
+There is also a digit consequence for all $X_i\le s^K$ for any
+fixed $K\ge1$. Test blocks of length $l\ge\delta\log_b s$ within
+the **leading** $\lfloor\log_b s\rfloor$ digits. For some
+$\eta,\xi>0$ only $O(Ns^{-\xi})$ dates have any such block
+satisfying (4). Indeed on an octave $[U,2U)$ the full length
+$L=\lfloor\log_b X_i\rfloor+1$ gives
+$$
+       b^{F-l}\ge b^{L-\lfloor\log_b s\rfloor}\ge U/s,\qquad
+                   U s^{-1+\delta}\le B=b^F\le 2bU.
+$$
+Thus $2B b^{-l}\le\min(B,U)s^{-\delta/2}$ for large s.
+Use (7) at $\kappa=\delta/2$ and sum over the octaves, F and
+$O(s^{2K\eta})$ candidate rationals as in §2. This proof leaves
+uncontrolled the low digits far below the leading window.

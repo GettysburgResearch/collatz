@@ -20,7 +20,8 @@ exponent, holds for the **union** over all irreducible over
 \(\mathbb Q\) integral equations of degrees \(2,\ldots,D\)
 and absolute coefficients at most \(s^\kappa\), for some
 \(\kappa>0\). Linear factors really need an exception, for
-example when the paths coincide.
+example when the paths coincide. Section 5 extends both estimates
+to \(X_iY_i\le s^{3-\tau}\) for each fixed \(0<\tau<1\).
 
 In particular on any primitive positive odd cycle of minimum s
 and least odd period p, for **every** shift h take
@@ -270,3 +271,57 @@ times the absolute Vandermonde product, is at most
 There are \(O(q+T s^{-\eta})\) pieces, each costing only
 boundedly many hits. This contradicts \(T s^{-o(1)}\),
 completing G26.
+
+## 5. A larger range for the product of the two states
+
+The same power saving is available much farther above the
+common floor. In the two conclusions of G26, fix $0<\tau<1$.
+Replace the restriction $X_i,Y_i\le Cs$ by
+$$
+                       \boxed{X_iY_i\le s^{3-\tau}.}               \tag{6}
+$$
+The constants and exponents can now depend on $\tau$ in place
+of C. All the hypotheses on the paths and the equations are
+unchanged. This includes every primitive cycle and every shift
+when testing the indicated pairs. For instance, even if both
+coordinates are as large as $s^{1.49}$ one can use $\tau=0.02$.
+
+Here are the changes to the proof, with s always the **original
+lower bound**. Subdivide each axis into octaves with lower
+endpoints $s2^j$, $j\ge0$. There are $O((\log s)^2)$ pairs
+of octaves meeting (6), so it suffices to prove a uniform power
+saving in one. Interchange coordinates if necessary and write
+$$
+          U\le X_i<2U,\quad V\le Y_i<2V,\quad
+                    s\le V\le U,\quad UV\le s^{3-\tau}.
+$$
+Reduce the choice of a in §1 so $a<\tau/8$ as well.
+Use $t_i=\log_2(X_i/U)$. The rotation formula (1) and its
+interval bound hold without change because the increments
+of the log correction are still $O(1/s)$ everywhere on the
+paths. At the selected hits, $\log_2(Y_i/X_i)$ varies over
+an interval of length only two. Restricting to one of boundedly
+many integer lifts therefore gives a single
+$\theta\asymp V/U$ with
+$$
+                      |Y_i-\theta X_i|\ll V T/s .
+$$
+The crucial choice is the denominator bound
+$Q=(Us/(VT))^{1/2}$, which tends to infinity since $U\ge V$.
+Choose $1\le B\le Q$ and A with $|B\theta-A|\ll 1/Q$
+by Dirichlet approximation. The integer in (2) now satisfies
+$$
+    |Z|=|BY_i-AX_i|\ll U/Q+QVT/s
+            \ll\sqrt{UVT/s}\ll s^{1-\tau/2+a/2}.
+$$
+Thus take $w=1-\tau/2+a/2$. The transformed equation still has
+bounded degree and each Z still occurs at most d times.
+Section 2 is uniform in **all** real coefficients. In §3 use
+the branches of $G(U2^t,Z)=0$ on $[0,1]$. They have exactly
+the same derivative comparison, since rescaling the argument
+in the polynomial merely changes its coefficients.
+The only new margin required in (4) is $1-a-w>\ell$.
+Here $\ell\le a/8$ and $1-a-w=\tau/2-3a/2>a/8$.
+Consequently §4 gives the same contradiction. The union over
+small integral equations and the specialization to cycles follow
+as in §1. This proof has no margin at the endpoint $\tau=0$.
