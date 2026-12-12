@@ -129,3 +129,5 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## Assigning the cost of repeated blocks
 
 [Ordered comparisons](sums/COPY_ROUTES.md) describe which occurrences of a repeated parity word can account for the observed agreements. The proposed forward and reverse bounds require independence over the specified field of relative clocks. [CopyRoutes.lean](sums/CopyRoutes.lean) checks the ordering and distinctness implications for minors.
+
+[The two-sided comparison](capacity/CARRIES.md) proposes a deterministic formula up to constant factors for **each** displacement h. Use the dates where rounding the sequence $h(3/4)^i$ to the nearest integer fails to respect multiplication by $3/4$. The answer is a finite optimization with a kernel depending on time separation and a local width. [CarryCut.lean](capacity/CarryCut.lean) checks the divisibility across a gap and the smaller integer difference used at equal counts. The lower bound extends PR 230 using the analytic inputs stated in the note. The upper bound controls the total cost throughout each gap. The sharp uniform lower order remains open.
