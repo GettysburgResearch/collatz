@@ -19,6 +19,12 @@ It proves a uniform bound for omitting runs of long total duration.
 [A second clock](ladder/WINDOW.md) lowers the exponent required for both
 tests using a proposed p-adic projection estimate from PRs 230–231.
 
+[Mixtures](independent/MIXTURES.md) claims a strictly smaller exponent
+than \(0.96735219\ldots\) for translated intervals of survivors at
+odd fraction \(3/5\), using [real sumsets](independent/SUMSETS.md)
+to exclude equality at the [two extremal biases](independent/CONTACTS.md).
+This improvement depends on PR 231 and is nonquantitative.
+
 [The exact radii](ladder/PRESSURE.md) gives a formula for the growth
 of word operators and computes the rate 243/256 per completed drop,
 using the stationary trit theorem of PR 231. [The leading
@@ -52,16 +58,42 @@ excess cost d, independent of how late they first meet. It uses
 [a changing clock](ladder/MOVING_PRESSURE.md) using the entropy theorem
 of PR 231. A separate elementary argument gives exponent 0.97.
 
+[Rival intervals](coordinates/RIVAL_WINDOWS.md) counts same-grade
+competitors by the real correction to their limiting height on a
+hypothetical escape. [Full windows](coordinates/FULL_WINDOWS.md) and
+[Lean](coordinates/FullWindows.lean) relate saturation of the
+smaller windows to the occurrence of exponentially fast states.
+
 ## Constraints on a counterexample
+
+* [Simultaneous positions](excursions/DIFFERENCES.md) gives a proposed
+  difference-set result for N distinct states of polynomial height.
+  At height at most \(N^{20}\), any given binary word appears in
+  a positive fraction of odd states within fixed width of **one**
+  of \(q,2q,\ldots,6q\), for each sufficiently small logarithmic
+  shift q. [Lean](excursions/Disjoint.lean) checks the packing step.
+  A miss at one growing sublogarithmic shift would require
+  [recurrent large falls](excursions/DRAWDOWN.md) starting in long
+  even stretches. [Reflection](excursions/Reflection.lean) checks
+  the finite optimization behind the cost.
+* [Fourier cancellation](tensor/ENDPOINT.md) treats every growing
+  distance from the units in a **normalized** prefix, subject to
+  a harmonic-mean hypothesis and a polynomial lower bound on sample
+  length. [Lean](tensor/Riesz.lean) verifies a finite part.
+  This uses the proposed quantitative estimate in PR 234.
 
 * [Geometric recovery](rectangles/RECOVERY.md) recovers starts from one
   rectangle of observations on distinct segments of comparable height.
   [Lean](rectangles/Geometric.lean) checks the decoding inequality.
   [Three-bit bands](rectangles/BANDS.md) extends the entropy method to
   normalized leading prefixes with no upper height bound.
+  [Individual components](rectangles/COMPONENTS.md) obtains a
+  small-entropy tail for the limiting field of observations.
 * [Excess trit precision](independent/OVERHANG.md) controls the cost of
   inspecting extra trits of a random inverse address, averaged over
   targets and allowing schedules of heterogeneous blocks.
+  [Higher moments](independent/BOOST.md) extends this to all fixed
+  finite orders under a stronger one-block hypothesis.
 * [Local digit tests](excursions/LOCAL.md) bounds the fraction of dates
   near a lower barrier from which any prescribed band sees too few hits
   of a fixed binary word in the next logarithmically many steps. The band
