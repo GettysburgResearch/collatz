@@ -44,6 +44,17 @@ coverage using only the first \(\lceil\sqrt{k}\rceil\) true states.
 An argument that treats the state at the crossing as an arbitrary
 integer in the same range loses essential information.
 
+## Why a positive solution of the operator equation is insufficient
+
+The [weighted operator argument](grid/TILT.md) proposes a sharp
+threshold. For example, at exponent 3/2 there is a strictly positive
+density fixed by the adjoint action in every strong \(L^p\) below
+4 simultaneously. At 4 only the zero density is fixed. Purely
+atomic fixed measures also exist through almost every 3-adic point.
+The ordinary problem requires positive odd **integer** support,
+which the construction does not give. Section 6 explains exactly
+where this requirement enters.
+
 ## Results with a finite check
 
 * [Products](products/PRODUCTS.md) gives an explicit lower bound

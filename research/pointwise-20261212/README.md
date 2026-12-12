@@ -217,3 +217,11 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## Reachability at every scale and over a window
 
 [Density on an escape](grid/DYADIC_DENSITY.md) gives a proposed lower bound $N_k(a) / 2^k \gg_\epsilon k^{-1/4-\epsilon}$ at every sufficiently large k, and at least $K^{-\epsilon}$ up to a constant somewhere in every late $[K/2,K]$, for each positive $\epsilon$. Here $N_k$ counts reachable values in $[1,4)$ of exact denominator $2^k$ using unrestricted branches. The bounded-orbit order is $k^{-1/2}$. The proof combines [a pair of count bridges](grid/SILENT_INTERVALS.md), [conditional tests on intervals](grid/HORIZONTAL_TESTS.md) and the side budget above. [DyadicSweep.lean](grid/DyadicSweep.lean) checks finite comparisons in the induction, the record count and a scalar drift inequality. The global estimates rely on written stochastic and arithmetic arguments. A universal upper bound strong enough to exclude an escape remains open.
+
+## How regular can a positive fixed density be?
+
+[The sharp strong threshold](grid/TILT.md) constructs a positive fixed density of the ternary operator with inverse weights $(3/2^g)^s$, for every $1<s<2$. It belongs to all $L^p$ below $2/(2-s)$ simultaneously, and the proposed proof excludes every nonzero fixed function at the endpoint. Averaging over complete inverse trees also produces purely atomic fixed measures through almost every ternary starting point. The unresolved restriction is concentration on positive odd integers. [Tilt.lean](grid/Tilt.lean) checks the finite power, overlap and averaging inequalities used in the construction.
+
+## Entropy of the strict real marks at every ternary unit
+
+[Strict fibre entropy](grid/STRICT_ENTROPY.md) proposes a uniform estimate for the real marks of legal words with positive score at every nonempty prefix. The length of the neighborhood of radius $2^{-J}$ is of order $J^{-1/2}$. For every fixed finite Rényi order the entropy on that mesh is $J-\tfrac12\log_2 J+O(1)$ bits. [StrictEntropy.lean](grid/StrictEntropy.lean) checks finite selection and shortening estimates.
