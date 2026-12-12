@@ -27,10 +27,29 @@ operators with uphill moves. After normalization by 3/2, their
 limiting trit rows charge negative integers only. On the positive
 side the fixed-point question is at the smaller normalized value 2/3.
 
+[Moving targets](ladder/TAILS.md) gives one count over all possible
+arrival dates for any target sequence. The [Lean proof](ladder/Tails.lean)
+covers this count. The written part gives a spectral distinction between
+cycles and escape via the limiting correlations.
+
 [The uphill search](coordinates/GROWTH.md) proves the exact connection
 to a first 00 or 010 in the parity tape. The finite search through
-67 bits of u puts the first such word at date at most 153 for every
-positive input below 2 to the power 69.
+80 bits of u puts the first such word at date at most 178 for every
+positive input below 2 to the power 82. One input attains 177.
+
+## Same odd time, different binary costs
+
+[Inverse minimum](coordinates/INVERSE_MINIMUM.md) proves in Lean that
+an uphill path has the unique smallest start and cost among all paths
+to its endpoint at equal odd depth. A suffix bound allows a larger
+family. A checked example breaks both conclusions on relaxing 7 to 7.001.
+
+[All first meetings](ladder/COMPETITORS.md) gives a proposed sharp
+uniform exponent \(0.86013445\ldots\) for the number of rivals at
+excess cost d, independent of how late they first meet. It uses
+[a bounded cut](ladder/MeetingCut.lean) verified in Lean and
+[a changing clock](ladder/MOVING_PRESSURE.md) using the entropy theorem
+of PR 231. A separate elementary argument gives exponent 0.97.
 
 ## Constraints on a counterexample
 
@@ -44,7 +63,10 @@ positive input below 2 to the power 69.
   inequality. In particular the lower frequency of odd states containing
   111 among their six low bits is at least \(33/512\) on an escape.
 * [Integer projections](tensor/PROJECTIONS.md) compares additive energies
-  and entropies of full blocks at a common calendar.
+  and entropies of full blocks at a common calendar. [Boundary
+  laws](tensor/BOUNDARY.md) treats recovery of a fractional part under
+  nonuniform limiting laws. [Clustering](tensor/CLUSTERS.md) shows how a
+  large Fourier coefficient would constrain sums at several real scales.
 * [Balanced inverse paths](independent/CATALAN.md),
   [first passage](independent/FIRST_PASSAGE.md) and
   [negative levels](independent/LEVELS.md) study uniform counts at a fixed
@@ -52,6 +74,9 @@ positive input below 2 to the power 69.
   component. The forward positive levels pose a separate problem.
   [Weak descents](independent/WEAK_DESCENT.md) treats the other factor
   in the ballot decomposition and gives an endpoint-uniform mixing law.
+  [Positive imbalance](independent/PERSISTENCE.md) counts ordinary
+  starts with more odd than even departures at every positive time.
+  This includes many points reaching 1.
 
 ## How to check
 
