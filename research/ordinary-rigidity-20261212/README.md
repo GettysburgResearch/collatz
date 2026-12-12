@@ -111,3 +111,7 @@ On every Borel subset of K this measure is comparable to the limiting frequency 
 [An elementary alternative](iris/STRICT_TRIANGLES.md) gives a strict gain past log₂ 3 by excluding two configurations of adjacent runs at comparable scales. [Lean](iris/ContactGap.lean) checks the resulting pair of integer congruences.
 
 [Effective version](iris/EFFECTIVE.md) uses an explicit bound on the number of exceptional subspaces. A fixed relation can affect only a bounded number of dyadic scales, and a new square can be selected across these scales. This gives an effective bound of m² exp(−C log m / log log log m) for sufficiently large m. The constants from this proof are very large. [Section.lean](altitude/Section.lean) checks the vertical gaps, the lengths of ordered sections and the 100-bin induction used in the qualitative proof.
+
+## Ternary offsets
+
+[Fourier powers on the ternary group](jets/TERNARY.md) gives the counterpart to the dyadic result for the Syracuse offset of geometric gaps at any fixed interior bias. The estimate retains the exact gap total. The code now ends at a random unbounded date. As with the dyadic theorem, continuous density is asserted only after a sufficient number of independent sums.

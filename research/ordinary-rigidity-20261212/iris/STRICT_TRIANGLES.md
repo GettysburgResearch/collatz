@@ -9,7 +9,7 @@ In particular (1) applies to \(X=1\). The proof is elementary. All constants in 
 
 The argument extends the [basic packing proof](TRIANGLES.md) motivated by [Jessica Liu, aiXiv 2612.03224](https://aixiv.online/pdf/2612.03224). The critical exponent in the basic proof is \(\gamma\). We show that near equality at all scales would force a particular arrangement of large triangles. In binary digits this arrangement means that two large adjacent runs disappear together and a third large run covers their interface. Eliminating the common center produces an approximation between a multiple of \(3^q\) and one of \(2^k\). We exclude two such approximations at comparable scales by an elementary congruence.
 
-The [Lean file](ChangeBoard.lean) treats the critical exponent only. The strict improvement and its applications below are written mathematics. They do not control the halving rate in the Collatz problem.
+The [board formalization](ChangeBoard.lean) treats the critical exponent. The [contact formalization](ContactGap.lean) proves the arithmetic obstruction for two sets of data satisfying (13), with rounded-up upper bounds on the two odd integers. The complete strict improvement and its applications below are written mathematics. They do not control the halving rate in the Collatz problem.
 
 ## 1. Geometry and arithmetic data
 
@@ -271,5 +271,3 @@ by summing the geometric progression for each tile while \(r<H_i\). Thus among a
 
 The argument of [TRIANGLES, Sections 4–5](TRIANGLES.md) uses only a uniform power lower bound with exponent larger than 1. Consequently the same strict exponent \(s>\gamma\) holds for the total occurrences of any one fixed binary word among the leading \(\lceil\gamma m\rceil+O_W(1)\) bits of m consecutive odd Collatz states that all exceed \(2^{4m}\), for sufficiently large m depending on the word. A threshold on m is needed for this last statement. The guaranteed occurrences may all lie far above the low bits controlling the next halving.
 
-
-[ContactGap.lean](ContactGap.lean) checks the arithmetic impossibility of two contacts at the specified scales in Section 4, allowing rounded bounds on K and D. The production of these integers from the geometry and the estimates on areas are written arguments.
