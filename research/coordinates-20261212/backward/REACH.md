@@ -236,3 +236,22 @@ bound $2^k k^{-1/2+o(1)}$ for a fixed input along any
 unbounded sequence of k would now suffice to exclude
 escape of that input. No such universal upper bound has
 been established here.
+
+## Verification boundary
+
+[Reach.lean](Reach.lean) proves an exact equality in (4) before
+the reduced denominator and intercept filters, with words indexed
+by their unique input residues. This is theorem
+`DyadicReach.overlap`. The theorem
+`DyadicReach.active_forces_gap` checks the implication
+from activity to a nonzero grade gap using deterministic bounds
+on the approximation and contraction errors. It uses numerator
+units for both the ideal phase and the error bounds, with
+$m+ l=k-t$ and $l=L$ in (5). The module imports
+[Wiener.lean](Wiener.lean) for the shortcut convention and
+concatenation formula. The counting, probability and
+asymptotic arguments are written proofs.
+[check_reach.py](check_reach.py) compares the complete
+fixed-grade output arrays and checks the integer identity on
+equal-grade intervals by two direct calculations through
+$k=10$ on six pairs per k.
