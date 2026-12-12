@@ -213,3 +213,16 @@ $X_0=2^{n+1}-1$ gives n successive single halvings.
 The estimate deals only with sparse patterns and the announcement
 is an explicit extra hypothesis. Neither the cutoff nor the
 last estimate is used to justify an unconditional result.
+
+## Formal boundary
+
+[Basis.lean](Basis.lean) verifies the basis-selection step of
+§2 over the rationals, including preservation of the prescribed
+coordinate and all row evaluations under each pivot. See
+Erasure.Basis.basis_selection. The input table is any expression
+of the original coordinates in an initial coordinate basis
+containing the chosen position. Its rows on the basis itself
+are unit rows. The Lean proof uses only the nonvanishing subsum
+condition on one vector in the family. The height accounting,
+rank iteration and the applications to trajectories are written
+arguments. ES is not claimed as a checked lemma.
