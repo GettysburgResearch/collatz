@@ -199,3 +199,11 @@ blocks in any finite set of bases, with a bounded perturbation.
 functions of the correction product with nonvanishing second derivative.
 An elementary descent estimate on a single octave makes it possible
 to count the parameters left after the early paths meet.
+
+[A weighted Hamming graph](returns/SPECTRAL.md) sharpens the
+collision threshold in the earlier fourfold spread argument.
+Under the stated inputs every interval of $Q$ odd dates in a
+large primitive cycle contains at least $Q^{0.0649-o(1)}$ visits
+above $R$ times its minimum, for each fixed $R<4$, with $Q$ the
+reduced denominator of the gap average. Lean checks the finite
+spectral bound and numerical constants.
