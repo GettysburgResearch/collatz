@@ -195,3 +195,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## What a parity word loses under erasure
 
 [Additive recovery](sums/GROUP_LIFTS.md) encodes groups of observed parity intervals by summands in the residue determining a disjoint test interval. Each summand preserves its own group up to a label with sublinear bit cost, even for separated observations. [Information loss](sums/ERASURE_LOSS.md) applies this at exactly one height’s worth of observations on an ordinary segment confined to a fixed height ratio. If a small random fraction of the blocks is erased, the average conditional entropy per erased bit goes to zero. The result still allows a long trajectory whose words are predictable from separated observations. [ErasureIncrement.lean](sums/ErasureIncrement.lean) checks the finite inequalities in the comparison of different erasure rates.
+
+## Visits to arbitrary intervals
+
+[The two-block estimate](occupation/DYNAMICS_TWOBLOCK.md) gives a proposed upper bound of order $m^{0.9366}$ for the number of states in any interval of m consecutive positive integers along any finite path without repetitions. The bound also applies to the union of all positive cycles. This sharpens the exponent in the original occupation input of [SIMPLE](rotation/SIMPLE.md) and the interval argument in PR 229. [DynamicsTwoblock.lean](occupation/DynamicsTwoblock.lean) checks the local two-point inequality and arithmetic margin. The global counting argument uses the Subspace Theorem and is ineffective.
