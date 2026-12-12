@@ -74,3 +74,19 @@ Rows list K, split threshold, i, j, q, prefix count, suffix count, bucket probes
 [hscan.c](hscan.c) implements a second test, without the slope cutoff or the join. It retains both r and d. When \(3^j<2^i\) and \(d<r\) it has strict descent for the entire progression. At \(i\ge K\) it tests the one possible start r if positive and in range, continuing until exit or descent. Induction on the least failure again proves coverage. With \(K\le165\), the 192-bit width suffices since \(3^j\le 3^{2(K+2)/3}\) and the construction needs at most four extra bits. Direct steps again have a width guard. Run e.g. `./hscan 102`. The small search shares the branch formulas but uses a different stopping argument.
 
 [Code.lean](Code.lean) checks the progression description for every finite word, uniqueness and the terminal bound at inputs below the binary modulus, the normalized slope estimate, and descent under the explicit gap condition. The 400-index calculation, index grouping, modular bucket algorithm and search execution are outside that proof.
+
+### Overlap of the two searches
+
+At K = 136 the elementary DFS and the join both completed. The DFS assigns each first crossing of 36 bits to one of three workers in cyclic order, counting the shared part of the tree only once in [aggregate.py](aggregate.py). The three logs contain 130 such tasks in total. Together they give 196,506,808,942 symbolic nodes, 36,025,947,973 symbolic drops and 85,510,016,836 concrete tests. Three tests had 69 letters before descent or exit. The first of those starts is 10683124087733552803506737569890403876863. The aggregation script checks the internal node recursion, totals, and the trajectory of that witness.
+
+~~~sh
+mkdir -p run
+for worker in 0 1 2
+do
+    ./hscan 136 36 "$worker" 3 > "run/scan136-$worker.txt"
+    diff "scan136-$worker.txt" "run/scan136-$worker.txt"
+done
+python -B aggregate.py run
+~~~
+
+The saved transcripts can be checked without repeating the DFS by running the aggregation script without arguments in this directory. That lighter check does not test all the progressions.
