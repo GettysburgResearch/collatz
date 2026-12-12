@@ -179,3 +179,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## Counting words with their derivatives
 
 [Incoming mass from the integer orbit](grid/DYNAMICS_INFLOW.md) counts every word separately at a specified denominator, with a weight from the derivative of the entire composition. Its proposed exponential rate detects the growth exponent of a hypothetical escaping orbit. For a subpower counting function the limiting shape after normalization is the fair real and ternary series with a further integral in the real variable. [DynamicsInflow.lean](grid/DynamicsInflow.lean) checks the finite multiplicative and tilting identities.
+
+## How often can a displacement have low capacity?
+
+[Simultaneous slices](capacity/SIMULTANEOUS.md) gives a proposed bound on every inverse moment below order two for the normalized odd-count displacement on families $g2^a3^b$. It is uniform even for $g$ of exponential size. The main step in the written proof uses three different affine bases in the Subspace Theorem. Two nearby horizontal segments cannot both be filled almost entirely by tiny tiles. [TwoSlices.lean](capacity/TwoSlices.lean) checks the exchange of the two lists, the real separation and the cost away from a tile peak.
