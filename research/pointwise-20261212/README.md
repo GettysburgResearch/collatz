@@ -82,3 +82,16 @@ With Lean 4.36.0 and the Mathlib environment specified in [the marked-interval r
 [Erasure projections](sums/ERASURE_PROJECTIONS.md) proposes that even a disconnected observation of sufficiently many parity dates recovers the segment up to subexponential side information, on segments of comparable heights. The argument uses the Subspace Theorem. [Iterated sums](sums/SATURATION.md) gives an alternative proof of a result already in PR 230 §6 and applies it to these projections. The existence of sufficiently long progressions at the required precision is unresolved.
 
 [Two sparse windows](interpolation/SPARSE_WINDOW.md) gives a proposed fixed fractional rank loss among products of digit indicators under stated sparsity hypotheses. [SparseWindowDet.lean](interpolation/SparseWindowDet.lean) checks the determinant estimate and constants.
+
+## Periods and repeated bits
+
+[Coverage by periodic intervals](periods/PERIODS.md) bounds the total time spent in long stretches following short periods. For any fixed start on a simple path, outside a bounded number of dyadic scales the fraction is at most $1-1/\log_2 3+o(1)$ in the iterated limit specified there. The periods can vary, and the sharper charge in §5 depends on what happens in the gaps. The method gives $\gg (\log T)\log\log T$ separated intervals with mismatches for every shift through $T^{1/3}$. The quantitative Subspace Theorem is external. [PeriodScales.lean](periods/PeriodScales.lean) bounds the number of scales per exceptional equation.
+
+For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/173) establishes superlinear factor complexity for an aperiodic ordinary trajectory. See also the [finite prefix theorem in PR 229](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/complexity/PREFIX.md) and [the sharper bound under growth hypotheses in PR 231](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/path/NOVELTY.md). These are prior arguments.
+
+## Further results
+
+* [First upward passages](grid/DYNAMICS_EXITS.md) propose a decomposition of the odd-label measure in total variation. One moving point mass remains per escaping component, regardless of its growth rate. [DynamicsExits.lean](grid/DynamicsExits.lean) checks finite estimates. Excluding the point masses is open.
+* [Scattered digits](rotation/SCATTERED_DIGITS.md) strengthens the digit theorem to a linear number of adaptive queries in the interior, with exponentially small relative error. It also gives both tails throughout the moderate-deviation range.
+* [A cubic threshold](boundary/CUBIC.md) reduces the exponential bound for the prefix classification above to $(R+4)R(R+1)$. [PolynomialCut.lean](boundary/PolynomialCut.lean) gives the Lean proof.
+* [The intrinsic rank bound](interpolation/INTRINSIC_WINDOW.md) measures the loss against the product of the two actual ranks. [IntrinsicWindow.lean](interpolation/IntrinsicWindow.lean) checks the scalar estimates.
