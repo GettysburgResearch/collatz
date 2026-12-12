@@ -17,6 +17,13 @@ including its two-logarithm input. The exponent improves the
 [short Sidon interval](LOCAL_SIDON.md) bound without assuming that
 all pair differences of the full order are distinct.
 
+**Comparison with earlier work.** [Counting repeated differences](../descent/DIRECTIONS.md)
+already proposes a stronger exponent below 0.397 under a weaker spread
+hypothesis using the p-adic Subspace Theorem. The purpose of the present
+argument is to obtain a bound below one half by ordered ranks without
+that theorem. Its external arithmetic input is the two-logarithm estimate
+in [Order](../orbit/ORDER.md).
+
 The new idea is to encode one rank using two auxiliary ranks.
 The linear part of their three labels can be canceled at the
 **end** of a time interval. On decoding backwards we learn a

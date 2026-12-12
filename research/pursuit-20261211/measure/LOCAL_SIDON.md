@@ -16,6 +16,13 @@ and the elementary entropy estimate of Prefix spread. There is
 no need for a particular irrationality exponent in (1).
 The result leaves a range of possible periods.
 
+**Comparison with earlier work.** [Counting repeated differences](../descent/DIRECTIONS.md)
+already proposes a stronger exponent below 0.397 under a weaker spread
+hypothesis using the p-adic Subspace Theorem. The purpose of the present
+argument is to obtain a bound below one half by ordered ranks without
+that theorem. Its external arithmetic input is the two-logarithm estimate
+in [Order](../orbit/ORDER.md).
+
 ## A short interval with unique positive differences
 
 Use the increasing lift Y and gaps \(D_i=Y_{i+1}-Y_i\) of the

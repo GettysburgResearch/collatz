@@ -21,7 +21,7 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 ## Can three ranks give a stronger bound?
 
-[Encoding the second difference](measure/TRIPLE_CODES.md) improves the exponent below to **0.43355**. At the end of a short time interval, the three final labels need only supply a small integer because the linear part cancels. Their tags can then be recovered up to a common offset by decoding backwards. [Lean](measure/TripleCodes.lean) checks the ambiguity tables, paired congruence and cubic bound. The sampling, entropy argument and application to cycles are written mathematics.
+[Encoding the second difference](measure/TRIPLE_CODES.md) improves the convexity argument below to **0.43355** without the Subspace Theorem. The earlier [repeated differences argument](descent/DIRECTIONS.md) gives the stronger exponent below 0.397 with that theorem. At the end of a short time interval, the three final labels need only supply a small integer because the linear part cancels. Their tags can then be recovered up to a common offset by decoding backwards. [Lean](measure/TripleCodes.lean) checks the ambiguity tables, paired congruence and cubic bound. The sampling, entropy argument and application to cycles are written mathematics.
 
 ## What period is possible at exactly fourfold spread?
 
