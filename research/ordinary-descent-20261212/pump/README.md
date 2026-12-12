@@ -39,6 +39,8 @@ obstructions to the original rewriting systems see
 [the author's Lean statements](https://github.com/harappa/collatz-arctic-interpretation-barriers/tree/de961be6671b2084ae0189a3572b674c60788456).
 The formal arithmetic here is independent of those files.
 
+[Avoiding 1 modulo 8](ONE.md) addresses the remaining completion condition in Wren’s arctic interpretation argument. The proposed proof selects its expanding block after identifying the first strict rule. It covers rule removal and both reading directions.
+
 ## Which ranks have the envelope property?
 
 **Lean theorem.** Every nonnegative rank on ternary units represented

@@ -24,6 +24,8 @@ This exploratory branch starts at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a
 
 [An obstruction to descent ranks](pump/README.md) uses growing ordinary segments. It allows a fixed loss on each halving step.
 
+[Avoiding 1 modulo 8](pump/ONE.md) proposes an unconditional obstruction for the arctic proof method under property (R1), including both orientations and rule removal. This addresses a restriction in Wren’s paper 40.
+
 ## Replay
 
 Use Lean 4.36.0 with compiled [Mathlib v4.36.0](https://github.com/leanprover-community/mathlib4/tree/v4.36.0). Run these commands from this directory. The first script uses a fresh output directory for each group, makes warnings fatal and inspects the printed axiom lists. Only the displayed formal theorems are covered. The next two scripts exercise finite examples.
