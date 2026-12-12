@@ -11,6 +11,8 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 ## How tightly can first arrivals concentrate?
 
+[Arbitrary stopping sets](arithmetic/STOPS.md) gives a uniform rate for the closed set of corrections when each start stops at its first visit to a fixed subset. One such set covers the corrections to the global minima of **all positive orbits simultaneously**. A more general version allows arbitrary continuation values below a threshold. [Lean checks the minimum characterization and the stopping identities](arithmetic/Stops.lean). The written argument uses the counted synchronization input below.
+
 [The uniform neighborhood estimate](arithmetic/TUBES.md) proposes a quantitative improvement to PR212. For any odd target, the r-neighborhood of its closed set of normalized first-hit corrections has length at most a constant times \((1+\log J)/\sqrt J\), where \(J=\log(1/r)\). The constant is independent of the target. The estimate also controls the contribution of large starts that first arrive together at one time and odd count. [Lean checks the replacement and depth identities](arithmetic/Tubes.lean). The proof assumes the external counted synchronization estimate and uses integration outside Lean.
 
 [Guessing the elapsed clocks from the landing point](arithmetic/DECODE.md) gives a stronger bound for exactly synchronized starts. A fixed time of first arrival at one target captures at most \(O(1/\sqrt m)\) of the starts in \([2^m,2^{m+1})\), uniformly in the time and target. The same bound holds when prescribing one grade per escaping component simultaneously. [Lean checks gap encoding and injectivity](arithmetic/Decode.lean). This proof imports joint fine-scale mixing.
