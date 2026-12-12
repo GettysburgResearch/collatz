@@ -57,6 +57,9 @@ problem is that many words can cover the same residue.
    clocks above the critical mean gap.
 4. [Stationary ergodic gaps](trit/ERGODIC.md) retain the
    smaller of the gap entropy and \(\log3\) per ternary digit.
+   [Prescribed empirical laws](trit/GENERIC.md) constructs paths at
+   every root with any stationary pattern frequencies of sufficient
+   entropy, and gives an exact Hausdorff dimension in the ergodic case.
    [Prediction](kepler/PREDICTION.md) gives almost sure recovery
    at low entropy and decoders on high-ascent segments.
    [Largest trees](trit/MAXIMUM.md) characterizes the extremizing
