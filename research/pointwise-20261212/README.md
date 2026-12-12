@@ -225,3 +225,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## Entropy of the strict real marks at every ternary unit
 
 [Strict fibre entropy](grid/STRICT_ENTROPY.md) proposes a uniform estimate for the real marks of legal words with positive score at every nonempty prefix. The length of the neighborhood of radius $2^{-J}$ is of order $J^{-1/2}$. For every fixed finite Rényi order the entropy on that mesh is $J-\tfrac12\log_2 J+O(1)$ bits. [StrictEntropy.lean](grid/StrictEntropy.lean) checks finite selection and shortening estimates.
+
+## Entire windows of dyadic denominators
+
+[Denominator windows](grid/DYNAMICS_WINDOWS.md) proposes a stronger conclusion in each doubling interval of exponents on an escape. For any positive $\epsilon$, the normalized count is at least a constant times $K^{-\epsilon}$ throughout a block of order $\sqrt{K\log K}$ consecutive exponents. The first-passage estimate also controls the number of exceptional exponents if the path grows exponentially. [DynamicsWindows.lean](grid/DynamicsWindows.lean) checks finite steps in choosing the blocks.
