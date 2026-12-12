@@ -40,6 +40,11 @@ uses **selected** lags and large d. Even after compression to one
 integer per block the lower rate can be as close to the upper bound
 as desired. There is no assertion that every lag has this property.
 
+Compare also [PR 235, Difference](https://github.com/GettysburgResearch/collatz/blob/2afd0c294da4464481592de4910168cf8a9ca3c6/research/orbit-arithmetic-20261212/curvature/DIFFERENCE.md),
+which makes a growing-order difference subpolynomial and uses a word
+of individual residues modulo three. Here the real multiplier is
+placed at a prescribed larger scale and we use aggregate integer carries.
+
 **Theorem B.** Allow the order of the difference to grow, taking
 \(d=\lceil\sqrt{\log_2 p}\rceil\). There are lags \(h=p^{o(1)}\) with
 \(h/\log p\to\infty\), \(\{h\gamma\}\to0\), giving the following

@@ -469,3 +469,13 @@ A separate signed filter works on longer segments than a power
 of the logarithm as specified there. See
 [Projectors.lean](cycles/Projectors.lean) and the
 [finite checks](cycles/check_projectors.py).
+
+## Finite imitation of growing schedules
+
+[Full minors and a shifted minimum](theta/MINORS.md) gives a proposed
+$O(1+\log x)$ limit on the number of blocks a positive integer x can
+follow in certain quadratic schedules of parity changes. It gives
+a dyadic irrationality estimate and raises a sufficient stack period
+range from 237 to 381. Arbitrary periodic coefficient changes are
+allowed through 242 at ratio $64/81$. See the
+[exact parameter and assignment checks](theta/check_minors.py).
