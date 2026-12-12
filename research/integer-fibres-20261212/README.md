@@ -479,3 +479,11 @@ a dyadic irrationality estimate and raises a sufficient stack period
 range from 237 to 381. Arbitrary periodic coefficient changes are
 allowed through 242 at ratio $64/81$. See the
 [exact parameter and assignment checks](theta/check_minors.py).
+
+[Mismatch at every cyclic lag](cycles/AllMismatch.md) proposes
+a positive entropy rate for the binary tape of unequal tags and
+for native valuation differences reduced modulo any $m\ge2$,
+uniformly over nonzero lags in the fourfold cycle setting.
+[AllMismatch.lean](cycles/AllMismatch.lean) and the
+[finite tests](cycles/test_all_mismatch.py) check the readout,
+the transition bound and constants.
