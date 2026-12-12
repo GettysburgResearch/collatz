@@ -25,6 +25,12 @@ finding such a saving for this specific event.
   This computation including the lower bound with a large
   divisible error and a small norm error uses elementary
   counting and the determinant argument there.
+* [ARBITRARY](ARBITRARY.md) computes the entropy of any fixed
+  union of delayed parity windows for exponentially large
+  families in arbitrarily translated starting intervals. It
+  gives the sharp matrix rank exponent for every grouping of
+  the blocks into two sides. The classical S-adic Subspace
+  Theorem supplies frequency separation.
 * [WIRES](WIRES.md) puts three block registers at arbitrary
   points in the plane. Two independent shared indices are
   recoverable together, with only a subexponential number of
@@ -69,3 +75,6 @@ All asymptotic reasoning is written mathematics.
 Run `python3 -B check_codes.py` for [finite checks](check_codes.py)
 of the paired digit choices on nonfield examples and the integer
 mask identities.
+
+Run `python3 -B check_windows.py` for [capacity and cut checks](check_windows.py)
+using integral capacity examples and all central words of length 12.

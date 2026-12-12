@@ -31,5 +31,16 @@ None of them settles the Collatz conjecture.
   [Finite clock and profile tests](check_profiles.py) check
   1,080 rotated conditional entries and 9,686 alignments.
 
+* [MAXIMUM](MAXIMUM.md) identifies the unique heaviest cylinder
+  of the ternary coding at **every** depth k with a uniform gap.
+  Under any Bernoulli bias $0.49\le p<1$ it is the cylinder of
+  $-1$ and has mass asymptotic to $C(1-p)p^k$. After division
+  by $p^k$ all pointwise limits are identified. Only the dyadic
+  images of $-1$ have a nonzero limit. This uses an
+  [exact certificate](check_maximum.py) on 216,477 signed odd
+  starts with a rigorous tail estimate. The classical Subspace
+  Theorem is needed only for the stronger decay at algebraic
+  irrational addresses.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.
