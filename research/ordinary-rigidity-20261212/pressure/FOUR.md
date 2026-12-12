@@ -77,7 +77,7 @@ By duality on the countable set of labels, the vectors
 \[
    \left(\sum_{x\le X:\tau(x)=k} b(x)\right)_{k=-1,0,1,\ldots,\infty}
 \]
-converge in sum norm. Their finite nonnegative coordinates tend to
+converge in sum norm. Their coordinates indexed by finite nonnegative dates tend to
 \(c_{k+1}-c_k\) by (2), and the initial coordinate equals \(1/4=c_0\).
 This proves absolute summability of the differences and the identity
 \(c=B(E^c)\). Also \(B(\mathbb N_{>0})=\nu\). In fact for any
@@ -103,8 +103,13 @@ large fixed X and then a sufficiently late n. On \(x\le X\),
 membership in \(G_n\) has stabilized. On the remaining sources,
 use the uniform trit estimate directly with test set \(\{1,2\}\)
 at date n. The proof needs no rate of stabilization and no analytic
-integration. The total variation assertion and the rate theorem
-are separate written results.
+integration. [Variation.lean](Variation.lean)
+proves the bounded variation assertion, in the form of one uniform
+bound for the sum of absolute differences over **every finite set**
+of dates. Its only hypothesis is HighSources.Progression.
+The identification of the limiting constant with a density,
+the arbitrary logarithmic rates and the polynomial conclusions are
+written arguments.
 
 For a further equivalent analytic test define the polynomials
 \[

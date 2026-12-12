@@ -4,8 +4,10 @@
 [the single-target test](FOUR.md). We use its general trit comparison
 and the unrestricted, target-uniform first-arrival floor from
 [FLOOR §1](../arrival/FLOOR.md#1-the-problem-with-applying-a-qualitative-comparison-directly).
-The two estimates are analytic inputs. The proof below, including
-the rates, has not been formalized.
+The two estimates are analytic inputs. [Transport.lean](Transport.lean)
+checks the exact shift, weighted flux and its error, and the
+three-interval inequality in Lean. The rates below are written
+arguments.
 
 Let \(c_n=\sum_{T^n x=4}1/x,\ c=\lim c_n,\ \nu=\tfrac12\log(4/3)\).
 There are two versions. For \(L=\nu\), put

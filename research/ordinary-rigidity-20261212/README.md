@@ -311,3 +311,7 @@ The last full replay at [e777025](https://github.com/GettysburgResearch/collatz/
 [Late visits](pressure/LATE.md) uses a moving cutoff in the arrival time. A single start x surviving through \(2N\) forces a weighted average of the deficits over \([N,2N]\) to be at least a constant times \(1/x\) up to an error smaller than any fixed inverse power of N. The proof also applies to very slow starts in the usual basin when the comparison uses the actual limit.
 
 [Middle grades](noether/RENEWAL.md) gives a separate test on just the binary words of weight \(\lfloor n/2\rfloor\). The written argument gives a local limit and a moderate-deviation correction.
+
+[Variation.lean](pressure/Variation.lean) proves a uniform bound on the sum of absolute successive differences of \(c_n\) over **every finite set of dates** using just the trit comparison. [Transport.lean](pressure/Transport.lean) verifies the weighted identities and the three-interval bound in Late visits.
+
+[Recovering all earlier grades](iris/SOLENOID.md#5-one-unmarked-fibre-suffices-even-modulo-two) uses just the parity of each multiplicity in one deeper fibre and a small prefix table. The [integer check](iris/solenoid_check.py) reconstructs and compares every grade through depth 12. Section 6 gives a separate support-only argument using a longer prefix.
