@@ -207,3 +207,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## Removing a separation restriction on tiles
 
 [The total side length](capacity/TILE_BUDGET.md) of all large tiles in the powers-of-three array has a proposed sharp upper bound, even when many right edges coincide. The proof applies the three-place estimate to dependencies among centers. It also gives an exponential integral along rays. [TileBudget.lean](capacity/TileBudget.lean) checks the finite pivot comparison, weight bound and numerical estimates.
+
+## Digits at a change of parity pattern
+
+[Mixed bases](periods/RADIX.md) proposes an elementary lower bound of order $(\log N)^2$ for the number of periodic pieces needed to describe the first N base-six digits of the state that breaks a repeated parity pattern containing N odd steps. Both kinds of period can grow like $N^\theta$ for fixed $0<\theta<1$. The same argument gives that many nonzero decimal digits for $5^N$. [Radix.lean](periods/Radix.lean) checks the final auxiliary polynomial obstruction. The proof builds on the simultaneous sampling idea in the parallel coordinates branch.

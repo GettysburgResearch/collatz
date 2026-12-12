@@ -223,8 +223,10 @@ set of states. Write
   \rho=\limsup_{X\to\infty}
         \frac{\log\#(A\cap[1,X])}{\log X}.
 \]
-Then \(\rho\le h(1/\gamma)=0.9499555\ldots\) by the simple-path
-occupation argument of [SIMPLE](../rotation/SIMPLE.md).
+Then \(\rho\le0.9366\) by the proposed two-block bound in
+[DYNAMICS_TWOBLOCK](../occupation/DYNAMICS_TWOBLOCK.md). The earlier
+occupation argument of [SIMPLE](../rotation/SIMPLE.md) gives
+\(\rho\le h(1/\gamma)=0.9499555\ldots\) with an elementary proof.
 Take \(I=[1,4)\). By the denominator rule, all reachable values
 with exact denominator \(2^k\) arise by starting at an element
 of A and taking k unrestricted steps. By [BRIDGES (1)](BRIDGES.md),
@@ -240,7 +242,7 @@ uses a seed v in the interval
               \le v\le 2^{(D_\rho^++\epsilon)k}.                  \tag{5}
 \]
 At the largest allowed \(\rho\) the two exponents before
-enlargement are \(0.0358967\ldots\) and \(0.9887895\ldots\).
+enlargement are \(0.0362554\ldots\) and \(0.9849299\ldots\).
 For \(\rho=0\) they are both \(\mu\).
 
 Indeed (2) bounds outputs with any seed below the strip by
