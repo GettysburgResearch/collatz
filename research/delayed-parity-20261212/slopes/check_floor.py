@@ -102,6 +102,38 @@ def record_cells():
     return cells, cuts
 
 
+def translated_crossings():
+    rows = crossed = groups = 0
+    for k in range(3, 11):
+        width = 1 << k
+        barrier = 1 << max(1, k // 4)
+        for start in (1, (1 << 200) - width // 2, 3 ** 500, 2 ** 1000 - 1):
+            endpoints = defaultdict(list)
+            for z in range(start, start + width):
+                rows += 1
+                x = z
+                q = 0
+                for j in range(1, 2 * k + 1):
+                    q += x % 2
+                    x = step(x)
+                    if (1 << j) > barrier * 3 ** q:
+                        crossed += 1
+                        require((1 << j) <= 2 * barrier * 3 ** q, ("overshoot", z))
+                        require(0 <= (x << j) - z * 3 ** q <= j << (j - 1),
+                                ("translated", z, x))
+                        endpoints[j].append((q, x))
+                        break
+            for j, row in endpoints.items():
+                grades_at_j, states = zip(*row)
+                require(len(set(grades_at_j)) == 1, ("grade", j))
+                require((max(states) - min(states) - j) * barrier <= width,
+                        ("width", j))
+                groups += 1
+    require(0 < crossed < rows, "crossing coverage")
+    return rows, crossed, groups
+
+
 if __name__ == "__main__":
     print("padding rows, retained, residue classes", padding())
     print("record cells, trajectory cuts", record_cells())
+    print("translated rows, crossings, groups", translated_crossings())

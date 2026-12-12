@@ -97,13 +97,13 @@ to distinguish the two outcomes.
 ## A count from one stationary row
 
 [Ordinary minima](FLOOR.md) gives a power bound
-\(\#\{x\le X:\min_j T^j x\ge m\}\ll Xm^{-\eta}\)
-with \(\eta>1-H_2(\log_3 2)=0.050044\ldots\), using the proportional
-no-descent estimate of PR231. The same exponent applies to the
-reciprocal tail of every simple trajectory and of the entire set
-of periodic points. There is no explicit size for the gain in the
-exponent. Section 4 bounds the stationary row at nonperiodic
-outputs in terms of their smallest possible precursor.
+\(\#\{x\le X:\min_j T^j x\ge m\}\ll Xm^{-0.06426}\)
+using [a stronger adjacent-carry estimate](BIAS.md) in the
+translated-interval argument of PR234 and the one-trit transfer.
+It retains the finite exponent through the
+passage to infinite avoidance. Section 4 bounds the supremum of
+the rows at nonperiodic outputs in terms of the smallest possible
+precursor, and their summed maxima in any translated interval.
 
 [Thresholds](FLUX.md) takes the pointwise limit h of the ternary
 endpoint rows summed over the odd count. At each output y count one
@@ -201,7 +201,24 @@ python3 -O -B research/delayed-parity-20261212/slopes/check_floor.py
 ~~~text
 padding rows, retained, residue classes (24480, 3927, 2175)
 record cells, trajectory cuts (8820, 12190)
+translated rows, crossings, groups (8160, 6641, 242)
 ~~~
 
-These check the parity buffer and translated intervals, strict
-record cuts and prepending inequalities on finite preimage trees.
+These check the parity buffer, strict record cuts, prepending
+inequalities and crossing widths on translated intervals including
+one beginning at \(2^{1000}-1\).
+
+The [carry certificate](check_bias.py) also ran in both modes.
+
+~~~sh
+python3 -B research/delayed-parity-20261212/slopes/check_bias.py
+python3 -O -B research/delayed-parity-20261212/slopes/check_bias.py
+~~~
+
+~~~text
+Bernstein pieces (1, 1, 1, 11, 12, 5)
+upper bounds in billionths (935735616, -1922, -469)
+~~~
+
+The certificate verifies six polynomial inequalities and the
+logarithmic bounds in BIAS using rational arithmetic.

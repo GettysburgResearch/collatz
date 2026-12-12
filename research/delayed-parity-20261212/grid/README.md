@@ -9,6 +9,24 @@ difference of the two odd counts from \(x,x+h\) in \(n\) steps,
 and \(V_n\) their expected Hamming distance. They first disagree
 at date \(a\), counting dates from zero.
 
+* [G12 and G13](CROSSOVER.md) identify the exact limiting minima
+  of \(H_{a+k}/\sqrt{k/\pi}\) and \(V_{a+k}/(k/2)\) over odd g
+  when \(k/\sqrt a\to c\in(0,\infty)\).
+  Write \(Z\sim N(0,1/(4c^2)),\ \gamma=\log_2 3\).
+  Each minimum tends to
+  \[
+   1-\max_Q\int_0^1 w(t)
+        \Pr(Q-t/2<Z<Q+(1/\gamma-1/2)t)\,dt ,
+  \]
+  with \(w_H(t)=1/(2\sqrt t)\) and
+  \(w_V(t)=(2/\pi)\sqrt{(1-t)/t}\).
+  The extremizers require \(g3^q\) to have a signed residue
+  of subexponential size modulo \(2^{k-o(k)}\), for
+  \(q=a/2+kQ+o(k)\) near the unique optimizing center.
+  The two centers satisfy \(0<Q_{w_V}<Q_{w_H}\).
+  The proof combines a cumulative budget for dyadic residues,
+  a heat equation bound on the limiting martingale, and a
+  Gaussian interval inequality.
 * [G3 and G4](RELEASE.md) give the sharp uniform time scale for
   independent Brownian fluctuations after the common prefix.
   At every growing \(k=o(\sqrt a)\), uniformly in the odd part,
@@ -39,7 +57,24 @@ sampled, making its grade binomial. No analogous averaging over
 the prescribed prefix of a fixed ordinary input has been established.
 These estimates do not rule out ordinary escape or cycles.
 
+### Other input laws
+
+[G10 and G11](BIASED_RELEASE.md) concern random shortcut parity
+tapes. For iid input of any fixed nondegenerate bias other than
+one half, the two tapes after the shared prefix have the empirical
+joint word law of the given input and a fresh independent fair tape
+as a and k both tend to infinity, with no relative size restriction.
+For stationary ergodic positive-entropy sources with conditional
+bias uniformly on one side of one half, the note classifies aligned
+polynomial observations. Actual meetings give copies. Other classes
+are independent fair tapes. The inputs include proposed results of
+PRs 233 and 234 at the specified pins.
+
 ### Finite diagnostics
+
+Run `python -OB check_cone.py` for the exact rational certificate
+in CROSSOVER §5. All 31 intervals passed, with minimum squared
+ratio rounded down to three decimals equal to 1.190.
 
 Run from this directory with Python 3.11 or later using
 `python -OB check_capacity.py`. The script checks integer carry identities
