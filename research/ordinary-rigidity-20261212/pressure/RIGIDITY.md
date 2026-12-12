@@ -102,6 +102,20 @@ on the chosen reference path. This occurs at most \(C(1+\#\{j<n:e_j\ne0\})\) tim
 \]
 since the integrated number of nonzero carries in U is n. Hence \(vH(U\mid Y)=o(n)\). The flag of V costs at most v and \(vH(U\mid\lfloor Y\rfloor)=D(n)+O(v)\). This gives (5).
 
+An alternative lower bound is sufficient if only positivity is
+wanted. Given the exact \(x_0\), Y specifies \(x_n\). These two
+states determine the intervening centered path by coprimality.
+Given \(x_0\) the integer part of Y has boundedly many choices,
+and the other flag costs one bit. Therefore
+\[
+     v H_{m_n}(Y\mid B)\ge vH(U\mid x_0)-O(v).
+\]
+The chain rule of [DELAY (2)](DELAY.md) already gives a strictly
+positive lower limit after division by n for this last expression.
+This avoids any need to estimate the number of words per Y for
+the contradiction, at the cost of possibly decreasing the
+constant in (5).
+
 ## 4. Contradiction by sparse convolution
 
 Apply [DEPENDENT (1)](../iris/DEPENDENT.md) at precision \(m_n\), in the probability laws conditional on B. Within each conditional law Y is in an interval of length one. X has the required sparse expansion with letters \(-e_i/P\), \(0\le i<N\), and noise at most \(R^{-N}\le2^{-m_n}\) eventually. Its weighted expected nonzero count is N by stationarity. Take \(\tau=1\), a fixed window size m and any \(\epsilon>0\). Summing the conditional inequalities with their original masses gives

@@ -159,9 +159,8 @@ Here \(P\) denotes the normalized block restriction in this
 integral, \(H_l\) uses the dyadic quantization, and the bit cost
 of conditioning B is averaged as usual.
 
-First the weighted integral of \(H(U\mid F_{0:n},\mathcal E)\)
-over this event is at least \(\alpha n-o(n)\). Indeed knowledge
-of \(x_0,\mathcal E\) leaves a bounded list for \(F_{0:n}\).
+First the weighted integral of \(H(U\mid x_0,\mathcal E)\)
+over this event is at least \(\alpha n-o(n)\).
 Give additionally the whole x history successively through the
 departure site, and retain the conditional entropies at histories
 with a nonzero carry strictly earlier in U. The larger activity
@@ -177,26 +176,17 @@ Second, \(Y=2^{-W_n} 2^{A_{0:n}}S^{\rm raw}_{0:n}\), where
 \(S^{\rm raw}_{0:n}=2^{W_0}S_{0:n}=x_0-2^{-A_{0:n}}x_n\).
 Thus Y lies on the lattice of step
 \(2^{-W_n}3^{-\sum_{i<n}r_i}\). On \(G_N\) the dyadic precision
-\(m_n\) determines Y. Its remaining word multiplicity costs only
-\(o(n)\) in weighted entropy. To see this, two realizations
-of the same Y with \(x_n\) differing by z satisfy
-\[
-                       \Delta x_i-2^{-A_{i:n}}z\in\mathbb Z.
-\]
-Multiply by the preceding product of Q's and the following power
-of P, respectively, and use coprimality. For \(i<n-\lceil
-N^{1/2}\rceil\) the centered lift as a function of z has at most
-one jump, requiring \(|x_i|\ge1/4\) on the reference path for
-large N. Giving the final \(\lceil N^{1/2}\rceil+1\) carries
-separately, the other carries are constant on the common
-continuity intervals. Counting breakpoints separately gives
-at most \(C(1+\sum_{i<n}{\bf1}_{|x_i|\ge1/4})\) choices, using
-**any** reference realization. Its mean weighted log cost is
-\(O(v+v\log(1+Cn/v))=o(n)\) by the squared phase integral.
-The final carries cost \(O_t(N^{1/2}\log(2+n))\) in weighted
-entropy: at each site the weighted nonzero probability is at
-most one and the alphabet bounded. The flag in B costs at most
-v. Together these facts prove (5).
+\(m_n\) determines Y. Given \(x_0,\mathcal E\), this determines
+\(x_n\), hence all of U by coprimality. Indeed the difference
+between two possible values at any intermediate date is killed
+modulo one both by the preceding product of Q's and by the
+following power of P, and we use centered half-open lifts.
+Finally B is on a bounded list given \(x_0,\mathcal E\), since
+\(Y=2^{T_{0:n}}\widetilde x_0-\widetilde x_n\). Therefore the
+conditional entropy in (5) is at least
+\(H(U\mid x_0,\mathcal E)-O(1)\) on each such environment, by
+giving \(x_0\) and costing B. The integrated loss is \(O(v)=o(n)\),
+proving (5).
 
 ## 4. Using the local estimates
 

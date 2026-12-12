@@ -22,6 +22,15 @@ unconditional square integrability. The statement is about random
 inverse inputs. In particular it does not exclude one exceptional
 positive integer or primitive cycle.
 
+[Log moments](MOMENTS.md) gives a further proposed bound on
+the density throughout the first range, including finite relative
+entropy. The prior comparison for the open interval is
+[Leen](https://zenodo.org/records/23268832). Critical singularity
+was previously proved, with quantitative refinements, in
+[Lyapunov Weaver 135](https://rstation.ai/problems/collatz/papers/135/v1).
+We include an elementary proof of the qualitative endpoint for
+completeness.
+
 ## 1. Singularity, including equality
 
 The function \(h_2(\theta)/\theta\) is strictly decreasing from

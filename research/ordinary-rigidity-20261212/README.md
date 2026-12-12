@@ -227,3 +227,9 @@ In particular if a binary label is invariant above a fixed height and has mean s
 [Conditional count entropy](noether/CAUSAL.md) strengthens that reduction. [The occupation estimate](noether/OCCUPATION.md) and [integrability after a nonzero carry](pressure/OUTPUT.md) give a new way to [encode a whole batch from its end](noether/REVERSE.md), even if its first input is exceptionally small. [The monotone clock](noether/ASSEMBLY.md) sets out the information estimates for the last stage.
 
 [The critical three-block estimate](ramanujan/CRITICAL_CRT.md) concerns ordinary forward paths. For a family in an arbitrary interval of length \(2^{2m+o(m)}\), suppose the local distribution of the first \(3m\) parity bits tends to an ergodic process with critical mean \(\log_3 2\) and positive entropy rate h. The proposed strict counting exponent is less than h, even for h small. A single escaping orbit need not saturate that counting bound.
+
+## Completing the argument for geometric gaps
+
+[The proof guide](pressure/THRESHOLD.md) distinguishes the open interval from the known singular endpoint. [Disclosure with variable clocks](iris/REVEAL.md) and [the local information estimates](noether/LOCAL.md) give the last two estimates used by [Assembly](noether/ASSEMBLY.md). [Averaging over the paired counts](pressure/MOMENTS.md) proposes that all positive moments of the logarithm of the density under the law are finite throughout the open interval, including finite relative entropy.
+
+At commit [ea2d7af](https://github.com/GettysburgResearch/collatz/commit/ea2d7af04161862a210cdeca0fb0765b9f7f5649) the fresh replay built 31 of 31 Lean modules with warnings treated as errors and 107 printed axiom checks. The repository checkout regression suite passed separately. Those tests do not certify the written analytic results.
