@@ -186,3 +186,14 @@ force a strictly positive leading coefficient at scale $k^{-1/2}$.
 An upper bound contradicting this is open.
 [Crossing.lean](translates/Crossing.lean) checks the affine word
 formula, the interval and congruence tests and uniqueness.
+
+## All shifts with odd heights below eight times the minimum
+
+[EightShifts](cycles/EightShifts.md) proposes a uniform positive
+fraction of unequal native valuations at every nonzero shift
+of a sufficiently large primitive cycle in this range, with
+the same external two-logarithm input as in Fourfold.
+The improvement over PR 233 concerns small-order shifts.
+[EightRates.lean](cycles/EightRates.lean) checks the finite rates and
+[test_eight.py](cycles/test_eight.py) enumerates the 20-date transfer
+independently. This argument does not exclude high-distance cycles.
