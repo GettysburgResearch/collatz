@@ -48,9 +48,9 @@ blocks and one more count reserving a fair interchange.
   infinite-measure limit by comparing local distributions
   under Gaussian observations.
 
-For a fixed multiplier \\(3^r/2^l<1\\), a separate
+For a fixed multiplier \(3^r/2^l<1\), a separate
 [collision criterion](kepler/HOMOGENEOUS.md) gives
-\\(L^2\\) convergence for ternary laws without a reserved swap.
+\(L^2\) convergence for ternary laws without a reserved swap.
 The [infinite-measure proof](kepler/DITHER.md) uses
 [uniform noise](kepler/DITHER_SCALE.md) and
 [two observations](kepler/DITHER_JOINT.md).
@@ -145,6 +145,10 @@ The following notes give ways of testing that gap.
   escape and nonstandard cycles at a central binomial clock.
   [Simultaneous returns](riemann/MULTIPLIERS.md) gives a necessary
   divergence of every higher moment of a fixed-point count under escape.
+  [Varying the number of odd steps](riemann/SHIFTED_MULTIPLIERS.md)
+  would force at least order \(\sqrt{\log n}\) distinct exact
+  returns for a common multiplier at every sufficiently large clock
+  \(2n\) if any trajectory escapes.
   A uniform bound for even one such moment would rule out escape.
 * [Endpoint distributions](riemann/TERMINAL_SHIFTS.md) identify a
   missing total variation estimate. [The trit likelihood ratio](riemann/BRIDGE_TRACE.md)
