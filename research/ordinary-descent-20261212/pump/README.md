@@ -38,3 +38,73 @@ obstructions to the original rewriting systems see
 [Nashida](https://doi.org/10.5281/zenodo.23147025) and
 [the author's Lean statements](https://github.com/harappa/collatz-arctic-interpretation-barriers/tree/de961be6671b2084ae0189a3572b674c60788456).
 The formal arithmetic here is independent of those files.
+
+## Which ranks have the envelope property?
+
+**Lean theorem.** Every nonnegative rank on ternary units represented
+up to bounded absolute error by a finite signed max-plus binary
+automaton satisfies the comparison in the introduction. In particular
+the inequalities there are incompatible in *any* dimension. See
+`Machine.envelope`, `Machine.obstruction`, and `Machine.seven` in
+[PumpRanks.lean](PumpRanks.lean).
+
+The exact object formalized is [Machine](PumpMachine.lean). Here is how
+to read its hypotheses. An automaton reads the bits from the most
+significant end after the leading 1. It can be nondeterministic and
+have missing transitions. Accepting runs have an integer score given
+by summing edge weights, with bounded initial and final weights.
+Take the maximum over accepting runs. One can intersect with the
+three-state residue automaton, retaining exactly the inputs prime
+to 3, and discard states outside successful runs. Use these remaining
+states as Q. The relation `tag i x v` means that the initial 1 and
+the remaining bits of x can end in state i with internal edge sum v.
+For `arc i j w` record an edge without its digit. The `edge` property
+asks for one digit on that edge which extends every such prefix.
+Accessibility and coaccessibility give `start` and `finish`. The
+`lower` field requires all accepted paths to give ternary units and
+their score to be at most V plus a constant. The `upper` field asks
+for one walk of the input length attaining at least V minus a
+constant for each unit. Only the length and weight of this last walk
+are needed. M can absorb all boundary weights and a fixed uniform
+error. A lower bound independent of the input can be brought to zero
+by translating V.
+
+The formal proof in [PumpWalk](PumpWalk.lean) and
+[PumpMean](PumpMean.lean) removes a short cycle from any long walk.
+Multiplying by the factorial of the number of states makes the mean
+of every short cycle integral. The highest such mean bounds all walks
+up to a fixed additive error. It is nonnegative because arbitrarily
+long unit words have nonnegative rank. [PumpMachine](PumpMachine.lean)
+takes a walk to an optimal cycle, repeats it t times, and exits to a
+final state. Its score lies within a fixed constant of the length
+upper bound. Its numbers have successive differences in geometric
+progression with ratio a power of two. The proof then uses the
+ordinary integers furnished by the trit lift.
+
+For the seven-avoidance system this rules out more than a strict
+comparison of matrices under a chosen representation. It rules out
+even a bounded perturbation of the resulting *numerical* binary rank
+with just the two displayed inequalities and no requirement on any
+other rule. For a maximum of finitely many such machines one may take
+their disjoint union. A lower bound on V remains essential. No claim
+about arbitrary well-founded orderings is implicit.
+
+## Scope of this search
+
+I tried max-plus matrix certificates for the original rules and for
+accelerated steps, including the separate restrictions to paths
+avoiding 5 or 7 modulo 8. No positive certificate emerged. The
+seven-avoidance searches charged one unit per \(8u-5\to9u-5\)
+step, allowing a fixed loss on a halving. The formal result above
+excludes those ranks, so there is no reason to extend their dimension
+search. The five-avoidance case uses a different argument in
+[FIVE.md](FIVE.md). The written extension to a stack of pending binary
+words is in [GRAMMAR.md](GRAMMAR.md).
+
+Nashida's results for the original rewriting problem and for the
+auxiliary H system are substantial prior work. H includes a
+\(3n/4\) move on multiples of 4 and a \((9n+1)/8\) move on
+\(7\bmod 8\), which differ from the two inequalities here. We have
+read the author's account and formal statements. We did not rerun that
+external development. The antecedent for the rewriting approach is
+[Yolcu, Aaronson and Heule](https://doi.org/10.1007/s10817-022-09658-8).
