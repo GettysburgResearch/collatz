@@ -76,6 +76,31 @@ nonsmooth rational slope ratios with polynomially growing heights
 can give a positive-probability diagonal atom after centering and
 scaling. The later return to the large targets is essential here.
 
+## Large trit increments and their number
+
+[Refining the trit address](SIBLINGS.md) studies the positive
+increments \(\Delta_j=W_{j+1}-W_j\) of the geometric-gap trit
+densities in [INCREMENTS](../harmonic/INCREMENTS.md). It gives a
+uniform comparison with the maximal individual inverse slope,
+using LP and the exact affine intercepts. The last two sections
+require only one prescribed neighboring block in the test.
+
+Count pairs \(3^l\le j<3^{l+1},\ 1\le y\le3^j\) with
+\[
+          \Delta_{j+l}(3^j+y)\ \ge\ \epsilon\,y(3/2)^l .
+\]
+The proposed upper bound is
+\(O_\epsilon((1+l)^{\lfloor\log_2(C/\epsilon)\rfloor})\)
+with absolute C. If all orbits are bounded the count eventually
+vanishes for each positive threshold. If an orbit escapes then,
+for some fixed \(M>0\) and **every** fixed integer \(R\ge0\),
+the count at \(\epsilon=2^{-R-2}M\) is \(\gg_R l^R\).
+Even a polynomial degree independent of the threshold would
+therefore exclude escape. To obtain the lower bound we use the
+known negative fixed point \(-1\), placing extra halvings at
+selected dates along its trit representation. To obtain the
+upper bound we truncate at a common run of unit gaps.
+
 ## Supporting arguments and first missing step
 
 [Small positive drift](SMALL_DRIFT.md) derives the two bounded
@@ -102,13 +127,14 @@ target 4.
 
 ## Reproduction and limits
 
-All four standard-library scripts were executed from this directory.
+All five standard-library scripts were executed from this directory.
 
 ~~~sh
 python -X utf8 -B check_cones.py
 python -X utf8 -B check_octave.py
 python -X utf8 -B check_one_excess.py
 python -X utf8 -B check_packets.py
+python -X utf8 -B check_siblings.py
 ~~~
 
 * [Record controls](check_cones.py) checked 98,292
@@ -129,6 +155,11 @@ python -X utf8 -B check_packets.py
   all-odd segment in the script, 2,825 of the 4,096 multipliers
   gave at least three arrivals with common shifted time and grade.
   The pair at indices 7 and 8 shared them for 654 multipliers.
+* [Trit refinements](check_siblings.py) checked 432 exact
+  refinement identities, 9,739 inverse paths at 532 prescribed
+  targets, and 1,584 raw dates, of which 823 cut a gap before
+  its odd endpoint. The negative-address controls covered 167,950
+  words, 120,986 outputs grouped by depth and 159 sparse lifts.
 
 These finite controls do not test the analytic inputs, distributional
 limits, constants in the limiting bounds, or conjecture.

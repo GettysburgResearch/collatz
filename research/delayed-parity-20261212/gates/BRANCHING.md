@@ -17,6 +17,12 @@ distinct odd integers y in \((N-2^s,N)\) satisfy
 Here q counts odd departures. The common smaller start has odd
 part \(N/2^s-1<y/2^s\). This supplies ordinary descent even
 when the fate of that smaller start is unknown.
+The number of such y is also \(O(2^{2s/3})\).
+The residue recurrences here follow the general inverse-tree
+approach of Krasikov–Lagarias. The [Mazur dossier](../../external/mazur-2026/predecessor-x090.md)
+concerns counting by ordinary height. The estimates below instead
+fix an exact number of even moves and do not use that external
+height exponent.
 
 ## A lower bound at an exact even count
 
@@ -106,3 +112,39 @@ deadline. In the two-obstruction construction there, for any
 \(\beta<4/21\) choose \(7\beta/4<\alpha<1/3\).
 Then \(2^s>k^\alpha\) gives more than \(k^\beta\) such odd
 siblings for all sufficiently large selected k.
+
+## Upper bound on the same interval
+
+Conversely substitute 0 for N in (1). Every counted solution
+corresponds to exactly one D of the signed type just used, since
+the words stay fixed, the slopes agree and \(-1\) is fixed.
+The count therefore depends only on s.
+
+For an integer m let \(U_s(m)\) sum \(\lambda^q\) over all
+integral reverse words of total cost s and q letters, including
+nonunit final sites, with \(\lambda=4/5\). Then
+\(U_0\le1/(1-\lambda)\), and \(U_s=0\) off the units for \(s>0\).
+Put \(b=139/100\). The second [replay](check_branching.py) finds
+a positive vector v on units modulo \(3^5\), again extended by
+zero on forbidden terms, with
+\[
+     \lambda\sum_{e\ge0} b^{-e} v(P_e(m))
+                            \le(1-\delta)v(m)
+\]
+for every unit m and some \(\delta>0\). It maximizes the sum
+through 60 over the three lifts and adds
+\(\lambda b^{-60}\max v/(b-1)\). Starting at \(10^{12}\)
+on units, apply the ceiling of this upper operator seventeen times
+and check strict contraction with integer arithmetic.
+
+Hence \(U_s(m)\le C b^s v(m)\) for all \(s>0\).
+Indeed cap the word length and induct on this cap, then remove
+it. The first letters costing less than s contribute at most
+\(C b^s(1-\delta)v(m)\). The cost-s case adds at most
+\(\lambda/(1-\lambda)\), absorbed by choosing C sufficiently large.
+At \(m=1\) the signed candidates with \(q\le7s/12\) thus
+number \(O((b\lambda^{-7/12})^s)=O(2^{2s/3})\).
+For longer candidates use \(D\ll2^s(149/100)^{-q}\), since odd
+magnitudes at least 50 expand by this factor and smaller sites
+occur at most once before first arrival. This gives the same
+bound. The two numerical inequalities are in the replay.

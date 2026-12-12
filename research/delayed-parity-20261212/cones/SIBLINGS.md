@@ -32,6 +32,12 @@ over the indicated lifts. **The denominator is the coarse y.**
 This is a depth-exact D, unlike the unrestricted maximal gain
 in [MAXIMAL_GAIN](../grid/MAXIMAL_GAIN.md).
 
+Sections 5–6 use just the positive block \(3^j+y\),
+\(1\le y\le3^j\). They give a sharp leading exponent in a
+count of large entries if an ordinary orbit escapes. In particular
+an upper polynomial degree independent of the threshold would
+rule out escape.
+
 ## 1. Results
 
 Uniformly for \(1\le y\le3^j\), all \(j,l\ge1\) and every B,
@@ -154,7 +160,7 @@ at \(-1\) in the recursion gives
 \(f_{l+1}(-1)\ge f_l(-1)\ge1\), hence \(c_l\ge1/2\).
 
 We will also need a bound at small signed odd integers other than
-\(-1\). For \(|z|\le e^{l/10}\), \(z\ne-1\), one has
+\(-1\). For odd integers \(|z|\le e^{l/10}\), \(z\ne-1\), one has
 \[
                                |b_l(z)|\ll e^{-c'l}.              \tag{7}
 \]
@@ -567,7 +573,154 @@ It satisfies the hypotheses of (15) for large l since
 \(x\le 2^d/M\), \(m+R\le a\), and \(|z|\le(3/2)^m\).
 Their total possible negative contribution is
 \(O_M((1+l)e^{-c l})\) by summing \(1/x\). Longer durations
-cost \(o(1)\) by §3 and (9). In contrast the term from \(x_0\)
+cost \(o(1)\) by §3 and (9). The term from \(x_0\)
 alone contributes at least \(M\,2^{-R-1}-o(1)\) by (16).
 All \(\binom{m-1}{R}\) choices therefore qualify for (13).
 This proves the lower bound.
+
+[Finite controls](check_siblings.py) compare the trit refinement
+formula by exact periodic sums, the dyadic shifts, the partial
+last gaps and the sparse negative-address words. They do not
+check uniformity, analytic inputs or asymptotic estimates.
+
+## 7. Unconditional decay at greater depth
+
+For the **positive neighboring block** \(s=1\) the scaled increments
+do tend to zero if the extra precision grows faster than every
+fixed power of the logarithm of the coarse depth. This conclusion
+does not assume anything about boundedness of the orbits. It uses
+the LP input of (2) and an external theorem on 3-adic logarithms.
+Write
+\[
+       Z_{j,l}=\max_{1\le y\le3^j}
+                  \frac{(2/3)^l|\Delta_{j+l}(3^j+y)|}{y}.
+\]
+For every fixed \(0<\theta<\log2\), uniformly for \(j,l\ge1\),
+\[
+ \boxed{\quad Z_{j,l}\ll_\theta
+    \exp\!\left(-\theta
+       \frac{\log(2+l)}{\log\log(10+j+\log(2+l))}\right).\quad}     \tag{17}
+\]
+For instance any \(l=\lfloor j^\delta\rfloor\) with fixed
+\(\delta>0\) gives decay. The right side at \(l=\lfloor\log_3 j\rfloor\)
+is only of constant order. That is precisely the scale involved
+in (11). For a fixed threshold one also has the following restriction
+with an absolute C:
+\[
+ Z_{j,l}\ge\epsilon\quad\Longrightarrow\quad
+       l\ll_\epsilon
+            (\log(3+j))^{1+\lfloor\log_2(C/\epsilon)\rfloor}
+                 \qquad(0<\epsilon<1/2).                         \tag{18}
+\]
+
+### A sparse inverse word at variable threshold
+
+Here are details of the uniformity needed from §6. For some absolute
+\(\delta_0>0\), if \(l^{-\delta_0}\le\epsilon<1/2\) and
+\(Z_{j,l}\ge\epsilon\), then for all sufficiently large l there
+are
+\[
+ \begin{gathered}
+ 1\le x\le C/\epsilon,\qquad 1\le n\ll j+\log(1/\epsilon)+1,\\
+ x+2^n\equiv F_w(-1)\pmod{3^k},\qquad
+ k=|w|\ge l/2,\qquad r(w)\le\lfloor\log_2(C/\epsilon)\rfloor .
+ \end{gathered}                                                  \tag{19}
+\]
+For a positive increment repeat the upper argument of §6 up to
+the choice of w. For a negative increment use \(-b_l\le f_l\)
+in place of \(b_l\le\tfrac32 f_{l+1}\), so that the inner length
+is l. No counting in j or n is needed. The congruence in (19)
+is just \(x+2^n\in F_w(\mathbb Z_3)\). The bound for n follows
+from \(3^j2^{-n}/y\gg\epsilon\).
+
+Use \(B=2\) in §3 and (9), so the discarded errors are negligible
+uniformly if \(\delta_0<1\). Take \(\eta=c\epsilon\) as before.
+In (14) one may take \(R_0=\lceil C_1\log(2/\epsilon)\rceil\)
+with an absolute \(C_1\), by (6). There are at most
+\(\eta^{-1}\sum_{r\le R_0}(1+2^r)\) retained words.
+One may take \(H\ll 1+R_0+\log(1/\eta)\). Thus the common block
+can be found within the first
+\[
+        H\left(1+R_0\eta^{-1}\sum_{r\le R_0}(1+2^r)\right)
+                            \ll (2/\epsilon)^{C_2}
+\]
+positions, for an absolute \(C_2\). Choose
+\(\delta_0<1/(2C_2)\) also. This gives \(k\ge l/2\);
+the remaining geometric summation has an absolute constant.
+This proves (19). The restriction on l in this argument only
+requires l larger than an absolute constant.
+
+### Bounding the positions of the extra halvings
+
+For rational \(\beta\ne0\) let \(h(\beta)\) be the log of the
+larger of the absolute numerator and denominator in reduced form.
+We use
+[Kunrui Yu, *p-adic logarithmic forms and group varieties II*,
+Theorem 1, pp. 337–339](https://matwbn.icm.edu.pl/ksiazki/aa/aa89/aa8944.pdf).
+In the needed case,
+\[
+ v_3(2^n-\beta)\ll (1+h(\beta))\log(3+n)
+    \quad\text{if }v_3(\beta)=0,\ 2^n\ne\beta,\ n\ge1.             \tag{20}
+\]
+Indeed take the rational field, prime 3, bases \(2,\beta^{-1}\),
+exponents \(n,1\), and exponent bound \(\max(3,n)\). The
+hypotheses (1.2) and (1.9) there hold since \(3\equiv3\bmod4\)
+and both bases are units. Formula (1.5) there gives the displayed
+height dependence. No multiplicative independence assumption
+is required by that theorem.
+
+List the positions with extra halvings in w by their distances
+\(0\le d_1<\cdots<d_m<k\) from the output end, so the final gap
+has distance zero. Let their extras be \(e_i\ge1\), and
+\(E_i=\sum_{h\le i}e_h\). By (19),
+\[
+              m\le E_m\le\lfloor\log_2(C/\epsilon)\rfloor,
+\]
+using zero if the list is empty. Since
+\(F_{1+e}(z)+1=(3/2)2^{-e}(z+1)+1-2^{-e}\), we have
+\[
+             F_w(-1)+1
+                =\sum_{i=1}^m\frac{(2^{e_i}-1)3^{d_i}}
+                                       {2^{d_i+E_i}} .
+\]
+Write \(\beta_i\) for the partial sum through i minus \(x+1\),
+with \(\beta_0=-(x+1)\). Put \(d_0=0,\ d_{m+1}=k\).
+The congruence gives
+\[
+                          v_3(2^n-\beta_i)\ge d_{i+1}
+                                     \qquad(0\le i\le m).         \tag{21}
+\]
+Every i with a positive right side has \(v_3(\beta_i)=0\).
+Also \(2^n\ne\beta_i\) in every case. This follows from the sign
+for \(i=0\). For \(i>0\) the last numerator is odd and its binary
+denominator strictly larger than all earlier ones. The partial
+sum therefore has exact denominator \(2^{d_i+E_i}>1\).
+
+Let \(L=1+\log(1/\epsilon)\).
+The partial sum before subtraction is at most \((3/2)^{d_i}\),
+by telescoping the coefficients \(2^{-E_{h-1}}-2^{-E_h}\)
+with \(E_0=0\). Thus \(h(\beta_i)\ll d_i+L\).
+By (20)–(21),
+\[
+ d_{i+1}+L\ll(d_i+L)\log(3+n),
+ \qquad
+       l/2\le k\le L\,[C_3\log(3+j+L)]^{m+1} .                    \tag{22}
+\]
+This proves (18), since fixed \(\epsilon\) and bounded l can
+be absorbed into its constant.
+
+For (17) we can assume \(Z_{j,l}\ge l^{-\delta_0}\), taking
+\(\epsilon=\min(1/4,Z_{j,l})\) for large l. In this case (22)
+gives
+\[
+ \log l\le O(1+\log\log(2+l))+
+ \left(\frac{\log(1/\epsilon)}{\log2}+O(1)\right)
+ \bigl(\log\log(10+j+\log(2+l))+O(1)\bigr).
+\]
+Both logarithms \(\log l\) and
+\(\log\log(10+j+\log(2+l))\) tend to infinity as l grows,
+uniformly in j. Rearranging gives (17) for any
+\(\theta<\log2\), using (2) in its absolute upper-bound form
+when the right side of (17) stays bounded away from zero.
+For \(Z_{j,l}<l^{-\delta_0}\) it holds directly for large l,
+and the remaining bounded l are covered by (2).

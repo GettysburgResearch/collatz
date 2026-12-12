@@ -100,4 +100,4 @@ enabled in this directory.
   witnesses and the prefix sets and signed pilots in [ODD](ODD.md).
 * `python3 -B check_branching.py` verified the base cases and
   strict transfer inequalities on all 4,374 ternary units modulo
-  \(3^8\) with integer arithmetic.
+  \(3^8\), plus the separate 162-unit upper certificate.

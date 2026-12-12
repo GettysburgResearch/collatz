@@ -172,19 +172,19 @@ def sparse_words():
     words = classes = ties = selected = 0
     for depth in range(2, 12):
         by_output = defaultdict(set)
-        for excess in range(6):
+        for excess in range(9):
             for choices in combinations_with_replacement(range(depth), excess):
                 gaps = [1] * depth
                 for i in choices:
                     gaps[i] += 1
                 num, total = negative_output(gaps)
                 require(total == depth + excess)
-                key = num << (5 - excess)
+                key = num << (8 - excess)
                 require(total not in by_output[key])
                 by_output[key].add(total)
                 words += 1
         for durations in by_output.values():
-            weights = [1 << (depth + 5 - d) for d in durations]
+            weights = [1 << (depth + 8 - d) for d in durations]
             require(sum(weights) < 2 * max(weights))
             classes += 1
             ties += int(len(weights) > 1)

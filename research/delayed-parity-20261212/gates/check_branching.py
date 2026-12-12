@@ -72,5 +72,32 @@ def certificate():
     print("minimum scaled slack", margin)
 
 
+def upper_certificate():
+    p, q, width, modulus = 139, 100, 60, 3**5
+    units = [i for i in range(modulus) if i % 3]
+    scale = 5 * p**width * (p - q)
+    tail = 4 * q ** (width + 1)
+
+    def row(a):
+        return [(4 * p ** (width - e) * q**e * (p - q), j)
+                for e in range(width + 1) if (j := child(a, e, modulus))]
+
+    rows = [[row(i + j * modulus) for j in range(3)] for i in units]
+    v = [10**12 * int(i % 3 != 0) for i in range(modulus)]
+    for iteration in range(18):
+        h = [0] * modulus
+        for i, variants in zip(units, rows):
+            h[i] = (tail * max(v) +
+                    max(sum(w * v[j] for w, j in edges) for edges in variants))
+        if iteration < 17:
+            v = [(x + scale - 1) // scale for x in h]
+    assert min(v[i] for i in units) > 0
+    assert min(scale * v[i] - h[i] for i in units) > 0
+    assert 139**12 * 5**7 < 2**8 * 100**12 * 4**7
+    assert 149**7 > 2**4 * 100**7
+    print("upper unit weights", len(units), min(v[i] for i in units), max(v))
+
+
 if __name__ == "__main__":
     certificate()
+    upper_certificate()
