@@ -9,6 +9,15 @@ condition. We assume the
 arguments in [CURRENT](../harmonic/CURRENT.md). These are research
 results awaiting review. The Collatz conjecture remains open.
 
+* **[UNWEIGHTED](UNWEIGHTED.md)** is the simplest criterion
+  here. Choose x uniformly in $1,\ldots,X$. Take the largest n
+  with $4^n\le3^n X^2$. Test only whether $T^n x$ is odd.
+  An upper bound of $1/2+o(1)$ on any unbounded sequence of X
+  would imply convergence from every start. The proof gives
+  a strict gap if any start fails. The exact threshold in an
+  interval rearrangement uses the atomless correction law.
+  [Finite controls](check_unweighted.py) check phase matching
+  and finite exchanges of circle intervals.
 * [FIVE](FIVE.md) uses uniform inputs from one through
   $2^m$, after $5m$ steps. A vanishing lower limit of the
   Cesàro frequency of the terminal residue **8 modulo 9**

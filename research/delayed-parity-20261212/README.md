@@ -15,8 +15,24 @@ recent arithmetic assumptions from the classical inputs.
 
 ## 1. The short route to the open question
 
-**A single next bit.** [The sharp window test](bit/README.md)
-is now the shortest continuation. With the sampling below, it
+**One uniform sample.** [UNWEIGHTED](local/UNWEIGHTED.md) gives
+the simplest test here. Let $n$ be the largest integer with
+$4^n\le3^n X^2$. For $x$ uniform on $1,\ldots,X$, set
+$P(X)=\Pr(T^nx\text{ odd})$. The proposed dichotomy is
+$$
+ P(X)\to1/2 \text{ if every start reaches 1},\qquad
+ \liminf P(X)>1/2\text{ if even one fails}.
+$$
+An upper bound $1/2+o(1)$ along any unbounded sequence of X
+would suffice. The proof allows the odd dates of an escaping
+path to correlate arbitrarily with an irrational rotation.
+An [atomless correction measure](bit/CORRECTION.md) makes the
+rearrangement inequality strict. The external analytic input is
+[Tao's Proposition 7.3](harmonic/TAO.md). The upper bound
+remains open.
+
+**A single bit at a specified grade.**
+[The sharp window test](bit/README.md) uses the sampling below. It
 would suffice to prove that the conditional probability of an
 odd input at step $n+1$ has lower limit at most $1/2$. Even
 one counterexample would force a strict bias. The proof uses a
