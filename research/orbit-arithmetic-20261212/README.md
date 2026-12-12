@@ -178,3 +178,16 @@ bound for the logarithmic height of every multiplicative
 combination of a fixed number of surviving states. The argument
 works for arbitrarily large signed exponents. The stronger
 private-prime assertion still uses the preprint.
+
+[Curves](marks/CURVES.md) combines binary residue counting on
+an orbit with two p-adic parametrization theorems. A nonlinear
+plane curve of degree d has exponent at most \(0.52225/d\)
+up to an arbitrarily small margin for the stated restricted
+first coordinates. [Remote pairs](marks/REMOTE.md) combines
+this with PR 237's Wedge estimate and integer interpolation.
+Outside a common exceptional set of dates, every two logarithmic
+windows of a cycle, arbitrarily far apart, have boundedly many
+pairs of distinct states with gcd at least any prescribed power
+of the minimum. The deletion cost includes all large visits
+and an \(X^{1/3-0.0001}\) term. See the precise quantifiers
+and inputs there.
