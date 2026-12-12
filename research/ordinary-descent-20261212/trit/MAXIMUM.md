@@ -138,6 +138,6 @@ At \(a=1\) use only ones.
 
 The proof gives the same supremum exponent if restricted
 to positive integer roots varying with n, by lifting the
-maximizing unit class modulo \(3^{n+1}\). This leaves open
-whether a single fixed positive integer source can realize
-the linear branch for \(1<a<3\).
+maximizing unit class modulo \(3^{n+1}\). [EXCURSIONS](../kepler/EXCURSIONS.md)
+shows that a single fixed positive root never realizes the
+linear branch on its open interval.
