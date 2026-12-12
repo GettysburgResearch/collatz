@@ -15,6 +15,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 [The finite gap test](measure/GATE.md) gives [Lean equivalences](measure/Gate.lean) for arrival of every integer and for a uniform logarithmic time bound. For the corresponding right-hand residue count the proposed written argument identifies **all positive moments** of the odd stopping time with weights \(x^{-2}\). Any exponential saving in the normalized count would force logarithmic stopping time, and even a vanishing factor would prove universal arrival. No such saving is assumed.
 
+## How many exceptional translates could remain?
+
+[Odd counts on translated intervals](weights/WINDOWS.md) proposes a concentration inequality in the center at the critical input size and beyond. It also shows how any one exceptional interval forces many more by approximate periods. The negative integers already realize the exceptional scale. Controlling the specified interval on the positive side is the open step.
+
 ## Can three ranks give a stronger bound?
 
 [Encoding the second difference](measure/TRIPLE_CODES.md) improves the exponent below to **0.43355**. At the end of a short time interval, the three final labels need only supply a small integer because the linear part cancels. Their tags can then be recovered up to a common offset by decoding backwards. [Lean](measure/TripleCodes.lean) checks the ambiguity tables, paired congruence and cubic bound. The sampling, entropy argument and application to cycles are written mathematics.
