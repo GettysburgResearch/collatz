@@ -9,6 +9,12 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How soon must an ordinary orbit enter the interval?
+
+[The short window argument](arithmetic/SHORT_BAND.md) and [Lean proof](arithmetic/ShortBand.lean) sharpen the earlier bounds here to 167 odd departures from every positive start and 52 anywhere on an orbit avoiding 1. The change in height across visits remains open.
+
+[Individual weight estimates](arithmetic/SLICE.md) refine the counting approach below and locate the central peaks that would have to persist for a counterexample.
+
 ## Is counting the occupied residues enough?
 
 [Consecutive weights at an identical offset](arithmetic/RUNS.md) uses two mergers of ordinary neighbors to lower the number of ones by one while keeping the entire affine offset unchanged. It gives a proposed \(O(j^{-1/2})\) bound on the fraction of occupied residues in the short interval of [Residual](symbolic/Symbolic63Residual.md). A little-oh improvement even on a subsequence would be equivalent to Collatz. One can restrict to the maximum over individual weights in \([64.1j,64.6j]\) for words of length \(128j\). [Lean](arithmetic/Runs.lean) checks the word replacement, including the arbitrary common suffix.

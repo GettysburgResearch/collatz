@@ -145,7 +145,7 @@ The constant term is \(\gamma_{\rm E}+\ln2\), by evaluating
 
 ## 3. The effect of a positive cutoff
 
-For \(0<t\le1\) and \(i\ge0\), put
+For \(0<t\) and \(i\ge0\), put
 \[
     b_i(y,t)=\frac{t\lambda_i(y)}{y+t\lambda_i(y)},\qquad
               C_i(t)=\sum_{y>0\text{ odd}}\frac{b_i(y,t)}y.
