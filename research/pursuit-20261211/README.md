@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can all adjacent integers meet with similar clocks?
+
+[Jump theorem](arithmetic/JUMPS.md) Even allowing arbitrarily late meetings, many adjacent pairs cannot meet with both the time and the odd-count differences small. Averaged over windows of \(\lfloor a\sqrt m\rfloor\) consecutive binary octaves for fixed \(0<a\le1\), the fraction with a required mismatch of at least a small constant times \(\sqrt m\) has order \(1/\sqrt m\). A separate weaker bound holds on every large octave. [Lean checks the signed meeting identity and the full finite telescope](arithmetic/Jumps.lean). The asymptotic argument uses external target-clock, positive-density and synchronization theorems. Mismatch need not prevent convergence to 1.
+
 ## Can inverse rational paths rule out escape?
 
 [Critical rational strips](symbolic/Symbolic63Pressure.md) identifies a sharp obstruction. Even with an exact denominator of \(3^k\), a small positive interval of starts and a specified admissible first integer endpoint, the count at a specified critical clock has order \((3r)^k k^{-3/2}\) for the rate r defined in the note. The associated normalized limit would have unequal one-sided derivatives if any integer escaped. [Lean checks the arithmetic of the words and a rotation inequality](symbolic/Symbolic63Pressure.lean). The asymptotic bounds and analytic argument are written.
