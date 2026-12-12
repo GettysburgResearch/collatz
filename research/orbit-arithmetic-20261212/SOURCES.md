@@ -45,3 +45,13 @@ The coefficient-height term in that theorem matters because the set
 of odd dates can change with the starting integer. This packet makes
 no assumption about a separate announcement of results by Alpöge
 and a collaborator. No external proof has been reverified here.
+
+## Subsequent cross-checks
+
+During this pass I checked later heads for related work, including
+the [polynomial observations in PR 234](https://github.com/GettysburgResearch/collatz/blob/6af041c96d954c6876041ee2695b5811a1c163bc/research/integer-fibres-20261212/directions/FAMILIES.md),
+the [passage operators in PR 236](https://github.com/GettysburgResearch/collatz/blob/aeb629d40907cff63813649932ffada17fb5361d/research/dec12_integral_orbits/ladder/PRESSURE.md)
+and the [multiple-track carry estimates in PR 237](https://github.com/GettysburgResearch/collatz/blob/f68cda5324fe4fe85331ca250b385e5e543c0428/research/delayed-parity-20261212/cycles/CARRY_BUDGET.md).
+The synchronized ordinary predecessor construction can use
+[PR 231's logarithmic routing theorem](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/trit/LOGARITHMIC.md).
+These references are pinned to the versions consulted.

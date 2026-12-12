@@ -20,8 +20,8 @@ p and q be coprime.
 Take any date a. One of the following holds.
 
 * The block from a through \(a+q-1\) has a value above X.
-* There is an \(n\ge a\) and there are integers \(d\ge3\) and
-  \(v>0\) odd with
+* There is an \(n\ge a\), an integer \(d\ge3\) and
+  an odd integer \(v>0\) with
   \[
      y_{n+q}=2^d y_n+v,\qquad 3v+1<2^d.                          \tag{1}
   \]
@@ -86,3 +86,96 @@ If \(y_i=o(i^2)\), for every fixed K all states through \(Kq\)
 are less than X once q is sufficiently large. In §1 take \(a=0\).
 The visit above X implies \(n+q>Kq\). Thus \(n/q\to\infty\).
 Choose \(m=n+q\) or \(m=n+q+2\) by (2), proving (3).
+
+## 3. Many different upper partners at multiples of the lag
+
+There is a related count using all multiples of q at once. Put
+\[
+ e_i=\log(1+1/(3y_i)),\qquad
+ L=\#\left\{j\ge1:\ \sum_{i=a}^{a+jq-1}e_i > j\lambda\right\}.
+\]
+This is finite since \(e_i\to0\). It is at least h if the first
+\(hq\) states from a are at most X.
+
+There are at least L **distinct** upper partners z in (1), now
+allowing the two dates to differ by any nonzero multiple of q,
+in either order. Both dates are at least a. To see this put
+\(s_i=\sum_{k=a}^{i-1}g_k\), and for each \(r=0,\ldots,q\)
+form the infinite list
+\[
+ z_{r,j}=2^{s_{a+r+jq}-jp} y_{a+r+jq},\qquad j\ge0.
+\]
+Each list tends to zero because
+\[
+       z_{r,j}=3^r y_a
+          \exp\left(\sum_{i=a}^{a+r+jq-1}e_i-j\lambda\right).
+\]
+There are no ties by oddness and injectivity. Sort each list
+in decreasing order. At \(r=0\) the entry with index zero has
+rank \(L+1\). The list at q is the initial list with index zero
+removed, the remaining indices decreased by one and the labels
+multiplied by \(2^p\).
+
+Fix \(1\le k\le L\). The top k indices change between the
+first and last lists, since decrementing the members of a finite
+nonempty subset of positive indices by one changes the subset.
+There must be a transition between adjacent lists in which a
+top-k index loses its place to one outside. The label update
+at each fixed index is \(z\mapsto (3+1/y)z\), with y the actual
+odd state. Even when the lost index had rank less than k,
+the selected upper partner will use **rank k** in the old order.
+If u is the overtaking label and
+w is any top-k label it overtakes, and b is the old label of
+rank k, then
+\[
+              3u<3b\le3w<(3+1/y_w)w<(3+1/y_u)u .
+\]
+Divide by the dyadic power on b to give
+\(3\cdot2^d x<3z<2^d(3x+1)\) for the states x on u and z on b,
+where d is the difference of their dyadic exponents. This requires
+\(d>0\), by multiplying through by \(2^{-d}\) if \(d\le0\).
+Then \(v=z-2^d x\) is positive and odd, and \(3v+1\le2^d\).
+Equality would force identical updated labels on b and u, hence
+is impossible. This proves (1) for the pair.
+
+The choices for different k have distinct b slots, hence distinct
+upper partners by injectivity. This argument extends the descending
+rank count to a half-infinite list with a deleted initial term.
+There is also a bound on the corrections at the top ranks.
+Let \(J_r(k)\) be the set of indices in the top k of row r.
+For each \(1\le k\le L\),
+\[
+      \sum_{r<q}\sum_{j\in J_r(k)}e_{a+r+jq}< k\lambda .
+\]
+Indeed the product of the top k labels at the next row is at
+least the product of the k updated labels, with strict inequality
+at some transition by the change of index sets just proved.
+The product at row q is exactly \(2^{kp}\) times the initial
+product. Taking logs gives the claim.
+
+All these top-rank slots are confined to a finite interval. Put
+\(E_a=\sum_{i\ge a}e_i\), finite by [Reciprocal.lean](Reciprocal.lean).
+The kth label in row zero exceeds \(y_a\). At each transition
+the kth largest grows by at least a factor of three, by the
+update rule. Thus each selected slot has \(z_{r,j}>3^r y_a\).
+The display for this label gives \(j<E_a/\lambda\). This
+also bounds the index of each upper partner b. These necessary
+conditions do not exclude escape.
+
+## 4. Formal status
+
+[Rotation.lean](Rotation.lean) proves §1 in
+`OddRotation.Path.inversion` including the final crossing,
+the visits on either side, and the arithmetic and ninefold
+conclusions. It assumes the odd recurrence and injectivity.
+The threshold parameter is supplied by the equivalent relation
+\((3+1/X)^q=2^p\). Sections 2 and 3 are written arguments.
+
+Use Lean 4.36.0 with Mathlib and run
+
+```bash
+lean -DwarningAsError=true Rotation.lean
+```
+
+The three printed axiom checks use only `propext`,
+`Classical.choice` and `Quot.sound`.
