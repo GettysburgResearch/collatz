@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can a clock shift on a rational grid be ignored?
+
+[Multiplication by a power of two](pointwise/Pointwise63MeshJumps.md) proves a proposed obstruction to that shortcut. For every nonconstant binary label on odd outputs, the mean disagreement through \(\sqrt m\) doublings on a mesh with denominator \(3^m\) cannot decay at any polynomial rate. The result includes labels that need not be invariant. [Lean](pointwise/Pointwise63MeshJumps.lean) checks the path splitting and the mass contributed by units. The limiting estimate uses the joint approximation below.
+
 ## Does the elapsed time reveal the intermediate rational label?
 
 [Endpoint and elapsed time](symbolic/Symbolic63Conditioning.md) proposes a joint approximation by a product law after k odd steps when the assigned denominator is \(3^r\) with \(r\ge3k/2\). It allows a different exceptional set of endpoints at each time. The elapsed time and endpoint together still give the source modulo \(3^{r-k}\). This is a written extension of the real mixing estimate.
