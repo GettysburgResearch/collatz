@@ -116,3 +116,14 @@ odd states display the prescribed word somewhere in $[A,A+C]$.
 terminal real remainder is carried backwards.
 [Tests](bands/check_interior.py) include the greedy basis inequality.
 The compactness and Subspace Theorem arguments are written.
+
+## Checking parity much later on a common translate
+
+[Distant parity bits](translates/LATE_HAMMING.md) proposes that a
+random common high part detects all nonterminating offsets
+$x\le 2^{m/\log^3(2m)}$ simultaneously with probability tending
+to one. It uses m parity comparisons after a delay of $24m$.
+The [Lean check](translates/LateHamming.lean) covers the
+deterministic gap and two-branch restrictions. The probability
+proof is written, and the further density consequence has
+external inputs. A delayed finite path can give a false positive.
