@@ -271,7 +271,9 @@ made less than \(d(1-d)\). By
 [PR229, Pointwise63Boundary (4)](https://github.com/GettysburgResearch/collatz/blob/4f444880aa53850e13c88142e48fc6cda227aebd/research/pursuit-20261211/pointwise/Pointwise63Boundary.md)
 the fraction of adjacent disagreements on \([2^n,2^{n+1})\) at
 integer n is also \(\gg_d1/\sqrt n\), with an endpoint error that is
-exponentially small. Its matching upper bound is counted fusion.
+exponentially small. The cited rotation comparison only uses the mark
+identities at heights comparable to the current octave, so a fixed
+low cutoff does not affect it. Its matching upper bound is counted fusion.
 This strengthens the subsequence result there and the necessary
 weighted divergence in [ROTATION](../noether/ROTATION.md).
 It is consistent with either answer to the Collatz problem. In
