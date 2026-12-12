@@ -270,7 +270,7 @@ pair $(w,a)$.
 
 For this assertion a small-ball bound for the unconditional
 real law alone would not control the supremum. Instead we
-use positivity on the two sides and a fine common grid.
+use positivity on the two sides and Fourier smoothing.
 Put $p=\lfloor\sqrt n\rfloor$, $U=2^{-p}$. First we claim
 $$
      \sum_{w,a}\sup_u

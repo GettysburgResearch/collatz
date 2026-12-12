@@ -377,3 +377,27 @@ The argument permits a bounded mark determined by the order of
 gaps elsewhere, or by the multiset on the swap range. It gives
 no pointwise statement for a prescribed complete gap word.
 The onset is ineffective because of (2) and MACRO.
+
+## 5. Verification boundary
+
+[Hot.lean](Hot.lean) checks the arithmetic of both recurrences
+in §1 and [OVERHANG §2](OVERHANG.md). The clock D in the
+file is $d_j$ for mixed trit conductor and $Q_N-Q_j$ for
+pure cofactor. The second clock U is identically zero
+in the first case and equals D in the second. Theorem
+`TritHot.Path.unroll` gives the integer vector
+identity for arbitrary disjoint blocks covering the carries.
+Theorem `TritHot.excludes` excludes an integral
+relation by 2-adic separation under the explicit size
+inequality on every pair of nonzero terms. The interval
+factor T absorbs the fixed cofactor d when applying that
+theorem. The carry lemma for a one-trit denominator drop
+is `TritHot.cold_drop`, with the other cases in
+`TritHot.cold`.
+
+[check_hot.py](check_hot.py) verifies the carry and
+reverse-phase identities and swap bound in finite examples,
+and compares direct chronological trajectories to the
+mixed-modulus decoding in [SLIDING](SLIDING.md). The
+Subspace Theorem, choices of scales and probability
+estimates are written proofs.

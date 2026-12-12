@@ -343,6 +343,12 @@ predicts $(3/2)^{k+o(k)}$ starts for k even departures and
 locates them on the exponential scale, using the inverse entropy
 arguments in PR 231.
 
+[Revealing future bits](horizon/PREDICTION.md) gives a
+threshold for conditional decay as a function of frequency
+under the hypotheses of the real correction theorem.
+[Displacements at growing widths](horizon/THIN_WIDTH.md)
+treats sufficiently large entropy dimension.
+
 [Fourier decay for real displacements](horizon/RAJCHMAN.md)
 uses [recurrence in scale](horizon/RECURRENT_SCALE.md) to
 propose decay at all real frequencies under positive entropy
@@ -650,6 +656,10 @@ clock retained. For odd moduli through $\exp(m^{1-\delta})$
 they propose error $O_{A,\delta}(\exp(-A(\log m)^2))$, where
 m is the smaller of the observation time and the bit length
 of the interval.
+
+[Hot.lean](backward/Hot.lean) verifies finite arithmetic
+for the mixed phase estimate. [Finite checks](backward/check_hot.py)
+compare the mixed phases and progression endpoints.
 
 [Primitive trit phases](backward/HOT.md) proposes decay faster
 than $\exp(-A(\log h)^2)$ for each A at trit depth h, allowing
