@@ -66,6 +66,9 @@ from the factor \(U_j\) in the proof. In contrast the *unweighted*
 signed currents of [CURRENT](CURRENT.md) in the lower part of this
 slope range detect all failures.
 
+[PR230, physical-clock increments](https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/ramanujan/INCREMENTS.md)
+uses this same discrepancy D and identifies the surviving
+signed mass without grade restriction.
 The survival product is also used in
 [PR232, Ternary potential](https://github.com/GettysburgResearch/collatz/blob/fa63693e44312363bec66d8d3acb71dd55c68248/research/pointwise-20261212/grid/DYNAMICS_RIESZ.md)
 and [PR233, Trit Poisson](https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/backward/TRIT_POISSON.md).
@@ -191,7 +194,9 @@ satisfies
          2\sum_{x\le3Y}D(x)U(x)=2H(2Y)-H(Y)-H(3Y)
 \]
 for integral Y, and up to \(O(1/Y)\) for real \(Y\ge1\).
-This uses \(U(2x)=U(x)\) and the odd predecessor identity in §1.
+Indeed the even inflow through \(3Y\) is \(H(3Y)/2\) and the
+odd inflow is \(H(2Y)-H(Y)/2\), using \(U(2x)=U(x)\) and the
+odd predecessor identity in §1.
 Integrate in \(\log Y\) as in [CURRENT §3](CURRENT.md).
 It follows that \(\bar U\) exists and
 \(\sum D(x)U(x)=\nu\bar U\). Now (4), (6), the tail estimate

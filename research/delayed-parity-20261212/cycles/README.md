@@ -10,7 +10,9 @@ The period upper bounds use the classical rational Subspace Theorem. With the **
 
 ## Comparisons between shifted parts of a cycle
 
-The following results use strict fourfold spread, with extensions to \(o(p)\) large visits at the end of each note.
+* [Affine prediction](AFFINE.md) uses classical finite Diophantine type and allows \(o(p)\) visits at or above \(4s\). For any fixed m, an affine predictor of \(a_i\) from m shifted valuations has a positive lower bound on the entropy per date of every fixed-length error block in the limit, unless at least one shift has phase \(h(\sum_i a_i)/p\) within \(O_m((p/s)^{1/m})\) of a rational of bounded denominator. The test excludes only \(o(p)\) shifts. Coefficients may vary with the cycle.
+
+The next results use strict fourfold spread, with extensions to \(o(p)\) large visits at the end of each note.
 
 * [Mixed valuation differences](MIXED.md) gives positive-density separation for all sufficiently large shift orders using classical finite Diophantine type. With the Chudnovsky input the order cutoff drops to four. For any two chronological shifts h,k of additive orders at least four, \(a_i-a_{i+h}-a_{i+k}+a_{i+h+k}\) is nonzero on a positive fraction of dates. There is also a four-column criterion covering all quadruples with pairwise shift orders at least 13. With \(o(p)\) large visits the mixed result applies for every h whose winding order is at least four and all but \(o(p)\) k, uniformly.
 * [Shared prime factors](RAYS.md) separately assumes [OpenAI, effective truncated Vojta inequality, Theorem A](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L252-L266). This is an unverified external preprint assumption. For fixed \(\epsilon,\delta>0\) only boundedly many shifts h can have \(\gcd(x_i,x_{i+h})\ge s^\delta\) on at least \(\epsilon p\) dates. This holds also for the radical test \(\operatorname{rad}(x_i x_{i+h})\le s^{2-\delta}\). Each exceptional shift forces one exact ratio from a fixed finite list on all but \(o(p)\) exceptional dates. The bounded number of exceptional shifts persists with sparse large visits.
@@ -18,13 +20,14 @@ The following results use strict fourfold spread, with extensions to \(o(p)\) la
 
 ## Reproduction
 
-Run the five Python scripts below from this directory with assertions enabled and Python 3.10 or newer. They use standard library integer and rational arithmetic. All passed in this checkout. These are finite checks accompanying written arguments.
+Run the six Python scripts below from this directory with assertions enabled and Python 3.10 or newer. They use standard library integer and rational arithmetic. All passed in this checkout. These are finite checks accompanying written arguments.
 
 ~~~sh
 python3 -B check_grouped.py
 python3 -B check_frequencies.py
 python3 -B check_wiener.py
 python3 -B check_mixed.py
+python3 -B check_affine.py
 python3 -B check_rays.py
 ~~~
 
@@ -32,4 +35,5 @@ python3 -B check_rays.py
 * The frequency test checked 65 positive polynomial coefficients, both mechanical return words of lengths 12 and 41 at all three tilt pairs, and both frequency margins.
 * The Fourier test checked all 972 words of a twelve-date block at all eight cuts against the two modular recurrences. The certified regularized means for five and seven dates were at most 3.192085 and 5.044935.
 * The mixed test checked the four wrap multiplicities, three exact Laurent polynomial identities and elementary shift-order calculations through period 80.
+* The affine test checked prime dilations and elimination on 2,178 cyclic arrays, plus 1,836 lifted grade identities.
 * The ratio test certified the phase-weighted upper rate below 0.528 bits per date for all 675 candidate slopes through five-step returns. It also checked 100 lifts of a two-step local example.

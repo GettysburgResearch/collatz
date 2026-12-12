@@ -4,6 +4,12 @@ Work with $T(2u)=u$, $T(2u+1)=3u+2$. **Open.** The estimates below
 sharpen what a missed start would entail. They do not prove that the
 signal of a missed start disappears.
 
+* [Three arms](TRIPLES.md) classifies the vanishing cases for the
+  first-merger coefficient of PR 233. [TripleTrap.lean](TripleTrap.lean)
+  proves the exact survival congruence for the delayed triple.
+  [The triple search](check_triples.py) also tests bounded configurations.
+* [Large grade spreads](WIDE.md) extends the coupling of PR 233
+  to spreads with sublinear logarithm in the elapsed time.
 * [Reflection](REFLECTION.md) gives a lattice law at one fixed
   date, including both odd counts and $c\log n$ terminal bits.
   Until the grades meet, the law agrees with two independent fair
@@ -48,8 +54,10 @@ the Lean import path.
 python -OB check_probe.py
 python -OB check_reflection.py
 python -OB check_fusion.py
+python -OB check_triples.py
 lean -DwarningAsError=true Recover.lean
 lean -DwarningAsError=true Reflection.lean
+lean -DwarningAsError=true TripleTrap.lean
 ~~~
 
 The finite script returned 31,674 decoder cases, of which 9,460 had
@@ -60,6 +68,8 @@ The [reflection tests](check_reflection.py) checked 462 transitions
 support on 13,482 coefficients, of which 2,247 were nonzero.
 The [fusion tests](check_fusion.py) checked 47,905 determinant cells
 and 70 laws including 352 cases of a date and law with a tie
-without fusion. Both Lean files checked with propext, Classical.choice and
+without fusion. The triple search found paths to distinct grades of
+range at least four on 12,908 nonexceptional configurations and
+checked 65,535 survival residues. The three Lean files checked with propext, Classical.choice and
 Quot.sound. No formalization of the asymptotic sampling results is
 claimed.

@@ -278,7 +278,7 @@ Use \(I=\{0,\ldots,L-1\}\), \(a=4\). Sections 2–4 apply verbatim.
 In particular for a positive fraction of k, \(\gg n\) different
 starts \(k y_i\) first hit 4 in groups with common
 \[
-                \big(\text{arrival time}+i,\ 
+                \big(\text{arrival time}+i,\quad
                         \text{arrival grade}+i\big)=(m+L,q+L).
 \]
 For \(D=1\), \(B_i=(L-i)/2\) so each m accommodates at most

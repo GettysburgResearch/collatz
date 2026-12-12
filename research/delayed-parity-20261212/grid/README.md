@@ -1,4 +1,6 @@
-# Delayed disagreements of two Haar parity tapes
+# Delayed parity disagreements and moving dyadic supports
+
+## Pairs of Haar parity tapes
 
 **PROPOSED written results.** Use \(T(2u)=u,\ T(2u+1)=3u+2\),
 and draw \(x\) with Haar binary law. For an integer displacement
@@ -37,7 +39,7 @@ sampled, making its grade binomial. No analogous averaging over
 the prescribed prefix of a fixed ordinary input has been established.
 These estimates do not rule out ordinary escape or cycles.
 
-## Finite diagnostics
+### Finite diagnostics
 
 Run from this directory with Python 3.11 or later using
 `python -OB check_capacity.py`. The script checks integer carry identities
@@ -55,3 +57,64 @@ isolated lines 85 odd release dates 34 grade checks 3805
 ~~~
 
 These sample ranges do not bound the asymptotic constants.
+
+## Moving dyadic supports
+
+For these results apply arbitrary words of affine branches
+\(F_b(x)=(3^b x+b)/2\). Write \(C_w\) for the slope,
+\(D(y)=\sup\{C_w:y\in F_w\mathbb Z_3\}\), and \(D_k\) for
+the same maximum up to length k. Put
+\(\rho=\tfrac34\log3-\log2\), with natural logs.
+
+* [G6](MAXIMAL_GAIN.md) gives an exact \(c_*A^{-2}\) tail
+  equivalent for D in ternary Haar measure and a Gaussian
+  transition for \(D_k\) on odd dyadic labels \(y=m/2^k\)
+  in \([Y,8Y)\). The count with \(D_k(y)>bY\) is
+  \(O_b(2^k/Y)\) for every \(b>0\). With **unrestricted** D,
+  this bound for positive labels and every b is equivalent to
+  boundedness of all positive orbits. Even \(Y=k\) suffices.
+  No negative-orbit hypothesis is needed for this criterion.
+* [G7](MOVING_TAIL.md) and [G9](FASTER_TAIL.md) count distinct
+  outputs of exact denominator \(2^n\) above \(e^{\alpha n}\)
+  from any fixed finite set of nonnegative seeds in exactly
+  n steps. This is also the count for arbitrary lengths from
+  an ordinary start with bounded orbit, using the whole finite
+  orbit as seed set. For \(0<\alpha<\rho\) the equivalent is
+  \[
+       \frac{2^ne^{-\alpha n}}
+           {4\rho\sqrt{\pi n(1-\alpha/\rho)}}.
+  \]
+  At \(\alpha=\rho\) the factor \(n^{-1/2}\) changes to
+  \(n^{-1/4}\) with an explicit constant. Above it the count
+  has a binomial large-deviation rate with a periodic profile
+  up to the fastest possible exponential rate. The new input
+  is a stretched exponential estimate for collisions of
+  histories with distinct final bits at high output.
+  G7 invokes PR 232 DYADIC_CORES with its dependencies.
+* [G8](TENSOR_GRID.md), conditional on the pinned OpenAI
+  preprint #0, gives a sharp asymptotic cost for representing
+  equality of outputs on this grid, allowing simultaneous
+  norm and divisibility errors. It also explains why the
+  adelic comparison in #1 holds for every arbitrary partition
+  of the history registers on this encoding. No part of G1–G7
+  or G9 requires either preprint.
+
+The first unresolved step here is a positive-label upper bound
+once inverse words go beyond the denominator depth, equivalently
+controlling ordinary sources beyond a fixed finite set.
+
+Run `python -OB check_moving.py` for exact integer and rational
+diagnostics. It compares inverse recursion with enumeration of
+ternary cylinders and checks discrepancy bounds on finite signed
+grids. It also checks the least-representative rule for distinct
+outputs and affine comparison identities on actual collisions.
+A run gave the following counts.
+
+~~~text
+maximal-gain residue tests 88572 signed grid tests 60
+canonical prefix tests 30800 primitive collision pairs 267 unequal lengths 103 zero K tests 357
+~~~
+
+All are finite checks. In particular the small examples exercise
+the identities in the collision proof at smaller cutoffs than the
+asymptotic argument uses.

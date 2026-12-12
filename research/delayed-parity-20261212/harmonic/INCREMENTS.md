@@ -60,8 +60,13 @@ representatives modulo \(3^{j+1}\), including zero as a candidate
 value. The threshold concerns escape only. Additional cycles are
 allowed on the left.
 
-There is a raw-date version using no infinite geometric sums, in §4.
-The argument is related to [PR233, all-depth comparison](https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/section/SURVIVAL.md)
+**Relation to prior work.** Section 4 recovers the raw-date
+coefficient argument from [PR230, physical-clock increments](https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/ramanujan/INCREMENTS.md)
+for comparison. That note proves the raw-date escape criterion
+in every coefficient norm above one and gives the full offset
+profile in Hardy spaces. The main test here instead takes the
+martingale of ordinary geometric-gap laws and the weighted
+maximum at **odd** positive addresses. See also [PR233, all-depth comparison](https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/section/SURVIVAL.md)
 and [PR232, weak first moment](https://github.com/GettysburgResearch/collatz/blob/fa63693e44312363bec66d8d3acb71dd55c68248/research/pointwise-20261212/grid/DYNAMICS_RIESZ.md).
 Here the sign comes from an exact martingale difference on the
 ordinary ternary grid. The only external analytic input used is
