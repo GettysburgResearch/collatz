@@ -55,8 +55,16 @@ The [infinite-measure proof](kepler/DITHER.md) uses
 [uniform noise](kepler/DITHER_SCALE.md) and
 [two observations](kepler/DITHER_JOINT.md).
 
-The norm estimate leaves open what happens at an individual
-positive integer.
+A companion [real-place proof](real/REAL.md) treats the same
+fixed Collatz clocks on the real line. More generally it proposes
+an \(L^2\) density for every unbiased Bernoulli convolution at
+a rational ratio strictly between \(1/2\) and 1. At \(3/4\),
+the two-bit clock with exactly one odd date, it gives a continuous
+density. The ingredients are a [rounding estimate](real/SPARSE.md),
+[periodic omission and sampling](real/FINITE.md), and
+[recovery from the integer part](kepler/ADIC.md).
+These marginal density estimates leave open the simultaneous
+test at a prescribed positive integer.
 
 ### The main inverse argument
 
