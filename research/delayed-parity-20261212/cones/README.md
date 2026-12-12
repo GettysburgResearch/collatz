@@ -119,6 +119,38 @@ and either sign. On escape the original positive test would
 attain both terms. This moving-threshold test gives a sufficient
 upper-bound target without assuming a rate on the bounded orbits.
 
+### Exact maxima and ranks
+
+[The peak](PEAK.md) proves that both \(W_l\) and \(\Delta_l\)
+have their maximum at \(-1\) at every depth. This part has an
+integer certificate and uses no ordinary mixing hypothesis.
+Writing \(c=\lim_l (2/3)^l\Delta_l(-1)\), one has \(1/2<c<3/4\).
+With the LP input, the largest refinement above a given positive
+integer is c times its largest normalized inverse slope times
+a factor in \([1,2]\), up to an error smaller than any power of
+the extra depth. This factor sums synchronized precursors among
+the integers \(2^d(x+1)-1\).
+
+[Ordered entries](RANKS.md) separate the individual slope
+from those additional precursors. Put
+\[
+ M=\sup_{x>0\ {\rm odd}}\frac1x
+      \prod_{\substack{n\ge0\\T^n x\ {\rm odd}}}
+                 \frac{3T^nx}{3T^nx+1}.
+\]
+Sort \((2/3)^l[\Delta_{j+l}(3^j+y)]_+/y\) over the pairs above
+in decreasing order. For every \(1\le R\le a\log l\),
+the entry of rank \(\lceil\binom lR/2\rceil\) multiplied by
+\(2^R\) tends uniformly to \(3cM/2\). The factor \(3/2\) comes
+from two gap words sending \(-1\) to the same dyadic. The same
+limits hold if each pair can choose a deeper positive probe.
+
+Consequently, for the count \(N\) at \(\epsilon=l^{-a}\), subtract
+the displayed two leading terms from \(\log(1+N)\) and divide by
+\(\log l\). This is bounded on escape and tends to \(-\infty\)
+if all positive orbits are bounded. This strengthens the sufficient
+condition in SIBLINGS §8 to a two-way test.
+
 ## Supporting arguments and first missing step
 
 [Small positive drift](SMALL_DRIFT.md) derives the two bounded
@@ -145,7 +177,7 @@ target 4.
 
 ## Reproduction and limits
 
-All five standard-library scripts were executed from this directory.
+All seven standard-library scripts were executed from this directory.
 
 ~~~sh
 python -X utf8 -B check_cones.py
@@ -153,6 +185,8 @@ python -X utf8 -B check_octave.py
 python -X utf8 -B check_one_excess.py
 python -X utf8 -B check_packets.py
 python -X utf8 -B check_siblings.py
+python -X utf8 -B certify_peak.py
+python -X utf8 -B check_ranks.py
 ~~~
 
 * [Record controls](check_cones.py) checked 98,292
@@ -179,6 +213,14 @@ python -X utf8 -B check_siblings.py
   its odd endpoint. The negative-address controls covered 167,950
   words, 120,986 outputs grouped by depth and 159 sparse lifts.
   The partial numerator identities covered 3,279 gap words.
+* [Peak certificate](certify_peak.py) proved
+  \(f_{16}(-1)\le3139757017/2147483648\) by integer upper rounding,
+  and checked the exact rational inequality \(b_3\le(107/200) f_3\).
+* [Rank controls](check_ranks.py) inverted 46,116 shifted targets
+  at depths 21, 28 and 35 under the specified excess caps. They
+  found exactly the 1,281 expected ties with separation at least
+  seven, as well as the distinct collision at distance six used
+  as a control.
 
 These finite controls do not test the analytic inputs, distributional
 limits, constants in the limiting bounds, or conjecture.

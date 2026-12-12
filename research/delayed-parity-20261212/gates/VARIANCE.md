@@ -166,3 +166,73 @@ Otherwise compactness, lower semicontinuity of M and continuity of
 the limiting process law would give a second minimizing list. The
 upper bound follows as in REALIZATION §6 by restricting to limiting
 lists satisfying both closed conditions.
+
+## 5. Other weights and the characteristic function
+
+There is a family of exact rate curves with the same initial
+precision range. Take a continuous nondecreasing weight w on
+\([0,1]\), positive for \(t>0\), such that \(w(t)/\sqrt t\) is
+nonincreasing there. This includes \(w(t)=t^\alpha\) for
+\(0\le\alpha\le1/2\). Let \(B_j\) indicate a disagreement of
+parities at date \(a+j\) and replace \(D_k\) by
+\[
+        \frac1k\sum_{j=0}^{k-1} w(j/k)\big(1-2\mathbb E_x B_j\big).
+\]
+The sharp bound, unique optimal triangle, rate and interior tail
+counts of §1 hold with (1) replaced by
+\[
+ \begin{split}
+ R_{c,w}(m)&=\max_Q\int_0^m W_m(s)\Pr(Q-As<Z<Q+Bs)\,ds,\\
+ W_m(s)&=\frac1{\pi\sqrt s}\int_0^{m-s}
+                                 \frac{w(s+u)}{\sqrt u}\,du .
+ \end{split}                                                     \tag{6}
+\]
+Use the maximizing center of (6) in (2).
+
+Indeed the limiting functional is \(\mathbb E\int w\,dJ\)
+by clock convergence and continuity of w. For fixed \(s>0\),
+\(w(s+u)/\sqrt u\) decreases in u. For fixed \(u>0\),
+\(w(s+u)/\sqrt s\) decreases strictly in s, since it is
+\(w(s+u)/\sqrt{s+u}\) times \(\sqrt{1+u/s}\). Thus the
+two packing steps after (4) still hold. First decrease s to
+\(S_i+y\) while keeping the actual positive lags u fixed,
+then move those lags down to fill \((0,m-S_i-y)\).
+This avoids evaluating w beyond 1 and gives (5) with
+\(W_m(S_i+y)\) in place of its kernel. The bound is strict
+for one triangle with \(r_i>0\). The same argument shows
+\(W_m\) is decreasing in s. Its ratio to the variance kernel
+is nondecreasing, since it equals
+\[
+            \frac12\int_0^1 w(s+(m-s)v)\,\frac{dv}{\sqrt v}.
+\]
+
+For clarity, these two properties suffice for the strict
+interval inequality in CROSSOVER §5 after scaling by m.
+The bound on maximizing centers uses only a decreasing weight.
+The translation and Jensen steps in (13) use an upper bound
+on the ratio of an earlier weight to the weight at the cut.
+The lower bound on the gain in (14) uses a lower bound on
+the ratio of a later weight to the weight at the cut. Both
+bounds for the variance weight therefore still hold here.
+All other constants in that comparison are unchanged. The
+uniqueness test by differentiation is valid for every positive
+integrable weight. This gives the same merging and rigidity
+conclusions. The kernels in (6), extended by zero, increase
+strictly with m on their positive range and are bounded by a
+constant times \(s^{-1/2}\). Thus the rate inversion and
+concentration arguments apply as before.
+
+In particular, for any \(0<|\xi|\le\sqrt2\) the statistic
+\[
+      \mathbb E_x\cos\!\left(\xi\,
+          \frac{Q_{a+k}(y)-Q_{a+k}(x)}{\sqrt k}\right)
+                         -e^{-\xi^2/4}
+\]
+has exactly this rate for
+\(w(t)=\lambda e^{-\lambda(1-t)}\), \(\lambda=\xi^2/4\).
+Indeed in the G14 limit apply Itô's formula to
+\(e^{-\lambda(1-t)}\cos(\xi X(t))\).
+Since \(d[X]=(dt-dJ)/2\) and \(dJ\) is supported at zero,
+the drift is \(w(t)\,dJ(t)\). The required weight condition
+holds since \(\lambda\le1/2\), and the observable of the
+terminal gap is bounded and continuous.

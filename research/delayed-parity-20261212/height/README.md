@@ -16,6 +16,13 @@ $T(2u)=u$, $T(2u+1)=3u+2$. Universal convergence is open.
   exception, including starts whose outside radical is small.
   All effectivity assertions here assume the indicated external
   input. We give no practical numerical cutoff.
+* [Polynomial precision](PRECISION.md) counts dyadic scales with
+  unusually accurate polynomial predictions, by the quantitative
+  Subspace Theorem. For a hypothetical exponentially escaping
+  orbit with algebraic corrected height of degree d it gives a
+  logarithmic improvement to the extra-halving bound of PR 233
+  outside a set of dyadic scales of density zero. Locating the
+  exceptions effectively uses an additional preprint assumption.
 * [Joint cancellation](PLACES.md) is the arithmetic tool. Its
   last section gives a classical proof with outside prime
   multiplicities charged in full and ineffective constants.

@@ -27,6 +27,35 @@ at date \(a\), counting dates from zero.
   The proof combines a cumulative budget for dyadic residues,
   a heat equation bound on the limiting martingale, and a
   Gaussian interval inequality.
+* [G14 and G15](ABSORPTION.md) give the full joint process at
+  this crossover. The normalized count gap follows Brownian
+  motion of variance rate one half. On certain intervals
+  determined by the limiting shared grade and the narrow
+  dyadic residues of \(g3^q\), it freezes on first hitting
+  zero until the end of the interval. Only finitely many such
+  intervals occur almost surely. G15 computes them explicitly
+  for sparse sums of rational powers of two and three with
+  fixed-prime or small coefficients. An extension to
+  coefficients of small radical uses the conditional tangent
+  input. [REALIZATION](../gates/REALIZATION.md) characterizes
+  all attainable patterns and counts the shifts giving each.
+* [G18](DEVIATIONS.md) and [VARIANCE](../gates/VARIANCE.md)
+  give exact exponential counts for fixed deficits in the two
+  ratios. Among families of \(2^{(1-m+o(1))k}\) odd shifts
+  modulo \(2^k\), the sharp absolute-gap deficit requires a
+  single triangle occupying the final fraction m of the
+  time range. The sharp Hamming deficit requires one occupying
+  the initial fraction m. For \(0<m<1\) simultaneous deficits
+  at these thresholds cost strictly more in the exponent.
+* [G16 and G17](EFFECTIVE.md) give a quantitative clock estimate
+  and a separate conditional effectivity result. At dates with
+  unequal counts the empirical distribution of paired d-letter
+  words, with mass normalized by the full length N, differs
+  from uniform of the same mass by expected total variation
+  \(O(\sqrt{d\log\log N/\log N})\). Assuming the effective
+  logarithmic tangent input of [TANGENT](../cycles/TANGENT.md)
+  gives algorithms for constants in G1 and convergence
+  thresholds in the G3 moment estimates and G12 minima.
 * [G3 and G4](RELEASE.md) give the sharp uniform time scale for
   independent Brownian fluctuations after the common prefix.
   At every growing \(k=o(\sqrt a)\), uniformly in the odd part,
@@ -50,8 +79,9 @@ at date \(a\), counting dates from zero.
   via the ineffective input of G1.
 
 The proofs cite proposed inputs at the exact pins in the notes.
-There is no Lean formalization here. The lower and diffusion
-estimates invoke the p-adic Subspace Theorem and are ineffective.
+There is no Lean formalization here. The classical lower and
+diffusion estimates invoke the p-adic Subspace Theorem and are
+ineffective. G12–G14, G16 and G18 require no December 11 preprint.
 The first pointwise obstacle is that the common low prefix is
 sampled, making its grade binomial. No analogous averaging over
 the prescribed prefix of a fixed ordinary input has been established.
