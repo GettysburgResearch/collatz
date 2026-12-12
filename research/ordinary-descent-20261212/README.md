@@ -55,6 +55,10 @@ problem is that many words can cover the same residue.
    allow arbitrary branching, and concatenation attains the
    endpoint. [Multiplicity](trit/MULTIPLICITY.md) counts exact
    clocks above the critical mean gap.
+   With all gaps at most five, [decision times](kepler/FIVE.md)
+   gives pathwise bounds on every finite moment of waits and proves
+   Haar occupation for the fair chain from every starting unit on
+   paths that avoid absorption.
 4. [Stationary ergodic gaps](trit/ERGODIC.md) retain the
    smaller of the gap entropy and \(\log3\) per ternary digit.
    [Prescribed empirical laws](trit/GENERIC.md) constructs paths at
