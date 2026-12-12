@@ -174,3 +174,23 @@ The argument requires a board near the top of the shifted powers.
 It leaves a gap between the exponents \(1/4\) and \(1/2\) in (1).
 It does not exclude long stretches of matching parities at earlier
 dates.
+
+## Lean verification boundary
+
+[Displacement.lean](Displacement.lean) uses Lean and Mathlib 4.36.0.
+It checks on the actual shortcut iterates the bit obstruction for
+a common-grade block with contracted intercepts, equation (2) for
+arbitrary finite windows under the exact binary averages, and a
+fourth moment bound of \(3(b-a)^2\) by direct averaging. In particular,
+for every positive upper bound K on the final absolute-gap mean,
+the theorem named obstruction proves
+\[
+    \left(\mathbb E\sum_{a\le t<b}M_t\right)^3
+                              \le 12K^2(b-a)^2 .
+\]
+It also proves monotonicity of the absolute-gap mean, its identity
+with the expected number of mixed departures from zero, and its
+value one just after the first mixed departure. The probability
+estimates in §2, counting in §3 and asymptotics remain written
+arguments. The finite calculations do not use an imported merger
+theorem.

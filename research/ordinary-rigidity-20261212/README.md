@@ -165,3 +165,5 @@ In particular if a binary label is invariant above a fixed height and has mean s
 [Displacement estimates](iris/DISPLACEMENT.md) use changes of digits in powers of three to show H(h) grows at least as fast as any power below one quarter of log |h|. Thus the limiting constants in the label disagreement formula grow without bound as the displacement grows. The limit in height comes first.
 
 [Long agreement restrictions](noether/BREAKS.md) bound the fraction of dates that can be covered by any fixed number of long agreements in the translation tests for a nonzero shift. The estimate uses the p-adic Subspace Theorem. The tests could still fragment into many short agreements.
+
+[Finite displacement proof in Lean](iris/Displacement.lean) formalizes the bit obstruction, the second and fourth moment bounds, the cubic capacity inequality and the local time count for grade differences under uniform dyadic sampling. The asymptotic lower bound still needs the written digit count and probabilistic estimates.

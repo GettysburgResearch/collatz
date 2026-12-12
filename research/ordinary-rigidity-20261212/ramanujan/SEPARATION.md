@@ -39,7 +39,7 @@ The key is that the simultaneous grid argument works even at **one common starti
 \[
                   1+\gamma a_i-\mu s_i^*\ge\kappa>0 .
 \]
-One may use any subinterval of the v population with length \(2^{\rho m+o(m)}\) provided
+One may use any subinterval of the v population with length \(2^{\rho m+o(m)}\) for \(0<\rho\le1\), provided
 \[
                   \rho+\gamma a_i-\mu s_i^*\ge\kappa'>0
 \]
