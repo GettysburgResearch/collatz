@@ -222,3 +222,13 @@ and the subset whose terminal numerator lies in the first period
 by enumerating the possible numerators separately. The truncation
 tests include q outside the range of (1), since the exact finite
 arithmetic does not use that range. Run with assertions enabled.
+
+[Grid.lean](Grid.lean) checks the finite path equivalence and
+the congruence at each odd denominator, the unique representative,
+the input and output progressions, uniqueness of the full word
+at a fixed grade, and the first-period implication. Its path
+relation uses odd numerators after each division, exactly fixing
+the full valuations. The sums, the error bounds and the limits
+are written mathematics. The file was checked using
+`lean -DwarningAsError=true Grid.lean` with Lean 4.36.0 and
+the corresponding Mathlib snapshot.
