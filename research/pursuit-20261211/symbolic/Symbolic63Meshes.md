@@ -599,3 +599,14 @@ on f. This proves again that the full upper-lift statistic in
 strictly negative upper limit otherwise. The entrance term
 alone gives strictness, without a positive predecessor-density
 input.
+
+## Verification boundary
+
+[Symbolic63Meshes.lean](Symbolic63Meshes.lean) uses
+[Decode.lean](../arithmetic/Decode.lean) and stock Lean 4.36.0.
+It verifies existence and uniqueness of the odd part, the complete
+parent formula behind (13), and the equivalence between a whole
+positive gap path and its single affine relation with the assigned
+denominators cleared. It also verifies determinism at fixed length.
+The Fourier, approximation, sampling and profile estimates remain
+written mathematics.
