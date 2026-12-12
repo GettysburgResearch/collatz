@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can one detect a single orbit escaping to infinity?
+
+[One bit and one divisibility test](pointwise/Pointwise63Plateau.md) looks at the affine offset B of \(m=128d\) fair bits. Require bit m of B to equal one and its lower m bits, taken as an integer, to be divisible by \(3^d\). The proposed limit of \(3^d\) times this probability weighs exactly the escaping starts. A fixed real window suffices. The same limit persists over a growing range of translations outside an exceptional set of dates. [Lean](pointwise/Pointwise63Plateau.lean) checks the tests and a counting inequality. Proving that this limit is zero would still leave the question of additional cycles.
+
 ## What does the finite sum look like just below 1?
 
 [One logarithmic interval](arithmetic/ANNULUS.md) computes a proposed limit from j independent geometric gaps, with a congruence at 1. In a factor-\(4/3\) interval of distances below 1, weighting by reciprocal distance gives a limit of \(\frac12\ln(4/3)\) times the density of starts reaching 1. Removing that weight and counting the entire interval up to a cutoff gives a nonconstant logarithmically periodic profile with mean half the density. [Lean](arithmetic/Annulus.lean) checks the finite identities. This argument avoids the real density theorem, using cancellation in fixed residue classes, ternary smoothing and first-visit geometry. The sharp lower bound remains open.
