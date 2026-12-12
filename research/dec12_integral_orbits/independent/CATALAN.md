@@ -355,3 +355,24 @@ The estimates do not transfer the infinite mean to the forward
 path. Even a uniform rate in (1) for all targets leaves that
 distinction. This note neither rules out escape nor excludes
 a nonstandard positive cycle.
+
+## Finite replay
+
+From this directory, with Lean 4.36.0 and Mathlib
+[fc4f59e5](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+on the Lean path, run
+
+~~~sh
+lean -DwarningAsError=true Catalan.lean
+python -X utf8 -B check_catalan.py
+~~~
+
+[Catalan.lean](Catalan.lean) checks the word-swap identity, a
+duplicate-free inverse enumeration equivalent to the ordinary
+terminal-minimum condition, the stronger affine enclosure from §2,
+the exact cell recurrence and its linear moment identity before
+normalizing by $2^n$. It does not formalize the Fourier or limiting
+arguments. [The integer check](check_catalan.py) tests the inverse
+rows, a complete period of endpoint trits through depth 14 and a
+separate forward enumeration at depth 12 for targets at most 24.
+These checks are independent of the asymptotic proof.
