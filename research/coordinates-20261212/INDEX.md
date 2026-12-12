@@ -375,6 +375,11 @@ a large correlation with any joint endpoint and count test.
 The two-lift comparison there is based on the Subspace Theorem
 and the S-unit equation theorem.
 
+[Quadratic harmonic series](section/QUADRATIC.md) gives a power
+bound outside rational arcs for any bounded endpoint and grade
+test, and proposes uniform harmonic convergence on the full
+two-parameter torus for centered marks with decaying errors.
+
 [Disk algebra tests](section/DISK.md) express the full question
 as a kernel problem and the escape question as range membership
 for a compact perturbation. [Disk.lean](section/Disk.lean)
@@ -399,6 +404,14 @@ also checks full oriented states through 13 bits.
 bounds up to arbitrarily small losses in the exponent
 $d(d-1)/4$ for d affine copies. For three starts the octave
 frequencies of complete separation are summable.
+
+[Quantitative comparison with Brownian motion](backward/RATES.md)
+uses the Fourier one-norm estimate. [Leading coefficient](backward/VANDERMONDE.md)
+proposes the exact first-merger exponent $d(d-1)/4$ with a power
+remainder and a harmonic coefficient from the expected Vandermonde
+product of the grades. A zero coefficient forces decay faster
+than every inverse power. The upper bound also supplies the
+endpoint exponent in the next estimate.
 
 [Survivors in a growing family](section/POPULATION.md)
 extends the separated-arm exponents to the event that any
