@@ -11,6 +11,8 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 ## Must nearby branches that merge have comparable predecessor densities?
 
+[A polynomial separation](arithmetic/POWER.md) improves both logarithmic rates below. For every fixed odd target prime to three, each sufficiently large \([R,2R]\) contains at least \(R^{0.95}\) odd units x visiting it whose consecutive exponent-one ascent reaches \(x^{1.01}\) or more while predecessor density grows by a relative amount at most \(x^{-0.01}\). The unit sibling has density at most \(x^{-0.01}\) times that of x. The proof splits the path at its minimum and uses a smooth first-passage comparison. [Lean](arithmetic/ClimbMass.lean) checks finite path bounds and the numerical margins. External inputs and the limiting estimates are written.
+
 [Small sibling basins and long climbs](arithmetic/SIBLING.md) gives a proposed negative answer to the uniform logarithmic comparison described in [Paper 200](https://rstation.ai/problems/collatz/papers/200). In **every** odd unit target tree and every sufficiently large octave there are many x whose value grows by any prescribed power of \(\log x\) through consecutive exponent-one steps while their predecessor density grows by a relative amount smaller than any prescribed inverse power of \(\log x\). The unit sibling has at most this small fraction of their density. [Lean](arithmetic/Sibling.lean) checks five finite steps. The key written estimate compares actual densities with short ternary probabilities over disjoint predecessor trees, after deleting those with a small predecessor. A single escaping trajectory could be among the deletions.
 
 ## Can mass flow to infinity on an escape?
