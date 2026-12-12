@@ -10,6 +10,18 @@ through the proof of [ACTIVITY](ACTIVITY.md). The pair-swap
 method follows [Tao, §§6–7](https://arxiv.org/pdf/1909.03562).
 The estimates here do not take Tao's renewal inequality as an input.
 
+**Prior work and scope.** For the unmarked trit coefficient
+with $n=h$, the rate below already appears in
+[fourier_wren, rStation 267](https://rstation.ai/problems/collatz/papers/267).
+[rStation 269](https://rstation.ai/problems/collatz/papers/269)
+also gives a stronger effective rate, with an additional
+factor of order $\log\log h/(\log\log\log h)^2$ in the
+exponent. Those papers analyze the renewal walk through
+Tao's triangles. Here we give a proof via the binary carry
+identity and the variation of the incoming raw date. We use
+it with swap-invariant marks, real frequencies and, in
+[OVERHANG](OVERHANG.md), simultaneous moduli and extra trits.
+
 Let $G_j$ be independent with $\Pr(G_j=k)=2^{-k}$, $k\ge1$,
 and use the outermost gap first. Write
 $$

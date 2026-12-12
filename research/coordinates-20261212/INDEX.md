@@ -433,7 +433,9 @@ binary digits, almost every input has a normal Collatz parity
 tape, jointly independent in empirical frequencies of its
 binary digits. This applies also to polynomial images and in
 the opposite direction from a parity source to ordinary digits.
-The dimension argument uses two conditional futures at a cut.
+[Intersection.lean](section/Intersection.lean) checks how two
+conditional futures determine the common slope up to a bounded
+number of high bits when their inputs differ early.
 It does not establish normality for any ordinary integer.
 
 [Explicit deviation exponents](section/DEVIATIONS.md)

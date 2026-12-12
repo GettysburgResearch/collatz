@@ -6,8 +6,9 @@
 step of [MARKED](../section/MARKED.md), [Tao §6](https://arxiv.org/pdf/1909.03562)
 and the mixed modulus argument cited in
 [PR225](https://github.com/GettysburgResearch/collatz/blob/bdcaaa01525a00fa1b07e5758eb42dbe7867e597/research/astra-open-range-20261130/explorer_a/LOCAL_TERNARY_PROGRESSION_LAWS.md).
-Here the precision is stronger and the extra digit range is
-smaller than a fixed proportion. Write
+Relative to PR225 we use a smaller range of extra digits and
+obtain a smaller error in that range. See [HOT](HOT.md) for
+the prior unmarked scalar bounds of fourier_wren. Write
 $$
  \mathcal E_A(n)=\exp(-A(\log n)^2),
           \qquad \nu=\log2-\tfrac12\log3,\qquad \gamma=\log_2 3 .

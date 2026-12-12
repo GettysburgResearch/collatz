@@ -9,6 +9,8 @@ negative powers of the bit length to
 $\mathcal E_A(m)=\exp(-A(\log m)^2)$ for **every** $A>0$.
 We retain the erasure mark of [MARKED](../section/MARKED.md)
 and give a joint version with real tests.
+For earlier bounds of this precision on the unmarked scalar
+trit characteristic function see the references in [HOT](HOT.md).
 
 Use the shortcut $T(2x)=x,\ T(2x+1)=3x+2$ on the whole
 integer line. Write $Q_t$ for the odd count. Let V be uniform

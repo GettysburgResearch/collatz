@@ -342,3 +342,28 @@ in which the two conditional observations in §2 agree
 almost surely. The dimension bound does not eliminate
 these points. In particular the almost-sure normality result
 cannot be applied to a fixed positive integer.
+
+## 6. Finite verification and a counting version
+
+[Intersection.lean](Intersection.lean) verifies slope recovery
+and the resulting incidence inequality. Fix the first observed
+pair. Let S be the possible differences $(d,z)$ modulo $2^n$
+between the second pair and the first, and let $\mathcal A$
+be a list of distinct slope residues. For each $A\in\mathcal A$
+retain any subset $S_A\subset S$ satisfying
+$$
+                   z\equiv Ad\bmod 2^n,\qquad
+                           2^{b+1}\nmid d
+$$
+with $0\le b\le n$. Then
+$$
+             |\mathcal A|\min_A |S_A|
+                \le \sum_A |S_A| \le 2^b |S|
+$$
+for a nonempty list. Indeed each such point determines A
+modulo $2^{n-b}$, so it suffices to supply at most b high
+slope bits. Theorems recover, count and rate check these
+steps, including the powers-of-two cancellation on the
+actual differences. The entropy inequalities, construction
+of stationary limits, almost-sure statement and dimension
+bounds are written arguments.
