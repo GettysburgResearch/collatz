@@ -9,7 +9,7 @@ legal inverse paths is exactly
         H_2(\theta_*)=\theta_*\log_2 3.}                         \tag{1}
 \]
 Here \(H_2\) is binary entropy in bits. For specificity we prove
-that for each rational \(1/2<p<\theta_*\),
+that for each rational \(0<p<\theta_*\),
 almost every unit has a path of **limiting** frequency p.
 There is no assertion about an invariant absolutely continuous
 source at equality.
@@ -37,7 +37,7 @@ already specified ternary input.
 
 ## 1. Word bases with two available changes
 
-Fix a rational \(1/2<p<\theta_*\). Choose large integers
+Fix a rational \(0<p<\theta_*\). Choose large integers
 \(r,\ell\) in this ratio, \(p=r/\ell\), and put \(Q=3^r\).
 The integer position 1 of a block is the **outermost**
 inverse letter. For a block of length l with r ones at
