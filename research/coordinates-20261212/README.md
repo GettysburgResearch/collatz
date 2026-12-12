@@ -39,3 +39,23 @@ starting points. Their research claims retain their original scope.
 
 The strip calculation is independent of those proposals. No announced
 result on abc or absolute shtukas is required.
+
+## Two views of individual trajectories
+
+[The erasing rule](section/RULES.md) works on the nonnegative
+representative of an odd integer. The Wensink partial map has a unique
+inverse where defined. Adding one erasing rule restores an exact
+equivalent of full convergence. [Lean](section/Section.lean) checks
+both directions.
+
+[Endpoint Fourier test](horizon/ENDPOINT.md) bounds a fixed Fourier
+transform from below at the endpoints of every actual path. Its
+[Lean proof](horizon/Endpoint.lean) covers the finite error and charge
+bounds under the stated test hypothesis. A bound on the individual
+Fourier values sufficient to force many even steps remains open.
+
+Run the two Lean files with `lean -DwarningAsError=true` using Lean
+4.36.0, with Mathlib 4.36.0 for Endpoint. For separate bounded tests,
+run `python -B backward/check_strip.py` and
+`python -B horizon/check_endpoint.py` here. The former compares exact
+finite probabilities and the latter checks finite trajectories.
