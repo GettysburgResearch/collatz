@@ -88,3 +88,11 @@ by one plus the number of visits to odd states at least nine times
 the minimum plus two. [Real trace](backward/REAL_TRACE.md) proposes
 a pointwise density on the odd ternary grids and a law of rational
 landings conditional on a Fourier estimate in the recovered notes.
+
+[Erasure clock](section/CLOCK.md) proposes an upper bound for visits
+to a union of moving target trajectories on every translated interval.
+The erasure budget for a power saving rises from just below $m/6$ in
+the elementary argument to just below $m/(3(2-\log_2 3))$ in an
+interval of length $2^m$. This step uses a published second-moment
+bound for the ternary Syracuse law. Matching sharpness at the level of
+exponents uses the separate proposed lower bound of PR 231.

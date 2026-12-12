@@ -101,3 +101,20 @@ Run `lean -DwarningAsError=true HighVisits.lean` with Lean 4.36.0 and
 the imported Mathlib modules. The printed dependencies of
 `ReturnSheets.OddLap.high_visits` are `propext`, `Classical.choice`
 and `Quot.sound`.
+
+## Independent finite controls
+
+Run `python -B test_high.py`. For each odd s from 1 through 399,
+the test drops the cycle requirement and checks the lower output
+bound and disjointness **between** the three regions for all eligible
+odd y below \(40s\). It encountered 20,100, 10,175 and 130,325 inputs
+respectively. Injectivity within a region in (3) relies on being
+on a single cycle, so this control does not assert it on the larger set.
+
+Separately, with division exponents at odd steps,
+each between 1 and 4, the test constructs one representative of each
+positive rational primitive necklace of lengths 2 through 8 with
+\(g>1\). For all 4,849 words, 12,533 rows and 14,928 cuts it verifies
+the existence of a crossing and the product inequality from SHEETS,
+using the largest **unreduced numerator** in its gap term. This tests
+the row arithmetic only. The high-visit theorem is for integer cycles.
