@@ -385,3 +385,11 @@ $R\le\min(V,\exp((S/V)^A))$ for $N\ge R^\eta$, for each fixed
 signed sum, under persistent noncancellation at $V=o(S)$.
 [AllReturns.lean](translates/AllReturns.lean) checks the restart
 and summation inequalities. The proof uses COEFFICIENT above.
+
+[Matching real heights](directions/CLOCK_MATCH.md) treats the
+remaining proportional-derivative pairs for ordinary digit
+sources. It rules out any positive weight of equality of the
+limiting tapes without an actual aligned meeting. Together with
+TWINS and MEETINGS this gives a single limiting partition for
+every finite family, almost surely. See [ClockMatch.lean](directions/ClockMatch.lean)
+and [the checks](directions/check_clock_match.py).
