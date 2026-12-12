@@ -7,6 +7,8 @@ use **the infinite real series R**. We may still choose
 the endpoint scale after inspecting the ternary depth.
 We give a one-sided bound at all depths and agreement away
 from a sparse set. The test uses one fixed 3-adic address.
+[BOUNDED](BOUNDED.md) strengthens (2) to every depth in
+(1) with the extra real density input of PR 229.
 
 Write $v=3/4$ and $\nu=\tfrac12\log(4/3)$.
 Let $d_1$ denote the logarithmic density reaching one.

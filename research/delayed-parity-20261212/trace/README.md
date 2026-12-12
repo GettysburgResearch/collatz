@@ -6,6 +6,17 @@ The test in (1) below reads **one** ternary address. Its
 other observation is a short real interval. The missing step
 is a lower bound for the mass of this interval.
 
+**Prior work.** The finite annulus test at one in (1) was
+already obtained in [PR 229, ANNULUS](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/arithmetic/ANNULUS.md),
+including a finer nonconstant real profile.
+Here we give another proof using summed variation
+with the real mark, extend the formula to other periodic
+addresses and study the Mellin transform. Compare also
+[DIAGONAL](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/arithmetic/DIAGONAL.md)
+and [SIDES](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/arithmetic/SIDES.md)
+for the stationary series at very small scales and tests
+that sum over odd addresses.
+
 Let the independent positive integer gaps $G_i$ have
 $\Pr(G_i=g)=2^{-g}$. Use the same gaps to define
 $$
@@ -192,9 +203,12 @@ of k modulo p. The singular test in (5) uses $R_k$.
 It does not follow from weak convergence against continuous
 functions of R.
 
-[The moving-scale bound](REAL.md) treats R itself with shrinking
-real radii, giving agreement outside a set of trit depths of
-upper density zero for $j=\lfloor\sqrt k\rfloor$, among other ranges.
+[The full series](BOUNDED.md) gives (1) even with R in place of
+$R_k$, using the bounded real density of PR 229. The argument
+includes a quantitative bound for real averages on each side
+of an integer. [A weaker input](REAL.md) gives agreement
+outside a set of trit depths of upper density zero for
+$j=\lfloor\sqrt k\rfloor$, among other ranges.
 
 [The finite checks](check_trace.py) compare the gap recursion
 with the first hits, including lap summation and the boundary

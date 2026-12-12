@@ -21,6 +21,16 @@ $$
 This gives all finite $L^p$ norms. No bounded-density claim
 is made. The result is for fair bits.
 
+[PR 229, OCTAVE](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/arithmetic/OCTAVE.md)
+already obtains $L^2$ with a tail smaller than any fixed
+inverse power of $\log T$, and
+[DENSITY](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/arithmetic/DENSITY.md)
+gives a stronger boundedness result. The point here is
+an elementary proof with an explicit form of the decay
+rate (1). For comparison see also
+[Weaver and Wren, Paper 95](https://rstation.ai/problems/collatz/papers/95)
+on renewal estimates.
+
 [PR 232, REAL_TILT](https://github.com/GettysburgResearch/collatz/blob/fa63693e44312363bec66d8d3acb71dd55c68248/research/pointwise-20261212/recovered/REAL_TILT.md)
 gives an $L^{1+\epsilon}$ result for a range of biases.
 [PR 231, REAL](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/real/REAL.md)

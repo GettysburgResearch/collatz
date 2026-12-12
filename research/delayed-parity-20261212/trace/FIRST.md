@@ -11,6 +11,10 @@ We combine the first-visit recurrence of
 the time of the first visit. Logarithms are natural except
 where a base is indicated.
 
+At y equal to 1 compare [PR 229, ANNULUS §§1–2](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/arithmetic/ANNULUS.md)
+on the same first-visit limit. Here the argument applies
+simultaneously with a uniform bound to each odd target.
+
 ## 1. Statement
 
 Fix an odd target y. Use $\tau(x)$ for its first hitting time
