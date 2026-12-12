@@ -250,3 +250,16 @@ the preceding limiting law for sufficiently sparse targets.
 including a possible miss.
 [Finite checks](bands/check_restart.py) also exercise 211,486 examples.
 The error concerns averages on each prescribed class.
+
+## A Brownian zero set for the input bits
+
+[The Walsh spectrum](spectrum/WALSH.md) proposes a limit for the
+**whole set** of input bit positions sampled by squared Walsh
+coefficients of an orbit label of positive variance. For each
+zero of a standard Brownian motion at time $1-z$, include the
+interval from z to $\min(1,z/(1-\log_2(3)/2))$. This random finite
+union of intervals gives the joint probabilities of missing any
+fixed list of macroscopic input blocks. The proof combines the
+cited PR 230 and PR 212 results with transport between octaves,
+repeated independent resampling and duality of two heat kernels.
+The law also applies to labels with finite exceptions.
