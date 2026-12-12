@@ -82,3 +82,5 @@ python -B riemann/check_bridge_trace.py
 [An almost quadratic digit bound](noether/DENSE.md) proposes a stronger exponent for the binary changes of powers of three and for high segments of odd Collatz paths. It uses a qualitative Subspace Theorem on the earlier rows of a run, with no effective constant claimed.
 
 [The phase of whole-orbit avoidance](avoidance/PHASE.md) proposes the leading term, including a nonconstant periodic factor and an exact first-entry analogue. It uses a [two-ended limit](avoidance/BOUNDARY.md) and a [local description of competing orbits](avoidance/LOCAL.md).
+
+[Adversarial orbit budgets](riemann/BUDGET.md) gives a proposed sharp exponential cost of adding extra forward orbits above the natural survivor count. The proof uses an [initial segment with a lower odd frequency](riemann/PRELUDE.md) and a trit entropy estimate.

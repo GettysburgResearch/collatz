@@ -101,12 +101,21 @@ residue is the fraction used for discrepancy. Swapping a pair
 Thus use the absolute count \(A_j=a+Q_{4j}\) throughout EXCHANGE
 and start the killed height at \(\lambda a\). This is a change
 of initial count, with **no** shift of binary time or conductor.
+In the first interval begin the scan only at
+\(J=\lfloor n^{1/120}\rfloor\), as in
+[PRELUDE, §2](../riemann/PRELUDE.md), keeping all exchanges in
+the record. Except with probability \(O_a(e^{-cJ})\), every
+count in the scan is at most \(4j\) by a binomial upper tail.
+Kill the weight at a violation. At a surviving entrance on
+\({\cal W}_n\) the count and height are now also feasible for
+an unshifted walk of length \(4j\), by placing the ones first.
 Heights are positive on the required scan, and the same clock
 estimate applies. In detail, the lift inequality used for WW (16)
 holds because \(3^{A_j}\ge 2^{4j}\), \(0\le A_j\le a+4V<m\)
 on the scan for large n, with m the conductor. The supermartingale
 starts at \(1+\lambda a\), and the count outside complete episodes
-increases by at most a. This adds \(a\Phi'(B)=o(1)\) to the potential
+increases by at most a. The pre-scan
+term \((a+4J)\Phi'(B)=o(1)\) is absorbed in the potential
 estimate. All arithmetic triangles and good tests thus use the
 same integer count bounds as in EXCHANGE. The independent trial
 argument is unchanged.
