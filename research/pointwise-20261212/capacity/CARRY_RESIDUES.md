@@ -119,3 +119,11 @@ The argument is independent of any assumptions about Collatz paths,
 the Subspace Theorem or the capacity equivalence. Its role is a
 necessary arithmetic condition on one possible obstruction to the
 capacity bound.
+
+## 4. Formal scope
+
+[CarryResidues.lean](CarryResidues.lean) checks the aggregate recurrence,
+telescoping, interval magnitude bound, joining of consecutive intervals,
+and the implication from equal codes to equal residues. The counting,
+application to the nearest integers and asymptotic estimate above are
+written arguments.
