@@ -310,6 +310,11 @@ predicts $(3/2)^{k+o(k)}$ starts for k even departures and
 locates them on the exponential scale, using the inverse entropy
 arguments in PR 231.
 
+[Corrected displacements](horizon/WIDTH.md) gives counts
+in exponential distance bands below each corrected height,
+for a row whose minimum has strictly positive lower growth
+rate on the log scale.
+
 [Transfer through falls](horizon/TRANSFER.md) shows that only
 finitely many translates of a fixed starting point can lie in a
 single synchronized row. In the stated ranges it carries the
@@ -361,6 +366,19 @@ also checks full oriented states through 13 bits.
 bounds up to arbitrarily small losses in the exponent
 $d(d-1)/4$ for d affine copies. For three starts the octave
 frequencies of complete separation are summable.
+
+[Survivors in a growing family](section/POPULATION.md)
+extends the separated-arm exponents to the event that any
+d of exponentially many arms survive, using bounds on every
+fixed moment of the number of classes.
+
+[Intermediate counts](section/LANDSCAPE.md) gives the
+exponential number of starts at each rescaled odd count in
+a block. [All colors present](section/PALETTE.md) then predicts
+the multiplicity exponents and the joint law of the nearest
+changes to the left and right. Two blocks of matching log
+width have exactly the same sets of early counted classes
+with probability tending to one in the specified regime.
 
 [Moving configurations](section/MOVING.md) extends the fixed
 cuts of [PR 230, INTERFACE](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/iris/INTERFACE.md)
