@@ -640,3 +640,18 @@ forces more than $p^{0.1088}$ distinct separations near the two
 ends on a sufficiently large strict fourfold cycle.
 [Seam.lean](cycles/Seam.lean) checks the finite obstruction,
 counting step and numerical margins.
+
+## Exact neighboring disagreement coefficients
+
+[Affine pairs](spectrum/AFFINE.md) transfers joint label
+correlations from full intervals to individual progressions.
+[The grade potential](spectrum/POTENTIAL.md) uses this to obtain
+the leading term of the mean squared difference of labels on
+$x$ and $3^k x+c$, down to fixed displacements including one.
+For a basin indicator it is an exact candidate limit for
+$\sqrt n$ times the fraction of disagreements in octave n,
+in terms of the density and one label-independent constant.
+[Lean](spectrum/Potential.lean) verifies the binary updates and
+moment identities. [Python](spectrum/check_potential.py) compares
+the recursion with direct cylinders. The transfer and limit
+use the qualitative inputs in AFFINE.
