@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Are many paths with the same endpoint enough to detect escape?
+
+[Reflected trajectories](pointwise/Pointwise63Reflected.md) proposes that an escape forces large concentrations on finer ternary grids at almost all dates. The corresponding number of coincidences for the map taking the odd part of \(3x-1\) already occurs for the ordinary cycle of 1. The real weight in the test is essential. [Lean](pointwise/Pointwise63Reflected.lean) checks the signed path comparison and integer part.
+
 ## What changes if the same binary residues are counted on opposite sides?
 
 [Two sides of one interval](arithmetic/SIDES.md) proposes that the difference of two word counts, averaged over one factor of \(4/3\) in the interval length, recovers the density of all starts reaching 1. Varying the exponential rate instead yields a decreasing step function with a jump at every distinct cycle rate. [Lean](arithmetic/Sides.lean) checks the finite lifts and exponential separation. The distributional argument uses the finite gap law below and the proposed stationary density theorem.
