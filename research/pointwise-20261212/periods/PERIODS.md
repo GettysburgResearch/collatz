@@ -115,6 +115,32 @@ For any one of these subspaces change coordinates by replacing \(X_0\) with \(X_
 \]
 A fixed pair allows \(O(\log(2K))\) dyadic N, independent of the sizes of its coefficients. There are at most \(K^2\) pairs. Multiplying by the bound on the number of subspaces proves (1). This controls the **number** of exceptional scales, without locating the last exceptional scale.
 
+## 5. Stronger charge using only the actual gaps
+
+We can use the same exceptional-scale bound and improve (2). For each internal gap put
+\[
+     F_i=\max_{b_i\le s\le a_{i+1}}
+           \{\gamma Q(s,a_{i+1})-(a_{i+1}-s)\}\ge0 .
+\]
+Then outside a set of at most \(\exp(O_\delta(K))\) dyadic scales,
+\[
+ \boxed{\displaystyle
+    G\le \log(y_a+1)+\sum_i F_i+\delta N
+     \le \log(x+1)+(\gamma-1)\,\#\{\text{odd ticks outside the intervals}\}
+                 +\delta N .}                                      \tag{6}
+\]
+The second inequality holds because \(F_i\le(\gamma-1)h_i\), and on an even tick \(y+1\) does not increase. Also \(F_i\) is at most the logarithm of the actual height at the end of the gap divided by the minimum height within it, including both endpoints. If all covered intervals consist of ones, the first bound (2) thus improves by replacing N **in the term \((\gamma-1)N\)** by the actual number of ones in the entire word.
+
+To verify the first inequality it suffices to discard additionally \(N<(1000K/\delta)^2\), which uses \(O_\delta(1+\log K)\) dyadic scales. In the table replace \(\log(x+1)+(\gamma-1)a\) with \(\log(y_a+1)\). In an internal row replace \(\gamma g_i\) with \(g_i+F_i+\log(N+1)\). Indeed \(3^{h_i}\le 2^{g_i+F_i}\), and each summand of the affine numerator \(C_i\) is at most \(2^{g_i+F_i}\) by taking the suffix following its odd tick. There are at most N summands. The new total upper bound is
+\[
+       \log(y_a+1)-G+\sum_i F_i+d(A+\log(N+1)).
+\]
+The overhead is below \(\delta N/2\), using \(\log(N+1)\le2\sqrt N\). The normalized lists still have bounded total variation because \(\sum F_i\le N\). Thus the identical scale argument applies. The sharper use of counts outside the intervals was suggested during independent review of §§1–4.
+
+## Lean evidence
+
+[PeriodScales.lean](PeriodScales.lean) proves the bound per fixed equation. With H a positive integer and \(2^H>10K\), each equation supported on d indices allows at most \(d^2 H\) distinct dyadic exponents under the stated valuation bounds. The proof selects a tied minimum valuation and records the exponent modulo H. All input scales with a given ordered pair and residue coincide. The file takes the cleared equation with its power-of-two factors and the separation as inputs. The quantitative Subspace Theorem, periodic rational comparison, and their application above remain written mathematics.
+
 ## Scope
 
 The arithmetic proof is uniform in all choices allowed at one scale. It applies even to families of unrelated paths selected at the different lengths. It still permits an orbit whose parity has a positive excess of odd departures, or one whose growth is slow and irregular. It does not exclude a cycle or an escape.
