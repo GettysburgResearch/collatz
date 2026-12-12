@@ -413,6 +413,16 @@ still leaves a complete binary period.
 
 ## Neighboring starts and leading digits
 
+[Intersection dimension and normality](section/INTERSECTION.md)
+proposes an answer to the question in rStation 301 §9(c).
+For any stationary ergodic law of positive entropy on the low
+binary digits, almost every input has a normal Collatz parity
+tape, jointly independent in empirical frequencies of its
+binary digits. This applies also to polynomial images and in
+the opposite direction from a parity source to ordinary digits.
+The dimension argument uses two conditional futures at a cut.
+It does not establish normality for any ordinary integer.
+
 [A Haar input inside a biased family](section/DIRECTIONS.md)
 extends the stationary independence assertion to every finite
 number of outputs at arbitrary input bias. It uses a conditional
