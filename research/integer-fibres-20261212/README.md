@@ -747,3 +747,12 @@ word. The width and $\sigma>0$ depend only on B, $\eta$ and the
 word. This proposed theorem improves the power loss of BOTTOM.
 [Lean](bands/ExitWord.lean) checks the gap argument in parts.
 [Tests](bands/check_exit_word.py) include 14,080 releases.
+
+[All six slots](cycles/ALL_SIX.md) strengthens the simultaneous
+separation using a single class weighted by its squared size.
+One can choose polynomially many disjoint triples there that
+avoid **all** sparse relations of bounded order of the indicated
+types. A separate argument classifies small linear relations on
+the synchronized windows up to half the ternary length.
+[Lean](cycles/AllSix.lean) checks the moment interpolation
+arithmetic and selection.
