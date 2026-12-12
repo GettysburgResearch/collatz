@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can the question be stated using only powers, subsets and residues?
+
+[Initial interval of a permutation](arithmetic/WORD_TEST.md) For \(4^m 3^n\le4^n<4^{m+1}3^n\) the proposed criterion counts subsets of n bit positions satisfying a single residue inequality. This is exactly the count of odd results after n steps from all m-bit inputs. A missing density h would force a gap above one half of at least a constant times \(h^{3000/61}\). [Lean](arithmetic/WordTest.lean) proves the finite congruence and count identity. The power bound uses the written equal-weight argument and the fixed floor estimate. The signed Fourier sum in §4 is open.
+
 ## What would the full terminal distribution look like on an escape?
 
 [Pair of signed clocks](pointwise/Pointwise63Profile.md) gives a proposed formula for any fixed number of terminal bits in one escaping component near the expected arrival time. The formula averages the bits of one trajectory against a distribution of real corrections. The support contains at least two distinct phases, giving a second proof of the strict gain in the equal-weight test below. [Lean](pointwise/Pointwise63Profile.lean) checks the finite recursions and sign identity. Estimating the full signed sum still requires information about that ordinary trajectory.

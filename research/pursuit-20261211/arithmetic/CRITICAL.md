@@ -39,6 +39,13 @@ The conclusion permits oscillating odd frequencies on a hypothetical
 escaping trajectory. The factor three in the interval matches the
 spacing of a walk on logarithms.
 
+An earlier [diffusive-window mean parity test in PR226](https://github.com/GettysburgResearch/collatz/blob/beed887c472e693b61921034cf47f1406b1f575c/research/astra-closure-20261130/explorer_c/MEAN_PARITY_IN_A_FIXED_DIFFUSIVE_WINDOW.md)
+uses a uniform octave of starts and a time average over a number
+of consecutive dates proportional to the square root of the log
+starting size. Here the date is fixed and the harmonic interval
+is aligned with the spacing of the walk. For a uniform version at
+one date see [the equal-weight test](../pointwise/Pointwise63Critical.md).
+
 ## 1. A tail recurrence with a uniform error
 
 Put \(a_n(x)=2(T^nx\bmod2)-1\) and
