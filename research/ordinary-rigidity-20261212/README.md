@@ -205,3 +205,7 @@ In particular if a binary label is invariant above a fixed height and has mean s
 [Bounded real paths in Lean](pressure/BoundedLift.lean) proves the multiplicity step of RIGIDITY §3. If a reference path has h nonzero carries, at the same affine offset there are at most **2h+1** distinct carry words of the same length. The proof assigns an integral index and works with any coprime numerator and denominator and expansion factor greater than four.
 
 [Two inverse gaps in Lean](ramanujan/Supplied.lean) checks the exact fixed-total steering used in SUPPLIED §3. It includes prescribing a unit residue modulo a power of three, returning to a given ordinary target in the specified shortcut time with grade two, and keeping all previous values above that target. These are finite supporting results. The main entropy, Fourier and stationary-measure arguments are written proofs.
+
+## A polynomial obstruction on forward corrections
+
+[The finite polynomial test](sparse/DEFECT.md) uses the same corrected height at the real place and at two. For an escape with positive lower exponential growth, an algebraic corrected height of degree d requires at least a constant times \(n^{1/(d+2)}\) even shortcuts before the nth odd successor. The finite inequality also applies to a different integer polynomial at each n. [Lean checks the integer support inequality and the supply of positive terms](sparse/Defect.lean). The argument leaves open the arithmetic nature of the limiting height.
