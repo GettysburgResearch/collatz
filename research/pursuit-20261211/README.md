@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can one force descent by finding a shorter walk?
+
+[Shortest walks](orbit/CLOCKS.md) relates escape to all-time survival of two tests. Every prefix must have multiplier at least one and admit no shorter path to the same terminal with the same odd count. A positive integer passing the two tests forever would escape. The proposed converse selects a start minimizing a corrected height. The note shows why a count of formal survivors faces a limit. Adding the shortest-path test still allows the full Hausdorff dimension permitted by the multiplier test. [Lean](orbit/Orbit12Clocks.lean) verifies finite rival, repair and counting steps. The infinite and probabilistic arguments are written mathematics.
+
 ## Which decay rate would give a worst-case time bound?
 
 [The finite gap test](measure/GATE.md) gives [Lean equivalences](measure/Gate.lean) for arrival of every integer and for a uniform logarithmic time bound. For the corresponding right-hand residue count the proposed written argument identifies **all positive moments** of the odd stopping time with weights \(x^{-2}\). Any exponential saving in the normalized count would force logarithmic stopping time, and even a vanishing factor would prove universal arrival. No such saving is assumed.
