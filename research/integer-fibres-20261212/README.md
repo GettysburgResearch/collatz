@@ -366,3 +366,15 @@ if an angular coefficient persists. The positivity step removing
 the common phase is in [LocalPackets.lean](translates/LocalPackets.lean).
 The result does not require a polynomial relation between height
 and length.
+
+## A biased shortcut input and nonlinear observations
+
+[Curvature](directions/CURVATURE.md) treats a positive-entropy
+stationary ergodic **shortcut** tape, including supercritical bias.
+The proposed result gives empirical independence and fairness
+for $x^2,x^3,\ldots,x^d$ even jointly with an arbitrary finite
+family of affine observations as auxiliary information. More
+generally the nonlinear observations can be any integer polynomials
+with pairwise nonproportional derivatives. The proof uses the
+variation of the starting slopes before taking a stationary limit.
+The case of a fixed ordinary start is open.
