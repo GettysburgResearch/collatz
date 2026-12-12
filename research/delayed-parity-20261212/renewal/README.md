@@ -6,6 +6,20 @@ at [PR 237, d9b487bf](https://github.com/GettysburgResearch/collatz/tree/d9b487b
 The map is the shortcut $T(2x)=x,\ T(2x+1)=3x+2$ and $q_n$ counts
 odd departures on n steps. Use natural logarithms.
 
+* **[Fixed ratio three](FIXED.md)** gives a sufficient and necessary
+  test using $X=(4/3)^{n/2-65}$, $2X/3<x\le2X$ and $q_n=n/2$.
+  The score uses the next parity bit and two input cutoffs.
+  The upper limit of the normalized reciprocal sum is bounded
+  by the density reaching one less the combined density reaching
+  extra cycles. Reaching one in this test would settle Collatz.
+* [Net crossings](CROSSING.md) use just the next parity and
+  one cutoff on the same ratio-three sample. At
+  $X=(4/3)^{n/2}\exp(-s\sqrt n)$ for fixed $s>0$ we get a
+  Gaussian factor at each periodic odd fraction. The exact upper
+  constant is attained if and only if all positive starts reach one.
+  At $X=H(4/3)^{n/2}$ for any fixed $H>0$,
+  [level independence](LEVEL.md) gives the combined density
+  of all eventual cycles.
 * [One odd count](ONE_GRADE.md) proposes an exact local Gaussian
   law on $X<x\le4X/3$. Take any even $n\ge12\log X$. It would
   suffice to establish, along a sequence $X\to\infty$,
@@ -77,4 +91,7 @@ tangents with rationals and test the record splits and stopped
 multipliers. Run with `python3 -B check_pressure.py`.
 [Window checks](check_window.py) verify the finite reciprocal
 packing sum and cycle margins. Run with `python3 -B check_window.py`.
+[Crossing checks](check_crossing.py) include the previous
+strict record cut and the three subintervals of the fixed test.
+Run with `python3 -B check_crossing.py`.
 No computation here verifies an analytic limit.

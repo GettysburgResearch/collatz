@@ -199,3 +199,7 @@ upper density zero for $j=\lfloor\sqrt k\rfloor$, among other ranges.
 [The finite checks](check_trace.py) compare the gap recursion
 with the first hits, including lap summation and the boundary
 conventions in (3). They do not address the open lower bound.
+
+[Real Fourier decay](FOURIER.md) gives a square-integrable
+density and all finite density moments for R, via geometric
+renewal and orthogonality within each grade.
