@@ -29,6 +29,10 @@ possibly on a different clock.
   has a power-law tail. Every six-block merges a pair, with exact
   tail \(2^{1-n}\) for \(n\ge5\). Seven starts suffice for a
   uniform deadline of four shortcut steps.
+* [Odd starts only](ODD.md) proves that every 18 consecutive odds
+  contain a counted merger, with an exact test for late mergers.
+  Every 25 consecutive odds have a pair by date 10, whereas 24
+  can avoid merging for arbitrarily long.
 * [The entire ascent](PRECISIONS.md) treats
   \(x\equiv1\pmod{3^h}\), x odd, and **every** date
   \(0\le i\le v_2(x+1)\). In any window of N positive precisions h,
@@ -87,3 +91,5 @@ enabled in this directory.
   classes plus three CRT intersections. For \(h=J=64,\ s=256\)
   the constructed k has 661 bits and its counted merger uses 496
   dates after the delay.
+* `python3 -B check_blocks.py` checked the ordinary five-block
+  witnesses and the prefix sets and signed pilots in [ODD](ODD.md).

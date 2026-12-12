@@ -97,5 +97,33 @@ far apart. This proves sufficiency.
 
 In particular every ordinary six-block has a finite first merger.
 For \(X\equiv13\bmod16\) its exact date is \(\nu_2(X+3)+2\).
-For smaller blocks the first row gives no forever-survival
-assertion on any single ordinary input.
+
+## A sharp all-time consequence
+
+Five is the **largest number of consecutive ordinary starts
+with no counted merger at any date**. For the lower bound take
+30 through 34. Direct shortcut iteration gives these counts at
+the first visit to 1.
+
+| Start | Odd q | Raw t | \(2q-t\) |
+|---:|---:|---:|---:|
+| 30 | 5 | 13 | −3 |
+| 31 | 39 | 67 | 11 |
+| 32 | 0 | 5 | −5 |
+| 33 | 8 | 18 | −2 |
+| 34 | 3 | 10 | −4 |
+
+Each further lap from 1 to 1 preserves the last column. A
+counted merger would extend to a simultaneous visit to 1 with
+equal counts, forcing two of these distinct values to agree.
+All five starts belong to the standard component. The conclusion
+separates counted orbits, with no inference of escape.
+
+In fact the possible starting residues modulo 128 for such a
+forever-separated ordinary five-block are exactly
+\(30,62,110,126\). [The finite replay](check_blocks.py) gives
+survivors \(30,61,62,110,125,126\) through seven dates. Both odd
+residues are \(13\bmod16\) and their first three arms merge a
+pair by the same triple argument as for six. The four remaining
+classes are witnessed respectively at \(30,446,110,126\) using
+the distinct phases at 1.
