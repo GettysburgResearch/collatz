@@ -665,3 +665,15 @@ families. The same oriented cuts give the leading law of the
 exceptional partitions at binary time n. [Lean](spectrum/Cuts.lean)
 verifies the two variation charges, with
 [finite checks](spectrum/check_cuts.py) on lists and binary inputs.
+
+## Whole towers at the critical width
+
+[Complete tower blocks](spectrum/TOWERS.md) addresses the
+interior misses of PR 214. For blocks of $c+M3^{\pm j}$ of
+index width asymptotic to $\lambda\sqrt{t}$ at the full
+binary deadline $t=\lfloor\log_2 N\rfloor$, the proposed
+limiting probability of a **single** numerical endpoint is
+$\operatorname{erfc}(\lambda)$. The expected number of distinct
+endpoints tends to $1+2\lambda/\sqrt\pi$. This uses the stated
+coalescing path input. [Finite tests](spectrum/check_towers.py)
+include the exceptional block at date 16.
