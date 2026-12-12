@@ -1,6 +1,6 @@
 # Almost quadratic growth of binary digit changes of powers of 3
 
-**Proposed written theorem.** For a positive integer \(n\), let
+**Written proof with an independent Lean proof of (1) and (2).** For a positive integer \(n\), let
 \(E_j(n)\) be 1 if its bits at positions \(j-1,j\) differ, and
 0 otherwise. Bit 0 is the units bit. Pad with zeros at position
 \(-1\) and above the highest bit. Write
@@ -379,6 +379,14 @@ laps and let it grow, since at most a bounded number of rows in
 the periodic extension precede the first lap. This proves (4).
 
 ### Verification boundary
+
+The [alternative proof](powers/README.md) of (1) and (2) uses
+a separate toolchain. The complete theorems
+[PowerChanges.dense and PowerChanges.powers](powers/PowerArithmetic.lean)
+were replayed locally, including the use of the pinned formalized
+Subspace Theorem. The reported dependencies are propext,
+Classical.choice and Quot.sound. The distinction below concerns
+the original written approach.
 
 [DenseResidue.lean](DenseResidue.lean) checks the finite arithmetic
 for the clipped blocks. It proves the nonzero assertions, size and

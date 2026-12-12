@@ -188,7 +188,11 @@ The following notes give ways of testing that gap.
 ### Binary digits, cycles and restricted maps
 
 * [Runs](noether/RUNS.md) and [the almost quadratic bound](noether/DENSE.md)
-  study changes in binary digits. A [packing argument](noether/MACRO.md)
+  study changes in binary digits. A [fully Lean-checked proof](noether/powers/README.md)
+  gives the uniform lower bound \(c_\eta m\min(m,K)^{1-\eta}\)
+  for the number of changes in the low K bits of \(d3^t\),
+  \(0\le t<m\), for every odd d and every positive \(\eta\).
+  A [packing argument](noether/MACRO.md)
   and [branching across scales](noether/BRANCHING.md) give
   [density-one bounds](noether/FULL_ROWS.md) for each fixed pattern.
   Other routes use [the punctured circle](noether/PUNCTURE.md),
@@ -208,7 +212,12 @@ The following notes give ways of testing that gap.
 
 ## Replay
 
-Use Lean 4.36.0 with compiled [Mathlib v4.36.0](https://github.com/leanprover-community/mathlib4/tree/v4.36.0).
+The [power-window proof](noether/powers/README.md) has a separate
+replay with Lean 4.35.0-rc3 and a pinned external formalization
+of the Subspace Theorem. The main replay below does not cover
+that nested directory.
+
+For the other groups use Lean 4.36.0 with compiled [Mathlib v4.36.0](https://github.com/leanprover-community/mathlib4/tree/v4.36.0).
 Run from this directory. The first command uses a fresh output directory
 for each group, makes warnings fatal and checks the printed axiom lists
 against the whitelist. The finite example scripts are separate.
