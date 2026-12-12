@@ -107,12 +107,11 @@ strict slope condition here.
   translated interval. The use here is at an interval length determined
   by the multiplier, which can be arbitrarily small compared with the
   location.
-* For the **lower** part of (1) use the retained construction in
-  [Weaver 12, Lemma 13, proof of (39), Appendix A (58)](https://rstation.ai/problems/collatz/papers/12).
-  We use the total weight retained by its selected generations and free
-  tail, not just the statement of a bounded final intercept. The
-  underlying selected blocks and joint oscillation estimates are the
-  written inputs specified there.
+* For the **lower** part of (1), the proof in §4 uses one elementary
+  average over the trits followed by a bounded incoming exponent.
+  Compare the selected-block approach to a lower floor at fixed
+  valuation in [Weaver 12, Lemma 13 (39)](https://rstation.ai/problems/collatz/papers/12).
+  No lower floor or selected inverse family is assumed here.
 * The strip calculation in [TERMINAL_SHIFTS.md, (8)](TERMINAL_SHIFTS.md)
   is elementary for fixed tests. Only that version is needed. The
   packing argument below follows the elementary entropy estimate in
@@ -264,56 +263,62 @@ positive measure \(\eta_y\) on the same interval. Here and in (1)
 a positive measure is allowed to be zero. This also proves the upper
 part of (1), since the pure halving row has mass \(2^{-t}\).
 
-## 4. Selected inverse paths give a uniform lower bound
+## 4. A continuous function of the trits gives the lower bound
 
-We spell out the extra restriction on the external lower-bound
-construction. On its fixed unit cylinder, take the selected words of
-odd length k and total d in (39), with \(|d-2k|\le2\sqrt k\).
-Their number at each target in that cylinder is at least
+Use the test \(g(u)=u\) in §§1–3. Define
 \[
-               c_1 \frac{2^d}{3^k}\Pr(G_1+\cdots+G_k=d)
-                     \gg \frac{2^d}{3^k\sqrt k},                   \tag{9}
+           L_y(t,j)=R(t,j)^{-1}\# A_y(t,j).
 \]
-where \(\Pr(G_i=e)=2^{-e}\) for positive e. The last bound follows
-from the negative binomial local formula. For a word of outward
-exponents let \(A_l=3^l2^{-S_l}\) with \(S_l\) the sum of its first
-l exponents. The proof of (39) starts each selected block i and the
-unrestricted final block with multiplier at most \(16^{b_0-b_i}\).
-The block, including the free-tail case, has length at most \(2b_i\).
-From the scale bound \(d_i\le200b_i\) in (58), any l within the
-block is at most \(202b_i\). Each outward letter grows the multiplier
-by at most \(3/2\). Therefore **all** prefixes, throughout the retained
-subdensity in (9), satisfy
-\[
-       A_l\le 16^{b_0} (9/64)^{b_i}
-                    \le 16^{b_0}e^{-l/120}.                        \tag{10}
-\]
-This uses \(\log(64/9)>202/120\). Conditioning on an arbitrary
-bounded-intercept family would not suffice for (10).
+At every fixed date and grade the value depends only on
+\(y\bmod 3^j\). Indeed choose any parity word of length t and grade j,
+and perform its updates in reverse from y. All the even reverse steps
+are doublings and each odd one takes \(v\mapsto(2v-1)/3\), integral
+exactly at \(v\equiv2\bmod3\). Every integral reverse step preserves
+positivity. The whole word is legal on exactly **one** class modulo
+\(3^j\), by induction, since after every legal prefix the next
+unused trits are changed by an affine map with unit slope. This also
+follows from \(y=\beta+x/R(t,j)\) by successive decoding. Different
+legal words give distinct x by forward determinism. Their suffix
+conditions depend only on the words.
 
-Given any positive unit y, even or odd, choose a large, absolutely
-bounded e such that \(r=(2^e y-1)/3\) lies in that cylinder. Indeed
-\(2\) generates the units modulo powers of three, so a fixed interval
-of e of sufficiently large length always supplies one. Choose the
-bottom of this interval so large that
-\(3\cdot2^{-e}16^{b_0}\le\exp(-1/120)\). Then from r exactly e shortcut updates
-give y, with a single odd departure. Prepend this letter at the inner
-end of every inverse word of (9) at r. For a suffix of length u
-beginning at an odd vertex with j odd departures the new estimate is
+Thus the row sums of L define locally constant functions on
+\(\mathbb Z_3\). By (8) they converge uniformly to a continuous
+function \(\Lambda\), with error \(O_B((1+t)^{-B})\) for every B.
+Indeed the row sum of the binomial convolution is the cumulative sum
+of the input row sums. To compare any two finite rows on a trit
+cylinder use an ordinary representative \(y\ge3\) of all the trits
+needed for those rows. In particular \(\Lambda(y)=\eta_y(u)\) at
+ordinary y.
+
+Averaging the t-th row over Haar probability on \(\mathbb Z_3\)
+assigns weight \(2^{-t}\) to each eligible word. Consequently
 \[
-            3^j2^{-u}\le \exp(-j/120),\qquad
-            h(u,j)\ge\frac{a}{1+120b}u>\gamma u .
+       \int\Lambda\,d{\rm Haar}=
+       \Pr\{S_i>0\text{ for every }i\ge1\}>0,                       \tag{9}
 \]
-For the second inequality use \(j=(au-h)/b\). An initial string of
-even departures only improves the inequality. This verifies every
-strict suffix test, including suffixes inside the fixed e-step piece.
-Different words at the fixed total give different ordinary x by forward
-determinism. For large t take any integer j with
-\(|j-t/2|\le\sqrt t/4\), and use \(k=j-1,d=t-e\) in (9).
-They are in the stated central range. Since \(y/x\ge1/R(t,j)\),
-the result is \(V_y(t,j;1)\gg1/\sqrt t\) uniformly, with the bounded
-shift in e absorbed in the constant. Summing this row and using (2)
-proves the required lower bound in (1).
+where S starts at zero with independent fair steps \(22,-13\)
+in reverse order. For the positivity, take \(\theta>0\) small so
+\(m=(e^{-22\theta}+e^{13\theta})/2<1\). After k initial positive
+steps the probability of any subsequent failure is at most
+\(e^{-22k\theta}\sum_{r\ge1}m^r<1\) for large fixed k.
+
+Hence on one fixed unit cylinder C the function \(\Lambda\) is
+bounded below by a positive constant. For any unit y choose a
+bounded positive e such that \(r=(2^e y-1)/3\in C\). The exponent
+can be required to lie above any fixed constant since 2 generates
+the units modulo each power of three. For example this follows
+from \(v_3(4^{3^k}-1)=k+1\) by cubing. Take e sufficiently large
+that the word from r to y with a single initial odd departure
+satisfies every strict suffix inequality. Any strict record at r
+can now be continued by that word to a strict record at y. Thus
+\[
+  L_y(t+e,j+1)\ge3\cdot2^{-e}L_r(t,j),\qquad
+  \Lambda(y)\ge3\cdot2^{-e}\Lambda(r).                              \tag{10}
+\]
+This proves the uniform positive lower bound on units, and (1)
+follows since \(\eta_y(1)\ge\eta_y(u)\). In particular (2) gives
+\(L_y(t,j)\gg1/\sqrt t\) uniformly on units at large dates with
+\(|j-t/2|\le\sqrt t/4\).
 
 ## 5. Returning to ordinary intervals
 
@@ -478,22 +483,16 @@ and bounded by \(f(y)\), using the exact identity
 
 To establish (18) put \(u=Ty\) for \(y\in E\), so u is a unit,
 \(u\le2y\), and its future scores are bounded above by 13. Take
-the selected paths in §4 ending at u, choosing the fixed incoming
+the paths from (10) ending at u, choosing the fixed incoming
 exponent e there sufficiently large that also
 \[
-            (1+3B_0)2^{-e}<1/2 ,
+            (1+3C_0)2^{-e}<1/2 .
 \]
-where \(B_0\) is the retained intercept bound of Weaver 12 (39).
-Their combined intercept at u is at most this left side, by the
-fixed final edge. The sources on those paths have lower natural
-density at least \(c/u\). To check this for a large bound X take
-odd depths \(j\) in a small constant multiple of
-\(\sqrt{\log(X/u)}\) about \(\log(X/u)/(2a-b)\), and set
-\(t=\lfloor(\log(X/u)+bj)/a\rfloor\). Thus
-\(X/(2u)<R(t,j)\le X/u\), the central window of §4 holds after
-decreasing the constant, and (9) supplies a constant times
-\(X/(u\sqrt{\log(X/u)})\) starts at each such depth. They are
-distinct by §1. For every selected source n on escape,
+Their combined intercept at u is at most this left side, by (7)
+and the fixed final edge. The sources on those paths form the
+entire cone at \(r=(2^e u-1)/3\), with lower natural density at
+least \(c/u\) by (1) and (3), since e is bounded and r is a unit.
+For every such source n on escape,
 \[
           U(n)\ge U(u)(1-1/(2u))=U(y).
 \]

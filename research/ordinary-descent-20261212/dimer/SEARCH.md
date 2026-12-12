@@ -72,3 +72,5 @@ Rows list K, split threshold, i, j, q, prefix count, suffix count, bucket probes
 ## Separate elementary search
 
 [hscan.c](hscan.c) implements a second test, without the slope cutoff or the join. It retains both r and d. When \(3^j<2^i\) and \(d<r\) it has strict descent for the entire progression. At \(i\ge K\) it tests the one possible start r if positive and in range, continuing until exit or descent. Induction on the least failure again proves coverage. With \(K\le165\), the 192-bit width suffices since \(3^j\le 3^{2(K+2)/3}\) and the construction needs at most four extra bits. Direct steps again have a width guard. Run e.g. `./hscan 102`. The small search shares the branch formulas but uses a different stopping argument.
+
+[Code.lean](Code.lean) checks the progression description for every finite word, uniqueness and the terminal bound at inputs below the binary modulus, the normalized slope estimate, and descent under the explicit gap condition. The 400-index calculation, index grouping, modular bucket algorithm and search execution are outside that proof.

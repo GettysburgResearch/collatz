@@ -50,3 +50,5 @@ python -B riemann/check_record_cones.py
 [Adding log height to the transfer](kepler/FRONT.md) gives an invariant measure with unequal left and right limits. This example is off the positive integer diagonal.
 
 [The two-branch map](dimer/SEARCH.md) treats avoidance of 5 and 7 modulo 8. Lean checks the relation to shortcut trajectories. An independent C and Python computation gives termination for this restricted map through all positive inputs below 2^160.
+
+[Pointwise ternary limits](riemann/TERNARY_TRACE.md) and [their dimension spectrum](riemann/TRIT_SPECTRUM.md) concern every ternary point, including exceptional ones. The inputs on the strict kernel and the scope of the finite formal checks are stated separately.
