@@ -301,3 +301,25 @@ The unresolved step in (4) is to rule out feasibility for all
 fixed C. The root drift alone does not give the required upper
 bound, and the counting argument in §2 only converts it to an
 ordinary growth witness when that bound already holds.
+
+## 6. Finite verification in Lean
+
+[TritPoisson.lean](TritPoisson.lean) uses $x=a-1$ on each grid
+and writes the two successors as ordinary shortcuts from $x$ and
+$x+3^k$, whose parities are opposite. It checks the one-sided
+implication by a stronger finite estimate. For any integer
+$m>2C$ and feasibility to depth $m+t+1$ one has a positive
+$x<3^m$ with
+$$
+   1+\sum_{\substack{0\le i<t\\ T^i x\ {\rm odd}}}\frac1{3T^i x}
+          \le \frac{C\,3^m}{m-2C}.
+$$
+In fact at a node of excess above $2C$, the positive quantity
+$(R_k(x+1)-2C)x/3^k$ is bounded by C. Along the successor with
+no added period it grows by a factor at least $1+1/(3x)$ at odd
+departures, and at least one otherwise. Multiply these bounds
+and drop higher cross terms. The file also proves that arbitrarily
+deep finite feasibility at fixed C implies an escaping x below
+$3^m$, using eventual exit from every bounded interval as the
+definition. Run `lean -DwarningAsError=true TritPoisson.lean`.
+No reverse implication or analytic input is used in that file.

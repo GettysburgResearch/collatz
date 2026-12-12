@@ -310,6 +310,12 @@ predicts $(3/2)^{k+o(k)}$ starts for k even departures and
 locates them on the exponential scale, using the inverse entropy
 arguments in PR 231.
 
+[Transfer through falls](horizon/TRANSFER.md) shows that only
+finitely many translates of a fixed starting point can lie in a
+single synchronized row. In the stated ranges it carries the
+membership tests between two groups of grades by a signed
+rational trajectory.
+
 [High-frequency cancellation](section/PHASE.md) proposes bounds
 smaller than every inverse power of the log of the frequency for
 the actual log corrections. This works even in the sum of absolute
@@ -377,6 +383,12 @@ one-sided test using only upper bounds and positive drift.
 [TritPoisson.lean](backward/TritPoisson.lean) verifies that
 arbitrarily deep feasible arrays with a single fixed cap imply an
 escaping positive integer trajectory.
+
+[Binary stopping rules](backward/STOPPING.md) proposes a
+uniform cost law on finite cuts of the binary tree, including
+a test near the origin. [Corrected heights on rays](backward/RAYS.md)
+describes the transition from escape mass to full mass at the
+moving Gaussian scale.
 
 [The smooth source](backward/BARRIER.md) converts the strict-column
 estimate (S) into a conditional positive current identity on each
