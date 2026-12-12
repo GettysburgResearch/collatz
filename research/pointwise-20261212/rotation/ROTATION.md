@@ -23,6 +23,8 @@ $$
 
 For example every frequency between $S^\epsilon$ and $S^{1-\epsilon}$ has a power saving. Up to $S/\exp(C_A(\log\log S)^2)$ one still gets any fixed inverse power of $\log S$ for frequencies above a suitable power of $\log S$. This holds on **every** sufficiently long high segment. Compare the [earlier leading-interval estimate](https://github.com/GettysburgResearch/collatz/blob/1916bd56775aafed32c8ab7d479c107539d027ac/research/binary-run-occupancy/MANTISSAS.md). A bound on interval discrepancy alone pays a factor of order $|v|$.
 
+[PR 230, CASCADE](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/altitude/CASCADE.md) already gives the near-return mechanism, the logarithmic loss, and a power saving at interior frequencies for the full interval. This is a local version with interval cutoffs and a gap-dependent denominator, included to supply the precise estimates used in [DIGITS](DIGITS.md) and [SIMPLE](SIMPLE.md).
+
 The critical point is that at each differencing step the phase is again of exactly the same form on the **actual orbit**. Its smaller frequency makes longer shifts affordable at the next step. Comparing the whole orbit to one unperturbed rotation at the outset would lose this.
 
 ## 1. Real rotation with an error

@@ -4,7 +4,9 @@
 
 ## Digit fluctuations in a long high orbit
 
-[Cancellation down to almost unit precision](rotation/ROTATION.md) gives a proposed Fourier estimate on every segment of at least $S^\eta$ odd states above S, for fixed $\eta>0$. Repeating near-returns with successively larger shifts controls the accumulated angular error. [The digit theorem](rotation/DIGITS.md) gives a Brownian limit for the first $\lfloor\log_2 S\rfloor$ binary digits after the leading one of a uniformly chosen row. The hypotheses hold on a full lap of any family of distinct positive cycles with S their actual minima. The last bits controlling the next departure remain out of range.
+[Cancellation down to almost unit precision](rotation/ROTATION.md) gives a proposed Fourier estimate on every segment of at least $S^\eta$ odd states above S, for fixed $\eta>0$. This localizes the near-return argument from [PR 230](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/altitude/CASCADE.md). [The digit theorem](rotation/DIGITS.md) gives a Brownian limit for the first $\lfloor\log_2 S\rfloor$ binary digits after the leading one of a uniformly chosen row. The hypotheses hold on a full lap of any family of distinct positive cycles with S their actual minima. The last bits controlling the next departure remain out of range.
+
+[The no-floor version](rotation/SIMPLE.md) gives a proposed Brownian limit for every segment of N distinct odd states, on the leading $\lfloor(\log_2 N)/H_2(\log_3 2)\rfloor$ fractional bits after binary normalization. [Clipping.lean](rotation/Clipping.lean) checks the finite costs of rare visits below the reference height.
 
 [Rotation.lean](rotation/Rotation.lean) checks the finite shift bound and the cost of iterating it. The Fourier and probability proofs are written. Replay with `lean Rotation.lean` using the same environment as [the marked minima theorem](marked/README.md).
 
