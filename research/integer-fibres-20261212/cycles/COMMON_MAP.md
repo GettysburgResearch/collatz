@@ -238,12 +238,70 @@ domain extend by the value at the nearest domain integer on the
 left, giving (6). In the empty case use \(F(j)=\lfloor3^nj/2^H\rfloor\).
 This proves the theorem.
 
+## 5. The undivided terminal label
+
+Whenever \(H<2n\) the common map in (6) has a stronger version.
+There is one nondecreasing integer map G with
+\[
+                Y_n=G(k_0),\qquad G(j+2^H)=G(j)+4\cdot3^n.       \tag{8}
+\]
+Thus the compressed input determines the **entire** terminal
+label, including its tag, despite the change of calendars.
+For example in the cycle application this applies to each
+interval of at least three steps with the sampled endpoints and
+fixed winding total, since \(A/p<5/3\) and three consecutive
+twos are then impossible.
+
+To prove the additional assertion use the same two paths and
+translations as in §4 with equal initial compressed labels. They
+satisfy (7) throughout. Suppose the terminal labels differ.
+The terminal compressed labels agree, so their distance is one
+and the smaller label is odd. We show that this condition forces
+the preceding winding to be two and the same condition to hold
+one step earlier.
+
+Equal predecessors are impossible. Predecessors at distance two
+would both be even, hence have tags 2 and 4. The winding is two.
+If the larger predecessor has tag 4, the next distance is two.
+If the smaller has tag 4, its successor is even, contrary to
+oddness of the smaller successor. So the predecessors have
+distance one. For a winding one the tag of the smaller predecessor
+would have to exceed the other by one, since the numerators differ
+by exactly two. Thus that tag is 2, again forcing the smaller
+successor to be even. For a winding two the tag of the larger predecessor
+exceeds the other by one, since the numerators differ by four.
+The tags are then 1 on the smaller and 2 on the larger, as
+required. Iterating would give only winding twos, impossible
+when \(H<2n\). This proves equality of the full terminal labels.
+The remaining order and extension argument is the one for (6).
+In the empty case take \(G(j)=\lfloor 4\cdot3^n j/2^H\rfloor\).
+
+There is also an explicit decoding rule for a cycle, involving
+only a small modulus. At **every** sampled rank,
+\[
+          c_{p-e+q}=1
+          \quad\Longleftrightarrow\quad
+          k_q\equiv1\pmod3\quad\text{or}\quad k_q\equiv3\pmod9.
+                                                                    \tag{9}
+\]
+If the incoming step is E then (2) gives
+\(8k_q\equiv3a+h-2b\pmod9\). Here b is the current tag.
+The right side is between zero and five, and is 2 modulo
+three exactly when \(b=1\). Thus \(k_q\equiv3\pmod9\) is
+excluded and \(k_q\equiv1\pmod3\) decides the tag. On an
+incoming D let j be the preceding compressed label. Then
+\(4k_q=3j+a-b\). A nonzero residue of \(k_q\) modulo three
+decides b as asserted. At residue zero, \(a=b\) and
+\(j=4k_q/3\). The step into j was E, so \(a=1\) precisely
+for \(j\equiv1\pmod3\), equivalently \(k_q\equiv3\pmod9\).
+
 ## Status
 
 [CommonMap.lean](CommonMap.lean) proves the two compressed updates,
 commutation on the stated pairs, their residue and inverse checks,
 the slot inequalities and the arbitrary-length comparison with
-translations. Lean 4.36.0 with Mathlib and warnings as errors
+translations, including the final equality in §5.
+Lean 4.36.0 with Mathlib and warnings as errors
 reports only propext, Classical.choice and Quot.sound among
 the printed axioms. The rank application and assembly of the
 words are written proofs. No upper bound excluding this many

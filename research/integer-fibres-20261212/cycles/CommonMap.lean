@@ -72,6 +72,53 @@ theorem compare {x y u m a b : ℕ → ℤ} {t : ℕ}
   unfold lift at hk hl
   omega
 
+def splitPair (x y : ℤ) : Prop :=
+  (y=x+1 ∧ x%2=1) ∨ (x=y+1 ∧ y%2=1)
+
+lemma splitBack {x y u v a b m : ℤ} (he : edge x y u v a b m)
+    (hs : splitPair u v) :
+    m = 4 ∧ splitPair x y := by
+  obtain ⟨ha,ha',hb,hm,hx,hy⟩ := he
+  unfold tagged at ha hb
+  unfold splitPair at hs ⊢
+  rcases hm with ⟨rfl,h⟩ | ⟨rfl,h⟩ <;> omega
+
+theorem raw {x y m a b : ℕ → ℤ} {t : ℕ} {i k l : ℤ}
+    (H : ∀ r < t, edge (x r) (y r) (x (r+1)) (y (r+1)) (a r) (b r) (m r))
+    (cut : ∃ r < t, m r = 2)
+    (hi : lift (x 0) i) (hj : lift (y 0) i)
+    (hk : lift (x t) k) (hl : lift (y t) l) :
+    x t = y t := by
+  have hn (r : ℕ) (hr : r ≤ t) : near (x r) (y r) := by
+    induction r with
+    | zero =>
+      unfold lift at hi hj
+      unfold near
+      omega
+    | succ r ih => exact near_step (H r hr) (ih (by omega))
+  by_contra ne
+  have hs : splitPair (x t) (y t) := by
+    have he := hn t le_rfl
+    unfold lift at hk hl
+    unfold near at he
+    unfold splitPair
+    omega
+  have rev (r : ℕ) (hr : r ≤ t) (hsr : splitPair (x r) (y r)) :
+      ∀ j < r, m j = 4 := by
+    induction r with
+    | zero => intro j hj; omega
+    | succ r ih =>
+      obtain ⟨hm,hb⟩ := splitBack (H r hr) hsr
+      intro j hj
+      by_cases eq : j = r
+      · rwa [eq]
+      · exact ih (by omega) hb j (by omega)
+  obtain ⟨r,hr,hv⟩ := cut
+  have hw := rev t le_rfl hs r hr
+  omega
+
+#print axioms raw
+
 def expand (k : ℤ) := (9*k+7)/8
 def contract (k : ℤ) := (3*k+1+(if k%3=0 then 1 else 0))/4
 
