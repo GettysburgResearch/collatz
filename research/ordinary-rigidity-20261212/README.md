@@ -276,3 +276,10 @@ At [6ca8182](https://github.com/GettysburgResearch/collatz/commit/6ca8182ce96986
 The [Lean equivalence](ramanujan/Hardy.lean) checks the exact iterated coefficients and both logical directions assuming the two named inputs Tail and Charge. [Additive growth §§7–8](iris/SUMPRODUCT.md) now treats sums with arbitrary nonzero coefficients and limits the weight of zero-entropy components in the orbit's local law.
 
 [A finite three-interval argument](pressure/CHARGE.md) now derives the signed lower bound from positive lower density and the high-source estimate. [Lean](pressure/Charge.lean) checks this implication and the resulting conditional equivalence.
+
+[One physical date](pressure/ONECLOCK.md) gives a full harmonic law for a moving parity window, including the following single-date criterion. Write \(T\) for the shortcut map. Under the cited inputs, universal convergence is equivalent to
+\[
+             \limsup_{n\to\infty}\frac1n
+                \sum_{x=1}^{2^n}\frac{(-1)^{T^n x}}{x}\ \ge\ 0 .
+\]
+This sharpens the time average in PR 225. Establishing this sign for the actual parity permutation remains open.
