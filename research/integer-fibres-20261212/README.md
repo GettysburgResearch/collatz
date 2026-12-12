@@ -496,3 +496,19 @@ $\delta=1-\log_{3^H}2^L$. Growing runs may have different words
 of the same density, arbitrary fixed decorations and different
 multiples of the basic length. See the [profile and affine
 checks](theta/check_separate.py) and [Minors.lean](theta/Minors.lean).
+
+[A determinant with several multipliers](theta/TWISTS.md) handles
+unequal densities with a bound on the number of distinct suffix
+products modulo the stage slope. The example uses 25 runs. See
+[exact finite checks](theta/check_twists.py).
+
+## Learning another shifted word
+
+[Conditional entropy](cycles/ConditionalMoves.md) uses a
+polynomial-height segment with bounded or sufficiently slowly
+growing spread. Almost every shift supplies positive conditional
+entropy even after observing arbitrary side information up to
+a specified budget. For every pair of distinct starts, long
+matching words are sparse. See the
+[Lean implications](cycles/ConditionalMoves.lean) and
+[finite checks](cycles/test_conditional_moves.py).
