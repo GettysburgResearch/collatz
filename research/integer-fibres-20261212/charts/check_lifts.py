@@ -39,12 +39,12 @@ def choices(t, R):
             for u in range(t-2, min(1, t+4)+1) for z in C[4+t-u]]
 
 
-def close_pairs(d):
+def close_pairs(d, strong=True):
     """Construct a finite invariant under the four comparisons in §3."""
     L = 1 if d == 34 else 0
     R = L+2
     G = 3**R
-    marks = {i: 3**(R+min(i, 0)) for i in range(-R, 4)}
+    marks = {i: (3**(R+min(i, 0)) if strong else 1) for i in range(-R, 4)}
     types = range(-L, 4)
     P = {(0, 0, 0)}
 
@@ -116,6 +116,10 @@ def canonical(d, c):
 def main():
     counts = [close_pairs(d) for d in slopes]
     print("Pair invariants", len(counts), sum(counts), max(counts))
+    # Also replay without the optional power-of-three divisibility
+    # test for integral differences, as in Suffix.lean.
+    sizes = [close_pairs(d, False) for d in slopes]
+    print("Integral scaled differences", len(sizes), sum(sizes), max(sizes))
     results = Counter()
     yes = set()
     for d in slopes:

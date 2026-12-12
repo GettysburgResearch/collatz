@@ -234,3 +234,31 @@ hypothetical ordinary path need not satisfy that hypothesis.
 Neither existence nor nonexistence of an ordinary survivor is
 established. The argument also places no restriction on other
 ways in which an integer could escape.
+
+## Exact scope of the formal checks
+
+[Suffix.lean](Suffix.lean) proves the unbounded-depth inference
+\(\texttt{Closed}\Longrightarrow t\le1\) in §3. To simplify
+the interface it uses a second version of the pair test. Require
+just that **G times the difference is an integer** instead of (5).
+Use \(D=Gd,\ B=118G\) in the Lean system and scale all coordinates
+and first carries by G. At a node of height k the scaled coordinate
+times \(81^k\) is integral by its definition. For a tracked parent
+both scaled first carries are integers. Hence all the tested scaled
+child differences are integral once multiplying them by 64 gives an
+integer, as proved in `clear64`. The script replays this larger set
+test too, with 51,128 entries in total and 4,520 in the largest set.
+
+[Returns.lean](Returns.lean) proves (6) for arbitrary grade, the
+extremum argument for the interval \([d,780]\), the inference from
+a repeated set and the odd-slope test for a shift. For the extremum
+argument take the finite index set of parameters in one return
+tree with its last level identified with the start. Each extremum
+has both successors in this set.
+
+Replay each file under Lean 4.36.0 with Mathlib by running
+`lean -DwarningAsError=true` followed by the filename. The two
+finite enumerations (including the closed-set hypotheses and the
+choice of the concrete six-bit lists), the translation of the
+chart to the tree and the rational function argument are outside
+Lean. The computation uses exact integer and rational arithmetic.
