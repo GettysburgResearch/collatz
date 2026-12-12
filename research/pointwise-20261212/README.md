@@ -183,3 +183,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## How often can a displacement have low capacity?
 
 [Simultaneous slices](capacity/SIMULTANEOUS.md) gives a proposed bound on every inverse moment below order two for the normalized odd-count displacement on families $g2^a3^b$. It is uniform even for $g$ of exponential size. The main step in the written proof uses three different affine bases in the Subspace Theorem. Two nearby horizontal segments cannot both be filled almost entirely by tiny tiles. [TwoSlices.lean](capacity/TwoSlices.lean) checks the exchange of the two lists, the real separation and the cost away from a tile peak.
+
+## A narrow window below the coverage threshold
+
+[The optimal count](grid/GRID_WINDOW.md) gives a proposed exact leading term for the largest output set under a moment constraint on the starting integers. It also gives a sharp constant for the logarithmic transition for sparse sets, using the conditional trit estimate of PR 231. [Critical trits](grid/CRITICAL_TRITS.md) estimates the entropy lost at a prescribed inverse clock, including the point of zero entropy surplus. [CriticalTrits.lean](grid/CriticalTrits.lean) checks finite steps including a variance identity, reconstruction and iteration. High entropy still allows the inverse words to miss particular integers.
