@@ -11,6 +11,14 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Which rational changes preserve part of the trit law?
+
+[Affine comparisons](measure/AFFINE_CUTS.md) proposes an exact criterion for biased addresses with positive logarithmic drift. A rational affine transform can have a nonsingular overlap only by replacing one finite outer word by another and retaining the tail. The argument gives exponential separation for a growing set of maps. [Lean](measure/AffineCuts.lean) checks the affine identities. A nonzero integer translation always gives mutually singular laws.
+
+## How many pairs of disjoint digits would a fourfold cycle need?
+
+[Counting rectangles](independent/Independent12Rectangles.md) gives lower bounds on the number of pairs of integers whose two nearest-integer recursions never use the same letter at a nonzero digit. The required counts apply to almost every starting phase and also to one deterministic choice. [Lean](independent/Independent12Rectangles.lean) checks the propagation through a single common calendar. The upper bound that would exclude the cycles remains open.
+
 ## What happens at a fixed ordinary input?
 
 [The inverse maximum](measure/MAX_TAIL.md) proposes an exact quadratic tail with positive constant for the best multiplier at a Haar ternary point. [The cut at a fixed integer](measure/TRIT_CUT.md) applies it with **the actual binary word held fixed**. At a hypothetical escape, the leading coefficient for variation of the trit input above depth N is the sum of squared height ratios of all odd members in a single grade, times a universal constant. These coefficients are summable in N. The proof accounts for overlaps by comparing with one late terminal at a time. [Lean](measure/TritCut.lean) checks the finite arithmetic of the cut.
