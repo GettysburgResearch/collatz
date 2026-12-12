@@ -134,3 +134,8 @@ rational target sums of sufficiently many independent arms in
 the real contraction regimes. Combined with the pressure identity,
 some finite convolution power has full collision dimension, even
 for dyadic biases strictly above $\log_3 2$.
+
+[One dyadic representative](backward/ONE_POINT.md) gives a proposed
+test for both types of failure at a single ratio of trit and binary
+precisions. It assumes the strict-column estimate of PR 231 and
+leaves the required upper bound for a singular weight open.
