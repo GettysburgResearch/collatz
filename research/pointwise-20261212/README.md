@@ -251,3 +251,9 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## Which eigenvalues admit positive densities?
 
 [The positive spectrum](grid/POSITIVE_SPECTRUM.md) gives the proposed exact range on every strong Haar space for $s>1.43803266$ (see the note for the exact threshold). In particular there is a **smallest** positive eigenvalue admitting a nonzero nonnegative integrable function. It admits a bounded strictly positive one. The proposed upper and lower constructions use different arguments. Only the lower exclusion needs the earlier inverse multiplicity theorem. [CriticalSum.lean](grid/CriticalSum.lean) proves the finite stopped estimate and the weight identity at the lower endpoint.
+
+## Dyadic approximation and real Fourier decay
+
+[The displacement frequencies](capacity/DYADIC_SPECTRUM.md) lie almost surely in a set of Hausdorff dimension zero of irrationals exceptionally well approximated by dyadic rationals. The proposed proof uses [the excursion departure times](capacity/LAUNCHES.md), which also give a relative tail estimate for two moving starts. [DyadicSpectrum.lean](capacity/DyadicSpectrum.lean) checks the finite projection and recovery of inner products from the diagonal.
+
+[Fourier decay on strict fibres](grid/FIBRE_FOURIER.md) gives a proposed upper bound of order $1/\sqrt{\log |\xi|}$, uniform over the ternary root. It also proves decay for the unrestricted conditional laws at every root of finite mass, with the same rate at rational roots and a root-dependent constant.
