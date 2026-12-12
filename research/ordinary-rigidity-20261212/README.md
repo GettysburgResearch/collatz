@@ -103,3 +103,9 @@ Use the [Mathlib v4.36.0 checkout](https://github.com/leanprover-community/mathl
     h(r) = r √(log(1/r) · log log log(1/r)).
 
 On every Borel subset of K this measure is comparable to the limiting frequency of its corrections, with that probability multiplied by the density of sources hitting a. [The lower estimate](fiber/LANDING.md) averages the threshold at which a path first passes below a given height. [The merger estimate](fiber/MEETING.md) controls synchronized predecessors across more grade levels than the typical square-root fluctuation. [Lean](fiber/Score.lean) checks ordering of the grades and reciprocal mass of the partially synchronized family. The upper estimate needs both a probability calculation and a cover of the remaining exceptional points. Those and the external analytic inputs are outside Lean.
+
+## Nearly quadratic counts for binary digits
+
+[The simultaneous arithmetic bound](altitude/QUADRATIC.md) proposes that for **every ε > 0** there are at least c(ε) m^(2−ε) total padded changes in the first m powers of three, uniformly even if the initial mantissa is any real number from 1 up to 2. It uses the p-adic Subspace Theorem on differences between the centers of runs. The same exponent applies to every fixed word on the indicated high odd Collatz trajectories. A uniform positive fraction of all bit positions or a count for an individual power does not follow.
+
+[An elementary alternative](iris/STRICT_TRIANGLES.md) gives a strict gain past log₂ 3 by excluding two configurations of adjacent runs at comparable scales. [Lean](iris/ContactGap.lean) checks the resulting pair of integer congruences.
