@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can rare high multiplicities account for the entire obstruction?
+
+[Multiplicity of a binary residue](symbolic/Symbolic63Residual.md) counts words at a uniformly chosen residue in a short interval. The proposed count tends to zero in probability. Its expectation tends to the sum of f over odd starts avoiding 1. Any counterexample would force multiplicity at least \(c\sqrt j\) on a fraction at least \(c/\sqrt j\) at **every** sufficiently large depth j. [Lean](symbolic/Symbolic63Residual.lean) checks the congruence, distinctness at fixed count and the finite concentration inequality. Ruling out that much concentration remains open.
+
 ## Can one detect a single orbit escaping to infinity?
 
 [One bit and one divisibility test](pointwise/Pointwise63Plateau.md) looks at the affine offset B of \(m=128d\) fair bits. Require bit m of B to equal one and its lower m bits, taken as an integer, to be divisible by \(3^d\). The proposed limit of \(3^d\) times this probability weighs exactly the escaping starts. A fixed real window suffices. The same limit persists over a growing range of translations outside an exceptional set of dates. [Lean](pointwise/Pointwise63Plateau.lean) checks the tests and a counting inequality. Proving that this limit is zero would still leave the question of additional cycles.
