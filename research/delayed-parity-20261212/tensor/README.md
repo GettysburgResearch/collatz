@@ -54,6 +54,12 @@ finding such a saving for this specific event.
   preimage ranks records the tail. A fixed cost deficit also
   forces exponentially small Frobenius cosine with the parity
   tensor, including for phases depending on the final state.
+* [ENTROPY](ENTROPY.md) and [FLUX](FLUX.md) propose a lower
+  bound with both errors for an **arbitrary** signed support.
+  It integrates the Shannon mutual information of linear cuts.
+  The proof uses the modular flats and high precision result
+  of Arithmetic tensor geometry. It applies directly to the
+  ordinary parity test with any placement of its registers.
 * [High-output coincidences](../grid/TENSOR_GRID.md) use a
   different array. Each register there gets a whole arbitrary
   affine history and the test compares answer labels.
@@ -78,3 +84,8 @@ mask identities.
 
 Run `python3 -B check_windows.py` for [capacity and cut checks](check_windows.py)
 using integral capacity examples and all central words of length 12.
+
+Run `python3 -B check_entropy.py` for [controls](check_entropy.py)
+of the entropy decomposition on all 255 nonempty three-bit
+supports and of the signed contraction identity on a small
+lattice.
