@@ -137,6 +137,10 @@ how much of the outside word must be retained to read
 specified binary and ternary blocks. [Normal.lean](returns/Normal.lean)
 checks the two carry translations.
 
+[Variable shortcut lengths](returns/SHORT_CARRY.md)
+removes all upper height conditions on the cycle and uses
+two nested future words to cancel an unknown height.
+
 ## Finite and stationary real and ternary coordinates
 
 [The bounded-seed criterion](backward/Strip.lean) checks in Lean
@@ -147,7 +151,15 @@ written arguments.
 [One dyadic grid](backward/CLOCK_ATOM.md) proposes a
 test equivalent to the full conjecture. It also identifies
 the possible atom at zero on a rescaled real ray with the
-weighted set of failed odd starts.
+weighted set of failed odd starts. [ClockAtom.lean](backward/ClockAtom.lean)
+checks the atom estimate and decreasing weight inequality.
+
+[One binary expansion](section/PREFIX.md) proposes the
+distribution of counts near the negative real ray. A set of
+vanishing relative size carries the limiting mean. The local
+limit on a square-root scale involves marked coalescing
+Brownian motions. [Prefix.lean](backward/Prefix.lean)
+checks the stabilization for each input.
 
 [Real trace](backward/REAL_TRACE.md) proposes
 a pointwise density on the odd ternary grids and a law of rational
@@ -171,6 +183,10 @@ proposes a fixed-width logarithmic test for the entire
 conjecture, plus a formula separating basins by their
 cycle rates. [Window.lean](section/Window.lean) checks
 the exclusion and exact two-step rescaling on the ray.
+
+[Tilted finite words](horizon/OVERSHOOT.md) proposes total
+variation mixing at a power of the word length beyond the
+natural trit depth, subject to the PR 231 pressure argument.
 
 [Marked ternary mixing](section/MARKED.md) adapts Tao's white-point
 estimate to keep the exact odd endpoint and the two clocks. It gives
