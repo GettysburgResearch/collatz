@@ -10,9 +10,14 @@ if (( $# > 1 )) || [[ ${1:-} != "" && ${1:-} != --growth67 ]]; then
 fi
 unset PYTHONOPTIMIZE
 lean --version
+export LEAN_PATH="$build:${LEAN_PATH:-}"
 for f in */*.lean; do
     echo "Checking $f"
-    lean -DwarningAsError=true "$f"
+    if [[ "$f" == ladder/Ladder.lean ]]; then
+        (cd ladder && lean -DwarningAsError=true -o "$build/Ladder.olean" Ladder.lean)
+    else
+        lean -DwarningAsError=true "$f"
+    fi
 done
 for f in coordinates/obstruction.py */check_*.py; do
     echo "Checking $f"

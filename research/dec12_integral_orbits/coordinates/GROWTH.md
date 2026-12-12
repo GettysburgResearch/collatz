@@ -12,10 +12,15 @@ gives an exact maximum.
 | K | \(\max_{1\le u\le 2^K} L(u)\) | One maximizing u | Transcript |
 | --- | --- | --- | --- |
 | 67 | 149 | 112280107909113686471 | [growth67.txt](growth67.txt) |
+| 80 | 174 | 260480571520609270144063 | [growth80.txt](growth80.txt) |
 
 For each row with maximum L **every positive** \(x<2^{K+2}\)
 has 00 or 010 **starting** at some shortcut date at most \(L+4\),
-with the initial date zero. This bounds a single run of increasing edges.
+with the initial date zero. At K equal to 80 this gives date 178.
+At \(x=2083844572164874161152502\), the first mark is 010 beginning
+at date 177. One even step brings it to the 80-bit row's example on
+the section, which takes 84 moves A and 30 moves B before failure.
+This bounds a single run of increasing edges.
 It leaves open arbitrary starts and infinitely many alternating
 increases and decreases. The map here differs from the map
 \(4v\mapsto3v,\ 8v+7\mapsto9v+8\) of
@@ -169,6 +174,7 @@ from this directory run
 clang -std=c23 -O3 -Wall -Wextra -Werror -isystem "$(gcc -print-file-name=include)" -c growth.c -o /tmp/growth.o
 gcc -pthread /tmp/growth.o -o /tmp/growth
 /tmp/growth 67 46 0 2 | diff - growth67.txt
+/tmp/growth 80 51 0 2 | diff - growth80.txt
 python -B check_growth.py /tmp/growth
 lean -DwarningAsError=true Growth.lean
 lean -DwarningAsError=true GrowthCode.lean
