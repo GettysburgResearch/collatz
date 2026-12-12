@@ -404,3 +404,11 @@ product lower bound on the odd clock. The real Fourier note
 also treats a range of rational contractions. The
 [absolute prime trace](backward/UNSMOOTHED.md) now removes
 the last smoothing requirement in PRIME_TRACE.
+
+[A positive source using few trits](section/SHALLOW.md) and
+[uniform comparison at all depths](section/SURVIVAL.md)
+propose a monotone approximation from below to the loss at
+every odd rational point. After normalization by the
+denominator, the errors are absolutely summable over time
+and terminal states with a common bound. An unnormalized
+bound of the needed strength remains open.
