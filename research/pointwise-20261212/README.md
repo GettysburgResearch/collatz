@@ -141,3 +141,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 [The single-depth test in §7](grid/DYNAMICS_SOLENOID.md) isolates an exact grid of size $4^j$ at depth j. Even this scalar limit would decide the question. Compare the independent concurrent ordinary-clock calculation linked in that note.
 
 [Reading interior bands](sums/SHIFTED_BANDS.md) treats ordinary binary and ternary digits at several odd dates while leaving lower digits unread. The estimate accounts for overlap after a shift depending on the dates, and losses from intervening dips. [ShiftedBands.lean](sums/ShiftedBands.lean) checks the rank inequality for a union of intervals and the resulting packing on binary scales.
+
+## Sparse families of shifts
+
+[Independent fluctuations along powers of two and three](capacity/TOWERS.md) gives a proposed sharp limit on sets that the earlier counting theorem could miss completely. For almost every exponent j, take **any** nonnegative split $j=a+2b$. For one Haar binary input x and shift $2^a3^b$, the first a parities match. On the next $n=\lfloor j\log_2(3)/(2-\log_2(3))\rfloor$ steps the two centered counts have independent Brownian limits, and the limiting mean absolute gap is asymptotic to $\sqrt{n/\pi}$. [Restart.lean](capacity/Restart.lean) checks the initial shift, stability of the comparison after ties and the overlap cost. The geometric and probabilistic parts are written, with inputs from PR 230. The result does not fix one positive starting value.
