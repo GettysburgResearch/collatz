@@ -278,3 +278,12 @@ theorem. The proof uses a moving split and a weighted binary matrix.
 [Kernel.lean](bands/Kernel.lean) proves the finite induction given the
 scalar inequality. [check_kernel.py](bands/check_kernel.py) provides
 rational enclosures. The implicit constants are ineffective.
+
+## An entropy test for a large Fourier coefficient
+
+[Digit entropy](translates/DIGIT_ENTROPY.md) derives a conditional
+entropy deficit on every long block of both binary and ternary digits
+of a rescaled leading part under a lower bound on the corresponding
+coefficient. [DigitEntropy.lean](translates/DigitEntropy.lean) checks
+the conditional product calculation. A sparse trajectory could still
+support that deficit.
