@@ -23,6 +23,14 @@ odd departures on n steps. Use natural logarithms.
   through $H=n^{.526}$ and show that a strict loss at
   $H=\exp(b\sqrt n)$ for any fixed $b>0$ detects an escape
   of positive upper exponential growth rate.
+* [Earlier tests](EARLY.md) allow uniform or reciprocal sampling
+  with $\log X=\nu n+\tfrac12(\log3)s\sqrt n$,
+  $\nu=\tfrac12\log(4/3)$, through $s=c\log n$ for some
+  $c>0$. The excess over $1/2$ in terminal parity has a
+  relative law on the scale of the normal tail $\Phi(-s)$,
+  including prescribed input classes. The proof uses
+  [PROGRESSIONS](../local/PROGRESSIONS.md), with an additional
+  PR 233 input permitting arbitrary fixed c.
 * [One odd count](ONE_GRADE.md) proposes an exact local Gaussian
   law on $X<x\le4X/3$. Take any even $n\ge12\log X$. It would
   suffice to establish, along a sequence $X\to\infty$,

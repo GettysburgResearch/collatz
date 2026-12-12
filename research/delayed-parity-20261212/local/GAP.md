@@ -22,7 +22,8 @@ All estimates in (1) use Tao's Proposition 7.3 through
 [MOMENTS (2)](../renewal/MOMENTS.md).
 With the additional translated counting input of
 [FLOOR §1](../slopes/FLOOR.md), the exponent 21 in (1)
-can be replaced by 16.30. These results do not prove any
+can be replaced by 16.30, or by 16.111 using
+[FOURTH (1)](../tensor/FOURTH.md). These results do not prove any
 positive lower bound for $d_E$, or its vanishing.
 
 ## 1. Use both sides of the jump
@@ -97,6 +98,15 @@ If $d_\infty>0$ take $r=c d_\infty^{1/\eta}$ with c sufficiently
 small. This gives a lower bound $\gg d_\infty^{21}$.
 The same argument works for $\eta=0.06538$ under the optional
 input of MOMENTS (2), giving $1+1/\eta<16.30$.
+Likewise [FOURTH (1)](../tensor/FOURTH.md) gives
+$\eta=0.06618$, hence $1+1/\eta<16.111$. Indeed in
+[MOMENTS](../renewal/MOMENTS.md) the escape argument requires
+only the count of roots z in each octave of length $2^k$
+satisfying $q_i(z)\ge\beta i$ for all i. Choose
+$\beta=\alpha(1-10^{-7}/3)$. Both tests of FOURTH hold
+since the longer date is at most $2k$. This gives the
+required count $O(2^{(1-\eta)k})$ and the remaining
+summation for MOMENTS (2) is unchanged.
 Combine with (3) and $d_E=d_\infty+\sum_{\rm extra\ cycles}d_C$.
 
 ## 3. Two separated families in any escaping component

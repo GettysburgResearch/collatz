@@ -87,5 +87,21 @@ None of them settles the Collatz conjecture.
   [Tests](check_green.py) check 720 difference entries, 16
   cap inequalities and 3,500 trace terms.
 
+* [SUPERCRITICAL](SUPERCRITICAL.md) applies the tilted barrier
+  theorem to the normalized higher moments above the threshold.
+  For $-\log_2(1-\log_3 2)<r<2$ this removes an auxiliary
+  assumption in the PR 232 weak eigenspace result.
+
+* [GRAM](GRAM.md) constructs a single infinite-dimensional
+  family of signed harmonic functions simultaneously in every
+  Haar $L^b$, $1\le b<2$. It works also at each complex unit
+  eigenvalue. For the fair adjoint P the centered sequence
+  $P^n D-\int W_n^2$ converges rapidly in every such norm
+  to a solution of $P H-H=\kappa>0$. The limiting Gram form
+  on the first j trits has rank $3^{j-o(j)}$. The inputs in
+  [MIXED](MIXED.md) use harmonic/TAO and the PR 230 dyadic
+  split proof. [Tests](check_gram.py) cover 180 matrix entries,
+  eight trit layers and 174 centered projections.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.
