@@ -100,6 +100,12 @@ above $4s$. The following results have different scopes.
   determinants along progressions on which the logarithms
   rotate slowly. It also applies to two paths staying above s
   for at least $s^\epsilon$ consecutive dates.
+* [LINES](cycles/LINES.md) treats the exceptions and shows that
+  a frequently hit line needs small rational slope and intercept.
+  Its progression estimate also bounds the fraction of states
+  in this range with a large part supported on **any one**
+  [chosen set of primes](cycles/PRIME_POOLS.md), even a set
+  chosen after seeing the path.
 * [WEDGE](cycles/WEDGE.md) counts ordinary odd starts in $[s,4s)$
   having **any** partner y with $|y-qx|\le s^\kappa$ for a
   positive rational q of height at most $s^\kappa$ outside

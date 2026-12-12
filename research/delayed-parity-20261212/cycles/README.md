@@ -28,6 +28,9 @@ The next three results assume \(M=o(p)\) and the numerical period bound, with no
 
 [G26](../grid/SHORT_PERIODS.md) strengthens THIN_CURVES below. The power saving holds on **any** primitive cycle and **every** shift, with the two tested coordinates in the specified range. It covers one arbitrary fixed-degree complex equation with no linear factor, and separately the union of small irreducible integral equations. In particular the gcd application of THIN_CURVES no longer needs its numerical period restriction.
 
+* [LINES](LINES.md) handles the remaining linear factors, using the integer determinant to count visits near progressions of any large modulus. On two paths above s of length at least $s^\epsilon$, the only line factors that can occur frequently in a fixed size range have small rational slope and intercept. On a cycle the near-partner result above further restricts the slope to powers of 2 and 3 after a common deletion. The tests also control all long rational digit blocks in any fixed base.
+* [PRIME_POOLS](PRIME_POOLS.md) bounds the number of dates with a large part of a polynomial value supported on any one chosen set of at most $(\log_2s)^{1+\eta}$ primes, even with arbitrarily large primes or polynomial coefficients. It needs only classical finite Diophantine type, including in the cycle specialization.
+
 ## Period, valuations and short Fourier means
 
 For the first two estimates assume \(M=o(p)\).
