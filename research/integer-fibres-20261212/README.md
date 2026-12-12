@@ -541,3 +541,14 @@ fraction of ordinary integers below X in the selected half of the
 component is determined, up to explicit relative and absolute errors,
 by the reciprocal tail above X of the boundary row alone. This counts
 even and odd inputs at their actual sizes.
+
+## One family of binary filters at many scales
+
+[Filtered carries](cycles/FILTERS.md) gives a bound on occupancy at
+all disjoint logarithmic windows of a fixed number of binary or
+ternary tests on sufficiently high bounded-ratio trajectories. For a
+single window there is a collision bound assuming just distinctness
+in that same bounded ratio. The first estimate uses a version of the
+few-sums argument with variable rational coefficients. See
+[Filters.lean](cycles/Filters.lean) and
+[the finite checks](cycles/check_filters.py).
