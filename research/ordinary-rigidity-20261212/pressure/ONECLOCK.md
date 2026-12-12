@@ -150,3 +150,19 @@ to full mass and give at most n words each. This distance is
 therefore the same in the presence or absence of extra components.
 The sign in (2) sees information that this distance loses.
 
+
+## 4. A finite route towards the scalar result
+
+[ParityWindow.lean](ParityWindow.lean) proves the exact alternative
+telescope. Write \(H_j(m)=\sum_{x\le m}(-1)^{T^j x}/x\).
+Shifting by \(2^j\) reverses every sign, and for \(M\ge m>0\)
+the change between cutoffs m and M is at most \(2^j/m\).
+Writing b for the seed of HARDY, the finite identity is
+\[
+  2\sum_{x\le 3m} b(x)(-1)^{T^j x}
+       =2H_{j+1}(2m)-H_j(m)-H_j(3m).
+\]
+Taking \(m=4^j\), the sum without the factor two thus differs
+from \(H_{j+1}(4^{j+1})-H_j(4^j)\) by at most \(2^{1-j}\).
+This step requires neither an infinite-series interchange nor
+a comparison theorem.

@@ -63,7 +63,7 @@ retaining the size exponent and (3). For \(i<i'\) with
 \]
 by adding the errors \(\log(1+1/(3y_j))\) at odd dates.
 
-There is a fixed \(c>0\), smaller than \(a/4\), such that for the
+There is a fixed \(c>0\), smaller than \(\min(a,1-a)/4\), such that for the
 uniform law \(\mu\) on E and every interval I of length
 \(r\ge2^{-cL}\),
 \[
@@ -203,23 +203,61 @@ partition with at most \(2^{aL+o(L)}\) parts of diameter
 \[
                 \Pr\{|U+zV|\le\delta\}\ge2^{-aL-o(L)}.            \tag{12}
 \]
-For an upper bound split \(2\delta\le |V|\le1\) into dyadic
-ranges \(|V|\asymp s\). The event requires \(|U|\le C s\).
-By (11) and separation the conditional chance over z is
-\(O(2^{o(L)}\delta/s)\). If \(s\ge2^{-cL}\), use (5) on
-both differences. This range costs at most \(2^{o(L)}\delta s\)
-per shell. For smaller s use (5) at length \(O(2^{-cL})\)
-on one difference and (6) on the other. Since \(s\ge\delta\),
-the resulting bound per shell is
+For an upper bound split at \(\rho=2^{-cL}\). The chance
+\(|V|\le\rho\) is at most \(2^{o(L)}\rho\) by (5).
+On this event, fixing \(X,Y,Y',z\), the chance over \(X'\)
+is at most \((1+2H\delta)/|A|\) by (6). When
+\(|V|>\rho\), fix all four points and vary z. By (11) and
+separation, an interval of length \(2\delta/\rho\) gets
+probability at most \(2^{o(L)}\delta/\rho\). The upper
+bound is therefore
 \[
-         2^{o(L)}(\delta/s)\,2^{-cL}s 2^{(1-a)L}
-                   =2^{o(L)}\delta\,2^{(1-a-c)L}.
+           2^{-\min(a+c-\beta,1-c-\beta)L+o(L)},
 \]
-The range \(|V|<2\delta\) has this same bound, directly from
-\(|U|\le C\delta\), independence and (5)–(6).
-There are \(O(L)\) shells. The upper bound is therefore
-\(2^{-\min(1-\beta,a+c-\beta)L+o(L)}\), contradicting
-(12). This proves (2).
+contradicting (12). This proves (2).
+
+### Finite Lean statement
+
+[OrbitSum.lean](OrbitSum.lean) checks the following finite
+form of §§2–4 with Mathlib v4.36.0. In its notation a return
+at t, called `Hit E K δ t`, uses a nonempty \(B\subset E\)
+with \(|E+B|\le K |B|\) and \(tB\) within \(\delta\) of E.
+Here \(tB\) is a dilation. Assume \(|E+E|\le k|E|\), and
+take the separated digit set \(C'\subset[-2,2]\), with
+\(0<g\le1/2\) a difference of two available returns. The
+digit set need only be \(10g\)-separated, with a return at
+each digit. In §1 each slope is at most two by the positive
+error in (4) and the common octave.
+
+For any integer \(J\ge0\), put \(W=|C'|^J\). Start
+\(u=0,v=1,\epsilon=0\), and apply J times the simultaneous
+updates
+\[
+         u'=1+4u,\qquad v'=K^3v^4,\qquad
+         \epsilon'=18\delta+4\epsilon.
+\]
+Let M and R bound the number of points of E in any closed
+ball of radius \(\rho\) and \(2\epsilon\), respectively,
+and let \(N\ge1+4\epsilon/(\rho g^J)\). These counts and
+the two K and k bounds are natural numbers. Then
+`OrbitSum.orbit_obstruction` proves
+\[
+ W |E|^4\ \le\ v k^{2u+1}|E|^3
+                  \big(MWR+|E|^2 N\big).
+\]
+Indeed Horner evaluation uses at most v translates of
+\(uE-uE\) within error \(\epsilon\) for each dilation of E.
+The set of all J-digit multipliers is proved \(g^J\)-separated
+of size W. A finite collision count gives the stated inequality.
+
+Under (3), choose \(k,K=2^{o(L)}\), take the same J as in §3,
+and use the counts
+\(M\le2^{o(L)}\rho|E|,\ R\le 1+4H\epsilon\) and
+\(N=\lceil1+4\epsilon/(\rho g^J)\rceil\).
+The two terms \(MR/|E|\) and \(|E|N/W\) tend to zero
+exponentially, giving the contradiction directly.
+The extraction of the returns from an orbit, the asymptotic
+comparisons and the later consequences are written proofs.
 
 ## 5. Strict loss against the local parity entropy
 
@@ -337,7 +375,7 @@ a sufficiently late example satisfying
 \(|L^{-1}\log|E|-a|\le1/u\), with indices strictly increasing.
 
 Use §1 on this realizing E, producing (5) and (7) with the
-same parameters except that we take
+same parameters except that we decrease c below \(\varepsilon/4\) and take
 \(0<\beta<\min(c,\varepsilon,1-a)/4\). Choose
 \(k=k(L)\to\infty\) so slowly that \(\log k=o(L)\) and
 \(|2kE|\le2^{dL+o(L)}\), possible by the definition of d.
@@ -369,7 +407,7 @@ greedily removing intervals of length \(2kr\) in E.
 Their union has size at most \(|(k+1)E|\le2^{dL+o(L)}\).
 This proves the required estimate on G. Applying §4 with d
 in place of a now gives the same contradiction, since
-\(1-\beta>d\) and \(c>\beta\). This proves (14).
+\(1-c-\beta>d\) and \(c>\beta\). This proves (14).
 
 ## 7. High min-entropy for sums, even with arbitrary coefficients
 

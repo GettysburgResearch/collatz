@@ -283,3 +283,7 @@ The [Lean equivalence](ramanujan/Hardy.lean) checks the exact iterated coefficie
                 \sum_{x=1}^{2^n}\frac{(-1)^{T^n x}}{x}\ \ge\ 0 .
 \]
 This sharpens the time average in PR 225. Establishing this sign for the actual parity permutation remains open.
+
+[Entropy along a long inverse word](noether/RADIATION.md) proves a strict gain under the stated maximal conditional entropy assumption and an averaged consequence on interior partitions. [OrbitSum.lean](iris/OrbitSum.lean) formalizes the finite additive covering and projection inequalities in the single-orbit argument.
+
+The last full replay at [e777025](https://github.com/GettysburgResearch/collatz/commit/e777025455655a22a2e403baad24d4f048d2a0eb) passed all 35 Lean modules, with 126 printed axiom checks. The checkout regression suite passed separately.
