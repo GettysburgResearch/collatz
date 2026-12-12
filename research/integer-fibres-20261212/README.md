@@ -29,3 +29,13 @@ limiting distribution. Equality of component colors alone is weaker.
 * [Curvature averages](cycles/CurvatureAverages.md) bounds the discrepancy
   of means on neighboring ranks in a cycle of spread less than four.
   This written argument assumes the rank curvature condition from PR 229.
+
+## A positive frequency for arbitrary polynomial height
+
+[One signed remainder](intersection/ONE_SEED.md) gives a proposed lower
+bound $cN/(1+A)$ on visits by odd states to any designated word in
+positions $[A,2A+C]$ for $A\le(1-\epsilon)\log_2 N$. It applies to
+distinct inputs along a trajectory bounded by $N^B$ for any fixed
+$B$. [Residual.lean](intersection/Residual.lean) checks the exact
+finite counting step. A positive frequency for every word in a band
+does not specify the parity bias.
