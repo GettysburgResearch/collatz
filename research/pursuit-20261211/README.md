@@ -15,6 +15,8 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 ## What would the full terminal distribution look like on an escape?
 
+[Arrival in a fixed cell](pointwise/Pointwise63Arrival.md) conditions on the exact signed time and odd count of an escaping component. It gives a proposed approximation of the entire distribution of states at a prescribed time grade and uniformly thereafter. The proof is a written consequence of the estimates below.
+
 [Pair of signed clocks](pointwise/Pointwise63Profile.md) gives a proposed formula for any fixed number of terminal bits in one escaping component near the expected arrival time. The formula averages the bits of one trajectory against a distribution of real corrections. The support contains at least two distinct phases, giving a second proof of the strict gain in the equal-weight test below. [Lean](pointwise/Pointwise63Profile.lean) checks the finite recursions and sign identity. Estimating the full signed sum still requires information about that ordinary trajectory.
 
 ## Do negative fluctuations identify the cycles?
