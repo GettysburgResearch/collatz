@@ -393,3 +393,8 @@ at the identity for the von Mangoldt weighted discrepancy. A
 finite version smooths the largest primes in a real variable.
 The coefficient compares the odd count on each escaping
 trajectory with a fair continuation.
+
+[Large valuations](horizon/WEIGHT.md) distinguishes the number
+of interrupted odd transitions from the sum of their logarithmic
+costs. [Real Fourier decay](horizon/LOG_DECAY.md) applies the
+same sampling method to the ratio 2/3 with any fixed bit bias.
