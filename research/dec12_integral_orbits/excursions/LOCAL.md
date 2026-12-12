@@ -161,3 +161,17 @@ about the new abc or tensor manuscripts. The comparison with
 is that the current argument includes \(A=o(\log S)\) and gives
 a local exceptional estimate, at the cost of the specified link
 between launch height, floor and length.
+
+## 5. Formal scope
+
+[CarrySums.lean](CarrySums.lean) checks (3) on small remainders,
+addition of the equations on each run, recovery of the initial sum
+modulo the product of the binary divisors and the finite cardinality
+bound used in (4). In the last theorem take one representative tuple
+per distinct sum. The variable Z is D times the sum, d is the
+summed remainder, and B gives the bounds for the summed carries,
+zero on each unmarked run. H bounds the number of top quotients.
+The mask, bounds supplied to the finite theorem, analytic lower
+bound and limit argument are written mathematics. Replay with
+Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+using `lean -DwarningAsError=true CarrySums.lean`.
