@@ -1,69 +1,178 @@
 # Delayed parity and ordinary Collatz trajectories
 
-**Research proposals, 12 December 2026. Universal convergence is open.**
-The shortcut is $T(2u)=u$, $T(2u+1)=3u+2$. A departure at time t
-uses the parity of $T^t x$. Let $Q_n$ count odd departures before n
-and let $R_n=2Q_n-n$.
+**Research proposals, 12 December 2026. Collatz is open.**
+Use the shortcut $T(2u)=u$, $T(2u+1)=3u+2$. Let $Q_n(x)$
+count odd departures from x through the first n steps and
+$R_n(x)=2Q_n(x)-n$. In arguments about successive odd states
+we use $2^{a_i}x_{i+1}=3x_i+1$, with $x_i$ odd, and
+$\gamma=\log_2 3$.
 
-## Two ways to test all ordinary inputs
+A failure would either reach an extra cycle or escape to infinity.
+The first section gives two tests for both failures and a separate
+test for escape. The next two sections give restrictions on what
+a counterexample could look like. The last section separates the
+recent arithmetic assumptions from the classical inputs.
 
-**One central grade.** For even n put $Y=(4/3)^{n/2}$ and
-$l=\lceil n^{2/3}\rceil$. The proposed limit
+## 1. The short route to the open question
+
+**One central odd count.** For even n put $Y=(4/3)^{n/2}$ and
+$l=\lceil n^{2/3}\rceil$. The proposed limit in
 [Two parity blocks, (Z)](harmonic/BALLOT.md) is
 $$
- \sum_{Y2^{-l}<x\le Y2^l}
-    \frac{1_{R_n(x)=0}\,1_{R_{n+h}(x)>0\ (1\le h\le n)}}{x}
+ \sum_{\substack{Y2^{-l}<x\le Y2^l\\ R_n(x)=0\\
+            R_{n+h}(x)>0\ (1\le h\le n)}}\frac1x
        \longrightarrow \tfrac12\log(4/3)\,d_E .
 $$
-Here $d_E$ is the logarithmic density of starts missing 1. It is
-positive if even one such start exists, according to the
-[inverse-family argument](harmonic/TAO.md). A split at $2Y$
-separates extra cycles below from escape above. The external
-analytic input in this route is Tao's Proposition 7.3.
+Here $d_E$ is the logarithmic density of starts missing 1.
+The [inverse-family argument](harmonic/TAO.md) makes it positive
+if even one such start exists. The part above $2Y$ detects
+escape, and the rest detects extra cycles. The external analytic
+input for this route is Tao's Proposition 7.3.
 
-**A single octave.** On $[2^m,2^{m+1})$, count starts with
+**One ordinary octave.** On $[2^m,2^{m+1})$ count starts with
 $R_j>0$ at every date from 1 through $10m$ and $R_{10m}\ge m$.
-The fraction is proposed to be asymptotic to a specified constant
-times $d_E/\sqrt m$ in the presence of failure. See
-[the ordinary octave formula](cones/OCTAVE.md) for the stronger
-ordinary-density inputs and the progression version.
+[OCTAVE (1)](cones/OCTAVE.md) gives the proposed limit of their
+fraction times $\sqrt m$, about $0.181735\,d_E$, using the stronger
+ordinary-density inputs listed there.
 
-In either test a saving to little-o on an unbounded subsequence
-would settle Collatz. That upper bound is **missing**. Binary
-parities are fair through the independent input precision.
-Using that fact through the rest of the tested dates would
-assume the missing estimate.
+**Escape alone.** [SQUARE (1)](harmonic/SQUARE.md) uses no orbit
+labels in its finite test. For an n-bit word with k ones, start
+at zero and apply $r\mapsto(3^b r+b)/2\bmod 3^k$ for each bit b.
+Let $N_n(k,y)$ count words ending at the residue of y, and put
+$A_n(k,y)=3^k N_n(k,y)/(2^n y)$, extended by zero outside the
+grade range. Then
+$$
+ B_n=\sum_{k=0}^n\sum_{y=1}^{3^k}
+            \big|A_n(k+1,y)-A_n(k,y)\big|^2
+$$
+has a proposed finite limit, positive exactly if some positive
+integer escapes. [BRANCHES (2)](harmonic/BRANCHES.md) writes
+the limit as an absolutely convergent energy balance.
 
-## Where to start by question
+**The missing estimate.** A subsequence tending to zero would
+suffice for each of these normalized tests, for its stated
+purpose. My first choice for further work is the two-block test
+because its summands are positive and its split handles the two
+failure modes separately. The starts have only about $0.208n$
+bits. Treating the next $2n$ parity decisions as independent
+would assume the main missing cancellation. On the ternary side
+the obstacle is a large entry whose address moves with the date.
 
-| Question | Entry point | Main distinction |
+## 2. What an ordinary counterexample must do
+
+* [FLOOR (1)](slopes/FLOOR.md) bounds the number of starts
+  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.065})$.
+  Any simple path visits a translated interval of length L at
+  most $O(L^{0.935})$ times. See the [rational certificate](slopes/BIAS.md)
+  and its dependencies on PR 234 and the Subspace Theorem.
+  This power saving allows a fixed exceptional minimum.
+* [FULL_DIGITS](grid/FULL_DIGITS.md) applies to **any fixed
+  nonrepeating positive odd orbit**, with no growth hypothesis.
+  For each fixed $\delta>0$, the upper density of dates with
+  any run of at least $\delta\log_2 x_i$ identical bits is at
+  most $(1-\delta)(1-1/\gamma)$. The proof covers the full
+  expansion, including both ends. [RATIONAL_BLOCKS](grid/RATIONAL_BLOCKS.md)
+  gives a common positive fraction of dates with no short-period
+  blocks of that relative length in either binary or ternary.
+  [SUSTAINED](grid/SUSTAINED.md) relates the count to sustained
+  increases of the logarithmic height.
+* [ENDPOINTS](height/ENDPOINTS.md) tests a prefix with b odd
+  departures from a start with $O(b)$ bits. Suppose it is a
+  bounded number of powers of words whose total unpowered
+  length is $o(b)$. Either some word returns to its own starting
+  state after one copy, or the endpoint is at least $3^{b-o(b)}$.
+  [CARRIES](height/CARRIES.md) allows unbounded binary shifts
+  at the exceptional dates. Both asymptotic arguments use the
+  classical Subspace Theorem. Irregular parity words remain open.
+
+## 3. Where the cycle estimates now stand
+
+For a primitive cycle write s for the minimum, p for the odd
+period, $H=\log_2 s$, and M for the number of odd states at or
+above $4s$. The following results have different scopes.
+
+* [WEDGE](cycles/WEDGE.md) counts ordinary odd starts in $[s,4s)$
+  having **any** partner y with $|y-qx|\le s^\kappa$ for a
+  positive rational q of height at most $s^\kappa$ outside
+  $\langle2,3\rangle$. Both tracks must stay above the floor
+  s and pass the long-window occupancy test there. For every
+  $\eta>0$ suitable parameters give an upper bound
+  $s^{0.528/\gamma+\eta}$, with $0.528/\gamma<1/3$.
+  The [finite transfer](cycles/RATIO_TRANSFER.md) and
+  [arithmetic counting argument](cycles/FREQUENCIES.md)
+  are the critical steps. No period assumption enters this count.
+* [INTERSECTIONS](cycles/INTERSECTIONS.md) combines interpolation
+  from PR 235 with this partner bound. [RECTANGLES](cycles/RECTANGLES.md)
+  counts all pairs in two windows at once. Under
+  $s^{0.32}\le p\le s^{0.39}$, [THIN_CURVES](cycles/THIN_CURVES.md)
+  gives, uniformly in every nonzero shift h and fixed $\delta>0$,
+  $$
+   \#\{i:\gcd(x_i,x_{i+h})\ge s^\delta\}
+            \ll_\delta M+s^{1/3-0.0001}+p/H.
+  $$
+  After a single deletion of $O(M+s^{1/3-0.0001})$ dates,
+  $O_\delta(p/H)$ bounds the count **summed over an interval of
+  H shifts**. This gcd result needs no Vojta or abc assumption.
+* For $M=o(p)$ the upper period exponent is below 0.38997 by
+  [GROUPED](cycles/GROUPED.md). A lower bound $p\ge s^{1/3-o(1)}$
+  follows from the separate **unverified** numerical irrationality
+  bound in [Chudnovsky, Theorem 11.1](https://arxiv.org/html/2610.28079v1#S11).
+  With this input the last gcd count is $o(p)$. The
+  [valuation bounds](cycles/FREQUENCIES.md) exclude too few
+  or too many divisions by eight. **The interval of intermediate
+  frequencies remains open**, as do cycles with many large states.
+
+## 4. What the December 12 OpenAI work changes
+
+We used the [pinned release](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#december-12-2026)
+as a collection of external preprint statements. Their proofs
+have not been independently verified here.
+
+| Input | Proposed application | Limitation |
 |---|---|---|
-| Can a single trit detect escape? | [Harmonic laws](harmonic/README.md), [martingale increments](harmonic/INCREMENTS.md) | Every fixed entry tends to zero. A moving entry may carry mass. |
-| How sparse can a failure test be? | [Strict majorities](cones/README.md) | One ordinary octave and averages across octaves have different normalizations. |
-| What can one see at one prescribed date? | [Reflected pairs](probe/REFLECTION.md), [fusion](probe/FUSION.md) | A first tie of odd counts can precede actual counted fusion. |
-| Can three arithmetic copies stay distinct? | [Triple classification](probe/TRIPLES.md) | Explicit exceptions to a positive survival coefficient. |
-| How late can a shorter start merge? | [Ordinary climbs](gates/README.md) | Necessary clocks, exact visitors and explicit decreasing mergers. |
-| How far can integer grids see? | [Displacements and inverse growth](grid/README.md) | Haar bounds, ordinary sampling and finite supports. |
-| What constraints survive in a narrow cycle? | [Cycle estimates](cycles/README.md) | The period, valuation and phase restrictions leave an intermediate regime open. |
-| Can a component be sampled at primes? | [Moving slopes and prime inputs](slopes/README.md) | Joint-label estimates use the specified orbit-transfer and analytic inputs. |
-| Can repeated-pattern exceptions be bounded effectively? | [Endpoint growth](height/README.md), [joint cancellation](height/PLACES.md) | Classical asymptotics and additional conditional effective bounds. |
+| Arithmetic tensor geometry and adelic comparison | [TENSOR_GRID](grid/TENSOR_GRID.md) separates the cost of representing high-output coincidences in the bounded and escaping cases. | The needed low-cost representation for every positive input is missing. The tested adelic inequality also holds for arbitrary labels. |
+| Effective truncated Vojta inequality, Theorem A | [ONE_FREE](height/ONE_FREE.md) and [PERIODS](height/PERIODS.md) give a computable last possible exception for certain short descriptions. | There is no practical numerical cutoff here. |
+| Short logarithmic tangent vectors | [TANGENT](cycles/TANGENT.md) derives an effective Subspace Theorem for rational points with algebraic forms. | The effective exceptional subspaces depend on this separate theorem. |
+| Moving binary forms over number fields | [NORMS](cycles/NORMS.md) treats power sums at every shift under the cycle hypotheses. [PAIRS](cycles/PAIRS.md) handles differences averaged over pairs. | The power sum proof pays for common prime factors separately. |
+| Theorem A on a fixed total space | [DIFFERENCES](cycles/DIFFERENCES.md) gives sharp limiting exponents for exceptionally small radicals of differences. | The elementary examples include an entire interval of exceptions at a chosen shift. |
 
-## Conditional inputs and checks
+For the gcd result above an earlier argument used the Vojta
+preprint. The interpolation proof removes that dependence.
+Ordinary rational abc suffices for the additional private-prime
+claims in [CATALOG](cycles/CATALOG.md) via INTERSECTIONS §4.
 
-The [December 12 OpenAI release](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md#december-12-2026)
-is a collection of preprints. The height and radical arguments use
-the effective truncated Vojta inequality as an **external assumption**.
-[Tensor comparisons](grid/TENSOR_GRID.md) discusses the tensor
-geometry itself. None of these inputs is needed for the two-block
-criterion above. Other external assumptions, including a recent
-irrationality bound in parts of the cycle work, are local to their
-respective claims.
+## 5. Other entry points
 
-This folder is an exploration on top of main at
-`ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. References to other
-research branches are frozen at the linked source versions.
-Those arguments retain their own proof and review status. Each
-subfolder lists its finite controls. Run the Python scripts with
-assertions enabled. [The Lean checks](probe/README.md) concern
-specified finite arithmetic implications. The asymptotics and
-their transfers are written mathematics.
+| Question | Start here |
+|---|---|
+| Where are the large ternary values? | [Harmonic laws](harmonic/README.md), [tail and moments](harmonic/TAIL.md), [location of peaks](harmonic/POLES.md), [dimension](harmonic/SPECTRUM.md) |
+| Can a trit calculation recover a prescribed positive input? | [Ordinary tests](cones/README.md), [two extra halvings](cones/DECODER.md) |
+| What can be predicted at a delayed date? | [Shared inputs](probe/README.md), [reflection](probe/REFLECTION.md), [triple exceptions](probe/TRIPLES.md) |
+| Which starts merge with equal odd counts? | [Ordinary mergers](gates/README.md), [consecutive starts](gates/CONSECUTIVE.md) |
+| How far can an integer grid see? | [Displacements](grid/README.md), [critical time scale](grid/CROSSOVER.md), [large deviations](grid/DEVIATIONS.md) |
+| What can be said about many shifts? | [Cycle guide](cycles/README.md), [typical shift tuples](cycles/ALMOST_ALL_SHIFTS.md) |
+| Can a component be sampled at primes? | [Moving slopes and prime inputs](slopes/README.md) |
+| Can exceptional scales be located? | [Sparse forcing](height/README.md), [polynomial precision](height/PRECISION.md) |
+
+## 6. Reproduction and review
+
+This is exploration from main at
+ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a. References to other
+research branches are frozen at the linked versions. Each note
+retains the proof status and dependencies of its inputs.
+
+From this directory use Python 3.11+ and, for the second command,
+Lean 4.36.0 with [Mathlib at the pinned revision](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+on the import path.
+
+~~~sh
+bash replay.sh
+bash replay.sh --lean
+~~~
+
+The [replay script](replay.sh) runs the Python controls in both modes. The Lean files
+cover [shared-input arithmetic](probe/README.md),
+[block returns](height/Blocks.lean) and [odd-clock congruences](cycles/Clocks.lean).
+The other implications, all limits and the transfers from cited
+results are written mathematics. A successful replay only tests
+the specified finite steps.

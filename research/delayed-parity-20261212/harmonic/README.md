@@ -116,6 +116,13 @@ integers.
   has dimension \((1-\lambda)H_2(\alpha/(1-\lambda))\)
   for \(0\le\lambda\le1-\alpha\), including subexponential
   divergence at zero.
+* [Location of high values](POLES.md) identifies the limiting
+  ternary law conditioned on \(D>x\) as \(x\to\infty\). Read
+  independent bits of mean \(3/4\) backwards. In total variation
+  on k trits, agreement breaks down with an explicit Gaussian
+  profile near \(k=(\log x)/(\log3-\tfrac43\log2)\).
+  The same singular law describes sampling with weights
+  proportional to either squared row on \(o(n)\) trits.
 
 The pointwise results do not control the necessary combination
 of growing depths and moving ordinary addresses in the escape tests.

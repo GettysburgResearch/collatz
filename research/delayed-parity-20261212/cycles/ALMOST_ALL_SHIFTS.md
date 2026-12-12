@@ -226,3 +226,94 @@ The argument does not condition on the mark when invoking
 independence. It gives a qualitative average over arbitrary
 tuples of shifts and leaves open the behavior at a prescribed
 exceptional tuple.
+
+## 5. A necessary condition at prescribed shifts
+
+For the cycle version suppose we have **specified** shifts
+\(0=h_1,h_2,\ldots,h_m\) with signed integer representatives
+satisfying \(|h_j|=o(s)\). This size condition holds for all
+shifts if \(p=o(s)\). Suppose the phases of \(h_j\log_2 3\)
+modulo one tend to \(\theta_j\) and
+\[
+          2^{\theta_1},\ldots,2^{\theta_m}
+                    \text{ are linearly independent over }\mathbb Q .
+                                                                    \tag{5}
+\]
+Changing a lift of a phase by an integer does not affect (5).
+For example it holds for distinct rational phases. On taking
+representatives in \([0,1)\) and a common denominator q, these
+are distinct powers of \(2^{1/q}\) with exponents below q.
+Use Eisenstein at 2 on \(T^q-2\). In particular equally spaced
+shifts \(h_j=(j-1)p/m\) satisfy this condition on subsequences
+with \(p=o(s)\), \(m\mid p\) and \(\sum a_i\) in a fixed
+invertible residue class modulo m, by the cycle product formula.
+
+Suppose along a subsequence \(A(h)\ge\epsilon p\) with
+\(\epsilon>0\). Look at the reciprocal process \(s/x_{i+l}\)
+at a uniform date i. In some subsequential stationary limit
+of the joint shifted columns, with **positive probability**
+the individual time averages \(b_1,\ldots,b_m\) are all
+positive and **no single value occurs more than \(m-2\)
+times** among them.
+
+In particular for two columns the proposed hits are impossible.
+For three they require a limiting one-column law whose time
+average takes at least three distinct values in its support.
+For all m they are impossible if every limiting one-column
+law is ergodic. More generally, it suffices that the local
+reciprocal means concentrate around the lap mean, in the sense
+\[
+   \lim_{T\to\infty}\limsup_{s\to\infty}
+    \frac1p\sum_i\left|
+     \frac1T\sum_{l<T}\frac{s}{x_{i+l}}
+                   -\frac1p\sum_j\frac{s}{x_j}\right|=0 .          \tag{6}
+\]
+Indeed at each fixed T both averages pass to the subsequential
+limit, and then bounded convergence and the ergodic theorem
+give constant time average under that law. All shifted columns
+have that same marginal law. Condition (6) is an extra
+hypothesis here.
+
+To prove the necessary condition use §§2–3 on the single
+shift tuple. Minimize the evaluation rank on positive-density
+subsets of its dates along subsequences as there. All the
+estimates on exceptional first positions now read \(o(p)\).
+Take the stationary limit at uniform i, retaining the mark
+indicator and exponents as before. Independence of columns
+is unavailable, but it was only used in the last part of §4.
+At a mark at zero, almost surely the m numbers \(1/z_{j,0}\)
+are rationally linearly independent. Indeed the product formula
+on the signed shifts gives
+\[
+                  \frac{z_{1,0}}{z_{j,0}}\in 2^{\theta_j}2^\mathbb Z
+\]
+in the limit because the log corrections are \(O(|h_j|/s)\)
+and the marked endpoints have bounded ratios. Use (5).
+
+The return centers almost surely have affine span of dimension
+at most \(m-2\) on this mark. We already know from §3 that
+their span is proper. If the dimension were \(m-1\), a fixed
+finite record of marks and words could witness centers spanning
+a fixed rational hyperplane with positive probability. For the
+corresponding records on finite cycles, outside the negligible
+exception of §2, the marked tuple belongs to that very hyperplane.
+In fact the set \(V_h\) is invariant under all translations
+parallel to it, and contains the line from a center through
+each marked point. Any point outside the hyperplane would
+therefore make \(V_h\) the entire space. Divide the resulting
+fixed rational affine equation by s and pass to the limit
+on this cylinder. The reciprocals \(1/z_{j,0}\) are bounded
+and continuous on the marked range, so this gives a nontrivial
+rational homogeneous relation there, a contradiction.
+
+By the carry limit of §4 the vector \((b_j/z_{j,0})_j\)
+lies in the real direction space of that affine span. Indeed
+each rational affine equation on the centers gives its
+homogeneous version on this vector by (4). The direction
+space has a rational basis of size at most \(m-2\), so the
+rational linear rank of the **entries** of the vector is at
+most \(m-2\). On the mark each \(b_j\) is positive almost
+surely. Any collection of coordinates sharing the same \(b_j\)
+gives rationally independent entries by (5) and the ratio
+formula above. Its size is therefore at most \(m-2\), as
+claimed.
