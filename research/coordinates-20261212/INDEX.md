@@ -94,6 +94,9 @@ below 0.393 on the limiting exponent of a cycle's odd period
 relative to its minimum, when all but a vanishing proportion of
 visits are within a factor $4+o(1)$ of this minimum. The numerical
 margins are checked by [AxisRates.lean](returns/AxisRates.lean).
+The same threshold and disjoint pairings also occur in
+[PR 229, Independent12Axes](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/independent/Independent12Axes.md),
+with different choices of the weights.
 
 [A weighted Hamming graph](returns/SPECTRAL.md) sharpens the
 collision threshold in the earlier fourfold spread argument.
@@ -262,6 +265,12 @@ the central binomial profile at a fixed first target,
 retaining both shortcut steps and odd departures. There
 is also a version for signed differences in these two
 counts in a hypothetical escaping component.
+
+[Two independent lists](horizon/TWO_LISTS.md) gives a uniform
+lower bound at every ternary unit for grades near $pn$ when
+$h(p)>2p\log 3$, conditional on the pressure theorem of PR 231.
+It implies at least $H^{0.354}$ starts synchronizing with an
+escaping orbit at each large corrected height $H=\xi(x)3^k$.
 
 [High-frequency cancellation](section/PHASE.md) proposes bounds
 smaller than every inverse power of the log of the frequency for
