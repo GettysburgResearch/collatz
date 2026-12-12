@@ -11,3 +11,11 @@ claims in this packet are exploratory.
 runs by content, with two independent Lean replays. The main distinction
 in both arguments is between a restriction on each individual orbit
 and a counting bound that still permits exceptional starts.
+
+## Prescribed collisions
+
+[Equal offsets on a line](translates/TRANSLATE.md) shows that, for one
+fixed $0<x\le 2^k$, equality between the outputs from two designated
+translates detects the date the orbit of $x$ reaches the standard pair.
+The [Lean proof](translates/Translate.lean) uses no hypothesis on a
+limiting distribution. Equality of component colors alone is weaker.
