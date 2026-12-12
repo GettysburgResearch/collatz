@@ -82,7 +82,7 @@ scaling. The later return to the large targets is essential here.
 increments \(\Delta_j=W_{j+1}-W_j\) of the geometric-gap trit
 densities in [INCREMENTS](../harmonic/INCREMENTS.md). It gives a
 uniform comparison with the maximal individual inverse slope,
-using LP and the exact affine intercepts. The last two sections
+using LP and the exact affine intercepts. Sections 5–6
 require only one prescribed neighboring block in the test.
 
 Count pairs \(3^l\le j<3^{l+1},\ 1\le y\le3^j\) with
@@ -100,6 +100,24 @@ therefore exclude escape. To obtain the lower bound we use the
 known negative fixed point \(-1\), placing extra halvings at
 selected dates along its trit representation. To obtain the
 upper bound we truncate at a common run of unit gaps.
+
+Section 7 uses Yu's 3-adic logarithm theorem for **unconditional
+decay** of the scaled increments \((2/3)^l|\Delta_{j+l}(3^j+y)|/y\),
+uniformly in \(1\le y\le3^j\), when l grows faster than every
+power of \(\log(2+j)\). This still leaves the logarithmic depth
+needed in the count above.
+
+Section 8 treats the moving threshold \(\epsilon=l^{-a}\),
+for any fixed \(a>0\). The log of one plus the count has
+upper bound
+\[
+          (a/\log2)\big((\log l)^2-\log l\log\log l\big)
+                                  +O_a(\log l).
+\]
+This still holds if each pair can use any greater precision
+and either sign. On escape the original positive test would
+attain both terms. This moving-threshold test gives a sufficient
+upper-bound target without assuming a rate on the bounded orbits.
 
 ## Supporting arguments and first missing step
 
@@ -160,6 +178,7 @@ python -X utf8 -B check_siblings.py
   targets, and 1,584 raw dates, of which 823 cut a gap before
   its odd endpoint. The negative-address controls covered 167,950
   words, 120,986 outputs grouped by depth and 159 sparse lifts.
+  The partial numerator identities covered 3,279 gap words.
 
 These finite controls do not test the analytic inputs, distributional
 limits, constants in the limiting bounds, or conjecture.

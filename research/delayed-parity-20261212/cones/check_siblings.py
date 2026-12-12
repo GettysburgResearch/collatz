@@ -168,6 +168,41 @@ def negative_output(gaps):
     return numerator, duration
 
 
+def lacunary():
+    count = 0
+    # Check each partial denominator and congruence of (21) on a
+    # ternary unit shift. Only modular powers are needed.
+    for depth in range(1, 8):
+        modulus = 3**depth
+        logs = {pow(2, t, modulus): t for t in range(2 * 3**(depth-1))}
+        for gaps in product((1, 2, 3), repeat=depth):
+            output, elapsed = negative_output(gaps)
+            z = output * pow(2, -elapsed, modulus) % modulus
+            # x is a fixed positive odd input with 3 | x, so z-x is a unit.
+            x = 3
+            n = logs[(z-x) % modulus]
+            numerator = 0
+            power = 0
+            extras = 0
+            for distance, gap in enumerate(reversed(gaps)):
+                if gap == 1:
+                    continue
+                level = 3**distance
+                require(((pow(2, n, level) + x + 1) * (1 << power)
+                         - numerator) % level == 0)
+                extras += gap - 1
+                new_power = distance + extras
+                numerator = ((numerator << (new_power - power))
+                             + ((1 << (gap-1)) - 1) * 3**distance)
+                power = new_power
+                require(numerator % 2 == 1)
+            require(numerator << elapsed == (output + (1 << elapsed)) << power)
+            require(((pow(2, n, modulus) + x + 1) * (1 << power)
+                     - numerator) % modulus == 0)
+            count += 1
+    return count
+
+
 def sparse_words():
     words = classes = ties = selected = 0
     for depth in range(2, 12):
@@ -220,3 +255,4 @@ if __name__ == "__main__":
     print("paths, coarse targets, multiple matches", spacing_and_shift())
     print("raw dates, cuts before the odd site", raw_dates())
     print("negative words, outputs, ties, sparse lifts", sparse_words())
+    print("sparse numerator and partial congruences", lacunary())

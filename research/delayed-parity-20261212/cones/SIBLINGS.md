@@ -5,8 +5,11 @@ fine ternary grid, with a specified coarse address, measures the
 largest *single* inverse slope at that address. The comparison
 below is uniform in both depths and has a rapidly decreasing additive
 error in the extra depth. A specific refinement measures a weighted
-sum over a dyadic family of ordinary precursors. The estimate does
-not prove decay of the maximal slope on the ordinary integers.
+sum over a dyadic family of ordinary precursors. Section 7 proves unconditional
+decay on a fixed neighboring block when the extra depth grows
+faster than every power of the log of the coarse depth. The
+critical logarithmic depth and boundedness of ordinary orbits
+remain open.
 
 Use the odd map \(Sx=(3x+1)/2^{g(x)}\) with
 \(g(x)=v_2(3x+1)\), and \(n_j(x)=\sum_{i<j}g(S^i x)\).
@@ -291,7 +294,7 @@ For \(J,l\ge1\) and any prescribed ternary unit s put
        \left(\frac23\right)^l
                   \frac{[\Delta_{j+l}(y+3^j s)]_+}{y}.
 \]
-In this section only, **even y are included**. The unit s may
+From here on, **even y are included**. The unit s may
 depend arbitrarily on \(J,l\), but is the same for all entries
 in a window. Put
 \[
@@ -451,19 +454,16 @@ has an absolute lower constant. Here the full word uv is legal
 at \(y+3^j s\), v has j gaps of total duration n and corresponds
 to x, and u has \(l+1\) gaps with \(r(u)\le R_0\) extra halvings.
 
-There are \(O_\epsilon(1)\) full words in (14). Indeed there are
-at most \(1/\eta\) different x, hence at most that many v.
-At each corresponding inner argument, spacing and
-\(0\le V_u\le 2^{r(u)}\) give at most \(1+2^r\) words at fixed r.
-Take a fixed positive integer H with
+Take a positive integer H with
 \[
                               3^H>2^{R_0+2}/\eta .
 \]
-Among the first \(O_\epsilon(1)\) chronological positions of u
-there is a **common block** of H consecutive gaps equal to one
-in every retained word. Partition into successive H-blocks, using
-more blocks than the total number of exceptional positions in
-the retained family. Let b be the last position of such a block.
+Partition the first \((2R_0+1)H\) chronological positions of u
+into successive H-blocks. At most \(R_0\) blocks in each word
+have any extra halving. Averaging with the positive weights of
+(14) gives one **common block** with all gaps equal to one in
+words accounting for at least half the sum. Keep just those words,
+so (14) still holds. Let b be the last position of this block.
 
 Put \(k=l+1-b\) and write \(u=u_0 w\), with \(|u_0|=b\).
 Let \(d=k+r(w)+n\) be the total duration of the suffix wv.
@@ -578,11 +578,6 @@ alone contributes at least \(M\,2^{-R-1}-o(1)\) by (16).
 All \(\binom{m-1}{R}\) choices therefore qualify for (13).
 This proves the lower bound.
 
-[Finite controls](check_siblings.py) compare the trit refinement
-formula by exact periodic sums, the dyadic shifts, the partial
-last gaps and the sparse negative-address words. They do not
-check uniformity, analytic inputs or asymptotic estimates.
-
 ## 7. Unconditional decay at greater depth
 
 For the **positive neighboring block** \(s=1\) the scaled increments
@@ -636,19 +631,13 @@ from \(3^j2^{-n}/y\gg\epsilon\).
 Use \(B=2\) in §3 and (9), so the discarded errors are negligible
 uniformly if \(\delta_0<1\). Take \(\eta=c\epsilon\) as before.
 In (14) one may take \(R_0=\lceil C_1\log(2/\epsilon)\rceil\)
-with an absolute \(C_1\), by (6). There are at most
-\(\eta^{-1}\sum_{r\le R_0}(1+2^r)\) retained words.
-One may take \(H\ll 1+R_0+\log(1/\eta)\). Thus the common block
-can be found within the first
-\[
-        H\left(1+R_0\eta^{-1}\sum_{r\le R_0}(1+2^r)\right)
-                            \ll (2/\epsilon)^{C_2}
-\]
-positions, for an absolute \(C_2\). Choose
-\(\delta_0<1/(2C_2)\) also. This gives \(k\ge l/2\);
-the remaining geometric summation has an absolute constant.
-This proves (19). The restriction on l in this argument only
-requires l larger than an absolute constant.
+with an absolute \(C_1\), by (6). With
+\(H\ll 1+R_0+\log(1/\eta)\), the averaging argument gives
+\(b\le(2R_0+1)H\ll (1+\log(1/\epsilon))^2\).
+This gives \(k\ge l/2\) for large l. The remaining geometric
+summation has an absolute constant. This proves (19). In fact
+we can take **any fixed** \(\delta_0>0\) when the onset is
+allowed to depend on it, by using \(B>\delta_0+1\).
 
 ### Bounding the positions of the extra halvings
 
@@ -724,3 +713,209 @@ uniformly in j. Rearranging gives (17) for any
 when the right side of (17) stays bounded away from zero.
 For \(Z_{j,l}<l^{-\delta_0}\) it holds directly for large l,
 and the remaining bounded l are covered by (2).
+
+### Limitation at the logarithmic depth
+
+The sparse congruence in isolation admits large families on exactly
+the critical time scale. For example fix \(x=3\), which reaches 1.
+For each of the words in the lower-bound construction of §6 there
+is an \(n\in[3^l,3^{l+1})\) solving
+\[
+                             x+2^n\equiv F_w(-1)\pmod{3^{l+1}} .
+\]
+Use the unit \(F_w(-1)-3\) and the complete period in this interval.
+There are \(\gg_R l^R\) distinct choices of n. Padding the words
+with leading unit gaps makes their lengths at least l.
+The extra information lost in (19) includes the large ordinary
+slope \(A_n/y=U_j(x)/x\) at that time. This slope decays on the
+standard orbit. A bound using only those modular congruences
+cannot exploit that distinction.
+
+## 8. A count when the threshold also tends to zero
+
+The upper estimate can cover **all deeper probes at once**.
+For a fixed ternary unit s in the window, write
+\[
+ N_l^*(\epsilon;s)=
+ \#\left\{(j,y):
+     \begin{array}{l}
+     3^l\le j<3^{l+1},\quad 1\le y\le3^j,\\[1mm]
+     (2/3)^p|\Delta_{j+p}(y+3^j s)|\ge\epsilon y
+                                    \text{ for some }p\ge l
+     \end{array}\right\}.
+\]
+Each pair is counted once. In particular \(N_l\le N_l^*\).
+
+For any fixed \(a>0\), uniformly for \(l^{-a}\le\epsilon<1/2\)
+and all sufficiently large l depending on a, we have
+\[
+       N_l^*(\epsilon;s)\ll \binom{l+E}{E},
+       \qquad E=\lfloor\log_2(C/\epsilon)\rfloor                 \tag{23}
+\]
+with absolute constants. If \(M>0\), for sufficiently large l
+depending also on M, put \(R=\lfloor\log_2(M/(4\epsilon))\rfloor\).
+Whenever \(R\ge0\),
+\[
+               N_l(\epsilon;s)\ge (1-o(1))\binom{l}{R}.          \tag{24}
+\]
+The proof of (24) below allows extra halvings almost to the full
+depth l in the lower-bound construction.
+
+In particular let \(\epsilon_l\downarrow0\) with
+\(\epsilon_l\ge l^{-a}\) and put \(r_l=\log_2(1/\epsilon_l)\).
+Take s any ternary unit, possibly varying with l. Then
+\[
+ \log(1+N_l^*(\epsilon_l;s))
+ \le r_l\log(l/r_l)+O_a(\log l),
+ \qquad
+ \limsup_{l\to\infty}
+     \frac{\log(1+N_l^*(\epsilon_l;s))}
+          {(\log l)r_l}\le1 .
+\]
+**On escape**, even \(N_l\) attains the first bound up to
+\(O_{a,M}(\log l)\) and the second limit exists and equals one.
+This follows from the binomial bounds since the integer parameters
+differ from \(r_l\) by \(O_M(1)\) and are \(O_a(\log l)\).
+In particular on escape
+\[
+       \log(1+N_l(l^{-a};s))
+           =\frac{a}{\log2}\big((\log l)^2-\log l\log\log l\big)
+                  +O_{a,M}(\log l).                              \tag{25}
+\]
+A strict saving in either coefficient along even one subsequence
+for any a and s would therefore suffice for boundedness.
+No rate of decay of \(U_j(x)\) on varying bounded orbits is
+assumed. The converse at these moving thresholds is not asserted.
+
+### Paying for the prefix in the upper estimate
+
+Run the upper argument of §6 at a witnessing depth \(p\ge l\),
+using the negative version of §7 if necessary. With
+\(L=1+\log(1/\epsilon)\) take \(B>a+1\) in §3 and (9), so the
+errors are \(o(\epsilon)\) uniformly in p. We can use
+\(R_0=O(L),\ H=O(L),\ b=O(L^2)\) as in §7.
+After the common block restriction in (14) the inner length is
+\(p+1\) or p, and \(k=|w|\) is that length minus b.
+
+Index the retained suffixes wv by
+\[
+                e=d-k-n_0=r(w)+n-n_0\ge0,
+\]
+where \(n_0\) is the shortest duration at this j,y. There is
+at most one suffix for each e. Put \(r=r(w)\le e\) and let
+\(\rho\) be the minimum excess of any prefix \(u_0\) retained
+with the suffix. By (6) at the inverse trit address the contribution
+of this suffix with all its prefixes in (14) is at most
+\[
+          C_0\,2^{-e}\min(1,2^{e-r}/x)\exp(-c_0\rho).
+\]
+Indeed \(A_n2^{-r}/y\le2^{-e}\) by \(A_{n_0}/y\le1\), and
+\(A_n/y\le1/x\). The constants are absolute.
+
+For a suitable absolute \(C_1\) there must thus be some suffix
+with
+\[
+                 e\le E,\qquad
+                 \rho+\log x\le C_1(E-r).                        \tag{26}
+\]
+In fact the total at \(e>E\) is \(O(2^{-E})\). If (26) fails at
+each \(e\le E\), then at each such e the weight is at most
+\[
+       C_0\,2^{-e}2^{e-r}
+         \exp(-\min(1,c_0)C_1(E-r))
+                       \le C_0\,2^{-e}4^{-(E-e)}
+\]
+for sufficiently large \(C_1\). This too sums to \(O(2^{-E})\),
+contradicting (14) when C in (23) is large enough.
+
+Choose the minimizing prefix, and retain the **last l gaps**
+of \(u_0 w\), denoted by h. Then
+\[
+                    x+2^n s\in F_h(\mathbb Z_3).
+\]
+Thus x and h specify n modulo \(2\cdot3^{l-1}\), with only
+\(O(1)\) possible n since \(n\ll3^l+L\). Each n and x determine
+j,y. This uses no enumeration of p.
+
+To count x,h, let \(q=E-r\). There are \(\exp(O(q))\)
+possible x by (26). The part of h from w can be encoded by
+a multiset of at most \(E-q\) extra positions among l sites,
+in at most \(\binom{l+E-q}{E-q}\) ways. Its other extra
+positions come from the retained prefix, necessarily among
+the first \(O(L^2)\) sites of h. There are at most \(C_1q\)
+of these extras, so at most \(\exp(O(q\log(2+L)))\) choices.
+The two multisets together determine h without specifying
+the cut. Dividing the resulting count by \(\binom{l+E}{E}\)
+leaves the sum over \(0\le q\le E\) of terms bounded by
+\[
+                   (E/l)^q\exp(O(q\log(2+L))).
+\]
+This sum is bounded by an absolute constant since \(L=O_a(\log l)\).
+This proves (23).
+
+### Extending the lower construction almost to the full depth
+
+Assume \(M>0,\ R\ge0\). As in §6 it suffices to force a contribution
+from \(x_0\) and prevent cancellation. Set \(D=\lceil C_2 L\rceil\)
+and \(R_0=\lceil C_3 L\rceil\) for sufficiently large absolute
+constants. In (8) with \(p=l\), at any date t selected as in §6,
+the part with \(n=t+d,\ d>D\) costs at most \(\epsilon/8\)
+by §3 and (9). Here \(x_0\) is shortest. For \(0\le d\le D\),
+\[
+                   x\le 2^d/M,\qquad
+                   \sum_{\rm retained\ x} 1/x\ll L
+\]
+since \(M\ge4\epsilon\). Thus losses of order \(e^{-cR_0}\)
+per inner test, weighted by \(A_n/y\le1/x\), cost at most
+\(\epsilon/8\) if \(C_3\) is sufficiently large, with c from (6).
+
+Take \(H=\lceil C_4 L\rceil\), \(B_0=(R_0+1)H\),
+\(m=l-B_0-R-1\), with \(C_4\) a sufficiently large absolute
+constant. Select any R positions among the first \(m-1\)
+of m gaps, and use the dates t from §6 with \(z=F_w(-1)\)
+for these words w. The distinctness modulo \(3^{l+1}\) still
+holds, since the numerator of a difference after multiplying
+by \(2^{m+R}\) has magnitude \(\le2^{R+1}3^m<3^{l+1}\).
+The last gap is one as required.
+
+For \(0\le d\le D\) the inner test in (8) is \(b_l(z')\) at
+\[
+          z'=x+2^d(z-x_0),\qquad
+          2^{m+R}z'\in\mathbb Z,\qquad
+          |z'|\le C\,2^D M^{-1}(3/2)^m .
+\]
+Expand the inverse recursion for \(b_l(z')\), stopping each branch
+upon first reaching **exactly** \(-1\) or upon using l gaps.
+The stopped terms at \(-1\) are nonnegative and contribute at
+least \(2^{-r'-1}\) individually if their excess is \(r'\),
+by \(b_i(-1)\ge1/2\) for every remaining depth \(i\ge0\).
+For \(x=x_0,\ d=0\) one such branch exists with \(r'\le R\),
+by following w backwards.
+
+Every unstopped full word with excess at most \(R_0\) would
+have H consecutive gaps one among its first \(B_0\) chronological
+positions. Take its suffix v after this block, of length
+\(k\ge l-B_0\). Then \(z'\equiv F_v(-1)\pmod{3^{k+H}}\).
+After multiplying by \(2^{k+r(v)}\) the difference is an integer,
+since \(k\ge m+R\). Its magnitude is
+\[
+                     \ll 2^{R_0+D} M^{-1}3^k<3^{k+H},
+\]
+by the bound on \(z'\), \(|F_v(-1)|\le(3/2)^k\) and the choice
+of \(C_4\). Thus the difference vanishes, so this branch would
+have stopped. The remaining unstopped terms cost \(O(e^{-cR_0})\)
+by (6) and boundedness of \(b_0\). This proves the requisite
+control of negative contributions, including branches which
+never reached \(-1\).
+
+The entry is therefore at least \(M\,2^{-R-1}-\epsilon/4\),
+which exceeds \(\epsilon\). We obtain
+\(\binom{m-1}{R}=(1-o(1))\binom lR\) distinct pairs,
+uniformly since \(l-m=O_a((\log l)^2)\) and
+\(R=O_a(\log l)\). This proves (24).
+
+[Finite controls](check_siblings.py) compare the trit refinement
+formula by exact periodic sums, the dyadic shifts, the partial
+last gaps, sparse negative-address words and partial numerator
+congruences in (21). They do not check uniformity, analytic inputs
+or asymptotic estimates.

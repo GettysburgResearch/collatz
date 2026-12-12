@@ -96,6 +96,15 @@ to distinguish the two outcomes.
 
 ## A count from one stationary row
 
+[Ordinary minima](FLOOR.md) gives a power bound
+\(\#\{x\le X:\min_j T^j x\ge m\}\ll Xm^{-\eta}\)
+with \(\eta>1-H_2(\log_3 2)=0.050044\ldots\), using the proportional
+no-descent estimate of PR231. The same exponent applies to the
+reciprocal tail of every simple trajectory and of the entire set
+of periodic points. There is no explicit size for the gain in the
+exponent. Section 4 bounds the stationary row at nonperiodic
+outputs in terms of their smallest possible precursor.
+
 [Thresholds](FLUX.md) takes the pointwise limit h of the ternary
 endpoint rows summed over the odd count. At each output y count one
 if \(h(y)>t\) and subtract the number of its immediate predecessors
@@ -181,3 +190,18 @@ The threshold checks use incoming data on a finite interval. The
 synthetic laps test the variation and crossing identities on a
 weighted cycle with external inflow. They make no assumption about
 the existence of further Collatz cycles.
+
+The [minimum controls](check_floor.py) also ran in both modes.
+
+~~~sh
+python3 -B research/delayed-parity-20261212/slopes/check_floor.py
+python3 -O -B research/delayed-parity-20261212/slopes/check_floor.py
+~~~
+
+~~~text
+padding rows, retained, residue classes (24480, 3927, 2175)
+record cells, trajectory cuts (8820, 12190)
+~~~
+
+These check the parity buffer and translated intervals, strict
+record cuts and prepending inequalities on finite preimage trees.
