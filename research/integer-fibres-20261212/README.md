@@ -701,3 +701,14 @@ lags with bounded doubles the written argument gives more than
 checks the finite algebra, the cross-entropy inequality and the
 numerical margins. [Tests](cycles/test_half_entropy.py) include
 the exponents in the application of the Subspace Theorem.
+
+## Rank separation for triples
+
+[Rank moments](cycles/RANK_MOMENTS.md) uses planar decoupling to
+obtain the sharp collision entropy exponent of the sum of three
+folded lifts at resolution p. Inside many of the classes with
+identical lists of such sums at observation dates, there are
+large families avoiding simultaneous short integer relations in
+the ranks and in the dates. [Lean](cycles/RankMoments.lean) checks
+finite parts of the selection. The remaining digits at finer
+resolution are still a barrier to exclusion.
