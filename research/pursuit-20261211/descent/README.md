@@ -206,3 +206,11 @@ almost all of its sampled fourth-power Fourier mass on a polynomially
 sparse set of frequencies. The rational product step is
 [kernel checked](Direct63Cluster.lean). This still leaves the required
 upper bound for those exceptional Fourier weights open.
+
+[The uniform calendar alphabet](MASK.md) gives a further local test.
+Its fourth Fourier moment over any sample interval of the length in
+SPREAD saves a factor of order \(P^{0.399}\) over the complete sum.
+The proof uses a two-coordinate p-adic Subspace Theorem estimate and
+[three kernel-checked calculations](Direct63Mask.lean) with no axioms.
+The bound controls a comparison distribution even if the actual
+launches use only a small fraction of its words.

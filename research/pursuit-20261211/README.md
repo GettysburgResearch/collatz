@@ -33,6 +33,8 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 [Crowded frequencies](descent/CROWDING.md) In the absence of many near equalities of pair sums, the average number of neighboring frequencies grows more slowly than any positive power. A path satisfying the fourfold condition would have to place almost all its sampled fourth-power Fourier mass on a sparse subset. [Lean](descent/Direct63Cluster.lean) checks the exact rational product identity. Bounding the mass on those frequencies is open.
 
+[A fourth moment for the uniform distribution](descent/MASK.md) bounds how much of the Fourier mass for the full calendar alphabet can fit inside one sample interval. It saves a factor \(P^{0.399}\) over the full sum and permits one actual launch in a mixed lower bound. [Lean](descent/Direct63Mask.lean) checks the signed tables and comparisons. The interaction with the exceptional frequencies remains open.
+
 ## Can many distant parts of a trajectory repeat?
 
 [Joint bounds on repeated factors](symbolic/Symbolic63Packing.md) In a window of \(O(\log X)\) steps at height \(X^{1+o(1)}\), mark a fixed number of points separated by at least \((1+\epsilon)\log_2 X\) steps. All copied forward lengths and the copied backward odd counts weighted by \(\log_2 3\) in two forests of matches together have proposed bound \((1+o(1))\log_2 X\). A two-point consequence also applies to growing windows and gives a superlinear lower bound for padding a copy of a specified word with even steps. [Lean](symbolic/Symbolic63Packing.lean) verifies the finite word implications. The asymptotic estimate uses the written primitive-minor argument and the p-adic Subspace Theorem.
