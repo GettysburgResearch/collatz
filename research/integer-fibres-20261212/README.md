@@ -287,3 +287,16 @@ of a rescaled leading part under a lower bound on the corresponding
 coefficient. [DigitEntropy.lean](translates/DigitEntropy.lean) checks
 the conditional product calculation. A sparse trajectory could still
 support that deficit.
+
+## Counting individual Walsh bits
+
+[Individual positions](spectrum/MICRO.md) strengthens the
+random support law to a joint law including the empirical
+counting measure. Within the random intervals the proposed
+density is one half. This gives a mean degree asymptotic of
+$\sqrt{1-\mu}\,n/(2+2\sqrt{1-\mu})$ with
+$\mu=1-\log_2(3)/2$. The main inputs are a sparse signed
+dyadic extension of the tower argument in PR 232 and an
+extension of the two-path limit maps from PR 230 to individual
+flips. [Walsh.lean](spectrum/Walsh.lean) now includes the
+corresponding finite parity and inversion formulas.

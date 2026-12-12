@@ -130,3 +130,80 @@ theorem stretch {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
 #print axioms covariance
 #print axioms reverse_order
 end OrbitWalsh
+
+namespace OrbitWalsh
+open Finset
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable {K : Type*} [CommRing K]
+
+def flip (b x : ι → Bool) (i : ι) := xor (b i) (x i)
+def size (ι : Type*) [Fintype ι] (K : Type*) [CommRing K] : K := ∏ _ : ι, (2:K)
+
+private theorem one_flip (x z b : Bool) :
+    (∑ a : Bool, (digit b a : K) * digit x a * digit z a) =
+      2 * (if xor b x = z then (1:K) else 0) := by
+  cases x <;> cases z <;> cases b <;> simp [digit] <;> ring
+
+theorem flip_kernel (b x z : ι → Bool) :
+    ∑ a, (char b a : K) * char x a * char z a =
+      size ι K * (if flip b x = z then 1 else 0) := by
+  have he := congrArg (fun h : ι → K => ∏ i, h i)
+    (funext (fun i => one_flip (K:=K) (x i) (z i) (b i)))
+  rw [Fintype.prod_sum] at he
+  simpa only [flip, char, size, funext_iff, prod_mul_distrib,
+    Fintype.prod_boole] using he
+
+theorem flip_covariance (b : ι → Bool) (f g : (ι → Bool) → K) :
+    ∑ a, (char b a : K) * coeff f a * coeff g a =
+      size ι K * ∑ x, f x * g (flip b x) := by
+  calc
+    _ = ∑ a, ∑ x, ∑ z, char b a * char x a * char z a * (f x * g z) := by
+      apply sum_congr rfl
+      intro a _
+      simp only [coeff, mul_sum, sum_mul]
+      rw [sum_comm]
+      apply sum_congr rfl
+      intro x _
+      apply sum_congr rfl
+      intro z _
+      ring
+    _ = ∑ x, ∑ z, (∑ a, char b a * char x a * char z a) * (f x * g z) := by
+      rw [sum_comm]
+      apply sum_congr rfl
+      intro x _
+      rw [sum_comm]
+      simp only [sum_mul]
+    _ = _ := by simp [flip_kernel, mul_ite, ite_mul, mul_sum]
+
+theorem orthogonal (x z : ι → Bool) :
+    ∑ a, (char x a : K) * char z a =
+      size ι K * (if x = z then 1 else 0) := by
+  have h := flip_kernel (K:=K) (fun _ => false) x z
+  have hz : ∀ a : ι → Bool, (char (fun _ => false) a : K) = 1 := by
+    simp [char, digit]
+  have hf : flip (fun _ => false) x = x := by ext i; simp [flip]
+  simpa only [hz, one_mul, hf] using h
+
+theorem invert (f : (ι → Bool) → K) (z : ι → Bool) :
+    ∑ a, coeff f a * char z a = size ι K * f z := by
+  calc
+    _ = ∑ x, f x * ∑ a, char x a * char z a := by
+      simp only [coeff, sum_mul, mul_sum, mul_assoc]
+      rw [sum_comm]
+    _ = _ := by simp [orthogonal, mul_ite, mul_comm]
+
+/-- Allow fair digits on s and force the rest to zero. -/
+theorem masked_character (s b : ι → Bool) :
+    ∑ y, (char (redraw s (fun _ => false) y) b : K) = size ι K * avoid s b := by
+  have h (i : ι) :
+      (∑ y : Bool, digit (if s i then y else false) (b i) : K) =
+        2 * (if (s i && b i) = false then 1 else 0) := by
+    cases hs : s i <;> cases hb : b i <;> simp [digit]
+  have he := congrArg (fun g : ι → K => ∏ i, g i) (funext h)
+  rw [Fintype.prod_sum] at he
+  simpa only [redraw, char, size, avoid, prod_mul_distrib, Fintype.prod_boole] using he
+
+#print axioms flip_covariance
+#print axioms invert
+#print axioms masked_character
+end OrbitWalsh
