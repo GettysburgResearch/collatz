@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How tightly can first arrivals concentrate?
+
+[The uniform neighborhood estimate](arithmetic/TUBES.md) proposes a quantitative improvement to PR212. For any odd target, the r-neighborhood of its closed set of normalized first-hit corrections has length at most a constant times \((1+\log J)/\sqrt J\), where \(J=\log(1/r)\). The constant is independent of the target. The estimate also controls the contribution of large starts that first arrive together at one time and odd count. [Lean checks the replacement and depth identities](arithmetic/Tubes.lean). The proof assumes the external counted synchronization estimate and uses integration outside Lean.
+
 ## Counting exceptions to halving, with no pattern restriction
 
 [The unrestricted interval argument](arithmetic/FREE.md) proposes an exponent of **0.939** for three counts in any m consecutive positive integers. They count starts that fail to halve by shortcut time \(4\lceil (\log_2 m)/3\rceil\), distinct endpoints with odd-step counts at time \(\lceil\log_2 m\rceil^2\), and visits on any simple trajectory. The halving deadline is longer than that of Paper 110. The proposed improvement uses four Fourier factors and a weight change on the suffix with largest excess odd count. [Lean verifies the five-bit energy and exponent](arithmetic/Free.lean). The proof of the bound uses the p-adic Subspace Theorem, is written and gives no effective threshold. It still allows individual exceptions.
