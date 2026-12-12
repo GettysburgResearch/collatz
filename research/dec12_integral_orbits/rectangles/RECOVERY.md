@@ -45,6 +45,10 @@ with bounds \(\eta\gamma/14\) and \(\eta\gamma/64\).
 The new proof uses a single consecutive rectangle and a larger
 modulus in each column. This lets us descend through the orders of
 differencing using the size of the **next** difference as well.
+The improvement concerns the long-lag construction. If l may grow
+more slowly than L, there is a simpler bound \(\eta\gamma\) on
+fourfold cycles by a sliding cover, see
+[COMPONENTS §5](COMPONENTS.md#5-short-and-long-lags).
 It needs neither a trit obstruction to polynomial interpolation nor
 the strict convexity of ranks. The exponent-three input and its
 source status are as in PR 235. No such input is required for (3).
