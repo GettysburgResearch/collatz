@@ -387,3 +387,9 @@ at a specific integral choice of sampling parameters.
 [Dyadic valuation weights](backward/DYADIC_TOWER.md) expresses
 a Fourier sum over the powers of two using the original orbit
 followed by a fair binary walk.
+
+[Prime powers](backward/PRIME_TRACE.md) proposes an asymptotic
+at the identity for the von Mangoldt weighted discrepancy. A
+finite version smooths the largest primes in a real variable.
+The coefficient compares the odd count on each escaping
+trajectory with a fair continuation.
