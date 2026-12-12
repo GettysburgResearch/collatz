@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can one identify the least ten ancestors of an actual high endpoint?
+
+[The ordered list](orbit/LOW_ANCESTORS.md) gives an affirmative written argument for a positive proportion of starts at prescribed high odd count in the stated time range. Every joining date is allowed. These starts subsequently fall below the section. [Lean](orbit/Orbit12Low.lean) verifies the word insertion and comparison steps.
+
 ## Could a single fixed real interval detect every kind of exception?
 
 [Fixed positive gaps](weights/PHYSICAL.md) gives a proposed trichotomy for a nonnegative rational sum over words. A gap in the phase support of the basin of 1 separates it from both an escaping component and any second cycle. The upper estimate there remains open. [Lean](weights/Weights12Physical.lean) checks the obstruction to commensurate lap lengths and a finite avoidance result.

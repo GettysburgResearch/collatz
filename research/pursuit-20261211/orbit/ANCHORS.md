@@ -201,7 +201,7 @@ Indeed \(1^k00\) has a shorter rival \(1^{k-1}01\), with
 For \(1^k01\) there is a shadow \(1^{k+1}00\) with
 \(d=1,\ \delta=1\), directly by the affine formula. It takes
 \(2x+1\) to the same terminal. Doubling that source gives
-\(4x+2\); when \(3\mid x\) an additional odd inverse gives
+\(4x+2\). When \(3\mid x\) an additional odd inverse gives
 \(1+8x/3\). This proves both sharpness assertions at this and all
 later dates, by extending along the common tail.
 
