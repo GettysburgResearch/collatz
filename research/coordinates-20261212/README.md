@@ -214,3 +214,10 @@ shortcut clocks and each target. An exact shift lets trit
 cancellation and counted merger contribute multiplicatively.
 [Linear.lean](section/Linear.lean) checks that freezing the trit
 still leaves a complete binary period.
+
+[All biases](horizon/ALL.md) and [the mixed-digit test](horizon/MASK.md)
+propose a summable Fourier power estimate for both affine series at
+every fixed bias in $(0,1)$, including critical drift. For high
+enough powers the summed decay improves with the power. This result
+concerns independent copies. [Forced.lean](horizon/Forced.lean)
+checks the arithmetic for detecting and testing a forced jump.
