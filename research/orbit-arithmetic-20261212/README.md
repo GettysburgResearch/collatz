@@ -150,3 +150,10 @@ number of odd steps. In fact it supplies many disjoint such
 intervals. Any failure of convergence would therefore persist over
 whole intervals of this width. It remains open here how to rule
 out those intervals.
+
+[Growth on the ternary tree](marks/TRIT_GROWTH.md) sharpens the
+count when the ratio of the largest to smallest linear multiplier
+is at most four. If rad(C) ≤ C^(3/4−ε), the proposed bound is
+O(N^0.730423) for intervals occupying a fixed fraction of the word.
+It uses the same rational Vojta hypothesis and the cubic return
+obstruction, with no sharp irrationality exponent assumption.

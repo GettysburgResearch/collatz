@@ -14,7 +14,7 @@ ORDER = {
     "marks": ["Sharp", "Blocks"],
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-CHECKS = ["curvature/check_difference.py", "curvature/check_triples.py", "curvature/check_sparse_packets.py", "law/check_angles.py", "marks/check_sharp.py"]
+CHECKS = ["curvature/check_difference.py", "curvature/check_triples.py", "curvature/check_sparse_packets.py", "law/check_angles.py", "marks/check_sharp.py", "marks/check_trit_growth.py"]
 
 
 def main():
