@@ -129,3 +129,12 @@ On an escape, every sufficiently late block of \(\lceil2^{an}\rceil\) odd states
 
 **Scope.** The cut in (2) can lie within a few powers of \(\log n\) positions of the bottom of the indicated prefix. It need not follow the units bit of a moving state, and it cannot be the final few positions under this proof. Normality of long leading parts is compatible with biased low bits and does not imply a mean division count or convergence.
 
+
+## Lean check
+
+[Cascade.lean](Cascade.lean) proves two finite parts with Mathlib v4.36.0. Its amplitudes use radians, so pass the parameter \(2\pi t\).
+
+* `Altitude.phase_shifts` treats J permutations of a finite array, any real multipliers and an upper bound E on the clipped phase errors at each row. It proves the squared-amplitude inequality with cost \(1/J+4\operatorname{mean} E\) in addition to the off-diagonal amplitude bound. This is the Cauchy and error step in (6). Cyclic shifts are permutations. For the exceptional dates take E equal to one.
+* `Altitude.barrier` treats any set of admissible pairs \((j,W)\) with the transition inequalities (9), an upper bound U on the next j, and a threshold T at most \(2^L\). If all pairs in the crossed band satisfy \(j<D L W\), it proves \(j<2D L W\) below the band. Use \(T=bn\), \(U=(B+2)bn\) and \(L=\lceil L_n\rceil\). The exponential middle estimate supplies the band hypothesis for sufficiently large n.
+
+The angle identity, rotation discrepancy, parameter choices, logarithms and statistical corollaries are written mathematical arguments.
