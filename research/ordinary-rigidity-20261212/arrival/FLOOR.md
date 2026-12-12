@@ -120,3 +120,22 @@ Each resulting w therefore lifts to a positive x in (2) with the indicated prefi
 For (4), choose y equal to z modulo \(3^n\), and choose r solving \(3^n r\equiv 2^s(y-z)\bmod 3^{n+d}\). For odd sources in (2), the n odd departures yield the n positive gaps read in reverse order, including the trailing even steps in the first reversed gap. The offset is \(Z_n=y-3^n x/2^s\). Distinct sources give distinct lists and each list has probability \(2^{-s}\). Thus (1) with odd starts gives (4).
 
 This leaves open the single forward orbit question. In particular, the source interval is a factor \(Y\) up the real scale and the new predecessors in it do not furnish a smaller member of the component of y.
+
+## Uniform power margin and finite formalization
+
+For fixed parameters one can allow the factor outside S to be at most
+\(Y^\kappa\) for **some** fixed \(\kappa>0\), at the cost of an
+unspecified onset and constant. Indeed otherwise for each j there
+would be a violation with \(n\ge j\), factor at most \(Y^{1/j}\), and
+count below \(Y/(j a2^e\sqrt n)\). These violations would form an
+admissible sequence for (1)–(3). The argument gives no numerical
+\(\kappa\).
+
+[Cells.lean](Cells.lean) uses the actual deterministic shortcut
+iteration of [Window.lean](../ramanujan/Window.lean). It checks
+the extension of arm agreement to a binary class, the implication
+from the real cap to first arrival, and the multiplication of the
+number of successful cells by the minimum number of admissible
+starts per cell. The cell conditions in the last theorem are
+hypotheses supplied by the written argument. The limiting and
+probabilistic estimates are outside Lean.
