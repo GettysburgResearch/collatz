@@ -24,10 +24,22 @@ remains open.
   measure on every finite interval given the entire parity tape.
   The proof works for every integer $b\ge2$, using convolution
   of conditional probabilities on the preimage fibers.
+* [LEADING](LEADING.md) tests the **first W fractional digits
+  of the leading mantissa** on any fixed nonrepeating trajectory,
+  no upper bound on growth required. For $W\to\infty$ up to
+  $\log_b N$ on the first N dates, almost all odd rows have
+  frequency at least $c_b b^{-|w|}-o(1)$ for each fixed word w
+  in any integer base b, with $c_b>0$. For bases composed of two
+  and three, such as 6, we give the full fair frequency and
+  exponentially few exceptions in W at fixed tolerance.
+* [check_circle.py](check_circle.py) checks finite examples of
+  the multipliers on preimage fibers, truncated variation and
+  recovery of center residues. Run with Python 3. These are
+  sanity checks only.
 
-The ordinary conclusions require a sufficiently long path
-relative to the height, for instance a lap of a primitive
-cycle with bounded spread. A path growing rapidly could fail
-this hypothesis. Even for the indicated paths a spatial
-frequency over growing bands gives no parity distribution at
+BANDS requires a sufficiently long path relative to the floor,
+for instance a lap of a primitive cycle with bounded spread.
+A path growing rapidly could fail this hypothesis. LEADING
+has no such restriction, but tests a different region of the
+digits. None of these frequency tests gives a parity law at
 one specified position.
