@@ -41,7 +41,7 @@ private lemma high_word {f : ℤ → R} (hf : HighInvariant f) (w : Word) (A : A
       show (2:ℤ)^w.length*2*z+((e.toNat:ℤ)+2*bits w)=2*y+e.toNat by unfold y; ring]
     exact hf _ hi
 
-private lemma read_row {f : ℤ → R} (hf : HighInvariant f) (w : Word)
+lemma read_row {f : ℤ → R} (hf : HighInvariant f) (w : Word)
     (S : Finset Arm) (N : ℤ) :
     ∃ M : ℤ, ∀ z ≥ M, N ≤ 2^w.length*z+bits w ∧
       ∀ A ∈ S, f (value A (2^w.length*z+bits w)) = f (value (run A w) z) := by

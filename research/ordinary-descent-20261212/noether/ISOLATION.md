@@ -288,3 +288,101 @@ does not visit 5. Thus all these large-rank conclusions already hold
 for an ordinary observable with one defect. To settle the conjecture
 by this route one still needs an identity or a rank upper bound that
 uses **all** edges, including the small ones.
+
+## 4. Independence over the rational function field
+
+In fact let \(F_{a,b}(x)=\sum_{z\ge1} f(3^a z+b)x^z\), with
+\((a,b)\) ranging over the branches as defined at the start.
+Over **any** field \(k\), the collection
+\[
+                    1,\quad F_{a,b}(x)
+\]
+is linearly independent over \(k(x)\).
+
+To see why shifts are allowed, first enlarge the branch definition by
+allowing any signed integer intercept, retaining the unit condition at
+positive grade. Evaluate colors only at sufficiently large positive high
+parts. Formula (1), the unit condition, and the proof of Theorem 1 all
+survive unchanged. We must still verify pair separation for these rows.
+
+For two distinct enlarged branches, take the smaller grade as designated,
+and apply the initial separation with \(K\) so large that the grade gap
+after it exceeds two and \(K\) exceeds both initial absolute intercepts.
+Then append the two low-first digits \(1,0\) to this word. The grade gap
+stays positive. Both resulting branches are canonical, in the sense
+of the original definition. Indeed, write \(u=3^a\). If before a
+step
+\[
+                    -(n+2)u < b < (n+4)u ,
+\]
+then after it
+\(-(n+1)u'<b'<(n+3)u'\) by (1), using \(p\le u'\).
+Thus after the first \(K\) bits, \(-u<b<3u\). The digit one gives
+\(0\le b'<2u'\), since \(b+u\le4u-1\) and \(p<3^p\).
+The final digit zero gives \(0\le b''<u''\) in the same way.
+The two canonical branches have ordinary directed witnesses by
+Section 2, so the original enlarged pair has them on this fixed
+cylinder. This also preserves the quantitative limsup bound. The
+triangular argument now applies to the entire enlarged family.
+
+Clear denominators in any proposed rational-function relation.
+For sufficiently large \(z\), the coefficient of \(x^z\) in
+\(x^j F_{a,b}(x)\) is
+\[
+                  f(3^a z + b - j3^a).
+\]
+The triples \((a,b,j)\) give pairwise different enlarged branches,
+since the original \(b\) is the canonical representative modulo
+\(3^a\). A nonzero coefficient on any such triple would contradict
+the enlarged rank theorem on a tail. This kills every polynomial
+multiplier of a row; the remaining polynomial must also vanish.
+The argument rules out linear identities with translations, including
+ones in positive characteristic. It does not rule out identities with
+the substitution \(x\mapsto x^2\) or \(x\mapsto x^3\).
+
+## 5. Formal scope and exact replay
+
+[IsoBasic.lean](IsoBasic.lean), [IsoSteer.lean](IsoSteer.lean),
+[IsoBalance.lean](IsoBalance.lean), [IsoPair.lean](IsoPair.lean) and
+[IsoIsolation.lean](IsoIsolation.lean) check Theorem 1, also for the
+enlarged integer intercepts. In particular `Iso.isolate_values`
+spells out the actual affine maps after the common binary prefix.
+[IsoRank.lean](IsoRank.lean) and [IsoShift.lean](IsoShift.lean)
+check the witness columns and the finite coefficient test on every
+tail, with eventual invariance and **canonical directed pair separation
+as explicit hypotheses**. The external analytic pair theorem,
+the quantitative limsup estimates and the last generating-series
+translation are written arguments. No formalization of these three
+parts is claimed here.
+
+The formal proof uses the following variants of the elementary
+arguments. In (3) a nonzero difference needs only repeated even
+departures of \(A\), since \(v_2\) then decreases. Reserve the single
+odd reset for \(D=0\), gaining one first if needed. In the balancing
+proof the implementation alternates for each *oriented* zero-bit
+pattern, so takes \(P=2^m\). Here is the integer argument used for
+that proof. At time \(n\) set \(H\) to the maximum grade of the
+initially tied pair, \(H_0\) to its initial grade,
+\(r=P+2H_0+n-2H\), and
+\[
+                 v=3^{H-a_1}b_1-3^{H-a_2}b_2 .
+\]
+The discrepancy bounds imply \(0\le r\le2P\) and
+\(0\le H-a_i\le P\). With \(s=H'-H\) we get
+\(r'+2s=r+1\) and \(2v'=3^s v+\delta\), where
+\(|\delta|\le3^P\). The integer energy \(E=3^r v^2\) satisfies
+\[
+                  24 E'\le21E+42\cdot3^{4P}
+\]
+by \(6(x+y)^2\le7x^2+42y^2\). It strictly decreases until it is
+at most \(14\cdot3^{4P}\), which bounds the absolute integer offset.
+
+With Lean and Mathlib v4.36.0 on the search path, run
+`python -B replay.py` from this directory. The script builds only in
+a temporary directory, with warnings as errors, and inspects the
+printed axiom lists. It also runs [check_isolation.py](check_isolation.py),
+whose finite tests include 428 complete isolation words and the actual
+visit-to-5 coloring on columns \(6\le z\le1200\) at depths 4, 6, 8
+and 10. The ranks over \(\mathbf F_2\) are 12, 38, 127 and 438,
+respectively, matching the numbers of distinct branches. These
+computations illustrate the results and play no part in the proofs.

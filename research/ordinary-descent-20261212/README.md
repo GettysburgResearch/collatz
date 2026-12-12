@@ -25,3 +25,5 @@ python -B replay.py --mathlib /absolute/path/to/mathlib4
 python -B noether/check_isolation.py
 python -B riemann/check_terminal_shifts.py
 ```
+
+[Translations of isolated branches](noether/ISOLATION.md#4-independence-over-the-rational-function-field) extend the conditional rank calculation to rational-function coefficients, via signed intercepts.
