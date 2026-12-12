@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Would one final parity bit settle the entire question?
+
+[One terminal bit](arithmetic/ONEBIT.md) Weight \(1\le x\le2^{n+1}\) in proportion to \(1/x\). If every positive integer reaches 1, the proposed probability that \(T^n x\) is odd tends to one half. If a single positive counterexample exists, **the limit inferior is strictly greater than one half**. The same sum can be written entirely in terms of subset residues. [Lean](arithmetic/OneBit.lean) checks the bit flip and the physical growth inequality. The equivalence relies on written cancellation and density arguments. We have no proof of asymptotic balance.
+
 ## Can one detect escape using only finite recursions?
 
 [Fixed residue test](pointwise/Pointwise63Trace.md) The proposed criterion for eventual cycling of every positive orbit uses a rational recursion and its sums in each fixed residue class modulo \(2^k\). If any orbit escapes, one fixed modulus must register repeated changes bounded away from zero. [Moving point masses](pointwise/Pointwise63Atoms.md) gives the underlying approximation of the entire signed vector, and a uniform description of its large peaks. [Lean checks the reverse tree](pointwise/Pointwise63Atoms.lean) and [finite parity implications](pointwise/Pointwise63Trace.lean). The limiting estimates are written. Convergence of the test and exclusion of additional cycles remain open.
