@@ -13,6 +13,14 @@ Return to the [packet overview](README.md) for the main results, starting eviden
 
 ## Individual trajectories and sparse departures
 
+[Distinct dyadic outputs](backward/REACH.md) proposes that
+the two unrestricted affine maps from an escaping seed give
+at least $2^k k^{-1/2+\delta}$ distinct outcomes of reduced
+denominator $2^k$ in $[1,4)$, for some absolute $\delta>0$.
+The bounded case has upper bound $O_x(2^k/\sqrt k)$ by PR232.
+The proof uses [moving digits](backward/ACTIVITY.md) and
+[paired walks conditioned at the end](backward/BRIDGES.md).
+
 [Three parity words](returns/CUBIC.md) gives a lower bound of
 order $n^{1/0.9346}$ for every fixed positive power mean of n
 consecutive distinct shortcut states. It also proves a bound on
@@ -98,6 +106,15 @@ height ratios tending to nine along the indicated sequence.
 [Span.lean](returns/Span.lean) and [Sharp.lean](returns/Sharp.lean)
 check the crossing inequalities, finite tables and certificates.
 [Finite tests](returns/test_span.py) check 477 examples.
+
+[Corrected cyclic tags](returns/TRANSLATE.md) excludes all
+sufficiently long cycles in the exponential family of SHARP
+from having integer states, using the indicated external
+irrationality exponent bound. The elementary bound on the
+product of denominator and maximum state is independent of
+that input. [Translate.lean](returns/Translate.lean) and
+[finite checks](returns/test_translate.py) cover the
+corrections, digit comparisons and numerical costs.
 
 [Nine aligned visits](returns/ALIGN.md) gives a choice between
 visits above a specified multiple of the minimum and many copies
