@@ -165,3 +165,14 @@ then even at this date a positive fraction of anchors have at
 least two classes. These statements concern ordinary trajectories
 at specified clocks. They give no deterministic deadline for
 the last unfused pair at a specified anchor.
+
+### Lean checks
+
+[Packing.lean](Packing.lean) checks the finite argument giving (4)
+and the drift after substituting (4) into (3). It takes an arbitrary
+finite set of pairs with the count bound, nonnegative offsets and
+integral differences at each count. The two children are simultaneous
+updates with opposite parities on each arm, including deduplication.
+With \(L=10000\) the checked coefficient is \(98/100\). The
+iteration, the probabilistic pair argument and the tail comparison
+are written proofs.

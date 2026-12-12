@@ -100,3 +100,7 @@ python -B riemann/check_bridge_trace.py
 [Proportional orbit budgets](riemann/PROPORTIONAL_BUDGET.md) extends the adversarial estimate to the longer time window. It proposes a nonlinear rate for the logarithm of the minimal surviving mass, also for the first-entrance mass. A [Lean check](riemann/ProportionalBudget.lean) covers the competitor translation, residue condition, reverse seed congruence and branching inequality.
 
 [Tracing the forward eigenfunction](kepler/EIGEN_TRACE.md) proposes convergence of trit cylinder averages at every positive integer, and gives a direct construction of unique maximizing words on a positive mass set.
+
+[Block synchronization](synchronization/BLOCKS.md) proposes matching bounds for a growing family of D consecutive starts at every horizon. The median is of order (log D)². [Packing.lean](synchronization/Packing.lean) checks the finite packing and joint drift estimates. The [pair estimate](synchronization/PAIR.md) is included with attribution.
+
+[Envelope.lean](kepler/Envelope.lean) checks the normalized predecessor maximum and the equivalence between its convergence to zero and absence of any injective positive trajectory.
