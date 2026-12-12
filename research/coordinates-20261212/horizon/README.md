@@ -98,7 +98,7 @@ specified residue of a single ordinary trajectory.
 ### Checks
 
 In addition to the five-file build in [SAMPLES §5](SAMPLES.md#5-verified-lean-statement)
-and [Weight.lean](Weight.lean),
+with [Weight.lean](Weight.lean) and [Rectangle.lean](Rectangle.lean),
 from this directory run **lean -DwarningAsError=true** on
 [Endpoint.lean](Endpoint.lean), [Forced.lean](Forced.lean) and
 [Reverse.lean](Reverse.lean)

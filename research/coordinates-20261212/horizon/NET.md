@@ -203,3 +203,26 @@ and \(\gg N/\log N\) in the nearest-power case.
 These estimates do not give a positive proportion of
 even departures or a power bound on the Fourier transform
 of the Bernoulli convolution.
+
+## 4. Formal scope
+
+[Rectangle.lean](Rectangle.lean) checks the finite array
+obstruction behind §2 for arbitrary common rational transfers
+between rows and separate rational transfers across the last
+row. The first coordinate of the Lean array indexes rows.
+The denominators along the last row must be coprime to the
+respective products of numerators through their positions.
+The final bound includes one extra factor \(a_{d-1}\)
+compared with the product of the actual numerators of the
+last row. One may take \(a_{d-1}=b_{d-1}=R\), which
+does not change the comparison for the parameters here.
+The choices of real dates, the bounds on heights and the
+additive argument are written proofs.
+
+After building Samples.olean in
+[SAMPLES §5](SAMPLES.md#5-verified-lean-statement), run
+
+    lean -DwarningAsError=true -o Rectangle.olean Rectangle.lean
+
+Horizon.Rectangle.obstruction uses only propext, Classical.choice
+and Quot.sound as axioms.

@@ -456,3 +456,13 @@ and an integer grade almost surely. Odd dilations prime
 to three and odd torsion translations remain separated.
 [Wandering.lean](section/Wandering.lean) checks the ring
 lemma. The actual diagonal target lies in the exceptional set.
+
+[Two translated densities](section/CROSS.md) bounds their
+mean correlation through N steps and the Fourier energy
+in indices divisible by q. Its [finite check](section/test_cross.py)
+uses two independent counts. The [dyadic profile](backward/DYADIC_PROFILE.md)
+and [fair continuation](backward/FAIR_CONTINUATION.md)
+identify a second contribution to the prime trace, still
+detecting escapes after the integer term is subtracted.
+[Rectangle.lean](horizon/Rectangle.lean) verifies the
+algebraic obstruction for an array of samples.
