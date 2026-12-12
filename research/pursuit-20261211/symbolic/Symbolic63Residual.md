@@ -243,7 +243,7 @@ The conditioning for (13) is important because the original event
 has exponentially small probability. For this y prescribe the
 first j outer reverse gaps in the infinite experiment. They use
 \(E=E_j(y)\) bits with exactly j ones. For the independent
-stationary remainder the condition (10) is precisely
+stationary remainder the piece of (10) at the fixed target \(x=U^j y\) is precisely
 \[
                  R'\in[y+h,y+2h),\qquad h=j2^{-s_j(y)} .           \tag{14}
 \]
