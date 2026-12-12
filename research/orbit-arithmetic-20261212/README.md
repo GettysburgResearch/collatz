@@ -51,3 +51,19 @@ on the sum of reciprocals on every finite nonrepeating orbit segment
 whose start has an injective infinite orbit. [Peaks.lean](law/Peaks.lean)
 proves the deterministic likelihood criterion in the stationary
 argument. The probability and limit arguments for the law are written.
+
+[Atom.lean](law/Atom.lean) proves the finite peak certificate,
+including the comparison against other labels. [Proof notes](law/PROOFS.md)
+give the exact scope of the three modules on the stationary law.
+
+## Replaying this packet
+
+Use Lean 4.36.0 with Mathlib at
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Put Lean on PATH
+and Mathlib and its built dependencies on LEAN_PATH. From this
+directory run `python -X utf8 -B replay.py`. The script compiles
+the local modules in new temporary directories, with warnings as
+errors. It reports the printed axiom dependencies and runs the
+listed finite checks. The set permitted in the printed results
+is `propext`, `Classical.choice`, `Quot.sound`. These tests do
+not cover the written proofs or the cited manuscripts.
