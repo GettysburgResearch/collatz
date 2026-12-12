@@ -114,13 +114,28 @@ Thus \(i\le32d\), \(d_i\le d\), and for all \(i\le j\le q\)
 \]
 By (3) and iteration of (4),
 \[
-              0<a_i\le 56+\frac{8}{3(1-2^{1/32-\delta})}.        \tag{5}
+              0<a_i\le 256/3 .                                   \tag{5}
 \]
+Indeed the normalized products of length k from i are at most
+\(8(31/32)^k\) since \(2^{49}32^{32}\le93^{32}\). Thus
+the nonterminal terms are bounded by the corresponding initial
+segment of a geometric series summing to \(256/3\). The terminal
+term is at most \(56(31/32)^{q-i}\), absorbed in the tail.
 For **fixed** \(i,d_i\), this puts the integer \(c_i\) in an
 interval of bounded length, since \(B_i\) is common to all
 competitors, even ones with different meeting dates q.
 This is what permits an arbitrarily late first meeting to be
 counted at bounded depth.
+
+[MeetingCut.lean](MeetingCut.lean) proves the interval bound
+\(2^{2G_{ij}}\le64\cdot 8^{j-i}\) by a quadratic potential in B.
+Its theorem `cut` proves (5), the bounds on i and lag, and
+strictness before i used below. It assumes the recurrences for
+the two offsets, the terminal and reference bounds, and the
+nonnegative lags with their one-step balances. The offsets use
+one common positive denominator. One may use \(3^N\) by (4).
+Connecting these hypotheses to the separate path comparison, and
+the subsequent counting arguments, are written steps.
 
 ## 3. Using the prefix before the cut
 
