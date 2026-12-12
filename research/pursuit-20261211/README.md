@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can an irrational ternary map preserve part of a tilted address law?
+
+[All ternary maps](measure/TERNARY_RIGIDITY.md) proposes that every affine overlap at or above the zero-drift bias comes from a rational word replacement. For each fixed positive overlap size there are only finitely many affine isometries above it. A nonlinear polynomial gives mutual singularity. [Lean](measure/AffineReturns.lean) checks the integer and elimination steps for recurrent maps.
+
 ## Can one identify the least ten ancestors of an actual high endpoint?
 
 [The ordered list](orbit/LOW_ANCESTORS.md) gives an affirmative written argument for a positive proportion of starts at prescribed high odd count in the stated time range. Every joining date is allowed. These starts subsequently fall below the section. [Lean](orbit/Orbit12Low.lean) verifies the word insertion and comparison steps.
