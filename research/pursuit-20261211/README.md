@@ -9,6 +9,12 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Is there a nonzero Fourier profile?
+
+[Testing both sides of a lattice point](symbolic/Symbolic63Profile.md) proposes that the profile constant of [Paper 95](https://rstation.ai/problems/collatz/papers/95) is nonzero for some fixed c coprime to six. It would follow that the largest normalized Fourier coefficient of terminal parity has order at least \(n^{-1/2}\). Negative integer orbits give the strict sign for one side. For the other, a nonnegative limit superior after division by \(n^2\) would imply that all positive starts reach 1. [Lean](symbolic/Symbolic63Profile.lean) checks the finite transport and product inequalities.
+
+[The density of the real coordinate](arithmetic/OCTAVE.md) proposes that the stationary real law has a square-integrable density with Fourier tail smaller than any inverse power of the log of the frequency cutoff. Applied to rational grids of denominator \(3^r\), this bounds the integer reached at the r-th odd departure in probability, uniformly over r. It gives the converse in the test above. [Lean](arithmetic/Octave.lean) checks offset separation and grid arithmetic. Both notes require the shifted square sum in Profile §4, whose proof and renewal inputs need review. The required lower bound on the positive-side sign remains open.
+
 ## Could large Fourier values hide among rare frequencies?
 
 [Short progressions](descent/PROGRESSIONS.md) bounds the mean multiplicity of overlapping frequency intervals used in the cycle argument. It gives a power saving on shorter progressions by packing products of close rational approximations. [Lean](descent/Direct63ClusterBins.lean) checks the rational spacing bound. The stated Diophantine input is external. The estimate does not prevent most of the Fourier mass from lying on a sparse set.
