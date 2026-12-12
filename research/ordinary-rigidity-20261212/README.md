@@ -274,3 +274,5 @@ It sharpens the lower limit and sublinear upper bound of PR 215. The unrestricte
 At [6ca8182](https://github.com/GettysburgResearch/collatz/commit/6ca8182ce96986bbd78f3859e60e4b863261cd55) all 33 Lean files rebuilt with warnings treated as errors. There were 116 printed axiom checks and the checkout regressions passed.
 
 The [Lean equivalence](ramanujan/Hardy.lean) checks the exact iterated coefficients and both logical directions assuming the two named inputs Tail and Charge. [Additive growth §§7–8](iris/SUMPRODUCT.md) now treats sums with arbitrary nonzero coefficients and limits the weight of zero-entropy components in the orbit's local law.
+
+[A finite three-interval argument](pressure/CHARGE.md) now derives the signed lower bound from positive lower density and the high-source estimate. [Lean](pressure/Charge.lean) checks this implication and the resulting conditional equivalence.
