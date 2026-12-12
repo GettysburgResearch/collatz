@@ -9,13 +9,13 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ORDER = {
-    "linear": ["Pair", "Drive", "Fuse", "Landing", "Shift"],
+    "linear": ["Pair", "Drive", "Fuse", "Landing", "Shift", "Greedy", "Clock", "Translate", "Finite", "Eight"],
     "adaptive": ["Probe", "Quotient", "Rank"],
     "law": ["Reciprocal", "Peaks", "Atom"],
     "marks": ["Sharp", "Blocks"],
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-CHECKS = ["curvature/check_difference.py", "curvature/check_triples.py", "curvature/check_sparse_packets.py", "law/check_angles.py", "marks/check_sharp.py", "marks/check_trit_growth.py"]
+CHECKS = ["curvature/check_difference.py", "curvature/check_triples.py", "curvature/check_sparse_packets.py", "law/check_angles.py", "marks/check_sharp.py", "marks/check_trit_growth.py", "linear/check_linear.py"]
 
 
 def main():

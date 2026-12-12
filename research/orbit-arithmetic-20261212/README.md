@@ -157,3 +157,9 @@ is at most four. If rad(C) ≤ C^(3/4−ε), the proposed bound is
 O(N^0.730423) for intervals occupying a fixed fraction of the word.
 It uses the same rational Vojta hypothesis and the cubic return
 obstruction, with no sharp irrationality exponent assumption.
+
+[Exact finite controls](linear/CHECKS.md) gives a Lean proof of
+one common translation for an arbitrary finite list of signed
+integer inputs, a prescribed initial length and any sufficiently
+large denominator exponent. The linear upper bound for the
+whole growing rectangle of inputs remains a written result.
