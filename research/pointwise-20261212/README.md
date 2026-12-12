@@ -167,3 +167,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## The size of a common set of dyadic outputs
 
 [The common support theorem](grid/DYADIC_CORES.md) proposes the same leading constant for an entire range of integer seeds of subexponential size as for the single seed zero. A fixed seed changes only $O_\epsilon(2^k k^{-3/2+\epsilon})$ outputs compared with zero. In particular the unrestricted words starting from each fixed integer with a bounded ordinary orbit have the same asymptotic. [DyadicCores.lean](grid/DyadicCores.lean) checks the finite last-visit construction and conditioning identity.
+
+## When do the dyadic sets fill an interval?
+
+[The threshold theorem](grid/THRESHOLD.md) considers all seeds up to $2^{Dk}$ with exactly k steps. Write $D_*=1-\theta\log_2 3\simeq0.034616$ where binary entropy satisfies $h(\theta)=\theta\log_2 3$. Below this threshold the proposed leading constant from the single-seed result is multiplied by $1/\sqrt{1-D/D_*}$. At equality the density still tends to zero. Above the threshold every odd numerator prime to three in a fixed positive interval after scaling is obtained for all large k. This uses the inverse multiplicity theorem in PR 231. [SeedThreshold.lean](grid/SeedThreshold.lean) checks how a uniform ternary block test implies coverage and the congruence used for the critical estimate. The theorem allows exponentially many starting points independently of their orbits.
