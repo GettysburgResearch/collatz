@@ -9,7 +9,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 ORDER = {
-    "linear": ["Pair", "Drive", "Fuse"],
+    "linear": ["Pair", "Drive", "Fuse", "Landing", "Shift"],
     "adaptive": ["Probe", "Quotient", "Rank"],
     "law": ["Reciprocal", "Peaks", "Atom"],
     "marks": ["Sharp", "Blocks"],
