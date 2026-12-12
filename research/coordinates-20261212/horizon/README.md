@@ -46,6 +46,25 @@ descent theorem is claimed.
   unconditional bound for the number of interrupted runs
   in [SPANS](../section/SPANS.md).
 
+## Exact counts
+
+- [GRADES](GRADES.md) gives a binomial local limit for
+  first arrivals at a fixed odd unit target, resolved by both
+  time and number of odd departures. It also gives an analogous
+  signed array on each nonrepeating component. It uses the
+  marked trit comparison and a separate input for positivity.
+- [TWO_LISTS](TWO_LISTS.md) gives a lower bound uniform over
+  targets for actual arrivals at every central grade with
+  bias \(h(p)>2p\log3\). In particular, for each nonrepeating
+  orbit there would be at least \(H^{0.35416}\) starts of
+  each sufficiently large corrected height \(H=\xi(x)3^k\)
+  which eventually meet it at the **same time**.
+- [OVERSHOOT](OVERSHOOT.md) gives mixing in total variation
+  through a positive power of extra trits when
+  \(h(p)>p\log3\). Both TWO_LISTS and OVERSHOOT
+  are conditional on the indicated arguments of PR 231.
+  This total variation result alone gives no pointwise floor.
+
 ## Probabilistic statements
 
 The [two laws](PRESSURE.md) are the dyadic shortcut starting
@@ -114,3 +133,4 @@ concern finite identities and bounds only.
 | [check_forced.py](check_forced.py) | Reverse lifts and forced-gap congruences |
 | [check_resonance.py](check_resonance.py) | Rational reversal and phase identity, with floating samples of the local limit |
 | [check_reverse.py](check_reverse.py) | Terminal jumps to small phases and congruences at reverse cuts |
+| [check_grades.py](check_grades.py) | First-hit source, exact arrivals, split lists and primitive extra-trit lifts |
