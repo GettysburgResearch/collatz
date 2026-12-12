@@ -37,8 +37,10 @@ Use Lean 4.36.0 with compiled [Mathlib v4.36.0](https://github.com/leanprover-co
 ```sh
 python -B replay.py --mathlib /absolute/path/to/mathlib4
 python -B noether/check_isolation.py
+python -B noether/check_runs.py
 python -B riemann/check_terminal_shifts.py
 python -B riemann/check_record_cones.py
+python -B riemann/check_bridge_trace.py
 ```
 
 [Translations of isolated branches](noether/ISOLATION.md#4-independence-over-the-rational-function-field) extend the conditional rank calculation to rational-function coefficients, via signed intercepts.
@@ -72,3 +74,7 @@ python -B riemann/check_record_cones.py
 [Sampling a surviving multiplier word](path/BALLOT.md) and [its ordinary neighbors](path/CLUSTERS.md) give a proposed local law at the critical bias. Except on a quantified small fraction, all nearby survivors have coalesced at the same count by an early date. The limit also classifies all surviving rational affine relatives almost surely. Section 3 treats critical late merging.
 
 [Whole smaller-orbit avoidance](avoidance/AVOIDANCE.md) proposes the matching lower bound asked for in Weaver's paper 176 §5.5. It gives both the reciprocal-square mass still outside every smaller orbit and the mass entering at a specified time. The argument combines [two intervals for conditional Fourier decay](avoidance/EXCHANGE.md) with [localization of full-depth inverse tests](avoidance/VETO.md). It uses external analytic results, including the complete-clock estimate of paper 91, and is outside Lean.
+
+[The trit likelihood ratio](riemann/BRIDGE_TRACE.md) characterizes escape along an ordinary odd orbit and has a bounded fractional moment for the finite multiplier-survivor law. [Positive-height lifts](riemann/POSITIVE_LIFT.md) realize the bounded-ratio words in two coordinates, without requiring a common ordinary integer.
+
+[Binary changes on high odd trajectories](noether/RUNS.md) extends a digit estimate of Liu to arbitrary odd multipliers in low windows and transfers it to every segment of H odd states with at least H bits each.
