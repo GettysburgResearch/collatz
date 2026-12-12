@@ -378,3 +378,10 @@ generally the nonlinear observations can be any integer polynomials
 with pairwise nonproportional derivatives. The proof uses the
 variation of the starting slopes before taking a stationary limit.
 The case of a fixed ordinary start is open.
+
+[All returns](translates/ALL_RETURNS.md) proposes concentration
+in a **constant** width interval per cell of any growing length
+$R\le\min(V,\exp((S/V)^A))$ for $N\ge R^\eta$, for each fixed
+signed sum, under persistent noncancellation at $V=o(S)$.
+[AllReturns.lean](translates/AllReturns.lean) checks the restart
+and summation inequalities. The proof uses COEFFICIENT above.
