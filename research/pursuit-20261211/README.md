@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How often must a parity word differ from a shifted copy?
+
+[An interval argument](pointwise/Pointwise63Intervals.md) proposes a lower bound of \((1/100-o(1))\log_2 R\log_2\log_2 R\) mismatches for every shift \(p<N\) on a simple prefix as \(R=N/(p+\log_2(x+1))\) tends to infinity. It bounds the number of scales that admit too few changes of template. [Lean](pointwise/Pointwise63Intervals.lean) checks the minimal zero-sum selection and affine identities. The asymptotic proof uses the quantitative Subspace Theorem.
+
 ## Can the start of a first arrival be prescribed?
 
 [First arrivals from above](arithmetic/LOCAL.md) For every positive y prime to three, prescribe n odd departures and \(s=2n+O(\sqrt n)\) steps, and put \(Y=2^s/3^n\). Fix a small constant \(\eta>0\). In \(((y-\eta)Y,yY)\) the proposed lower bound is \(\gg Y/\sqrt n\) odd sources reaching y with those exact clocks and staying above it until arrival. These starts are equidistributed to high relative accuracy in **every** class modulo \(3^d\) for \(d\le0.045n\). A variant prescribes initial parity bits as well. [Lean](arithmetic/Local.lean) verifies reverse-word realization, uniqueness and first arrival. The written estimates use the transfer below and Wren's selected joint atoms.
