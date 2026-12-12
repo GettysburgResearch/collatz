@@ -614,3 +614,35 @@ by squeezing, since the chance of a neighbor on either side
 within \(\eta\) tends to zero as \(\eta\downarrow0\) by the
 already proved symmetric formula. The same continuity argument
 allows converging scaled cutoffs in place of fixed cutoffs.
+
+## 8. A linear statistic of the single unmarked support
+
+For a point z passing the two tests of §6 at suffix length
+\(n+1\), put \(N=k+n+1\) and
+\[
+        D_z(t)=\sum_{p=0}^{n+1}p\,
+            {\bf1}_{A_N}\big(3^p(z-2^k t)\big).
+\]
+Then
+\[
+   \boxed{\displaystyle
+    D_z(t+2^n)-D_z(t)=(-1)^{T^n t},\qquad
+    L_n=\frac1n\sum_{t=1}^{2^n}\frac{D_z(t+2^n)-D_z(t)}{t},}        \tag{17}
+\]
+where \(L_n\) on the right is the signed statistic (8) of
+ONECLOCK. Indeed (12) gives \(D_z(t)=Q_{n+1}(t)\) and the two
+inputs have the same first n bits and opposite next bits.
+The row index in the second scan differs by half of the period
+\(2^N\), independent of p. For a fixed z this is a linear
+statistic with explicit coefficients. Passing from (17) to a
+nonnegative limsup is open.
+
+[Anchor.lean](Anchor.lean) checks (13), (12), and the pointwise
+sign equality in (17) with Lean and Mathlib v4.36.0. In its tests
+the short-gap condition is written without negative powers. For
+all \(p,q\le n\) and \(a\in A_k\), the congruence
+\(3^q a=3^p z\bmod 2^k\) must imply \(q=p\) and
+\(a=z\bmod 2^k\). This is equivalent by invertibility of three.
+The Lean result assumes the finite tests on z, with no analytic
+hypotheses. The limit law guaranteeing an abundance of choices
+for z is a written argument.
