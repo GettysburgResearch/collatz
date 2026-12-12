@@ -362,6 +362,13 @@ would force a common positive absolute discrepancy at every allowed
 denominator. A weighted average vanishes after normalization at
 almost every translation. The identity translation remains open.
 
+[A ternary Poisson equation](backward/TRIT_POISSON.md) classifies
+signed solutions in terms of escaping components. It proposes a
+one-sided test using only upper bounds and positive drift.
+[TritPoisson.lean](backward/TritPoisson.lean) verifies that
+arbitrarily deep feasible arrays with a single fixed cap imply an
+escaping positive integer trajectory.
+
 [The smooth source](backward/BARRIER.md) converts the strict-column
 estimate (S) into a conditional positive current identity on each
 rational lattice. Its sign gives inward flux. On a simple ray the
