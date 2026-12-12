@@ -2,8 +2,8 @@
 
 **PROPOSED written proof.** This uses the trit comparison in
 [MARKED](MARKED.md), hence Tao's white-point estimate. The inverse-row
-sums range over the **actual** inverse
-tree, including unbounded times. The statement controls all clock
+sums range over the **actual** inverse tree, including unbounded
+times. The statement controls all clock
 levels and all targets simultaneously.
 
 Use [the binary section](RULES.md), representing the positive odd

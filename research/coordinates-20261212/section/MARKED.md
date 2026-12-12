@@ -199,3 +199,18 @@ hits D with probability $O(m^{-1/2})$. One may use any subsequent
 ordinary trajectory data in v, since the entire future after the
 observed epoch is a function of Y. The proof uses no regularity
 conjecture for a stationary joint density.
+
+## 6. Formal scope
+
+[Gaps.lean](Gaps.lean) checks the ordinary slicing used in §4.
+The theorem `gaps_lattice` uses a chronological list of positive
+gaps. It supplies a single least residue for the input index
+modulo $2^S$ and a simultaneous progression for the output index
+with step $3^q$. The characterization is an equivalence, in the
+same nonnegative integer parameter for both progressions.
+Theorem `gaps_steps` checks the section endpoint and erasure
+counter, and `gap_exists` supplies an odd successor at every input.
+The analytic estimates here are written arguments. For replay on
+Lean 4.36.0 with Mathlib, put the local folder on LEAN_PATH and
+compile Section.lean and Budget.lean to their same-stem .olean
+files before checking Gaps.lean.
