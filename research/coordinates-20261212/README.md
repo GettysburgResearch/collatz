@@ -412,3 +412,10 @@ every odd rational point. After normalization by the
 denominator, the errors are absolutely summable over time
 and terminal states with a common bound. An unnormalized
 bound of the needed strength remains open.
+
+[Variation in depth](section/TRACE_VARIATION.md) controls
+all successive losses in absolute value on whole rational
+grids. It gives a uniform Dirichlet series limit with
+harmonic weights. [Signed progression tails](backward/PROGRESSIONS.md)
+addresses the range above trit precision without these
+weights, over arithmetic progressions.
