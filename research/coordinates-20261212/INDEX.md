@@ -290,6 +290,16 @@ escaping orbit at each large corrected height $H=\xi(x)3^k$.
 the exact upper exponential rate of these counts in terms of
 the lower growth rate of the minimum of each synchronized row,
 conditional on the two inverse estimates of PR 231.
+[Minimum.lean](horizon/Minimum.lean) checks the height updates
+and finite inequalities for the corrected minima.
+
+[Reflection at an odd run](section/REFLECTION.md) identifies an
+entire layer of predecessors for $3x+a$ with one for $3x-a$.
+[Reflection.lean](section/Reflection.lean) proves the bijection
+and a deadline for the $3x-1$ arrivals. [Finite checks](section/test_reflection.py)
+compare the two inverse trees. The written application gives a
+convolution for synchronous counts if the minimum rises at
+asymptotic frequency one.
 
 [High-frequency cancellation](section/PHASE.md) proposes bounds
 smaller than every inverse power of the log of the frequency for

@@ -291,3 +291,30 @@ the growth profile in (2) nor (3) by itself contradicts a
 nonrepeating orbit. In particular a proof excluding the
 boundary case cannot use a strict exponential improvement
 on just one side of (2) without further input.
+
+## 7. Formal finite statements
+
+[Minimum.lean](Minimum.lean) builds after
+[EvenSquare.lean](EvenSquare.lean) with
+**lean -DwarningAsError=true Minimum.lean**.
+It checks the following arithmetic for the ordinary integer map.
+
+- At any fixed target the maximum possible number of odd
+  departures changes by zero or one as the available length
+  increases by one. In the rise case a maximizing input at
+  the shorter length is 2 modulo three. This is the finite
+  inverse-time version of the change of \(a_s\) in §1.
+- At a minimum of \(3^{Q_s(y)}/2^s\) every earlier inverse
+  prefix satisfies (7), and every subsequent forward multiplier
+  from the minimum is at least one.
+- If two candidate states at such a minimum meet after n more
+  steps with the same odd count, and both have all forward
+  multipliers at least one and those at \(b+i\) at least
+  \(r^{-i}\) for \(0<r<1\), then their distance is at most
+  \(b+1/(1-r)\), independently of n. These are precisely
+  the growth comparisons in §4 with \(b=O(k+1)\). This form
+  of the diameter estimate uses only the finite meeting
+  formula and bounds on the multipliers.
+
+The infinite products, empirical entropy inputs, asymptotic
+optimization and the full conclusion (2) are written proofs.

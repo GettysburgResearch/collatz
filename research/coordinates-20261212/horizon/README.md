@@ -53,6 +53,11 @@ descent theorem is claimed.
   time and number of odd departures. It also gives an analogous
   signed array on each nonrepeating component. It uses the
   marked trit comparison and a separate input for positivity.
+- [MINIMA](MINIMA.md) determines the limsup exponential rate
+  of the number of starts in a synchronized row by the lower
+  growth rate of the minimum heights in later rows. This uses
+  the entropy bounds in PR 231. The finite rank and diameter
+  statements are verified in [Minimum.lean](Minimum.lean).
 - [TWO_LISTS](TWO_LISTS.md) gives a lower bound uniform over
   targets for actual arrivals at every central grade with
   bias \(h(p)>2p\log3\). In particular, for each nonrepeating
@@ -118,6 +123,7 @@ specified residue of a single ordinary trajectory.
 
 In addition to the five-file build in [SAMPLES §5](SAMPLES.md#5-verified-lean-statement)
 with [Weight.lean](Weight.lean) and [Rectangle.lean](Rectangle.lean),
+then [Minimum.lean](Minimum.lean),
 from this directory run **lean -DwarningAsError=true** on
 [Endpoint.lean](Endpoint.lean), [Forced.lean](Forced.lean) and
 [Reverse.lean](Reverse.lean)
