@@ -159,3 +159,9 @@ is exactly
 Almost all angles miss these intervals when \(J>2\), by
 (6). Neither rarity nor the bound (4) controls the weight of
 the exceptional rational approximation itself.
+
+[check_farey.py](check_farey.py) compares the output-period
+and residue formulas, checks all multiples on each arc against
+the reduced fraction, and tests removal of both powers of two
+and three. It includes even denominators and runs with ordinary
+Python assertions enabled.

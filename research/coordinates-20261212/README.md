@@ -314,3 +314,16 @@ aggregate escape excess to at most one close approximation
 per word. [Reverse.lean](horizon/Reverse.lean) and
 [the congruence checks](horizon/check_reverse.py) treat the finite
 arithmetic of the reverse frequency lifts.
+
+[Short trit intervals](section/TRIT_WINDOWS.md) proposes the
+sharp threshold for uniform interval averages of the finite
+Syracuse density. At the threshold the excess has at most one
+atom per limiting profile. Near the origin we go below this
+threshold by more than any power of the precision after removing
+the point −1. [Strict columns](section/STRICT.md) derives the
+needed convergence from the extra-trit argument in MARKED.
+
+[Large Fourier coefficients](horizon/PEAKS.md) identifies their
+locations and proposes limiting constants for high moments
+in the specified noncritical regimes. [Farey checks](backward/check_farey.py)
+cover the arithmetic with both denominator factors.
