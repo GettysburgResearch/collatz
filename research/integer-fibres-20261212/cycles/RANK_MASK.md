@@ -80,7 +80,7 @@ of a full cycle in the strict fourfold range.
 ## 1. Rank sampling and the positive test
 
 Here are details of the elementary rank rotation used in
-[ORDER, PR 229](https://github.com/GettysburgResearch/collatz/blob/735897e4fb16f4d3f71b384c94b79c97a8bb320c/research/pursuit-20261211/orbit/ORDER.md).
+[ORDER, PR 229](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/orbit/ORDER.md).
 Double each odd state below $2s$ and keep the others, obtaining
 distinct integer lifts $Y\in[2s,4s)$. Write $c=Y/x\in\{1,2\}$.
 In time order,

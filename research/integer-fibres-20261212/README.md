@@ -446,3 +446,10 @@ The same proof bounds scattered agreements between two actual
 folded launches. [ShortBlocks.lean](cycles/ShortBlocks.lean)
 checks the rank inequality from the cut bounds and integrality
 of backward steps.
+
+[Four arbitrary shifts](cycles/FourForms.md) proves positive
+temporal entropy for the difference of two shifted pair sums
+of the unwrapped tags whenever the two multisets of shifts
+differ. It uses binary disagreement and a fifth-power
+identity. [FourForms.lean](cycles/FourForms.lean) and
+[the tests](cycles/test_four_forms.py) check finite steps.
