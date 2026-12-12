@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can we just count the odd results?
+
+[Equal weights at a single time](pointwise/Pointwise63Critical.md) Put \(X=(2/\sqrt3)^n\). Count the integers \(X\le x<3X\) for which \(T^nx\) is odd. The proposed theorem says the fraction tends to one half under Collatz and has limit inferior strictly above one half given any counterexample. The two parts of the interval can give exact cancellation at the worst allowed odd frequency of an escape. To rule that out the proof constructs two families on opposite sides of \(2X\) that reach the **same** escaping state at the **same** time. [Lean](pointwise/Pointwise63Critical.lean) checks finite steps including separation, equal signs and the strict gain. The transfer, limiting estimates and simultaneous arrival counts are written. We have no proof of the upper bound on the odd fraction.
+
 ## Is one interval near the expected arrival time enough?
 
 [Critical terminal parity](arithmetic/CRITICAL.md) Take \(X=(2/\sqrt3)^n\), sample \(X\le x<3X\) in proportion to \(1/x\) and test if \(T^n x\) is odd. The proposed answer tends to one half if every start reaches 1. A single failure forces a limit inferior strictly above one half. This tests starts all of comparable size. [Lean](arithmetic/Critical.lean) checks the key finite averaging identity and positive half of the variance. The written argument uses the harmonic criterion and a random walk on logarithms. The missing estimate is the upper bound on the chance of an odd result.
