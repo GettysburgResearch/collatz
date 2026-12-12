@@ -191,3 +191,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## The best count for a fixed number of seeds
 
 [Cardinality alone](grid/CARDINAL.md) proposes that the largest fraction of the dyadic grid obtainable from M seeds without a height bound has order $\min(1,(M/\sqrt k)^{1/3})$. In particular a single well-chosen moving seed can attain order $k^{-1/6}$. For $M\le k^{1/5}$ even M consecutive true states achieve the order for typical starts in a specified moving interval. A prescribed crossing state could still be exceptional. [GradeSmoothing.lean](grid/GradeSmoothing.lean) checks progression smoothing and the comparison of grade labels.
+
+## What a parity word loses under erasure
+
+[Additive recovery](sums/GROUP_LIFTS.md) encodes groups of observed parity intervals by summands in the residue determining a disjoint test interval. Each summand preserves its own group up to a label with sublinear bit cost, even for separated observations. [Information loss](sums/ERASURE_LOSS.md) applies this at exactly one height’s worth of observations on an ordinary segment confined to a fixed height ratio. If a small random fraction of the blocks is erased, the average conditional entropy per erased bit goes to zero. The result still allows a long trajectory whose words are predictable from separated observations. [ErasureIncrement.lean](sums/ErasureIncrement.lean) checks the finite inequalities in the comparison of different erasure rates.
