@@ -238,3 +238,15 @@ a separate estimate for varying orders.
 [Winding.lean](cycles/Winding.lean) checks the finite valuation
 argument and numerical margins. Resonances of small denominator
 remain outside this argument.
+
+## Entrance after an arbitrary long parity prefix
+
+[Restart](bands/RESTART.md) compares exact first entrance records
+on translated progressions using FLOW and PAIR in PR 230.
+On an octave of size X, one may prescribe any initial parity word
+through $(1-\theta)\log_2 X$ steps with fixed $\theta>0$ and retain
+the preceding limiting law for sufficiently sparse targets.
+[Restart.lean](bands/Restart.lean) proves the exact restart identities
+including a possible miss.
+[Finite checks](bands/check_restart.py) also exercise 211,486 examples.
+The error concerns averages on each prescribed class.
