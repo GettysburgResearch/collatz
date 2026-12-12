@@ -23,3 +23,29 @@ $T(2u)=u$, $T(2u+1)=3u+2$. Universal convergence is open.
   stronger radical and computability assertions, conditional
   on Theorem A in the cited OpenAI preprint. We have not
   independently verified that preprint or its tensor comparison.
+* [Short tangent vectors and the Subspace Theorem](../cycles/TANGENT.md)
+  uses a separate theorem in that preprint. The proposed derivation
+  computes rational exceptional subspaces, allows algebraic linear
+  forms, and gives a truncated outside-prime charge with explicit
+  multiplicities.
+
+## Finite checks
+
+[Blocks.lean](Blocks.lean) proves the cleared sum formula for any
+list of repeated parity words with specified valid centers, and
+the implication from a zero prefix to the first-copy return. It
+does not construct the common denominator or formalize any
+Diophantine input. Using the [same Lean environment](../probe/README.md)
+as the shared-input checks, run
+
+~~~sh
+lean -DwarningAsError=true Blocks.lean
+python -B check_periods.py
+~~~
+
+The two Lean theorems report only propext, Classical.choice and
+Quot.sound. The [Python replay](check_periods.py) tested 5,748
+decompositions with 13,634 prefixes, including 680 first-copy
+returns and 2,316 repeated blocks. It also checked 82,400 odd
+prefixes and 69,435 interruptions. These checks do not estimate
+the constants in any asymptotic statement.

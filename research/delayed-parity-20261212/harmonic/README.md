@@ -7,6 +7,19 @@ Write \(d_E\) for the logarithmic density of starts never reaching 1.
 The proofs below give existence and strict positivity if any such
 start exists. No Lean verification is claimed here.
 
+* [Adjacent ternary counts](SQUARE.md) give a nonnegative
+  rational test. For each length n and grade k count the binary
+  words with k ones ending at each ternary address y by the
+  modular rule of [TRIT](TRIT.md). Multiply each count by
+  \(3^k/(2^n y)\). The sum of squared differences of these
+  values at k and \(k+1\), over \(0\le k\le n,\ 1\le y\le3^k\),
+  tends to a finite limit positive exactly in case of escape.
+  At grade separation \(h\to\infty,\ h=o(\sqrt n)\) the sum
+  divided by h measures the sum of the squared component masses.
+  [The energy balance](BRANCHES.md) shows absolute summability
+  of the loss and cross terms separately in the full-grid update.
+  [The critical power](ENERGY.md) recovers the sum of the
+  \(3/2\)-powers of component masses using only adjacent grades.
 * [The largest ternary increment](INCREMENTS.md) gives a
   nonnegative test for escape. Let \(W_j\) be the density of the
   ordinary geometric-gap law modulo \(3^j\).
@@ -55,7 +68,7 @@ start exists. No Lean verification is claimed here.
   analytic input is [Tao, arXiv:1909.03562v7](https://arxiv.org/pdf/1909.03562v7),
   Proposition 7.3.
 
-The missing estimate in either of the first two tests is an upper
+The missing estimate in each of the first three tests is an upper
 bound \(o(1)\) on an unbounded sequence of dates. The positive
 mass test with two parity blocks would cover cycles as well.
 The first n bits are exactly fair on the full binary period.
@@ -72,6 +85,8 @@ python3 -B check_ballot.py
 python3 -B check_shell.py
 python3 -B check_trit.py
 python3 -B check_increments.py
+python3 -B check_energy.py
+python3 -B check_square.py
 ~~~
 
 The first checked 637 signed grade identities, 416 inverse row updates
@@ -83,6 +98,9 @@ finite future minima and the parity counts on full periods containing
 identities, 760 shell identities and 139 eligible first crossings.
 The fifth checked 16,383 trit words and 3,968 survival identities.
 The sixth checked 363 geometric trit entries and 9,840 raw-date
-entries.
+entries. The seventh checked 83,653 trit endpoint expansions,
+3,402 binomial derivative identities and 13,648 shift expansions.
+The eighth checked 7,392 polarized telescoping identities,
+93,492 trit branch identities and 8 partial energy balances.
 These controls do not check the analytic
 input, the limiting claims or the conjecture.

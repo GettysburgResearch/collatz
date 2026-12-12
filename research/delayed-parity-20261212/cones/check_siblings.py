@@ -1,7 +1,7 @@
 """Exact finite trit identity and spacing controls for SIBLINGS.md."""
 
 from collections import defaultdict
-from itertools import product
+from itertools import combinations, combinations_with_replacement, product
 
 
 def require(condition):
@@ -53,7 +53,7 @@ def refinement(increments, j, ell):
     period = 2 * 3**(j + ell)
     outer_den = ((1 << period) - 1)**j
     count = 0
-    for y in range(1, 3**j + 1, 2):
+    for y in range(1, 3**j + 1):
         grouped = defaultdict(int)
         for gaps in product(range(1, period + 1), repeat=j):
             x = inverse(y, gaps)
@@ -113,8 +113,110 @@ def spacing_and_shift():
     return count, cohorts, multiple
 
 
+def raw_dates():
+    tests = even = 0
+    for ell in (1, 2, 3):
+        modulus = 3**(ell + 1)
+        order = 2 * 3**ell
+        logs = {pow(2, t, modulus): t for t in range(order)}
+        require(len(logs) == order)
+        for x in range(1, 130, 2):
+            if (x + 1) % 3 == 0:
+                continue
+            y = x
+            j = 0
+            records = []
+            for i in range(1, 450):
+                if y % 2:
+                    j += 1
+                    y = (3*y + 1) // 2
+                else:
+                    y //= 2
+                records.append((j, y))
+            for start in (1, 15, 30):
+                tau = next(i for i, (j, y) in enumerate(records, 1)
+                           if j == start)
+                for shift in (1, -1, 5, 11):
+                    a = logs[(-(x+1) * pow(shift, -1, modulus)) % modulus]
+                    t = tau + (a - tau) % order
+                    j, y = records[t-1]
+                    require(start <= j < start + order)
+                    require(((shift << t) + x + 1) % modulus == 0)
+                    # Invert after cutting off the trailing halvings.
+                    z, gaps = x, []
+                    for _ in range(j):
+                        v = 3*z + 1
+                        g = (v & -v).bit_length() - 1
+                        gaps.append(g)
+                        z = v >> g
+                    b = (y & -y).bit_length() - 1
+                    require(z << b == y)
+                    require(gaps[-1] > b and sum(gaps) == t + b)
+                    gaps[-1] -= b
+                    require(inverse(y, gaps) == x)
+                    tests += 1
+                    even += int(b > 0)
+    return tests, even
+
+
+def negative_output(gaps):
+    """Return the numerator from -1 at denominator 2^(total duration)."""
+    numerator, duration = -1, 0
+    for g in gaps:
+        numerator = 3 * numerator + (1 << duration)
+        duration += g
+    return numerator, duration
+
+
+def sparse_words():
+    words = classes = ties = selected = 0
+    for depth in range(2, 12):
+        by_output = defaultdict(set)
+        for excess in range(6):
+            for choices in combinations_with_replacement(range(depth), excess):
+                gaps = [1] * depth
+                for i in choices:
+                    gaps[i] += 1
+                num, total = negative_output(gaps)
+                require(total == depth + excess)
+                key = num << (5 - excess)
+                require(total not in by_output[key])
+                by_output[key].add(total)
+                words += 1
+        for durations in by_output.values():
+            weights = [1 << (depth + 5 - d) for d in durations]
+            require(sum(weights) < 2 * max(weights))
+            classes += 1
+            ties += int(len(weights) > 1)
+
+    # Distinct trit outputs and the discrete logarithm date selection.
+    ell = 10
+    modulus = 3**(ell + 1)
+    order = 2 * 3**ell
+    logs = {pow(2, t, modulus): t for t in range(order)}
+    for depth in range(3, 9):
+        for excess in range(min(depth, 4)):
+            seen = set()
+            for choices in combinations(range(depth-1), excess):
+                gaps = [1 + (i in choices) for i in range(depth)]
+                num, total = negative_output(gaps)
+                padded, later = negative_output([1] * 6 + gaps)
+                require(later == total + 6 and padded == num << 6)
+                z = num * pow(2, -total, modulus) % modulus
+                require(z % 3 == 2)
+                # x0=3 is used solely for the congruence.
+                t = logs[(z-3) % modulus]
+                require((3 + pow(2, t, modulus)) % modulus == z)
+                require(t not in seen)
+                seen.add(t)
+                selected += 1
+    return words, classes, ties, selected
+
+
 if __name__ == "__main__":
     increments = rows(5)
     print("refinements", sum(refinement(increments, j, ell)
                              for j in (1, 2) for ell in (1, 2)))
     print("paths, coarse targets, multiple matches", spacing_and_shift())
+    print("raw dates, cuts before the odd site", raw_dates())
+    print("negative words, outputs, ties, sparse lifts", sparse_words())

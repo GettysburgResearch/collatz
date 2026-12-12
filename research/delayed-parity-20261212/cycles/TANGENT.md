@@ -111,6 +111,64 @@ For each v apply its n forms to all the rows. The resulting determinant is \(\de
 \]
 All constants admit computable upper bounds. Thus any vector satisfying (1) off the list has \(H<C_*^{2/\epsilon}\). Add the rational lines of all nonzero integer vectors in this finite box. These are proper for \(n\ge2\), proving the statement.
 
+## 3. Outside primes and truncation
+
+One gets more than (1). Take any fixed finite family \(\mathcal B\) of bases of integral linear forms on \(\mathbb Q^n\), including the coordinate basis. Off a computable finite union of proper rational linear subspaces,
+\[
+ \boxed{\displaystyle
+ \prod_{v\in S}\prod_{i=1}^n|L_{v,i}(x)|_v
+ \ \ge\ H^{-\epsilon}
+       \prod_{p\notin S} p^{\,\max_{B\in\mathcal B}
+                   \sum_{b\in B}(v_p(b(x))-n+1)^+}.}               \tag{7}
+\]
+Here \(u^+=\max(u,0)\). Add the hyperplanes \(b(x)=0\) to the list and all b to \(\mathcal L\) in §1. The maximum in (7) is taken **separately at every prime**.
+
+Indeed at every good prime, \(pv\in T_p^0\) in (6) and (5) give
+\[
+               v_p(b(z))\ge v_p(b(X_j))-1
+\]
+for each new row. At an omitted prime there is no loss at all. A zero predecessor value stays zero, with the convention \(v_p(0)=+\infty\). Integrality gives the additional lower bound zero. Hence on the i-th row of Z each b has order at least \((v_p(b(x))-i+1)^+\). For any B factor these powers, with i replaced by n, out of the columns of \(Z B^{\mathsf T}\), identifying B with its coefficient matrix. Thus
+\[
+    v_p(\det Z)\ \ge\
+    \sum_{b\in B}(v_p(b(x))-n+1)^+-v_p(\det B).
+\]
+The losses from the last term over varying B and p are bounded in product by \(\prod_{B\in\mathcal B}|\det B|\). Use \(\prod_{v\in S}|\det Z|_v=\prod_{p\notin S}p^{v_p(\det Z)}\) in §2, absorbing this fixed constant and \(C_*\) by the remaining \(\epsilon/2\) and adding the finite box of small vectors to the exceptional list. This proves (7). In fact determinant expansion allows the sum inside the maximum to be replaced by
+\[
+                   \min_{\pi}\sum_{i=1}^n(v_p(b_{\pi(i)}(x))-i+1)^+
+\]
+over permutations of each basis.
+
+### Exact charge for sums
+
+For a nonzero rational a integral outside S put
+\[
+ c_S^{[k]}(a)=\sum_{p\notin S}\min\{k,v_p(a)\}\log p.
+\]
+Here is a version of [joint cancellation at several places](../height/PLACES.md) under the tangent input. Let \(y_1,\ldots,y_d\) be rational, integral outside S, with **no nonempty vanishing subsum**, and put \(F=\sum_i y_i\). For any rational \(\eta>0\) one has
+\[
+ \boxed{\displaystyle
+ \sum_{v\in S}\left(\log\frac{\max_i |y_i|_v}{|F|_v}\right)^+
+ \le\sum_i c_S^{[d-1]}(y_i)+\eta\sum_i h(y_i)+C(d,S,\eta).}          \tag{8}
+\]
+The height is \(h(a/b)=\log\max(|a|,|b|)\) in lowest terms. The constant is computable. **Each term is charged just once** and no unspecified factor multiplies its truncated charge. In particular a free summand can be included by bounding its truncated charge by its full outside log.
+
+First consider m independent coordinates \(t_i\), integral outside S, and \(g=\sum_i a_i t_i\) with fixed nonzero rational coefficients. Assume all \(t_i,g\) nonzero. For \(m\ge2\), at each place of positive loss replace a largest coordinate form by g, using all coordinate forms elsewhere. These are bases. There are finitely many choices. Apply (7) with just the outside coordinate basis, clearing denominators by a common S-unit, for example the product of the individual denominators. This changes neither the S-product nor outside orders and gives \(\log H\le \sum h(t_i)\). The log S-product before the replacements is \(\sum_i\sum_{p\notin S}v_p(t_i)\log p\) by the product formula. Subtracting the outside orders in (7) proves
+\[
+ \sum_{v\in S}\left(\log\frac{\max_i |t_i|_v}{|g|_v}\right)^+
+ \le\sum_i c_S^{[m-1]}(t_i)+\eta\sum_i h(t_i)+O(1)                 \tag{9}
+\]
+off computable proper rational linear subspaces. For \(m=1\) this holds everywhere with an effective coefficient-dependent constant.
+
+To account for all exceptions without repeating charges, recurse on rational linear subspaces W of the y-space, starting with the whole space. Discard W if a nonempty subsum vanishes identically. Write \(f_i\) for its coordinate forms. Partition the indices by the following procedure in \(W^*\).
+
+* Begin with \(U=\langle F\rangle\).
+* Among the unused indices choose a minimal nonempty set J whose span of forms meets U nontrivially. Such a set exists because the sum of all unused forms lies in U and is nonzero as long as any remain.
+* Choose a nonzero \(g\in U\cap\operatorname{span}\{f_i:i\in J\}\). The forms in J are independent since otherwise a redundant form could be removed. Every coefficient of g in them is nonzero by minimality. Enlarge U by these forms and mark J used.
+
+For each block J, (9) applies to its coordinates \(t_i=f_i(y)\) off proper subspaces of W since the coordinate map to the block is surjective. Include \(g=0\) among the exceptions. At each v, \(|g|_v\) is bounded by a fixed multiple of the maximum of \(|F|_v\) and the magnitudes of all earlier coordinates. Thus adjoining the block increases the log of this running maximum by at most the positive local loss in (9) plus a fixed constant. Sum over the blocks and places. The blocks are disjoint and \(m\le d\), so this proves (8) on W off the exceptions. Continue on those proper subspaces, decreasing dimension strictly. This accounts for every admissible point and proves (8).
+
+The same block argument with the classical S-adic Subspace Theorem gives an unconditional version with each truncated charge replaced by the full outside log and with an ineffective constant.
+
 ## Use and limits
 
 This gives a conditional route to **actual equations** for the exceptional rational linear subspaces, even when the dimension is greater than two. A count of exceptional scales would not by itself give those equations. To deduce an effective last exceptional scale in a particular application one still has to handle the solutions inside the computed spaces. Nor does this argument apply a fixed-dimension estimate with constants uniform in a growing list of forms. The new ingredient beyond [the one-free-summand argument](../height/ONE_FREE.md) is to differentiate a full tuple at a point, then work with the resulting longer tuple as a new input.

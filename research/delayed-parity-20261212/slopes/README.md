@@ -94,6 +94,18 @@ to distinguish the two outcomes.
   finite-defect example. Approximating 5 by smooth ratios therefore
   does not prove convergence by continuity.
 
+## A count from one stationary row
+
+[Thresholds](FLUX.md) takes the pointwise limit h of the ternary
+endpoint rows summed over the odd count. At each output y count one
+if \(h(y)>t\) and subtract the number of its immediate predecessors
+above the same threshold. For almost every \(t>0\) only finitely
+many differences are nonzero. Their sum counts escaping components
+of survival mass above t. There is no certified cutoff for this
+finite sum. A related absolutely convergent identity gives the
+constants in [ENERGY](../harmonic/ENERGY.md) and
+[SQUARE](../harmonic/SQUARE.md).
+
 ## Evidence
 
 The limits and probabilistic arguments are written proofs, with
@@ -152,3 +164,20 @@ for the prime progressions. The last count tests the representation
 index and the omitted zero-cofactor cases for odd prime triples of
 sum 101 through 319 at prefix lengths one through five. No numerical
 claim about the rate of prime-label convergence is made.
+
+The [threshold controls](check_flux.py) also ran in both modes.
+
+~~~sh
+python3 -B research/delayed-parity-20261212/slopes/check_flux.py
+python3 -O -B research/delayed-parity-20261212/slopes/check_flux.py
+~~~
+
+~~~text
+transported entries, threshold balances (1152, 1560)
+synthetic cycle variations 1089
+~~~
+
+The threshold checks use incoming data on a finite interval. The
+synthetic laps test the variation and crossing identities on a
+weighted cycle with external inflow. They make no assumption about
+the existence of further Collatz cycles.

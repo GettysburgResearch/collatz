@@ -5,6 +5,11 @@ The shortcut map is \(T(2k)=k,\ T(2k+1)=3k+2\). A visitor starts
 at a smaller positive integer and reaches a specified forward state,
 possibly on a different clock.
 
+* [Inverse branching](BRANCHING.md) gives at least a constant
+  times \((743/500)^s\) odd starts in \((N-2^s,N)\) that meet
+  \(N-2^s\) at date \(2s\) with s odd moves, for every sufficiently
+  large s and every positive N divisible by \(2^{2s}\). Its odd
+  part lowers each such start by a factor greater than \(2^s\).
 * [Prescribed descent](STEER.md) constructs an infinite class
   of Mersenne exponents k for every requested delay h and reduction
   s. It counts at most \(3(h+s)+30\) further steps after the delay.
@@ -93,3 +98,6 @@ enabled in this directory.
   dates after the delay.
 * `python3 -B check_blocks.py` checked the ordinary five-block
   witnesses and the prefix sets and signed pilots in [ODD](ODD.md).
+* `python3 -B check_branching.py` verified the base cases and
+  strict transfer inequalities on all 4,374 ternary units modulo
+  \(3^8\) with integer arithmetic.

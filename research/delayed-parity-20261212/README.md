@@ -46,7 +46,7 @@ assume the missing estimate.
 | How far can integer grids see? | [Displacements and inverse growth](grid/README.md) | Haar bounds, ordinary sampling and finite supports. |
 | What constraints survive in a narrow cycle? | [Cycle estimates](cycles/README.md) | The period, valuation and phase restrictions leave an intermediate regime open. |
 | Can a component be sampled at primes? | [Moving slopes and prime inputs](slopes/README.md) | Joint-label estimates use the specified orbit-transfer and analytic inputs. |
-| Can repeated-pattern exceptions be bounded effectively? | [Parity periods](height/PERIODS.md), [binary cancellation](height/ONE_FREE.md) | Conditional on a new effective Vojta theorem. |
+| Can repeated-pattern exceptions be bounded effectively? | [Endpoint growth](height/README.md), [joint cancellation](height/PLACES.md) | Classical asymptotics and additional conditional effective bounds. |
 
 ## Conditional inputs and checks
 

@@ -10,7 +10,7 @@ not prove decay of the maximal slope on the ordinary integers.
 
 Use the odd map \(Sx=(3x+1)/2^{g(x)}\) with
 \(g(x)=v_2(3x+1)\), and \(n_j(x)=\sum_{i<j}g(S^i x)\).
-All ordinary positive x and y in this note are odd. Write
+Until §5 the ordinary positive x and y are odd. Write
 \[
  W_0=1,\qquad
  W_{j+1}(z)=\sum_{\substack{g\ge1\\2^g z\equiv1\bmod3}}
@@ -273,3 +273,301 @@ contributing \(c_l\,2^{-d}A_*/y\) if present.
 The remaining d are covered by (9) and a geometric tail for the
 main term. This proves (3). Taking the maximum yields the lower
 bound in (2), finishing the proof.
+
+## 5. One prescribed neighboring block
+
+There is no need to search through the lifts s if one allows
+all positive y and varies the coarse depth over a short window.
+For \(J,l\ge1\) and any prescribed ternary unit s put
+\[
+ B_{J,l}(s)=
+    \max_{\substack{J\le j<J+2\cdot3^l\\1\le y\le3^j}}
+       \left(\frac23\right)^l
+                  \frac{[\Delta_{j+l}(y+3^j s)]_+}{y}.
+\]
+In this section only, **even y are included**. The unit s may
+depend arbitrarily on \(J,l\), but is the same for all entries
+in a window. Put
+\[
+       M=\sup_{x>0\ {\rm odd}}\frac{U_\infty(x)}x .
+\]
+Uniformly over those choices, as \(J,l\to\infty\) independently,
+\[
+    \boxed{\qquad
+          M/2-o(1)\le B_{J,l}(s)\le C M+o(1).
+          \qquad}                                                \tag{10}
+\]
+In particular choose \(s=1,\ J=3^l\). An equivalent condition
+for boundedness of every positive trajectory is
+\[
+  \boxed{\quad
+  \limsup_{j\to\infty} j^{-\log_3(3/2)}
+       \max_{1\le y\le3^j}
+       \frac{[\Delta_{j+\lfloor\log_3 j\rfloor}(3^j+y)]_+}{y}
+              =0 .
+  \quad}                                                         \tag{11}
+\]
+Indeed the windows \([3^l,3^{l+1})\) are exactly the intervals
+where the extra depth is l, and the normalizations are comparable.
+A vanishing lower limit even just for the block maxima (10)
+would suffice. This test on the positive block immediately above
+\(3^j\) uses addresses quite far from the original small y in the
+ordinary order.
+
+### Ending partway through the last gap
+
+For \(y=2^b z\) with z positive odd, consider the outer words of
+j odd departures ending at this actual state. Their positive odd
+precursors are
+\[
+         S^j x=z,\qquad g(S^{j-1}x)>b .
+\]
+Their elapsed times are \(n=n_j(x)-b\). In fact at the last odd
+site the inverse word now uses only the initial \(g-b\) updates
+of its usual gap g. These are exactly the legal words of the
+trit recursion at y, since each inverse step gives an odd input.
+Each x still supplies at most one word. The slope divided by y
+is still \(U_j(x)/x\), as halving steps have no product loss.
+
+The bounds (2), (3) hold with these conventions and this set
+of precursors. In §2 the terminal trit address in the spacing
+argument can always use an odd representative. In (8) use the
+new n. In the large-octave estimate of §3 the shortcut pair at
+\(t\le j\) determines the final gap test as well. If it has seen
+fewer than j odd departures, simulate through the last gap. If it
+has seen j, then \(t=j\) and the last step was odd, so the current
+state is the very first output in the final gap. Its trailing
+halvings determine all admitted final cutoffs. The large-i
+condition \(n\ge i\) from the affine lower bound is unchanged.
+All other estimates involve only legal words, their elapsed times,
+the odd sources and \(A_n/y\le1/x\), so apply as written.
+The maximum of \(D_j(y)/y\) over this enlarged range still tends
+to M by the same \(1/x\) argument as for (4). This proves the
+upper bound of (10).
+
+### Selecting a raw date
+
+If \(M>0\) it is attained at some fixed odd \(x_0\), since the
+quotients are at most \(1/x\). Necessarily \(x_0+1\) is a ternary
+unit. Otherwise \(x'=(2x_0-1)/3\) is a positive odd integer with
+\(S x'=x_0\), and
+\[
+                    U_\infty(x')/x'=(3/2)M
+\]
+contradicts maximality.
+
+Let \(\tau\) be the first raw time with \(Q_\tau(x_0)=J\).
+It exists since there are infinitely many odd departures.
+The powers of 2 run through every unit modulo \(3^{l+1}\)
+in \(2\cdot3^l\) consecutive exponents. Indeed
+\(v_3(4^{3^i}-1)=i+1\) by binomial expansion, and 2 has order two
+modulo three. Thus we may choose
+\[
+      \tau\le t<\tau+2\cdot3^l,\qquad
+              2^t s\equiv-(x_0+1)\pmod{3^{l+1}} .
+\]
+Take \(j=Q_t(x_0)\) and \(y=T^t x_0\). Then
+\(J\le j<J+2\cdot3^l\). Also \(y\le3^j\) for all sufficiently
+large J, uniformly in l, since
+\(y=3^j2^{-t}x_0/U_j(x_0)\) and \(U_j(x_0)\ge U_\infty(x_0)>0\).
+
+At this y, j the precursor \(x_0\) has minimal elapsed time t.
+Otherwise an alternative precursor with time \(t'<t\) would
+have survival quotient
+\[
+          U_\infty(x')/x'=2^{t-t'} U_\infty(x_0)/x_0>M ,
+\]
+by attaching the common future from y. Consequently s is exactly
+the lift required in (3) and \(D_j(y)/y=U_j(x_0)/x_0\ge M\).
+This proves (10). The open step is the upper bound in (11),
+which requires a saving at the displayed scale.
+
+## 6. How many large entries can occur in that block?
+
+Take \(0<\epsilon<1/2\). For a fixed ternary unit s count pairs
+\[
+ N_l(\epsilon;s)=
+   \#\left\{(j,y):
+     \begin{array}{l}
+     3^l\le j<3^{l+1},\quad 1\le y\le3^j,\\[1mm]
+     (2/3)^l\Delta_{j+l}(y+3^j s)\ge\epsilon y
+     \end{array}\right\}.
+\]
+In particular \(s=1\) suffices. The estimates are uniform over s,
+which may change from block to block.
+
+There is an absolute \(C\ge1\) with
+\[
+           N_l(\epsilon;s)\ll_\epsilon
+                    (1+l)^{\lfloor\log_2(C/\epsilon)\rfloor}.      \tag{12}
+\]
+If \(M>0\), for every fixed nonnegative integer R,
+\[
+                 N_l(2^{-R-2}M;s)\gg_R l^R                       \tag{13}
+\]
+for sufficiently large l, with the onset allowed to depend on
+the escaping orbit. In particular, in the case of escape the
+two expressions
+\[
+ \lim_{\epsilon\downarrow0}
+ \left(\limsup_{l\to\infty}\ \text{or}\ \liminf_{l\to\infty}\right)
+       \frac{\log(1+N_l(\epsilon;s))}
+                     {(\log l)\log_2(1/\epsilon)}
+\]
+are both **one**. This follows by taking
+\(R=\lfloor\log_2(M/(4\epsilon))\rfloor\) for the lower estimate.
+If all orbits are bounded they are both zero by (10).
+In particular, a bound in (12) with **any fixed exponent independent
+of the threshold**, allowing the multiplicative constant to depend
+arbitrarily on the threshold, would exclude escape. No such uniform
+exponent is proved here.
+
+### Upper bound
+
+Use (8) with the partial final gap of §5. For a counted pair
+discard the large-source tail as in §3 with \(B=1\), at cost
+\(o(1)\) as l grows. We may further restrict to
+\(A_n/y\ge\eta=c\epsilon\), where c is a sufficiently small
+absolute constant. Indeed the cost of the smaller slopes is
+\(O(\eta)+o(1)\) by (9), starting the geometric tail at the first
+such n. In particular \(x\le1/\eta\) for the retained outer words.
+
+For an upper estimate replace \(b_l\) by \(\tfrac32 f_{l+1}\).
+Use (6) to discard inner words with more than \(R_0\) extra
+halvings, for a sufficiently large \(R_0=R_0(\epsilon)\).
+The cost is bounded by \(O(e^{-c'R_0}\sum_{x\le1/\eta}1/x)\).
+Thus, for all sufficiently large l, the retained sum
+\[
+              \sum_{u,v}\frac{A_n}y\,2^{-r(u)}
+                           \ \gg\ \epsilon                       \tag{14}
+\]
+has an absolute lower constant. Here the full word uv is legal
+at \(y+3^j s\), v has j gaps of total duration n and corresponds
+to x, and u has \(l+1\) gaps with \(r(u)\le R_0\) extra halvings.
+
+There are \(O_\epsilon(1)\) full words in (14). Indeed there are
+at most \(1/\eta\) different x, hence at most that many v.
+At each corresponding inner argument, spacing and
+\(0\le V_u\le 2^{r(u)}\) give at most \(1+2^r\) words at fixed r.
+Take a fixed positive integer H with
+\[
+                              3^H>2^{R_0+2}/\eta .
+\]
+Among the first \(O_\epsilon(1)\) chronological positions of u
+there is a **common block** of H consecutive gaps equal to one
+in every retained word. Partition into successive H-blocks, using
+more blocks than the total number of exceptional positions in
+the retained family. Let b be the last position of such a block.
+
+Put \(k=l+1-b\) and write \(u=u_0 w\), with \(|u_0|=b\).
+Let \(d=k+r(w)+n\) be the total duration of the suffix wv.
+The real dyadics \(F_{wv}(-1)\) agree **exactly** across
+all words of (14). To see this, they are first congruent modulo
+\(3^{k+j+H}\) to \(y+3^j s\), since the H ones fix \(-1\)
+and contract by \(3^{-H}\) in the ternary metric.
+Also \(|F_w(-1)|\le(3/2)^k\), using that the real iterates
+stay at least \(-1\) and a positive input increases by a factor
+at most \(3/2\) after adding one to both sides. As \(v\) also
+takes a positive input to y, its intercept is at most y and
+\(A_n\le y\). Thus
+\[
+ |F_{wv}(-1)|\le 2y(3/2)^k,\qquad
+                  2^d\le2^{k+R_0}3^j/(\eta y).
+\]
+After multiplying by \(2^{\max d}\) the differences are integers
+of magnitude at most \(2^{R_0+2}3^{k+j}/\eta<3^{k+j+H}\).
+This proves equality.
+
+For each d there is at most one such suffix. Its slope is fixed
+by d and \(k+j\), so its intercept is fixed by the equality
+just proved. Different chronological binary words with the same
+length and grade have distinct intercepts. In the numerator
+\(\sum_{i:e_i=1}2^i3^{\#\{\text{later ones}\}}\), indexing
+from zero, the first different bit gives an odd difference after
+dividing by its power of two. The preceding terms agree because
+the total grade and earlier bits agree. This applies to gap words
+by writing g as one followed by \(g-1\) zeros.
+
+At a fixed suffix the sum of \(2^{-r(u_0)}\) over its allowed
+prefixes is at most an absolute constant by (6), applied at the
+inverse image of the full address under wv. The remaining weight
+in (14) is
+\[
+                      \frac{A_n}y\,2^{-r(w)}
+                         =\frac{3^j}y\,2^{k-d}.
+\]
+It sums geometrically over distinct d. Consequently some suffix
+has \(A_n 2^{-r(w)}/y\gg\epsilon\) with an absolute constant.
+In particular \(r(w)\le\lfloor\log_2(C/\epsilon)\rfloor\).
+
+To count pairs in the block, now choose x, b and w. There are
+\(O_\epsilon(1)\) choices for x and b. At each possible excess r
+the number of w is \(\binom{k+r-1}{r}\). For a successful choice,
+\[
+                         x+2^n s\in F_w(\mathbb Z_3).
+\]
+This requires one residue of \(2^n\) modulo \(3^k\) since s is
+a unit. Hence n lies in at most one class modulo
+\(2\cdot3^{k-1}\). There are \(O_\epsilon(1)\) possible n:
+indeed \(2^n\le3^j/\eta,\ j<3^{l+1}\), and \(k=l+1-O_\epsilon(1)\).
+Each n gives just \(j=Q_n(x)\) and \(y=T^n x\).
+Summing the counts proves (12).
+
+### A lower bound on small dyadics
+
+For large l set \(a=\lfloor l/400\rfloor\),
+\(b=\lfloor l/100\rfloor\). Uniformly for real dyadics z with
+\(2^a z\in\mathbb Z,\ |z|\le e^{l/400}\),
+\[
+                         b_l(z)\ge-O(e^{-c l}).                  \tag{15}
+\]
+Here \(b_l\) is evaluated on z as a ternary integer.
+Expose the outer b gaps of the signed test by its exact
+recursion. Each legal word with r extras has coefficient \(2^{-r}\)
+multiplying \(b_{l-b}\) at the inverse argument. The terms with
+\(r>b\) cost \(O(e^{-c l})\) by (6). For the others the inverse
+argument is an odd integer. Indeed \(2^{b+r}z\) is even, the
+intercept numerator is odd from the first bit, and division by
+\(3^b\) is integral by legality. Its magnitude is at most
+\(2^{2b}|z|+2^b\le e^{(l-b)/10}\). Use (7) at all these integers
+except \(-1\), where the test is at least \(1/2\).
+The coefficients sum to \(O(1)\) by (6), proving (15).
+Moreover if one particular outer word with \(r\le b\) reaches z
+from \(-1\), the lower bound improves to
+\(2^{-r-1}-O(e^{-c l})\).
+
+### Producing many entries
+
+Use \(x_0\) from §5 and \(J=3^l\). Set \(m=\lfloor l/800\rfloor\).
+In m chronological gaps choose R positions among the first \(m-1\)
+to have gap two, the others gap one. For each word w put
+\(z=F_w(-1)\). Its denominator divides \(2^{m+R}\), its magnitude
+is at most \((3/2)^m\), and \(z\equiv-1\bmod3\) by the last gap.
+The values are distinct modulo \(3^{l+1}\) for large l by fixed
+time and grade injectivity above and the size bound after clearing
+the denominator. The word may be padded on the left by \(b-m\)
+gaps equal to one which fix \(-1\). Hence
+\[
+                            b_l(z)\ge2^{-R-1}-O(e^{-c l}).         \tag{16}
+\]
+
+In the interval of raw dates used in §5 choose t with
+\[
+                      2^t s\equiv z-x_0\pmod{3^{l+1}},
+\]
+possible since \(z-x_0\) is a unit. The choices give distinct
+dates, hence distinct pairs \((j,y)\) because the orbit escapes.
+As before \(x_0\) is a shortest precursor at \((j,y)\).
+For an alternative with duration \(t+d,\ 0\le d\le l/1000\),
+the inner argument in (8) is represented by the dyadic
+\[
+                             x+2^d(z-x_0).
+\]
+It satisfies the hypotheses of (15) for large l since
+\(x\le 2^d/M\), \(m+R\le a\), and \(|z|\le(3/2)^m\).
+Their total possible negative contribution is
+\(O_M((1+l)e^{-c l})\) by summing \(1/x\). Longer durations
+cost \(o(1)\) by §3 and (9). In contrast the term from \(x_0\)
+alone contributes at least \(M\,2^{-R-1}-o(1)\) by (16).
+All \(\binom{m-1}{R}\) choices therefore qualify for (13).
+This proves the lower bound.
