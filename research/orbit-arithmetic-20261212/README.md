@@ -67,3 +67,10 @@ errors. It reports the printed axiom dependencies and runs the
 listed finite checks. The set permitted in the printed results
 is `propext`, `Classical.choice`, `Quot.sound`. These tests do
 not cover the written proofs or the cited manuscripts.
+
+[Three-term identities](curvature/TRIPLE_ENERGY.md) proves a lower
+bound for the number of representations of a sum of three folded
+trajectories over a common logarithmic window. It allows sparse
+departures from the fourfold range. The finite energy inequality
+and exponent comparisons have Lean proofs. The written application
+to cycles uses the cited logarithm estimate.
