@@ -97,7 +97,7 @@ to distinguish the two outcomes.
 ## A count from one stationary row
 
 [Ordinary minima](FLOOR.md) gives a power bound
-\(\#\{x\le X:\min_j T^j x\ge m\}\ll Xm^{-0.06426}\)
+\(\#\{x\le X:\min_j T^j x\ge m\}\ll Xm^{-0.06440}\)
 using [a stronger adjacent-carry estimate](BIAS.md) in the
 translated-interval argument of PR234 and the one-trit transfer.
 It retains the finite exponent through the
@@ -218,6 +218,7 @@ python3 -O -B research/delayed-parity-20261212/slopes/check_bias.py
 ~~~text
 Bernstein pieces (1, 1, 1, 11, 12, 5)
 upper bounds in billionths (935735616, -1922, -469)
+shortened upper bounds in billionths (935598826, -12, -8)
 ~~~
 
 The certificate verifies six polynomial inequalities and the

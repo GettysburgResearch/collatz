@@ -6,7 +6,7 @@ and [CARRY_MARGIN](https://github.com/GettysburgResearch/collatz/blob/1aec311038
 at the linked revision, with the p-adic Subspace Theorem input
 of KERNEL §2. In their notation we can take
 \[
-                 \boxed{g=0.06426,\qquad \varepsilon=10^{-7}.}
+                 \boxed{g=0.06440,\qquad \varepsilon=10^{-7}.}
 \]
 In particular, for the positive shortcut T and any interval I of
 \(2^L\) consecutive positive integers,
@@ -114,7 +114,7 @@ expression is affine in \(v^2\in[0,u^2]\). The last two checks
 prove nonnegativity for \(v^2=0,u^2\) on \(0\le u,r\le1\).
 This proves (2).
 
-## 3. Resulting exponent and verification
+## 3. The initial gain with the original cut
 
 Use KERNEL §§1–2 unchanged. Its output parity word has the
 required form of a triangular function of \(A+B+K\) modulo
@@ -134,7 +134,92 @@ B_i=\log_2(z_i/(1-z_i))\), the three coefficients there satisfy
  \end{split}
 \]
 This leaves strict slack at \(1-g=.93574\) for the subexponential
-factors and proves (1).
+factors. This proves (1) with \(g=.06426\) before the next change.
+
+## 4. Shorten the last word when the middle word has small carry
+
+All logs in this section are binary. Use KERNEL §1, with
+\(\alpha=\log_3 2,\ \gamma=1/\alpha\). Its cut gives initial
+words P and U of lengths \(p,u\) with \(p+u=L\), grades \(a,b\),
+and \(v=\lceil\gamma a\rceil\). Thus
+\(a=\alpha v+O(1),\ b=\alpha p+O(1),\ p,u\ge L/3\)
+for large L. Keep that cut but **change the number of bits tested
+after U**. Set
+\[
+ E_*=\max_{S\ \mathrm{suffix\ of}\ U}(\gamma q(S)-|S|),\qquad
+ w=\min(v,u+\lceil E_*\rceil),\qquad e=v-w .
+\]
+Here \(q(S)\) counts ones and the empty suffix is included.
+In addition to \(p,a,b\), freeze one maximizing suffix length
+and grade, costing polynomially many choices. The next w parity
+bits have grade \(c'\ge\alpha(u-e-\varepsilon L)-O(1)\)
+by the barrier at \(L+w\).
+
+Reduce KERNEL (4) modulo \(2^w\) and keep its fixed additive
+offset. We check the multiplicities on these shorter residues.
+
+* The first function of P has multiplicity at most
+  \(2^{e+\varepsilon L+o(L)}\), simply restoring the missing e
+  bits before applying KERNEL §2.
+* The function of U has multiplicity at most
+  \(2^{2\varepsilon L+o(L)}\). Indeed the carry \(C_U\)
+  is at most \(L2^{u+E_*}\) by bounding its individual terms.
+  Together with KERNEL (3) this gives \(C_U\le L2^{w+\varepsilon L}\).
+  In KERNEL §2 provide \(\lceil2\varepsilon L\rceil\) extra bits
+  of \(B_*\) above bit length w. The difference J there is
+  divisible by \(2^{u+w+\lceil2\varepsilon L\rceil}\), K by
+  \(3^{a+b}=2^{p+v+O(1)}\). As before both have size at most
+  \(2^{u+\gamma(a+b)+O(1)}\). If \(J-K\ne0\), its bound
+  \(L2^{w+\varepsilon L}\) rules out a zero coordinate since
+  \(w\le v\) and \(p,u\ge L/3\). The same three-place product
+  is at most \(2^{-\varepsilon L+o(L)}\) and \(K/J\to1\),
+  so the identical Subspace Theorem argument forces agreement.
+
+Write \(N_P,N_U\) for the numbers of distinct words in these
+two lists. Apply the **function** inequality CARRY_MARGIN (2),
+as strengthened in §§1–2 above, with the residue multiplicities
+as the two functions. In counting norms each function of total
+sum N and maximum M has \(1/\lambda\)-norm at most
+\(N^\lambda M^{1-\lambda}\). The actual pairs still determine
+their starts by their L bits. Thus the logarithm of their number is
+at most
+\[
+ \lambda\log(N_P N_U)+(1-\lambda)e+3\varepsilon L
+                +w\log\Lambda-c'\log d+o(L).
+\]
+We deliberately retain the old allowance for the
+\(3\varepsilon L\) term. This uses the triangular parity
+function of the sum on all w-bit pairs, even those not realized
+by any actual start.
+
+Now choose \(z_1=.64616289,\ z_2=.61584517\) in the formulas
+of §3. We have
+\[
+      \log N_P\le pA_1-aB_1,\qquad
+      \log N_U\le uA_2-bB_2-E_*/36 .
+\]
+For the latter, under independent bits of bias \(z_2\) each U
+of grade b has probability \(2^{-uA_2+bB_2}\).
+The exponential moment of \((\gamma q(S)-|S|)/36\) to base two
+on the fixed suffix of the given length is at most one since
+\(1-z_2+z_2\,3^{1/36}<2^{1/36}\).
+This proves the bound by Markov's inequality.
+
+Compared with the linear upper bound in §3 evaluated at these
+new \(z_i\), we save at least
+\[
+ e\big(\log\Lambda-\alpha\log d-(1-\lambda)\big)
+                +\lambda E_*/36
+       \ \ge\ r(v-u)-O(1),\qquad r=\lambda/36 .
+\]
+Indeed the coefficient of e exceeds r and \(e+E_*\ge v-u-1\).
+As \(u=L-p\), add r to the L coefficient and subtract r from
+each of the p and v coefficients. The resulting upper bounds
+in billionths are \(935598826,-12,-8\), respectively. Hence
+the exponent is strictly below .93560 before restoring the
+subexponential factors, proving (1) as stated.
+
+## 5. Verification
 
 [The certificate](check_bias.py) uses rational arithmetic throughout.
 On the unit interval it represents a degree at most n polynomial
@@ -146,4 +231,6 @@ For two variables apply the same checks separately in the two
 coordinates, using degree four in each. For logarithms the
 certificate uses the odd power series in \((x-1)/(x+1)\)
 through power 63 with a geometric bound on the tail. These
-calculations do not certify the imported analytic arguments.
+calculations also check the suffix tilt using integer powers,
+both sets of logarithmic estimates and the coefficient of e.
+They do not certify the imported analytic arguments.

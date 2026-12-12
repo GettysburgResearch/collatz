@@ -5,6 +5,14 @@ The shortcut map is \(T(2k)=k,\ T(2k+1)=3k+2\). A visitor starts
 at a smaller positive integer and reaches a specified forward state,
 possibly on a different clock.
 
+* [Realization of absorption patterns](REALIZATION.md) answers
+  the converse question for the Haar crossover in the
+  [grid notes](../grid/ABSORPTION.md). Two finite-sublist tests
+  characterize all limiting triangle lists. A list with total
+  height M is approached by \(2^{(1-M+o(1))k}\) odd shifts modulo
+  \(2^k\), the best possible exponent. [Variance](VARIANCE.md)
+  gives the exact exponential cost of reducing the expected
+  disagreement count. A single initial precision range is optimal.
 * [Inverse branching](BRANCHING.md) gives at least a constant
   times \((743/500)^s\) odd starts in \((N-2^s,N)\) that meet
   \(N-2^s\) at date \(2s\) with s odd moves, for every sufficiently

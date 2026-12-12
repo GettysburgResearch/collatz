@@ -135,8 +135,10 @@ def ceiling(x):
     return -((-x.numerator) // x.denominator)
 
 
-def logs():
+def logs(shortened=False):
     z1, z2 = Q(".6531088"), Q(".6232118")
+    if shortened:
+        z1, z2 = Q(".64616289"), Q(".61584517")
     eps = Q(1, 10**7)
     g0, g1 = log_bounds(Q(3))
     a0, a1 = 1 / g1, 1 / g0
@@ -149,10 +151,19 @@ def logs():
     cL = lam * A2hi - a0 * lo + (3 + a1 * hi) * eps
     cp = lam * (A1 - A2lo - a0 * B2) + a1 * hi
     cv = scale - lam * a0 * B1
-    require(cL < Q(".93574") and cp < 0 and cv < 0, "margin")
+    if shortened:
+        u, v = Q("1.01944"), Q("1.03099")
+        require(u**36 < 2 and v**36 > 3 and 1 - z2 + z2 * v < u, "suffix tilt")
+        scale_min = 2 - 2 * lam + log_bounds(1 / (1 - beta))[0]
+        r = lam / 36
+        require(scale_min - a1 * hi - (1 - lam) > r, "shortening")
+        cL, cp, cv = cL + r, cp - r, cv - r
+    require(cL < (Q(".93560") if shortened else Q(".93574"))
+            and cp < 0 and cv < 0, "margin")
     return tuple(ceiling(x * 10**9) for x in (cL, cp, cv))
 
 
 if __name__ == "__main__":
     print("Bernstein pieces", scalar_checks())
     print("upper bounds in billionths", logs())
+    print("shortened upper bounds in billionths", logs(shortened=True))
