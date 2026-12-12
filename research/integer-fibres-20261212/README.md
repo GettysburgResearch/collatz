@@ -325,3 +325,15 @@ on explicit supercritical blocks. [Twins.lean](directions/Twins.lean)
 verifies the algebra and the block cylinders. This random-source
 result does not apply to the eventually zero binary digits of a
 fixed positive integer.
+
+## Complexity across nearby ranks
+
+[PolynomialPackets.md](cycles/PolynomialPackets.md) rules out long
+polynomial progressions in differences of trajectories on one
+winding calendar. For primitive odd cycles of height ratio below
+four it uses this to propose a joint entropy lower bound of
+$\log_2(3)/192$ bits per site on every fixed rectangle of the
+valuation field sampled along suitable near returns. The near-return
+argument uses the cited external input. The finite progression theorem
+is in [PolynomialPackets.lean](cycles/PolynomialPackets.lean), with
+[small checks](cycles/test_polynomial_packets.py).
