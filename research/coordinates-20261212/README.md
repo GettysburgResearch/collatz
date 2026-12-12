@@ -241,3 +241,13 @@ also checks full oriented states through 13 bits.
 for the deficit at each denominator in terms of escaping record
 starts, and an entropy bound uniform in the denominator, assuming
 the strict column estimate (S).
+
+[A binary grid test](backward/BINARY_GRID.md) writes the escape
+deficit as the linear excess of a rational sum with one binary
+residue per gap word. [The finite check](backward/check_grid.py)
+uses direct forward iteration. The upper bound at the leading
+constant remains open.
+
+[Separated totals](horizon/SEPARATION.md) uses a signed Subspace
+Theorem estimate to limit how many clock totals can yield sparse
+Fourier lifts of a single frequency.
