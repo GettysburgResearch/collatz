@@ -32,3 +32,7 @@ Two additional findings from the file comparison are preserved separately.
 ## Interpolation at several centers
 
 [The packing bound](interpolation/CENTER_PACKING.md) studies one attempt to force longer odd periods by sharpening an irrationality exponent. It finds a restriction on full jet interpolation at centers built from powers of two and three. The limitation depends on explicit assumptions about the columns, the weights and the analytic comparison. [CenterPacking.lean](interpolation/CenterPacking.lean) checks the finite packing and moment identities.
+
+## A two-sided test on shrinking intervals
+
+[The proposed grid law](grid/DYNAMICS_GRID.md) separates the density of starts reaching 1 from a weighted mass of individual failures, using the real and ternary values of a common random series. It depends on the results pinned in §5. The proposed criterion needs a pointwise bound that remains open. [DynamicsGrid.lean](grid/DynamicsGrid.lean) checks the finite arrival identities and inequalities.
