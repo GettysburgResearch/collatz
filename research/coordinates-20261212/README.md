@@ -139,3 +139,10 @@ for dyadic biases strictly above $\log_3 2$.
 test for both types of failure at a single ratio of trit and binary
 precisions. It assumes the strict-column estimate of PR 231 and
 leaves the required upper bound for a singular weight open.
+
+[Sparse prediction](horizon/SPARSE.md) and
+[summability](horizon/SUM.md) take a separate route to
+uniform congruence estimates for sufficiently many independent
+samples. The summed Fourier tail at some finite even moment
+is proposed to beat every inverse power of trit or binary
+depth. The moment is not numerically specified.
