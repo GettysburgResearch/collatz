@@ -177,3 +177,37 @@ event. Convergence in distribution of either marginal does not
 give it. The concentration in the shift \(hu/C_j(x)\) when
 a start avoids 1 explains why replacing the seed distribution
 without a relative error estimate can lose the pointwise test.
+
+## 5. Replay and evidence
+
+[Strip.lean](Strip.lean) checks the trit decoding, uniqueness, affine
+identity, both sides of the thin-strip separation and the resulting
+ordinary convergence criterion. Its predicate
+\(\texttt{seen}\) tests the existence of a gap word, a compatible
+odd floor m and a real seed \(0<t<K\) putting the real mark in
+\(m+q^j(a,b)\). For the floor interpretation take \(0<a<b<1\).
+The Lean theorem also allows larger b as an offset test.
+\(\texttt{uniform_decision}\) checks the simultaneous lower-edge
+threshold for all odd x below every fixed K. The integrals and
+reciprocal packing for the fixed-width test are written proofs.
+
+[check_strip.py](check_strip.py) independently integrates the
+uniform-seed strip by listing all possible finite gap words and
+odd floors, then compares with (4) by following actual odd orbits.
+For a successful observation \(x<2K\), (5) gives
+\(C_j(x)\ge(3/4)^j/x\), hence the total clock satisfies
+\(2^{\sum G_i}<2K\,4^j\). This bounds the enumeration. The finite
+test covers \(1\le j\le7\), five caps, two intervals and three
+widths including the failed endpoint \(q=3/4\). At that endpoint
+the trivial cycle by itself can contribute forever.
+
+With Lean 4.36.0 and Mathlib v4.36.0 on the import path, run here
+
+~~~sh
+lean -DwarningAsError=true Strip.lean
+python3 -B check_strip.py
+~~~
+
+Local replay gave only `propext`, `Classical.choice`, `Quot.sound` on
+the printed declarations. The Python check passed 210 exact
+comparisons over 218903 word visits and both endpoint guards.
