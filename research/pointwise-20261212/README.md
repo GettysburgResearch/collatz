@@ -125,3 +125,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## A sharp constant for typical displacements
 
 [The displacement law](capacity/SPECTRUM.md) proposes that for a uniform binary input x the limiting mean absolute difference H between the odd counts from x and x+h has sharp upper envelope $\sqrt{m/(\pi\mu)}$ for $1\le h\le 2^m$, with $\mu=1-\tfrac12\log_2 3$. At most $2^{(a^2+o(1))m}$ displacements are below a fixed fraction $0<a<1$ of the envelope. The argument deletes the dates with equal counts and bounds how many bits those dates save in specifying h. [DelaySpectrum.lean](capacity/DelaySpectrum.lean) verifies the integer grid and box counting steps. The limiting probability and entropy arguments are written and use the cited absorption bound. A specified h can be exceptional.
+
+## Assigning the cost of repeated blocks
+
+[Ordered comparisons](sums/COPY_ROUTES.md) describe which occurrences of a repeated parity word can account for the observed agreements. The proposed forward and reverse bounds require independence over the specified field of relative clocks. [CopyRoutes.lean](sums/CopyRoutes.lean) checks the ordering and distinctness implications for minors.
