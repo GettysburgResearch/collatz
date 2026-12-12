@@ -266,3 +266,15 @@ The law also applies to labels with finite exceptions.
 
 [Walsh.lean](spectrum/Walsh.lean) verifies resampling on an
 arbitrary finite cube, finite dual composition and the interval test.
+
+## Counting trajectories above a barrier
+
+[A binary kernel](bands/KERNEL.md) proposes a uniform $O(H^{0.93675})$
+bound for the number of distinct labels of a single orbit in an interval
+of length H. Its stopping argument gives an exponent 0.06325 for the
+finite barrier estimate, and 0.06324 for the relative number of starts
+up to X whose entire trajectories stay above R via the cited transfer
+theorem. The proof uses a moving split and a weighted binary matrix.
+[Kernel.lean](bands/Kernel.lean) proves the finite induction given the
+scalar inequality. [check_kernel.py](bands/check_kernel.py) provides
+rational enclosures. The implicit constants are ineffective.
