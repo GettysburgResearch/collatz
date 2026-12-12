@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can a small number of neighbor disagreements be isolated in scale?
+
+[Propagation across octaves](pointwise/Pointwise63Rigidity.md) studies binary labels that are constant along every orbit. Multiply the fraction of disagreements between neighbors at binary length j by \(\sqrt j\). The proposed inequalities imply that if this goes to zero at selected lengths, it must also do so uniformly at all lengths comparable to those. [Lean](pointwise/Pointwise63Rigidity.lean) checks the finite second moment. This does not yet settle the behavior of the basin of 1.
+
 ## What does the real density look like at individual points?
 
 [A bounded density with an exact tail](arithmetic/DENSITY.md) develops the square-integrability estimate below. The proposed density is continuous and strictly positive at every positive integer. Its discontinuities are exactly the affine images of zero, including zero, and \(x^2 f(x)\to 1/(3\ln3-4\ln2)\). Too many nearby offsets at many different scales would contradict the sparsity of their binary expansions. [Lean](arithmetic/Digits.lean) checks the binary weight and borrowing inequalities. The pointwise and renewal arguments are written.
