@@ -10,6 +10,10 @@ signal of a missed start disappears.
   [The triple search](check_triples.py) also tests bounded configurations.
 * [Large grade spreads](WIDE.md) extends the coupling of PR 233
   to spreads with sublinear logarithm in the elapsed time.
+* [Four simultaneous arms](ALIAS.md) supplies a family whose
+  survival coefficient loses at least a power of the logarithm
+  relative to the initial Vandermonde despite all gaps growing.
+  [The finite comparison](check_alias.py) tests the low-bit identity.
 * [Reflection](REFLECTION.md) gives a lattice law at one fixed
   date, including both odd counts and $c\log n$ terminal bits.
   Until the grades meet, the law agrees with two independent fair
@@ -51,10 +55,11 @@ Run from this directory with the compiled Mathlib libraries on
 the Lean import path.
 
 ~~~sh
-python -OB check_probe.py
-python -OB check_reflection.py
-python -OB check_fusion.py
-python -OB check_triples.py
+python -B check_probe.py
+python -B check_reflection.py
+python -B check_fusion.py
+python -B check_triples.py
+python -B check_alias.py
 lean -DwarningAsError=true Recover.lean
 lean -DwarningAsError=true Reflection.lean
 lean -DwarningAsError=true TripleTrap.lean
@@ -70,6 +75,8 @@ The [fusion tests](check_fusion.py) checked 47,905 determinant cells
 and 70 laws including 352 cases of a date and law with a tie
 without fusion. The triple search found paths to distinct grades of
 range at least four on 12,908 nonexceptional configurations and
-checked 65,535 survival residues. The three Lean files checked with propext, Classical.choice and
+checked 65,535 survival residues. The four-arm test compared 12,282 pair histories,
+including 685 with a merger, and tested an outer-only collision.
+The three Lean files checked with propext, Classical.choice and
 Quot.sound. No formalization of the asymptotic sampling results is
 claimed.

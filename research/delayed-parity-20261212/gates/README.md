@@ -18,6 +18,17 @@ possibly on a different clock.
   logarithmic deadline is \(\operatorname{erfc}(a)\).
   There is also a formula inside thinning delayed slices.
   The window laws use the cited PR 231 estimates.
+* [More than two arms](SEPARATE.md) gives a positive lower bound
+  on the first-merger coefficient for any fixed number of arms
+  with sufficiently large minimum grade gap, uniformly in the
+  offsets and total spread. It uses PR 233 and the [wide-range
+  comparison](../probe/WIDE.md). Two applications cover an
+  ordinary four-term progression and five fixed translates.
+* [Consecutive starts](CONSECUTIVE.md) gives a sharp transition.
+  For two through five consecutive starts the first counted merger
+  has a power-law tail. Every six-block merges a pair, with exact
+  tail \(2^{1-n}\) for \(n\ge5\). Seven starts suffice for a
+  uniform deadline of four shortcut steps.
 * [The entire ascent](PRECISIONS.md) treats
   \(x\equiv1\pmod{3^h}\), x odd, and **every** date
   \(0\le i\le v_2(x+1)\). In any window of N positive precisions h,

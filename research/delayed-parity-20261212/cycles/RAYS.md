@@ -7,7 +7,7 @@ Write \(R(n)\) for the product of the distinct prime divisors of n. Consider a p
      2^{a_i}x_{i+1}=3x_i+1,\quad a_i\ge1,\qquad
                    s\le x_i<4s
 \]
-with odd period p and actual minimum s. All logarithms are binary. For a nonzero chronological shift h and \(0<\delta<1\), call a date bad if
+with odd period p and actual minimum s. All logarithms are binary. For a chronological shift \(0<h<p\) and \(0<\delta<1\), call a date bad if
 \[
                     R(x_i x_{i+h})\le s^{2-\delta}.                 \tag{1}
 \]
@@ -32,7 +32,7 @@ In particular a date with \(\gcd(x_i,x_{i+h})\ge s^\delta\) is bad at threshold 
   \]
   In particular for any fixed order bound, all shifts below that bound have \(o(p)\) bad dates.
 
-The estimate quantifies over shifts as large as a whole lap. [PR 235, Moving marks](https://github.com/GettysburgResearch/collatz/blob/2afd0c294da4464481592de4910168cf8a9ca3c6/research/orbit-arithmetic-20261212/marks/MARKS.md) and [Ball](https://github.com/GettysburgResearch/collatz/blob/2afd0c294da4464481592de4910168cf8a9ca3c6/research/orbit-arithmetic-20261212/marks/BALL.md) instead apply the proposed moving binary form bound, or ordinary abc, within a short clock radius. Here each of two windows is short, while the separation between them is unrestricted. The contact count on the product counts a prime once even when it occurs in both windows.
+The estimate quantifies over shifts as large as \(p-1\). [PR 235, Moving marks](https://github.com/GettysburgResearch/collatz/blob/2afd0c294da4464481592de4910168cf8a9ca3c6/research/orbit-arithmetic-20261212/marks/MARKS.md) and [Ball](https://github.com/GettysburgResearch/collatz/blob/2afd0c294da4464481592de4910168cf8a9ca3c6/research/orbit-arithmetic-20261212/marks/BALL.md) instead apply the proposed moving binary form bound, or ordinary abc, within a short clock radius. Here each of two windows is short, while the separation between them is unrestricted. The contact count on the product counts a prime once even when it occurs in both windows.
 
 ## 1. Truncated counting on a surface
 
