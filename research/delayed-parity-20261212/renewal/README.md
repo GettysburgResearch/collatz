@@ -23,7 +23,6 @@ odd departures on n steps. Use natural logarithms.
   exceed 0.05 using Tao's Proposition 7.3 through [TAO](../harmonic/TAO.md).
   The alternative 0.065 uses the additional inputs in
   [FLOOR](../slopes/FLOOR.md).
-
 * [Interval moments](MOMENTS.md) gives a uniform bound on the
   sum of largest interval masses over **all** escape components,
   and on moments of the masses of disjoint intervals, including
@@ -32,9 +31,19 @@ odd departures on n steps. Use natural logarithms.
   $0\le p<1/(1-\eta)$, with $\eta$ from the preceding result.
   The sharp logarithmic entropy term also follows with the
   neighborhood estimate of PR 229.
+* [Fourier decay](FOURIER.md) gives $O((\log T)^{-1/2})$ at
+  high frequency T for smooth phases with nonzero derivative.
+  It uses counted synchronization and the PR 225 comparison on
+  arithmetic progressions to keep two cancellation factors.
+* [Convolution](CONVOLUTION.md) gives a uniform density bound for
+  sums of j independent correction variables. Already for two
+  summands the density is in $L^p$ for $1\le p<1/(1-2\eta)$.
+  These Fourier arguments use the additional inputs listed there.
 
 [Finite controls](check_grade.py) use exact rational arithmetic
 for the real edges in the first-visit formula, verify the two
 translates including endpoints and check the word cuts. Run
 from this directory with `python3 -B check_grade.py`.
+[Cone checks](check_cone.py) compare the exact threshold balances
+and grouped trit labels. Run with `python3 -B check_cone.py`.
 No computation here verifies an analytic limit.

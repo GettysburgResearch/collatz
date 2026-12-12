@@ -133,3 +133,24 @@ a positive next-bit bias on this part of the central grade.
 [Exact checks](check_bit.py) test the crossing pairs and all their
 thresholds on 1,065 finite walks, plus the correction identity on
 finite stopped paths. They do not establish the asymptotics.
+
+## 4. A finite certificate with an end correction
+
+[Crossing.lean](Crossing.lean) proves the following inequality
+for a nonnegative walk starting at zero with unit steps, and
+nonnegative nonincreasing weights w on the levels. For
+$a\ge\nu\ge0$, any real cutoff B and any finite M,
+$$
+ \sum_{j<M} w(r_j)(r_{j+1}-r_j)
+         \mathbf1_{\{a r_j-\nu j\le B\}}
+ \ge \sum_{\substack{h<M\\(a-\nu)h\le B}}w(h)
+                  -\sum_{r_M\le h<M}w(h).
+$$
+The proof takes a potential equal to the remaining sum above
+the current level, with the time at a level h frozen at h
+until the clock reaches h. This freezing does not affect
+the test because $r_j\le j$. In (3) take
+$B=b\sqrt n-\log(v H(m))$ and
+$w(h)=2\phi(h/\sqrt n)/\sqrt n$. At each fixed n the final
+sum vanishes as $M\to\infty$ because $r_M\to\infty$.
+The Lean proof stops at the finite inequality.

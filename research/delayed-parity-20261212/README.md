@@ -106,6 +106,10 @@ the obstacle is a large entry whose address moves with the date.
 
 ## 2. What an ordinary counterexample must do
 
+* [Simultaneous digit bands](escape/README.md) proposes
+  fair joint frequencies among shifted growing blocks in any
+  fixed base on long paths of bounded spread. It uses a
+  restriction estimate from PR 232.
 * [FLOOR (1)](slopes/FLOOR.md) bounds the number of starts
   $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.065})$.
   Any simple path visits a translated interval of length L at
@@ -248,7 +252,8 @@ bash replay.sh --lean
 
 The [replay script](replay.sh) runs the Python controls in both modes. The Lean files
 cover [shared-input arithmetic](probe/README.md),
-[block returns](height/Blocks.lean) and [odd-clock congruences](cycles/Clocks.lean).
+[block returns](height/Blocks.lean), [odd-clock congruences](cycles/Clocks.lean)
+and the [finite crossing bound](bit/Crossing.lean).
 The other implications, all limits and the transfers from cited
 results are written mathematics. A successful replay only tests
 the specified finite steps.
