@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Does averaging over dates leave a diffuse contribution?
+
+[The rotated average](weights/SCENERY.md) uses the separate conditional trit law of the fair process. Every exception gives a positive Haar contribution in each proposed averaged limit. Under universal arrival the limit is singular. [Overlap](weights/OVERLAP.md) quantifies how much two refined tables can share. [Lean](weights/Weights12Scenery.lean) checks weighted counts and passages through record levels.
+
 ## Does a limit of rational trit tables retain information on individual starts?
 
 [Rotated clocks](measure/ROTATED_CLOCKS.md) proposes a dichotomy for the full conjecture. Every positive start hitting 1 gives convergence in total variation of the full measures. Even one missed start x gives a continuum of weak limit points separated by at least \(1/x^2\) in total variation. Equation (7) is an open upper-bound target at each fixed trit depth. [Lean](measure/RotatedClocks.lean) checks the integer correspondence, cutoff and clock alternative.
