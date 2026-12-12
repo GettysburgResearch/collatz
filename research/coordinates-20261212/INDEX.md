@@ -187,6 +187,11 @@ conjecture, plus a formula separating basins by their
 cycle rates. [Window.lean](section/Window.lean) checks
 the exclusion and exact two-step rescaling on the ray.
 
+[Changes in slope](section/JUMPS.md) bounds each jump below by
+a constant times the total period at its rate and gives a second
+proof of the positivity needed for the window criterion.
+[Siblings.lean](section/Siblings.lean) verifies disjoint entrances.
+
 [Tilted finite words](horizon/OVERSHOOT.md) proposes total
 variation mixing at a power of the word length beyond the
 natural trit depth, subject to the PR 231 pressure argument.
