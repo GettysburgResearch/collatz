@@ -39,6 +39,8 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 
 ## How often must neighbors disagree about reaching 1?
 
+[A limitation on high-state arguments](pointwise/Pointwise63Floor.md) proposes that an unresolved band between \(H^{1-\delta}\) and \(H=2^h\) suffices to realize neighbor disagreements of order \(1/\sqrt{m-h}\) on every octave \(h<m\le H^\epsilon\) at once. All doubling edges and all steps from at least H preserve the label, which vanishes up to the lower floor. The middle band can violate invariance. A companion result concerns distinct first arrivals below H on actual paths. [Lean](pointwise/Pointwise63Floor.lean) checks finite comparisons. The walk and simultaneous coloring estimates are written.
+
 [An invariant binary label](pointwise/Pointwise63Boundary.md) If a single positive counterexample exists, let \(V_m\) be the fraction of starts in \([2^m,2^{m+1})\) that disagree with their right neighbor on whether they reach 1. The proposed result gives \(\sum_i\min_{2^i\le m<2^{i+1}}\sqrt m V_m=\infty\), so the upper exponent \(-1/2\) would have to be sharp on a subsequence. The argument relates labels on different octaves using a stopped random walk. [Lean](pointwise/Pointwise63Boundary.lean) checks the finite tests. The progression estimate and limiting argument are written.
 
 ## Must nearby branches that merge have comparable predecessor densities?
