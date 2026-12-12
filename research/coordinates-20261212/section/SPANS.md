@@ -175,3 +175,20 @@ choices for D and at most K dimensions. Multiplication gives
 For applications to individual trajectories and repeated parity
 patterns see [RUNS](RUNS.md). This arithmetic statement uses
 only the signed sum and the order of both exponent lists.
+
+## 5. What is checked in Lean
+
+[Spans.lean](Spans.lean) proves the signed selection of §2,
+`Erasure.Spans.signed_span`. Clear the common odd denominator
+of the coordinates before applying it, and use the real charge
+$c_i=H_i+n/(5K)$. Since $k\le K$, (1) gives the allowed total
+charge. The hypothesis on integer cuts follows from $a_1=0$,
+the nondecreasing order and the nonzero prefixes. The theorem
+returns a nonempty subset u and endpoints l and r with minimum
+exponent l, no nonempty zero subsum, valuation at least r and
+total charge at most $r-l$. Dividing by $2^l$ and undoing the
+odd denominator gives (3) with $L=r-l$. The proof in Lean uses
+the number of cuts with nonzero partial sum, which is subadditive
+under splitting off a zero subsum. This avoids recording a full
+partition. The Subspace Theorem and the scale count are separate
+written arguments.
