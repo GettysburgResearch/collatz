@@ -42,5 +42,23 @@ None of them settles the Collatz conjecture.
   Theorem is needed only for the stronger decay at algebraic
   irrational addresses.
 
+* [CLOCKS](CLOCKS.md) keeps the cost of atypical clock
+  frequencies in the sparse Fourier argument from PR 231.
+  [TILTED](TILTED.md) deduces the exact strong $L^v$ condition
+  through $v=2$ for the Bernoulli-p law. It is
+  $(1-p)^v+3^{v-1}p^v<1$ for $1<v\le2$. In this range the
+  density is smooth in p in that norm, with its trit projection
+  error and every parameter derivative decaying faster than every
+  power of the depth. These claims use the PR 231 analytical
+  inputs listed there.
+
+* [BRIDGE](BRIDGE.md) obtains a full asymptotic series in the
+  same strong norms for **all** the trits of a random word
+  conditioned on exact grade k and clock n, including uniform
+  compositions. The first term is the limiting density at bias
+  $k/n$. [Finite tests](check_bridge.py) check 495 Fourier lifts,
+  2,640 count classes, 1,023 compositions and a sufficient
+  clock inequality with $L=514$, $p=11/20$, $v=4/3$.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.
