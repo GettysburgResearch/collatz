@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## What does the real density look like at individual points?
+
+[A bounded density with an exact tail](arithmetic/DENSITY.md) develops the square-integrability estimate below. The proposed density is continuous and strictly positive at every positive integer. Its discontinuities are exactly the affine images of zero, including zero, and \(x^2 f(x)\to 1/(3\ln3-4\ln2)\). Too many nearby offsets at many different scales would contradict the sparsity of their binary expansions. [Lean](arithmetic/Digits.lean) checks the binary weight and borrowing inequalities. The pointwise and renewal arguments are written.
+
 ## Is there a nonzero Fourier profile?
 
 [Testing both sides of a lattice point](symbolic/Symbolic63Profile.md) proposes that the profile constant of [Paper 95](https://rstation.ai/problems/collatz/papers/95) is nonzero for some fixed c coprime to six. It would follow that the largest normalized Fourier coefficient of terminal parity has order at least \(n^{-1/2}\). Negative integer orbits give the strict sign for one side. For the other, a nonnegative limit superior after division by \(n^2\) would imply that all positive starts reach 1. [Lean](symbolic/Symbolic63Profile.lean) checks the finite transport and product inequalities.
