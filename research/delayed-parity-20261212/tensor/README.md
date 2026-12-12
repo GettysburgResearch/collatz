@@ -33,6 +33,14 @@ finding such a saving for this specific event.
   [OpenAI, Arithmetic tensor geometry](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L234-L281),
   treated as an unverified external input. A separate rank bound
   at each cut can miss this obstruction.
+* [CODES](CODES.md) proposes an extension of the simultaneous
+  error theorem to every finite abelian subgroup code. The
+  dual group check uses reversed digit positions on each
+  prime-power axis. The proof uses the modular flat and flux
+  results of the pinned OpenAI preprint. [MASKS](MASKS.md)
+  transfers this lower bound through local restrictions of
+  subexponential density by an integer polynomial and random
+  character tests.
 * [High-output coincidences](../grid/TENSOR_GRID.md) use a
   different array. Each register there gets a whole arbitrary
   affine history and the test compares answer labels.
@@ -50,3 +58,7 @@ from local registers and compares them with ordinary iteration
 in four small windows. It also tests the disjoint middle
 projections on all 63 nonempty graphs on a two-by-three grid.
 All asymptotic reasoning is written mathematics.
+
+Run `python3 -B check_codes.py` for [finite checks](check_codes.py)
+of the paired digit choices on nonfield examples and the integer
+mask identities.

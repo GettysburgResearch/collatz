@@ -8,6 +8,21 @@ odd count and the reciprocal window, are those of
 arguments in [CURRENT](../harmonic/CURRENT.md). These are research
 results awaiting review. The Collatz conjecture remains open.
 
+* [PEAK](PEAK.md) gives an escape criterion at **one peak on
+  one trit grid**. For even n take grade $n/2$. Test terminal
+  addresses between $\sqrt n$ and $\exp(\sqrt n/\log n)$ having
+  no return within n steps. The maximum of the trit density at
+  that grade divided by the address converges to a constant
+  positive exactly in case of escape. The theorem also treats
+  higher grades up to any diverging gap below $n\log_3 2$.
+* [FIRST_HIT](FIRST_HIT.md) gives the underlying uniform
+  Gaussian approximation for a first visit to any positive
+  target y at date n and grade k. The parameter tending to
+  infinity is $\log_3(y2^n3^{-k})$. The center uses the first
+  visit from the least ancestor, even on a moving target.
+  [Exact controls](check_first_hit.py) check both source
+  recurrences and the subtraction of earlier visits on the
+  trit grid.
 * [TERMINALS](TERMINALS.md) gives a decomposition in sum norm
   on **all positive integer outputs at once**. One term is a much
   shorter run of the ordinary map from a reciprocal input law.

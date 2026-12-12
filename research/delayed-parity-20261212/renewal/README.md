@@ -24,6 +24,15 @@ odd departures on n steps. Use natural logarithms.
   The alternative 0.065 uses the additional inputs in
   [FLOOR](../slopes/FLOOR.md).
 
+* [Interval moments](MOMENTS.md) gives a uniform bound on the
+  sum of largest interval masses over **all** escape components,
+  and on moments of the masses of disjoint intervals, including
+  at a single pair of first-hit clocks. For each fixed positive
+  limiting law the Rényi dimensions are one for
+  $0\le p<1/(1-\eta)$, with $\eta$ from the preceding result.
+  The sharp logarithmic entropy term also follows with the
+  neighborhood estimate of PR 229.
+
 [Finite controls](check_grade.py) use exact rational arithmetic
 for the real edges in the first-visit formula, verify the two
 translates including endpoints and check the word cuts. Run

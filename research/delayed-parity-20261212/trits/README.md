@@ -21,8 +21,15 @@ None of them settles the Collatz conjecture.
   2,611 suffix cuts, 220 conditional cells and 4,588 spacings.
   They do not check any limiting or uniform estimate.
 
-The moving-address issue is essential. An escape would make
-the weighted increments at some sequence of positive integer
-addresses stay large by [INCREMENTS](../harmonic/INCREMENTS.md).
-Convergence at every fixed address alone allows that behavior.
-Use Python 3.11+ for the finite tests.
+* [PROFILES](PROFILES.md) gives the moving-address theorem. At
+  depth k center D on each ball with positive odd address y
+  up to $3^k$, divide by y and sum the local weak-$L^2$ norms.
+  This has a finite limit positive exactly in case of escape.
+  The limiting shapes are explicit functions on $\mathbb Q_3$.
+  Each escaping component would give an unbounded shape on
+  every ball about zero, with an exact inverse-square tail.
+  [Finite clock and profile tests](check_profiles.py) check
+  1,080 rotated conditional entries and 9,686 alignments.
+
+The open question is whether there can be such moving profiles
+at all. Use Python 3.11+ for the finite tests.
