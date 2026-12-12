@@ -430,3 +430,10 @@ two fixed polynomials in arbitrary, possibly varying rank shifts
 to the unwrapped tags, except for identically zero factors. See
 [the finite recurrence proof](cycles/ProjectedTags.lean) and
 [the tests](cycles/test_projected_tags.py).
+
+[Rank and mask](cycles/RANK_MASK.md) compares two weighted tests
+for the folded cycle with complete-period means. An unconditional
+lattice count controls the number of near ratios in the logarithmic
+grid. A cycle in the stated range would force one of two power
+excesses. [RankMask.lean](cycles/RankMask.lean) checks the numerical
+inputs with no axioms.
