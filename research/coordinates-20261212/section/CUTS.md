@@ -1,7 +1,11 @@
 # Which split occurs among several neighboring starts?
 
 **PROPOSED written consequence of [GRIDS](GRIDS.md) and
-[NEIGHBORS](NEIGHBORS.md).** An exact first-order formula
+[NEIGHBORS](NEIGHBORS.md).** This fixed-offset result is already in
+[PR 230, INTERFACE](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/iris/INTERFACE.md)
+in greater generality. We give a short route via conditional
+progressions and extend it to [moving configurations](MOVING.md).
+An exact first-order formula
 holds for every fixed finite configuration. At this order
 there can only be two colors. The constants distinguish the
 positions inside the configuration and only involve binary digits.

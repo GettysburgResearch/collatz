@@ -54,11 +54,12 @@ results there, the binary comparison below, and for components
 the density and positivity inputs of
 [PR 230, INDEPENDENCE §5](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/marks/INDEPENDENCE.md).
 Thus the coefficient in (2) is zero exactly when every positive
-integer reaches 1. Its value is open. The earlier
-[SPECTRUM](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/marks/SPECTRUM.md)
-gives both orders for adjacency under a nonconstant binary label.
-Here we identify the coefficient and transfer the entire dependence
-on a moving offset.
+integer reaches 1. Its value is open. At fixed shifts,
+[PR 230, INTERFACE](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/iris/INTERFACE.md)
+already gives this constant, even with simultaneous prefix
+tests. We give another derivation below. Our extension is the
+uniform comparison for moving shifts and
+[moving tuples with proportional prefix tests](MOVING.md).
 
 ## 1. The binary comparison
 

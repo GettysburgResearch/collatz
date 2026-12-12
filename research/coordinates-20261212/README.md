@@ -230,7 +230,7 @@ equal counts on a specified binary horizon. It uses a conditional
 [progression argument](section/GRIDS.md). The unknown component
 probabilities appear in the leading coefficient.
 
-[Finite configurations](section/CUTS.md) identifies the leading
+[Finite configurations](section/CUTS.md) rederives the leading
 probability of each split of a fixed tuple between two distinct
 colors. Three colors have smaller order. [Neighbors.lean](section/Neighbors.lean)
 proves the finite first and second moment identities underlying
@@ -251,3 +251,10 @@ constant remains open.
 [Separated totals](horizon/SEPARATION.md) uses a signed Subspace
 Theorem estimate to limit how many clock totals can yield sparse
 Fourier lifts of a single frequency.
+
+[Moving configurations](section/MOVING.md) extends the fixed
+cuts of [PR 230, INTERFACE](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/iris/INTERFACE.md)
+to moving tuples. At polynomial separations the binary experiment
+retains an arbitrary fixed fraction below one of the low source
+bits. At subpolynomial separations the leading cut constants apply
+with any sublinear prefix.
