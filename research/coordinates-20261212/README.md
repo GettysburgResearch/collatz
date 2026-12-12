@@ -419,3 +419,8 @@ grids. It gives a uniform Dirichlet series limit with
 harmonic weights. [Signed progression tails](backward/PROGRESSIONS.md)
 addresses the range above trit precision without these
 weights, over arithmetic progressions.
+
+[Shifted valuation sequences](returns/SPACING.md) constrains
+the number of mismatches of two shifted segments and the
+modular spacing of sparse mismatches on cycles. The
+[Lean file](returns/Spacing.lean) verifies the finite transfer.
