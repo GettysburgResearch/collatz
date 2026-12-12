@@ -159,3 +159,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## A larger gap between bounded and escaping paths
 
 [Two simultaneous parity counts](grid/BRIDGES.md) proposes an improvement of the gain for escaping paths in [Reachable values](grid/DYNAMICS_REACH.md) from $\sqrt{\log k}$ to $k^\delta$ for some absolute $\delta>0$. On a shared random input the two individual conditional probabilities are martingales. Their geometric mean loses a fixed proportion in expectation on many scales for most pairs. [BridgeLoss.lean](grid/BridgeLoss.lean) checks the shared residue implication, parity comparison, an affine identity and the single-bit inequality. The multiscale estimates are written proofs using two results from PR 230. An upper bound for every fixed starting integer and the exclusion of extra cycles remain open.
+
+## Words in the leading digits of ordinary states
+
+[Propagation of active trits](sums/TRIT_RUNS.md) and [fixed words in long leading intervals](sums/TOP_WORDS.md) propose an exponent $1-o(1)$ for the number of copies of any fixed word in every macroscopic band of the leading N digits, on almost all dates of a sufficiently long segment. It is enough that every state have N digits and the number of dates divided by N tend to infinity. The binary statement uses odd dates and the ternary statement uses shortcut dates. [TritPropagation.lean](sums/TritPropagation.lean) checks the integer propagation in reverse time. These lower bounds do not establish limiting frequencies.
