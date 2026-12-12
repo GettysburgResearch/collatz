@@ -9,7 +9,7 @@ legal inverse paths is exactly
         H_2(\theta_*)=\theta_*\log_2 3.}                         \tag{1}
 \]
 Here \(H_2\) is binary entropy in bits. For specificity we prove
-that for a dense set of \(p<\theta_*\) approaching the endpoint,
+that for each rational \(1/2<p<\theta_*\),
 almost every unit has a path of **limiting** frequency p.
 There is no assertion about an invariant absolutely continuous
 source at equality.
@@ -180,8 +180,9 @@ the ternary metric. In particular
                          (z_t+\Delta_t+M_t e_{t-1}).             \tag{4}
 \]
 Each coefficient is now known by the end of block t.
-Given the history through block \(t-1\) and the action
-at t, the previously written part of the right side fixes
+Given the **observed** history (previous emissions,
+actions and correction randomness, excluding hidden carries
+and latent words) through block \(t-1\) and the action at t, the previously written part of the right side fixes
 the incoming carry. Its next base-Q digit is that carry
 plus (3) multiplied by a known unit \(P_t^{-1}\).
 Consequently this digit is conditionally uniform. Future
@@ -227,4 +228,4 @@ fixes one residue modulo \(3^n\). There are at most
 Haar mass is exponentially small since
 \(aH_2(1/a)<\log_2 3\). Borel–Cantelli and a countable limit
 give the upper bound, even for the upper limiting frequency.
-This completes the proof.
+This completes the proof. See [CONSEQUENCES](CONSEQUENCES.md) for applications.

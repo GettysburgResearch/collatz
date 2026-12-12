@@ -43,8 +43,9 @@ We have not regenerated that computation. The lower bound
 certificate. The result is a comparison. If the inverse
 threshold equals its entropy ceiling, (1) and RANGE give
 a single explicit Brownian law, including the exact leading
-capacity. No equality of the two thresholds is assumed or
-proved here.
+capacity. No equality of the two thresholds is assumed in this argument.
+The later proposed [inverse ceiling theorem](../trit/INVERSE.md)
+supplies that equality. See [the resulting constants](../trit/CONSEQUENCES.md).
 
 ## 1. The first contraction to a unit interval
 
