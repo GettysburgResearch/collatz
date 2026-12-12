@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can the full problem be tested at one point?
+
+[The cell at 1](arithmetic/DIAGONAL.md) counts binary words with an offset close to a power of two in both the real and ternary metrics. The proposed normalized count has a limit in \((0,1/2]\). Its deficit from one half is exactly the sum of the real density over all odd starts that never hit 1. [Lean](arithmetic/Diagonal.lean) checks that the ternary congruence gives a positive odd source following the prescribed gaps and verifies the necessary scale bound. The analytic input is the density theorem below. We do not know how to show that the limit is at least one half.
+
 ## Can a small number of neighbor disagreements be isolated in scale?
 
 [Propagation across octaves](pointwise/Pointwise63Rigidity.md) studies binary labels that are constant along every orbit. Multiply the fraction of disagreements between neighbors at binary length j by \(\sqrt j\). The proposed inequalities imply that if this goes to zero at selected lengths, it must also do so uniformly at all lengths comparable to those. [Lean](pointwise/Pointwise63Rigidity.lean) checks the finite second moment. This does not yet settle the behavior of the basin of 1.
