@@ -805,3 +805,9 @@ condition on at least $d+1$ labels for $2^d$ distinct rounding words
 with $d=2A-3p$, where A is the halving count and p the odd period of
 a fourfold cycle. [Lean](cycles/CommonMap.lean) checks the swaps,
 inverses on the indicated residue sets and the order comparison.
+
+[All columns](cycles/AllColumns.md) examines the joint temporal
+entropy rate of arbitrarily many columns at one lag for the fourfold
+problem. The proposed supremum is infinite for every lag tending to
+infinity with size $p^{o(1)}$. See also the [finite algebra](cycles/AllColumns.lean)
+and the [tests](cycles/test_all_columns.py).
