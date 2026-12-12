@@ -362,3 +362,9 @@ interrupted odd transitions and varying powers.
 [The logarithmic multiplier](backward/LOG_MULTIPLIER.md)
 treats the real and ternary terms in a prime-power decomposition
 while leaving the dyadic and large-prime contributions open.
+
+[Changing centers](section/BLOCKS.md) extends the squared
+logarithm to arbitrary powers with periods up to a fixed
+sublinear power of the horizon, on distinct paths with
+a power-saving clock discrepancy. [Blocks.lean](section/Blocks.lean)
+checks the exact sampled recurrence.
