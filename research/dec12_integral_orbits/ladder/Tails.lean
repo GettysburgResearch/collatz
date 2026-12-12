@@ -3,7 +3,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
-A bound for *all* starts that reach the same target at arbitrary times
+A bound for *all* starts that reach a prescribed moving target at arbitrary times
 before the three-fifths score goes negative. No floor assumption, no
 limit or analytic preprint input. Compile Ladder.lean first.
 -/
@@ -134,8 +134,8 @@ theorem price_total (A : Finset ℕ) (j n M : ℕ) (hn : n ≤ 5*j)
   rw [← sum_const_nat (s:=A) (f:=fun _ => 108^j) (fun _ _ => rfl)]
   exact sum_le_sum (fun i hi => score_price (hs i hi) hn)
 
-theorem short (A : Finset ℕ) (j y l : ℕ) (hl : l ≤ 5*j)
-    (hw : ∀ x ∈ A, ∃ n < l, T^[n] x = y ∧ 0 ≤ S x n) :
+theorem short (A : Finset ℕ) (j l : ℕ) (y : ℕ → ℕ) (hl : l ≤ 5*j)
+    (hw : ∀ x ∈ A, ∃ n < l, T^[n] x = y n ∧ 0 ≤ S x n) :
     #A * 108^j ≤ 2 * 5^l * 3^(5*j-l) := by
   induction l generalizing A with
   | zero =>
@@ -144,11 +144,11 @@ theorem short (A : Finset ℕ) (j y l : ℕ) (hl : l ≤ 5*j)
       omega
     simp [h]
   | succ l ih =>
-    let r (x : ℕ) := T^[l] x = y ∧ 0 ≤ S x l
+    let r (x : ℕ) := T^[l] x = y l ∧ 0 ≤ S x l
     let C := A.filter r
     let E := A.filter fun x => ¬r x
-    have hc : ∀ x ∈ C, T^[l] x = y ∧ 0 ≤ S x l := fun _ hx => (mem_filter.mp hx).2
-    have hE : ∀ x ∈ E, ∃ n < l, T^[n] x = y ∧ 0 ≤ S x n := by
+    have hc : ∀ x ∈ C, T^[l] x = y l ∧ 0 ≤ S x l := fun _ hx => (mem_filter.mp hx).2
+    have hE : ∀ x ∈ E, ∃ n < l, T^[n] x = y n ∧ 0 ≤ S x n := by
       intro x hx
       obtain ⟨ha,hb⟩ := mem_filter.mp hx
       obtain ⟨n,hn,h⟩ := hw x ha
@@ -175,14 +175,14 @@ theorem short (A : Finset ℕ) (j y l : ℕ) (hl : l ≤ 5*j)
     nlinarith only [Nat.zero_le (5^l * 3^(5*j-(l+1)))]
 
 /-- Counts every source once. The arrival time is unrestricted. -/
-theorem all_times (A : Finset ℕ) (j y : ℕ)
+theorem all_times (A : Finset ℕ) (j : ℕ) (y : ℕ → ℕ)
     (hx : ∀ x ∈ A, x < 32^(j+1))
-    (hw : ∀ x ∈ A, ∃ n, T^[n] x = y ∧ ∀ i ≤ n, 0 ≤ S x i) :
+    (hw : ∀ x ∈ A, ∃ n, T^[n] x = y n ∧ ∀ i ≤ n, 0 ≤ S x i) :
     #A * 108^j ≤ 34 * 3125^j := by
   let r (x : ℕ) := 0 ≤ S x (5*j)
   let C := A.filter r
   let E := A.filter fun x => ¬r x
-  have h1 := short E j y (5*j) le_rfl (by
+  have h1 := short E j (5*j) y le_rfl (by
     intro x he
     obtain ⟨hxA,hxE⟩ := mem_filter.mp he
     obtain ⟨n,hn,hs⟩ := hw x hxA
