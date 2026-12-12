@@ -286,6 +286,11 @@ $h(p)>2p\log 3$, conditional on the pressure theorem of PR 231.
 It implies at least $H^{0.354}$ starts synchronizing with an
 escaping orbit at each large corrected height $H=\xi(x)3^k$.
 
+[Minimum corrected heights](horizon/MINIMA.md) identifies
+the exact upper exponential rate of these counts in terms of
+the lower growth rate of the minimum of each synchronized row,
+conditional on the two inverse estimates of PR 231.
+
 [High-frequency cancellation](section/PHASE.md) proposes bounds
 smaller than every inverse power of the log of the frequency for
 the actual log corrections. This works even in the sum of absolute
