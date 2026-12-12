@@ -1,13 +1,30 @@
-# Local laws at a single odd count
+# Local laws for parity words and terminal integers
 
 **PROPOSED written arguments.** Use the shortcut Collatz map on
-positive ordinary integers. The inputs, including the central
-odd count and the reciprocal window, are those of
-[SHORT_SUFFIX](../harmonic/SHORT_SUFFIX.md). We assume the
+positive ordinary integers. The central odd count and the reciprocal
+window are those of [SHORT_SUFFIX](../harmonic/SHORT_SUFFIX.md).
+We also use ordinary uniform intervals without an odd count
+condition. We assume the
 [Tao comparison](../harmonic/TAO.md) and component density
 arguments in [CURRENT](../harmonic/CURRENT.md). These are research
 results awaiting review. The Collatz conjecture remains open.
 
+* [FIVE](FIVE.md) uses uniform inputs from one through
+  $2^m$, after $5m$ steps. A vanishing lower limit of the
+  Cesàro frequency of the terminal residue **8 modulo 9**
+  would suffice for convergence. The proof gives a sum-norm
+  estimate for all terminal observations.
+* [SAMPLING](SAMPLING.md) gives a single-scale version at
+  $X=(4/3)^{n/2}$ with comparison value $11/63$, plus
+  general interval laws permitting an arbitrary last block
+  of $o(\sqrt n)$ parity bits.
+* [RECORDS](RECORDS.md) replaces that one residue by a sparse
+  subset of a growing trit grid with comparison value zero.
+  One version uses all words of the central grade on a
+  complete binary period, with reciprocal weights.
+  [Finite controls](check_sampling.py) check the exact
+  sampling identity on both intervals, the small constants
+  and the projection of record dates to the trit lists.
 * [WORD_LOSS](WORD_LOSS.md) uses all words on **one central
   grade** and no later parity decisions. For each word ending
   above the standard pair sum the nonnegative difference of
