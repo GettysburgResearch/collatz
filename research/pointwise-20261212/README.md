@@ -107,3 +107,9 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 [Fast stabilization of rounded distances](distances/FAST_SECTIONS.md) replaces the earlier implicit time by a polynomial bound under a finite-type estimate. For two actual folded paths, the values of the resulting bounded profiles at a fixed phase occupy at most $O(H^{0.906})$ positions in any interval of H integers. [FastSections.lean](distances/FastSections.lean) checks the local comparisons, bounded chain and tag conditions.
 
 [Arbitrary multiplicative templates](sparsity/GROUPS.md) removes the size limitation on the coefficients. On a simple segment of bounded height ratio, few states can be written as sums from a small list of geometric progressions, even with the ratios and templates chosen after seeing the whole path. The proof gives explicit dependence on the number of summands and multiplicative rank. It uses Evertse, Schlickewei and Schmidt, Theorem 2.1. [ForcedWords.lean](sparsity/ForcedWords.lean) checks the rational loop and coordinate elimination used to iterate the argument.
+
+## Products and shared copies
+
+[Separation of normalized products](products/PRODUCTS.md) gives an explicit lower bound on integer linear forms in the logarithms of normalized trajectory values. The proof from the shortcut recurrence to the inequality is checked in [OrbitProducts.lean](products/OrbitProducts.lean) and [LogMoments.lean](products/LogMoments.lean). A written counting argument then gives near-full multiplicative rank on short high segments at dates with distinct positive odd counts.
+
+[Several high segments](sums/SEVERAL_PATHS.md) uses the support estimates of PR 229 to charge a shared set of copied words just once, under a condition on the starting heights modulo the group of net height changes. The unresolved case includes excursions with the same initial height.
