@@ -98,3 +98,9 @@ numerator. [The rational-point argument](marks/RATIONAL.md) reduces
 the deep input for both moving-end results to Theorem A of the
 Vojta preprint over the rationals. Lean verifies the last
 divisibility and order implications.
+
+[Two Poisson limits](law/ANGLES.md) separates positive divergence
+from failures of convergence using random dyadic angles at two radii.
+The negative inputs contribute a known constant in both cases. The
+remaining expectation is unknown. The finite replay compares
+residue enumeration to direct signed trajectories.

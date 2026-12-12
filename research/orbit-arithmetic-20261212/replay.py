@@ -13,7 +13,7 @@ ORDER = {
     "law": ["Reciprocal", "Peaks", "Atom"],
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-CHECKS = ["curvature/check_difference.py", "curvature/check_triples.py", "curvature/check_sparse_packets.py"]
+CHECKS = ["curvature/check_difference.py", "curvature/check_triples.py", "curvature/check_sparse_packets.py", "law/check_angles.py"]
 
 
 def main():
