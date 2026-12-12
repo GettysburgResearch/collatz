@@ -346,3 +346,15 @@ pushforward argument yields the lower bound \(\beta 2^{-|w|}\)
 on the limiting pattern count divided by Q for that subset.
 Taking the subset in (2) gives a contradiction whenever it has
 a positive limiting fraction. This proves the final assertion.
+
+### Verification boundary
+
+[RunTransfer.lean](RunTransfer.lean) proves
+`Runs.multiplier_transfer` for arbitrary D prime to three. It
+uses the actual constant-bit block to prove the comparison of
+changes in (8), including when the signed remainder changes sign.
+[check_patterns.py](check_patterns.py) tests the local transfers,
+the interior covers for the words of length one and two and
+nonconstant words of length three, and the code costs on finite
+samples. The topological theorem, estimates summing over runs,
+limit and entropy arguments and conclusions (1)–(2) are outside Lean.

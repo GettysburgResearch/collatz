@@ -24,8 +24,8 @@ leaves open initially the possibility of mass at preimages of 0.
 * In bits, the integral of the conditional entropy of the inverse
   branch of \(T_a\), given the image, is exactly \(\lambda\log_2 a\).
 
-For finite measures the entropy conclusion follows from Rudolph's
-theorem. Our use of an infinite measure comes from normalizing digit
+For finite measures the entropy conclusion follows from
+[Rudolph's theorem](https://www.cambridge.org/core/journals/ergodic-theory-and-dynamical-systems/article/2-and-3-invariant-measures-and-entropy/64243AD8323B37089540F911F8CC77EB). Our use of an infinite measure comes from normalizing digit
 windows by the number of changes instead of the total number of
 digits in [PATTERNS](PATTERNS.md). We use the uniform power estimate
 in [RUNS (4)](RUNS.md) and
@@ -269,3 +269,13 @@ formula for the entropy integrals.
 This conclusion leaves open the nature of singular invariant
 measures with invertible actions. It does not prove the
 measure-theoretic Furstenberg conjecture.
+
+### Verification boundary
+
+[Puncture.lean](Puncture.lean) checks the perturbed
+change test and disjointness calculation in §1 over an arbitrary
+ordered field. In its notation `nearHalf x r` uses an open
+neighborhood of radius \(2^{-r-2}\). Take \(r=l\) in §1, which
+contains the displayed closed neighborhood for all large j.
+The power estimate has its separate scope in RUNS. The measure
+bounds, entropy calculation and rigidity argument are written proofs.

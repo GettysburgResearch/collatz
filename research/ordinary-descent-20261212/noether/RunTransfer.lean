@@ -187,4 +187,79 @@ theorem orbit_transfer {X A : ℕ → ℕ} (hod : ∀ t, X t % 2 = 1)
 
 #print axioms stay_near
 #print axioms orbit_transfer
+/-! The multiplier used in PATTERNS.md gives an arbitrary additive
+constant D prime to 3. Its negative residue may change sign. -/
+
+private theorem step_multiplier {z v k B a D : ℕ} (hD : B < 2 ^ v)
+    (hdiv : 2 ^ a ∣ z) (hcop : ¬3 ∣ D) (h : near z v k B) :
+    near (3 * z + D * 2 ^ a) v (3*k) ((3+D)*B) := by
+  obtain ⟨d, hd, hdB, eq⟩ := h
+  have ha := small_divisor hd (hdB.trans_lt hD) hdiv eq
+  have hs := Nat.mul_le_mul_left D (ha.trans hdB)
+  have hne : 3*d ≠ D * 2 ^ a := by
+    intro he
+    have hh : ∀ j : ℕ, ¬3 ∣ D * 2 ^ j := by
+      intro j
+      induction j with
+      | zero => simpa
+      | succ j ih => rw [pow_succ, ← mul_assoc]; omega
+    apply hh a
+    rw [← he]
+    exact dvd_mul_right _ _
+  rw [near, add_mul]
+  rcases eq with e | e
+  · exact ⟨3 * d + D * 2 ^ a, by omega, by omega, Or.inl (by rw [e]; ring)⟩
+  · rw [mul_assoc]
+    rcases lt_or_gt_of_ne hne with hl | hg
+    · exact ⟨D * 2 ^ a - 3 * d, by omega, by omega, Or.inl (by omega)⟩
+    · exact ⟨3 * d - D * 2 ^ a, by omega, by omega, Or.inr (by omega)⟩
+
+theorem stay_multiplier {Z A : ℕ → ℕ} {D : ℕ} (hcop : ¬3 ∣ D)
+    (hdiv : ∀ t, 2 ^ A t ∣ Z t)
+    (hstep : ∀ t, Z (t+1) = 3 * Z t + D * 2 ^ A t)
+    {t v k B : ℕ} (h : near (Z t) v k B)
+    (i : ℕ) (hi : (3+D) ^ i * B < 2 ^ v) :
+    near (Z (t+i)) v (3 ^ i * k) ((3+D) ^ i * B) := by
+  induction i with
+  | zero => simpa
+  | succ i ih =>
+    rw [pow_succ', mul_assoc] at hi
+    have hp : (3+D)^i * B < 2 ^ v :=
+      lt_of_le_of_lt (Nat.le_mul_of_pos_left _ (by omega : 0 < 3+D)) hi
+    rw [← add_assoc, hstep, pow_succ', pow_succ', mul_assoc, mul_assoc]
+    exact step_multiplier hp (hdiv _) hcop (ih hp)
+
+/-- The changed-bit comparison for the fixed multiplier rows in PATTERNS. -/
+theorem multiplier_transfer {Y A : ℕ → ℕ} {D : ℕ} (hcop : ¬3 ∣ D)
+    (hod : ∀ t, Y t % 2 = 1)
+    (hstep : ∀ t, 2 ^ A (t+1) * Y (t+1) = 2 ^ A t * (3 * Y t + D))
+    {t b v : ℕ} (hf : flatTop (Y t) b v) :
+    ∃ k, k % 2 = 1 ∧ ∀ i, (3+D)^i * 2^b < 2^v → ∀ j,
+      change (2 ^ A (t+i) * Y (t+i)) (A t+v+1+j) ↔
+      change (3 ^ i * k) (1+j) := by
+  obtain ⟨k, hk, hnear⟩ := near_of_flat (hod t) hf
+  have hs := scale_near (A t) hnear
+  let Z : ℕ → ℕ := fun s => 2 ^ A s * Y s
+  have hdiv : ∀ s, 2 ^ A s ∣ Z s := fun _ => dvd_mul_right _ _
+  have h : ∀ s, Z (s+1) = 3 * Z s + D * 2 ^ A s := by
+    intro s
+    unfold Z
+    rw [hstep]
+    ring
+  refine ⟨k, hk, ?_⟩
+  intro i hi j
+  have hD : (3+D)^i * (2 ^ A t * 2 ^ b) < 2 ^ (A t+v) := by
+    rw [mul_left_comm, pow_add]
+    exact Nat.mul_lt_mul_of_pos_left hi (pow_pos (by decide) _)
+  have hs' := stay_multiplier hcop hdiv h hs i hD
+  have hk' : 3 ^ i * k % 2 = 1 :=
+    Nat.odd_iff.mp (((show Odd (3 : ℕ) by decide).pow).mul (Nat.odd_iff.mpr hk))
+  have he := high_bits hk' hD hs'
+  unfold change
+  change (bitAt (Z (t+i)) _ ≠ bitAt (Z (t+i)) _) ↔ _
+  rw [he, ← show A t + v + 1 + (j + 1) = A t + v + 1 + j + 1 by omega,
+      he, add_assoc 1 j 1]
+
+#print axioms stay_multiplier
+#print axioms multiplier_transfer
 end Runs
