@@ -19,12 +19,37 @@ computational evidence. Each proof records its own outside inputs.
 | Question | Proposed answer | Proof |
 |---|---|---|
 | How often can a backward path be odd? | At almost every ternary unit the optimum is the entropy root \(\theta_*=0.6090897679\ldots\). Every unit has paths attaining it, including 1. | [Inverse construction](trit/INVERSE.md) and [every unit](kepler/UNIVERSAL.md) |
+| When do independent geometric gaps give a density on the ternary integers? | Exactly below \(\theta_*\). There is an \(L^{1+\epsilon}\) density, with approximation error smaller than every fixed inverse power of the trit depth. | [Tilted Syracuse laws](rational/AC.md) and [primitive lift sums](rational/PRESSURE.md) |
 | How fast do the earliest terminating integers reach 1? | An exact large-deviation exponent up to the usual time constant \(2/\log(4/3)\), even in shrinking relative intervals and subpower progressions. | [Rates](trit/RATES.md) and [excursions](kepler/EXCURSIONS.md) |
 | How far backward to reach every residue modulo d? | \(O(\log(2d))\) shortcut steps suffice from any positive target prime to three. The same two clocks work for every class. | [Logarithmic bound](trit/LOGARITHMIC.md) |
 | When do D consecutive starts fuse with the same odd count? | A relative Brownian hitting law on the scale \((\log_2 D)^2\) for a Haar binary anchor, with an explicit constant. | [Consequences §1](trit/CONSEQUENCES.md) |
 | Can complete-period counts work beyond the input bit length? | Relative first-passage counts and exact odd totals through a small fixed proportional delay in every translated interval. | [Source law](proportional/SOURCE.md) and [exact totals](proportional/COUNTS.md) |
 | Can the first meeting with a smaller orbit still happen at any late date? | The individual atom has matching bounds at every sufficiently late date, with an explicit description of the phase dependence. | [Meeting](meeting/MEETING.md) |
 | What would a counterexample have to look like? | At least order \(\log S\log\log S\) local minima on a least period S. Nearly full exponents of every fixed binary pattern on a density-one set of odd dates of an escape. | [Scales](climbs/SCALES.md) and [binary patterns](noether/FULL_ROWS.md) |
+
+### The tilted Syracuse laws
+
+[Absolute continuity](rational/AC.md) addresses the full
+independent geometric family with mean gap \(1/\theta\).
+It has a separate proof from the optimal inverse frequency
+below. The argument conditions on counts of ones in binary
+blocks and one more count reserving a fair interchange.
+
+* [Primitive Fourier sums](rational/PRESSURE.md) uses a small
+  positive moment over the clock sequences. The
+  [finite-measure argument](rational/FINITE.md) bounds the
+  largest conditional inverse counts.
+* [Gap estimates](rational/GAPS.md) and
+  [prediction before long gaps](rational/CUTS.md) allow rare
+  exceptional stretches, including jumps from arbitrarily
+  close to zero.
+* [Sparse recovery](rational/NOISE.md) and its
+  [clocked extension](rational/CLOCKED.md) address the
+  infinite-measure limit by comparing local distributions
+  under Gaussian observations.
+
+The norm estimate leaves open what happens at an individual
+positive integer.
 
 ### The main inverse argument
 
