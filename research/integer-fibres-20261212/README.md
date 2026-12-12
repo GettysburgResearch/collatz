@@ -563,3 +563,14 @@ in its next logarithmic window for **every** starting position
 $0\le A\le(1-\eta)\log_2 N$ simultaneously. The width is constant.
 The key step extends the earlier iterated-sum argument to paths
 that can leave their starting octave by arbitrary factors.
+
+## Predictable shifts in fourfold cycles
+
+[Rank packing](cycles/RankPacking.md) bounds the number of shifts
+with small conditional entropy. All shifts with vanishing conditional
+entropy per date in a common family would have rank multipliers
+close to elements of a single real field of degree at most two.
+This excludes every fixed shift order at least three from such
+a family. The [Lean checks](cycles/RankPacking.lean) and
+[finite computations](cycles/test_rank_packing.py) cover the
+arithmetic steps specified there.
