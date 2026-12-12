@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Must nearby branches that merge have comparable predecessor densities?
+
+[Small sibling basins and long climbs](arithmetic/SIBLING.md) gives a proposed negative answer to the uniform logarithmic comparison described in [Paper 200](https://rstation.ai/problems/collatz/papers/200). In **every** odd unit target tree and every sufficiently large octave there are many x whose value grows by any prescribed power of \(\log x\) through consecutive exponent-one steps while their predecessor density grows by a relative amount smaller than any prescribed inverse power of \(\log x\). The unit sibling has at most this small fraction of their density. [Lean](arithmetic/Sibling.lean) checks five finite steps. The key written estimate compares actual densities with short ternary probabilities over disjoint predecessor trees, after deleting those with a small predecessor. A single escaping trajectory could be among the deletions.
+
 ## Can mass flow to infinity on an escape?
 
 [A summable defect](symbolic/Symbolic63Defect.md) compares a local ternary weight to the sum over all immediate odd predecessors. On any nonempty collection of escaping components the errors would be absolutely summable with a strictly negative signed total. The proposed limits of the weighted mass are different at opposite ends of the odd clock. [Lean](symbolic/Symbolic63Defect.lean) checks the finite recursion, counting and signed sum identities. The limiting argument is written. A uniform comparison between the local weight and the density of all predecessors along the escape is missing.
