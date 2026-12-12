@@ -122,3 +122,9 @@ at minimum zero is a limit of complete inverse rows of fixed
 erasure count, divided by $\log(4/3)$. Its equality to one is
 open. The implication from density one to universal convergence
 uses the separate fixed-target positivity theorem.
+
+[Fourier pressure](horizon/PRESSURE.md) proposes an identity for
+each even-moment exponential rate of the binary and ternary laws.
+An excess above the uniform rate would admit a finite witness
+using an exact rational sum with equal grades. The result
+does not assert summability at the critical rate.
