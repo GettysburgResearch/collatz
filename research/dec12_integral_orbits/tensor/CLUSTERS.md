@@ -193,3 +193,78 @@ larger than the ratio $R/r$ in (7). Conversely, when $R$ is a fixed
 power of S, cancellation at the corresponding frequencies under (1)
 is already supplied by PR 234. No conclusion on the unit residues,
 general cycle exclusion, or convergence follows yet.
+
+## 5. One family for a full range of scales
+
+Here is a version reaching much smaller clusters inside each R-interval
+by moving the common launch time once. Take $\eta=1/4$, and keep the
+fixed $p,h$, the phase hypothesis (2), $t\to0$, $R\le S$ and
+$t\le(\log R)^{-\kappa}$ from §1. Let
+$$
+        r_* t\to\infty,\qquad
+        r_*^2\le R_*=(p_0/8)^4 R .
+$$
+There is a common $j_0\in[0,K)$ and a subfamily of $P_I^{\otimes h}$
+mass at least $p_0/2$ for which the following assertion holds
+**simultaneously** for every $r_*^2\le U\le R_*$.
+In every interval of length U, the sums
+$$
+                     \sum_a\sigma_a Y_{i_a+j_0}
+$$
+can be covered by $\lceil2/p_0^2\rceil$ intervals of radius
+$\sqrt U$. The same subfamily and the same shift work even when
+$\log R/\log r_*$ is unbounded. In particular in any interval of
+length $R_*$ one can cover the sums by
+$$
+           O_{p,h}\big((\log R/\log r_*)^{C_{p,h}}\big)
+$$
+intervals of radius $r_*$. For the last assertion apply the covers
+with lengths $U,2\sqrt U,2\sqrt{2\sqrt U},\ldots$ until the length
+drops below $r_*^2$, and finally with $U=r_*^2$. The logarithms of
+the lengths divided by four, meaning $\log(U/4)$ at the first
+stage, halve each time. Thus only
+$O(1+\log(\log R/\log r_*))$ stages are used.
+
+To prove the simultaneous assertion retain the expansion in §2 before
+removing the weights. For one tuple let $a_j$ be the real part of
+the exponential times its product of launch weights. It is at most
+one, and averaging $a_j$ over tuples and dates gives at least $2p_0$.
+Put
+$$
+                 F(i)=\sum_{0\le j<i}(a_j-p_0).
+$$
+The number of indices $i<K$ with $F(l)\ge F(i)$ for all
+$i\le l\le K$ is at least $F(K)-F(0)$. In fact the running minimum
+$G(i)=\min_{i\le l\le K} F(l)$ can increase to $G(i+1)$ only at
+such an index, and its increase is at most one. Sum over i and use
+$G(0)\le F(0)$, $G(K)=F(K)$.
+
+The good indices therefore have joint mass at least $p_0$ under the
+tuple law and uniform time. Discard the last $\lceil p_0 K/4\rceil$
+dates and any date with
+$\phi_j<K/S$ or $\phi_j\ge1-v-K/S$. This costs at most
+$p_0/4+v+o(1)<p_0/2$ eventually. Select one remaining date $j_0$
+at which good tuples have mass at least $p_0/2$. Their shifted
+launch angles all lie in one interval of width $v+2K/S$ without a
+wrap. Each of those tuples satisfies (3) starting at $j_0$ with
+**every** horizon between one and $K-j_0$, since the launch weight
+product has magnitude at most one.
+
+For the test length U take the new horizon
+$\lfloor U^{1/4}\rfloor\le K-j_0$, and use (6) with
+$r=\sqrt U$, $R=U$ and the enlarged angular width. All the
+cancellation conclusions of §4 are uniform here. Indeed
+$\sqrt U\, t\ge r_* t\to\infty$ and
+$t\le (\log U)^{-\kappa}$, so a sequence of failed bounds at
+any chosen admissible U would violate the same cancellation estimate.
+This proves the result.
+
+## Lean scope
+
+With Lean 4.36.0 and matching Mathlib, run
+`lean -DwarningAsError=true Clusters.lean`.
+The declaration `Collatz.SumClusters.gram_pack` gives the algebraic
+packing count given the real Gram bound, and `prefix_count` proves
+the running-minimum inequality in §5. The rotation estimates, choice
+of the subfamilies, and conversion of the phase vectors into the
+hypotheses of the finite lemmas are written arguments.
