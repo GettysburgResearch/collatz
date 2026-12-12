@@ -594,3 +594,15 @@ account for the required mean square. The remaining question compares
 distinct ranks with a near ratio of frequencies. The finite checks
 are in [PairCoupling.lean](cycles/PairCoupling.lean) and
 [test_pair_coupling.py](cycles/test_pair_coupling.py).
+
+## The error in the rank approximation
+
+[Deviation from smooth curves](cycles/DEVIATION.md) combines a
+different convolution table with a fourth derivative estimate.
+Any smooth comparison with fourth derivative comparable to the
+minimum on the normalized rank interval can match only
+$O(p^{1-z})$ lifts within $p^\theta$ for
+$0\le\theta\le0.213$, $z=0.0508-0.238\theta$. This forces large
+partial sums of the centered weighted tags in chronological order.
+[Lean](cycles/Deviation.lean) checks exponents and finite identities.
+The [arithmetic check](cycles/check_deviation.py) verifies the table.
