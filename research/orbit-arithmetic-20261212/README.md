@@ -114,3 +114,15 @@ The concatenation and the matching lower bound are verified in Lean.
 nested intervals at the boundary exponent on finite positive odd
 trajectories of spread below eight. The launch is allowed to grow.
 The proof of the construction does not use the Vojta hypothesis.
+
+## Counting all exceptional intervals under bounded discrepancy
+
+[Two clocks](marks/TWO_CLOCKS.md) eliminates mixed powers from a
+family of nested tangencies. [Shadows](marks/SHADOWS.md) then gives
+two rational orbits with one fixed integer product. [Products](marks/PRODUCTS.md)
+bounds the number of products of their numerators using a common
+denominator in the marked product argument. [Missing binary residues](marks/POROSITY.md)
+gives a power saving for **any** fixed fractional loss in the radical
+of a long affine numerator. This last count assumes the rational-point
+case of Theorem A of the Vojta manuscript. The product set lower bound
+for rational odd trajectories with bounded valuations is unconditional.
