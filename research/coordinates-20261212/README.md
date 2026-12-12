@@ -96,3 +96,20 @@ the elementary argument to just below $m/(3(2-\log_2 3))$ in an
 interval of length $2^m$. This step uses a published second-moment
 bound for the ternary Syracuse law. Matching sharpness at the level of
 exponents uses the separate proposed lower bound of PR 231.
+
+[Marked ternary mixing](section/MARKED.md) adapts Tao's white-point
+estimate to keep the exact odd endpoint and the two clocks. It gives
+a binomial smoothing estimate for the erasure count against arbitrary
+predictions using the endpoint and the division count.
+
+[Exact carry sums](horizon/CARRY.md) gives a strict exponential gain
+over a congruence estimate when a rational sum of four carries is
+fixed and a finite positive-drift test holds. Run
+`python -B horizon/check_carry.py` for the two finite certificates.
+
+[Denominator sums](backward/DENOMINATORS.md) and
+[prime averages](backward/PRIME_AVERAGES.md) use the proposed
+strict-column hypothesis of PR 231. A single escaping positive orbit
+would force a common positive absolute discrepancy at every allowed
+denominator. A weighted average vanishes after normalization at
+almost every translation. The identity translation remains open.
