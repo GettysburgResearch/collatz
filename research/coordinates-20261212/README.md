@@ -345,3 +345,10 @@ largest possible limiting excess masses in short intervals.
 [Cluster.lean](section/Cluster.lean) checks the alignment
 congruence and the three finite rows producing the second
 value.
+
+[Two projections of a repeated difference](returns/PROJECTION.md)
+strengthens the denominator estimates for positive rational cycles
+of height ratio strictly below four. Its first case uses the
+specified irrationality-measure input. The projection inequality,
+moment bounds and rate arithmetic have a separate
+[Lean proof](returns/Projection.lean).
