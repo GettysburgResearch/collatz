@@ -136,7 +136,7 @@ Discard zero coefficients. These are at most \(d-1\) fixed new cosets of groups 
 
 ## 5. Counting and the losses in (4)
 
-It suffices to treat any fixed list of at most k cosets. There are at most \((1+M)^k\) lists to consider, by allowing unused positions. Set \(D_i=\lceil N^{a^i}\rceil\). At generation i consider a node with at most \(D_i\) dates, a forced rational trajectory as in (1) on those dates, and a fixed list of at most \(k-i\) cosets. Marks are any of the dates in E satisfying the representation requirement. Start with the given trajectory and all qualifying dates. The set E always refers to the **original** word.
+It suffices to treat any fixed list of at most k cosets. There are at most \((1+M)^k\) lists to consider, by allowing unused positions. Set \(D_i=\lceil N^{a^i}\rceil\). At generation i consider a node with at most \(D_i\) dates, a forced rational trajectory as in (1) on those dates, and a fixed list of at most \(k-i\) cosets. Each mark belongs to E and has one selected summand from each listed coset. Unused slots are chosen only at the root. At a child we delete exactly the slots whose coefficients in (8) vanish identically on its class. Start with the given trajectory and all qualifying dates. The set E always refers to the **original** word.
 
 If the list is empty use §3 for the value zero, paying at most \(4D_i^{1-\theta/2}\) for all marks. This applies in particular at generation k. Otherwise, split the node into intervals of at most \(H=D_{i+1}\) dates, all but the last of length H. Use §4 on each.
 
@@ -154,3 +154,7 @@ The number of nodes at generation i is at most \((2J)^i N/D_i\) by induction. Si
 ## Limits of the method
 
 The conclusion on E is fully uniform, including for rational starting values far larger than any function of N. To get a bound on **all** dates one still needs to exclude or control the long periodic intervals, as (5) does in a near-critical window. In the general problem the state descriptions themselves can require many summands. Neither a universal sparse representation nor a contradiction for dense representations is known here.
+
+## Lean scope
+
+[ForcedWords.lean](ForcedWords.lean) verifies the two steps that allow the estimate to recur on rational trajectories. Theorem `ForcedWords.period` shows that if the states at 0, p and m agree, with (0<p<m), the first m bits have period p. It assumes just the forced recurrence and the indicated coincidences, without any input about denominators or the parities themselves. Theorem `ForcedWords.eliminate` takes the rational relation after multiplication by (1/g_t) and supplies a trajectory with the same forcing bits and one fewer coordinate on every selected date. The number-theoretic inputs, the height accounting and the multiscale argument are written.
