@@ -74,3 +74,12 @@ trajectories over a common logarithmic window. It allows sparse
 departures from the fourfold range. The finite energy inequality
 and exponent comparisons have Lean proofs. The written application
 to cycles uses the cited logarithm estimate.
+
+[Sliding affine numerators](marks/SLIDING.md) treats arbitrary
+bounded words of odd-step exponents. Under the Vojta and moving
+binary form results, only boundedly many blocks of any one
+chosen length can have a repeated prime contribution exponential
+in the length of the whole word. More generally both ends can
+advance independently. The proof uses the elementary
+[corner coefficient argument](marks/CORNERS.md). It allows
+nested exceptional intervals and does not exclude cycles.
