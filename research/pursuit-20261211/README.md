@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Can one detect escape using only finite recursions?
+
+[Fixed residue test](pointwise/Pointwise63Trace.md) The proposed criterion for eventual cycling of every positive orbit uses a rational recursion and its sums in each fixed residue class modulo \(2^k\). If any orbit escapes, one fixed modulus must register repeated changes bounded away from zero. [Moving point masses](pointwise/Pointwise63Atoms.md) gives the underlying approximation of the entire signed vector, and a uniform description of its large peaks. [Lean checks the reverse tree](pointwise/Pointwise63Atoms.lean) and [finite parity implications](pointwise/Pointwise63Trace.lean). The limiting estimates are written. Convergence of the test and exclusion of additional cycles remain open.
+
 ## How often must neighbors disagree about reaching 1?
 
 [An invariant binary label](pointwise/Pointwise63Boundary.md) If a single positive counterexample exists, let \(V_m\) be the fraction of starts in \([2^m,2^{m+1})\) that disagree with their right neighbor on whether they reach 1. The proposed result gives \(\sum_i\min_{2^i\le m<2^{i+1}}\sqrt m V_m=\infty\), so the upper exponent \(-1/2\) would have to be sharp on a subsequence. The argument relates labels on different octaves using a stopped random walk. [Lean](pointwise/Pointwise63Boundary.lean) checks the finite tests. The progression estimate and limiting argument are written.
