@@ -247,3 +247,7 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 ## Displacement spectrum
 
 [Small-frequency behavior](capacity/DISPLACEMENT_SPECTRUM.md) gives proposed asymptotics for the measure representing the mean absolute odd-count difference between two shifted binary inputs. The argument treats neighborhoods of dyadic and other rational frequencies separately. [DisplacementSpectrum.lean](capacity/DisplacementSpectrum.lean) checks finite steps in this calculation.
+
+## Which eigenvalues admit positive densities?
+
+[The positive spectrum](grid/POSITIVE_SPECTRUM.md) gives the proposed exact range on every strong Haar space for $s>1.43803266$ (see the note for the exact threshold). In particular there is a **smallest** positive eigenvalue admitting a nonzero nonnegative integrable function. It admits a bounded strictly positive one. The proposed upper and lower constructions use different arguments. Only the lower exclusion needs the earlier inverse multiplicity theorem. [CriticalSum.lean](grid/CriticalSum.lean) proves the finite stopped estimate and the weight identity at the lower endpoint.

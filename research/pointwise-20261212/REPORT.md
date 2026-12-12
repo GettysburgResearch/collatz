@@ -60,6 +60,12 @@ atomic fixed measures also exist through almost every 3-adic point.
 [The boundary representation](grid/DYNAMICS_BOUNDARY.md)
 classifies the weak endpoint solutions and gives two-sided
 tail estimates for every nonzero one.
+[The full eigenvalue range](grid/POSITIVE_SPECTRUM.md) gives
+a second endpoint for sufficiently large tilts. At the smallest
+positive eigenvalue with a positive integrable density, even a
+bounded positive density exists. The construction uses a
+[finite estimate](grid/CriticalSum.lean) uniform in the stopping
+horizon. Exclusion below this endpoint uses PR 231.
 
 [Approach from above](grid/DYADIC_LIFT.md) constructs a different
 family of finite positive eigenmeasures at eigenvalue
