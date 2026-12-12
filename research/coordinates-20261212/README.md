@@ -442,3 +442,9 @@ cumulative real fold on its full period by the decreasing
 tail of a positive distribution of orbit heights. Integrated
 absolute error with logarithmic measure is $O(D)$ at depth
 D, uniformly in the denominator.
+
+[Even dates on a late interval](horizon/NET.md) exclude
+concentration near a single phase over a range of real
+periods. [Two tracks](returns/LIFT.md) proposes an explicit
+bound on the number of scales with few unequal valuations
+between two trajectories with distinct states.

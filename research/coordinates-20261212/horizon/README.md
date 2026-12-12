@@ -14,6 +14,14 @@ descent theorem is claimed.
   for ordinary parities, with its full build in
   [SAMPLES §5](SAMPLES.md#5-verified-lean-statement).
 
+- [NET](NET.md) obstructs concentration of the even dates
+  in a narrow arc modulo any real period between
+  \(512(k+\log N)\) and \(2^{-20}N\) for k such dates in
+  a single late interval. Sums of \(O(\log^2 N)\) differences
+  of those dates approximate every point of \([-N,N]\) to
+  \(O(k+\log N)\). For nearest powers of \(3/2\) the accuracy
+  is \(O(\log N)\).
+
 - [WEIGHT](WEIGHT.md) deals with the odd-step valuations
   \(1+u_i\). The sum of their logarithms is bounded below by
   a constant times \((\log n)^2\), with a complete formal proof
