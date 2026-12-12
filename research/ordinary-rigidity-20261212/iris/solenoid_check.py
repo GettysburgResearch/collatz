@@ -108,8 +108,76 @@ def check(n):
     print(f"n={n:2}, k={k}, depth={n + k:2}, odd counts={sum(parity):6}, all grades OK")
 
 
+def check_shifted_rows(m):
+    """Test §10's histogram filter, translation removal and triangular solve.
+
+    Supply true shapes with their mirrored choices, all shifted separately.
+    The asymptotic majority of true shapes in actual rows is a written lemma.
+    """
+    from itertools import combinations
+    from math import comb
+
+    n = 4 * m
+    modulus = 1 << n
+    small = 1 << m
+
+    def choose(a, b):
+        return comb(a, b) if 0 <= b <= a else 0
+
+    def shifted_row(p, offset):
+        row = set()
+        for positions in combinations(range(n), p):
+            c = 0
+            for i in positions:
+                c = 3 * c + (1 << i)
+            row.add((c + offset) % modulus)
+        assert len(row) == comb(n, p)
+        return row
+
+    def passes(row, p):
+        hist = [0] * 4
+        for c in row:
+            hist[c % 4] += 1
+        residues = [0, 2, pow(3, p - 1, 4), (pow(3, p - 1, 4) + 2) % 4]
+        counts = [choose(n - 2, p - b) for b in (0, 1, 1, 2)]
+        return any([hist[(c + a) % 4] for c in residues] == counts for a in range(4))
+
+    table = [[int(c == 0) for c in range(small)]]
+    for p in range(1, m + 1):
+        row = shifted_row(p, 43**p + 315 * m)
+        assert passes(row, p)
+        assert not passes(shifted_row(n - p, 17**p + m), p)
+        moment = sum((1 << i) * 3**j * choose(n - i - 1, j) * choose(i, p - 1 - j)
+                     for i in range(n) for j in range(p))
+        diff = (sum(row) - moment) % modulus
+        d = comb(n, p)
+        factor = d & -d
+        assert diff % factor == 0 and modulus // factor >= small
+        offset = (diff // factor) * pow(d // factor, -1, small) % small
+        counts = [0] * small
+        for c in row:
+            counts[(c - offset) % small] += 1
+        for r in range(1, p + 1):
+            for c in range(small):
+                counts[c] -= comb(n - m, r) * table[p - r][pow(3, -r, small) * c % small]
+        table.append(counts)
+
+    for t in range(small):
+        x, grade = t, 0
+        for i in range(m):
+            if x % 2:
+                x = 3 * x + 1
+                grade += 1
+            x //= 2
+        for p in range(m + 1):
+            assert table[p][-pow(3, p, small) * t % small] == int(p == grade)
+    print(f"m={m}, shifted rows of width {n} bits, mirror rejection and grades OK")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-n", type=int, default=10)
     for size in range(1, parser.parse_args().max_n + 1):
         check(size)
+    for size in range(1, 6):
+        check_shifted_rows(size)

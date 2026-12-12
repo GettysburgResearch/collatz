@@ -1,5 +1,7 @@
 # Ordinary Collatz trajectories and their arithmetic
 
+[Start with the current results and exact open step](STATUS.md). The review guide includes the logarithmic threshold, density proof, parity test and replay instructions.
+
 **Open.** The target is convergence to 1 from every positive integer for the shortcut map that halves even inputs and sends odd x to (3x+1)/2. A nontrivial positive cycle and an escaping trajectory both have to be excluded.
 
 [Deforming a cycle equation](jets/README.md) gives a proposed exact formula for all Taylor denominators of a fixed word with coprime clocks, and a Lean check of the coefficient arithmetic. A word giving an integer cycle only needs to pass the order-zero test. The higher orders measure additional restrictions that need their own justification.

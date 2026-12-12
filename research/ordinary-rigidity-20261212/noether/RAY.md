@@ -64,7 +64,7 @@ a period. On a simple path the total log correction is bounded, so
 
 For clarity the simple-path bound follows directly from the
 distinct-image argument of [Weaver, Paper 28](https://rstation.ai/problems/collatz/papers/28/v3)
-as used also in PR229's signed occupation argument. In octave
+as used also in [PR229, signed occupation](https://github.com/GettysburgResearch/collatz/blob/735897e4fb16f4d3f71b384c94b79c97a8bb320c/research/pursuit-20261211/arithmetic/OCCUPATION.md). In octave
 \([2^l,2^{l+1})\), the inputs of an infinite simple path have distinct
 l-step images. Those with \(q_l\le3l/5\) have images at most
 \(2\cdot3^{3l/5}+(3/2)^l\). The rest number at most
@@ -80,7 +80,7 @@ Write \(b=\beta-1/2>0\) and let
 \[
    V_j(r)=\sum_{m\ge0}\pi_m(k_{j+m}-r)
 \]
-are bounded uniformly in j and integer r. They tend to \(1/b\)
+are bounded uniformly in \(j\ge1\) and integer r. They tend to \(1/b\)
 as \(r-\beta j\to+\infty\), and to zero as \(r-\beta j\to-\infty\),
 uniformly in j. The bounds may depend on \(b\) and on the bound
 for the perturbations of the line.

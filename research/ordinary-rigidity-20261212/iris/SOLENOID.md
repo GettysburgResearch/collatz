@@ -991,3 +991,20 @@ The entire row contains only \(\binom np\) occupied entries
 out of \(2^n\), an exponentially small fraction at either p.
 That gives no bound on the required one-sided harmonic sum
 near its prescribed origin. The limit tests remain unresolved.
+
+The obstruction is specifically a correlation with the selected
+origin. For \(a\bmod 2^n\), replace t by \(t+a\) **only in the
+indicator** defining \(W_n(p)\), and write \(W_n(p;a)\) for the
+result. Then
+\[
+       \frac1{2^n}\sum_{a\bmod2^n} W_n(p;a)
+             =\frac{\binom np}{2^n}\sum_{t=1}^{2^n}\frac1t .
+\]
+Indeed a scans the whole row once at each t. At either supercentral
+grade the right side is exponentially small by a binomial tail
+bound. Thus if the corresponding convergence assertion fails,
+the positive lower limit in RAY forces the origin picked out
+by **every** passing z to lie in an exponentially small exceptional
+fraction of its row at all sufficiently large n. Controlling
+the dependence between this origin, selected by the singleton
+row at z, and the row at \(3^p z\) would suffice.

@@ -25,8 +25,9 @@ Then, using the convention of zero for an empty supremum,
 In particular this is the same threshold as the positive moment
 orders in [CLOCK_MOMENTS](../pressure/CLOCK_MOMENTS.md). The
 implications of EXPONENTS about the worst stopping-time exponents
-therefore apply. This result concerns the supremum and leaves the
-endpoint open. We do not establish any positive order of convergence.
+therefore apply. When the supremum is positive, convergence at that endpoint
+remains open. Section 4 proves convergence at order zero in the
+second row. We do not establish any positive order of convergence.
 
 The parameters \(112,63\) can equally be replaced by
 \(n=A m^2\), \(k=\beta n+O(1)\), with integer \(A\ge1\), writing \(n_m=n\), \(k_m=k\), and
@@ -148,3 +149,52 @@ that in (3). The positive part of the deficit is \(O(N^{-a'})\)
 throughout the averaging interval of LATE.
 Take \(\theta<2(a'-a)\). Multiplying (3) by \(O(M^{2a})\) and
 summing over dyadic M proves convergence at a. This proves (1).
+
+## 4. A basin endpoint that always converges
+
+For the second row, even if no positive power is admissible, we
+have the unconditional bound
+\[
+                 \sum_{m\ge1} R_m/m<\infty .                         \tag{4}
+\]
+More generally put
+\[
+    B_{t,g}=\sum_{x:\ t(x)=t,\ q_t(x)=g} b_x \qquad (t<\infty).
+\]
+The second-row exponent also equals
+\[
+       \sup\left\{a>0:\ \sum_{t,g}(1+t)^a |B_{t,g}|<\infty\right\}.
+                                                                         \tag{5}
+\]
+Thus one may retain the grade inside the absolute variation.
+
+Indeed the signed array is absolutely summable by [RAY §5](RAY.md).
+In the restricted renewal of §2 a fixed label contributes only at
+\(j\ge t-1\), and then \(q_j-j/2=g-t/2+O(1)\).
+Writing \(d=g-t/2\), its kernel after weighting by \(1/m\) and
+summing all m is bounded uniformly by
+\[
+      C\sum_{m\ge1}\exp(-c(vA m^2-d)^2/m^2)\ll1
+\]
+by the Gaussian argument of RAY §5. This proves (4) by absolute
+summation of the grouped coefficients. The elementary term at
+these grades is summable separately.
+
+Finally, by [FOUR (2)](../pressure/FOUR.md),
+\(c_n=\sum_{t\le n+1,g}B_{t,g}\), since the pair at date n
+is equivalent to a first visit to 1 by date \(n+1\). Thus any
+positive power admissible in (5) gives the same decay order for
+\(|L-c_n|\). Conversely take \(0<a<a'<\alpha\). Truncate the
+signed array at \(x\le 2^{\lfloor N^\theta\rfloor}\), with
+\(0<\theta<\min(1,a'-a)\). The part removed costs less than
+every inverse power of N in sum norm by RAY §5. Among the retained
+sources, \(t(x)>N\) implies delay at date \(N-1\) in the second
+population. Consequently
+\[
+   \sum_{t>N,g}|B_{t,g}|
+   \ll N^\theta Q_{N-1}(\lfloor N^\theta\rfloor)+O_D(N^{-D})
+   \ll N^{\theta-a'}
+\]
+for large D. The last step uses LATE (1) with date parameter
+\(\lfloor N/3\rfloor\) and its octave exponent strictly between
+\(\theta\) and 1. Dyadic summation gives (5).

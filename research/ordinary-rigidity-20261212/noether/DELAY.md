@@ -15,11 +15,11 @@ For fixed \(0<\theta<1\) take \(J=\lfloor n^\theta\rfloor\). Let
 \]
 Then with \(K=4/(\rho-1/2)\), some absolute \(a,b>0\), and every A,
 \[
- a Q_{\lceil Ku\rceil}(J)\
-   \le\ \frac1n\sum_{k\ge n/2+u} M_n(k)\
+ a Q_{\lceil Ku\rceil}(J)
+   \le\ \frac1n\sum_{k\ge n/2+u} M_n(k)
    \le\ b Q_{\lfloor u/2\rfloor}(J)+O_{A,\theta,u}(n^{-A}).          \tag{1}
 \]
-In the error the sequence u affects the onset. Both populations
+In the error the sequence u affects the onset. The sets in Q
 include all nonterminating trajectories. The test is the
 positive mass of a Hamming upper tail at a single date n.
 For \(u=n^\alpha\) with \(\max(1/2,\theta)<\alpha<1\), a bound
