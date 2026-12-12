@@ -74,5 +74,18 @@ None of them settles the Collatz conjecture.
   [Finite tests](check_endpoint.py) check 2,032 phase identities,
   37,344 recovered lifts and 8,887 cuts of 8,191 words.
 
+* [GREEN](GREEN.md) is a separate trit potential argument.
+  For the transfer L of the Bernoulli law with positive
+  information drift d, the series $R f=\sum_j L^j f$ maps
+  $L^1$ to weak $L^1$. Its large weak tail has log average
+  equal to the $L^1$ distance of f from differences $u-Lu$,
+  divided by d. For bias $3/4$ one gets a full limit and an
+  ordinary escape criterion using $R1(y)/y^2$. The weak
+  estimate itself is elementary, as is the tail formula in
+  the nonarithmetic positive real growth range. The extension
+  in §6 uses PR 231's entropy theorem.
+  [Tests](check_green.py) check 720 difference entries, 16
+  cap inequalities and 3,500 trace terms.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.

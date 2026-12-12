@@ -43,3 +43,17 @@ python3 -B check_period.py
 ~~~sh
 python3 -B check_rises.py
 ~~~
+
+* [SHORT_SECOND](SHORT_SECOND.md) bounds the mean square of the
+  unweighted Fourier mask on **every** interval of length
+  $\asymp Q^{0.575}$ by $O(Q^{0.5747})$. This removes the
+  diagonal alternative from a variant of the rank test for
+  cycles staying strictly below $4s$, under $s\le p^{3+o(1)}$.
+  The weighted incidence mean must exceed the independent
+  full-period mean by a factor $Q^{0.003-o(1)}$. A rational
+  product-set estimate controls the count of incidences.
+  The test uses the same Python requirements.
+
+~~~sh
+python3 -B check_short_second.py
+~~~

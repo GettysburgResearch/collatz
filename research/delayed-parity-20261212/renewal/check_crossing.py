@@ -1,6 +1,7 @@
-"""Exact finite tests for CROSSING, LEVEL and FIXED. No limit testing."""
+"""Exact finite tests for CROSSING, LEVEL, RISING and FIXED. No limit testing."""
 
 from fractions import Fraction as Q
+from math import comb
 
 
 def step(x):
@@ -80,8 +81,45 @@ def check_record_cuts():
     return count
 
 
+def check_binomial_difference():
+    # Compare integers after multiplication by t*2^t.
+    def choose(n, k):
+        return comb(n, k) if 0 <= k <= n else 0
+
+    for t in range(1, 48):
+        for k in range(-2, t+3):
+            for e in [0, 1]:
+                lhs = t*(2*choose(t-1, k-e)-choose(t, k))
+                rhs = (2*e-1)*(2*k-t)*choose(t, k)
+                assert lhs == rhs
+
+
+def check_runs():
+    count = 0
+    # Use rising linear threshold with slope 3/11, in units of 1/11.
+    for word in range(2**11):
+        for t0 in range(0, 25, 3):
+            val = 0
+            entry = None
+            for j in range(11):
+                level = t0+3*j
+                new = val+11*(2*((word >> j) & 1)-1)
+                if val <= level and new > level+3:
+                    entry = j, val
+                if val > level and new <= level+3:
+                    i, start = entry
+                    assert t0+3*i-8 < start <= t0+3*i
+                    assert level < val <= level+14
+                    assert val-start <= 11*(j-i)
+                    count += 1
+                val = new
+    return count
+
+
 if __name__ == "__main__":
     check_margins()
     check_scores()
+    check_binomial_difference()
+    print("Moving threshold runs verified:", check_runs())
     print("Log margins, threshold scores and standard folds passed")
     print("Previous record cuts verified:", check_record_cuts())

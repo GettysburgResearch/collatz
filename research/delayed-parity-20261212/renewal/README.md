@@ -19,7 +19,10 @@ odd departures on n steps. Use natural logarithms.
   constant is attained if and only if all positive starts reach one.
   At $X=H(4/3)^{n/2}$ for any fixed $H>0$,
   [level independence](LEVEL.md) gives the combined density
-  of all eventual cycles.
+  of all eventual cycles. [Rising levels](RISING.md) extend this
+  through $H=n^{.526}$ and show that a strict loss at
+  $H=\exp(b\sqrt n)$ for any fixed $b>0$ detects an escape
+  of positive upper exponential growth rate.
 * [One odd count](ONE_GRADE.md) proposes an exact local Gaussian
   law on $X<x\le4X/3$. Take any even $n\ge12\log X$. It would
   suffice to establish, along a sequence $X\to\infty$,

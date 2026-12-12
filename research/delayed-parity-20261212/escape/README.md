@@ -79,8 +79,10 @@ remains open.
 * [check_circle.py](check_circle.py) checks finite examples of
   the multipliers on preimage fibers, truncated variation and
   recovery of center residues. [check_smooth.py](check_smooth.py)
-  checks weighted clocks and matching digit pairs. Run these
-  finite checks with Python 3. They do not verify the theorems.
+  checks weighted clocks and matching digit pairs.
+  [check_tiles.py](check_tiles.py) checks the graph construction
+  and the endpoint identity for powers. Run these finite checks
+  with Python 3. They do not verify the theorems.
 
 BANDS requires a sufficiently long path relative to the floor,
 for instance a lap of a primitive cycle with bounded spread.
