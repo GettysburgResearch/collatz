@@ -655,3 +655,13 @@ in terms of the density and one label-independent constant.
 moment identities. [Python](spectrum/check_potential.py) compares
 the recursion with direct cylinders. The transfer and limit
 use the qualitative inputs in AFFINE.
+
+## All colors across an interval
+
+[Cut measures](spectrum/CUTS.md) extends the two-arm formula
+to the whole pattern of a finite-valued label on an interval of
+$2^l$ consecutive starts for $l=o(\sqrt n)$ and to whole affine
+families. The same oriented cuts give the leading law of the
+exceptional partitions at binary time n. [Lean](spectrum/Cuts.lean)
+verifies the two variation charges, with
+[finite checks](spectrum/check_cuts.py) on lists and binary inputs.
