@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## What would a cycle confined below four times its minimum look like?
+
+[Strict convexity at fourfold spread](orbit/ORDER.md) folds each odd member into the interval from twice to four times the minimum. For a sufficiently large minimum, the proposed theorem forces the gaps between the sorted folded values to grow strictly, even across the wrap where the scale doubles. The [finite theorem in Lean](orbit/Orbit12Order.lean) takes the order, the exact tagged recurrence and a condition on the visits to the cut as hypotheses. The reduction from cycles and the logarithmic estimate are on paper.
+
 ## What happens if a grid denominator changes by one?
 
 [An isolated denominator](weights/MESH.md) constructs a finite parity count whose mean tends to zero or one on a dyadic grid according to the fate of an individual odd start. It proposes superpolynomial decay for **every** nonzero integer perturbation in an exponentially long range on either side, using the proportional source comparison in PR231. A real displacement of order \(2^{-28d^2}\) can already change the answer. The missing upper bound at the exact denominator remains open.
