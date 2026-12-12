@@ -151,6 +151,25 @@ the displayed two leading terms from \(\log(1+N)\) and divide by
 if all positive orbits are bounded. This strengthens the sufficient
 condition in SIBLINGS §8 to a two-way test.
 
+### Recovering a prescribed input and date
+
+[Two extra halvings](DECODER.md) give a translated trit row
+whose mass, up to a rapidly decreasing error in sum norm, is
+concentrated on the true pair \((Q_n(x),T^n x)\) with weight
+\((3c/8)U_n(x)/x\). This holds uniformly for \(n\ge\sqrt l\)
+and odd \(x\le 2^{\lfloor\sqrt l\rfloor}\). At an explicit
+date \(n_l(x)\in[3^l,3^{l+1})\) for each \(3\nmid x+1\)
+one can use the same neighboring block \(3^j+y\).
+
+For the sum of absolute normalized increments in the strip
+\(1\le j\le n,\ 2^{-\lfloor\sqrt l\rfloor}\le3^j2^{-n}/y\le1\),
+the maximum over these selected dates through any slowly growing
+source cutoff tends to \(3cM/8\). The sum over such dates
+for \(x\le l^a\), divided by \(\log(l^a)\), tends to
+\(c\bar U/8\), with \(\bar U\) the logarithmic mean of the
+infinite survival product. Only polynomially many of the
+exponentially many dates are used.
+
 ## Supporting arguments and first missing step
 
 [Small positive drift](SMALL_DRIFT.md) derives the two bounded
@@ -177,7 +196,7 @@ target 4.
 
 ## Reproduction and limits
 
-All seven standard-library scripts were executed from this directory.
+All eight standard-library scripts were executed from this directory.
 
 ~~~sh
 python -X utf8 -B check_cones.py
@@ -187,6 +206,7 @@ python -X utf8 -B check_packets.py
 python -X utf8 -B check_siblings.py
 python -X utf8 -B certify_peak.py
 python -X utf8 -B check_ranks.py
+python -X utf8 -B check_decoder.py
 ~~~
 
 * [Record controls](check_cones.py) checked 98,292
@@ -221,6 +241,10 @@ python -X utf8 -B check_ranks.py
   found exactly the 1,281 expected ties with separation at least
   seven, as well as the distinct collision at distance six used
   as a control.
+* [Two-position controls](check_decoder.py) checked 64,500 raw
+  ratio steps, 16 single-extra collisions and 3,328 signed
+  shifts at each of two depths. The smaller example had one
+  additional collision, the larger had none under its excess cap.
 
 These finite controls do not test the analytic inputs, distributional
 limits, constants in the limiting bounds, or conjecture.

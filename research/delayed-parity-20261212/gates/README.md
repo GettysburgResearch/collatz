@@ -5,6 +5,11 @@ The shortcut map is \(T(2k)=k,\ T(2k+1)=3k+2\). A visitor starts
 at a smaller positive integer and reaches a specified forward state,
 possibly on a different clock.
 
+* [Exponential growth](GROWTH.md) gives a necessary condition
+  for a fixed positive ordinary orbit with a positive limiting
+  logarithmic growth rate. On a set of odd-state indices of lower
+  density at least \(1/\log_2 3\), the longest binary run must be
+  sublinear in the entire bit length.
 * [Realization of absorption patterns](REALIZATION.md) answers
   the converse question for the Haar crossover in the
   [grid notes](../grid/ABSORPTION.md). Two finite-sublist tests

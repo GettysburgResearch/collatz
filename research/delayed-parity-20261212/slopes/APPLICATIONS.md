@@ -234,3 +234,77 @@ after scaling. Their limiting means define a probability law on
 \(U(x),U(N-x)\) converge jointly to two independent samples of that
 law for \(1\le x<N\) uniform. This does not establish that the law
 is supported at zero.
+
+## 5. The complete list of visits to a moving sparse target
+
+Take any set \(A\subset[X,2X)\) of positive integers with
+\(\epsilon=|A|/X=o(1)\) as \(X\to\infty\). Let \(V_A(x)\)
+be the list, in order and with repetitions, of all visits of the
+forward trajectory from x to A, starting at date zero. Keep the
+values and omit the dates. Allow empty and infinite lists. In each
+component C take its least member \(m_C\). We claim
+\[
+ \boxed{\displaystyle
+ \sup_{N\ge1}\frac1N\#\{x\le N:V_A(x)\ne V_A(m_{C(x)})\}
+                  =o(1).}                                       \tag{7}
+\]
+This comparison holds uniformly over the choice of A for the
+given sparsity. In particular, it simultaneously compares the
+first states visited in **all subsets of A**.
+
+For \(x_i\) as in CURVES (1)–(2), take a different such target
+\(A_i\) at each input if desired. All scales may grow independently
+of N. The joint law of the lists then differs in total variation
+by \(o(1)\) from that obtained by taking independent components
+\(C_i\) from the ordinary density law and returning
+\(V_{A_i}(m_{C_i})\). Indeed the marginal densities of the inputs
+are bounded as in §4, so (7) applies to each. The component
+vector comparison in §1 persists under arbitrary deterministic
+maps, even those depending on N.
+
+Here is the key uniform bound. For \(M\ge2\) and \(\tau_D\)
+the first hit of D (infinite if absent), we have
+\[
+ \sup_{N\ge1}\frac1N
+       \#\{x\le N:\tau_A(x)<\tau_{[1,M]}(x)\}
+             \ll M^{-\eta}+\epsilon^{1/90},                        \tag{8}
+\]
+using [FLOOR §§1–3](FLOOR.md), with \(\eta=.065\) or with
+any of its elementary choices. Write \(q_i\) for the count of odd
+departures. Take the state z at the first maximum of \(\beta i-q_i\)
+up to the arrival in A. Use
+\(\beta\) as in FLOOR, close enough to \(\log_3 2\) that
+\(1-H_2(\beta)>1/21\), with binary entropy \(H_2\).
+Then \(z>M\), its r-step continuation to A has
+\(q_j(z)\ge\beta j\) for \(0\le j\le r\), and the initial
+record cone costs \(O(1/z)\) in proportion by FLOOR (4).
+
+Group z in dyadic octaves \([Z,2Z)\), \(Z=2^k\). For \(r\ge2k\)
+the total cost is \(O(M^{-\eta})\) by FLOOR (3) and dyadic
+summation. Otherwise at fixed r a full octave gives cost
+\(O(2^{-r/42})\) by the binomial tail at \(\min(k,r)\ge r/2\).
+Also \(2^{-r}z\le T^rz\le2^rz\), so only \(O(1+r)\) octaves
+are possible, each with \(Z\ge X2^{-r-1}\). Each target has
+at most \(2^r\) preimages at this date, giving the other bound
+\(O(4^r\epsilon)\) per octave. Take the weighted geometric mean
+with weight \(1/90\) on this last bound. The remaining exponent
+of two is \((2/90-89/(90\cdot42))r<0\) for positive r.
+Summation proves (8).
+
+For fixed M, each \(y\le M\) coalesces with its component's
+least member after two finite initial paths. Once X exceeds
+every state on these finitely many initial paths, the visit lists
+from y and that member agree. Unless the event in (8) occurs,
+the original start either reaches such a y before or at the
+first visit to A, or never reaches \([1,M]\). The latter costs
+\(O(M^{-\eta})\) by FLOOR (1). First let X increase and then M
+to prove (7).
+
+For example take the sparse target \(B_X\) from
+[SHELL (1)](../harmonic/SHELL.md). Its first-hit probability for
+uniform \(x\le N\) tends to the total escape density when X and N
+tend to infinity independently. Each fixed escaping representative
+hits the target for large X by its first crossing, and every
+bounded representative eventually misses. Thus the claim follows
+from (7) and the component law. No finite dates for the visits
+or bound on the escape density follow from this argument.

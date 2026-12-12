@@ -73,6 +73,8 @@ to distinguish the two outcomes.
   slopes are essential. The same note gives the correlation transition
   for every moving rational dilation of subpower height, a family
   of binary probes and an extension to marks with small edge defects.
+  Section 5 treats the entire ordered list of visits to a moving
+  sparse target. The input and target scales may grow independently.
 * [Joint labels along curves](CURVES.md) is the common input. It
   allows signed rational slopes of height \(N^{o(1)}\), fixed real
   algebraic slopes and certain rounded nonlinear functions of one

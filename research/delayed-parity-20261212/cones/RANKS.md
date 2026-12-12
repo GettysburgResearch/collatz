@@ -51,7 +51,7 @@ Define \(V_{l,R}^*\) likewise for \(v_l^*\). Then
 uniformly over these R and units s. In particular the entry at rank
 \(\lceil l/2\rceil\) tends to \(3cM/4\). Any fixed fraction
 strictly between zero and one can replace \(1/2\) in the ranks.
-The distinct coefficient at the very top is
+The coefficient at the very top is
 \(c{\cal M}\) from PEAK (11).
 
 More precisely for any fixed \(\delta>0\), uniformly in this range
