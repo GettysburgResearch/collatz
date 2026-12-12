@@ -57,9 +57,20 @@ density fixed by the adjoint action in every strong \(L^p\) below
 The example has [two-sided tails](grid/DYNAMICS_WEAK.md) of
 order \(z^{-4}\), attaining weak \(L^4\). Purely
 atomic fixed measures also exist through almost every 3-adic point.
-The ordinary problem requires positive odd **integer** support,
-which the construction does not give. Section 6 explains exactly
-where this requirement enters.
+[The boundary representation](grid/DYNAMICS_BOUNDARY.md)
+classifies the weak endpoint solutions and gives two-sided
+tail estimates for every nonzero one.
+
+[Approach from above](grid/DYADIC_LIFT.md) constructs a different
+family of finite positive eigenmeasures at eigenvalue
+\(e^\epsilon\) for small \(\epsilon>0\). They are concentrated on
+positive dyadic rationals and give positive mass to **every**
+positive integer. Multiplying by \(\epsilon\) makes all the mass
+outside the positive odd integers vanish in the limit. The
+remaining mass stays bounded away from zero exactly if an ordinary
+orbit escapes. Each fixed contributing ray has zero scaled limit.
+The unanswered question is whether one can pass this vanishing
+through the infinite sum over rays.
 
 ## Results with a finite check
 

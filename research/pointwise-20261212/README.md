@@ -237,3 +237,13 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 [An angular Fourier estimate](grid/SPECTRAL_GRID.md) proposes a positive fraction of the compact grid from any segment of at least $\exp(k^{2/3}(\log k)^{1/3})$ consecutive true states in the stated logarithmic height window. It uses [strict fibre entropy](grid/STRICT_ENTROPY.md) with [the shorter rotation estimate](rotation/SUPERLOG.md).
 
 [Short pieces of a moving segment](grid/MOVING_GRID.md) reach the upper order of compact coverage on a positive fraction of the dates of a long high orbit. Here the denominator follows the height of each actual starting point. [DynamicsWeak.lean](grid/DynamicsWeak.lean) checks the finite layer estimate, split and coefficient identity in the weak endpoint argument.
+
+## Approaching eigenvalue one on the ordinary integers
+
+[Dyadic eigenmeasures](grid/DYADIC_LIFT.md) proposes positive finite solutions at eigenvalues $e^\epsilon$ just above one, supported on positive dyadics and charging **every** positive integer. After multiplication by $\epsilon$ the mass outside the odd integers tends to zero. An escaping component exists exactly when the scaled mass stays away from zero. Every fixed ray in the construction gives a vanishing contribution separately. [DyadicLift.lean](grid/DyadicLift.lean) checks the contact comparison, numerical separation and the cancellation giving a common time discount.
+
+[The weak endpoint eigenspace](grid/DYNAMICS_BOUNDARY.md) represents all weak endpoint eigenfunctions of the ternary operator by functions on classes of coalescing paths, for each complex phase under its parameter hypotheses. Every nonzero example has two-sided power tails. [DynamicsBoundary.lean](grid/DynamicsBoundary.lean) checks the finite ordered sum estimate.
+
+## Displacement spectrum
+
+[Small-frequency behavior](capacity/DISPLACEMENT_SPECTRUM.md) gives proposed asymptotics for the measure representing the mean absolute odd-count difference between two shifted binary inputs. The argument treats neighborhoods of dyadic and other rational frequencies separately. [DisplacementSpectrum.lean](capacity/DisplacementSpectrum.lean) checks finite steps in this calculation.
