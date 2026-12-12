@@ -11,9 +11,10 @@ HERE = Path(__file__).resolve().parent
 ORDER = {
     "adaptive": ["Probe", "Quotient", "Rank"],
     "law": ["Reciprocal", "Peaks", "Atom"],
+    "marks": ["Sharp", "Blocks"],
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-CHECKS = ["curvature/check_difference.py", "curvature/check_triples.py", "curvature/check_sparse_packets.py", "law/check_angles.py"]
+CHECKS = ["curvature/check_difference.py", "curvature/check_triples.py", "curvature/check_sparse_packets.py", "law/check_angles.py", "marks/check_sharp.py"]
 
 
 def main():

@@ -109,3 +109,8 @@ residue enumeration to direct signed trajectories.
 whose prefixes yield many different maps of a common unknown seed.
 Its proposed sharp exponent uses the inputs in Adaptive probes.
 The concatenation and the matching lower bound are verified in Lean.
+
+[Sharpness at two thirds](marks/SHARP.md) exhibits arbitrarily many
+nested intervals at the boundary exponent on finite positive odd
+trajectories of spread below eight. The launch is allowed to grow.
+The proof of the construction does not use the Vojta hypothesis.
