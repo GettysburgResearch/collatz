@@ -460,3 +460,12 @@ difference identically repeated on at least $S^{0.01}$ disjoint
 pairs of windows of radius $\lfloor S^{0.001}\rfloor$. This uses
 a fourfold segment of length at least $S^{1/3-o(1)}$. See the
 [Lean checks](cycles/PairFibres.lean).
+
+[High differences](cycles/PROJECTORS.md) obtains nearly maximal
+entropy for the carry of a suitably chosen temporal difference
+on fourfold cycles. With growing order it gives a min-entropy
+estimate on scattered blocks, even inside small angular intervals.
+A separate signed filter works on longer segments than a power
+of the logarithm as specified there. See
+[Projectors.lean](cycles/Projectors.lean) and the
+[finite checks](cycles/check_projectors.py).
