@@ -24,6 +24,14 @@ remains open.
   measure on every finite interval given the entire parity tape.
   The proof works for every integer $b\ge2$, using convolution
   of conditional probabilities on the preimage fibers.
+* [JOININGS](JOININGS.md) combines these tests at **distinct
+  bases** on the same row. For instance the first W digits
+  from the units ends in bases 2, 3, 4, 6 and 10 have joint
+  fair frequencies on almost all odd rows in the bounded
+  ratio setting, under the same upper-edge condition.
+  Conditional entropy remains positive for the largest base
+  given the full histories of the others, which forces
+  independence by a relative form of CIRCLE.
 * [LEADING](LEADING.md) tests the **first W fractional digits
   of the leading mantissa** on any fixed nonrepeating trajectory,
   no upper bound on growth required. For $W\to\infty$ up to

@@ -20,3 +20,14 @@ upper estimates nor a general exclusion has been established here.
   unweighted count uses the classical Subspace Theorem. For
   the inherited complete mean certificate see
   [RECIPROCITY](../cycles/RECIPROCITY.md) and its integer tests.
+
+* [PERIOD](PERIOD.md) sharpens the period upper exponent under
+  $\#\{i:x_i\ge4s\}=o(p)$ from $0.38997$ to **$0.38887$**.
+  This uses eight nested differences on disjoint sets of positions
+  and carries the fourth moments across the rotation calendar
+  with a finite positive operator. The integer comparisons can
+  be run locally with Python 3.10 or newer and assertions enabled.
+
+~~~sh
+python3 -B check_period.py
+~~~
