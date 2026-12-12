@@ -15,3 +15,8 @@ Start with [the proposed dichotomy](recovered/REAL_TILT.md). The argument partit
 ## Starting points
 
 The three latest source packets at the start of the investigation were [short bands and single-bit tests](https://github.com/GettysburgResearch/collatz/tree/735897e4fb16f4d3f71b384c94b79c97a8bb320c/research/pursuit-20261211), [the fixed target 4](https://github.com/GettysburgResearch/collatz/tree/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212) and [inverse entropy and digit changes](https://github.com/GettysburgResearch/collatz/tree/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212). This branch starts at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. The older proposals retain their individual review and evidence boundaries.
+
+Two additional findings from the file comparison are preserved separately.
+
+* [Counting marked minima](marked/README.md) recovers an effective translated-interval theorem from the work on PR 231. The three Lean files passed a fresh local replay.
+* [A stationary obstruction](recovered/DOUBLING.md) and [forecast coding](recovered/FORECAST.md) are two further written drafts found alongside the work on [PR 230](https://github.com/GettysburgResearch/collatz/tree/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/noether). They address the distinction between controlling forecast intervals and proving finite mean return time. Both are proposals for review.
