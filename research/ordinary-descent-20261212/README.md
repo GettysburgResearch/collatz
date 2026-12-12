@@ -163,6 +163,12 @@ The following notes give ways of testing that gap.
   detects escape. [Positive-height lifts](riemann/POSITIVE_LIFT.md)
   and [height transport](kepler/FRONT.md) explain why controlling
   the ordinary diagonal is essential.
+* [Affine rigidity](riemann/BINARY_RIGIDITY.md) proves a common
+  real lift for rational affine pairs under stationary binary laws
+  with positive drift. With independent nonnegative additive noise
+  of finite support containing both parities, growth from every fixed
+  ordinary start is almost surely subexponential. This does not
+  yet give a bound when the noise is removed.
 * [An isolated branch](noether/ISOLATION.md) gives conditional rank
   restrictions for invariant colorings. [Graded cuts](noether/GRADED.md)
   and [grammar complexity](noether/GRADE_GRAMMAR.md) treat arbitrary
