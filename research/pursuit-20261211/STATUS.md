@@ -12,6 +12,30 @@ Run `python3 research/pursuit-20261211/replay.py` from the repository root with 
 
 ## Second eight-hour pass
 
+* **Recovering all clocks.** [Rotated clocks](measure/ROTATED_CLOCKS.md)
+  proposes a rational table test for convergence. A single missed
+  start forces a continuum of weak limit points. Equation (7)
+  gives the open upper bound at fixed trit precision.
+  [Lean](measure/RotatedClocks.lean) verifies the individual
+  phase and integer lift arguments. The proposed separation of
+  distinct mixtures uses [all ternary slopes](measure/TERNARY_RIGIDITY.md),
+  [rational slopes](measure/AFFINE_CUTS.md), and at the zero-drift
+  endpoint [critical records](measure/CRITICAL_RECORDS.md). These
+  notes contain written probability arguments with specific
+  algebraic identities checked in Lean.
+* **Fixed real gaps.** [The positive side](weights/PHYSICAL.md)
+  uses gaps in the support of the basin of 1 to detect either
+  kind of exception by a nonnegative rational sum. Its limiting
+  measure is proposed in writing. The lap obstruction is checked
+  [in Lean](weights/Weights12Physical.lean).
+* **Integer tests for inverse comparisons.** [The least ten
+  ancestors](orbit/LOW_ANCESTORS.md) studies actual high endpoints
+  at a given large odd count. All joining dates are allowed.
+  The starts constructed there have subsequent descent.
+  [The integer tail formula](measure/TRIT_CUT.md) gives a
+  complementary conditional result for a putative escaping
+  input, using [the maximum inverse tail](measure/MAX_TAIL.md).
+
 * **The full convergence question.** [The gap test](measure/GATE.md)
   translates all-start arrival, and separately logarithmic time, into
   finite exclusions with explicit bounds. [Lean](measure/Gate.lean)

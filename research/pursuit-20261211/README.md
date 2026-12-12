@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## Does a limit of rational trit tables retain information on individual starts?
+
+[Rotated clocks](measure/ROTATED_CLOCKS.md) proposes a dichotomy for the full conjecture. Every positive start hitting 1 gives convergence in total variation of the full measures. Even one missed start x gives a continuum of weak limit points separated by at least \(1/x^2\) in total variation. Equation (7) is an open upper-bound target at each fixed trit depth. [Lean](measure/RotatedClocks.lean) checks the integer correspondence, cutoff and clock alternative.
+
 ## Can an irrational ternary map preserve part of a tilted address law?
 
 [All ternary maps](measure/TERNARY_RIGIDITY.md) proposes that every affine overlap at or above the zero-drift bias comes from a rational word replacement. For each fixed positive overlap size there are only finitely many affine isometries above it. A nonlinear polynomial gives mutual singularity. [Lean](measure/AffineReturns.lean) checks the integer and elimination steps for recurrent maps.
