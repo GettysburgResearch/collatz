@@ -268,3 +268,15 @@ The logarithmic-profile estimate and joint path theorem are indispensable
 written inputs in this proof. The conclusion is compatible with a single
 component of density one. It does not prove uniqueness of the component,
 nor exclude any particular ordinary infinite trajectory.
+
+## Lean verification boundary
+
+[Clocks.lean](Clocks.lean) checks the integer alignment in (8), the
+affine lift of a counted join test to every higher binary lift, and
+the equality of the initial and terminal marks with different arrival
+clocks. Its version uses a lower integer anchor so that all carries
+are nonnegative. In the application one may decrease z by two before
+rounding up the carry allowance. The physical interval between nearby
+linear parts then lies above the changed anchor. The claim about
+probabilities of such tests, the conditional Gaussian argument and
+the spectrum estimate are separate written arguments.
