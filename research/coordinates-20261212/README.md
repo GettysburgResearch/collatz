@@ -229,3 +229,15 @@ The formula compares the actual decision with failure to meet at
 equal counts on a specified binary horizon. It uses a conditional
 [progression argument](section/GRIDS.md). The unknown component
 probabilities appear in the leading coefficient.
+
+[Finite configurations](section/CUTS.md) identifies the leading
+probability of each split of a fixed tuple between two distinct
+colors. Three colors have smaller order. [Neighbors.lean](section/Neighbors.lean)
+proves the finite first and second moment identities underlying
+the binary constants. [The enumeration](section/check_neighbors.py)
+also checks full oriented states through 13 bits.
+
+[Rational flux](backward/RATIONAL_FLUX.md) proposes an exact formula
+for the deficit at each denominator in terms of escaping record
+starts, and an entropy bound uniform in the denominator, assuming
+the strict column estimate (S).
