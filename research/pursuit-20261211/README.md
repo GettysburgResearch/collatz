@@ -11,6 +11,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## What happens if a grid denominator changes by one?
+
+[An isolated denominator](weights/MESH.md) constructs a finite parity count whose mean tends to zero or one on a dyadic grid according to the fate of an individual odd start. It proposes superpolynomial decay for **every** nonzero integer perturbation in an exponentially long range on either side, using the proportional source comparison in PR231. A real displacement of order \(2^{-28d^2}\) can already change the answer. The missing upper bound at the exact denominator remains open.
+
 ## Can one compare the middle two weights?
 
 [Adjacent central weights](measure/SPLIT_CLOCK.md) cuts the word problem down to the two middle layers of the binary cube of dimension \(2v^2+1\). In a short residue interval the heavier layer would have to win by a relative margin of order \(1/v\) for **every** sufficiently large v if even one start failed to converge. Equivalently a one-sided estimate at the constant \(1/2\) on just one layer would suffice. The [Lean file](measure/SplitClock.lean) checks the interpretation on actual signed trajectories and the finite formula for the difference between the middle layers. The asymptotic analysis is written mathematics and the required inequality remains open.
