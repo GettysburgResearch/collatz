@@ -256,3 +256,7 @@ of comparable logarithmic heights. It does not establish that
 a hypothetical escaping trajectory has these blocks. A short
 or rapidly changing trajectory at a given height can escape
 the averaging hypothesis entirely.
+
+[SpectralGrid.lean](SpectralGrid.lean) checks the moving-date
+record count and the finite coverage comparison. The Fourier
+estimates and moving-angle approximation are written proofs.

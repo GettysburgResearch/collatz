@@ -257,3 +257,9 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 [The displacement frequencies](capacity/DYADIC_SPECTRUM.md) lie almost surely in a set of Hausdorff dimension zero of irrationals exceptionally well approximated by dyadic rationals. The proposed proof uses [the excursion departure times](capacity/LAUNCHES.md), which also give a relative tail estimate for two moving starts. [DyadicSpectrum.lean](capacity/DyadicSpectrum.lean) checks the finite projection and recovery of inner products from the diagonal.
 
 [Fourier decay on strict fibres](grid/FIBRE_FOURIER.md) gives a proposed upper bound of order $1/\sqrt{\log |\xi|}$, uniform over the ternary root. It also proves decay for the unrestricted conditional laws at every root of finite mass, with the same rate at rational roots and a root-dependent constant.
+
+## Integer preimages and values of the density on integers
+
+[Fourfold differences](grid/FIBRE_SUMS.md) proposes an interval of exact integer differences for each allowed endpoint, time and grade, with a uniform estimate for the number of representations. In particular every integer admits a four-term representation inside any component containing a positive ternary unit of size at least three. [FibreFourier.lean](grid/FibreFourier.lean) checks the finite cancellation across a cut. [SpectralGrid.lean](grid/SpectralGrid.lean) checks estimates used in the earlier coverage arguments.
+
+[The pointwise formula](grid/DYNAMICS_TRACE.md) gives a version of the fixed density defined on positive dyadics for complex exponents of real part greater than one. On the positive integers its upper or lower envelope recovers the largest escape weight. [DynamicsTrace.lean](grid/DynamicsTrace.lean) checks the intercept spacing and tail majorant. The envelopes and additive limits are written arguments.

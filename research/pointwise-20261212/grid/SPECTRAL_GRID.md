@@ -365,3 +365,8 @@ the single-grade binomial lower bound, proving (4) throughout.
 All estimates in this note are written arguments with the
 named inputs, including the translated progression law in
 STRICT_ENTROPY and the coalescing limit in SEGMENT_GRID.
+
+[SpectralGrid.lean](SpectralGrid.lean) verifies the finite
+count-to-energy transfer with an arbitrary reference kernel
+and the overlap estimate. The continuous measure comparison
+and Fourier and probabilistic arguments are written proofs.

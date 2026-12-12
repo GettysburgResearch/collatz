@@ -417,3 +417,9 @@ The decay is logarithmic. In particular this gives no
 power Fourier bound on any fibre and by itself does not
 control the integral in [MOVING_GRID](MOVING_GRID.md)
 at the frequencies needed for a general escape.
+
+[FibreFourier.lean](FibreFourier.lean) checks the finite weighted
+cut identity, the unit-band bound with an external endpoint,
+the common-grade affine update, the suffix inequality and the
+conditional score multiplication. It does not formalize the
+analytic inputs or the limiting Fourier estimates.
