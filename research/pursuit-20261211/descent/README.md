@@ -240,3 +240,15 @@ also covers much wider ranges at a smaller radius and gives a joint
 test with no occupation assumption. The
 [endpoint residue and numerical margins](Direct63Discrepancy.lean)
 are kernel checked. The distribution estimate is a written proof.
+
+[Visits above any fixed ratio below four](PARITY_RANK.md) gives
+a proposed bound on the length of any consecutive run of odd
+cycle states in \([s,Rs]\) for fixed \(R<4\), with s the actual
+minimum. In particular, along any sequence of distinct cycles
+there must eventually be more than \(s^{0.002}\) visits above
+\(Rs\) per least odd period. The proof uses the stated
+irrationality exponent input, Dobrowolski's theorem, a rank
+estimate for a finite sign string and a four-term recurrence.
+The [sign lift, transfer and constants](Direct63ParityRank.lean)
+have finite kernel checks. No effective threshold on s or
+positive fraction of excursions follows.

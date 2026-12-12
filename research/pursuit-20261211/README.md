@@ -9,6 +9,10 @@ This branch begins at main `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. It keeps 
 * Can one rule out a nonconstant invariant on the actual positive integers? A zero-density exception still matters.
 * Can the complete cycle denominator divide the ordinary numerator when extensive parts of the valuation word repeat? The arithmetic investigation starts with [the exact block equation](arithmetic/BLOCKS.md).
 
+## How often must a cycle rise to nearly four times its minimum?
+
+[Signs and short recurrences](descent/PARITY_RANK.md) proposes that for every fixed \(R<4\), a cycle with sufficiently large minimum s must have more than \(s^{0.002}\) odd states above \(Rs\). A collision between two sums of words gives a recurrence, whose specialization at minus one has very small Mahler measure. Lifting from signs to the original words constrains the possible periods. [Lean](descent/Direct63ParityRank.lean) checks the sign lift, the transfer and the numerical margins. The proof uses two external number-theoretic results and does not exclude cycles with many larger visits.
+
 ## Could a single light residue class certify universal convergence?
 
 [Conditioning at an integer](symbolic/Symbolic63Singular.md) gives a proposed recovery of the integer, a power of two and the whole reverse path almost surely from one ternary observation. At resolution r each law loses \(\frac12\ln r+O(1)\) of entropy relative to the uniform distribution. [Lean](symbolic/Symbolic63Singular.lean) checks the finite path and clock comparisons.
