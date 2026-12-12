@@ -194,3 +194,15 @@ controls their representations by applying the same count on earlier
 dates. [The Lean file](Direct63Directions.lean) checks the two finite
 weighted calculations and the numerical rate. The asymptotic
 inequality, including arithmetic separation, is a written proof.
+
+## How crowded can the rotation samples be?
+
+[The frequency calculation](CROWDING.md) accompanies the two rotation
+tests in [SPREAD](../arithmetic/SPREAD.md). Unless its four-term count
+is already large, neighboring sample frequencies have subpower average
+multiplicity, even on each long subinterval in one row. A physical
+window under the fourfold hypothesis would then have to concentrate
+almost all of its sampled fourth-power Fourier mass on a polynomially
+sparse set of frequencies. The rational product step is
+[kernel checked](Direct63Cluster.lean). This still leaves the required
+upper bound for those exceptional Fourier weights open.
