@@ -189,7 +189,13 @@ Collatz is immediate. If Collatz fails, both colors have positive lower
 density by the [fixed-target predecessor theorem](https://www.proofatlas.ai/papers/positive-lower-density-collatz-predecessors/paper-v1.pdf)
 applied to 1 and to the ternary unit after an odd step from a nonconverger.
 
-The proof is analytic and has not been formalized here. It deliberately
-covers finite edge defects, so this lower bound cannot by itself exclude
-a second component. A better ordinary upper bound using the exact
-finite-height values is the open step.
+[Boundaries.lean](Boundaries.lean) checks the equivalences among the
+three weighted series in (3) directly for every binary coloring obeying
+the displayed edge equations for positive n. It also checks the exact
+birth identity and a general summability lemma for dyadic pairs. Lean
+4.36.0 with Mathlib v4.36.0 and warnings as errors reports only
+`propext`, `Classical.choice` and `Quot.sound` for `weighted_equivalences`.
+The analytic implications (1), (2), (4) and the cited estimates remain
+written mathematics. The lower bound applies even with finite edge
+defects. An ordinary upper bound using the exact finite-height values
+is the open step.

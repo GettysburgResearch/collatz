@@ -41,3 +41,13 @@ Thus every fixed such band sees the pair with positive lower frequency on an esc
 [Counting divisibility by every divisor](jets/DIVISOR.md) proves a finite bound with the binary entropy of the row as exponent. [Lean](jets/Divisor.lean) verifies the cut and recovery argument. Repeated words attain the exponent up to polynomial factors. Combining this with the scalar estimate gives a proposed law for the exact gcd of the numerator and determinant, with a relative error for small gcd and control of fractional moments. Extending the uniform comparison beyond the entropy threshold on primitive words is open.
 
 [Sampling the parity path](ramanujan/WINDOW.md) gives a proposed joint approximation on any translated interval of length U. A positive fraction of actual bits, the odd counts at those dates, a final odd count and a delayed continuation can be retained in total variation. The comparison uses the linked progression law. Its scale is controlled by U, so it does not decide an individual initial condition.
+
+## Replay the formal results
+
+From the repository root with Lean 4.36.0 on PATH, run
+
+```sh
+python -B research/ordinary-rigidity-20261212/replay.py --mathlib /absolute/path/to/mathlib4
+```
+
+Use the [Mathlib v4.36.0 checkout](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842) with compiled dependencies. The script builds the local files into a fresh temporary directory with warnings as errors and checks the printed axiom lists. Omitting the Mathlib argument runs the stock Lean subset and reports skips. The checks apply only to the stated formal theorems. They do not check analytic estimates in the Markdown files.

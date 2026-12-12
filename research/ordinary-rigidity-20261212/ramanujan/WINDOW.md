@@ -67,3 +67,7 @@ Thus the probability of early stop is \(O(L\exp(-cL^{2\alpha}))\) by Hoeffding a
 ## Limit of the argument
 
 The guarantee ends while the nominal interval still has many inputs. An exceptional orbit can share an arbitrarily long prefix with an ordinary starting point. The argument gives no distributional claim at the isolated completion of that prefix, or beyond passage to a bounded scale. Thus the theorem by itself excludes neither escape nor a nonstandard positive cycle.
+
+## Machine-checked part
+
+[Window.lean](Window.lean) proves the prefix formula and its converse congruence, injectivity on a prefix, and the exact image equivalence for the class-restricted interval with integer endpoints. It also proves `test_factors`, showing that every event of the remaining record on a prescribed prefix factors through the grade and endpoint of the unobserved gap under the indicated date conditions. Lean 4.36.0 with Mathlib, warnings treated as errors, reports only `propext`, `Classical.choice` and `Quot.sound`. The analytic progression theorem, probability estimates and iteration remain written arguments.
