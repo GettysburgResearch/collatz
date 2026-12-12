@@ -31,9 +31,13 @@ and uniformity over trajectories. In particular \([0,C_W]\) works at
 the low end. This does not prescribe the exact low residue or give a
 positive lower proportion. For the special word 11 see the stronger
 proportion statement in [Pointwise63Sparse.md](Pointwise63Sparse.md).
-The new input is the [arithmetic interval bound](Pointwise63Intervals.md),
-which handles a long run near a signed cycle by charging only its
-endpoint data. No restriction on negative cycles is needed.
+The [arithmetic interval bound](Pointwise63Intervals.md) handles a
+long run near a signed cycle by charging only its endpoint data.
+The order and interval method have a close precedent in
+[Lyapunov Weaver, Paper 15, v2, Theorem 9](https://rstation.ai/problems/collatz/papers/15)
+on periodic odd-exponent dictionaries. Here the quantity counted is
+visits of binary words at low positions in the physical states.
+No restriction on negative cycles is needed.
 
 ## 1. A finite avoidance interval has at most three pieces
 

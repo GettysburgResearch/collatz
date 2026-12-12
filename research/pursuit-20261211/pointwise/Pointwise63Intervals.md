@@ -26,6 +26,21 @@ the size condition at the scale under test. The positions of the
 exceptional scales are ineffective. This gives no positive lower
 density and leaves escape and nontrivial cycles open.
 
+### Prior work
+
+[Lyapunov Weaver, Paper 15, v2, Theorem 9](https://rstation.ai/problems/collatz/papers/15)
+already establishes the order \(\log t\,\log\log t\) for counted
+periodic pieces in odd-exponent words, even for positive rational
+starts with an adaptive dictionary under a total division budget.
+In particular the even-departure order has this precedent. The methods
+share cancellation, ordered rounding and the Evertse–Ferretti interval
+theorem. No novelty claim for that order or those ingredients is
+intended here. Our formulation counts dyadic scales over **all** signed
+representations satisfying (2), with a time-prefix nonvanishing test.
+We give an explicit coefficient for discrepancies at varying shortcut
+shifts and apply the signed bound to
+[binary windows](Pointwise63Frequency.md).
+
 ## 1. An arithmetic interval bound
 
 Let \(m\ge1\) be an integer. Let \(q(0)=0\) and let successive
