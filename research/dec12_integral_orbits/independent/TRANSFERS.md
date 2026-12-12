@@ -297,3 +297,7 @@ proves (1) uniformly by contradiction along sequences.
 interval arithmetic to verify the comparisons. The
 ineffectivity comes from (4), so the result supplies no
 concrete integer cutoff for pointwise descent.
+
+[Transfers.lean](Transfers.lean) proves the inductive assembly
+of (2)–(3), including the equality of the two integer
+corrections after removing their respective multipliers.
