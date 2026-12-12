@@ -57,3 +57,9 @@ Use the [Mathlib v4.36.0 checkout](https://github.com/leanprover-community/mathl
 [The formal high-state result](iris/CHANGE_BOARD.md) now includes rational seeds and a statement directly on ordinary inputs. For m = 2^k odd states all at least 4^m, Lean checks at least 3^k/2^52 total digit changes in the specified leading prefixes, and the same lower bound over the whole states.
 
 [The inverse parity law](jets/DYADIC.md) proposes a summable Fourier power estimate on the entire dyadic character group, uniformly on any compact interval of biases inside (0,1). It implies that sufficiently many independent additive copies have a continuous density. The argument follows a lifted frequency past a return to ordinary size and uses a classical two-logarithm bound.
+
+## At the full determinant
+
+[Full determinant Fourier bound](jets/FULL.md) proposes uniform decay for every nontrivial character of the cycle numerator, including on the primitive law, in the range of a possible integer cycle. A sufficiently high fixed convolution power is relatively equidistributed modulo the entire determinant. The high power uses independent copies. Determining whether the residue zero occurs even once for a **single primitive word** is open.
+
+[Progressions with large spacing](ramanujan/PROGRESSIONS.md) compares the mean of an orbit invariant in each residue class with the global mean, averaged in square over the classes. The odd modulus can be a fixed power of the cofactor length under the specified factor restriction. [Simultaneous displacement estimates](noether/SMOOTH_SHADOWS.md) control the frequency with which changing the source by a multiple of a divisor of a common smooth number preserves the endpoint and exact count. Both arguments rely on the cited merger estimates, and neither gives uniform control at a designated integer.
