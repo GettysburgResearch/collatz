@@ -68,3 +68,17 @@ With Lean 4.36.0 and the Mathlib environment specified in [the marked-interval r
 ## Ordinary samples of the ternary density
 
 [Sampling](grid/DYNAMICS_SAMPLING.md) proposes convergence in distribution and for small positive moments of the trace on ordinary odd integers. The elementary counting part controls the proportion of labels receiving a large contribution from long inverse words of a given kind. [DynamicsSampling.lean](grid/DynamicsSampling.lean) verifies the score inequalities. Exceptional labels could still determine the first moment.
+
+## Binary truncations and boundaries
+
+[Zero entropy](boundary/BOUNDARY_ENTROPY.md) gives a proposed subexponential bound on the number of words passing a finite collision test. Every persistent boundary between two invariant colors passes. The proof uses the positive-entropy normality argument of PR 230, Host's theorem, and the cited counted-fusion estimate. [BoundaryCollision.lean](boundary/BoundaryCollision.lean) checks the finite affine rule and necessity of the test.
+
+[Finite labels](boundary/FINITE_LABELS.md) classifies the expansions whose lower dyadic truncations use finitely many balanced classes. The proposed answer is exactly the expansions ending in zeros or eventually alternating. [PrefixRigidity.lean](boundary/PrefixRigidity.lean) and [PrefixWindow.lean](boundary/PrefixWindow.lean) verify the explicit parity-count cutoff and the implication from bounded counts to the two eventual patterns. Finitely many component colors need not give finitely many balanced classes.
+
+## Additive relations and Fourier estimates
+
+[Fourier restriction](rotation/RESTRICTION.md) proposes quantitative concentration bounds for sums of independently sampled points. For a trajectory of polynomial length above S, moment order $O(\log(2/\epsilon))$ suffices for exponent $1-\epsilon$, without any upper height bound. A separate version works for every simple path. [Sieve.lean](rotation/Sieve.lean) checks the finite separated-frequency inequality.
+
+[Erasure projections](sums/ERASURE_PROJECTIONS.md) proposes that even a disconnected observation of sufficiently many parity dates recovers the segment up to subexponential side information, on segments of comparable heights. The argument uses the Subspace Theorem. [Iterated sums](sums/SATURATION.md) gives an alternative proof of a result already in PR 230 §6 and applies it to these projections. The existence of sufficiently long progressions at the required precision is unresolved.
+
+[Two sparse windows](interpolation/SPARSE_WINDOW.md) gives a proposed fixed fractional rank loss among products of digit indicators under stated sparsity hypotheses. [SparseWindowDet.lean](interpolation/SparseWindowDet.lean) checks the determinant estimate and constants.
