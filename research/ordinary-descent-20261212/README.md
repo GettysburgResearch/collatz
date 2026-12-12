@@ -195,6 +195,9 @@ The following notes give ways of testing that gap.
   gives the uniform lower bound \(c_\eta m\min(m,K)^{1-\eta}\)
   for the number of changes in the low K bits of \(d3^t\),
   \(0\le t<m\), for every odd d and every positive \(\eta\).
+  A [second Lean theorem](noether/powers/ORBIT.md) bounds digit
+  changes directly on every finite segment of odd Collatz
+  states and every period.
   A [packing argument](noether/MACRO.md)
   and [branching across scales](noether/BRANCHING.md) give
   [density-one bounds](noether/FULL_ROWS.md) for each fixed pattern.

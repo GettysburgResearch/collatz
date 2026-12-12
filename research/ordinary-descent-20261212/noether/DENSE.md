@@ -380,9 +380,11 @@ the periodic extension precede the first lap. This proves (4).
 
 ### Verification boundary
 
-The [alternative proof](powers/README.md) of (1) and (2) uses
+The [alternative proof](powers/README.md) of (1) and (2) and the
+[orbit argument](powers/ORBIT.md) for (3) and (4) use
 a separate toolchain. The complete theorems
 [PowerChanges.dense and PowerChanges.powers](powers/PowerArithmetic.lean)
+and [PowerChanges.orbit](powers/PowerOrbit.lean)
 were replayed locally, including the use of the pinned formalized
 Subspace Theorem. The reported dependencies are propext,
 Classical.choice and Quot.sound. The distinction below concerns

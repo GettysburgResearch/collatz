@@ -1,4 +1,4 @@
-"""Rebuild both proofs in a fresh directory with the current external Lean environment."""
+"""Rebuild the powers and Collatz digit proofs in a fresh directory with the current external Lean environment."""
 import os
 from pathlib import Path
 import re
@@ -13,6 +13,11 @@ TARGETS = {
     "PowerArithmetic": [
         "PowerChanges.dense", "PowerChanges.powers", "PowerChanges.Small.budget"
     ],
+    "RunTransfer": [
+        "Runs.stay_near", "Runs.orbit_transfer",
+        "Runs.stay_multiplier", "Runs.multiplier_transfer",
+    ],
+    "PowerOrbit": ["PowerChanges.orbit"],
 }
 AX = re.compile(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]")
 
@@ -34,7 +39,8 @@ def main():
         env["LEAN_PATH"] = os.pathsep.join(map(str, [build] + libs))
         for stem, expected in TARGETS.items():
             source = stem + ".lean"
-            shutil.copyfile(ROOT / source, build / source)
+            folder = ROOT.parent if stem == "RunTransfer" else ROOT
+            shutil.copyfile(folder / source, build / source)
             cmd = [lean, "-j1", "-DwarningAsError=true", "-o", stem + ".olean", source]
             r = subprocess.run(cmd, cwd=build, env=env, text=True,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -47,7 +53,7 @@ def main():
                 extra = {a.strip() for a in axioms.split(",")} - AXIOMS
                 if extra:
                     raise RuntimeError(f"{name} depends on {extra}")
-    print("Checked two files and four axiom lists.")
+    print("Checked four files and nine axiom lists.")
 
 
 if __name__ == "__main__":

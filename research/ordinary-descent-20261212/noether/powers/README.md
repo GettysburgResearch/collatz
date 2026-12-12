@@ -1,6 +1,6 @@
 # Almost quadratic growth in windows of powers of three
 
-The two Lean files here prove the following theorem.
+The first two Lean files here prove the following theorem.
 
 For a nonnegative integer \(n\), write \(b_j(n)\) for binary
 digit \(j\) starting at \(j=0\), with \(b_{-1}=0\) and zeros
@@ -34,6 +34,17 @@ The run method and a lower bound of order \(m^{3/2}\) for total
 changes of the initial powers are due to
 [Jessica Liu, §§4–9](https://aixiv.online/pdf/2612.03224v3).
 
+For consecutive positive odd Collatz states let
+\(L(n)=1+\lfloor\log_2 n\rfloor\).
+A third Lean file proves the stronger finite inequality
+\[
+ \boxed{\sum_{t<N}\min(L(X_t),N-t)^{1-\eta}
+          \ \le\ D_\eta \sum_{t<N} C(X_t)}                         \tag{7}
+\]
+for every \(N\), as well as the high-interval and complete-period
+estimates in [DENSE.md](../DENSE.md). See [ORBIT.md](ORBIT.md)
+for these statements and the proof.
+
 ## Formal statements
 
 [PowerArray.lean](PowerArray.lean) defines the binary statistic
@@ -43,7 +54,9 @@ one integer statement named Budget.
 
 [PowerArithmetic.lean](PowerArithmetic.lean) proves that integer
 statement using the formalized Subspace Theorem, and discharges
-the hypothesis. The main declarations have the following names.
+the hypothesis. [PowerOrbit.lean](PowerOrbit.lean) uses the same result and
+[RunTransfer.lean](../RunTransfer.lean) for the trajectory
+estimates. The main declarations have the following names.
 
 | Declaration | Result |
 |---|---|
@@ -51,6 +64,7 @@ the hypothesis. The main declarations have the following names.
 | PowerChanges.powers | Lower bounds for total changes and twice the number of ones |
 | PowerChanges.change_ones | \(C(n)\le2s_2(n)\) |
 | PowerChanges.Small.budget | Uniform integer estimate (4) below |
+| PowerChanges.orbit | (7) and its two corollaries |
 
 The existence of a constant is qualitative. Neither the theorem
 nor the code gives an effective \(c_\eta\). This result is about
@@ -63,7 +77,7 @@ The arithmetic file uses
 at the commit pinned below, including its Lake manifest. This
 requires Lean 4.35.0-rc3 and Mathlib at commit
 5e0c4e5239cb0a2d86d68a884bf52cfd963fce22. Use a separate
-checkout of that project for this pair of files. From this
+checkout of that project for these files. From this
 directory, with Git, elan, and Python 3 installed, run
 
     here="$PWD"
@@ -78,12 +92,12 @@ directory, with Git, elan, and Python 3 installed, run
 If the dependencies are already built, run the last command
 from that checkout with the absolute path to
 [replay.py](replay.py). The script uses a fresh directory,
-compiles with warnings treated as errors, and checks four
+compiles with warnings treated as errors, and checks nine
 printed axiom lists against the set consisting of propext,
 Classical.choice and Quot.sound. These are also the only
-axioms reported by the two final theorems in the local replay.
+axioms reported by the three final theorems in the local replay.
 
-## A proof matching the Lean files
+## Proof of the powers result
 
 ### 1. Vertical runs
 
