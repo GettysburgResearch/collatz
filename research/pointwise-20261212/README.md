@@ -113,3 +113,11 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 [Separation of normalized products](products/PRODUCTS.md) gives an explicit lower bound on integer linear forms in the logarithms of normalized trajectory values. The proof from the shortcut recurrence to the inequality is checked in [OrbitProducts.lean](products/OrbitProducts.lean) and [LogMoments.lean](products/LogMoments.lean). A written counting argument then gives near-full multiplicative rank on short high segments at dates with distinct positive odd counts.
 
 [Several high segments](sums/SEVERAL_PATHS.md) uses the support estimates of PR 229 to charge a shared set of copied words just once, under a condition on the starting heights modulo the group of net height changes. The unresolved case includes excursions with the same initial height.
+
+[Prime powers shared with neighboring states](products/REUSE.md) account for a vanishing fraction of log height on average within any radius smaller than logarithmic by a factor tending to infinity. [The rank theorem](products/RANK.md) uses this with a theorem of Reis and Rothvoss on preserving distances. It gives a proposed lower bound of order $(\log m)^2/\log\log m$ on the multiplicative rank of any fixed positive proportion of m odd states in a primitive cycle. [SharedLevels.lean](products/SharedLevels.lean) checks the finite collision inequality and the obstruction for two ratios. The estimates also apply to paths with distinct states under the conditions in the notes.
+
+[Differences across low returns](sums/COPY_DIFFERENCES.md) proposes an extension of the repeated-word estimates to arbitrary height profiles when the normalized differences are independent. A sufficient test involves only the offsets of the copies and their first mismatch times.
+
+[Dyadic poles](grid/DYNAMICS_DYADIC.md) gives a test for escape using only noninteger singularities. The predicted tail grows by a logarithmic factor if any path escapes. [DynamicsDyadic.lean](grid/DynamicsDyadic.lean) checks the contact separation.
+
+[Arbitrary tangent forms](interpolation/PROJECTIVE_PACKING.md) extends the interpolation obstruction beyond linear functions of the ratio of logarithms. [ProjectivePacking.lean](interpolation/ProjectivePacking.lean) checks the denominator argument and the count.
