@@ -189,3 +189,7 @@ In particular if a binary label is invariant above a fixed height and has mean s
 [Moving digit windows](surplus/ACTIVITY.md) proposes a concentration theorem for the realized information in a short digit window of an additive independent sum. It holds uniformly in the number of summands. The application to Syracuse gaps currently fixes the total of each block.
 
 [Horizontal sections of the digit board](iris/SLICES.md) and [the capacity estimate](iris/LOGCAPACITY.md) propose a lower bound of order at least m^(1/4) log m log log m for the displacement constant H(h), where m is the bit length of h. [Sparse digits and valuations](iris/BASES.md) gives an independent application of the arithmetic argument to powers and factorials in suitable bases. This latter bound does not apply to powers of three in binary.
+
+[Long small phases](iris/CARRIES.md) force many nonzero integer carries after a departure, with a bound on the sum of logarithmic costs even for overlapping time intervals. This is a possible way to control rare frequencies.
+
+[Rotation of a ternary window](ramanujan/ROTATE.md) proves a conditional smoothing inequality with a cost proportional to the remaining entropy deficit. It includes a direct proof of a power bound on refinement information for homogeneous blocks with surplus entropy. The additional random rotation and high-probability spreading hypotheses in the last section are separate conditions.
