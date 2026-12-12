@@ -103,3 +103,5 @@ For comparison, [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/
 [Addition in residue groups](sums/ERASURE_SMOOTHING.md) bounds point probabilities when combining independent launches observed at disconnected dates. [ErasureSmoothing.lean](sums/ErasureSmoothing.lean) gives the finite counting lemmas.
 
 [The tilted ternary potential](grid/DYNAMICS_RIESZ.md) isolates escape in the tail of a single nonnegative random variable. Vanishing of the weak first-moment tail remains open. [DynamicsRiesz.lean](grid/DynamicsRiesz.lean) checks the finite pole separation, clipping and crossing arguments.
+
+[Fast stabilization of rounded distances](distances/FAST_SECTIONS.md) replaces the earlier implicit time by a polynomial bound under a finite-type estimate. For two actual folded paths, the values of the resulting bounded profiles at a fixed phase occupy at most $O(H^{0.906})$ positions in any interval of H integers. [FastSections.lean](distances/FastSections.lean) checks the local comparisons, bounded chain and tag conditions.
