@@ -110,3 +110,5 @@ python -B riemann/check_bridge_trace.py
 [A hitting law for simultaneous fusion](synchronization/RANGE.md) gives a proposed relative asymptotic uniformly over all times, in terms of the range of odd counts at a single observation date. It includes [a uniform pair clock argument](synchronization/CLOCK.md) and [bounds on the range](synchronization/EXTREMES.md) using the Haar inverse-path threshold.
 
 [Escape weights from the trit trace](riemann/FLUX.md) proposes a formula for all positive weights of escaping components, via successive differences of convex functionals. Vanishing of the limiting difference for one strictly convex test would rule out escape.
+
+[The inverse entropy ceiling](trit/INVERSE.md) proposes the exact value Θ∞ = θ* ≈ 0.609089768 for the best inverse odd frequency at almost every ternary unit. Its main lemma is [stationary rigidity for adaptive carry processes](trit/STATIONARY.md). It uses a coupling with sparse interventions. [A complementary Fourier gap](kepler/FOURIER_GAP.md) uses the Subspace Theorem and is independent of that proof.
