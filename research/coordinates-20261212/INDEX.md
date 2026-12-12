@@ -319,6 +319,11 @@ predicts $(3/2)^{k+o(k)}$ starts for k even departures and
 locates them on the exponential scale, using the inverse entropy
 arguments in PR 231.
 
+[Auxiliary moduli](horizon/AUXILIARY.md) gives entropy dimension one
+away from two and three for any ergodic stationary process of
+positive parity entropy. It obtains a conditional Haar measure on
+cosets if the exterior bits do not determine every missing block.
+
 [Alternating digit blocks](horizon/ALTERNATING.md) uses
 both directions of a stationary law of ternary digits to prove
 full entropy dimension of the dyadic carry when the digit process
@@ -364,11 +369,16 @@ still leaves a complete binary period.
 
 [Uniform Fourier convergence](section/BOUNDARY.md) proposes
 uniform convergence on the whole circle for the harmonic series
-of a centered invariant mark. It uses a
+of a centered mark with power-decaying errors along edges. It uses a
 [dyadic approximation test](section/DYADIC_ARCS.md) for
 a large correlation with any joint endpoint and count test.
 The two-lift comparison there is based on the Subspace Theorem
 and the S-unit equation theorem.
+
+[Disk algebra tests](section/DISK.md) express the full question
+as a kernel problem and the escape question as range membership
+for a compact perturbation. [Disk.lean](section/Disk.lean)
+checks a finite coefficient criterion.
 
 [Neighboring orbits](section/NEIGHBORS.md) proposes an asymptotic
 formula for how often two starts reach **different components**.
@@ -544,6 +554,12 @@ identify a second contribution to the prime trace, still
 detecting escapes after the integer term is subtracted.
 
 ## Fourier moments for many inputs
+
+[Wiener norm](backward/WIENER.md) proposes an exponential saving
+over the square-root scale for the Fourier one-norm of terminal
+parity, even summing the norms at separate grades.
+[Finite checks](backward/check_wiener.py) verify the matrix
+identities, including carries.
 
 [Exact carry sums](horizon/CARRY.md) gives a strict exponential gain
 over a congruence estimate when a rational sum of four carries is

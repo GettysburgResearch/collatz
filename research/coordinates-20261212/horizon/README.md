@@ -46,6 +46,21 @@ descent theorem is claimed.
   unconditional bound for the number of interrupted runs
   in [SPANS](../section/SPANS.md).
 
+## Positive entropy and arithmetic
+
+- [ALTERNATING](ALTERNATING.md) shows that a stationary
+  ergodic ternary digit law with positive entropy forces
+  full dyadic entropy dimension of the carry obtained by
+  multiplying by three. Thus for any fixed base-three normal
+  real H, only a zero-density set of grades k can give a
+  corrected height \(3^kH\) with bounded displacement.
+- [AUXILIARY](AUXILIARY.md) shows that every positive-entropy
+  ergodic parity limit of an ordinary shortcut trajectory
+  has full entropy dimension at arbitrary moduli prime to
+  six. Under an erasure condition the residue law given the
+  entire tape is translation invariant above a fixed finite
+  modulus. For iid parity it is independent Haar.
+
 ## Exact counts
 
 - [GRADES](GRADES.md) gives a binomial local limit for
@@ -58,6 +73,11 @@ descent theorem is claimed.
   growth rate of the minimum heights in later rows. This uses
   the entropy bounds in PR 231. The finite rank and diameter
   statements are verified in [Minimum.lean](Minimum.lean).
+- [WIDTH](WIDTH.md) gives the exponential count in windows of
+  displacement from a synchronized height, for the range of
+  inverse frequencies from zero through one half. It also
+  describes the empirical parity on paths attaining the
+  overall exponent, under the entropy inputs indicated there.
 - [TRANSFER](TRANSFER.md) proves that each fixed synchronized
   row contains only finitely many of the translates
   \(3^h(z+1)-1\) of a fixed integer z. It gives an exact

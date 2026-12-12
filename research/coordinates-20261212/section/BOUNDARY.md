@@ -1,13 +1,13 @@
 # Uniform Fourier convergence for harmonic weights on the integer orbits
 
 **Proposed written theorem.** Let $h$ be a bounded complex function
-on positive integers, with mean p on initial segments. Suppose
+on positive integers. Suppose
 for some $\kappa>0$,
 $$
                h(x)-h(Tx)=O(x^{-\kappa}),\qquad
                T(2x)=x,\quad T(2x+1)=3x+2 .
 $$
-Then
+Then h has a mean p on initial segments and
 $$
     \boxed{\quad
        \sum_{x\ge1} \frac{h(x)-p}{x}\,e(\theta x)
@@ -19,7 +19,7 @@ these coefficients has continuous boundary values on the whole
 closed disk. We can take all component indicators simultaneously
 as one vector in $\ell^1$ when their probabilities sum to one.
 The proof works for a bounded function into any complex Banach
-space with convergence of its averages in norm.
+space. The argument also proves convergence of its averages in norm.
 
 The inputs are the proposed estimates [DYADIC_ARCS](DYADIC_ARCS.md),
 the dyadic mask bound of [CLOCK](../horizon/CLOCK.md), and
@@ -30,7 +30,9 @@ bound for the sum over **many** octaves at once. Just using
 a pointwise inverse square root in the log size of each
 octave would not give (1).
 
-Write $f=h-p$ and scale by a constant so that $|f|\le1$.
+First use an arbitrary constant p in $f=h-p$, taking zero
+until the choice is made in §2. We can scale by a constant
+so that $|f|\le1$.
 For a real interval $I=[u,v)$ on the base-two log axis write
 $$
         S(I,\theta)=\sum_{2^u\le x<2^v} f(x)e(\theta x)/x .
@@ -78,13 +80,15 @@ $u-\ell$ unchanged.
 
 ## 2. The zero frequency and its neighborhood
 
-Put $P(v)=S([0,v),0)$ for $v\ge0$. On any fixed bounded
-length interval S at zero tends to zero uniformly as the
-lower endpoint grows, by partial summation and the mean of f.
-Consequently $P(v)-\tfrac12P(v-1)-\tfrac12P(v+\gamma-1)$ tends
-to zero. Its changes on unit or shorter intervals at large
-v are $O_A(v^{-A})$ by (2), so it is itself $O_A(v^{-A})$
-for every A, by summing to infinity.
+Put $P(v)=S([0,v),0)$ for $v\ge0$.
+By (2) at zero, the changes of
+$P(v)-\tfrac12P(v-1)-\tfrac12P(v+\gamma-1)$ on unit or
+shorter intervals at large v are $O_A(v^{-A})$.
+Thus it has a limit with error $O_A(v^{-A})$ for every A,
+by summing to infinity. Replacing h by $h-p$ subtracts
+$p\mu\log2$ from the limit, by the elementary harmonic series
+estimate. Choose p to make this limit zero and henceforth
+use P and S for the centered mark.
 
 The walk with increments $-1,\gamma-1$ equiprobably has
 negative drift and bounded steps. Starting anywhere, its expected
@@ -96,8 +100,24 @@ lies in $[U-1,U)$ and the cumulative expected error from the
 last display is $O(1/U)$ by the visit bound. Iteration is valid
 by first truncating the stopping time, with the remaining term
 tending to zero by the exponential tail at fixed starting v
-and the linear growth bound for P. It follows that
-$\sup_{v\ge U}|P(v)-P(U)|\to0$.
+and the linear growth bound for P. Taking one fixed high U
+first proves that P is bounded.
+
+For clarity, its oscillation on any fixed length interval tends
+to zero at infinity, even for Banach-valued marks. For fixed n
+compare v and $v+\gamma$ after n steps of the same averaging
+equation, at a total error tending to zero as v tends to infinity.
+The two binomial laws of the endpoint indices differ by a shift
+of one, of total variation $O(n^{-1/2})$ by unimodality.
+Boundedness and then $n\to\infty$ give
+$P(v+\gamma)-P(v)\to0$. The one-step equation now gives the
+same with period one. Integer combinations are dense since
+$\gamma$ is irrational, and
+$|P(v+w)-P(v)|\ll |w|+2^{-v}$ uniformly on bounded w.
+A finite net proves the oscillation assertion. Return to the
+stopped walk and increase U. We obtain
+$\sup_{v\ge U}|P(v)-P(U)|\to0$. By partial summation of this
+convergent harmonic series, f has ordinary mean zero.
 In particular
 $$
     B(U)=\sup_{I\subset[U,\infty)} |S(I,0)|\to0,
