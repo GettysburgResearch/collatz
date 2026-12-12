@@ -162,3 +162,15 @@ leading parts in shortcut time. [Packets.lean](waves/Packets.lean)
 checks multiplicities of ordered lists of exponents and the
 final ratio inequality. This remains short of a result at
 a bounded distance from the floor.
+
+## Statistics in a growing band at fixed absolute positions
+
+[Fair words](bands/ABSOLUTE.md) proposes fair frequencies under
+two alternative hypotheses on distinct paths of comparable
+logarithmic height, using sumset saturation in PR 230 and
+Rudolph's theorem. In particular, in a bounded height ratio the
+width can diverge arbitrarily slowly and the band may begin
+at the units bit. This is a frequency **within** the band.
+[Absolute.lean](bands/Absolute.lean) checks the carry and
+interval estimates. [Finite tests](bands/check_absolute.py)
+also exercise the passage to sums.
