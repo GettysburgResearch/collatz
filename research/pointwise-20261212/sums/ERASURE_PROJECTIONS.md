@@ -87,3 +87,5 @@ This product is at least \(2^{-o(L)}\). Otherwise pass to a subsequence with a f
 ## Limit of the result
 
 The projection theorem alone permits a set of rows of cardinality \(2^{aL}\) for \(0<a<1\), even when the observation budget is much larger than L. It gives a recovery rule in terms of information already present in the path. It does not prove that a prescribed positive orbit descends.
+
+[ErasureCoordinates.lean](ErasureCoordinates.lean) checks concatenation of the aggregate block equations and the finite exclusion of an independent relation by the binary divisibility argument. It takes the narrowness inequalities after clearing denominators as hypotheses. Run `lean -DwarningAsError=true ErasureCoordinates.lean` with Lean and Mathlib 4.36. The asymptotic partition and the application of the Subspace Theorem are on paper.
