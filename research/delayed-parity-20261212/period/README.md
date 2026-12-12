@@ -31,3 +31,15 @@ upper estimates nor a general exclusion has been established here.
 ~~~sh
 python3 -B check_period.py
 ~~~
+
+* [RISES](RISES.md) applies the carry transfer to pairs of opposite
+  words across five nested differences. With the same fourfold
+  hypothesis and the additional premise $p\ge s^{1/3-o(1)}$ it
+  gives $0.00743<\liminf f\le\limsup f<0.17562$ for the frequency
+  f of dividing by exactly eight. Without the additional premise,
+  if $f=o(1)$ the upper period exponent is **$0.31161$**.
+  Its integer certificate uses the same Python requirements.
+
+~~~sh
+python3 -B check_rises.py
+~~~

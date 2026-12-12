@@ -17,7 +17,7 @@ separately on each escaping component. Constants are uniform
 under the bounds on the weight and phase there.
 
 Choose $\eta$ as in MOMENTS, using the indicated extra input
-if taking $\eta=0.06500$. We have the endpoint estimate
+if taking $\eta=0.06538$. We have the endpoint estimate
 $$
         |\{\xi:|\widehat\mu_i(\xi)|>s\}|\ll s^{-1/\eta}
                                     \qquad(s>0).                  \tag{1}
@@ -34,7 +34,7 @@ continuous. At equality $j\eta=1$ all finite p are allowed.
 
 In particular the sum of two independent fixed positive-mass
 correction variables has a density in $L^p$ through
-$p<1/0.87$ with the optional exponent. Sixteen summands give
+$p<1/0.86924$ with the optional exponent. Sixteen summands give
 a bounded continuous density at that exponent. Without the
 additional exponent one can take $\eta=1/20$, giving
 $p<10/9$ for pairs, and one can take $\eta>1/20$ for

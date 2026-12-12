@@ -21,7 +21,7 @@ odd departures on n steps. Use natural logarithms.
   the real coordinate at any first-arrival target y and fixed
   pair of clocks below a subcritical slope. The exponent can
   exceed 0.05 using Tao's Proposition 7.3 through [TAO](../harmonic/TAO.md).
-  The alternative 0.065 uses the additional inputs in
+  The alternative 0.06538 uses the additional inputs in
   [FLOOR](../slopes/FLOOR.md).
 * [Interval moments](MOMENTS.md) gives a uniform bound on the
   sum of largest interval masses over **all** escape components,
@@ -44,7 +44,9 @@ odd departures on n steps. Use natural logarithms.
 * [Strict inverse pressure](PRESSURE.md) gives an exponential-scale
   count at a fixed odd proportion p up through $.50349$ at
   record slope $.565$, uniformly in every target prime to three.
-  It gives exponentially small errors for empirical pattern
+  [Two entropy bounds](TWO_ENTROPIES.md) extend the range
+  to $.50616$ at slope $.54$ and $.506$ at slope $.55$.
+  The estimates give exponentially small errors for empirical pattern
   tests on macroscopic pieces of the path. Both bounds are
   conditional on research inputs from PR 230 detailed there.
 * [Fourier decay](FOURIER.md) gives $O((\log T)^{-1/2})$ at

@@ -67,7 +67,21 @@ def exchanges():
     return checks
 
 
+def constants():
+    check(3 ** 6309 < 2 ** 10000)
+    check(10000 ** 10000 < 2 ** 9500 * 6309 ** 6309 * 3691 ** 3691)
+    for y in range(100, 200):
+        if y % 3:
+            hits = [e for e in range(1, 7) if (1 << e) * y % 9 == 4]
+            check(len(hits) == 1)
+            e = hits[0]
+            z = ((1 << e) * y - 1) // 3
+            check(z % 2 == 1 and z % 3 == 1)
+            check(Fraction(3 * z, 3 * z + 1) == 1 - Fraction(1, (1 << e) * y))
+
+
 if __name__ == "__main__":
+    constants()
     count, edge_count = phases()
     check(edge_count > 0)
     print("Matched phases", count)

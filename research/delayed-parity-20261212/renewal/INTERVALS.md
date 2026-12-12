@@ -17,7 +17,7 @@ $$
 In particular a single clock pair is allowed, even with an
 exponentially shrinking interval. For any fixed $\beta'<\alpha$
 the additional input of [FLOOR §1](../slopes/FLOOR.md) gives the
-alternative exponent $0.06500$ when its slope can be chosen above
+alternative exponent $0.06538$ when its slope can be chosen above
 $\beta'$, in particular on the central grades.
 
 We adapt the [PR 231 record calculation](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/riemann/RECORD_CONES.md)

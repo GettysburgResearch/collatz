@@ -65,7 +65,7 @@ $$
 For these upper bounds we use the one-trit comparison
 [TAO (1)](../harmonic/TAO.md), hence Tao's Proposition 7.3.
 With the additional hypotheses of [FLOOR §1](../slopes/FLOOR.md),
-one may use $\eta=0.06500$ if its slope can be chosen above
+one may use $\eta=0.06538$ if its slope can be chosen above
 $\beta'$ in the finite-clock case. No slope requirement is
 needed for this improvement on the limiting measures.
 

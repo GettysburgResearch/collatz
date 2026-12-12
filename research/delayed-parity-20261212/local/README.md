@@ -18,6 +18,10 @@ results awaiting review. The Collatz conjecture remains open.
   interval rearrangement uses the atomless correction law.
   [Finite controls](check_unweighted.py) check phase matching
   and finite exchanges of circle intervals.
+* [GAP](GAP.md) bounds the lower limiting excess above $1/2$
+  in that one-bit test by a positive constant times the 21st
+  power of the failure density. A least failure m would force
+  an excess $\gg 1/m^2$.
 * [FIVE](FIVE.md) uses uniform inputs from one through
   $2^m$, after $5m$ steps. A vanishing lower limit of the
   Cesàro frequency of the terminal residue **8 modulo 9**

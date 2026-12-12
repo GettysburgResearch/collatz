@@ -18,7 +18,9 @@ $$
 $$
 It suffices to prove an upper bound $1/2+o(1)$ on any
 unbounded subsequence, even just for powers of two.
-No such upper bound is proved here.
+No such upper bound is proved here. See [GAP](GAP.md)
+for a lower bound in terms of a single failing start or the
+total density of all failures.
 
 At $X=2^m$ this is the date used by
 [PR 234, One date](https://github.com/GettysburgResearch/collatz/blob/5d9522ba4b2f602a228cb3560ee9b20d4cf57dff/research/integer-fibres-20261212/spectrum/ONE_DATE.md),
