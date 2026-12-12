@@ -239,3 +239,288 @@ theorem one_step {S x y e : Nat} (hs : S > 0) (hy : y%2=1) (he : e > 0)
   exact Nat.le_min.mpr ⟨h,h'⟩
 
 #print axioms one_step
+
+/-- The first arm tests the pair in bits 0,1. The second tests the
+four-bit band 1,...,4. All remaining arms test a seven-bit band. -/
+def Quiet (A x : Nat) : Prop :=
+  match A with
+  | 0 => x % 4 ≠ 3
+  | 1 => x/2%4 ≠ 3 ∧ x/4%4 ≠ 3 ∧ x/8%4 ≠ 3
+  | n+2 => Clear (index (2^n) x)
+
+instance (A x : Nat) : Decidable (Quiet A x) := by
+  cases A with
+  | zero => unfold Quiet; infer_instance
+  | succ n => cases n <;> unfold Quiet <;> infer_instance
+
+def shortValue (x : Nat) : Nat := if x%4 = 3 then 1 else 3
+
+def value (A x : Nat) : Nat :=
+  match A with
+  | 0 => shortValue x
+  | 1 => shortValue x
+  | n+2 => if Clear (index (2^n) x) then shadow (2^n) x else 1
+
+def size (A : Nat) : Nat := 30 * 2^A
+
+theorem value_range {x : Nat} (A : Nat) (hx : x%2=1) :
+    0 < value A x ∧ 2 * value A x ≤ size A := by
+  match A with
+  | 0 => simp only [value,shortValue,size]; split <;> decide
+  | 1 => simp only [value,shortValue,size]; split <;> decide
+  | n+2 =>
+    simp only [value,size,Nat.pow_add]
+    have hp := Nat.two_pow_pos n
+    split <;> rename_i h
+    · have hh := shadow_bounds hp hx h
+      omega
+    · omega
+
+theorem short_step {x y e A : Nat} (ha : A ≤ 1) (hx : x%2=1) (hy : y%2=1)
+    (he : 0<e) (hs : 2^e*y=3*x+1) (hc : Quiet A x) (hd : Quiet A y) :
+    3*shortValue x+3 ≤ 2^e * shortValue y := by
+  by_cases h4 : 4 ≤ e
+  · have hu : 16 ≤ 2^e := Nat.pow_le_pow_right (n:=2) (by decide) h4
+    have hlow : 1 ≤ shortValue y := by unfold shortValue; split <;> decide
+    have hhigh : shortValue x ≤ 3 := by unfold shortValue; split <;> decide
+    have := Nat.mul_le_mul hu hlow
+    omega
+  have he' : e=1 ∨ e=2 ∨ e=3 := by omega
+  have ha' : A=0 ∨ A=1 := by omega
+  rcases he' with rfl | rfl | rfl <;>
+    rcases ha' with rfl | rfl <;>
+    simp only [shortValue, Quiet] at * <;> split <;> (try split) <;> omega
+
+theorem quiet_gain {A x y e : Nat} (hx : x%2=1) (hy : y%2=1) (he : 0<e)
+    (hs : 2^e*y=3*x+1) (hc : Quiet A x) (hd : Quiet A y) :
+    3*value A x+3 ≤ 2^e * value A y := by
+  match A with
+  | 0 => exact short_step (by decide) hx hy he hs hc hd
+  | 1 => exact short_step (by decide) hx hy he hs hc hd
+  | n+2 =>
+    simp only [Quiet] at hc hd
+    simp only [value, ite_eq_left hc, ite_eq_left hd]
+    exact one_step (Nat.two_pow_pos n) hy he hs hc hd
+
+theorem pair_of_loud {A x : Nat} (h : ¬Quiet A x) :
+    ∃ j, A ≤ j ∧ j+1 ≤ A+6 ∧ x / 2^j % 4 = 3 := by
+  match A with
+  | 0 => exact ⟨0,by decide,by decide,by simp only [Quiet] at h; simpa using h⟩
+  | 1 =>
+    simp only [Quiet] at h
+    by_cases h₁ : x/2%4=3
+    · exact ⟨1, by decide, by decide, h₁⟩
+    by_cases h₂ : x/4%4=3
+    · exact ⟨2, by decide, by decide, h₂⟩
+    exact ⟨3, by decide, by decide, show x/8%4=3 by omega⟩
+  | n+2 =>
+    have hb (r : Nat) (hh : r ≤ 5)
+        (he : index (2^n) x / 2^(r+2) % 4 = 3) :
+        ∃ j, n+2 ≤ j ∧ j+1 ≤ n+2+6 ∧ x / 2^j % 4 = 3 := by
+      refine ⟨n+(r+2),by omega,by omega,?_⟩
+      rw [Nat.pow_add,← Nat.div_div_eq_div_mul]
+      unfold index at he
+      have hr : r=0 ∨ r=1 ∨ r=2 ∨ r=3 ∨ r=4 ∨ r=5 := by omega
+      rcases hr with rfl|rfl|rfl|rfl|rfl|rfl <;> omega
+    apply Classical.byContradiction
+    intro hf
+    apply h
+    unfold Quiet Clear
+    exact ⟨fun h' => hf (hb 0 (by decide) h'),fun h' => hf (hb 1 (by decide) h'),
+      fun h' => hf (hb 2 (by decide) h'),fun h' => hf (hb 3 (by decide) h'),
+      fun h' => hf (hb 4 (by decide) h'),fun h' => hf (hb 5 (by decide) h')⟩
+theorem clean_aux {u v x y a b : Nat} (hu : 2*u ≤ b) (hb : b≤x) (hp : b>0)
+    (hs : a*y=3*x+1) (ha : a>0) (hg : 3*u+3 ≤ a*v) :
+    (b+1) * y * u ≤ b*x*v := by
+  have h₁ := Nat.mul_le_mul_left x hu
+  have h₂ := Nat.mul_le_mul_right u hb
+  have h₃ := Nat.mul_le_mul_left u hb
+  have h₄ : u ≤ x*u := by
+    have hx : x > 0 := by
+      omega
+    exact Nat.le_mul_of_pos_left u hx
+  apply Nat.le_of_mul_le_mul_left (c:=a) _ ha
+  calc
+    _ = (b+1) * (3*x+1) * u := by rw [←hs]; ac_rfl
+    _ ≤ b*x*(3*u+3) := by
+      grind
+    _ ≤ b*x*(a*v) := Nat.mul_le_mul_left _ hg
+    _ = _ := by ac_rfl
+
+theorem paid_aux {u v x y a b : Nat} (hu : 2*u ≤ b) (hv : 0<v)
+    (hs : a*y=3*x+1) (ha : 2 ≤ a) (_hx : 0<x) :
+    y*u ≤ b*x*v := by
+  have hl := Nat.mul_le_mul_right y ha
+  have hp : y ≤ 2*x := by omega
+  calc
+    _ ≤ (2*x)*u := Nat.mul_le_mul_right _ hp
+    _ = (2*u)*x := by ac_rfl
+    _ ≤ b*x := Nat.mul_le_mul_right _ hu
+    _ ≤ b*x*v := Nat.le_mul_of_pos_right _ hv
+
+def hit (A x : Nat) : Nat := if Quiet A x then 0 else 1
+
+theorem paid_step {A x y e : Nat} (hx : x%2=1) (hy : y%2=1) (he : 0<e)
+    (hs : 2^e*y=3*x+1) (hb : size A ≤ x) :
+    (size A+1)*y*value A x ≤
+      size A*x*value A y*(size A+1)^(hit A x + hit A y) := by
+  have hu := (value_range A hx).2
+  have hv := (value_range A hy).1
+  have hw := (value_range A hx).1
+  by_cases ht : Quiet A x ∧ Quiet A y
+  · have hh : hit A x + hit A y = 0 := by simp [hit,ht.1,ht.2]
+    rw [hh,Nat.pow_zero,Nat.mul_one]
+    exact clean_aux hu hb (by omega) hs (Nat.two_pow_pos _) (quiet_gain hx hy he hs ht.1 ht.2)
+  · have hh : 1 ≤ hit A x + hit A y := by
+      unfold hit
+      by_cases hc : Quiet A x
+      · have hd : ¬Quiet A y := fun h => ht ⟨hc,h⟩
+        simp [hc,hd]
+      · rw [ite_eq_right hc]; omega
+    have hp := Nat.pow_le_pow_right (n:=size A+1) (by omega) hh
+    rw [Nat.pow_one] at hp
+    have hc := paid_aux hu hv hs (Nat.le_pow he) (by omega)
+    rw [Nat.mul_assoc, Nat.mul_comm (size A+1)]
+    exact Nat.mul_le_mul hc hp
+
+def hits (A : Nat) (x : Nat → Nat) : Nat → Nat
+  | 0 => hit A (x 0)
+  | n+1 => hits A x n + hit A (x (n+1))
+
+def chain (A : Nat) (x : Nat → Nat) (n : Nat) : Prop :=
+  (∀ i, i ≤ n → x i % 2 = 1 ∧ size A ≤ x i) ∧
+  (∀ i, i < n → ∃ e, 0 < e ∧ 2^e * x (i+1) = 3*x i + 1)
+
+theorem hits_pos {A n : Nat} {x : Nat → Nat} : hit A (x n) ≤ hits A x n := by
+  cases n <;> simp [hits]
+
+theorem telescoped {A n : Nat} {x : Nat → Nat} (hc : chain A x n) :
+    (size A+1)^n * x n * value A (x 0) * (size A+1)^hit A (x n)
+      ≤ (size A)^n * x 0 * value A (x n) * (size A+1)^(2*hits A x n) := by
+  induction n with
+  | zero =>
+    simp only [Nat.pow_zero,Nat.one_mul,hits]
+    exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by omega) (by omega))
+  | succ n ih =>
+    have h := ih ⟨fun i hi => hc.1 i (by omega),fun i hi => hc.2 i (by omega)⟩
+    obtain ⟨e,he,hstep⟩ := hc.2 n (by omega)
+    have hx := hc.1 n (by omega)
+    have hy := hc.1 (n+1) (by omega)
+    have hh := paid_step hx.1 hy.1 he hstep hx.2
+    have hm := Nat.mul_le_mul h hh
+    have hp := (value_range A hx.1).1
+    have hpos : 0 < x n * value A (x n) * (size A+1)^hit A (x n) :=
+      Nat.mul_pos (Nat.mul_pos (by have hnx:=hx.1;omega) hp) (Nat.pow_pos (by omega))
+    apply Nat.le_of_mul_le_mul_right _ hpos
+    rw [hits,Nat.mul_add 2, Nat.pow_succ (size A+1) n, Nat.pow_succ (size A) n,
+      Nat.pow_add (size A+1) (2*hits A x n),Nat.two_mul (hit A (x (n+1))),
+      Nat.pow_add (size A+1) (hit A (x (n+1)))]
+    rw [Nat.pow_add] at hm
+    have hh' := Nat.mul_le_mul_right ((size A+1)^hit A (x (n+1))) hm
+    simpa only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] using hh'
+
+theorem bernoulli (b n : Nat) : (b+n)*b^n ≤ b*(b+1)^n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Nat.pow_succ, Nat.pow_succ]
+    have hs : (b+(n+1))*b ≤ (b+n)*(b+1) := by grind
+    have hh := Nat.mul_le_mul_right (b^n) hs
+    have hh' := Nat.mul_le_mul_right (b+1) ih
+    apply Nat.le_trans _ (show (b+n)*b^n*(b+1) ≤ b*((b+1)^n*(b+1))
+      from by simpa only [Nat.mul_assoc] using hh')
+    simpa only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] using hh
+
+theorem block_gain (n b : Nat) (hb : b>0) : 2^(n/b)*b^n ≤ (b+1)^n := by
+  have ht : 2*b^b ≤ (b+1)^b := by
+    apply Nat.le_of_mul_le_mul_left _ hb
+    have h := bernoulli b b
+    rw [← Nat.two_mul] at h
+    simpa only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm] using h
+  have hh := Nat.pow_le_pow_left ht (n/b)
+  rw [Nat.mul_pow,← Nat.pow_mul,← Nat.pow_mul] at hh
+  have hu := Nat.mul_le_mul hh (Nat.pow_le_pow_left (Nat.le_succ b) (n%b))
+  rw [Nat.mul_assoc,← Nat.pow_add,← Nat.pow_add,Nat.div_add_mod] at hu
+  exact hu
+
+theorem charges {A n : Nat} {x : Nat → Nat} (hc : chain A x n) :
+    2^(n/size A) ≤ x 0 * 2^((A+5)*(2 * hits A x n)) := by
+  have h := telescoped hc
+  have he := hc.1 n (by omega)
+  have hv := (value_range A he.1).2
+  have hu := (value_range A (hc.1 0 (Nat.zero_le n)).1).1
+  have hs : size A > 0 := Nat.mul_pos (by decide) (Nat.two_pow_pos _)
+  have hz : 0 < (size A)^n * x n := Nat.mul_pos (Nat.pow_pos hs) (by omega)
+  have hb : size A + 1 ≤ 2^(A+5) := by
+    unfold size
+    rw [Nat.pow_add]
+    have := Nat.two_pow_pos A
+    omega
+  have hl := block_gain n (size A) hs
+  apply Nat.le_of_mul_le_mul_left _ hz
+  calc
+    _ = 2^(n/size A)*(size A)^n*x n := by ac_rfl
+    _ ≤ (size A+1)^n*x n := Nat.mul_le_mul_right _ hl
+    _ ≤ (size A+1)^n*x n*value A (x 0) := Nat.le_mul_of_pos_right _ hu
+    _ ≤ (size A+1)^n*x n*value A (x 0)*(size A+1)^hit A (x n) :=
+      Nat.le_mul_of_pos_right _ (Nat.pow_pos (by omega))
+    _ ≤ _ := h
+    _ ≤ (size A)^n*x 0*x n*(2^(A+5))^(2*hits A x n) :=
+      Nat.mul_le_mul (Nat.mul_le_mul_left _ (by omega)) (Nat.pow_le_pow_left hb _)
+    _ = _ := by rw [Nat.pow_mul 2 (A+5)]; ac_rfl
+
+/-- Finite, uniform-in-start counting bound. Every charged date contains
+    two adjacent ones in the requested band by pair_of_loud. -/
+theorem count_bound {A n : Nat} {x : Nat → Nat} (hc : chain A x n) :
+    n / (30 * 2^A) ≤ (x 0).log2 + (A+5)*(2 * hits A x n) := by
+  have h := charges hc
+  have hh := Nat.mul_lt_mul_of_pos_right (show x 0 < 2^((x 0).log2+1) from Nat.lt_log2_self)
+    (Nat.two_pow_pos ((A+5)*(2 * hits A x n)))
+  rw [← Nat.pow_add] at hh
+  have hk := Nat.lt_of_le_of_lt h hh
+  change n / size A ≤ _
+  apply Classical.byContradiction
+  intro ht
+  have hn : (x 0).log2+1+(A+5)*(2 * hits A x n) ≤ n/size A := by omega
+  exact (Nat.not_lt_of_ge (Nat.pow_le_pow_right (by decide : 0 < 2) hn)) hk
+
+
+/-- Each occurrence is counted once, even if multiple pairs are present. -/
+def pair (A x : Nat) : Prop :=
+  ∃ j : Fin 6, x / 2^(A+j.val) % 4 = 3
+
+instance (A x : Nat) : Decidable (pair A x) := by unfold pair; infer_instance
+
+def count (A : Nat) (x : Nat → Nat) : Nat → Nat
+  | 0 => if pair A (x 0) then 1 else 0
+  | n+1 => count A x n + (if pair A (x (n+1)) then 1 else 0)
+
+theorem hit_le_pair (A x : Nat) : hit A x ≤ if pair A x then 1 else 0 := by
+  by_cases h : Quiet A x
+  · simp [hit,h]
+  obtain ⟨j,hl,hu,he⟩ := pair_of_loud h
+  have hp : pair A x := by
+    refine ⟨⟨j-A,by omega⟩,?_⟩
+    change x / 2^(A+(j-A)) % 4 = 3
+    rwa [Nat.add_sub_of_le hl]
+  simp [hit,h,hp]
+
+theorem hits_le_count (A : Nat) (x : Nat → Nat) (n : Nat) :
+    hits A x n ≤ count A x n := by
+  induction n with
+  | zero => exact hit_le_pair _ _
+  | succ n ih => exact Nat.add_le_add ih (hit_le_pair _ _)
+
+/-- Every odd Collatz chain of n steps above 30·2^A has this lower
+    bound on the number of dates exhibiting 11 among positions A,...,A+6. -/
+theorem seven_positions {A n : Nat} {x : Nat → Nat}
+    (ho : ∀ i, i ≤ n → x i % 2 = 1 ∧ 30 * 2^A ≤ x i)
+    (hs : ∀ i, i < n → ∃ e, 0 < e ∧ 2^e * x (i+1) = 3*x i + 1) :
+    n / (30 * 2^A) ≤ (x 0).log2 + (A+5)*(2 * count A x n) := by
+  have hc : chain A x n := ⟨ho,hs⟩
+  exact Nat.le_trans (count_bound hc) (Nat.add_le_add_left
+    (Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (hits_le_count A x n))) _)
+
+#print axioms seven_positions
+#print axioms count_bound
+end SevenBand

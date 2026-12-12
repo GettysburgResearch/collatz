@@ -26,7 +26,7 @@ One may also require the word to begin with a one, to be primitive, or both. Beg
 
 ## Fourier paths
 
-For an additive character y on R write \(ay:z\mapsto y(az)\), and identify y with the vector of its phase numerators on the monomial basis. Write \(\|y\|\) for the maximum absolute **centered** representative of those numerator coordinates, without dividing by d. Multiplication by U and V acts on characters by upper triangular integer matrices with maximum absolute row sums at most 3 and 4. They are permutations modulo d, and so is multiplication by \(U-1\).
+For an additive character y on R write \(ay:z\mapsto y(az)\), and identify y with the vector of its phase numerators on the monomial basis ordered by nondecreasing total degree, using turns for phases. Write \(\|y\|\) for the maximum absolute **centered** representative of those numerator coordinates, without dividing by d. Multiplication by U and V acts on characters by upper triangular integer matrices with maximum absolute row sums at most 3 and 4. They are permutations modulo d, and so is multiplication by \(U-1\).
 
 Take independent bits with probability \(\theta=h/N\) of a one. Include the factor \(\exp(it|w|_1)\) with arbitrary real t. Read blocks of length \(b=3r+2\) from the **end**, starting at the character of the output of the affine word
 \[

@@ -11,3 +11,11 @@ The starting branch is main at `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`. [PR22
 [Uniform distribution of the cycle numerator and its derivatives](jets/MIXING.md) proposes a relative error bound smaller than any fixed inverse power of N for moduli up to exp(c N/log N). It uses a frequency change to bound both incoming and outgoing sums, then counts the block with the fewest visits. This is a written argument. It still leaves the residue zero at the full cycle determinant open.
 
 [Seven consecutive bits](iris/SevenBand.lean) supplies a Lean-checked one-step inequality for actual odd steps whose endpoints avoid adjacent ones in a specified binary window. It includes unrestricted halving counts. The effect of visits on the total change in height is an additional question.
+
+The strengthened theorem `SevenBand.seven_positions` in that file now counts visits. If n successive odd steps have all n+1 states at least 30·2^A, and K of the states have an adjacent pair of ones somewhere among bit positions A through A+6, then
+
+    floor(n / (30·2^A)) ≤ floor(log₂ x₀) + 2(A+5) K.
+
+Thus every fixed such band sees the pair with positive lower frequency on an escape. The bound still allows the pair to move within the seven bits.
+
+[Information in the final digits](ramanujan/CONDUCTORS.md) compares an orbit label on progressions modulo q with the same label after deleting its last H binary or ternary digits of precision. For the stated range of H, the conditional mean-square change vanishes as the number of integers per class increases, however slowly. The asymptotic result uses a counted-merger estimate. [Lean](ramanujan/Conductor.lean) checks the discrete orthogonality step.
