@@ -629,3 +629,14 @@ and adaptive cuts. Other states are unrestricted.
 [Lean](phases/Trend.lean) checks minimum selection and error
 transport. [Integer tests](phases/check_trend.py) replay the
 parity words and inequalities.
+
+## Counting separations between the ends of the fourfold range
+
+[The rank cut](cycles/SEAM.md) bounds the multiplicity of every
+nonzero lift difference by one plus three times the number of
+separations between opposite tags across that cut. Combined with
+the earlier tag count and the stated logarithm estimate, this
+forces more than $p^{0.1088}$ distinct separations near the two
+ends on a sufficiently large strict fourfold cycle.
+[Seam.lean](cycles/Seam.lean) checks the finite obstruction,
+counting step and numerical margins.
