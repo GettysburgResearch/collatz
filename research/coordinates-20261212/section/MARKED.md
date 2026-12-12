@@ -123,7 +123,8 @@ Telescoping over h proves the assertion in §1.
 ## 4. From the marked law to ordinary odd inputs
 
 Let x be uniform on any N consecutive nonnegative integers,
-$m=\log_2 N$, $q=\lfloor m/8\rfloor$. From the odd start $2x+1$
+$m=\log_2 N$, $q=\lfloor \delta m\rfloor$
+for fixed $0<\delta\le 1/8$. From the odd start $2x+1$
 take q complete odd gaps in chronological order, and write Y for
 the exact terminal odd integer. Let S and D be the total gap
 and erasure counts. For every fixed A the law of

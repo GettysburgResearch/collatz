@@ -113,3 +113,12 @@ strict-column hypothesis of PR 231. A single escaping positive orbit
 would force a common positive absolute discrepancy at every allowed
 denominator. A weighted average vanishes after normalization at
 almost every translation. The identity translation remains open.
+
+[Harmonic sums at first visits](section/FLOW.md) and
+[local limit with all minima retained](section/RENEWAL.md)
+propose a joint limit for the first global minimum of the section
+and the number of erasures before that visit. The probability
+at minimum zero is a limit of complete inverse rows of fixed
+erasure count, divided by $\log(4/3)$. Its equality to one is
+open. The implication from density one to universal convergence
+uses the separate fixed-target positivity theorem.
