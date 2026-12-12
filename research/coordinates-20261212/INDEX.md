@@ -343,6 +343,11 @@ predicts $(3/2)^{k+o(k)}$ starts for k even departures and
 locates them on the exponential scale, using the inverse entropy
 arguments in PR 231.
 
+[Multiplied corrected heights](horizon/SHIFTS.md) proposes
+equidistribution in moving averages over the grades, and for
+each late grade under a conditional uncertainty hypothesis
+on the parity block erased.
+
 [Real correction entropy](horizon/CORRECTION.md) computes the
 entropy dimension of the limiting displacement of a stationary
 ergodic trajectory with excess odd steps. [Late grades](horizon/TRIT_TAILS.md)
@@ -403,6 +408,12 @@ polynomial inputs. It extends PR230 to the cases where the
 leading coefficients agree up to powers of two and three.
 For the indicator of reaching one, with natural density p,
 consecutive squares disagree with limiting density $p(1-p)$.
+
+[Binary words on powers](section/WORDS.md) deduces that
+even one missing finite word of successes and failures on
+consecutive squares would suffice to prove Collatz. This uses
+the proposed joint law and known positivity inputs. No such
+word is proved absent.
 
 [Polynomial images](section/POLYNOMIAL.md) proposes joint
 normality of the parity tapes of $x,x^2,\ldots,x^d$ on the first
