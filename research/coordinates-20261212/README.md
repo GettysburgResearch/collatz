@@ -448,3 +448,11 @@ concentration near a single phase over a range of real
 periods. [Two tracks](returns/LIFT.md) proposes an explicit
 bound on the number of scales with few unequal valuations
 between two trajectories with distinct states.
+
+[Decoding modulo the integers](section/CODING.md) gives
+a different coordinate system for the stationary law.
+A single projected point determines an infinite fair word
+and an integer grade almost surely. Odd dilations prime
+to three and odd torsion translations remain separated.
+[Wandering.lean](section/Wandering.lean) checks the ring
+lemma. The actual diagonal target lies in the exceptional set.
