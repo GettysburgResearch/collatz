@@ -412,3 +412,14 @@ positive-entropy shortcut input. With the ordinary input from
 PR 230 this gives simultaneous descent by any fixed factor for
 polynomial images of almost all states on long bounded-ratio
 segments. The degree-one case is excluded.
+
+## Triple sums on the folded interval
+
+[Triple carry](cycles/TRIPLE_CARRY.md) gives an entropy upper
+bound of $0.998\log_2 S$ on the sum of three independently
+sampled folded values in the same small phase interval from
+an odd segment in $[S,4S)$. On segments of length at least
+$S^{1/3-o(1)}$, a positive fraction of triples must have
+at least $S^{0.001}$ representations with equal sums at a
+common list of dates through any fixed multiple of $\log S$,
+up to a bounded endpoint error. See the [integer check](cycles/check_triple_carry.py).
