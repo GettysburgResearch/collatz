@@ -479,3 +479,11 @@ This treats inverse counts and roots passing (1). A positive
 number reaching 1 can pass (1) for long finite horizons. An
 exponent strictly below one for a set of possible starts does
 not exclude isolated positive trajectories or cycles.
+
+[MixtureCut.lean](MixtureCut.lean) checks the two-step predecessor
+bound, the equality inference in (4)–(5) over a linearly ordered
+field, the integer carry identity (7), and the chain of integer
+hulls used in SUMSETS §4. Run
+`lean -DwarningAsError=true MixtureCut.lean` and
+`python check_contacts.py` for the separate elementary comparisons.
+The entropy, asymptotic and additive cardinality arguments are written.
