@@ -552,3 +552,14 @@ in that same bounded ratio. The first estimate uses a version of the
 few-sums argument with variable rational coefficients. See
 [Filters.lean](cycles/Filters.lean) and
 [the finite checks](cycles/check_filters.py).
+
+## Every low band in the same window
+
+[Fixed-width words without a spread bound](bands/BOTTOM.md) obtains
+at least $N^{1-\epsilon}$ launches for each fixed $\epsilon>0$
+along a simple path of polynomial height, for **any** fixed height
+exponent. Each such launch has a positive proportion of odd hits
+in its next logarithmic window for **every** starting position
+$0\le A\le(1-\eta)\log_2 N$ simultaneously. The width is constant.
+The key step extends the earlier iterated-sum argument to paths
+that can leave their starting octave by arbitrary factors.
