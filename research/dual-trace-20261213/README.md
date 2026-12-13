@@ -243,3 +243,22 @@ a fixed small state at arbitrarily large cutoffs.
 
 [Local convergence and numerical checks](LOCAL.md) improves the
 error for the limiting trit integrals and gives the replay commands.
+
+## Formal scope
+
+[Cutoff.packing](Packing.lean) proves a finite estimate for arbitrary
+h, grade threshold k, window start s and number m of complete binary
+periods. For any sublist of the window with distinct h-step images,
+its length times $2^{k+1}$ is at most
+$$
+ m3^h+2^{k+1}\left\lfloor
+ \frac{3^k(s+m2^h)+3^h}{2^h}\right\rfloor.
+$$
+Use $s=X=m2^h$ and $k=\lfloor3h/5\rfloor$ in an octave.
+The proof counts two parity lifts together, proving the tilt sum and
+the displayed bound. The graph selection, sums over octaves, analytic
+limit and open estimate are written arguments outside Lean.
+
+Replay `lean -DwarningAsError=true Packing.lean` with Lean 4.36.0 and
+Std. The printed axiom list for packing on the original run was
+`[propext, Classical.choice, Quot.sound]`.
