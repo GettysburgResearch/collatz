@@ -27,6 +27,14 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
+* **[LOCAL_ENERGY](LOCAL_ENERGY.md)** identifies the weak
+  limit of the normalized squared Fourier projection on
+  the joint compact quotient. It is the original stationary
+  law. On odd frequencies their squared weights recover
+  exactly the dyadic probability of [MASS](../trace/MASS.md)
+  in the limit, independently of every fixed modulus prime
+  to six. [Controls](check_local_energy.py) check dyadic
+  translations and the intercept pair count.
 * **[CORNER](CORNER.md)** treats simultaneous ternary depth
   k and real aperture $e^m$. On either parity class of
   numerators the corresponding stationary squared Fourier

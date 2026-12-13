@@ -157,5 +157,15 @@ None of them settles the Collatz conjecture.
   [Tests](check_sources.py) check 420 decoded phases, 4,590
   inverse rows, 2,772 Fourier lifts and 20 Parseval identities.
 
+* [PACKING](PACKING.md) studies dyadic outputs of arbitrary
+  n-letter words in $[1,4)$ of exact denominator $2^n$.
+  The maximum size of their union from m integer seeds is of
+  order $2^n\min(1,m^{1/3}n^{-1/6})$. Independent seeds
+  near $2^n3^{-n/2}$ attain that order in expectation.
+  The proof uses [PROGRESSIONS](../local/PROGRESSIONS.md)
+  and the PR 232 common dyadic supports. [Tests](check_packing.py)
+  check 184,284 alignments with 14,277 equalities and 4,000
+  progression terms.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.

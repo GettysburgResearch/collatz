@@ -119,7 +119,11 @@ the obstacle is a large entry whose address moves with the date.
   finite parity sign. [Energy at moving thresholds](trace/MASS.md)
   controls the smaller coefficients, yielding [asymptotics](trace/MOMENTS.md)
   for every Fourier moment above two. The [Fourier entropy](trace/ENTROPY.md)
-  has order $\sqrt n$. The [second moment at critical width](local/EDGE.md)
+  has order $\sqrt n$. [On any translated interval](trace/INTERVAL.md)
+  of $2^L$ starts the upper bound is $O_\epsilon(L^{1/2+\epsilon})$,
+  including arbitrary phases depending on the last state and
+  grade at all sufficiently late dates.
+  The [second moment at critical width](local/EDGE.md)
   of the interval-averaged sign has order $n^{-1/4}$. For
   [agreement at a random translation](trace/SHIFTS.md) the
   [varying width](trace/WIDTH.md) gives a Brownian limit.
@@ -168,11 +172,12 @@ the obstacle is a large entry whose address moves with the date.
   fixed base on long paths of bounded spread. It uses a
   restriction estimate from PR 232.
 * [FLOOR (1)](slopes/FLOOR.md) bounds the number of starts
-  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.07570})$.
+  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.08873})$.
   Any simple path visits a translated interval of length L at
-  most $O(L^{0.92430})$ times. See the [single delayed count](tensor/BALANCE.md),
-  its [two](tensor/MOMENTS.md) [certificates](tensor/SORTED.md), and the inputs
-  from PR 236 and the Subspace Theorem. [Four Fourier factors](tensor/FOURTH.md)
+  most $O(L^{0.91127})$ times. See [GAPS](tensor/GAPS.md), its
+  [integer certificate](tensor/SORTED.md) and the Subspace
+  Theorem input. The [single delayed count](tensor/BALANCE.md)
+  still gives 0.07570. [Four Fourier factors](tensor/FOURTH.md)
   give 0.06618 with two dates, and [two choices of cuts](slopes/FOLD.md)
   give 0.06538 without the moment calculation.
   This power saving allows a fixed exceptional minimum.

@@ -4,7 +4,7 @@
 the binary calculation of [SIXTH §1](SIXTH.md) and
 [TEN §1](TEN.md). With r fixed, sorting two arrays at depth r
 gives useful bounds even for powers up to 32. These estimates
-enter the translated interval count in [BALANCE](BALANCE.md).
+enter the translated interval counts in [BALANCE](BALANCE.md) and [GAPS](GAPS.md).
 
 Use the binary laws of [MOMENTS](MOMENTS.md). Thus $\mu_n$
 on $\mathbb Z/2^n$ is the starting residue for n independent
@@ -23,6 +23,7 @@ bound on a coefficient in the proof.
 | .57 | 24 | 1.00241 | .002514493 |
 | .58 | 20 | 1.00505 | .005549300 |
 | .60 | 12 | 1.00260 | .002718991 |
+| .621 | 9 | 1.00556 | .006164330 |
 | .645 | 6 | 1.00331 | .003520737 |
 
 ## 1. Sorting after orthogonality
@@ -191,4 +192,4 @@ the two sorted upper entries and their common multiplicity
 in that run. The wrapper uses integer powers in (2) and
 compares the resulting rational coefficient with
 $(\lambda-1)\lambda^{19}$. It also checks the scalar
-prices in [BALANCE](BALANCE.md).
+prices in [BALANCE](BALANCE.md) and [GAPS](GAPS.md).

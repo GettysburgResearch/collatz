@@ -1,4 +1,4 @@
-"""Exact checks for SORTED.md and BALANCE.md, using the Python standard library."""
+"""Exact checks for SORTED.md, BALANCE.md and GAPS.md with the standard library."""
 
 from fractions import Fraction as Q
 from pathlib import Path
@@ -16,20 +16,22 @@ BINARY = {
     600: (12, 2600, 95302, 36908, 7013),
     645: (6, 3310, 95098, 12686, 0),
 }
+GAPS = {621: (9, 5560, 0, 0, 0)}
 TERNARY = (2, 2090, 95048, 47227, 0)
-BILLIONTHS = {550: 166523, 570: 2514493, 580: 5549300, 600: 2718991, 645: 3520737}
+BILLIONTHS = {550: 166523, 570: 2514493, 580: 5549300, 600: 2718991, 645: 3520737, 621: 6164330}
 
 
 def check_increment(out):
-    sizes = dict.fromkeys(BINARY, 0)
-    numerators = dict.fromkeys(BINARY, 0)
+    rows = {**BINARY, **GAPS}
+    sizes = dict.fromkeys(rows, 0)
+    numerators = dict.fromkeys(rows, 0)
     for row in out.splitlines():
         p, b, a, count = map(int, row.split())
-        k = BINARY[p][0]
+        k = rows[p][0]
         require(min(a, b, count) > 0, "histogram")
         sizes[p] += count
         numerators[p] += count * ((b+a)**k + (b-a)**k - 2*b**k)
-    for p, (k, increment, *_) in BINARY.items():
+    for p, (k, increment, *_) in rows.items():
         require(sizes[p] == 2**19, "number of entries")
         coeff = Q(numerators[p], 2**20 * 100000**k)
         rate = 1 + Q(increment, 10**6)
@@ -138,6 +140,25 @@ def check_mixing():
     print("BALANCE lower saving before sublinear losses", saving)
 
 
+def check_gaps():
+    ln_two_lo, _ = log_bounds(Q(2))
+    _, ln_three_hi = log_bounds(Q(3))
+    for p, k, inc, horizon, target in (
+            (621, *GAPS[621][:2], 170, Q(".08873")),
+            (645, *BINARY[645][:2], 8, Q(".0840"))):
+        length = Q(2*k, k+1)
+        slope = log_bounds(Q(p, 1000-p))[0]/ln_three_hi
+        charge = Q(k-1, 2*k)
+        upper = (log_bounds(Q(1000, 1000-p))[1]
+                 + log_bounds(1+Q(inc, 10**6))[1]/(2*k))/ln_two_lo
+        require(slope < 1 and slope*(1-length/horizon) > charge,
+                "slope pays for selected drops")
+        saving = length*(1+slope-upper)-2*Q(1, 10**7)
+        require(saving > target, "GAPS saving")
+        print("GAPS lower saving in billionths at horizon", horizon,
+              saving.numerator*10**9//saving.denominator)
+
+
 def run_control():
     src = Path(__file__).with_suffix(".cpp")
     with tempfile.TemporaryDirectory() as work:
@@ -153,3 +174,4 @@ if __name__ == "__main__":
     run_control()
     check_prices()
     check_mixing()
+    check_gaps()

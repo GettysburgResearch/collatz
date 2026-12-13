@@ -128,5 +128,5 @@ static void histogram(int weight, const std::vector<Complex>& table) {
 
 int main() {
     auto table = roots();
-    for (int weight : {550, 570, 580, 600, 645}) histogram(weight, table);
+    for (int weight : {550, 570, 580, 600, 621, 645}) histogram(weight, table);
 }

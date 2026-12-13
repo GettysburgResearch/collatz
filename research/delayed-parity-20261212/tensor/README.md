@@ -4,6 +4,13 @@
 
 ## Bounds for ordinary minima
 
+[GAPS](GAPS.md) gives **0.08873** for the translated
+barrier and hence for ordinary minima using
+[FLOOR](../slopes/FLOOR.md). This uses a longer horizon.
+Two copies of the integer intervals containing the
+omitted intercepts allow entire pieces of zero rise
+to drop out of the estimate.
+
 [BALANCE](BALANCE.md) gives **0.07570** for a single odd
 departure count after about 1.64 times the binary log of
 the interval length, with the same exponent for ordinary
@@ -127,7 +134,7 @@ prescribed support size do not require this input.
 ## Finite checks
 
 Run `python3 -B check_sorted.py` in addition to the next
-command for BALANCE. It builds [this source](./check_sorted.cpp)
+command for BALANCE. For GAPS the sorted check alone suffices. It builds [this source](./check_sorted.cpp)
 and checks the [moment and price comparisons](check_sorted.py).
 
 Run `python3 -B check_fourier.py` for the [finite certificate](check_fourier.py)

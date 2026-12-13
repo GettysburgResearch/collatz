@@ -99,10 +99,11 @@ to distinguish the two outcomes.
 ## A count from one stationary row
 
 [Ordinary minima](FLOOR.md) gives a power bound
-\(\#\{x\le X:\min_j T^j x\ge m\}\ll Xm^{-0.07570}\)
-using [a single delayed grade](../tensor/BALANCE.md) and a
-[primitive moment estimate](../tensor/MOMENTS.md) with
-[sorted difference moments](../tensor/SORTED.md).
+\(\#\{x\le X:\min_j T^j x\ge m\}\ll Xm^{-0.08873}\)
+using [a barrier through 170 times the initial binary length](../tensor/GAPS.md)
+and [sorted difference moments](../tensor/SORTED.md).
+For [a single delayed grade](../tensor/BALANCE.md)
+the transfer gives exponent $0.07570$.
 An alternative with $\eta=0.06538$ uses [two balanced cuts](FOLD.md),
 [separated contributions](SEPARATED.md), the [signed estimate](BIAS.md)
 and the one-trit transfer.

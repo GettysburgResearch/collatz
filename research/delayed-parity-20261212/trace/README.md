@@ -307,3 +307,10 @@ bounds for the entropy of the squared transform, uniformly
 over arbitrary phases on the grades. A code using intervals
 of dates captures all but a fixed small mass on a common
 list of $2^{O(\sqrt n)}$ frequencies.
+
+**[Arbitrary intervals](INTERVAL.md)** extends Fourier
+compression to every translated interval of $2^L$ consecutive
+starts, even at the critical date and later. One common
+list of $2^{O_\epsilon(L^{1/2+\epsilon})}$ frequencies gives
+any fixed positive accuracy in mean square. This still
+allows a bias at frequency zero.

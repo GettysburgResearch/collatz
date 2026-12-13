@@ -120,6 +120,13 @@ odd departures on n steps. Use natural logarithms.
   uses the analytical inputs in [trits/BARRIER](../trits/BARRIER.md)
   and [LINEAR](../trits/LINEAR.md). The neighborhood size is
   not effective.
+* **[Fourier list sizes](LISTS.md)** prove that retaining
+  $1-\epsilon$ of the Fourier energy of terminal parity takes
+  $2^{\Theta(\sqrt n)}$ frequencies at sufficiently small fixed
+  error, uniformly even with arbitrary grade phases. We bound
+  all moments of the conditional information of frequency
+  lifts using [ENTROPY](../trace/ENTROPY.md) and
+  [FUSION](../probe/FUSION.md).
 * [Strict inverse pressure](PRESSURE.md) gives an exponential-scale
   count at a fixed odd proportion p up through $.50349$ at
   record slope $.565$, uniformly in every target prime to three.
@@ -158,6 +165,9 @@ digit groups and reversed lifts. Run with `python3 -B check_lists.py`.
 [Blocked checks](check_near.py) test the root cut and signed
 source comparison at all grades of small blocks. Run with
 `python3 -B check_near.py`.
+[List-size checks](check_lists_entropy.py) test the difference
+projection numerically and the frequency codes with exact
+weights. Run with `python3 -B check_lists_entropy.py`.
 [Pressure checks](check_pressure.py) enclose the numerical
 tangents with rationals and test the record splits and stopped
 multipliers. Run with `python3 -B check_pressure.py`.
