@@ -1,5 +1,7 @@
 # Iterated projection on the folded odd orbit
 
+[Five differences](AXES.md) gives a period exponent below **0.3797** even with a vanishing proportion of visits above the fourfold range.
+
 **PROPOSED, written argument with integer certificates.** Take the odd
 Collatz recurrence $2^{a_i}x_{i+1}=3x_i+1$ on positive odd integers, with
 $a_i\ge1$. This is the odd subsequence of the shortcut map
