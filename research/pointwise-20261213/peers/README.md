@@ -18,7 +18,7 @@ preserves such a visit.
 
 Use words with the following two properties.
 
-1. No smaller positive odd reaches the endpoint in fewer than $r$ odd steps.
+1. No smaller positive odd reaches the endpoint in fewer than $r$ odd steps, including zero.
 2. Every odd $z$ with $U^r z=U^r x$ is either $x$ or
    $z=2^h x+c$ with total division cost $S+h$, $h\ge1$ and
    $c$ odd in $[1,5(2^h-1)]$.

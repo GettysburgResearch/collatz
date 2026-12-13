@@ -8,7 +8,7 @@ Fibonacci numbers.
 
 **Claim.** Suppose a positive integer $x$ has an infinite parity sequence
 which is a concatenation of the two blocks $B,D$, in arbitrary order.
-It escapes to infinity. So do at least $F_{k+1}$ distinct positive
+It escapes to infinity. So do at least $F_{k+2}$ distinct positive
 integers $y$, each satisfying
 $$
  (x-5)/2\le y\le 7x/8.
@@ -61,7 +61,7 @@ within $n$ shortcuts of a boundary, so both trajectories escape.
 
 ### Exponentially many choices
 
-Take $W$ beginning with $A$, then $k$ triples, each of which is
+First take $W$ beginning with $A$, then $k$ triples, each of which is
 $110,101$ or $011$. The first bit gives defect $d_0=2$ at $-5$.
 Each triple changes the defect by
 $$
@@ -74,14 +74,20 @@ Every point of $J$ has a second successor in $I$, using $2$ through
 $14/9$ and $5$ above $14/9$. Hence the number of continuations of
 length $m$ from $J$ is at least $F_{m+2}$, and from $I$ at least
 $F_{m+1}$, by simultaneous induction. There are at least $F_{k+1}$
-choices. Distinct words give distinct $c$ by the parity-class fact.
+choices. We can also begin with $0111$, giving $d_1=17/16$ in $I$,
+and use the same triples for the remaining $k-1$ choices. This adds
+at least $F_k$ more words for the stated total. Distinct words give
+distinct $c$ by the parity-class fact.
 
 ### No eventual meetings
 
-The running coefficients $c_j=2^{3j+1}d_j$ satisfy $c_1=26$ and
-$c_{j+1}=9c_j-2^{3j+1}e$. Hence $v_2(c_j)=1$. At the last nonzero
-choice of $e$ the coefficient is coprime to three and larger than two,
-so the final $c$ has a prime factor greater than three.
+The running coefficients $c_j=2^{3j+1}d_j$ satisfy $c_1=26$
+in the first construction or $c_1=17$ in the second, and thereafter
+$c_{j+1}=9c_j-2^{3j+1}e$. Hence $v_2(c_j)$ stays one or zero
+respectively. The two seeds are coprime to three. Each nonzero
+choice of $e$ gives a new coefficient coprime to three and larger
+than two. Thus the final $c$ has even three-adic valuation and a
+prime factor greater than three.
 
 If two escaping orbits meet, their values at equal large times differ
 by a fixed shift along one orbit. Any positive finite limit of their
@@ -90,8 +96,20 @@ Indeed there are only finitely many branch words of that shift length,
 and their affine constants are negligible at infinity. At the block
 boundaries the ratios to the original tend to $c/2^{n+1}$, impossible
 by the prime factor just proved. Between two companions they tend to
-$c/c'$, with zero two-adic valuation and strictly between $1/2$ and
-$2$. The only possible power of three there is one, also impossible.
+$c/c'$, with two-adic valuation of magnitude at most one, even
+three-adic valuation, and strictly between $1/2$ and $2$.
+The only possible such product is one, also impossible.
+
+### All runs of two or three odd shortcuts separated by a halving
+
+At $k=1$ the second construction gives $y=17(x+5)/32-5$.
+It can even be started after one initial $A$. Indeed if $z=T_A(x)$
+then $17(z+5)/32-5=(51x-133)/64<x$ is a positive integer by
+the boundary congruence for $z$, and gives a disjoint escaping orbit.
+Consequently **every infinite concatenation of $110$ and $1110$**
+is excluded at a least divergent or least failing start.
+Each run of three is an extra $A$ before a $B$. Apart from a possible
+initial $A$, attach each such extra bit to the preceding $B$.
 
 **Scope.** This uses smaller orbits in distinct components, unlike the
 common-future certificates of [Weaver 1/v3](https://rstation.ai/problems/collatz/papers/1/v3).

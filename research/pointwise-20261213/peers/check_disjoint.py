@@ -24,15 +24,16 @@ def test_block(k, coeffs):
 
 
 def test():
-    prev, count = 1, 1
-    coeffs = {26: "1011"}
+    prev, count = 1, 2
+    coeffs = {26: "1011", 17: "0111"}
     for k in range(1, 13):
         assert len(coeffs) >= count
         test_block(k, coeffs)
         for c in coeffs:
-            assert c % 4 == 2
-            while c % 3 == 0:
-                c //= 3
+            assert c % 4
+            while c % 9 == 0:
+                c //= 9
+            assert c % 3
             assert c > 2
         print(f"k={k}, coefficients={len(coeffs)}, Fibonacci lower bound={count}")
         prev, count = count, prev + count
