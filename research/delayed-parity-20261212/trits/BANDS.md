@@ -319,7 +319,7 @@ $\delta\downarrow0$ and $K\to\infty$. The error on
 short boundary intervals is $O(\delta)+o(1)$ by
 CAPTURE (5). All remaining prefix exceptions in
 CAPTURE §6 have small conditional probability in
-probability over a by Markov; the conditional two-arm
+probability over a by Markov. The conditional two-arm
 estimates there are uniform on the retained prefixes.
 Consequently the calculation of CAPTURE (8) applies
 in probability over the seeds. The limiting distribution

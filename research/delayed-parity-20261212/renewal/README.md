@@ -147,7 +147,10 @@ odd departures on n steps. Use natural logarithms.
   For each fixed fraction, with probability tending to one
   for a joint array of independent signs, the log list size
   is of order $\sum_i\sqrt{m_i}$ where $m_i$ are the gaps.
-  Equal spacing gives $\sqrt{rn}$ at r marks.
+  Equal spacing gives $\sqrt{rn}$ at r marks. This holds both
+  with and without a terminal parity factor. §9 also gives
+  matching bounds in probability for the normalized indicator
+  of one randomly sampled grade profile.
 * [Strict inverse pressure](PRESSURE.md) gives an exponential-scale
   count at a fixed odd proportion p up through $.50349$ at
   record slope $.565$, uniformly in every target prime to three.

@@ -19,28 +19,30 @@ def prefix(x, n, times):
 
 
 @lru_cache(maxsize=None)
-def components(j, m):
+def components(j, m, sign=True):
     N = 2 ** (j + 1)
     times = range(j, 0, -m)
     rows = {}
     for x in range(N):
         v, _, z = prefix(x, j, times)
-        rows.setdefault(v, []).append((x, (-1)**z))
+        rows.setdefault(v, []).append((x, (-1)**z if sign else 1))
     powers = [exp(-2j * pi * i / N) / N for i in range(N)]
     return [[sum(sign * powers[x * h % N] for x, sign in row)
              for h in range(N)] for row in rows.values()]
 
 
 @lru_cache(maxsize=None)
-def law(j, m):
-    return [sum(abs(z)**2 for z in col) for col in zip(*components(j, m))]
+def law(j, m, sign=True):
+    return [sum(abs(z)**2 for z in col) for col in zip(*components(j, m, sign))]
 
 
-def projection(n, m):
+def projection(n, m, sign):
     tested = 0
     for j in range(n):
-        u = law(j, m)
-        v = law(j + 1, m)
+        u = law(j, m, sign)
+        v = law(j + 1, m, sign)
+        if not sign:
+            assert max(v[1::2]) < 1e-10
         N = len(u)
         assert abs(sum(u) - 1) < 1e-10
         for h in range(N):
@@ -117,7 +119,8 @@ def signs(n, m):
 
 
 if __name__ == "__main__":
-    projections = sum(projection(n, m) for m in range(1, 6)
+    projections = sum(projection(n, m, sign) for sign in (True, False)
+                      for m in range(1, 6)
                       for n in range(m, 10, m))
     energies = sum(survival(k, d, m, c) for m in range(2, 6)
                    for k in range(0, 9, m) for d in range(1, m + 1)

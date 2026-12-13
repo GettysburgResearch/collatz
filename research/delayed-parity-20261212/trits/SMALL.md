@@ -103,8 +103,8 @@ affine formulas on X gives the same identity at the seed.
 
 Independently of all these words choose a random subset
 of $\mathbb Z$ by retaining each d independently with
-probability p, $0<p\le1/2$. The center is always followed;
-label zero itself may be retained as a candidate. Let
+probability p, $0<p\le1/2$. The center is always followed.
+Label zero itself may be retained as a candidate. Let
 $P_n$ be the probability of no fusion of the center with
 any retained candidate by n, over the subset and X. Thus
 $$

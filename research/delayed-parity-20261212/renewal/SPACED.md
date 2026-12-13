@@ -57,7 +57,8 @@ $0<t_1<\cdots<t_r=n$ with
 $S=\sum_{i=1}^r\sqrt{t_i-t_{i-1}}$, $t_0=0$.
 There is no condition on their spacing. We use this more
 general schedule through §3. The independent phases can also
-be replaced by independent uniform signs in the third assertion. Here and below, logarithms of
+be replaced by independent uniform signs in the third assertion.
+Here and below, logarithms of
 probabilities and entropies are in bits.
 
 ## 2. Projection and the upper list
@@ -547,3 +548,74 @@ $\prod_u\max_a P_{m_u}(a)=o(1)$ uniformly, by the
 factor $2^{-r}$ when r grows and the bound from the
 largest gap when r stays bounded. This proves the
 claim also for a single random array of phases or signs.
+
+## 9. Pure counts, and indicators of one grade profile
+
+All statements in §§1 and 8 hold also for the phases
+$b_{v(x)}$ **without the terminal parity sign**, including
+the averaged probability using just the indicators
+$\mathbf1_{v(x)=v}$. These assertions may be made on the
+ordinary period $2^n$.
+
+Indeed work first on the doubled period $2^{n+1}$. All
+frequencies are now even and $h_0=0$ replaces $h_0=1$.
+The projection, code and translated differences in
+§§2–3 use precisely the same substitutions and bounds:
+fusion before the first observation still forces
+agreement of the whole function. In using LISTS (2)–(9)
+in §3 only the permutation by three, the multiplier
+relation, the translated difference estimate and
+conditional normalization of the probabilities are
+needed. All remain valid on the even support. The
+dephasing arguments in §§4 and 7 are unchanged as the
+individual arm phases still have modulus one and the
+profile labels distinguish the same counts. Thus §8
+and the random-phase argument in §6 apply, without
+using the preliminary bounded-r argument of §5 that
+went through odd frequencies. Finally divide each
+frequency by two to return to the period $2^n$.
+
+Here is a consequence for a single random grade
+profile V sampled with the actual probabilities
+$p_v=\Pr(v(x)=v)$ on a full period. Normalize the
+indicator $\mathbf1_{v(x)=v}$ by $1/\sqrt{p_v}$,
+optionally multiplying by the terminal sign. Write
+$N_v(\delta)$ for the smallest list size carrying at
+least $\delta$ of the normalized squared Fourier energy.
+For fixed $0<\epsilon,\delta<1$,
+$$
+    \Pr\{c_{\epsilon,\delta} S\le \log_2 N_V(\delta)
+                \le C_{\epsilon,\delta}S\}\ge1-\epsilon          \tag{16}
+$$
+for all sufficiently large n, uniformly in the schedule,
+where $c_{\epsilon,\delta}>0$. The constants here are
+allowed to depend on the exceptional probability.
+
+Indeed the mixture of these spectral laws with weights
+$p_v$ is exactly the averaged law. The upper list for
+that law with omitted mass $\epsilon(1-\delta)/2$
+gives the upper bound in (16) by Markov's inequality.
+For the lower bound suppose along a sequence that a
+set of profiles of total weight at least $\epsilon/2$
+has $\log_2 N_v(\delta)\le a_n S$ with $a_n\to0$.
+Every atom of a normalized indicator law, with or
+without sign, is at most $p_v\le 2^{-r}$ by the triangle
+inequality. Thus $r=o(S)$. The **total** number of
+possible profiles has log at most
+$$
+            \sum_u\log_2(1+m_u)=o(S).
+$$
+To see this, bounded gaps contribute $O(r)$ with a
+constant depending on the chosen cutoff, and above
+a sufficiently large cutoff the ratio
+$\log_2(1+m_u)/\sqrt{m_u}$ is arbitrarily small.
+Taking the union of the small lists for all indicated
+profiles now gives a list of log size $o(S)$ with
+averaged mass at least $\epsilon\delta/2$, contradicting
+§8. This proves (16).
+
+In particular for one count $Q_n$ the logarithm of
+the list size needed for its normalized level-set
+indicator has order $\sqrt n$ in the sense of (16)
+for a binomially sampled level. No specific prescribed
+level is guaranteed by that assertion.

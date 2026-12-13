@@ -294,3 +294,52 @@ $$
 All expressions requiring finite $D_j$ may be restricted
 to the event of a representation already at $j_-$, whose
 probability tends to one. This proves (5).
+## 6. A sharp threshold for representing the sampled grade
+
+There is a converse concerning the grade of the **sampled**
+word itself. Take any sequence $V=V_n\ge1$ and any sampled
+integer seed $|a|\le V$. Then uniformly in a,
+$$
+  \boxed{\displaystyle
+     \Pr\left(\frac{Q(w)-n/2}{\sqrt n}\in
+                      \bigcap_{|b|\le V} C_b(F_w(a))\right)\to1
+           \quad\Longleftrightarrow\quad
+                     \log V=o(\sqrt n).}                         \tag{8}
+$$
+This is an assertion about all seeds using the **same**
+grade, and gives no converse for an intersection where
+each seed can choose its grade freely.
+
+For sufficiency the estimates above extend to
+$\log V=o(\sqrt n)$ without a prescribed power saving.
+Indeed choose $j_0=o(\sqrt n)$ with $j_0\to\infty$ and
+$\log V=o(j_0)$ in §2. The displacement in §3 at t is
+then $o(\sqrt n)$, enough for (1) with a deterministic
+$o(1)$ trimmed width. The prefix output cutoff
+$\exp(\sqrt n)$ still covers the union over seeds.
+This yields (2) exactly as before. Since U is almost
+surely strictly between L and R the desired probability
+tends to one. The asymptotic (3) likewise extends to this
+range by the same reciprocal estimate, with an $o(1)$
+relative-scale loss from seed zero.
+
+For necessity choose any $r\le n-1$ with $2^r\le V$.
+Conditional on the low r binary digits of Z, take
+$b\in\{1,\ldots,2^r\}$ with $Z+b\equiv0\bmod 2^r$.
+Both b and $b-1$ must represent the sampled grade.
+By the encoding in §2 these two arms of initial grade
+zero must then fuse with each other by n. Their starts
+are $2^r X$ and $2^r X-1$ with X fresh Haar. Their
+first r bits are respectively all zero and all one,
+so their states and grades at that date are exactly
+$$
+                   (X,0),\qquad(3^r X-1,r).
+$$
+For $r=\lfloor c\sqrt n\rfloor$ with any fixed $c>0$,
+the chance of this necessary fusion tends to
+$\operatorname{erfc}(c)<1$ by FUSION §4 and the
+reflection formula. This bounds the left probability
+in (8) on every subsequence allowing the chosen r.
+It proves necessity, and shows the probability tends
+to zero if $\log V/\sqrt n\to\infty$, by taking c
+arbitrarily large.

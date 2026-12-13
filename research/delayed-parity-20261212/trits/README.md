@@ -203,13 +203,16 @@ None of them settles the Collatz conjecture.
   integer seed of absolute size at most
   $\exp(n^{1/2-\eta})$, simultaneously. The intersection of
   all these supports of exact denominator $2^n$ has the same
-  leading size as their union. The upper endpoint of the
+  leading size as their union. The sampled grade occurs from
+  every seed of magnitude at most V with probability tending
+  to one exactly when $\log V=o(\sqrt n)$. The upper endpoint of the
   limiting grade range also determines the limiting logarithmic
   height of the trit spike in MAXIMUM along a fair raw or
   geometric walk. The proof uses the class count in CAPTURE
   and the uniform tie estimate in FUSION.
   [Tests](check_interior.py) check 3,984 weights,
-  2,888 monotone increments and 125 order comparisons.
+  2,888 monotone increments, 125 order comparisons and
+  2,046 threshold prefixes.
 
 * [TRANSITION](TRANSITION.md) determines the order of the
   packing maximum with an arbitrary height ceiling M on the

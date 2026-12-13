@@ -79,5 +79,21 @@ def order():
     return cases, implications
 
 
+def threshold():
+    cases = 0
+    for r in range(1, 11):
+        for z in range(2**r):
+            b = 2**r - z
+            x = (z+b) // 2**r
+            left, right = z+b, z+b-1
+            for _ in range(r):
+                require(left % 2 == 0 and right % 2 == 1)
+                left, right = left//2, (3*right+1)//2
+            require((left, right) == (x, 3**r*x-1))
+            cases += 1
+    return cases
+
+
 if __name__ == "__main__":
+    print("threshold prefix tests", threshold())
     print("interior heights and increments", trit(), "order tests", order())
