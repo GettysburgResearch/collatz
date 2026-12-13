@@ -220,3 +220,9 @@ Each is visited with bounded gaps, proving the assertions on
 increases and decreases. Finally replacing the ratio three
 by two retains solely the first term of (8). This proves the
 last contrast in the statement.
+
+[Finite checks](check_sharp.py) compare forward and inverse
+harmonic weights at every retained time, grade and endpoint
+for the tested finite ranges. [Changing the coefficient of
+the odd count](DETUNE.md) locates the scale at which this
+particular obstruction disappears.
