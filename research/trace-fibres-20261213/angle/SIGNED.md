@@ -266,3 +266,13 @@ ordinary integers.
 [R]: https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/backward/REAL_TRACE.md
 [P]: https://github.com/GettysburgResearch/collatz/blob/fa63693e44312363bec66d8d3acb71dd55c68248/research/pointwise-20261212/recovered/REAL_PRESSURE.md
 [C]: https://github.com/GettysburgResearch/collatz/blob/20b078a76ecd09b2a12f22e931da2d972ed71821/research/integer-fibres-20261212/translates/CROSSING.md
+
+## Related concurrent argument
+
+On revisiting the newer head of [PR 237, CLOCK](https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/kernel/CLOCK.md)
+I found the same idea of making the comparison part way through
+the trajectory. CLOCK (1) gives a full joint expansion, including
+the dependence between the two coordinates, for its two specified
+input laws. The role of (1) here is to allow changing signed
+densities with polynomial variation and to apply it to trit
+characters. No priority claim is intended.
