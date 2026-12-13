@@ -122,12 +122,23 @@ the obstacle is a large entry whose address moves with the date.
   has order $\sqrt n$. [On any translated interval](trace/INTERVAL.md)
   of $2^L$ starts the upper bound is $O_\epsilon(L^{1/2+\epsilon})$,
   including arbitrary phases depending on the last state and
-  grade at all sufficiently late dates.
+  grade at all sufficiently late dates. Every fixed
+  fraction of the [full-period mass](renewal/OVERLAP.md)
+  needs at least $2^{c\sqrt n}$ frequencies.
   The [second moment at critical width](local/EDGE.md)
   of the interval-averaged sign has order $n^{-1/4}$. For
   [agreement at a random translation](trace/SHIFTS.md) the
   [varying width](trace/WIDTH.md) gives a Brownian limit.
 
+* [Input recovery](trace/RECOVERY.md) gives the optimal
+  probability of reading the leading bits of an interval
+  address from the final grade and state. On $1,\ldots,2^L$,
+  [hiding the grade](trace/STATE.md) costs a factor $2/3$
+  when reading a positive multiple of $\sqrt L$ bits at the
+  critical date. [Input-bit tensors](trace/INPUT_BITS.md)
+  give an exact leading log rank for the output incidence
+  matrix. The extension with divisible errors uses the
+  OpenAI tensor preprint conditionally.
 * [One late grade](renewal/README.md) tests convergence by
   counting $q_n=n/2$ in an interval of ratio $4/3$ after a
   longer wait. This leaves a lower bound with a specified
@@ -322,7 +333,8 @@ bash replay.sh --lean
 The [replay script](replay.sh) runs the Python controls in both modes. The Lean files
 cover [shared-input arithmetic](probe/README.md),
 [block returns](height/Blocks.lean), [odd-clock congruences](cycles/Clocks.lean)
-and the [finite crossing bound](bit/Crossing.lean).
+the [finite crossing bound](bit/Crossing.lean), and
+[critical-width decoding](trace/Width.lean).
 The other implications, all limits and the transfers from cited
 results are written mathematics. A successful replay only tests
 the specified finite steps.

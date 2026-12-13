@@ -183,5 +183,19 @@ None of them settles the Collatz conjecture.
   [Tests](check_posterior.py) check 2,550 full grade sets,
   4,340 ties and 810 diagonal kernel entries.
 
+* [CAPTURE](CAPTURE.md) gives an arrival law at the countable
+  exceptional set of [MAXIMUM](MAXIMUM.md). From any positive
+  integer a a fair affine walk enters the orbit of $-1$ in
+  finite mean time of order $\log(2+a)$. For uniform seeds
+  in $[M,2M)$ the ratio $(\log M)/(\nu H)$ of nominal date
+  to actual first arrival tends to the beta law with parameters
+  $3/2,1/2$. Here $\nu=\log2-\tfrac12\log3$. In particular
+  the pointwise geometric iterates of the canonical trit
+  density are eventually infinite at every positive integer.
+  The proof uses [FUSION](../probe/FUSION.md), common supports,
+  progression estimates, and a count of all classes at a given
+  grade. [Tests](check_capture.py) check 8,176 paths,
+  200 first arrivals and 2,300 fixed-grade class sets.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.

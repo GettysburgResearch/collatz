@@ -331,3 +331,12 @@ leading log rank of the input-to-output matrix at each
 fixed error in the critical window. It also uses the
 arithmetic tensor preprint conditionally to treat variable
 placements and a simultaneous divisible error.
+
+[Width.lean](Width.lean) checks the affine width identity,
+a finite prefix-decoding implication, and the diameter
+bound at the first width crossing. The [exact controls](check_width.py)
+check 10,194 one-step density identities, 29,328 padded
+branch weights, 104,832 phase conditions, 95,244 width
+identities, 724 sufficient prefix tests, 2,265 crossing
+diameters and 83,328 list boundaries. These are finite
+checks of the written arguments.

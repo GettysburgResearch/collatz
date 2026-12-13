@@ -35,7 +35,24 @@ The proof uses the rational S-adic Subspace Theorem and a
 [finite fourth moment estimate](MOMENTS.md) in bases two
 and three.
 
+## Binary input positions
+
+[Critical-time inputs](../trace/INPUT_BITS.md) use the actual
+address bits in a translated interval and an output register
+for the state or the state and grade. A common Fourier list
+bounds approximate complex tensor rank even with every input
+bit separate. Local thinning and [ENTROPY](ENTROPY.md)
+give a lower bound for simultaneous errors on a fixed
+Euclidean placement.
+
 ## Large deviations near the mean
+
+[PHASE](PHASE.md) proposes the exact exponent for the
+worst translation at any fixed time ratio and odd fractions
+through .5033. Near the critical time one intermediate state
+can supply every remaining parity. This uses the different
+research hypotheses of [PRESSURE](../renewal/PRESSURE.md).
+[Scalar and stopping checks](check_phase.py) accompany it.
 
 [NEAR](NEAR.md) compares the worst count over translations
 to the binomial exponent for biases close to one half.
