@@ -140,3 +140,10 @@ $$
 Therefore $w_0=0$, and all the $w_i$ vanish.
 The first $r$ equations contradict $H_r\ne0$ because $Q$ is
 nonzero of degree $r-1$. This proves the theorem.
+## Finite controls
+
+Run python -B escape/check_hankel.py from the packet root. This tests
+the first failure identity on small sequences, division by an exact
+rational root, the sample divisibility and real error estimates on
+finite orbits and on nearest integers. These checks exercise identities
+in the proof. They do not test the asymptotic theorem numerically.
