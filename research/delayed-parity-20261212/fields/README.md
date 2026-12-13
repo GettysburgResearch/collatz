@@ -22,14 +22,20 @@ the odd part of $3z_j+1$. Read just one state at
 $m=\max\{j:4^j\le3^jX\}$. In [ODD](ODD.md),
 a liminf of at most one third for $z_m\equiv2\bmod3$,
 or one quarter for $z_m\equiv3\bmod4$, would suffice.
-[CENTERED](CENTERED.md) gives a signed test modulo 64
-with threshold zero. [SIXTEEN](SIXTEEN.md) uses just
-the eight odd residues modulo 16. Its scores in increasing
-order are $(0,32,-100,45,10,20,-51,44)$. Their limiting
-lower mean is at least one eighth the density of starts
-missing one. The required upper bound is open.
-The last two notes use finite inequalities checked by
-the supplied exact Python scripts.
+[FOUR](FOUR.md) gives a centered test with four scores.
+Read $a=\min(4,v_2(3z_m+1))$ and score it by
+$(5,0,-7,-13)$ in that order. The liminf of its mean is
+at least one sixth the natural density of starts missing
+one. A nonpositive liminf would prove positive Collatz.
+This step remains open. The proof averages a cutoff
+internally, leaving the date and the test fixed.
+
+[CENTERED](CENTERED.md) and [SIXTEEN](SIXTEEN.md)
+give other centered scores modulo 64 and 16 using
+finite inequalities checked by the supplied exact Python
+scripts. [EIGHT](EIGHT.md) gives an explicit obstruction
+to pushing the argument of SIXTEEN to modulus 8 with
+only its stated transition and mean clock constraints.
 
 **Ordinary integer information.** [FAILURE](FAILURE.md)
 adds a computable correction to the terminal state. The
