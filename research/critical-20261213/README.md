@@ -67,7 +67,7 @@ $$
 for sufficiently large X contains an interval of radius
 $X^\kappa$ for some absolute $\kappa>0$ whose members first
 reach y together. The ambient relative width is smaller than
-any fixed inverse power of $\log X$ eventually. This uses the
+any fixed inverse power of $\log X$ eventually. The first proof uses the
 clock input below, the inputs to TARGET, [a rotation
 estimate](mergers/ROTATION.md), [a classical mean-value
 argument](mergers/MEAN.md), and a restart method of
@@ -82,6 +82,11 @@ $\lfloor\exp(\sqrt{\log X})\rfloor$ all first reaching y from
 above at the same ordinary time. The common time can differ
 between centers. At the shorter scale in SHORT the lower
 proportion can tend to zero.
+
+[ELEMENTARY](mergers/ELEMENTARY.md) removes the external
+curve-period theorem from both placement results for every
+fixed admissible target. It uses the elementary estimate from
+PR 241. The inverse-route input to TARGET is still required.
 
 **Concrete witness.** [This 775-digit center](mergers/center.txt)
 has $x\equiv27\pmod{32768}$. [Replay](mergers/check_arrival.py)
