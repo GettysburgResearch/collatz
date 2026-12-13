@@ -143,3 +143,10 @@ separate joint transfer for every specified list of affine forms,
 including a twin and Goldbach pair tested on the same input.
 The field grows with the degree there. The fixed-field argument
 above uses Lichtman's two-prime asymptotic.
+
+[Prime triangles](TRIANGLE.md) removes the shift average for three
+monic irreducibles with a prescribed sum, over the same fixed large
+fields of characteristic three. [Digital uniformity](DIGITAL.md)
+then gives independent limiting component labels even on the
+three-term progressions. The common component distribution is
+still unknown.
