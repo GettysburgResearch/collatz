@@ -16,10 +16,25 @@ The results here are proposed written arguments. Collatz
 remains open. The distinction between a fixed orbit, a changing
 finite path, a uniform input and a sampled character matters.
 
+**Shortest tests for positive Collatz.** From x uniform
+up through X take the odd part $z_0$, then $z_{j+1}$
+the odd part of $3z_j+1$. Read just one state at
+$m=\max\{j:4^j\le3^jX\}$. In [ODD](ODD.md),
+a liminf of at most one third for $z_m\equiv2\bmod3$,
+or one quarter for $z_m\equiv3\bmod4$, would suffice.
+[CENTERED](CENTERED.md) gives a signed test modulo 64
+with threshold zero. [SIXTEEN](SIXTEEN.md) uses just
+the eight odd residues modulo 16. Its scores in increasing
+order are $(0,32,-100,45,10,20,-51,44)$. Their limiting
+lower mean is at least one eighth the density of starts
+missing one. The required upper bound is open.
+The last two notes use finite inequalities checked by
+the supplied exact Python scripts.
+
 **Ordinary integer information.** [FAILURE](FAILURE.md)
-adds a computable integer to the terminal state which
-is zero on unrepeated paths and on paths reaching the
-standard cycle. The entropy of this corrected integer
+adds a computable correction to the terminal state. The
+correction is zero on unrepeated paths and on paths
+reaching the standard cycle. The entropy of this corrected integer
 at late dates has coefficient $(1-d_1)/2$ on
 $\log_2\log_2 N$, with $d_1$ the density reaching one.
 A sublogarithmic estimate in that scale remains missing.
@@ -74,7 +89,8 @@ with assertions enabled.
 for test in check_*.py; do python3 -B "$test" || exit 1; done
 ```
 
-These are bounded algebra and counting tests only. For
+These are bounded algebra and counting tests, including
+the two finite inequality certificates. For
 example `check_wild.py` computes exact finite character
 errors by orthogonality and `check_incoming.py` samples
 finite backward words to test the ternary entry identity.

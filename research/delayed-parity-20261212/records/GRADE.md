@@ -233,6 +233,7 @@ for large m. Hence no such last date contributes. Here
 one can replace BUDGET by any uniform bound on the
 correction on simple paths, for instance the qualitative
 argument of [BOUNDARY](../poles/BOUNDARY.md).
+
 ## 6. A formula for the size of the variation
 
 For a fixed integer $r\ne0$ let $D_r$ be the limit in
