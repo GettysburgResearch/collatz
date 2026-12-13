@@ -314,3 +314,9 @@ starts, even at the critical date and later. One common
 list of $2^{O_\epsilon(L^{1/2+\epsilon})}$ frequencies gives
 any fixed positive accuracy in mean square. This still
 allows a bias at frequency zero.
+
+[Recovering the leading bits](RECOVERY.md) determines the
+optimal probability of decoding a prefix of the starting
+address from the terminal integer and grade. The information
+in the terminal integer alone has the same limiting law
+after normalization.

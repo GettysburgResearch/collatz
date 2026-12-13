@@ -167,5 +167,21 @@ None of them settles the Collatz conjecture.
   check 184,284 alignments with 14,277 equalities and 4,000
   progression terms.
 
+* [POSTERIOR](POSTERIOR.md) resolves the random set of grades
+  of all words with a given affine output. Take a seed near
+  $M$, $\nu=\log2-\tfrac12\log3$ and
+  $\tau=n-(\log M)/\nu\gg\sqrt{n\log n}$ with ratio tending
+  to infinity. For random exponential seeds under the specified
+  hypotheses the class size on scale $\sqrt\tau$ is Maxwell.
+  The possible grades have limiting measure a normal convolution
+  of Lebesgue measure on a random interval from the two by two
+  Gaussian unitary ensemble. For deterministic subexponential
+  seeds it is just Lebesgue measure on that interval. The number
+  of distinct outputs of exact denominator $2^n$ is asymptotic
+  in probability to $2^n/\sqrt{\pi\tau}$. The inputs include
+  [FUSION](../probe/FUSION.md) and [PROGRESSIONS](../local/PROGRESSIONS.md).
+  [Tests](check_posterior.py) check 2,550 full grade sets,
+  4,340 ties and 810 diagonal kernel entries.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.
