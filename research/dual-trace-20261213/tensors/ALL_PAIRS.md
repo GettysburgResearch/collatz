@@ -1,5 +1,12 @@
 # Positive Hamming distance between every two ordinary tracks in a fixed band
 
+**Shorter proof with fewer inputs.** [NO_ATOMS](NO_ATOMS.md)
+proves the same separation even with arbitrary excursions between
+tested dates under mean reciprocal bounds. That proof counts
+integer gap defects directly and removes the Gaussian lattice
+input. The argument below gives a complementary determinant
+mechanism using both primes.
+
 **PROPOSED written proof, using an external lattice theorem.**
 Fix \(C\ge1,\ a>0\). Take two paths of positive odd integers in \([S,CS]\)
 on dates \(0\le t\le N\), with

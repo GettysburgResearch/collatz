@@ -9,15 +9,15 @@ In particular **three** independent copies of the stationary law
 have a continuous density on the full real and ternary space.
 
 The inputs for the estimates are the single-coordinate bounds
-[COUNTED_PHYSICAL (3)](https://github.com/GettysburgResearch/collatz/blob/90cd420bb83161c312fa3be30d8f67ddbb596a98/research/dual-trace-20261213/occupation/COUNTED_PHYSICAL.md)
+[COUNTED_PHYSICAL (3)](https://github.com/GettysburgResearch/collatz/blob/7259a9cf824552621802f4d52613d6ae72098df2/research/dual-trace-20261213/occupation/COUNTED_PHYSICAL.md)
 with their listed dependencies. We do not need its lacunary
 estimate. The threshold argument is related to
-[CURRENT_SPECTRUM §2](https://github.com/GettysburgResearch/collatz/blob/48e13c2a65b6b4444fc1485b00800b66cf5d2335/research/dual-trace-20261213/transfer/CURRENT_SPECTRUM.md).
+[CURRENT_SPECTRUM §2](https://github.com/GettysburgResearch/collatz/blob/4b5f2464916fa62d699d1c7f5156d0d512fe772f/research/dual-trace-20261213/transfer/CURRENT_SPECTRUM.md).
 Here the threshold is imposed *separately at every grade*.
-Compare [TWO_COPIES (1)](https://github.com/GettysburgResearch/collatz/blob/0e5ae52961c2fc0a5a45143d56cb2e220307678d/research/dual-trace-20261213/occupation/TWO_COPIES.md)
-and [SOLENOID (1)](https://github.com/GettysburgResearch/collatz/blob/047c7ce254581a218381e945656758812b904d31/research/dual-trace-20261213/occupation/SOLENOID.md)
+Compare [TWO_COPIES (1)](https://github.com/GettysburgResearch/collatz/blob/70b187066f780060c37b456901cf56ac47966f0f/research/dual-trace-20261213/occupation/TWO_COPIES.md)
+and [SOLENOID (1)](https://github.com/GettysburgResearch/collatz/blob/8500515f92bc852dff0721e3a11cf37446010d84/research/dual-trace-20261213/occupation/SOLENOID.md)
 for the earlier bounds and
-[ALL_POWERS](https://github.com/GettysburgResearch/collatz/blob/3ed57771a00214d7a7932a79bfa9397d8d938373/research/dual-trace-20261213/occupation/ALL_POWERS.md)
+[ALL_POWERS](https://github.com/GettysburgResearch/collatz/blob/8b281b09dcc88dd0d71347adf2863a8a6d16ee74/research/dual-trace-20261213/occupation/ALL_POWERS.md)
 for finite binary inputs.
 
 ## 1. Estimates

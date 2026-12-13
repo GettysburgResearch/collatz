@@ -68,12 +68,12 @@ also at markers B other than $\{1\}$.
 
 ### Inputs and relation to other results
 
-* [ONE_OCTAVE §4, (9)](https://github.com/GettysburgResearch/collatz/blob/7769cdd7b606833f4a3650d8a7636df2274bf3bc/research/dual-trace-20261213/transfer/ONE_OCTAVE.md)
+* [ONE_OCTAVE §4, (9)](https://github.com/GettysburgResearch/collatz/blob/6313b32d39ebc8872ad0f2a0f932cd93ef75e7fa/research/dual-trace-20261213/transfer/ONE_OCTAVE.md)
   is used at real starting heights, with its listed dependencies.
 * For comparison on short blocks we use
-  [INVERSE_EXCESS §§1–2](https://github.com/GettysburgResearch/collatz/blob/d20e9fbbf02558091cf2bfbc5d99711736493cf3/research/dual-trace-20261213/labels/INVERSE_EXCESS.md)
+  [INVERSE_EXCESS §§1–2](https://github.com/GettysburgResearch/collatz/blob/ef9efc2f23623daad661823a9f33e3cd43e07776/research/dual-trace-20261213/labels/INVERSE_EXCESS.md)
   and the exponential-moment estimate for white points in
-  [WHITE_EPOCHS](https://github.com/GettysburgResearch/collatz/blob/63dca71617b11fb90c418f073bb6060593e9f6c2/research/dual-trace-20261213/labels/WHITE_EPOCHS.md).
+  [WHITE_EPOCHS](https://github.com/GettysburgResearch/collatz/blob/6b746cbaab3c05d39c27bf4df8300d81072f9f2f/research/dual-trace-20261213/labels/WHITE_EPOCHS.md).
   The extension to more trits is detailed below.
 * We use [POPULATION (1)](https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/section/POPULATION.md)
   at $d=3$, moment order zero and exponent $4/3$.
