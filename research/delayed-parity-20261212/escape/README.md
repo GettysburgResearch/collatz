@@ -12,6 +12,18 @@ $T(x)=(3^e x+e)/2$, $e=x\bmod2$. All growth assertions are
 asymptotic in the size of the tested positive states. Collatz
 remains open.
 
+* **[PAIR_BASIS](PAIR_BASIS.md)** gives at least
+  $(4.36325\ldots-o(1))\log_\gamma(K/U)$ parity mismatches
+  between any two positive paths starting with log heights
+  at most U which have not met through K departure dates,
+  for $K/U\to\infty$ and $\gamma=\log_2 3$. Thus every
+  nonidentity rotation of a primitive shortcut cycle costs
+  at least $(8.72650\ldots-o(1))\log_\gamma N$ mismatches.
+  [PAIRS](PAIRS.md) develops the initial seven-gap argument,
+  with coefficients $3/2$ for paths and 3 for cycles.
+  [check_pairs.py](check_pairs.py) checks the rational bounds
+  and all 8,192 patterns of retained indices and preceding
+  mismatch directions for seven gaps.
 * **[EFFECTIVE_ROTATIONS](EFFECTIVE_ROTATIONS.md)** gives
   $s(p)\gg\min(m,\log\log N)\log N$ for the number of
   mismatches at every rotation of order m on a primitive
