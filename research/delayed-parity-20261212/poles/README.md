@@ -93,3 +93,13 @@ or rules out a primitive positive cycle of unknown length.
   A natural boundary is equivalent to the failure of
   uniform logarithmic delay to finitely many cycles.
   The argument is elementary and also treats Gevrey bounds.
+* [ARRIVAL](ARRIVAL.md) compares the poles in size and
+  arrival time for one Dirichlet series over successful
+  starts. The mass $\sum_{t(x)=n}1/x$ has summable
+  positive deviations from its exact limit. Summability
+  on the other side is equivalent to a moment on a
+  sparse set of starts. This uses Tao's Proposition 7.3
+  through the indicated strict-cone results.
+  [check_arrival.py](check_arrival.py) checks 26,762
+  arrivals through shortcut time 32, 439 strict cells
+  and 96 signed coefficients in a finite field.
