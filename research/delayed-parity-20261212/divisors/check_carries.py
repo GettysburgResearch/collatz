@@ -42,6 +42,10 @@ def checks(t):
         assert u not in table[b]
         table[b].add(u)
         y = v + (pow(2**t, -1, v) * b % v)
+        e = next(a for a in range(2, 8) if 2**a * y % 9 == 4)
+        z = (2**e * y - 1) // 3
+        suffix, suffix_states = walk(z, e)
+        assert z % 3 == 1 and suffix == [1] + [0] * (e - 1) and suffix_states[-1] == y
         h = (2**t * y + v - 1) // v
         x = h - u
         assert x > 0 and h - N <= x < h

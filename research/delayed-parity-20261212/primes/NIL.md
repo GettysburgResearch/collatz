@@ -188,7 +188,7 @@ at cost $X^{1/2+o(1)}$. We show that a nonzero
 horizontal character $\eta$ of this product, of norm
 $X^{O(\kappa)}$, satisfies
 $$
-                  \|[v^j](\eta\circ h_0)\|
+                  \|[v^j] (\eta\circ h_0)\|
                          \le X^{-j+O(\kappa)}
                          \qquad(1\le j\le d),                     \tag{4}
 $$
@@ -224,7 +224,7 @@ degrees are bounded. This keeps it nonzero.
   by $X^{o(1)}$. Apply the preceding observation with
   $Y\asymp X/D$ and pigeonhole the character, of which
   there are at most $X^{O(\kappa)}$ possibilities. With
-  $c_j=[v^j](\eta\circ h_0)$ one obtains
+  $c_j=[v^j] (\eta\circ h_0)$ one obtains
   $$
                   \|c_j k^j\|\le (D/X)^j X^{O(\kappa)}
   $$

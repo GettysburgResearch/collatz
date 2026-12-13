@@ -43,7 +43,11 @@ the following hold together.
 
 Here $c>0$ depends only on C. One can use $[u-1,u-1+246]$
 instead. In either case the primes can be taken consecutive
-among all primes. For the original integer $D(w)$ this
+among all primes. On the narrower grade range
+$|j-t/2|\le C\sqrt t$ the radius can be increased to
+$\exp(c\sqrt t)$ with agreement on the final
+$t-\lfloor c't\rfloor$ symbols for a fixed $0<c'<1$.
+See §3. For the original integer $D(w)$ this
 gives long progressions of step $3^j$ on every allowed
 residue. Primality in (1) is on the **quotient**. There
 is no assertion of primality of $D(w)$ itself or of a
@@ -179,7 +183,67 @@ on u. The only dynamical steps there are SPARSE and
 the relative prefix bound for the two fusion failures,
 so points 1 and 3 above and [PREFIX §2](PREFIX.md)
 give exactly their proofs. SIGNS follows by the stated
-data processing there. This proves all assertions.
+data processing there.
+
+## 3. A larger neighborhood at the central grades
+
+Suppose $|j-t/2|\le C\sqrt t$. For the large y in §1
+choose $2\le e\le7$ with $2^e y=4\bmod9$, possible
+because two generates the units modulo nine. Thus
+$z=(2^e y-1)/3$ is a positive odd integer prime to three.
+Append one odd step and $e-1$ even steps from z to y
+to every strict path to z of grade $j-1$ at date $t-e$.
+The resulting words are strict, since every nonempty
+suffix of the appended part has odd density at most
+$1/e$, and a crossing suffix is a concatenation of two
+parts of density below $11/20$.
+
+Put $R'=3R/2^e$. Since $R'z=Ry-R/2^e$ we have on
+the shorter cell
+$$
+       R/2^e\le u=h-x\le R/2^e+C_0R'+1 .
+$$
+Thus all these u fit in an interval of length
+$N'=2^{\lceil\log_2((C_0+2)R')\rceil}$ with left endpoint
+$\lfloor R/2^e\rfloor$. Its integers are comparable
+to $N'\asymp R$, uniformly over the six choices of e.
+One can shift the arithmetic interval down by one for
+the other version. The shorter cell has density
+$\asymp_C t^{-1/2}$ here by the same uniform cell count.
+
+Now apply the proof of [CLUSTERS §1](CLUSTERS.md) on
+this shorter cell, with arithmetic weights on the
+reflected interval as in §2 above. We justify the only
+additional uniformity needed. Although
+[CELLWEIGHT](CELLWEIGHT.md) and [MAYNARD](MAYNARD.md)
+are stated for a fixed target, their uses of target size
+in this proof are confined to the following.
+
+* The arithmetic comparisons and prime estimates take place
+  entirely on the interval of u, covered by the stated
+  uniform comparison constants.
+* In CELLWEIGHT (2) the upper bound on $H_m(q)$ uses
+  [MOMENTS (4)](../renewal/MOMENTS.md), uniform over
+  **every** positive target z, on a scaled interval of
+  actual starts. PREFIX (3) there permits arbitrary interval
+  location and the strict checks up to the fixed early
+  fraction of the date are automatic by the final grade.
+  The subsequent sieve on u again imposes only one residue
+  on x per residue in u with the same odd modulus.
+* The density, the logarithm of the interval length and
+  the available binary prefix length in MAYNARD are now
+  respectively $\asymp t^{-1/2}$, $\asymp t$ and a
+  sufficiently small fixed fraction of the latter.
+  The signed weights are on u and the shift failure
+  estimates on x with the signs exchanged. The early
+  fusion applies to all later states on appending the
+  fixed suffix.
+
+This gives $\gg_C R/t^{50+1/2}$ centers as required
+and the radius $\exp(c\sqrt t)$, with agreement by a
+fixed fraction of t. The smaller cell has the same
+order of cardinality as the original one, so the
+count is of the claimed order.
 
 ## Checks
 
@@ -187,5 +251,6 @@ Run `python3 -B check_carries.py` here. The script
 enumerates the words at small clocks, constructs the
 larger target for each label, and checks (2), the suffix
 rule, the quotient and its invariance under lifting the
-target. Empty cells at finite lengths are allowed.
+target. It also checks the choice of appended suffix
+in §3. Empty cells at finite lengths are allowed.
 The prime asymptotics are written proposals.

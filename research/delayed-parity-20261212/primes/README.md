@@ -87,6 +87,10 @@ nor binary Goldbach with two primes for every even target.
   tests with the sieve. [NIL](NIL.md) controls exceptional
   frequency scales for a nilsequence twist, leading to the
   Green–Tao application in [PATTERNS](PATTERNS.md).
+  [CLOCKS](CLOCKS.md) gives the joint law of first visits in
+  those configurations. For example every large odd target
+  is a sum of three primes all at state 1 on the same
+  specified critical date.
 * The product path starts with [PRODUCTS](PRODUCTS.md)
   and its local second moment. [ALL_PRODUCTS](ALL_PRODUCTS.md)
   removes the size imbalance using COARSE. [DIVISORS](DIVISORS.md)
