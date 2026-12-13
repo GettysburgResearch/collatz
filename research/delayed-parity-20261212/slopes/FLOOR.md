@@ -8,7 +8,7 @@ through j steps, and put
    \kappa=1-H_2(\alpha)=0.050044\ldots ,
 \]
 where \(H_2\) is binary entropy in bits. Other unmarked logarithms
-are natural. We take \(\eta=0.06618>\kappa\) for the following
+are natural. We take \(\eta=0.06770>\kappa\) for the following
 uniform estimates. All scales are at least one.
 
 * For \(M(x)=\min_{j\ge0}T^jx\),
@@ -41,7 +41,7 @@ uniform estimates. All scales are at least one.
   \]
   Each output may choose its own date and source cutoff.
 
-The translated interval estimate uses the [fourth moments](../tensor/FOURTH.md)
+The translated interval estimate uses the [sixth moment](../tensor/SIXTH.md)
 and [finite certificate](../tensor/MOMENTS.md), improving
 the numerical constants in
 [PR234, CARRY_MARGIN](https://github.com/GettysburgResearch/collatz/blob/1aec311038e8e896d6873e11f5689331ed4f4aeb/research/integer-fibres-20261212/bands/CARRY_MARGIN.md)
@@ -62,16 +62,17 @@ We give the upper bound at any fixed slope below \(\alpha\) using
 ## 1. The translated interval input
 
 For \(Y\ge2\), set \(k=\lceil\log_2 Y\rceil\),
-\(n=2k\). By [FOURTH (1)](../tensor/FOURTH.md) there is a fixed
+\(n=2k\). By [SIXTH (1)](../tensor/SIXTH.md) there is a fixed
 \(\delta=\alpha\,10^{-7}>0\)
 such that on every interval I of at most \(2^k\) positive integers,
 \[
  \#\{z\in I:q_j(z)\ge\alpha j-\delta k\text{ for }1\le j\le n\}
            \ll Y^{1-\eta}.                                         \tag{3}
 \]
-Indeed the barrier in (3) implies the two inequalities there at
-dates $\lfloor k/3\rfloor$ and $k+\lfloor k/3\rfloor$, both
-within the window. [FOLD (1)](FOLD.md) gives (3) with
+Indeed the barrier in (3) includes every date there.
+[FOURTH (1)](../tensor/FOURTH.md) gives $\eta=0.06618$
+using only dates $\lfloor k/3\rfloor$ and
+$k+\lfloor k/3\rfloor$. [FOLD (1)](FOLD.md) gives (3) with
 $\eta=0.06538$ and the same $\delta$ without that certificate.
 
 We record two further alternative inputs. For **any** \(0<\eta<\kappa\)

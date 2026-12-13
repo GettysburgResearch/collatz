@@ -117,7 +117,7 @@ the obstacle is a large entry whose address moves with the date.
   at each chronological cut of the short suffix test under
   failure. The extension to arbitrary finite
   [placements](tensor/PLACEMENT.md) uses the OpenAI arithmetic
-  tensor theorem as a conditional input. The four-way counting
+  tensor theorem as a conditional input. The moment counting
   bound below is independent of those preprints.
 * [Ternary oscillations](trits/README.md) study the density
   on shrinking ternary balls at the critical second moment.
@@ -147,12 +147,13 @@ the obstacle is a large entry whose address moves with the date.
   fixed base on long paths of bounded spread. It uses a
   restriction estimate from PR 232.
 * [FLOOR (1)](slopes/FLOOR.md) bounds the number of starts
-  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.06618})$.
+  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.06770})$.
   Any simple path visits a translated interval of length L at
-  most $O(L^{0.93382})$ times. See the [four-way count](tensor/FOURTH.md),
+  most $O(L^{0.93230})$ times. See the [sixth moment count](tensor/SIXTH.md),
   its [finite certificate](tensor/MOMENTS.md), and the inputs
-  from PR 236 and the Subspace Theorem. [Two choices of cuts](slopes/FOLD.md)
-  give an alternative exponent of 0.06538.
+  from PR 236 and the Subspace Theorem. [Four Fourier factors](tensor/FOURTH.md)
+  give 0.06618 with two dates, and [two choices of cuts](slopes/FOLD.md)
+  give 0.06538 without the moment calculation.
   This power saving allows a fixed exceptional minimum.
 * [FULL_DIGITS](grid/FULL_DIGITS.md) applies to **any fixed
   nonrepeating positive odd orbit**, with no growth hypothesis.

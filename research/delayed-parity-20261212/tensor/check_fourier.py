@@ -1,4 +1,4 @@
-"""Compile the fourth-moment control and verify the exact scalar margins.
+"""Compile the FOURTH and SIXTH control and verify the exact scalar margins.
 
 Python 3.11+ standard library and a C++17 compiler with 128-bit integers.
 """
@@ -63,7 +63,23 @@ def check_scalars():
     require(d > 0, "odd-bit saving")
     rate = e3 + e2/3 - d*alpha*(Q(4, 3)-eps) - Q(1, 3) + eps*Q(3, 4)
     require(rate < Q(".93382"), "barrier rate")
-    print("Upper log rate in billionths", -(-rate.numerator*10**9//rate.denominator))
+    print("FOURTH upper rate in billionths",
+          -(-rate.numerator*10**9//rate.denominator))
+
+    r6 = Q("1.0106")
+    t20 = (Q(".04908") + Q(50*20*27, 2**29))**4
+    p20 = (1+(2*p-1)**2)**20
+    require(15*t20*p20**4 < (r6-1)*r6**19, "sixth moment of differences")
+    a = logs(1/(1-p))[1] + logs(r6)[1]/12
+    cap = Q(".03335")
+    pivot = alpha*(1+cap)
+    require(Q(".64") < pivot < Q(".66"), "binomial slope")
+    h_upper = logs(1/(1-pivot))[1] - pivot*logs(pivot/(1-pivot))[0]
+    rate = (-Q(2, 5) + Q(11, 10)*e3 + Q(3, 10)*a
+            - d*alpha*(Q(7, 5)-eps) + (cap+eps)/24 + Q(3, 2)*eps)
+    require(max(rate, h_upper) < Q(".93230"), "SIXTH barrier rate")
+    print("SIXTH upper rates in billionths",
+          *(-(-v.numerator*10**9//v.denominator) for v in (h_upper, rate)))
 
 
 def run_control():

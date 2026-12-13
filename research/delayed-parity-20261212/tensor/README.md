@@ -2,13 +2,18 @@
 
 **Research proposals. Convergence remains open.**
 
-## A two-count bound for ordinary minima
+## Bounds for ordinary minima
+
+[SIXTH](SIXTH.md) gives the translated barrier exponent
+**0.06770**, hence the same exponent for ordinary minima
+under the transfer in [FLOOR](../slopes/FLOOR.md).
+It uses three projections of a collision and the sixth
+moment of a physical difference law.
 
 [FOURTH](FOURTH.md) uses three pieces of a parity word and
 one more block testing the sum of their contributions. It
 gives the translated barrier exponent **0.06618** for tests
-at just two dates, and hence the same exponent for ordinary
-minima under the transfer in [FLOOR](../slopes/FLOOR.md).
+at just two dates.
 The proof uses the rational S-adic Subspace Theorem and a
 [finite fourth moment estimate](MOMENTS.md) in bases two
 and three.
@@ -104,7 +109,7 @@ prescribed support size do not require this input.
 ## Finite checks
 
 Run `python3 -B check_fourier.py` for the [finite certificate](check_fourier.py)
-used in FOURTH. It builds [the C++ source](./check_fourier.cpp)
+used in FOURTH and SIXTH. It builds [the C++ source](./check_fourier.cpp)
 in a temporary directory, requiring a C++17 compiler with
 128-bit integers and about 0.9 GB of memory.
 
