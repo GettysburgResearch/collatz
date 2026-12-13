@@ -38,9 +38,9 @@ binary order of the cofactor. The fixed-c result of Paper 95,
 the uniform inverse result of [TERMINAL](../trace/TERMINAL.md)
 and the approximation (1) address different errors.
 The present error would not by itself control even a single
-coefficient on the scale $n^{-1/2}$. Its strength is global:
+coefficient on the scale $n^{-1/2}$. It bounds
 the total absolute discrepancy between the squared masses
-and those of the model is $O_\epsilon(n^{-1/8+\epsilon})$
+and those of the model by $O_\epsilon(n^{-1/8+\epsilon})$
 by Cauchy–Schwarz. It also gives approximation in normalized
 quadratic mean on a full period by Fourier inversion.
 

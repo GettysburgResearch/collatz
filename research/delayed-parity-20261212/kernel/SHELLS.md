@@ -73,8 +73,8 @@ $$
 are bounded by $O_{B,m}((1+|j-b|)^{-B})$ for every B by
 FILTER (4), (6). If $\delta\le0$ the bound can instead be
 taken $O_{C,m}(2^{-(j+|\delta|)/2})$ for the second expression.
-For the first one it is important to use the **actual sign**:
-for $Y\ge1$ the period bound in FILTER §2 gives
+For the first one use the period bound in FILTER §2
+for the **actual sign**. For $Y\ge1$ this gives
 $|D_j(Y)|\ll 2^j/Y$. Thus it is $O_C(2^{-\gamma|\delta|})$
 on this side. For summation in j one may combine this with
 the preceding polynomial bound by a geometric mean.

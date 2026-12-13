@@ -144,7 +144,7 @@ $$
 $$
 Summation in r
 after Fourier transformation is legitimate even jointly
-with j: at time j at most j different positive r occur,
+with j because at each j at most j positive r occur,
 and (2) applies to each separate one. This proves (4).
 
 ## 3. The small energy inside the band

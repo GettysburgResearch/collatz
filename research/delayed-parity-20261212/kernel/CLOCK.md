@@ -72,8 +72,8 @@ $$
 $$
 for every A, uniformly for $r\ge k$.
 
-First make the comparison on the real line with
-$l=\lfloor k/2\rfloor$ odd steps:
+On the real line we first prove the following estimate at
+$l=\lfloor k/2\rfloor$ odd steps.
 $$
        \sum_{l\le t\le3l}\|g^{\rho_i}_{t,l}-f_{t,l}\|_1
                              \ll_A l^{-A}.                        \tag{4}

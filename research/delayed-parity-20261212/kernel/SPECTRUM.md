@@ -197,8 +197,8 @@ by reflection and the ordinary binomial normal approximation.
 Replace h by $k/2$ and i by m, with power-saving errors
 in the given ranges. This proves (5).
 
-In (4) the weights are twice a probability law before
-discarding $j\le0$: $n-j$ is the time just before fair
+Before discarding $j\le0$, the weights in (4) are twice a
+probability law in which $n-j$ is the time just before fair
 odd departure $d+1$. Its mean is $2d+1$ and its variance
 $2(d+1)$. The tails outside the range in (5) cost
 $O_K(n^{-K})$ by the fair binomial tails. Pairs with
@@ -282,7 +282,7 @@ applied to the triangular offset law there. Thus equality
 costs $o(1)$ by the binomial maximum. This proves (6)
 for vectors too. Inserting a bounded continuous weight
 $g(Z)$ in the diagonal multiplies this limit by
-$g(t/2-a)$: either grade has the fair marginal up to
+$g(t/2-a)$ since either grade has the fair marginal up to
 a bounded density, using the periodization or residue
 bound of PROFILE_ENERGY §2. Its deviations from half
 its date are $O_{\Pr}(\sqrt M)=o_{\Pr}(\sqrt n)$.

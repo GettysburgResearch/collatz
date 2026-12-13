@@ -187,8 +187,8 @@ For the equality integrate the Rayleigh density by parts
 and use
 $\int_0^\infty e^{-v^2/2}\sin(av)\,dv
    =a\int_0^1 e^{-a^2(1-y^2)/2}\,dy$.
-The latter follows by differentiating both sides in a:
-both satisfy $I'(a)=1-aI(a)$ with $I(0)=0$.
+To prove the latter, differentiate both sides in a and
+observe that each satisfies $I'(a)=1-aI(a)$ with $I(0)=0$.
 
 On any compact subinterval of $0<s<1$, multiply the
 measures by $\sqrt n\,u_{n-m}\to1/\sqrt{\pi(1-s)}$
