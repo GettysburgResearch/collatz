@@ -320,3 +320,8 @@ optimal probability of decoding a prefix of the starting
 address from the terminal integer and grade. The information
 in the terminal integer alone has the same limiting law
 after normalization.
+
+[With the state alone](STATE.md), the best probability of
+recovering the prefix loses a factor $2/3$ on the first
+interval and no factor on the next octave. The formula
+also allows a short list of guesses and a count residue.

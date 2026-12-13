@@ -27,6 +27,12 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
+* **[STATIONARY_ENTROPY](STATIONARY_ENTROPY.md)** proves
+  entropy of order $\sqrt T$ for the normalized squared
+  Fourier coefficients in either parity, including
+  singly infinite windows and single central grades.
+  Lists capturing all but a small fixed fraction have
+  optimal size $2^{\Theta(\sqrt T)}$.
 * **[MOVING_RESIDUES](MOVING_RESIDUES.md)** upgrades the
   residue law of LOCAL_ENERGY to total variation on any
   $o(T)$ binary digits where $T=\min(m,2\nu k)$. It also

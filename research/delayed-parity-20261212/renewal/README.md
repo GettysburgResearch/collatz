@@ -126,7 +126,10 @@ odd departures on n steps. Use natural logarithms.
   error, uniformly even with arbitrary grade phases. We bound
   all moments of the conditional information of frequency
   lifts using [ENTROPY](../trace/ENTROPY.md) and
-  [FUSION](../probe/FUSION.md).
+  [FUSION](../probe/FUSION.md). **[Every fixed fraction](OVERLAP.md)**
+  gives the same sharp order for every fixed error strictly
+  between zero and one. The proof adds the classical S-adic
+  Subspace Theorem to separate the two translated spectra.
 * [Strict inverse pressure](PRESSURE.md) gives an exponential-scale
   count at a fixed odd proportion p up through $.50349$ at
   record slope $.565$, uniformly in every target prime to three.
@@ -168,6 +171,9 @@ source comparison at all grades of small blocks. Run with
 [List-size checks](check_lists_entropy.py) test the difference
 projection numerically and the frequency codes with exact
 weights. Run with `python3 -B check_lists_entropy.py`.
+[Overlap checks](check_overlap.py) test conditional mixtures
+and cross-term bounds numerically on small spectra. Run with
+`python3 -B check_overlap.py`.
 [Pressure checks](check_pressure.py) enclose the numerical
 tangents with rationals and test the record splits and stopped
 multipliers. Run with `python3 -B check_pressure.py`.
