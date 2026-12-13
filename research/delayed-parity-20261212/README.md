@@ -113,6 +113,10 @@ the obstacle is a large entry whose address moves with the date.
   and [the mean square](trace/PROFILE_ENERGY.md) propose an
   asymptotic of $\sqrt{N/\pi}$ for the sum of squared profile
   magnitudes on positive indices prime to six up to $2^N$.
+  [The inverse theorem](trace/INVERSE.md) describes the large
+  primitive profiles, and [terminal parity](trace/TERMINAL.md)
+  locates all Fourier coefficients of order $1/\sqrt n$ in the
+  finite parity sign.
 
 * [One late grade](renewal/README.md) tests convergence by
   counting $q_n=n/2$ in an interval of ratio $4/3$ after a
@@ -142,10 +146,11 @@ the obstacle is a large entry whose address moves with the date.
 
 ## 2. What an ordinary counterexample must do
 
-* [Parity complexity](escape/FULL_LIMIT.md) proposes that on
-  every escape the number $p(n)$ of distinct length-n departure
-  parity strings satisfies $p(n)/n\to\infty$. A finite path
-  from at most $2^{Bn}$ with $p(n)\le Dn$ would stay below
+* On any escape the number $p(n)$ of distinct length-n departure
+  parity strings satisfies $p(n)/n\to\infty$. This consequence
+  is already in [Weaver, Paper 173](https://rstation.ai/problems/collatz/papers/173).
+  [The finite height bound](escape/FULL_LIMIT.md) treats any path
+  from at most $2^{Bn}$ with $p(n)\le Dn$. The bound is
   $2^{C(B,D)n}$ throughout. This uses a common list of words
   at many heights and the classical Subspace Theorem.
   See [the height cost](escape/HEIGHT_COST.md) for an

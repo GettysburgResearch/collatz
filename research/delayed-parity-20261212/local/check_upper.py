@@ -1,4 +1,4 @@
-"""Finite identities in UPPER_TAIL. Run with python3 -B check_upper.py."""
+"""Finite identities in UPPER_TAIL and MELLIN. Run with python3 -B check_upper.py."""
 from fractions import Fraction
 from itertools import product
 from math import comb
@@ -68,7 +68,36 @@ def verify(n):
             ) == sum(comb(n, q) for q in range(k, n + 1))
 
 
+def verify_signed(n):
+    # The cut does not depend on the terminal test. Use an exact signed
+    # reciprocal power and verify the whole collection of terminal masses.
+    rows = list(strict_prefixes(n))
+    d = n // 4
+    k = n // 2 - d
+    X = Fraction(2**n, 3**k)
+    by_cut = {}
+    for m, h, offset in rows:
+        j = n - m
+        R = Fraction(2**m, 3**h)
+        Y = X / R
+        assert Y == 2**j * Fraction(3**h, 3**k)
+        for z in range(1, int(Y + Fraction(offset, 2**m)) + 1):
+            y, _, high = forward(z, j)
+            x, rem = divmod(2**m * z - offset, 3**h)
+            if rem or x <= 0 or not high:
+                continue
+            sign = 2 * (y % 2) - 1
+            by_cut[y] = by_cut.get(y, 0) + sign / (Y * R * y)
+    direct = {}
+    for x in range(1, int(X) + 1):
+        y = forward(x, n)[0]
+        sign = 2 * (y % 2) - 1
+        direct[y] = direct.get(y, 0) + sign / (X * y)
+    assert by_cut == direct
+
+
 if __name__ == "__main__":
     for length in range(2, 11, 2):
         verify(length)
-    print("Upper-tail cut, displacement and fair normalization verified through n=10.")
+        verify_signed(length)
+    print("Cut, displacement, signed terminals and fair normalization verified through n=10.")

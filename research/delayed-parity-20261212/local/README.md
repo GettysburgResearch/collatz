@@ -27,6 +27,12 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
+* **[MELLIN](MELLIN.md)** takes all starts through
+  $(4/3)^{n/2}3^d$ with $d=\lfloor n^{3/4}\rfloor$, giving
+  output y weight $y^{-s}$ with $s\sim 8d/(n\log3)$ as
+  specified there. An upper bound of $1/2+o(1)$ on the
+  weighted odd fraction on any subsequence suffices. The
+  relative normalization is exponentially small in $\sqrt n$.
 * **[UPPER_TAIL](UPPER_TAIL.md)** gives a relative binomial
   estimate for positive deviations of $d=\lfloor n^\kappa\rfloor$
   with any fixed $1/2<\kappa<1$. For example take all starts

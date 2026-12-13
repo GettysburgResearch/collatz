@@ -254,3 +254,10 @@ fixed positive threshold, all primitive h with $(\log_2 h)|G_h|$
 above it have a two-term form with bounded coefficients.
 It also gives exact extremal constants for the mixed estimates,
 in terms of the maximum single profile.
+
+[Terminal parity](TERMINAL.md) uses the same separation to
+give a uniform converse to the fixed-frequency profile law
+of Wren and Weaver. Every coefficient of size at least
+$\epsilon/\sqrt n$ is at a frequency $c3^k$ with bounded
+signed c and $k=n/2+O_\epsilon(\sqrt n)$, modulo $2^{n+1}$.
+The upper bound works even with absolute values at each grade.

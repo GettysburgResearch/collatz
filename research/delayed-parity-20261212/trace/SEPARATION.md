@@ -34,6 +34,8 @@ crossing of
 and [FREQUENCIES](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/proportional/FREQUENCIES.md),
 following the work cited there including
 [Weaver and Wren, Paper 91](https://rstation.ai/problems/collatz/papers/91).
+See also [rStation Paper 42](https://rstation.ai/problems/collatz/papers/42)
+for sparse dyadic spectra by nonzero carries.
 Here the parities are fair, with **nonzero drift** for the
 size boundary of a run. We only need a bounded number of
 long runs on one path with few large phases. At a side exit

@@ -70,3 +70,19 @@ python3 -B check_short_second.py
 ~~~sh
 python3 -B check_graph.py
 ~~~
+
+* [NEAR_RANK](NEAR_RANK.md) proves short first mean exponents
+  **0.2229** on length $Q^{23/40}$ and **0.2304** on
+  $Q^{29/54}$. The strict fourfold hypothesis with
+  $s\le p^{3+o(1)}$ forces large mean square for logarithmic
+  Fourier sums at nonzero multiples of p with a continuous
+  shift. Under $s\le p^{23/8+o(1)}$ the test also holds
+  without the shift and with all coefficients replaced by
+  their magnitudes. In this latter test even the square of
+  the actual short first sum is too small to account for
+  the excess. The certificate uses the same Python requirements
+  and imports the root bounds in ../cycles/check_wiener.py.
+
+~~~sh
+python3 -B check_near_rank.py
+~~~
