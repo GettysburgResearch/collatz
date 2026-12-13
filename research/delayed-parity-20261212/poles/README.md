@@ -66,3 +66,11 @@ or rules out a primitive positive cycle of unknown length.
   inverse result requiring exact asymptotic information.
   [check_visits.py](check_visits.py) tests 680 finite digit
   combinations and 72 signed first-arrival identities.
+* [BOUNDARY](BOUNDARY.md) is elementary and uses no delay
+  record. One escaping trajectory forces dense singularities
+  on the unit circle of a series built only from trit marginals.
+  Its radial limits recover the complete multiset of finite
+  escaping heights. A weighted fixed-point trace detects extra
+  cycles at disjoint rational angles. [check_boundary.py](check_boundary.py)
+  tests 4,272 grid histories and 66,196 cycle candidates, with
+  exact rational weights and floating-point phase comparisons.
