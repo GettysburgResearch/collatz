@@ -32,7 +32,7 @@ I checked the pinned trees against
 * [Jared Duker Lichtman](https://github.com/primitiveprime/TwinGoldFqt/blob/67d6ad6bf08ec995e388916cc9f79ba55e717019/TwinGoldFqt.pdf)
   compares trace formulas on a tower of extensions in §2 and uses
   derivative fibres in §§4–5. Theorem 1 concerns a sufficiently large
-  odd prime power and polynomials. We use the manuscript for ideas.
+  odd prime power and polynomials. See also the direct application in [COSETS](prime/COSETS.md).
   The linked social post was inaccessible in the search interface.
 * [OpenAI arithmetic manuscripts](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/history.md)
   separate arithmetic tensor geometry from the Diophantine
