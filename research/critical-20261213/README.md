@@ -1,4 +1,4 @@
-# Pointwise growth, cycle windows and effective visit counts
+# Periods, fivefold excursions and pointwise growth
 
 **PROPOSED research. Collatz remains open.** The proofs here are
 written arguments. The scripts exercise selected finite identities,
@@ -8,6 +8,30 @@ Use $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$.
 The odd clock uses $2^{a_i}x_{i+1}=3x_i+1$ on positive odd integers
 with $a_i\ge1$. An escape tends to infinity. A simple segment has
 distinct states. A primitive cycle is taken once around.
+
+## Main advance on the cycle question
+
+[The period bound](cycle/CLOCK.md) uses a specific
+[theorem from OpenAI](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean#L60-L64)
+as external input. Its field contains $\log_2 3$ and the theorem
+gives irrationality exponent two. For a cycle with minimum $s$,
+harmonic mean $X$ and total valuation $A$, this implies
+$$
+         p\ge p/\gcd(A,p)\ge X^{1/2-o(1)} .
+$$
+[BANDS](cycle/BANDS.md) goes in the opposite direction. The number of
+odd starts whose next $4\lceil(\log_2 S+14)/(3\log_2 3)\rceil$ steps
+stay almost entirely in $[S,81S/16]$ with both endpoints there is
+at most $S^{.499}$ for sufficiently large $S$. It uses the classical
+Subspace Theorem and [an integer certificate](cycle/check_transfer.py).
+
+Together these imply that, for all sufficiently large cycles,
+**more than one in 131072 odd states exceeds $81s/16$**.
+The moving interval result applies at every $S\le X^{1.001}$,
+counting both sides as exceptions. We cannot locate the finite
+exceptions and have not rebuilt the external Lean proof.
+The launch estimate alone also excludes an escape eventually
+confined to $c n^2\le x_n\le 5c n^2$ for any fixed $c>0$.
 
 ## 1. How few even steps could an escape have?
 
@@ -113,6 +137,7 @@ From this directory run with Python 3.11 or later
     python -B escape/check_hankel.py
     python -B visits/check_affine.py
     python -B cycle/check_lag.py
+    python -B cycle/check_transfer.py
 
 The estimates still permit an escape with an irregular positive
 density of even steps or a much sparser sequence such as a small
