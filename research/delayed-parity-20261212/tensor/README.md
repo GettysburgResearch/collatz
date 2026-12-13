@@ -63,6 +63,12 @@ number of consecutive blocks prescribed simultaneously
 with odd fractions between .4996 and .5004.
 The earliest forced terminal can supply all later blocks.
 
+[TUBES](TUBES.md) gives the integral rate under prescribed
+odd counts at every date with a diverging sublinear
+tolerance. It works for measurable slope profiles between
+zero and .506 before contraction, and yields an exact
+first hitting count on an interval beginning at one.
+
 [SHAPES](SHAPES.md) identifies the local frequencies of
 paths achieving that rate. There can be two profiles
 at a tie. The non-binomial profile includes an abrupt

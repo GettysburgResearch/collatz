@@ -130,6 +130,14 @@ odd departures on n steps. Use natural logarithms.
   gives the same sharp order for every fixed error strictly
   between zero and one. The proof adds the classical S-adic
   Subspace Theorem to separate the two translated spectra.
+* **[Arbitrary input intervals](MULTISCALE.md)** give the sharp
+  entropy upper bound $O(\sqrt L)$ on any $2^L$ consecutive
+  positive starts for terminal parity with any grade phase and
+  any number of steps. The same bound holds for arbitrary unit
+  phases of the grade and terminal integer if
+  $n\ge L/(1-\tfrac12\log_2 3)-C\sqrt L$ with C fixed.
+  The proof uses [EXITS](../trace/EXITS.md) and nested
+  couplings across trit depths.
 * [Strict inverse pressure](PRESSURE.md) gives an exponential-scale
   count at a fixed odd proportion p up through $.50349$ at
   record slope $.565$, uniformly in every target prime to three.
@@ -174,6 +182,9 @@ weights. Run with `python3 -B check_lists_entropy.py`.
 [Overlap checks](check_overlap.py) test conditional mixtures
 and cross-term bounds numerically on small spectra. Run with
 `python3 -B check_overlap.py`.
+[Multiscale checks](check_multiscale.py) test grouped branch
+orthogonality numerically and the changing-scale frequency
+code exactly. Run with `python3 -B check_multiscale.py`.
 [Pressure checks](check_pressure.py) enclose the numerical
 tangents with rationals and test the record splits and stopped
 multipliers. Run with `python3 -B check_pressure.py`.
