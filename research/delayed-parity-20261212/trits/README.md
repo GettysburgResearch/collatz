@@ -142,5 +142,20 @@ None of them settles the Collatz conjecture.
   [Tests](check_boundary.py) check 284 projected entries,
   20 extensions and 28 sparse projections.
 
+* [LINEAR](LINEAR.md) sums the fractional Fourier estimate
+  over every nonzero starting phase of an odd modulus R.
+  [SOURCES](SOURCES.md) extends BRIDGE to prescribed source
+  classes modulo R at precision $3^k R$. The lift error at
+  fixed grade k in n steps is at most a constant times
+  $\exp(-c\log n\log(n/(1+\log R)))$ in the same strong
+  norms for $1+\log R\le\delta n$. For $0<k/n<1/5$
+  uniformly away from the endpoints, [TWO_LISTS](../renewal/TWO_LISTS.md)
+  gives an extension to absolute Fourier convergence. This
+  yields a relative asymptotic count of positive precursors at
+  **every** positive unit target for that range of grades
+  and sufficiently small $\delta$.
+  [Tests](check_sources.py) check 420 decoded phases, 4,590
+  inverse rows, 2,772 Fourier lifts and 20 Parseval identities.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.

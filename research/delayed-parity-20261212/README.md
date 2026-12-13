@@ -116,7 +116,9 @@ the obstacle is a large entry whose address moves with the date.
   [The inverse theorem](trace/INVERSE.md) describes the large
   primitive profiles, and [terminal parity](trace/TERMINAL.md)
   locates all Fourier coefficients of order $1/\sqrt n$ in the
-  finite parity sign.
+  finite parity sign. [Energy at moving thresholds](trace/MASS.md)
+  controls the smaller coefficients, yielding [asymptotics](trace/MOMENTS.md)
+  for every Fourier moment above two.
 
 * [One late grade](renewal/README.md) tests convergence by
   counting $q_n=n/2$ in an interval of ratio $4/3$ after a

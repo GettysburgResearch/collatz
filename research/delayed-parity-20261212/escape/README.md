@@ -62,6 +62,13 @@ remains open.
   pieces of copied substrings or their powers plus literal
   pieces totaling at most $0.31n$ bits per block. This uses
   the arithmetic estimate in HEIGHT_COST.
+* **[SCALES](SCALES.md)** extends the computations of
+  DYADIC and COMPUTABLE to GREEDY, HORIZON and RETURNS.
+  There is an unconditional computable count of dyadic
+  word-length scales where these bounds can fail at fixed
+  positive tolerance. The threshold after which they hold
+  is computable conditionally on the effective rational
+  Subspace Theorem input in COMPUTABLE.
 * [DYADIC](DYADIC.md) gives an **unconditional computable
   count** of dyadic scales where the finite height bound can
   fail at fixed tolerance. This uses the interval theorem of

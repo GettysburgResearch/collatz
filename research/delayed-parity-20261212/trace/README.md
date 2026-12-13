@@ -267,3 +267,8 @@ combined squared mass even when the threshold is as small
 as an arbitrary fixed inverse power of the number of steps.
 The key is a consistent squared-mass distribution in
 a frequency coordinate adapted to each grade.
+
+[Moments](MOMENTS.md) then gives asymptotic formulas for
+all real Fourier moments above two, the exact limiting
+count above each positive scaled threshold and the
+$U^2$ norm of the terminal parity sign.
