@@ -207,3 +207,9 @@ divisible by \(X^{\min(\nu,\nu')}\) and has smaller degree.
 All these polynomials are zero. Hence the two primitive normals
 are proportional by a nonzero rational constant, in particular
 \(n=n'\). Equation (7) proves \(h'-h=O(r\sqrt N)\) as claimed.
+
+[Powers.lean](Powers.lean) checks the monomial regrouping, the
+finite projection count and the numerical inequalities deriving the
+degree bounds, the binary margin and the comparison of orders.
+The polynomial row reduction and the remaining estimates above
+are written mathematics.
