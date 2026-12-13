@@ -52,7 +52,9 @@ for any fixed $0<\epsilon<1/2$ and integer k.
 For example $b=\theta^{-1}(\log n)^2$ is always allowed.
 The displayed example at the beginning satisfies (2)
 with any fixed $\epsilon<1/4$. We have
-$\log X=\nu n+(\log3)(n/2-k)-b\sim\nu n$ and $b=o(n/2-k)$.
+$\log X=\nu n+(\log3)(n/2-k)-b\sim\nu n$ and $b=o(n)$. The general range need not give an earlier
+date for every b. To require $b=o(n/2-k)$ one may use the
+choice $b=\theta^{-1}(\log n)^{3/2}$ throughout.
 The log-tail estimate in that example follows by Stirling,
 or from the point estimate and at most n additional terms.
 

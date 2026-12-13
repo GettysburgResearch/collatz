@@ -57,3 +57,16 @@ python3 -B check_rises.py
 ~~~sh
 python3 -B check_short_second.py
 ~~~
+
+* [GRAPH](GRAPH.md) gives **cliques of logarithmic size** in
+  every set of at least $s^{0.33325}$ dates of a distinct segment
+  in $[s,4s)$. Every edge difference recurs on at least $s^{0.0145}$
+  pairs of disjoint windows of radius $\lfloor s^{0.005}\rfloor$,
+  with identical differences throughout. The proof lowers the
+  signed entropy cost to 0.8057 and applies the estimate on
+  arbitrary subsets. The certificate has the same Python
+  requirements.
+
+~~~sh
+python3 -B check_graph.py
+~~~

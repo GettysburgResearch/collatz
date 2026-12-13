@@ -230,3 +230,9 @@ this order is sharp. Contrasting odd and even representatives turns
 the Fourier question into a sum of terminal parity biases. One side
 of a narrow test detects positive Collatz. The other side has
 strictly positive normalized growth using negative inputs.
+
+[Tripling separation](SEPARATION.md) shows that two masked
+terminal parity Fourier coefficients related by $3^D$, for
+D between two and any bounded multiple of the word length,
+cannot both have polynomial size. It uses the classical
+Subspace Theorem and a fair-bit run estimate.
