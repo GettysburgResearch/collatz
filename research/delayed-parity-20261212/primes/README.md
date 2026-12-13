@@ -105,6 +105,7 @@ also inserting `-O` after `python3`.
 python3 check_clusters.py
 python3 check_246.py
 python3 check_chen.py
+python3 check_squares.py
 ~~~
 
 The first checks the 282-span precursor, including subset
@@ -112,6 +113,8 @@ gap and congruence identities. The second checks a 50-point
 admissible tuple and certifies a lower score of at least
 $4.002425771$ against the required $4.002$. The third
 checks rational lower bounds $7/50$ and $1/100$ at the
-two Chen thresholds. Agreement of these controls cannot
+two Chen thresholds. The last program compares block iteration
+with direct iteration and reports finite square probes.
+Agreement of these controls cannot
 verify the asymptotic dynamics or the externally cited
 analytic results.

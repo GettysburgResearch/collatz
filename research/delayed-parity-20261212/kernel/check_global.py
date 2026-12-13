@@ -170,6 +170,41 @@ def inversion():
     return checks
 
 
+def single_octave():
+    # SINGLE (3), including both translated progressions. The h of
+    # that formula is num/3. The affine intercept after the common
+    # adjustment must be integral and independent of X and A.
+    pairs = recursions = 0
+    intercepts = {}
+    for a in range(2, 8):
+        for k in range(5):
+            b = a+k
+            for num in range(-18, 19):
+                if (2**k+num) % 2 == 0:
+                    continue
+                eps = next(e for e in (-1, 0, 1) if (num+2**(b+1)*e) % 3 == 0)
+                for x in range(1, 2**(a+1), 2):
+                    y = 2**k*x+(num+2**(b+1)*eps)//3
+                    q, v, _ = evolve(3*2**k*x+num, 3, k+1)
+                    require(q >= 1 and y % 2 == 1)
+                    x1 = (3*x+1)//2
+                    pair = (q-1, v-3**(q-1)*x1)
+                    require(intercepts.setdefault((k, num), pair) == pair)
+                    q1, _, sign1 = evolve(y, 1, b)
+                    q2, _, sign2 = evolve(v, 1, a-1)
+                    require((q1, sign1) == (q+q2, sign2))
+                    pairs += 1
+        # D2 recursion in SINGLE section 3 on correlations.
+        def corr(t, h):
+            signs = [evolve(x, 1, t)[2] for x in range(2**(t+1))]
+            return sum(s*signs[(i+h) % len(signs)] for i, s in enumerate(signs))
+        for h in range(2**a):
+            require(corr(a, 2*h) == corr(a-1, h)+corr(a-1, 3*h))
+            recursions += 1
+    return pairs, recursions
+
+
 if __name__ == "__main__":
     print(dict(phases=phases(), split=split(), probabilities=probabilities(),
-               weighted_doubling=weighted_doubling(), inversion=inversion()))
+               weighted_doubling=weighted_doubling(), inversion=inversion(),
+               single_octave=single_octave()))

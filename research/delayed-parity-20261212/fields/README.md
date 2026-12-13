@@ -36,6 +36,10 @@ finite inequalities checked by the supplied exact Python
 scripts. [EIGHT](EIGHT.md) gives an explicit obstruction
 to pushing the argument of SIXTEEN to modulus 8 with
 only its stated transition and mean clock constraints.
+[PAIR](PAIR.md) reaches modulus eight by retaining two
+sample sizes at one date or using one harmonic interval.
+Its third section explains the limitation for one sample
+size after averaging the cutoff.
 
 **Ordinary integer information.** [FAILURE](FAILURE.md)
 adds a computable correction to the terminal state. The

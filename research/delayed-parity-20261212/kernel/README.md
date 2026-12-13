@@ -34,6 +34,16 @@ $m=\lfloor\log_2|c|\rfloor$.
   $\delta>0$. [LOCAL](LOCAL.md) gives the law at a **single**
   valuation from $d\ge n^\delta$ through $d=n/2+O(\sqrt n)$,
   including the grade fluctuation of size $n^{1/4}$ there.
+  [GRADE](GRADE.md) retains one specified grade and gives
+  joint local limits on short windows.
+* [SINGLE](SINGLE.md) gives the **single-octave**
+  asymptotic $1/\sqrt{\pi m}$, its conditional grade
+  fluctuation law and the finite mass formula at one pair
+  $(d,m)$. Its (12) gives a discrete arcsine followed
+  by a hypergeometric draw for those integer coordinates,
+  with vanishing total variation error. The full law on
+  the unfused event in
+  FUSION is an additional input.
   [SPECTRUM](SPECTRUM.md) resolves the joint transition at
   $d=n/2+O(\sqrt n)$, including the grade given a frequency.
 * [SPLIT](SPLIT.md) removes frequencies below a ternary
@@ -78,7 +88,8 @@ with their inputs.
    [MISMATCH](MISMATCH.md). Then read [OCTAVES](OCTAVES.md),
    GLOBAL and NORMAL. For the stronger errors read
    EXPANSION and SHARP, then WINDOWS and LOCAL for the
-   short ranges. This route does not use the uniform
+   short ranges. Then see GRADE and SINGLE for further
+   localization. This route does not use the uniform
    real seed comparison. The end-region formula in SPECTRUM
    uses additional correlation estimates as stated there.
 3. For the signed test on the original interval start with
@@ -95,7 +106,8 @@ for file in kernel/check_*.py; do python3 -B "$file" || exit 1; done
 ```
 from the parent research directory. They test finite identities
 including inverse labels across times, signs, Fourier phases,
-binomial weights, transform inversion and denominator changes. The interpolation
+binomial weights, transform inversion, affine pair reductions,
+doubling correlations and denominator changes. The interpolation
 and spectrum scripts also use floating point Fourier comparisons.
 The limiting estimates and external analytic inputs are written
 arguments. No Lean verification is claimed for these notes.

@@ -367,3 +367,25 @@ bound at a small positive t. Every date sequence has
 a subsequence in one of these regimes with the two
 scaled dates converging in the extended reals. This
 proves uniformity and (1).
+## 5. Finite illustration
+
+[check_squares.py](check_squares.py) checks block iteration
+against direct iteration, then selects 512 deterministic
+hash-based integer indices v in each $[2^{k-1},2^k)$.
+It uses exact integer comparisons for the first and
+second dates in the table, with $X=2^k$. Its last date
+is $14k$, another choice in the late regime of (1).
+For example at the second date it gives the following
+counts out of 512.
+
+| k | date | counted agreement | state agreement |
+| --- | --- | --- | --- |
+| 16 | 154 | 47 | 127 |
+| 64 | 616 | 84 | 134 |
+| 256 | 2467 | 128 | 173 |
+| 1024 | 9868 | 177 | 208 |
+
+Even the largest of these probes gives a counted
+fraction far below the proposed limit $1/2$. The
+theorem has no quantitative rate here. The data
+do not estimate the limiting density of failures.
