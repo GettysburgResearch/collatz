@@ -11,18 +11,19 @@ distinct states. A primitive cycle is taken once around.
 
 ## Merging all starts in an interval
 
-[BLOCK](mergers/BLOCK.md) gives the sharp order of the fraction of
+[BLOCK](mergers/BLOCK.md) gives another proof of the sharp order of the fraction of
 classes where a whole block of D consecutive starts fails to merge
 in t shortcut steps with equal odd counts,
 $$
               \asymp\min(1,(\log D)/\sqrt{t+1}).
 $$
-This uses Leen's bound for a pair and the ordering method of
+[Jivatmanx](https://github.com/Jivatmanx/open-math-agents/blob/a76eaf13a310a8f18033623894d298d770d085d6/block-fusion/CollatzBlockFusion.typ)
+already obtained the sharp upper bound for consecutive starts.
+The argument here uses [Leen's bound for a pair](mergers/PAIR.md)
+and the ordering method of
 [248](https://rstation.ai/problems/collatz/papers/248).
 The extra ingredient is a contraction over distinct affine
-formulas. It replaces the fourth power in
-[124](https://rstation.ai/problems/collatz/papers/124)
-by the first. In particular an arbitrary prescription of H
+formulas. In particular an arbitrary prescription of H
 low bits still allows simultaneous merger of **all**
 $3^h x+c$ for $0\le h\le H, |c|\le2^H$ in $O(H^2)$ steps on
 at least half the extensions. A merger does not decide the
@@ -36,6 +37,20 @@ allowing time to merge the actual values. This gives
 $\log D_{\max}(k)\asymp k$ for the largest length of a consecutive
 block merging with exactly k odd steps, in the setting of
 [287](https://rstation.ai/problems/collatz/papers/287).
+
+[TARGET](mergers/TARGET.md) turns the linear deadline into
+**simultaneous first arrivals**. At every sufficiently late
+ordinary time h and for every target y prime to three,
+a block of at least $2^{c h}$ consecutive positive integers
+first reaches y from above at exactly h. One can prescribe
+the common number m of odd departures in a fixed proportional
+interval about $h/3$. The proof also controls multiples of
+the center by powers of three. This application uses the
+external inverse-route count in [48](https://rstation.ai/problems/collatz/papers/48).
+In each sufficiently large $[X,2X)$ there are such intervals
+of radius at least $(X/y)^\kappa$ when $X/y$ is sufficiently
+large, for some absolute $\kappa>0$. There is no claim here
+that the blocks cover a particular start.
 
 ## Main advance on the cycle question
 

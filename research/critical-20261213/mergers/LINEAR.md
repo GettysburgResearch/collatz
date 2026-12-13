@@ -219,8 +219,8 @@ putting $M=\lfloor\alpha N\rfloor$ and taking $K_1$ large, by
 $N/2$ draws the arm has tied or made M moves with these bounds
 on the failure probability.
 By (6), the event of at least $M/2$ paused steps has probability
-at most $1/8$ for $K_1$ sufficiently large. Off that event, if
-the arm still has positive gap after M mixed moves, its total
+at most $1/8$ for $K_1$ sufficiently large. Off that event and the clock-failure event, if
+the arm still has positive gap after M mixed moves by $N/2$, its total
 conditional downward drift on these moves was at least $\epsilon M$.
 Here the conditional means are taken just before the fresh mixed
 draws, with their pause status known. Their centered increments

@@ -1,6 +1,6 @@
 # How long does it take to merge a whole interval?
 
-**Proposed sharp order, using Leen's estimate for a pair.** Write
+**Alternative proof and proposed extension of a sharp bound.** Write
 $T(2u)=u,\ T(2u+1)=3u+2$ and let $p_t(z)$ count the odd departures
 before time $t$. Consider the list
 $$
@@ -25,6 +25,14 @@ before replacing it by a constant. For fixed $D$ the coefficient
 $\lim_{t\to\infty}\sqrt t\,\Pr(C_t>1)$,
 whose existence follows from [Leen](https://doi.org/10.5281/zenodo.23268753),
 has order $\log D$ as D grows.
+
+**Prior result.** [Jivatmanx, *A logarithmic bound for synchronization
+of consecutive Collatz trajectories*](https://github.com/Jivatmanx/open-math-agents/blob/a76eaf13a310a8f18033623894d298d770d085d6/block-fusion/CollatzBlockFusion.typ)
+already proves the logarithmic upper bound in (1), using a count
+of stopped representatives. The upper bound for consecutive
+starts is not claimed as new here. Our proof uses spacing at
+each count throughout the evolution. It works for the family (2)
+with arbitrary initial bits as used in [LINEAR](LINEAR.md).
 
 [Weaver 13](https://rstation.ai/problems/collatz/papers/13)
 gives logarithmic and squared-logarithmic lower bounds in two limiting
@@ -130,6 +138,7 @@ $u\ge1$ fresh steps is at most
 $$
                   A(1+s+\sqrt{|B|/3^s})/\sqrt u .                 \tag{6}
 $$
+A short proof is in [PAIR](PAIR.md).
 Here merger includes equality of the updated counts. The result
 uses the integer offset, with the base chosen on the lower-count
 side, including reorientation at ties.
