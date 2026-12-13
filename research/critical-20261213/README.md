@@ -1,0 +1,111 @@
+# Pointwise growth, cycle windows and effective visit counts
+
+**PROPOSED research. Collatz remains open.** The proofs here are
+written arguments. The scripts exercise selected finite identities,
+and none of these claims has been formalized in Lean.
+
+Use $T(x)=x/2$ for even $x$ and $T(x)=(3x+1)/2$ for odd $x$.
+The odd clock uses $2^{a_i}x_{i+1}=3x_i+1$ on positive odd integers
+with $a_i\ge1$. An escape tends to infinity. A simple segment has
+distinct states. A primitive cycle is taken once around.
+
+## 1. How few even steps could an escape have?
+
+[TRAJECTORIES](escape/TRAJECTORIES.md) gives, on every fixed escape,
+$$
+ \#\{0\le j<N:T^j(x)\text{ even}\}\gg(\log N)^2 .
+$$
+The same lower bound, with a constant depending on $\delta>0$, holds
+for edit distance from **every** binary word of period $\le N^{1-\delta}$.
+Blocks can also change their periodic template, keeping the same
+length and weight per period. The argument uses nonzero ordinary
+integers and the actual prefix from the initial state.
+
+The key step is [GRID](escape/GRID.md). A list of too few exceptional
+dates would leave regularly spaced long exact runs. Divisibility on
+those runs turns samples into integers extremely close to a geometric
+progression. Leading Hankel determinants vanish. The resulting
+recurrence is forced to have a particular rational root. Dividing it
+out gives a nonzero integer progression with impossible divisibility.
+[POWERS](escape/POWERS.md) applies the same argument to
+$\|\xi(3/2)^j\|$ uniformly over $1\le\xi\le2$ and gives a Fourier
+bound for the Bernoulli convolution of ratio $2/3$.
+
+[REAL_GRID](escape/REAL_GRID.md) permits a real spacing and restricts
+the additive structure of **late** exceptional dates. See
+[DOUBLING](escape/DOUBLING.md) for the simpler whole-prefix
+restriction and [FREIMAN](escape/FREIMAN.md) for a stronger version
+conditional on the cited result of Raghavan.
+
+## 2. What must happen at a prescribed time difference?
+
+[LOCAL_RISE](escape/LOCAL_RISE.md) is an elementary result about a
+single simple odd trajectory. Write $\gamma=\log_2 3$, take $z\ge512$
+integral with $x_0\le2^z$, and fix **any** positive $r$ with
+$0<\{r\gamma\}\le1/(32z^2)$. If the path continues through odd date
+$8z^3r+2z$, then at some $j=hr+t$, $0\le h<8z^3$, $0\le t\le2z$,
+$$
+                  x_{j+r}>2x_j,\qquad x_j<2^{3z}.
+$$
+The starting value need not be a future minimum. One can choose
+$r\le2^{636}z^{104}$. The proof orders *all* the early parity
+prefix counts along a chain of dates, then uses ordinary integer
+size to prevent repetition.
+
+[LAG](cycle/LAG.md) gives a related restriction for every length
+$r$ below the primitive odd period $p$. Both extremes of the sums
+of $r$ consecutive valuations must differ from their mean by at
+least $(2\gamma/(\gamma-1)-o(1))/(\log_2 s)^2$ as the minimum $s$
+grows. This also gives a bound of order $1/\log s$ at bounded spread.
+
+## 3. What is uniform in the location of an interval?
+
+[APPLICATIONS](visits/APPLICATIONS.md) gives an elementary effective
+bound in **any** interval of $2^K$ consecutive positive integers,
+for $K\ge10^{15}$. Write $h=H_2(\log_3 2)$ for binary entropy.
+At time $44K$ the number of distinct pairs (image, odd count)
+is at most $2^{(h-5\cdot10^{-13})K}$. In particular this bounds
+the total visits by one escaping orbit and the distinct states of
+one cycle in that interval. We also bound original starts failing
+to halve by time $2K$ and finite trajectories staying above a fixed
+barrier. The explicit threshold is enormous.
+
+[OVERLAP](visits/OVERLAP.md) splits parity words at two dates and
+counts pairs using an exact identity on the binary tree. Read
+[AFFINE](visits/AFFINE.md) in place of the separation argument in
+Section 3 for the elementary constants. Two possible coincidences
+of middle words lead to an integer line. Simultaneous swaps in
+the two parity tapes can then be distinguished by valuations at
+two and three. For context, the asymptotically stronger
+[110 Theorem 1](https://rstation.ai/problems/collatz/papers/110)
+has an ineffective constant. [266](https://rstation.ai/problems/collatz/papers/266)
+addresses exceptional scales. No claim of priority for an entropy
+saving is intended.
+
+[INDIVIDUAL](visits/INDIVIDUAL.md) gives a separate result on
+individual digit positions of folded odd states on long segments.
+It leaves a range near the units digit unresolved.
+
+## 4. Which proof strategies hit an obstruction?
+
+[CLIQUE](orders/CLIQUE.md) and [AUTOMATIC](orders/AUTOMATIC.md)
+concern finite-state comparisons of positional strings.
+[WEIGHTS](orders/WEIGHTS.md) treats additive weighted automata.
+[CONTINUOUS](dual/CONTINUOUS.md) and [SPIKES](dual/SPIKES.md)
+constrain signed predecessor inequalities. These results concern
+specific proof methods. They do not imply that a counterexample exists.
+
+## Replays and remaining gap
+
+From this directory run with Python 3.11 or later
+
+    python -B escape/check_hankel.py
+    python -B visits/check_affine.py
+    python -B cycle/check_lag.py
+
+The estimates still permit an escape with an irregular positive
+density of even steps or a much sparser sequence such as a small
+power of the observation length. The cyclic window inequalities
+still allow irregular cycles. A uniform count below the entropy
+exponent allows a single exceptional input at arbitrarily large
+heights. None of these implications supplies descent for every start.
