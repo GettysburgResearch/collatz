@@ -145,6 +145,10 @@ $|J'|_p\ll_{p,k}1$ since all $x_i$ are integers.
 At a good prime, the rank-one congruence (4) implies that
 the determinant of L for any tree has at worst a simple
 pole, and no pole unless some edge order is positive.
+The underlying divisibility step is formalized over any
+commutative ring in [RankOne.lean](RankOne.lean), theorem
+`ArcTangent.shared`, applied to the matrix pL over the local
+integer ring. This step uses no conjectural input.
 Consequently
 $$
      v_p(J')\ \ge\ \max(0,\sum_{e\in U}v_p(M_e)-1).
