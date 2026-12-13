@@ -183,3 +183,38 @@ for the time to reach a cycle.
 of pairs $(t,y)$ from (5) and (6), as well as both rational
 sums, for $1\le J\le8$. There were respectively 2, 6, 8, 22,
 39, 70, 128 and 254 pairs. The test is finite.
+
+## 5. A full Lean equivalence at every fourth depth
+
+[Right.lean](Right.lean), importing [ClockBand.lean](ClockBand.lean),
+proves the entire following variant of the second test, including
+both directions and the infinite quantifiers. Use (6) in its
+equivalent grade form, summing over $1\le x\le 2^{4j}$ odd,
+$0\le t\le 12j$, $Q_t(x)=4j$, and put
+$$
+          P_j=\sum_{x,t}\frac1{(x+2^t/2^{7j})^2},\qquad j\ge1.
+$$
+The checked theorem `CorrectionSampling.Right.faultTest` states
+$$
+  \left(\forall x\ge1\ \exists u\ge0,\ T^u x=1\right)
+      \quad\Longleftrightarrow\quad
+  \left(\forall K\ge1,\ M\ge0\ \exists j\ge M,\ K P_j<1\right).
+$$
+Here K and all indices are natural numbers. The formal definition
+also gives a value to $P_0$, immaterial to the criterion.
+The word-to-grade change and the escape test in the first row
+are outside this Lean theorem.
+
+For the converse proof choose $B=193K$. Once the starts
+through B are known to hit one, at all sufficiently large j
+their terms have $t\ge 7j+B$. For the other starts simply use
+$x>B$. Summing on $N\le j<2N$ counts each pair $(x,t)$ at
+most once. For each t the sum is bounded by the telescoping
+majorant $8/(B+x)-8/(B+x+1)$ summed over x from zero, and
+$t<24N$. Thus the average is at most $192/B<1/K$. In the
+other direction one odd exception forces a fixed rational
+lower bound for all sufficiently large j.
+
+The theorem uses no unverified analytic inputs. It does not
+prove the right side. At $j=1,2$ the rational output evaluated
+by Lean agreed exactly with the independent Python word counts.
