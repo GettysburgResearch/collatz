@@ -1,5 +1,9 @@
 # Iterated projection on the folded odd orbit
 
+[Simultaneous rotations](Many.md) proves a separate proposed extension of
+[Three](../lichtman-traces/Three.md) to arbitrary fixed arity. It uses
+a degree count on minors and a periodic algebraic subvariety.
+
 [Five differences](AXES.md) gives a period exponent below **0.3797** even with a vanishing proportion of visits above the fourfold range.
 [A shifted octave](TAIL.md) puts a positive fraction above **3.516**
 times the minimum, conditional on the cube-root lower period exponent.

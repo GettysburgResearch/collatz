@@ -145,3 +145,20 @@ checks the finite current and the actual substitution tests above.
 lean -DwarningAsError=true Current.lean
 python -B check_current.py
 ~~~
+
+## Direct use of Lichtman's twin-prime asymptotic
+
+[Twins](Twins.md) uses the paper's actual main term to prove a
+mean-square law for leading coefficients under polynomial prime
+pair sampling. It transfers both the endpoint-free statistic and,
+with the additional sieve inputs specified there, the joint ordinary
+futures for almost all shifts. The new identity needs no asymptotic
+for four primes. [Twins.lean](Twins.lean) checks it for arbitrary
+rational weights on finite abelian groups. [check_twins.py](check_twins.py)
+replays it on irreducibles in small fields, outside the large-field
+asymptotic regime.
+
+~~~sh
+lean -DwarningAsError=true Twins.lean
+python -B check_twins.py
+~~~
