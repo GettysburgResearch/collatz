@@ -326,3 +326,12 @@ if that complement were nonempty its indicator would satisfy
 all of §6. Finite-defect labels share the obstruction, so the
 remaining problem must use some further feature of the exact
 invariance.
+
+## Checked implications
+
+[FirstVisit.lean](FirstVisit.lean) in Lean 4.36.0 with Std
+proves the signed support characterization in §5 from the
+normalized support recurrences. It also checks the reverse
+step budget and contradiction in §4 given the support rules
+and existence of inverse paths. It does not prove their analytic
+existence, the formal descent, or (1) in Lean.
