@@ -124,6 +124,8 @@ def projections():
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled.")
     tests, pairs, maximal = 0, 0, 0
     for word in product((1, 2), repeat=5):
         for quad in (True, False):
