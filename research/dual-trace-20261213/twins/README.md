@@ -124,3 +124,16 @@ bits would give an erroneous $1/4$. The twin theorem evaluates
 the unmarked count and forces the row estimates. It does not
 supply a bound for this deep marked count. None of these results
 asserts a density or twin-prime theorem about rational primes.
+
+## Exact finite checks
+
+Run `python -OB check_rows.py` here. The script checked 65,504
+dyadic carry words, then enumerated monic irreducibles at
+$(q,n,m)=(3,7,3),(3,8,3),(5,5,2)$. It compared the marked
+shift transform with row autocorrelation using exact histograms,
+checked the unit support identity for $U(U-1)$, and verified the
+ordinary displacement and lift tests on all 5,988 ordered distinct
+pairs. There were 5,460 unequal keys at the three small deadlines
+12, 16 and 10. These examples deliberately use small fields outside
+the range of the paper and small dates. They check identities only,
+and do not provide numerical evidence of asymptotic coalescence.
