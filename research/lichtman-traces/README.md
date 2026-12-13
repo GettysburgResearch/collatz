@@ -62,3 +62,12 @@ lean -DwarningAsError=true TraceEight.lean
 lean -DwarningAsError=true Separation.lean
 python -B check.py
 ~~~
+
+## The dual question for labels
+
+[Local](Local.md) uses exact affine mergers and separation of
+Frobenius powers to bound linear recurrence complexity on every
+nonconstant interval of an invariant binary labeling. The prefix
+bound is linear. The translated bound for invertible recurrences
+is a power and uses [a finite difference covering](check_lifts.py).
+Run it with Python 3.10 or newer.
