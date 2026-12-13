@@ -117,7 +117,9 @@ No external clock theorem enters this result.
 [THREE](cycle/THREE.md) shows that on each late interval $[p,2p)$
 of such an escape, at least three different valuation sizes
 each occur at least $10^{-24}p$ times. The sizes can vary
-between intervals.
+between intervals. [EVEN](cycle/EVEN.md) shows that the
+three can be chosen to include 1 and an even valuation. It tests
+the forward shortcut words by a separate integer calculation.
 
 ## 1. How few even steps could an escape have?
 
@@ -232,7 +234,17 @@ saving is intended.
 individual digit positions of folded odd states on long segments.
 It leaves a range near the units digit unresolved.
 
-## 4. Which proof strategies hit an obstruction?
+## 4. The six-branch construction
+
+[SIX_BRANCH](charts/SIX_BRANCH.md) proves an explicit bound on
+the ordinary starting integer of the repository's stationary
+six-branch chart. Any start surviving 1,900,000 chart steps
+exceeds $2^{176}$. The proof propagates small additive relations
+and counts signed sums. The statement covers every choice of
+letters in that construction. It is not a verification of general
+Collatz convergence to this height.
+
+## 5. Which proof strategies hit an obstruction?
 
 [CLIQUE](orders/CLIQUE.md) and [AUTOMATIC](orders/AUTOMATIC.md)
 concern finite-state comparisons of positional strings.
@@ -245,6 +257,7 @@ specific proof methods. They do not imply that a counterexample exists.
 
 From this directory use Python 3.11 or later with NumPy and a C++17 compiler with assertions enabled
 
+    python -B charts/check_six_branch.py
     python -B escape/check_hankel.py
     python -B visits/check_affine.py
     python -B cycle/check_lag.py
@@ -252,6 +265,7 @@ From this directory use Python 3.11 or later with NumPy and a C++17 compiler wit
     python -B cycle/check_binary.py
     python -B cycle/check_triples.py
     python -B cycle/check_three.py
+    c++ -O3 -std=c++17 cycle/check_even.cpp -o /tmp/check_even && /tmp/check_even
     c++ -O3 -std=c++17 cycle/check_density.cpp -o /tmp/check_density && /tmp/check_density
     c++ -O3 -std=c++17 cycle/check_six.cpp -o /tmp/check_six && /tmp/check_six
 
