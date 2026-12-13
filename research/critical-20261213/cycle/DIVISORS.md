@@ -46,6 +46,15 @@ On a cycle start at the minimum, with log height $o(p)$ by
 [DRAWDOWN](DRAWDOWN.md). The same growth bound proves the $r\log_2 G$
 part of (1).
 
+For example, on **every** interval of $O(\log s)$ distinct odd
+states all lying in $[s,s^{1+o(1)}]$, each r states have greatest
+common divisor at most $s^{1/r+o(1)}$ as $s\to\infty$. The
+product of $[x_i]_S$ over all dates with $[x_i]_S\ge s^\epsilon$
+is at most $s^{1+o(1)}$ for fixed $\epsilon>0$. Indeed take
+$L=\log_2 s$, so every decline in (2) costs $o(L)$, and again
+first bound the number of qualifying dates. Here the labels
+are assumed prime to 3 as in (2).
+
 On any one escaping orbit there are only $O_{S,\epsilon,x_0}(\log N)$
 dates $1\le i\le N$ with $[x_i]_S\ge2^{\epsilon i}$.
 Apply (2) on each dyadic range $L\le i\le2L$, noting that

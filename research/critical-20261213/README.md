@@ -104,6 +104,34 @@ $[3^j x-32768,3^j x+32768]$, $0\le j\le 15$, first reaches
 one at ordinary step $18364-j$, with $6109-j$ odd departures.
 This finite example is independent of the asymptotic estimates.
 
+## How often a counterexample must cause a disagreement
+
+[DIAGONAL](mergers/DIAGONAL.md) concerns any nonconstant binary
+label preserved by T, including eventual arrival at one if the
+conjecture fails. Let $U_j$ be the fraction of integers in
+$[2^j,2^{j+1})$ whose labels differ from those at $2x+1$.
+Then $U_j\ll1/\sqrt j$, yet
+$$
+                       \sum_{j\ge1}U_j/\sqrt j=\infty.
+$$
+This uses the selected block estimates of paper 48. The proof compares
+a label with its value after following the actual trajectory through
+many different amounts of descent.
+
+[WINDOW](mergers/WINDOW.md) uses this estimate to connect any
+two given integers by a finite path. Ordinary edges may be traversed
+in either direction. At most $O((\log\log Z)^{.95})$ extra steps
+$q\to3q$ are needed for each sufficiently large Z, with
+$(\log Z)^A\le q\le Z$ for each fixed $A>0$. Both sides of
+each extra step must visit numbers at most $O((\log\log q)^{21})$.
+[SPARSE_ARMS](mergers/SPARSE_ARMS.md) makes the sources one
+decidable set of size $o((\log\log X)^{.95})$ through X and
+allows congruences, including longer and longer initial rises.
+These use the written estimates of papers 55 and 225.
+**The extra steps still need a proof.** No result here propagates
+convergence across even one unverified directed edge. The paths
+do not bound the heights of the intermediate ordinary steps.
+
 ## Main advance on the cycle question
 
 [The period bound](cycle/CLOCK.md) uses a specific
@@ -238,6 +266,16 @@ More generally one may replace the two matching terms by
 the binary log of the part of their difference supported
 on any fixed finite set of primes. The proof uses the
 classical rational Subspace Theorem.
+
+[DIVISORS](cycle/DIVISORS.md) applies without a height condition.
+Any fixed number r of distinct odd labels on a primitive cycle
+have common divisor at most $2^{(\log_2 3-1)p/r+o(p)}$.
+It also bounds the total size of large prime-power factors
+from a fixed list, accounting for the largest division.
+On an escape, the part of the odd label at date i supported
+on a fixed finite set of primes can exceed $2^{\epsilon i}$
+on only $O_\epsilon(\log N)$ dates through N, for fixed
+$\epsilon>0$ and fixed path and primes.
 
 [GIANT](cycle/GIANT.md) concerns a return to a small endpoint.
 For example, assume a final division of exponential size on
