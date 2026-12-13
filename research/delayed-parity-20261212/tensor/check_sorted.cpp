@@ -13,7 +13,11 @@ using i128 = __int128;
 using Pair = std::pair<i64, i64>;
 
 constexpr i64 scale = i64(1) << 45;
-#ifdef DEEP_MOMENT
+#if defined(LAYER_MOMENT)
+constexpr int depth = 26;
+constexpr int precision = 62;
+constexpr int extra = 70;
+#elif defined(DEEP_MOMENT)
 constexpr int depth = 24;
 constexpr int precision = 61;
 constexpr int extra = 18;
@@ -50,7 +54,7 @@ static Complex product(Complex a, Complex b) {
 
 static std::vector<Complex> roots() {
     const i128 t = circle >> (depth+55-precision);
-    const i128 c = large - t*t/(2*large);
+    const i128 c = large - t*t/(i128(2)*large);
     const i128 s = t - ((t*t/large)*t)/(i128(6)*large);
     i128 x = large, y = 0;
     std::vector<Complex> table(length);
@@ -123,20 +127,38 @@ static void histogram(int weight, const std::vector<Complex>& table) {
         coarse[j] = upper(a[j].x + a[j+length/2].x);
         fine[j] = upper(a[j].x - a[j+length/2].x);
     }
+#ifdef LAYER_MOMENT
+    // Odd multipliers preserve the valuation on the reduced group.
+    // Keep the zero residue in a singleton block. Both arrays get
+    // exactly the same block sizes before sorting.
+    for (int j = 0; j < length/2; ++j) {
+        const int layer = (j ? __builtin_ctz(unsigned(j)) : depth-1);
+        const i64 tag = i64(layer) << 30;
+        require(coarse[j] < (1<<30) && fine[j] < (1<<30));
+        coarse[j] += tag;
+        fine[j] += tag;
+    }
+#endif
     std::sort(coarse.begin(), coarse.end());
     std::sort(fine.begin(), fine.end());
     for (int j = 0; j < length/2;) {
         int k = j+1;
         while (k < length/2 && coarse[k] == coarse[j] && fine[k] == fine[j]) ++k;
+#ifdef LAYER_MOMENT
+        require((coarse[j] >> 30) == (fine[j] >> 30));
+        std::cout << (coarse[j] >> 30) << ' ' << coarse[j]%(1<<30)
+                  << ' ' << fine[j]%(1<<30) << ' ' << k-j << '\n';
+#else
         std::cout << weight << ' ' << coarse[j] << ' ' << fine[j]
                   << ' ' << k-j << '\n';
+#endif
         j = k;
     }
 }
 
 int main() {
     auto table = roots();
-#ifdef DEEP_MOMENT
+#if defined(DEEP_MOMENT) || defined(LAYER_MOMENT)
     histogram(622, table);
 #else
     for (int weight : {550, 570, 580, 600, 621, 645}) histogram(weight, table);

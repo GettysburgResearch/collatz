@@ -92,12 +92,15 @@ adapted from Weaver, via [TARGET](trace/TARGET.md).
   approaches a rational number. [One count](records/GRADE.md)
   uses ordinary fractions of integers instead, and computes
   the missing density from the variation between grades.
-* **[A 24-bit calculation](tensor/DEEP.md).** Under the
+* **[A 26-bit calculation](tensor/LAYER.md).** Under the
   transfer assumptions of [FLOOR](slopes/FLOOR.md) the
   proposed bound for the fraction of starts through X that
   never go below m improves from $O(m^{-0.08873})$ to
-  $O(m^{-0.08911})$. This permits isolated exceptions.
-  The [integer certificate](tensor/check_deep.py) checks the
+  $O(m^{-0.08947})$. After the [depth-24 estimate](tensor/DEEP.md),
+  the extra gain uses the fact that odd multipliers
+  preserve the exponent of two dividing each residue.
+  The new bound still permits isolated exceptions.
+  The [integer certificate](tensor/check_layer.py) checks the
   new finite constants. [CEILING](tensor/CEILING.md) explains
   the limitation of this proof method.
 

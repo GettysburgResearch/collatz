@@ -8,7 +8,7 @@ we use $2^{a_i}x_{i+1}=3x_i+1$, with $x_i$ odd, and
 $\gamma=\log_2 3$.
 
 **[The polynomial twin-prime follow-up](TWINS.md)** covers the
-odd-state and leading-digit tests, the proposed 0.08911
+odd-state and leading-digit tests, the proposed 0.08947
 saving, the derivative example and the bounded-gap sieve.
 
 A failure would either reach an extra cycle or escape to infinity.
@@ -231,10 +231,10 @@ the obstacle is a large entry whose address moves with the date.
   fair joint frequencies among shifted growing blocks in any
   fixed base on long paths of bounded spread. It uses a
   restriction estimate from PR 232.
-* [DEEP](tensor/DEEP.md) uses [FLOOR (1)](slopes/FLOOR.md) to bound the number of starts
-  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.08911})$.
+* [LAYER](tensor/LAYER.md) uses [FLOOR (1)](slopes/FLOOR.md) to bound the number of starts
+  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.08947})$.
   Any simple path visits a translated interval of length L at
-  most $O(L^{0.91089})$ times. See [GAPS](tensor/GAPS.md), its
+  most $O(L^{0.91053})$ times. See [GAPS](tensor/GAPS.md), its
   [integer certificate](tensor/SORTED.md) and the Subspace
   Theorem input. The [single delayed count](tensor/BALANCE.md)
   still gives 0.07570. [Four Fourier factors](tensor/FOURTH.md)
@@ -374,8 +374,8 @@ research branches are frozen at the linked versions. Each note
 retains the proof status and dependencies of its inputs.
 
 From this directory use Python 3.11+, a C++17 compiler supporting
-128-bit integers and about 1 GB of RAM for
-[the finite moment calculation](tensor/MOMENTS.md).
+128-bit integers and about 3 GiB of free RAM for
+[the largest finite moment calculation](tensor/LAYER.md).
 For the second command also use
 Lean 4.36.0 with [Mathlib at the pinned revision](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
 on the import path.
