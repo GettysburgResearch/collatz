@@ -289,3 +289,25 @@ periodic alternative. Combined with the expanding rational
 recurrence theorem this strengthens the fixed-width frequency
 bound in that alternative. The argument still permits paths of
 every sufficiently large fixed polynomial height exponent.
+
+## 5. Formal scope
+
+With Lean 4.36.0 and Mathlib,
+~~~sh
+lean -DwarningAsError=true Readings.lean
+~~~
+checks [Readings.lean](Readings.lean). The statements
+`finite_places`, `gap_residual` and `correction_bound`
+give the finite arithmetic of §1. The scalar case of
+`binary_gain` in [RankSpread.lean](RankSpread.lean) gives (3)
+from the rank inequalities, with initial gap $s_1$.
+The statements `clipped_prefix` and `cut_estimate` check the
+clipping identity and the deterministic bound in §2 in integer
+units. For the cut bound take H equal to the score threshold,
+and e equal to H plus the block length less the minimum scaled
+fee of a paid part. The finite inequality follows also for real
+prices by rational approximation, preserving the order of all
+the finitely many interval comparisons. Equivalently the
+written proof in §2 is already in real units. The Subspace
+Theorem argument, code counts and limiting arguments remain
+written.

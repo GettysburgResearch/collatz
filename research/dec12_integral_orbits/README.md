@@ -151,6 +151,8 @@ studies the distributions needed for nearly maximal growth.
   only for final growth in the gaps. [Negative-cycle exits](coordinates/READ_EXITS.md)
   uses this to allow any fixed multiplier on the second term,
   with the threshold depending on that multiplier.
+  [Lean](coordinates/Readings.lean) checks the finite-place
+  divisibility, gap estimates and information accounting.
 * [Short algebraic relations](curves/FLATS.md) bound the dates with
   a sparse binary description on an odd path, or a sparse ternary
   description on a shortcut path. [Lean](curves/DateSet.lean) checks
