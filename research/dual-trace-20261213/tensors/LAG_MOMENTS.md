@@ -1,5 +1,18 @@
 # A fourth moment test using only the period
 
+**Scope update.** The [square-root period argument in PR 242](https://github.com/GettysburgResearch/collatz/blob/5e88fc0be43237fa4ee48393c0bdaef0f699f1ea/research/critical-20261213/cycle/CLOCK.md)
+uses [CurvePeriods.irrationality_exponent at openai/math 0a7d702](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean#L15-L64).
+The displayed Lean statement and field definition have been inspected
+without rebuilding the external development. The integrals of
+\(t^{-1}dt\) on the punctured affine line from 1 to 2 and 3 put both
+logarithms in that field. Their irrational ratio has exponent two
+under the cited theorem. Together with
+\(0<(\sum_i a_i)/p-\log_2 3\ll 1/s\), this implies
+\(s\le p^{2+o(1)}\) for all growing positive odd cycles.
+**Under that input the cycle range below is empty.** We retain the
+analytic reduction under its explicit hypotheses as a separate test
+that does not require this exponent-two theorem.
+
 **PROPOSED written reduction, source-qualified for the zeta input.**
 Take a primitive positive odd cycle
 \[
@@ -51,7 +64,7 @@ of RH. See the [MIT verification record](https://math.mit.edu/~drew/grh/)
 for the November 2026 RH proof. We have not replayed that proof.
 Section 3 below also gives the precise alternative if (2) is omitted.
 The range (1) is explicit so that the reduction does not require
-a proof of any irrationality measure. For its relevance see
+a proof of any irrationality measure. The original motivation was
 [AXES](https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/returns/AXES.md)
 and the stated bound in
 [Chudnovsky, Corollary 1.2](https://arxiv.org/html/2611.30820v1#S1.SS2).

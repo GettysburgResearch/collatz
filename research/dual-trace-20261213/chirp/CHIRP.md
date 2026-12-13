@@ -1,5 +1,13 @@
 # Large discrete Fourier coefficients of a single arithmetic phase
 
+**Scope update.** Assuming the external [curve-period exponent
+theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean#L15-L64),
+[PR 242, CLOCK](https://github.com/GettysburgResearch/collatz/blob/5e88fc0be43237fa4ee48393c0bdaef0f699f1ea/research/critical-20261213/cycle/CLOCK.md)
+already excludes the growing range (1) because $s\le p^{2+o(1)}$.
+We checked the external theorem statement without rebuilding the
+proof. The test below is of separate interest when that input is
+omitted. It supplies no further cycle exclusion under that input.
+
 **Proposed written theorem.** Let p be the least odd period of a
 primitive positive cycle, let s be its minimum and suppose every
 odd state is strictly less than 4s. Use odd edges

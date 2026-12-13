@@ -1,5 +1,18 @@
 # Where the short trit spectrum must concentrate in logarithmic rank
 
+**Scope update.** The [square-root period argument in PR 242](https://github.com/GettysburgResearch/collatz/blob/5e88fc0be43237fa4ee48393c0bdaef0f699f1ea/research/critical-20261213/cycle/CLOCK.md)
+uses [CurvePeriods.irrationality_exponent at openai/math 0a7d702](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/CurvePeriods/ApproximationAndSubspace.lean#L15-L64).
+The displayed Lean statement and field definition have been inspected
+without rebuilding the external development. The integrals of
+\(t^{-1}dt\) on the punctured affine line from 1 to 2 and 3 put both
+logarithms in that field. Their irrational ratio has exponent two
+under the cited theorem. Together with
+\(0<(\sum_i a_i)/p-\log_2 3\ll 1/s\), this implies
+\(s\le p^{2+o(1)}\) for all growing positive odd cycles.
+**Under that input the cycle range below is empty.** We retain the
+analytic reduction under its explicit hypotheses as a separate test
+that does not require this exponent-two theorem.
+
 **PROPOSED written theorems.** Let p be the least odd period of a
 primitive positive odd cycle, with minimum s. Suppose
 \[
@@ -83,7 +96,11 @@ maximize. Thus (3) needs off-diagonal phase agreement even after
 pruning any clusters of nearby allowed residues. Its sign comparison
 is unconditional.
 
-The reduction to a dilation sum is related to [CHIRP](../chirp/CHIRP.md).
+The [earlier RANK_MASK](https://github.com/GettysburgResearch/collatz/blob/20b078a76ecd09b2a12f22e931da2d972ed71821/research/integer-fibres-20261212/cycles/RANK_MASK.md)
+uses absolute near-ratio incidences of width depending on s.
+Here we use fixed logarithmic bins, and in (3) retain the complex
+signs. The reduction to a dilation sum is related to
+[CHIRP](../chirp/CHIRP.md).
 Here the central estimate is a mean square over **one fractional
 rank**, including its derivative, for arbitrary integral rank
 translations. It avoids a pointwise estimate for an exponential sum.
