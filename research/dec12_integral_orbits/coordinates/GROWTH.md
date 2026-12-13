@@ -130,6 +130,35 @@ python3 -B check_ties86.py
 The last command checks the recorded exits and the witness.
 Completeness uses the full join and the restricted repeat.
 
+### Second complete run with a different split
+
+We repeated the whole search with P reduced from 51 to 50,
+the extra parameter changed from 0 to −1, strict inequality
+in short-tail pruning, and exit logging in **all** groups.
+The [second transcript](growth86_alt.txt) covers 51 groups.
+It has 133,008,271,124 suffix addresses and 125,223,737,667
+positive joins, with a maximum cost through the join of 112.
+There is [one logged exit](ties86_alt.txt). Its value, the
+inverted start and the maximum all agree with the original run.
+This changes the division of work and the search counts. The
+two runs share the join algorithm and its implementation, so
+an error common to both is still possible.
+
+[check_repeat86.py](check_repeat86.py) compares the records and
+generates the C source for the second run. Its ordinary check
+reads the archived transcripts and reconstructs the maxima.
+To repeat the computation, run from this directory
+
+~~~sh
+python3 -B check_repeat86.py --source > /tmp/repeatall86.c
+clang -std=c23 -O3 -Wall -Wextra -Werror -isystem "$(gcc -print-file-name=include)" -c /tmp/repeatall86.c -o /tmp/repeatall86.o
+gcc -pthread /tmp/repeatall86.o -o /tmp/repeatall86
+/tmp/repeatall86 86 50 -1 2 > /tmp/alt86.txt 2> /tmp/altties86.txt
+cmp /tmp/alt86.txt growth86_alt.txt
+cmp /tmp/altties86.txt ties86_alt.txt
+python3 -B check_repeat86.py
+~~~
+
 ## 2. A pair of sparse sets
 
 Here is a separate consequence with **no finite input**. Let \(I_K\)

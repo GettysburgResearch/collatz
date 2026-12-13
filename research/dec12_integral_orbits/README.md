@@ -251,7 +251,8 @@ studies the distributions needed for nearly maximal growth.
 Run `bash replay.sh` here with Lean 4.36.0, Mathlib revision
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` available on LEAN_PATH,
 Python 3.11+ and a C++17 compiler. The default replay checks the
-recorded uphill transcripts. Use `bash replay.sh --growth67` with
+recorded uphill transcripts, including [both complete 86-bit runs](coordinates/GROWTH.md#second-complete-run-with-a-different-split).
+Use `bash replay.sh --growth67` with
 Clang 23 and GCC on Linux to also run direct small comparisons and
 regenerate the 67-bit search. Each Lean file prints the axioms of
 key declarations. The individual notes specify which parts are checked.
