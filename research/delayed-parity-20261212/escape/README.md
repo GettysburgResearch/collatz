@@ -12,6 +12,15 @@ $T(x)=(3^e x+e)/2$, $e=x\bmod2$. All growth assertions are
 asymptotic in the size of the tested positive states. Collatz
 remains open.
 
+* **[CYCLOTOMIC](CYCLOTOMIC.md)** strengthens
+  [Weaver 70](https://rstation.ai/problems/collatz/papers/70)
+  on growing schedules of fixed Syracuse exponent blocks.
+  With three changes of affine fixed point, the sufficient
+  cutoff on mean exponent for exclusion of all rational
+  sources drops from about 1.14034 to 1.10852. Formal series
+  at roots of unity give extra divisibility of the determinant.
+  [check_cyclotomic.py](check_cyclotomic.py) checks 200
+  finite divisibilities and a finite rational-source example.
 * **[RETURNS](RETURNS.md)** gives a quadratic observation
   bound for simple paths. If $\log x_0=o(n)$ and
   $p_N(n)\le Dn$, then

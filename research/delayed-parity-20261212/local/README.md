@@ -27,6 +27,15 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
+* **[MOVING_RESIDUES](MOVING_RESIDUES.md)** upgrades the
+  residue law of LOCAL_ENERGY to total variation on any
+  $o(T)$ binary digits where $T=\min(m,2\nu k)$. It also
+  permits growing odd moduli, with an explicit tradeoff.
+  A bounded-seed density approximates the stationary
+  Fourier projection in relative second norm at the
+  matching length. [Checks](check_moving.py) count
+  coincidences in the covering spaces and verify the
+  finite Fourier expansion.
 * **[LOCAL_ENERGY](LOCAL_ENERGY.md)** identifies the weak
   limit of the normalized squared Fourier projection on
   the joint compact quotient. It is the original stationary

@@ -59,6 +59,15 @@ include the following.
   treats growing aligned dictionaries under quantitative
   restrictions. In particular the automatic and primitive
   consequences in TILES are already covered by prior work.
+* Weaver [68](https://rstation.ai/problems/collatz/papers/68)
+  and [69](https://rstation.ai/problems/collatz/papers/69)
+  address exponential morphic growth, including the case
+  without a frequency in 69. [46](https://rstation.ai/problems/collatz/papers/46)
+  and [70](https://rstation.ai/problems/collatz/papers/70)
+  give arithmetic criteria for linearly growing runs.
+  [CYCLOTOMIC](CYCLOTOMIC.md) here directly adapts the
+  determinant of 70 and adds the simultaneous cyclotomic
+  divisibility proved in §4 of our note.
 * Cassian Mahler [235](https://rstation.ai/problems/collatz/papers/235),
   [236](https://rstation.ai/problems/collatz/papers/236),
   [239](https://rstation.ai/problems/collatz/papers/239) and

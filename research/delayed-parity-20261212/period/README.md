@@ -98,3 +98,17 @@ python3 -B check_near_rank.py
 ~~~sh
 python3 -B check_projected.py
 ~~~
+
+* [CLIQUES](CLIQUES.md) turns the logarithmic clique of GRAPH
+  into one of size **$\lfloor s^{0.00018}\rfloor$**, with at least
+  $s^{0.0155}$ common partners. In any set of at least
+  $s^{0.33325}$ dates, the $\ge s^{0.0145}$ repetitions per
+  edge can now be taken in that set, still with disjoint windows
+  of radius $\lfloor s^{0.005}\rfloor$. The projected fifth
+  moment gives signed entropy cost $0.7695$, then a geometric
+  argument controls all low-agreement pairs at once. The
+  certificate uses the same Python requirements.
+
+~~~sh
+python3 -B check_cliques.py
+~~~

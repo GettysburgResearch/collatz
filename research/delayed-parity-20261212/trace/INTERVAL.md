@@ -92,8 +92,8 @@ with mass $1/W_{i,r}$ per integer in $I_{i,r}$, using initial
 grade r. Drop unretained grades r in this prescription.
 
 Here are the error details. Test the exact law at date j by
-any function bounded by one of the two final coordinates
-taken together. In the synthetic expansion through date i,
+any function of the two final coordinates of modulus at most
+one. In the synthetic expansion through date i,
 stop on first leaving the retained grades. This costs negligibly
 by the fair binomial tail and a union bound. All widths at
 continuing nodes and their two children are at least $2^{B/2-2}$.
