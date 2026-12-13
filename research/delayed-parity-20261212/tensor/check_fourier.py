@@ -1,10 +1,12 @@
-"""Compile the FOURTH and SIXTH control and verify the exact scalar margins.
+"""Compile the moment controls and verify their exact scalar margins.
 
 Python 3.11+ standard library and a C++17 compiler with 128-bit integers.
 """
 
 from fractions import Fraction as Q
 from pathlib import Path
+from itertools import product
+from random import Random
 import subprocess
 import tempfile
 
@@ -81,6 +83,60 @@ def check_scalars():
     print("SIXTH upper rates in billionths",
           *(-(-v.numerator*10**9//v.denominator) for v in (h_upper, rate)))
 
+    # Refined multiplicity of even-sized sets of odd frequencies (TEN).
+    gamma_lo, gamma_hi = logs(Q(3))
+    d_upper = min(logs(p/(1-p))[1], logs(r/(1-r))[1] - logs(r3)[0]/4)
+    charges = []
+    for j, q, bound, rate6, rebate in (
+            (6379509, p, Q(".04908"), Q("1.00859"), Q(0)),
+            (3118929, Q(".611460"), Q(".04104"), Q("1.00168"), Q(5, 84)),
+            (1858065, Q(".601054"), Q(".03606"), Q("1.00054"), Q(25, 252))):
+        require(Q(j, 2**40) < bound**4, "tilted binary moment")
+        t = (bound + Q(27000, 2**29))**4
+        bias = (2*q-1)**2
+        coeff = (1+bias)**76 * (15 + 15*bias**2 + bias**4)
+        require(t*coeff < (rate6-1)*rate6**19, "tilted sixth moment")
+        lo_s, hi_s = d - rebate*gamma_hi, d_upper - rebate*gamma_lo
+        require(0 < lo_s <= hi_s < logs(q/(1-q))[0], "slope comparison")
+        fixed = logs(1/(1-q))[1] + logs(rate6)[1]/12
+        charges.append((fixed-lo_s*alpha, fixed, lo_s, hi_s, q, rate6))
+    c0, ci, cz = charges
+    ci_lower = logs(1/(1-ci[4]))[0] + logs(ci[5])[0]/12 - ci[3]/gamma_lo
+    require(ci_lower > c0[0], "interior price")
+    cost = e3-alpha*d+sum(c[0] for c in charges)/7-Q(3, 7)+5*eps
+    require(cost < Q(".92978"), "TEN barrier rate")
+    print("TEN upper rate in billionths",
+          -(-cost.numerator*10**9//cost.denominator))
+
+
+def check_windows():
+    def verify(f, s):
+        end = len(f)-1
+        rises = {t: f[t] - min(f[t-s:t+1]) for t in range(s, end+1)}
+        a = min(rises.values())
+        t = max(k for k, v in rises.items() if v == a)
+        b = min(v for k, v in rises.items() if abs(k-t) >= s)
+        y = end
+        while y > t:
+            previous = min(range(y-s, y+1), key=f.__getitem__)
+            require(previous < y, "step to a minimum")
+            y = previous
+        drop = f[t-s] - f[y]
+        require(t-s <= y <= t, "crossing in first window")
+        require(a == (f[y]-min(f[t-s:y+1])) + f[t]-min(f[y:t+1]),
+                "additive rises")
+        require(9*a <= f[end] and 7*b+a <= f[end]+drop, "two minima")
+        require(21*(a+b) <= 5*f[end]+3*drop, "pair charge")
+
+    for f in product(range(3), repeat=10):
+        verify(f, 1)
+    rng = Random(710)
+    for _ in range(5000):
+        s = rng.randint(2, 8)
+        end = 9*s + rng.randrange(7)
+        verify([rng.randrange(1000) for _ in range(end+1)], s)
+    print("Disjoint window checks", 3**10+5000)
+
 
 def run_control():
     src = Path(__file__).with_suffix(".cpp")
@@ -94,3 +150,4 @@ def run_control():
 if __name__ == "__main__":
     run_control()
     check_scalars()
+    check_windows()

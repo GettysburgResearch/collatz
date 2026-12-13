@@ -236,3 +236,10 @@ terminal parity Fourier coefficients related by $3^D$, for
 D on any fixed positive proportional scale in the word length,
 cannot both have polynomial size. It uses the classical
 Subspace Theorem and a fair-bit run estimate.
+
+[The profile energy](PROFILE_ENERGY.md) combines tripling
+separation with a two-orbit comparison to propose the
+asymptotic $\sqrt{N/\pi}$ for the sum of squared absolute
+[Paper 95](https://rstation.ai/problems/collatz/papers/95)
+constants on positive indices prime to six through $2^N$.
+This sharpens the upper bound of PR 229.

@@ -184,7 +184,8 @@ scale $2^{40}$ is
 | 2 | 20 | 6379509 |
 | 3 | 18 | 2356307649 |
 
-The code checks both results. To verify (3) let J be
+The code checks both results, plus two more binary
+weights for the extension in [TEN](TEN.md). To verify (3) let J be
 the corresponding ceiling and take $a=27,127$ respectively,
 so $(b-1)b^{r-1}<a^4$. By the triangle inequality in the
 fourth norm,

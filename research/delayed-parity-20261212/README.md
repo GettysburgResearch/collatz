@@ -108,11 +108,19 @@ the obstacle is a large entry whose address moves with the date.
   an arbitrary real frequency. [A signed sum](trace/SIGNED.md)
   gives a proposed matching lower bound and a one-sided test
   for convergence. Its required upper bound remains open.
+  This uses the parity profiles of Wren and Weaver with the
+  one-sided test from PR 229. [Tripling separation](trace/SEPARATION.md)
+  and [the mean square](trace/PROFILE_ENERGY.md) propose an
+  asymptotic of $\sqrt{N/\pi}$ for the sum of squared profile
+  magnitudes on positive indices prime to six up to $2^N$.
 
 * [One late grade](renewal/README.md) tests convergence by
   counting $q_n=n/2$ in an interval of ratio $4/3$ after a
   longer wait. This leaves a lower bound with a specified
-  constant.
+  constant. [A lower tail](renewal/LOWER_TAIL.md) recovers
+  the density reaching one from the ratio of a rare event to
+  its fair-binomial probability. This uses the [relative
+  grade expansion](renewal/JETS.md).
 * [Tensor costs](tensor/README.md) give the rank exponent
   at each chronological cut of the short suffix test under
   failure. The extension to arbitrary finite
@@ -147,9 +155,9 @@ the obstacle is a large entry whose address moves with the date.
   fixed base on long paths of bounded spread. It uses a
   restriction estimate from PR 232.
 * [FLOOR (1)](slopes/FLOOR.md) bounds the number of starts
-  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.06770})$.
+  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.07022})$.
   Any simple path visits a translated interval of length L at
-  most $O(L^{0.93230})$ times. See the [sixth moment count](tensor/SIXTH.md),
+  most $O(L^{0.92978})$ times. See the [ten-part count](tensor/TEN.md),
   its [finite certificate](tensor/MOMENTS.md), and the inputs
   from PR 236 and the Subspace Theorem. [Four Fourier factors](tensor/FOURTH.md)
   give 0.06618 with two dates, and [two choices of cuts](slopes/FOLD.md)

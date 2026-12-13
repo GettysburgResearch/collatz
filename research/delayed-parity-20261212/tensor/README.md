@@ -4,11 +4,13 @@
 
 ## Bounds for ordinary minima
 
-[SIXTH](SIXTH.md) gives the translated barrier exponent
-**0.06770**, hence the same exponent for ordinary minima
-under the transfer in [FLOOR](../slopes/FLOOR.md).
-It uses three projections of a collision and the sixth
-moment of a physical difference law.
+[TEN](TEN.md) gives the translated barrier exponent
+**0.07022**, hence the same exponent for ordinary minima
+under the transfer in [FLOOR](../slopes/FLOOR.md). It uses
+four projections of a collision and two disjoint windows
+chosen to limit the price of upward moves.
+[SIXTH](SIXTH.md) obtains **0.06770** at a shorter horizon
+and introduces the sixth moment of a pair difference law.
 
 [FOURTH](FOURTH.md) uses three pieces of a parity word and
 one more block testing the sum of their contributions. It
@@ -109,7 +111,7 @@ prescribed support size do not require this input.
 ## Finite checks
 
 Run `python3 -B check_fourier.py` for the [finite certificate](check_fourier.py)
-used in FOURTH and SIXTH. It builds [the C++ source](./check_fourier.cpp)
+used in FOURTH, SIXTH and TEN. It builds [the C++ source](./check_fourier.cpp)
 in a temporary directory, requiring a C++17 compiler with
 128-bit integers and about 0.9 GB of memory.
 

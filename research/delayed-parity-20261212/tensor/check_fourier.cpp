@@ -80,6 +80,7 @@ struct Energy {
     }
 };
 
+template<i64 weight>
 static u64 binary() {
     // Keep all frequencies, retaining only odd ones in the final energy.
     std::vector<Complex> previous(1, {scale, 0});
@@ -91,7 +92,7 @@ static u64 binary() {
         for (u64 t = 0; t < modulus; ++t) {
             const u64 v = (t*inverse)%modulus;
             const auto root = phase((modulus-v)%modulus, modulus);
-            next[t] = mix<626878>(previous[t%half], product(root, previous[v%half]));
+            next[t] = mix<weight>(previous[t%half], product(root, previous[v%half]));
         }
         previous.swap(next);
     }
@@ -137,10 +138,15 @@ static u64 ternary() {
 int main() {
     prepare(first, 16);
     prepare(second, 32);
-    const auto two = binary();
+    const auto two = binary<626878>();
     std::cout << "Binary primitive fourth moment in units of 2^-40: "
               << two << std::endl;
     require(two == 6379509);
+    const auto internal = binary<611460>();
+    const auto final_word = binary<601054>();
+    std::cout << "Tilted binary moments in units of 2^-40: "
+              << internal << " " << final_word << std::endl;
+    require(internal == 3118929 && final_word == 1858065);
     const auto three = ternary();
     std::cout << "Ternary primitive fourth moment in units of 2^-40: "
               << three << std::endl;
