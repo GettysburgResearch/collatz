@@ -136,6 +136,10 @@ studies the distributions needed for nearly maximal growth.
   It treats larger alphabets whose affine corrections lie in a short
   arithmetic progression. [Lean](curves/Blocks.lean) checks
   recurrence propagation and the rational-root test.
+  [Elimination](curves/ELIMINATION.md) obtains explicit suffix
+  recovery for changing lengths and counts close to a common
+  clock, even for some growing dictionaries. [Lean](curves/Elimination.lean)
+  checks the bounds and the row update.
 * [Heights in rational recurrences](curves/HEIGHT.md) gives a
   proposed \(\gg(\log n)^2\) bound on nonzero digits in a
   nonterminating greedy expansion of a rational number in any
@@ -143,6 +147,10 @@ studies the distributions needed for nearly maximal growth.
   patterns it improves the second term of PR 234's fixed-width
   word bound to \(\log^2(2+A)/\log N\).
   [Lean](curves/Height.lean) checks finite parts of the proof.
+  [Readings](coordinates/READINGS.md) charges missing intervals
+  only for final growth in the gaps. [Negative-cycle exits](coordinates/READ_EXITS.md)
+  uses this to allow any fixed multiplier on the second term,
+  with the threshold depending on that multiplier.
 * [Short algebraic relations](curves/FLATS.md) bound the dates with
   a sparse binary description on an odd path, or a sparse ternary
   description on a shortcut path. [Lean](curves/DateSet.lean) checks

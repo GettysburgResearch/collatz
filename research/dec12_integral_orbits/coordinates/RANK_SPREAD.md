@@ -49,7 +49,9 @@ $\max_\ell\|q\theta_\ell\|_{\mathbb R/\mathbb Z}\le1/N$. Hence
 one box about $-\theta$ suffices at the stipulated radius.
 
 The argument is related to the [signed scalar sum
-method](https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/section/SPANS.md).
+method](https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/section/SPANS.md)
+and the scalar two-order rank estimate in
+[Short Blocks §1](https://github.com/GettysburgResearch/collatz/blob/85e0e791ee2021a2570f1882660a49d38cb4b568/research/integer-fibres-20261212/cycles/SHORT_BLOCKS.md).
 The present input is a cover with completely arbitrary labels. We first
 produce exact vector identities from repeated labels, then keep track of
 the rank of *all* prefixes. A rank loss at a cut in the real estimate
