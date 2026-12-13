@@ -78,3 +78,7 @@ Thus every such stretch has at most $O(m/B)$ blocks.
 Among $K/B$ blocks at least $\gg K/m$ are not quiet. Multiply
 their bounds to get $\exp(-cK/(mB))$, which even gives an
 exponent $1/2$ and proves (1).
+[Mask.lean](Mask.lean) verifies the rounding link, the finite
+block identity and the ternary valuation cost of consecutive
+blocks, with general variable grades. The mask probabilities
+and final estimate are written arguments.
