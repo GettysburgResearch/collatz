@@ -45,6 +45,8 @@ This follows by using the displayed floor as A. Monotonicity of
 $p$ then gives $p(n)\gg n\log\log\log n$ on a set of n of
 logarithmic density one, by summing over dyadic L. Indeed a whole
 interval $[2^j,2^{j+1})$ costs $O(1)$ in logarithmic mass.
+Section 8 deduces an explicit lower bound at **every** prefix
+length on the number of phrases needed to copy earlier substrings.
 A path with sufficiently many different factors can pass the test.
 There is no exclusion of escape or of cycles here.
 
@@ -364,7 +366,72 @@ $$
 $$
 since $D=2^{16M}$ and $M=2^{19}A$. This proves (2).
 
-## 8. Boundary
+## 8. A bound at every prefix length for copying earlier substrings
+
+Let $x_0,\ldots,x_{N-1}$ be **distinct**. Partition the N parity
+bits into phrases. A phrase is either one literal bit, or a copy
+of equal length from any strictly earlier start, with overlap
+allowed. This includes the convention of LZ77 in which a copy
+and a new bit count separately. Let $z(N)$ be the fewest phrases,
+$B=1+\log x_0$ and $L=\log(N/B)$. Uniformly as $L\to\infty$,
+$$
+             \boxed{\quad
+               z(N)\gg L\,\frac{\log\log L}{\log\log\log L} .
+                         \quad}                                  \tag{9}
+$$
+In particular for every fixed escaping start this is a bound of
+order at least
+$\log N \cdot \log\log\log N/\log\log\log\log N$
+at **all** sufficiently large prefix lengths.
+
+Fix any integer $k\ge1$. Put
+$$
+   K=2^{16}k,\qquad d=\lceil\log K\rceil,\qquad
+   R=\max\left(0,\left\lfloor
+          \frac{\log(N/(2\max(B,k)))}{d}\right\rfloor\right).
+$$
+We prove the finite inequality
+$$
+            z(N)\ge (k+1)\left(R-2^{2^{2\cdot10^8 k}}\right)_+ .   \tag{10}
+$$
+Take $A=2k$, $n=2^j\ge2$, $t=kn\ge B$, with $Kt\le N$.
+Suppose at most k phrases start in $[t,Kt)$. Every length-n
+factor wholly in the first Kt bits either has a first occurrence
+starting before t or has a first occurrence crossing one of those
+phrase boundaries. Indeed it cannot occur for the first time
+inside a copy, even an overlapping one. Hence
+$$
+                  p_{Kt}(n)\le t+k(n-1)\le A n .
+$$
+At most $k+1$ phrase fragments cover $[t,Kt)$, so one has
+length $\ell\ge (K-1)t/(k+1)>65H+1$, where $H=256t$.
+This is part of a copy. Two distinct states starting identical
+length-$\ell$ words differ by a nonzero multiple of $2^\ell$.
+This follows by subtracting the affine rules for the words.
+Thus the path reaches at least $2^\ell$ before Kt. By the finite
+crossing argument after (2), j is exceptional for A.
+
+Start at $j=\max(1,\lceil\log(B/k)\rceil)$ and take R indices
+spaced by d. The first t is at most $2\max(B,k)$, and
+$K\le 2^d$ guarantees disjoint windows all ending by N. Summing
+the phrase starts outside exceptional windows proves (10).
+Choosing $k=\lfloor(\log\log L)/(4\cdot10^8)\rfloor$ for large
+L gives (9), since the subtraction in (10) is then at most
+$2^{\sqrt{\log L}}$.
+
+The qualitative statement $z(N)/L\to\infty$ also follows from
+the earlier finite low-complexity height estimates in §1 by
+the same argument with k fixed. The point of (10) is the explicit
+rate and the uniformity in N. Global factor complexity by itself
+cannot give such a result. For example, list all binary words in
+length order and precede word i by $2^{2^i}$ ones. Every factor
+occurs in the resulting tape, but every prefix admits an
+$O(\log N)$ parse. Each run takes at most a literal and an
+overlapping copy, and by the i-th word the total word lengths
+are $O(i\log(i+1))$. This is a symbolic example only. The copying
+test also permits phrases with arbitrarily long least periods.
+
+## 9. Boundary
 
 The count supplies an explicit finite list guarantee. At
 least one scale is nonexceptional among any $1+2^{2^{10^8 A}}$

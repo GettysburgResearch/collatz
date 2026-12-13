@@ -125,7 +125,42 @@ def translate(case):
     return 'replace'
 
 
+def copying():
+    # Earlier-position copies may overlap their targets. Exercise the local
+    # first-occurrence and length argument on prefixes of simple paths.
+    checked = 0
+    for start in range(1, 257):
+        states = []
+        x = start
+        while x not in states and len(states) < 120:
+            states.append(x)
+            x = (3 * x + 1) // 2 if x % 2 else x // 2
+        tape = ''.join(str(x % 2) for x in states)
+        i = 0
+        starts = []
+        while i < len(tape):
+            starts.append(i)
+            best = 1
+            for j in range(i):
+                length = 0
+                while i + length < len(tape) and tape[i + length] == tape[j + length]:
+                    length += 1
+                if length:
+                    require((states[i] - states[j]) % 2**length == 0, (start, i, j))
+                    require(max(states[i], states[j]) > 2**length, length)
+                    best = max(best, length)
+            i += best
+        for n in range(2, min(12, len(tape))):
+            factors = {tape[i:i+n] for i in range(len(tape) - n + 1)}
+            for t in range(1, len(tape), 4):
+                count = sum(i >= t for i in starts)
+                require(len(factors) <= t + count * (n - 1), (start, n, t))
+                checked += 1
+    require(checked >= 1000, checked)
+
+
 def main():
+    copying()
     require((26**256 > 25**256 * 2**10) and (3**500 < 2**793), 'constants')
     free = Q(1, 2) * (1 + Q(241, 8192))
     require(free + (1 - free) / 8 < Q(58, 100), free)
@@ -146,7 +181,7 @@ def main():
     for t in range(256):
         require(x % 2 == 1 and x + 1 == 3**t * 2**(256 - t), t)
         x = (3 * x + 1) // 2
-    print('Packing, skipped leading column, quotient, triangular replacement,'
+    print('Copying, packing, skipped leading column, quotient, triangular replacement,'
           ' local costs and height control passed.')
 
 

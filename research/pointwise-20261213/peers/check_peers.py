@@ -60,7 +60,7 @@ def bound(k, root, H=8):
 
 
 def check():
-    for r, upper in [(1, 81), (3, 60), (46, 72)]:
+    for r, upper in [(1, 81), (3, 60), (127, 72)]:
         b = bound(4, r)
         assert b < F(upper, 100)
         print(f"mod 81, root {r}, failure bound {float(b):.8f} < {upper}/100")

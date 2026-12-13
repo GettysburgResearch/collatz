@@ -75,7 +75,7 @@ smaller peer $27+4096(x-45)/6561$.
 
 **Uniform obstruction.** Even allowing the word to vary arbitrarily
 under the size bound above, for $K=4$ the protected fractions at
-$R=1,3,46$ are at least $0.19,0.40,0.28$ respectively up to
+$R=1,3,127$ are at least $0.19,0.40,0.28$ respectively up to
 $O(X^{-1/200})$. For every $K\ge256$ at $R=1,3$ the lower bound is
 $0.999-O(X^{-1/200})$. These cover units and exact ternary valuation one.
 The conclusion concerns each prescribed word separately.
