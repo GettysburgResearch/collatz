@@ -187,9 +187,9 @@ fraction of m gives exponential decay in m on these shifts.
 
 The Fourier $\ell^1$ norm of (6) is at most $\sum_{d\le R}q^d$.
 We take
-$
+$$
                 1\le R\le\min(1/128,c_q/4)n,                       \tag{8}
-$
+$$
 so the single-weight error in (2) remains exponentially small
 after convolution with this transform.
 

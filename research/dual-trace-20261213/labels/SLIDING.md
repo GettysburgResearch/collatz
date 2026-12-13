@@ -233,9 +233,9 @@ the denominator of (11) with $L=0$, since the actual target
 cost is at least $w_n/M_s-o(1/n)$ after normalization. If
 $j=k$ then $m<n$ by (8) and exclusion of the target.
 For a tapered maximizer this is impossible: we would have
-$
+$$
               1+u/2-o(1/n)\le w_m/w_n\le (1-u)^{-\chi}.
-$
+$$
 Here the lower bound follows from $(1-u)^a\le1-u$, and
 the upper bound from the taper. For small $\tau$ the right
 side is at most $1+u/3$, while $u\ge1/n$.

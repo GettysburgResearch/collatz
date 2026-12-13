@@ -21,8 +21,8 @@ fourth to the representative of **any fixed integer minus their
 sum**. The four exact counts jointly approach independent binomials
 in total variation. The conclusion also allows a prescribed target
 depending arbitrarily on the four counts, with the normalized
-probability of success $1+O(n^{-c})$. With three inputs the
-pointwise assertion in this note is open. In §6 we allow many
+probability of success $1+O(n^{-c})$. [THREE_STARTS](THREE_STARTS.md) now obtains
+the conclusion with only three inputs. In §6 we allow many
 simultaneous congruences with a condition on their columns.
 
 Although at each count q the numerator satisfies
