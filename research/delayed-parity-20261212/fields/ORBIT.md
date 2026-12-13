@@ -9,7 +9,7 @@ at least $\delta N$ edges $i\in[0,N-2]$. Use binary logs,
 and put
 $$
        U=\log N,\qquad
-       R=\frac{U^{3/2}}{\log U},\qquad
+       R=U^{3/2}\sqrt{\log U},\qquad
        R'=R\frac{\log\log U}{\log U}.
 $$
 We consider N sufficiently large. Uniformly in these choices:
@@ -63,7 +63,7 @@ chosen set S of r primes, $1\le r\le U^2$, the integer
 vector $v(x_i)|_S$ can be encoded losslessly with mean
 length over the dates
 $$
-                         \ll_C [r\log(2r)]^{2/3}                  \tag{2}
+                         \ll_C B_r,\qquad B_r=\frac{r^{2/3}}{(\log(2r))^{1/3}}                  \tag{2}
 $$
 bits. The set S is known to both sides and can be chosen
 after seeing the trajectory.
@@ -95,16 +95,76 @@ Use (3) separately below $\sqrt r$ and above or at it,
 with $w=1$ and $w=\max(1,\tfrac12\log r)$ respectively.
 The sum of the two bounds is
 $O_C(r/N+r^{2/3}(k\log(2r))^{-1/3})$.
-Encode the support by a continuation bit per entry,
-a final stop bit and the index in S for each member in
-order. For the positive exponents use a prefix code of
-length $O(1+\log v_\ell)$, for instance binary length
-in unary followed by binary digits. The support cost
-uses $k=1$ and the exponent cost sums (3) at powers
-of two. There are only $O_C(\log N)$ powers to test since
-$H_i\le H_0+i$. These bounds yield (2). This use of the
-affine intercept controls the integer valuations before
-taking **any** residue.
+
+### Encoding the exponents
+
+Once the support is known, use a prefix code of length
+$O(1+\log v_\ell)$ for each positive exponent, for instance
+binary length in unary followed by binary digits. This
+cost sums (3) at powers of two. There are only
+$O_C(\log N)$ powers to test since $H_i\le H_0+i$.
+Thus the average cost is $O_C(B_r)$ by geometric summation.
+
+### Encoding the support by the next occurrence
+
+Writing the prime indices individually would lose a
+logarithm. Instead group the supported primes by the
+distance to their next occurrence on the path. Put
+$$
+     h_0=\lceil(r\log(2r))^{1/3}\rceil,\qquad h_j=2^j h_0,
+$$
+and end at the first J with $h_J\ge B_r$.
+Then $h_J=O(B_r)$. Encode in unary the next $h_J$
+values of a starting at the current date, padding by
+zeros past the final edge. Their mean cost is $O_C(B_r)$
+since each actual clock entry is used at most $h_J$
+times. The receiver can now compute all the intercepts
+to those future dates.
+
+For $h=h_j$ list the primes in S dividing at least
+one of the next h available intercepts from the current
+date. Their number $m_i(h)$ has mean
+$$
+                      \overline m(h)\ll_C h^2/\log(2h).           \tag{3a}
+$$
+Indeed the product of the intercepts has log at most
+a constant times h times the total of the next h
+available clock entries. The mean log is $O_C(h^2)$.
+At most h primes are below h and each larger one costs
+at least $\log h$ bits for $h\ge2$. The same estimate
+at $h=1$ is immediate.
+
+The supported primes with a next occurrence within
+$h_0$ dates can be specified by one bit per member
+of the first list. Their average cost is $O_C(B_r)$
+by (3a). For $1\le j\le J$ the group with next
+occurrence at distance in $(h_{j-1},h_j]$ is a subset
+of the list at $h_j$. Its size $e_i$ has mean at most
+$r/h_{j-1}\ll B_r 2^{-j}$, since the gaps between
+consecutive occurrences of each prime sum to at most N.
+Give its size and the index of that subset in the list
+of all subsets of that size. The mean index cost is
+at most
+$$
+   1+\overline e\log\left(\frac{\mathrm e\,\overline m(h_j)}
+                                       {\overline e}\right)
+                  \ll_C 1+B_r(1+j)2^{-j}.                        \tag{3b}
+$$
+The first bound follows from the binomial coefficient
+bound and concavity, or Jensen with weights proportional
+to $e_i$, treating zero entries by continuity. For the
+second use $\overline m(h_j)\ll_C B_r 4^j$ and maximize
+the first bound over the allowed $\overline e$.
+Sum (3b) over j.
+
+For all other supported primes including the last
+occurrence of each, give the actual indices within S.
+There are at most $r/N+r/h_J$ of these on average,
+so this costs $O(B_r)$ on average as well, using
+$(r/B_r)\log(2r)\ll B_r$. All group sizes together
+cost $O(\log^2(2r))=O(B_r)$ bits in fixed length.
+This proves (2). The bounds are for integer valuations
+before taking **any** residue.
 
 ## 2. Two consecutive power classes
 
@@ -155,14 +215,19 @@ $r=0$ use the empty projection. For $r\le c R$,
 (2) and Markov give, on all but $\delta N/4$ edges,
 codes of length $\le\eta U$ at **both ends**, on taking
 $c=c(C,\delta)$ sufficiently small. Indeed
-$[r\log(2r)]^{2/3}=O(c^{2/3}U)$ in that range.
+$B_r=O(c^{2/3}U)$ in that range.
 There are at most $O(N^{2\eta})$ pairs of codes.
 Each determines both full classes modulo p by projection.
 By §2 there are at most $O_C(MN^{2\eta}\sqrt N)=o(N)$
 remaining edges in E. This contradicts the size of E
 and proves part 1. The rational rank is at least any
 rank after reduction. Deleting prime rows can lower
-the rank by at most the number deleted.
+the rank by at most the number deleted. The integer Smith
+form then gives this many unit factors as well, since
+each prime dividing a given factor divides all subsequent
+ones. This gives simultaneous independence of
+$\gg_{C,\delta} R$ products if arbitrary supports within
+the endpoints of E are allowed.
 
 ## 4. Prime fields allowed to vary across edges
 
