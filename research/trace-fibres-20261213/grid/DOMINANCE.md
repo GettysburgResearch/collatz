@@ -429,3 +429,11 @@ or tensor conjecture.
 [P]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/synchronization/PAIR.md
 [R]: https://github.com/GettysburgResearch/collatz/blob/9f319648d10ae47dd28d0f8ab412c23b3dcf254a/research/delayed-parity-20261212/probe/REFLECTION.md
 [B]: https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/section/POPULATION.md
+
+[Lift.lean](Lift.lean) proves (4) on numerator coordinates and
+the fixed-pair equivalence, importing [Grid.lean](Grid.lean).
+[check_lift.py](check_lift.py) enumerates all positive k with
+positive D for $2\le n\le9$, and all divisors d of D. It checks
+the full fixed sets independently by affine words and iteration,
+then tests three successive passes through (4) on five starting
+columns and four rows per fractional input.
