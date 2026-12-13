@@ -1,0 +1,47 @@
+# A trace in the field of eight elements
+
+**PROPOSED.** For a positive integer x use the shortcut
+$T(2j)=j$ and $T(2j+1)=3j+2$. Both a second positive cycle and
+escape remain open. This argument concerns a fixed ordinary input.
+It requires no assumption on predecessor densities.
+
+Let $a^3=a+1$ in the field of eight elements. Write
+$b(x)=\operatorname{Tr}(a^x)$ as the integer 0 or 1 and
+$B_n(x)=\sum_{0\le i<n} b(T^i x)$. Because the trace is
+$t+t^2+t^4$, the zero classes of b modulo seven are 1, 2 and 4.
+In particular $b(2x)=b(x)$.
+
+**Finite theorem.** If x avoids 1 at dates zero through $n-1$, then
+
+$$
+ n\le14B_n(x)+8(1+\lfloor\log_2 x\rfloor)+14.
+$$
+
+Consequently every counterexample would have lower trace frequency
+at least $1/14$. Conversely any input reaching 1 has only finitely
+many ones in its trace. Thus one strict violation at any finite n
+certifies a hit. The missing assertion is the existence of such a
+violation for each x.
+
+**Proof.** Give residues 0 through 6 the credits
+$v=(0,2,1,0,1,1,0)$. If x is even, the credit can increase by
+at most $1+2b(x)$. If x is odd, $v(Tx)+1\le v(x)+2b(x)$.
+Both assertions are checks modulo 14. At an odd x other than 1,
+$Tx\le 5x/3$ and $(5/3)^8<64$. At even x we have $Tx=x/2$.
+Thus for $W(x)=x^8 2^{7v(x)}$ and every $x>1$,
+
+$$
+                 2W(Tx)\le 2^{14b(x)}W(x).
+$$
+
+Multiply along the orbit and use $W(T^n x)\ge1$. In particular
+the hypothesis excludes a hit only before date n, allowing a
+first hit at n.
+
+[TraceEight.lean](TraceEight.lean) proves the finite inequality and
+both directions of the criterion from the residue formula in Lean
+4.36.0 with [Mathlib](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842).
+The link with [Lichtman, §§2 and 4](https://github.com/primitiveprime/TwinGoldFqt/blob/67d6ad6bf08ec995e388916cc9f79ba55e717019/TwinGoldFqt.pdf)
+is methodological. A Frobenius orbit identifies all halving steps
+and leaves the odd transition to be tested separately. The paper's
+large odd-characteristic estimate gives no bound in characteristic two.
