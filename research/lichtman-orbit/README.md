@@ -5,6 +5,11 @@ $T(2m+1)=3m+2$ on positive integers. The goal is to prove that
 every orbit reaches 1, or verify a counterexample. Every result
 here is proposed for review.
 
+* [Rising intercepts](RISE.md) gives an upper bound
+  $O(Y^{0.910709})$ for visits of any simple positive path to any
+  interval of Y consecutive integers. It also allows some trits
+  and parities to be fixed in the finite barrier count. The
+  proof changes the selection and separation steps of PR 237.
 * [Mixed observations](MIXED.md) bounds starts on which the number
   of odd steps remains within sublinear error of $t\log_3 2$.
   With L bits of freedom in separated ternary bands and R

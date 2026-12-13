@@ -58,8 +58,12 @@ proves the main consecutive-degree polynomial implication and
 With the indicated Mathlib checkout built, run from this directory
 
 ~~~sh
-lean -DwarningAsError=true TraceEight.lean
-lean -DwarningAsError=true Separation.lean
+out=$(mktemp -d)
+export LEAN_PATH="$out:$LEAN_PATH"
+lean -DwarningAsError=true -o "$out/TraceEight.olean" TraceEight.lean
+lean -DwarningAsError=true -o "$out/Separation.olean" Separation.lean
+lean -DwarningAsError=true LocalTrace.lean
+python -B check_lifts.py
 python -B check.py
 ~~~
 
@@ -71,3 +75,10 @@ nonconstant interval of an invariant binary labeling. The prefix
 bound is linear. The translated bound for invertible recurrences
 is a power and uses [a finite difference covering](check_lifts.py).
 Run it with Python 3.10 or newer.
+
+
+[LocalTrace.lean](LocalTrace.lean) identifies the residue formula
+with `Algebra.trace` for a root of $a^3=a+1$ over a binary extension
+of degree three. It also proves the exact pairs theorem of
+[Local §1](Local.md) for simple powers. The general recurrence
+and quantitative lifting arguments are written proofs.
