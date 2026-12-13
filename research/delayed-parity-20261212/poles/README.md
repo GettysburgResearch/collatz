@@ -40,3 +40,12 @@ or rules out a primitive positive cycle of unknown length.
   under the closed support estimate in PR 234, exponential accuracy
   in the matrix size for exact residues. The sharp window has a
   limiting distribution with independent phases across slopes.
+* [CEILING](CEILING.md) and [check_ceiling.py](check_ceiling.py)
+  bound total log correction on every simple segment above
+  $4374\cdot2^{53}$ by 0.058, also on the union of high cycles.
+  With the stated external finite delay record the correction
+  before arrival at one is below 0.284, giving an explicit open
+  interval modulo $\log(4/3)$ which an orbit visits in its
+  accumulated corrections exactly when it reaches a nonstandard
+  cycle. The script verifies the high certificate and the small
+  floor, leaving the intermediate delay input external.
