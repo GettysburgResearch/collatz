@@ -25,6 +25,12 @@ remains open.
   diverges on the first $N=\lceil n^{\log\log n}\rceil$
   dates of a fixed escape. This uses the quantitative
   coefficient from HEIGHT_COST.
+* [RATIONAL_BASE](RATIONAL_BASE.md) obtains the same full
+  limit for the digit tape of any unbounded integral solution
+  of $b X_{i+1}=a X_i+d_i$ with fixed coprime $a>b\ge2$ and
+  a finite digit set. This strengthens the nonconstant screen
+  in the centered $64\to81$ model and gives a restriction
+  for the rational multiplier $3/2$.
 * [COMPLEXITY](COMPLEXITY.md) proposes that on every escaping
   trajectory the number $p(k)$ of distinct length-k shortcut
   parity strings satisfies $\limsup p(k)/k=\infty$. A low

@@ -6,6 +6,14 @@ at [PR 237, d9b487bf](https://github.com/GettysburgResearch/collatz/tree/d9b487b
 The map is the shortcut $T(2x)=x,\ T(2x+1)=3x+2$ and $q_n$ counts
 odd departures on n steps. Use natural logarithms.
 
+* **[Uniform lower tail](LOWER_TAIL.md)** takes
+  $k=\lfloor n/2-n^{3/4}\rfloor$ and
+  $X=2^{n-\lfloor n^{1/3}\rfloor}3^{-k}$. Choose x uniformly
+  in $1,\ldots,\lfloor X\rfloor$. The ratio of
+  $\Pr(q_n(x)\le k)$ to the corresponding fair binomial tail
+  tends to the density reaching one. The tail has log probability
+  $-(2+o(1))\sqrt n$. This uses [JETS](JETS.md) and applies
+  also to any diverging number of adjacent grades ending at k.
 * **[Fixed ratio three](FIXED.md)** gives a sufficient and necessary
   test using $X=(4/3)^{n/2-65}$, $2X/3<x\le2X$ and $q_n=n/2$.
   The score uses the next parity bit and two input cutoffs.
@@ -101,6 +109,9 @@ odd departures on n steps. Use natural logarithms.
 for the real edges in the first-visit formula, verify the two
 translates including endpoints and check the word cuts. Run
 from this directory with `python3 -B check_grade.py`.
+[Tail checks](check_tail.py) compare the folded counts on two
+intervals with direct simulation and check the binomial ratios.
+Run with `python3 -B check_tail.py`.
 [Cone checks](check_cone.py) compare the exact threshold balances
 and grouped trit labels. Run with `python3 -B check_cone.py`.
 [Renewal checks](check_jets.py) verify the primitive splits and

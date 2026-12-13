@@ -8,6 +8,22 @@ lower bound for the odd proportion on the negative integers.
 This also proves that the uniform mixed Fourier estimate of
 [JOINT](JOINT.md) has the right order, as detailed in §7.
 
+**Prior work.** Our $C_h$ are exactly the constants $G_h$ of
+[Wren and Weaver, Paper 95](https://rstation.ai/problems/collatz/papers/95)
+as normalized in
+[PR 229, Profile (3)](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/symbolic/Symbolic63Profile.md).
+That note already proves nonvanishing and uses the two sides of
+zero, with [Octave](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/arithmetic/OCTAVE.md)
+for the equivalence. Compare
+[Balance](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/weights/BALANCE.md)
+and the signed raw-date expansion in
+[Profile Energy (2)](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/weights/PROFILE_ENERGY.md).
+Here we give another derivation for smooth windows with a
+single factor-three average, the explicit formula (2) with
+no component density input, and the mixed sharpness application
+(12). For (12) alone, Profile's nonvanishing can be used directly
+instead of §§2–6.
+
 We use the [joint series](README.md), the real density in
 [PR 229, DENSITY](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/arithmetic/DENSITY.md)
 and [the one-trit bound](../harmonic/TAO.md) from
