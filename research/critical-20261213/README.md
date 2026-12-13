@@ -49,12 +49,30 @@ A single period could still support multiple cycles.
 Theorem to separate $3^p/2^A$ from **varying** rationals of
 polynomial height by an inverse power of $p$, whenever
 $|A\ln2-p\ln3|\le p^{-a}$ for fixed $a>0$.
+[POLY](cycle/POLY.md) extends this to polynomial targets of bounded degree.
 [NEAR](cycle/NEAR.md) gives a sharper approximation theorem when
 the harmonic mean is $p^{2+o(1)}$. In this last regime
 [RECIPROCALS](cycle/RECIPROCALS.md) shows that deleting any
 bounded number of runs of valuation one starting at Mersenne
 numbers leaves reciprocal sum $p^{-1+o(1)}$. It also gives a
 version with fixed primes and other increasing words.
+
+## Late states when the odd steps divide by 2 or 4
+
+[BINARY](cycle/BINARY.md) bounds the union of these cycles up to any
+sufficiently large height $H$ by $H^{.499}$ distinct odd states.
+The same bound holds for endpoints with a sufficiently long past
+and a small allowance for divisions by higher powers of two.
+There is no upper bound on the starting or intervening heights.
+On any such cycle of $p$ odd steps, all but $o(p)$ odd values
+exceed $p^{2.003}$. On a simple infinite path with those valuations
+all but $o(M)$ of its first $M$ values exceed $M^{2.003}$.
+
+The visit bound alone implies that on these cycles the clock error
+$A-p\log_2 3$ is $O(s^{-.501})$ by summing reciprocals dyadically.
+With the external clock input, $s\le p^{1/.501+o(1)}$ while
+the maximum exceeds $p^{2.003}$. Thus even relative to the minimum
+the spread must grow at least as a positive power of the period.
 
 ## 1. How few even steps could an escape have?
 
@@ -155,12 +173,13 @@ specific proof methods. They do not imply that a counterexample exists.
 
 ## Replays and remaining gap
 
-From this directory use Python 3.11 or later and a C++17 compiler with assertions enabled
+From this directory use Python 3.11 or later with NumPy and a C++17 compiler with assertions enabled
 
     python -B escape/check_hankel.py
     python -B visits/check_affine.py
     python -B cycle/check_lag.py
     python -B cycle/check_transfer.py
+    python -B cycle/check_binary.py
     c++ -O3 -std=c++17 cycle/check_six.cpp -o /tmp/check_six && /tmp/check_six
 
 The estimates still permit an escape with an irregular positive
