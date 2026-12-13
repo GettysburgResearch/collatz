@@ -138,6 +138,11 @@ these divisions. There is no bound on the number of runs
 or on the intermediate heights. The last section treats
 logarithmic windows on paths of polynomial growth.
 
+[MATCH](escape/MATCH.md) compares two paths. It gives the same
+total length inequality for matches aligned by shortcut time and
+matches aligned by odd time, allowing arbitrary discrepancies
+in the other clock.
+
 ## 2. What must happen at a prescribed time difference?
 
 [LOCAL_RISE](escape/LOCAL_RISE.md) is an elementary result about a
@@ -161,6 +166,15 @@ $r$ below the primitive odd period $p$. Both extremes of the sums
 of $r$ consecutive valuations must differ from their mean by at
 least $(2\gamma/(\gamma-1)-o(1))/(\log_2 s)^2$ as the minimum $s$
 grows. This also gives a bound of order $1/\log s$ at bounded spread.
+
+[RETURNS](escape/RETURNS.md) finds more than $U^{.001}$
+different lags giving ratios within $U^{-.001}$ in binary log
+of a nonidentity power of four, on every sufficiently long
+simple odd segment under $U$ with $\lfloor U^{.49}\rfloor$
+departures. The endpoints belong to arithmetic progressions
+of prescribed length up to $U^{.001}+1$ with all binary logs
+close modulo one. This uses a classical unit equation estimate
+and a weak two-logarithm bound.
 
 ## 3. What is uniform in the location of an interval?
 
