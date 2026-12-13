@@ -79,3 +79,9 @@ or rules out a primitive positive cycle of unknown length.
   bound on **one** subsequence on **one** open arc for the
   trit-only sum would already rule out escape. It also gives
   a continuous family of tests using a single biased gap law.
+* [RADIUS](RADIUS.md) characterizes extension through 1 of
+  a positive marginal trit series by a uniform logarithmic
+  delay to finitely many cycles. Under the two-sided inputs
+  of PRESSURE it gives the exact radii near bias one half
+  in that branch, and a separate expression for the rate
+  contributed by segments with high odd counts.

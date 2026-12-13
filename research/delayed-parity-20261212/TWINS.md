@@ -26,6 +26,33 @@ and isolating the dependence that survives fixing a parity prefix.
 
 ## Closest to a resolution
 
+### A new finite test and the strongest quantitative change
+
+* **[Rational sums](records/SERIES.md).** For each length-n
+  binary word take the first maximum of the score
+  $11j-20q_j$ and form the geometric series in (1).
+  If the rational numbers
+  $$
+         3^{-m}F_{\lfloor m\log_2 3\rfloor+h_m}(1-3^{-m})
+  $$
+  converge for even one choice of integers $h_m\to\infty$,
+  positive Collatz follows by [RADIAL](records/RADIAL.md).
+  Any failure would force both rises and falls of fixed
+  positive size at bounded gaps. This uses the uniform
+  strict-cone law. Asking for a limit is the open step.
+  One cannot just take the residue at one of each finite
+  function. These residues are all the same.
+* **[A 24-bit calculation](tensor/DEEP.md).** Under the
+  transfer assumptions of [FLOOR](slopes/FLOOR.md) the
+  proposed bound for the fraction of starts through X that
+  never go below m improves from $O(m^{-0.08873})$ to
+  $O(m^{-0.08911})$. This permits isolated exceptions.
+  The [integer certificate](tensor/check_deep.py) checks the
+  new finite constants. [CEILING](tensor/CEILING.md) explains
+  the limitation of this proof method.
+
+### Further approaches to convergence
+
 1. **Can a short signed sum have a persistent positive bias?**
    [SPLIT](kernel/SPLIT.md) separates Fourier frequencies of the
    last parity by the power of three dividing the centered index.
@@ -86,6 +113,71 @@ and isolating the dependence that survives fixing a parity prefix.
   [MEET](fields/MEET.md) study square classes and characters at
   a shared prime. Sampling a prime and averaging over starting
   inputs are distinct from controlling a fixed integer orbit.
+
+## Sampling an orbit, a target or a prime
+
+* [Integer targets](addresses/SAMPLE.md) and
+  [prime targets](addresses/PRIMES.md) compare the density
+  $\delta_y$ of ordinary starts reaching y with a density D
+  in base three. For y uniform on $[Y,2Y)$ and
+  $\nu=\frac12\log(4/3)$, the proposed tail of $\nu y\delta_y$
+  for $1\ll t\le Y^{10^{-6}}$, $t\to\infty$, is
+  $C_*/t^2$. Choosing a prime changes the constant by a
+  factor $3/2$. [EXITS](addresses/EXITS.md) gives instead
+  $2C_*/t$ for the last y before an ordinary start drops
+  below $\sqrt Y$. [LAST](addresses/LAST.md) computes how
+  escaping components would alter the distribution of the
+  true last visits. No estimate on typical targets can by
+  itself remove the exceptional high-mass ones.
+* [First arrivals](divisors/CLUSTERS.md) adds the exact
+  time and number of odd steps to the bounded-gap proposal.
+  [EVERY](divisors/EVERY.md) takes any test of the ending
+  state and odd count of at least inverse-polynomial
+  probability in the binary length, at the late dates
+  specified there. [Erasing one factor](divisors/ERASE.md)
+  studies how much the remaining integer reveals about
+  such a test. [Prime histories](primes/DYADIC_PRIMES.md)
+  allows a fixed fifth of the binary digits to specify
+  the initial history.
+* [Powers of primes](primes/SIEVED_POWERS.md) and
+  [a Chen pair](primes/CHEN.md) address additional labels
+  in these sieves. The Chen result allows one summand to
+  have two prime factors. [Consecutive squares](primes/NEAR_POWERS.md)
+  gives a half-common, half-independent component law,
+  including sampling the index among primes.
+* [Derivative multiplicities](fields/WILD.md) is a direct
+  use of the derivative idea. On a family of finite odd
+  paths, a single random character value modulo $2^{2N}$
+  or $3^N$ has uniform limiting distribution on the circle,
+  while a product using successive values has mean tending
+  to $1/2$. The example depends on a vanishing first
+  derivative. See also [the guide to character laws](fields/README.md),
+  [prime valuation rank](divisors/QUADRATIC.md) and
+  [simple paths](fields/STEINHAUS.md).
+
+## Spectral and meeting estimates
+
+* [TRANSFER](kernel/TRANSFER.md) and [NARROW](kernel/NARROW.md)
+  use almost equally spaced integer samples of a single
+  parity. [PRIMITIVE](kernel/PRIMITIVE.md) removes all
+  multiples of three in the limiting spectrum.
+  [GLOBAL](kernel/GLOBAL.md) proposes a simultaneous
+  approximation to the complex coefficients in squared
+  norm. [NORMAL](kernel/NORMAL.md) gives the fluctuations.
+  [Two quarter points](neighbors/QUARTERS.md) give an
+  alternative using the quadratic character modulo eight.
+* [Natural boundaries](poles/BOUNDARY.md) separates periods
+  and escaping heights by the angles of their radial
+  singularities. [RESOLVENT](poles/RESOLVENT.md) gives
+  an absolute deficit for **each** escape in a different
+  positive trace. [RADIUS](poles/RADIUS.md) explains when
+  analytic continuation would also force logarithmic delay.
+* [ROTATION](meetings/ROTATION.md) tests four positive
+  summands of N at one critical date. With a specific
+  scaling the lower limit for a common endpoint above two
+  is zero under convergence, positive finite under escape
+  alone and infinite if there is an extra cycle. This
+  test still needs the upper estimate for a zero lower limit.
 
 All asymptotic statements are written arguments with the named
 dependencies in the individual notes. Exact computations check
