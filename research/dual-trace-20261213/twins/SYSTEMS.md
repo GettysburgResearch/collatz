@@ -194,7 +194,7 @@ any residue of all coordinates modulo D jointly with the
 dyadic residue is
 $$
               2^{-K}|D|^{-d}(1+O_{q,k}(n^{-B})),
-                    \qquad B=3k+5,
+                    \qquad B=4k+5,
 $$
 by [SIEVE (2)](SIEVE.md) on the first variable and exact
 uniformity on the others. Here the constant in K is chosen
@@ -215,7 +215,8 @@ and error at most
 $O_{q,k}(2^{-K} n^{-B}\prod_{\deg P\le z}(1+3k/|P|))$.
 The sum is $\gg_{q,k}n^k$ by independent inclusion of factors
 up to degree $\lfloor z/(2k)\rfloor$ as in SIEVE, and the
-product in the error is $O_{q,k}(n^{3k})$. This proves (4).
+product in the error is $O_{q,k}(n^{3k})$. Thus the sieve error
+is $O_{q,k}(2^{-K}n^{-k-5})$, proving (4).
 
 Sum (4) over the bad residues and then average over the low
 coefficients with their original probabilities. The probability
