@@ -1,4 +1,4 @@
-"""Finite positive-odd and reversed ternary identities for TRACE and LATTICES."""
+"""Finite positive-odd and reversed ternary identities for TRACE, LATTICES and RESOLVENT."""
 from fractions import Fraction as Q
 from itertools import combinations
 
@@ -48,6 +48,14 @@ def inverse_rows():
                 require(current == y and elapsed == total)
                 require(v == 1 - Q(n, y << total))
                 require(Q(d, (y << total) - n) == Q(1, x))
+                # RESOLVENT (1), (4), with several rational parameters.
+                r = Q(n, 1 << total)
+                for w in (Q(1, 100), Q(1, 2), Q(1), Q(3)):
+                    u = v * Q(3 * y, 3 * y + 1)
+                    left = (v / (1 + w - v) - u / (1 + w - u)) / x
+                    den = r + w * y
+                    right = Q(d, 1 << total) * (1 / den - 1 / (den + (1 + w) / 3))
+                    require(left == right)
                 rows += 1
         expected = set()
         for x in range(1, 8002, 2):

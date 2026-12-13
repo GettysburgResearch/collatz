@@ -49,3 +49,12 @@ or rules out a primitive positive cycle of unknown length.
   accumulated corrections exactly when it reaches a nonstandard
   cycle. The script verifies the high certificate and the small
   floor, leaving the intermediate delay input external.
+* [RESOLVENT](RESOLVENT.md) obtains a rational sum over the
+  same real and ternary grid whose main term is automatic.
+  Its discrepancy at the next order has an absolute lower
+  gap per escape component, independent of that component's
+  density. A second term gives an absolute gap per odd cycle site.
+  A single escape would force a real singularity in the Mellin
+  integral of the discrepancy. This uses no delay record.
+  [check_trace.py](check_trace.py) also tests the resolvent
+  subtraction at four rational parameters on each reversed history.
