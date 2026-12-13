@@ -130,6 +130,14 @@ studies the distributions needed for nearly maximal growth.
 
 ## Constraints on a counterexample
 
+* [Correction concentration](curves/CONCENTRATION.md) gives a
+  uniform power bound for the fraction of launches falling near
+  selected real corrections. It allows separated lists chosen
+  per component and gives a mean square Fourier bound along
+  arithmetic progressions. The exponent 0.07022 uses PR 237's
+  ten-part estimate. The binomial alternative needs only the
+  strict record bound as analytic input.
+
 * [Block corrections](curves/BLOCKS.md) shows that 22 consecutive
   blocks drawn from two words of equal weight and length \(L\ge64\)
   force repetition when the initial state is at most \(2^L\).
@@ -164,7 +172,10 @@ studies the distributions needed for nearly maximal growth.
   the proof.
 * [Translated ranks](tensor/SHIFTS.md) and a
   [polynomial product](tensor/PADE.md) constrain sparse even dates.
-  Neither argument proves a positive density of even dates.
+  [Grouped powers](independent/POWERS.md) gives full rational
+  function rank for short Hermite–Padé rows at most orders,
+  with an extra determinant factor at the sample point.
+  These arguments leave a positive density of even dates open.
 * [Simultaneous positions](excursions/DIFFERENCES.md) gives a proposed
   difference-set result for N distinct states of polynomial height.
   At height at most \(N^{20}\), any given binary word appears in
