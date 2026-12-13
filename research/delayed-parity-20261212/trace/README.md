@@ -272,3 +272,9 @@ a frequency coordinate adapted to each grade.
 all real Fourier moments above two, the exact limiting
 count above each positive scaled threshold and the
 $U^2$ norm of the terminal parity sign.
+
+[Random shifts](SHIFTS.md) applies the fourth moment and
+the arithmetic of the large frequencies to agreement of
+the terminal parity at two inputs. This gives a Gaussian
+law under a random translation and a fluctuation formula
+for expected Hamming distance.
