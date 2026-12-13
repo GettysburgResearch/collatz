@@ -240,3 +240,6 @@ alternatives. It remains open. Estimates (1) and (4) control
 the universal term and the contribution from large states.
 They give no upper bound excluding an extra contribution from
 a fixed small state at arbitrarily large cutoffs.
+
+[Local convergence and numerical checks](LOCAL.md) improves the
+error for the limiting trit integrals and gives the replay commands.
