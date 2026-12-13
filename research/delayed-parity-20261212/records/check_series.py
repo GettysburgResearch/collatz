@@ -92,6 +92,22 @@ def backward(n, stop):
     return row
 
 
+def value(n, denominator):
+    """Compute u F_n(1-u) exactly for small n and u=1/denominator."""
+    z = 1-Q(1, denominator)
+    total = 0
+    for c in range(1, 2**n+1):
+        y, count, best, exponent, mass = c, 0, 0, c, 1
+        for j in range(1, n+1):
+            count += y % 2
+            y = step(y)
+            if 11*j-20*count > best:
+                best = 11*j-20*count
+                exponent, mass = 2**j*y, 3**count
+        total += mass*z**exponent/(1-z**(2**n*mass))
+    return total/denominator
+
+
 if __name__ == "__main__":
     stop = 4096
     for n in range(14):
@@ -100,3 +116,7 @@ if __name__ == "__main__":
     print("Geometric series and residue terms", 2**14-1)
     print("Coefficients checked by three constructions", 14*stop)
     print("Positive coefficients at last depth", sum(x > 0 for x in a))
+    a, b, c = value(4, 9), value(4, 27), value(4, 81)
+    require(a < 1 and Q("1.075") < b < Q("1.076"))
+    require(Q("1.050") < c < Q("1.051"))
+    print("Depth-four turning point verified at 1/27")

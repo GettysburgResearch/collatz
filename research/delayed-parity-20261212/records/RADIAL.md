@@ -136,3 +136,22 @@ coefficients through depth 13 from the geometric expansion,
 the forward maximum rule and a backward suffix test. They
 also check the exact residue at one of each finite sum.
 They do not test an infinite root condition or the limits.
+
+## 3. A failed monotonicity shortcut
+
+A comparison valid at **each** fixed n over the whole
+radius range would have been useful for the simultaneous
+test. Even simple monotonicity of $uF_n(1-u)$ fails. At
+$n=4$ the exact rational calculation in the control gives
+$$
+ \begin{array}{c|c}
+       u & uF_4(1-u)\\ \hline
+       1/9 & <1\\
+       1/27 & (1.075,1.076)\\
+       1/81 & (1.050,1.051)
+ \end{array}
+$$
+These numbers come from the 16 geometric terms, without
+truncating their series. This example concerns a fixed
+function. It does not obstruct eventual one-sided bounds
+for the diagonal sequence (1).

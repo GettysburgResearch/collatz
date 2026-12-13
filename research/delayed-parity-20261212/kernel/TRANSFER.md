@@ -105,7 +105,8 @@ Here are the three applications.
 1. For $b=a$ we have already justified (2).
 2. For the contribution $g^1_{t,h}$ to $f_{t,h}$ with the
    **innermost** bit one, we have
-   $g^1_{t,h}=g^\rho_{t-1,h-1}$ at $t\ge1$ with
+   $g^1_{t,h}=g^\rho_{t-1,h-1}$ at $t\ge1$, and zero at
+   $t=0$, with
    $\rho(y)=\tfrac13 f((2y-1)/3)=f(y)-f(2y)$.
    Take $\eta=f/2$. Writing
    $b_{s,h}=g^\rho_{s,h}-\frac12 f_{s,h}$, splitting
@@ -128,7 +129,13 @@ Here are the three applications.
    second by GRIDS (6), (4) and the variation bound there.
    Since $i\ge3l$ this proves (2) in the needed range.
    The original input is bounded by a constant times f by
-   the density lower bound on $(0,1]$.
+   the density lower bound on $(0,1]$. There is also a proof
+   independent of Conditioning (8). For $|j-l/2|\le\delta l$
+   use the Fourier argument of [NARROW §1](NARROW.md)
+   with density height one and $s=l$ there. That argument
+   requires only $\mu<\beta$ for this input. Use the
+   identical binomial tails elsewhere. This route uses
+   [FINITE](FINITE.md) and the classical Subspace Theorem.
 
 ## 2. Two useful error sums
 

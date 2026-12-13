@@ -22,7 +22,7 @@ In [GLOBAL](GLOBAL.md) the localization used here also
 controls phases of the finite Fourier coefficients.
 
 Use [MISMATCH](MISMATCH.md), the density and translation
-estimates of [GRIDS](GRIDS.md), the signed lift of SIGNED,
+estimates of [GRIDS](GRIDS.md), the joint characters of SIGNED,
 and [TAO (1)](../harmonic/TAO.md) with their inputs. All
 Fourier coefficients below use normalized Lebesgue measure
 $du/2$ on the period-two circle and negative exponents
@@ -106,19 +106,43 @@ $$
 $$
 The first coefficient is
 $-\mathbb E e(3^s cR/2)=-B_s(c)$ at odd c by substitution.
-For $r\ge1$ the lift computation of SIGNED (4) gives
+
+For $r\ge1$ there is a direct calculation, equivalent to
+the lift computation of SIGNED (4). With a common fair
+bit stream write $(R,Z)$ for the joint stationary real
+and ternary affine point, so
+$$
+     B_{-r}(c)=\mathbb E\, e\big(cR/(2\cdot3^r)
+                                  -\{cZ/(2\cdot3^r)\}_3\big).
+$$
+Partition by the outer position j of the r-th one.
+Each such prefix w has probability $2^{-j}$, grade r,
+innermost bit one and integral offset $B_w$. Its conditional
+contribution, before that probability, is
+$$
+        e\left(\frac{[c3^{-r}B_w]_{2^{j+1}}}{2^{j+1}}\right)
+                                      \psi(c/2^{j+1}),\qquad
+         \psi(t)=\mathbb E e(tR).
+$$
+Indeed the fresh ternary tail after division by $3^r$
+is integral, the real tail gives $\psi$, and the dyadic
+offset uses the indicated inverse of three modulo $2^{j+1}$
+as in [TERMINAL §2](../trace/TERMINAL.md). On the other hand the c-th coefficient of
+$H_j^{\mathbf1_{\{r\}}}(f)$ is
+$$
+    \psi(c/2^{j+1})\,2^{-j-1}
+      \sum_{\substack{x\bmod 2^{j+1},\ x\ {\rm odd}\\Q_j(x)=r}}
+                         E_j(x)e(-cx/2^{j+1}).
+$$
+Each word w above is read in chronological reverse order
+and realized by two x here. Since $3^r x+B_w=2^j T^j x$
+and c is odd, both summands equal the **negative** of
+the offset character just displayed. This proves
 $$
       -B_{-r}(c)=\sum_{j\ge1}
                     \widehat{H_j^{\mathbf1_{\{r\}}}(f)}(c).
 $$
-Indeed use the test $e(-cu/2)$ over $0\le u<2$ as the
-weight on the displacements in that calculation. Its
-reflected periodization is $e(cu/2)$. The odd minus even
-lift gives $-2 B_{-r}(c)$, and the integral on the right
-is twice the normalized Fourier coefficient above.
-The argument by substitution there works for this bounded
-weight directly, since the two lift sums before subtraction
-are absolutely integrable for fixed r. Summation in r
+Summation in r
 after Fourier transformation is legitimate even jointly
 with j: at time j at most j different positive r occur,
 and (2) applies to each separate one. This proves (4).
