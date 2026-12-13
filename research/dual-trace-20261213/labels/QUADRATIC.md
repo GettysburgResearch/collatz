@@ -294,6 +294,6 @@ It completes the proof.
 only on Laurent series, never on their purely inseparable
 constant extensions. The pole arguments instead regard X as a
 constant in B. Confusing the two derivations would invalidate
-the argument. The case of separable degree greater than two
-over $K(F)$ and the existence of any algebraic relation remain
-open here.
+the argument. This proof by poles stops at degree two.
+[Formal deformation](ALGEBRAIC.md) gives a different argument
+addressing all degrees.

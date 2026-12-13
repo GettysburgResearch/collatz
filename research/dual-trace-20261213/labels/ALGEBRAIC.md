@@ -1,8 +1,9 @@
 # Algebraic independence of a component series and its ternary dilation
 
-**PROPOSED written theorem.** The argument excluding inseparability
-height $c\ge2$ in §4 uses the inverse path input identified there.
-The argument for $c=1$ has no analytic dependency. No part of the
+**PROPOSED written theorem.** The [inverse path estimate](INVERSE_EXCESS.md)
+and [renewal argument](WHITE_EPOCHS.md) used for the higher
+inseparability case are included in this branch. The height-one
+case needs no analytic estimates. No part of the
 claim here assumes the truth or falsity of the Collatz conjecture.
 
 Let $k=\overline{\mathbb F}_2$, $K=k(X)$ and let f take values
@@ -198,13 +199,13 @@ is nonzero as a Laurent series.
 
 ## 4. Two possible heights
 
-If $c\ge2$, (6) for $b=1$ is impossible by
-[LABELS §4](LABELS.md#4-excluding-cge2). For clarity, the only
-external input needed here is the existence, at every ternary
-unit, of legal reverse paths with arbitrarily large excess of
-odd over even steps. [PR 237, VARIATION (5)–(6)](https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/harmonic/VARIATION.md)
-implies this as explained there, with its stated analytic inputs.
-We take that result as **source-qualified**. A nonzero entry at
+If $c\ge2$, (6) for $b=1$ is impossible. The needed fact is
+that there are legal reverse paths with arbitrarily large excess
+of odd over even steps at every ternary unit. We include a proof
+in [INVERSE_EXCESS](INVERSE_EXCESS.md), based on work of Tao
+and PR 237, with an independent [Fourier renewal estimate](WHITE_EPOCHS.md).
+An alternative via the original cited inputs appears in
+[LABELS §4](LABELS.md). A nonzero entry at
 level zero has odd address by the even identity. One forward odd
 step supplies a nonzero entry at a ternary unit on the same
 lattice. Under a reverse odd step the index decreases by $c-1$,
@@ -288,8 +289,7 @@ The two series in (8) are additive, so the last relation would
 give a nontrivial left skew-polynomial relation over K between
 the negative tree and its rotation. This contradicts
 [rotation independence](ROTATIONS.md), with $W=X^{-1}$ and
-rotation by $\zeta^{-1}$. This proves (1) with the input
-identified in §4.
+rotation by $\zeta^{-1}$. This proves (1).
 
 **Boundary.** The proof works for finite defects, including the
 indicator of eventually visiting a given transient target. It
