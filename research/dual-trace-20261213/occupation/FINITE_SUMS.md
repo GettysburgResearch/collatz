@@ -1,10 +1,5 @@
 # A local limit on the entire binary grid for four Collatz numerators
 
-**Under repair.** Splitting off t outer letters in FINITE_SUMS §3
-leaves the child denominator at $2^d$, not $2^{d-t}$. Consequently
-the use of the finite Bessel estimate at that step is unjustified.
-The conclusion in this file is pending a replacement argument.
-
 **Proposed written theorem.** For an n-bit word w written with the
 outermost letter first define
 $$
@@ -97,238 +92,34 @@ square sum one is $O_h(1)$ by the diagonal expansion. For the
 law of $C_k$ this costs an additional factor $k+1$.
 Hölder and duality prove (5).
 
-## 3. Cooling at a primitive character
+## 3. Tightness by a count-resolved estimate
 
-Set $D=\lceil n^{.60}\rceil$. For $D<d\le n$ put
-$t=2\lfloor(d-D/2)/2\rfloor$, so $t\asymp d$ and $d-t\ge D/2$.
-For some absolute $\delta>0$, if a is odd and
-$$
- |\phi_d(a)|\gg d^{-1/4-\delta}
-$$
-with sufficiently large implied lower constant, then
-$$
-     a\equiv r\bmod 2^{d-D}
-       \quad\text{for some } r\in\mathbb Z[1/3],\qquad H(r)\le d^{.01}. \tag{6}
-$$
-In fact the proof gives the congruence modulo
-$2^{t-O(\log d)}$, which we will use as well.
+The previous §3 of this file made an invalid application of (5).
+After splitting t outer letters the character on the remaining
+numerator has denominator $2^n$, even though only $n-t$ letters
+remain. The replacement proof is in
+[ALL_COUNTS §§1–4](ALL_COUNTS.md). Its only inputs from the
+present file are definitions and the elementary observations
+in §§1–2. In particular it does not use tightness or the local
+limit. It works with the true denominator, gives a rational
+alternative to spacing, and uses per-count Parseval on the
+full grid to handle errors on exponentially long subgroups.
 
-Split after t outer letters. At prefix count q the remaining
-transform is $\phi_{d-t}(3^q a)$ with prefix coefficient
-$$
-            A_q=2^{-t}\sum_{|w|=t,\ |w|_1=q} e(a C_t(w)/2^t).
-$$
-Here $\max |A_q|\ll d^{-1/2}$. The counts outside
-$|q-t/2|\le\sqrt d\log d$ cost less than every inverse power of d.
-On the inside, (5) applies since $\sqrt d\log d=o(D)$ uniformly.
-Consequently it suffices by Cauchy–Schwarz to prove
-$\sum_q|A_q|\ll d^{-c}$ for some $c>0$ when the stated short
-lift does not exist.
+Sum the vector in ALL_COUNTS (2) along the count axis to obtain
+$
+       \|\phi_n-F_n\|_4\ll n^{-c}
+$
+with $F_n([r]_{2^n})=f(r)$ on $H(r)\le n^{.58}$ and zero
+elsewhere. This proves (3) by the summability in SOLENOID.
 
-We spell out the finite modification of TWO_COPIES §§3–4. Use
-$M=t/2$ pairs, independent counts $l_i\sim\mathrm{Bin}(2,1/2)$,
-$S_i=\sum_{j<i}l_j$. The phase for reordering a mixed pair is
-$r_i=\langle 3^{S_i}a/4^{i+1}\rangle$. Put
-$I_i=3^{S_i}a/4^{i+1}-r_i\in\mathbb Z$. Then
-$$
-       4r_{i+1}=3^{l_i}r_i+w_i,\quad
-       4I_{i+1}=3^{l_i}I_i-w_i,\quad |w_i|\le7,\quad w_i\in\mathbb Z.
-$$
-A site is hot at $|r_i|\ge1/32$, so consecutive cold sites
-force zero wrap. The same product as in (8) there, now with
-no restriction on the total, bounds the sum of the absolute prefix
-coefficients. The part with more than $c_1\log d$ hot sites has
-a power saving for every fixed $c_1>0$.
-
-Otherwise a run of at least $\lceil d^{.002}\rceil$ cold sites
-begins at one of the first $1+\lfloor c_1\log d\rfloor$ beginnings
-and at a date $j\le d^{.004}$. Condition on the state at such a
-beginning as in that proof. Take $K=\lceil\log_2 d\rceil$.
-If $I_j=0$ or $\lfloor v_2(I_j)/2\rfloor\ge M-j-K-1$, we have
-$$
-       a\equiv (4^{j+1} r_j)/3^{S_j} \pmod {2^{t-2K}} .
-$$
-The numerator is an integer of magnitude at most $4^{j+1}$,
-so the lift has height at most $d^{.01}$ for large d.
-Otherwise binary division occurs at a deterministic distance
-$B=\lfloor v_2(I_j)/2\rfloor$ with
-$\lceil d^{.002}\rceil-1\le B<M-j-K-1$. The real lift at B
-is cold except with probability $O(e^{-c_2 d^{.002}})$ by the
-binomial bound (10) there. As in (11), conditional on the K
-subsequent labels, any wrap string fixes the binomial count
-on the B preceding pairs modulo a period at least $2^{2K-3}>2B$.
-Its atom costs $O(B^{-1/2})$. Taking $c_1$ sufficiently small
-bounds the number of strings with at most $2c_1\log d$ nonzero
-wraps by $d^{.0005}$. This proves the required power saving
-even after the union over run beginnings, and establishes (6).
-
-## 4. The exceptional set
-
-For a function on a group of binary residues use
-$$
-    (\mathcal H_l P)(a)=
-       \mathbb E_{Q\sim\mathrm{Bin}(l,1/2)}P(3^Q a).
-$$
-The operators form a semigroup of averages of permutations.
-In particular for $d=n-v$ and a odd,
-$$
-                    \phi_n(2^v a)=(\mathcal H_v\phi_d)(a).         \tag{7}
-$$
-This follows by splitting off v outer letters.
-
-Write $B_0=n^{.58}$. The only residues modulo $2^n$ we still
-need in (3) are
-$$
-              r+2^{n-D}u,\qquad H(r)\le B_0,\qquad
-                           u\bmod 2^D.                             \tag{8}
-$$
-The representation is unique since distinct short lifts are
-incongruent already modulo $2^{n-D}$.
-
-Indeed for $d\le D$ take $r=0$. When $d>D$ apply (6) to
-$3^q a$ in (7), with the stronger modulus $2^{t-2K}$ from
-the proof, where $K=\lceil\log_2 d\rceil$. If $v<n^{.56}$,
-even a single exceptional q gives a lift for $2^v a$ as in (8)
-by multiplying the lift in (6) by $2^v3^{-q}$. Its height is
-$O(n^{.56}+d^{.01})$. If $v\ge n^{.56}$, discard the counts
-outside $|q-v/2|\le\sqrt v\log n$ at negligible cost. Any two
-exceptional counts $q\le q'$ in the retained interval give
-short lifts satisfying
-$$
-                  3^{q'-q} r_q = r_{q'} .
-$$
-In fact this holds first modulo $2^{t-2K}$ and then exactly,
-since the cleared difference has log size
-$O(d^{.01}+\sqrt n\log n)=o(D)$ whereas $t-2K\gg D$.
-The lifts are nonzero by oddness. Thus $q'-q\ll d^{.01}$,
-using the upper and lower bounds for a nonzero rational of the
-prescribed height. Their total binomial weight is
-$O(d^{.01}/\sqrt v)=O(n^{-.27})$. Consequently off (8) the
-bound is $O(d^{-1/4-\delta})$ after decreasing $\delta$.
-For each dyadic band $L\le d<2L$, the sum of the squares there
-is $O(\sqrt L)$ by (4) and (7), using the subgroup at
-$k=\min(2L,n)$ and contraction of $\mathcal H_{n-k}$.
-The sum of fourth powers off (8) therefore tends to zero.
-
-## 5. Mixing the last D bits
-
-For $l\asymp n$ we have
-$$
-               \sum_{0\ne u\bmod2^D}|(\mathcal H_l\phi_D)(u)|^4
-                                  =o(1).                            \tag{9}
-$$
-Consider u of order $2^d$, $1\le d\le D$, so the value equals
-$(\mathcal H_{l+D-d}\phi_d)(a)$ for some odd a. By (5),
-partitioning the binomial count range into intervals of length
-$\lfloor d/4\rfloor$, Cauchy–Schwarz gives
-$$
-   |(\mathcal H_{l+D-d}\phi_d)(a)|
-             \ll_\epsilon d^\epsilon
-                 \left(n^{-1/4}+d^{-1/2}\right).
-$$
-For detail take $d\ge8$. The sum of the squared values of
-$\phi_d(3^q a)$ against the binomial probabilities is at most
-$O_\epsilon(d^\epsilon)$ times the sum of the maximum probabilities
-on the intervals. By unimodality this last sum is
-$O(1/d+1/\sqrt n)$, by charging the mean and the variation
-on each full interval and at most the peak on the final piece.
-Since $d\le D$, the displayed bound is $O(d^{-5/12+\epsilon})$.
-The fourth power sum on $L\le d<2L$ is therefore
-$O_\epsilon(L^{-1/3+2\epsilon})$ using the same square sum as
-in §4. This is summable over dyadic L for small $\epsilon$.
-
-For each fixed d the binomial exponent modulo the order of
-three tends to uniform by the finite Fourier expansion. The
-orbit average of $\phi_d(3^q a)$ is zero. Indeed
-$C_d\equiv-3^{|w|_1}x\bmod 2^d$ for the unique ordinary
-input residue x of the reversed chronological word. These x
-are uniform by the parity bijection, and the extra exponent
-$|w|_1$ disappears under averaging over all powers of three.
-This proves (9) including the fixed d range.
-
-## 6. Separating a short lift and a high binary residue
-
-Take $s=\lceil n^{.62}\rceil$ and $l=n-D-s$. For the residues
-in (8), write $Q$ for the count on the outer s bits and
-$P=\mathcal H_l\phi_D$. We have
-$$
-  \phi_n(r+2^{n-D}u)=
-       \mathbb E\big[\chi_r(\tau(C_s/2^s))\,P(3^Q u)\big]
-                       +O(\exp(-c s)) .                            \tag{10}
-$$
-Indeed the high residue reads the last D letters and the
-total number of ones preceding them, exactly by (7).
-In the short character we can discard all letters after the
-first s. Except on an event of probability $e^{-c s}$, the
-count Q is between $.45s$ and $.55s$. This kills the
-ternary component of the character on the remaining increment
-and bounds its real frequency by
-$2^{B_0}3^{.55s}2^{-s}\le e^{-c' s}$.
-The remaining real series has uniformly bounded half moment,
-including for every finite truncation, so this replacement
-has the indicated accuracy by $|e(z)-1|\ll |z|^{1/2}$.
-The same proof gives $\phi_s(r)=f(r)+O(e^{-c s})$ in this range.
-All these errors are negligible in the fourth power sum since
-there are at most $\exp(O(B_0+D))=\exp(o(s))$ indices.
-
-We claim that on the right of (10) one can replace
-$P(3^Q u)$ by $P(3^{q_0}u)$, $q_0=\lfloor s/2\rfloor$, at
-a cost tending to zero in $\ell^4$ jointly over r and u.
-The replacement needs an estimate summable on an exponential grid.
-We use the entire binomial kernel with its weights.
-
-Let $e_q(u)=P(3^q u)-P(3^{q_0}u)$, and
-$p_q=2^{-s}\binom sq$. Denote the error transform in r by
-$B(r,u)$. For fixed u, the triangle inequality and the
-per-grade Parseval bound in (4) give
-$$
- \sup_r |B(r,u)|\le\sum_q p_q |e_q(u)|,\qquad
- \left(\sum_{H(r)\le B_0}|B(r,u)|^2\right)^{1/2}
-                \le\sum_q\sqrt{p_q}|e_q(u)|.
-$$
-Here r's are distinct modulo $2^s$. The variation of the
-binomial kernel defining P under shift by one is at most
-twice its largest atom, so
-$$
-       \|e_q\|_{\ell^4(u)}\ll |q-q_0| n^{-1/2}\|\phi_D\|_4.
-$$
-By Hölder over u and the triangle inequality in the preceding
-two estimates,
-$$
- \sum_{r,u}|B(r,u)|^4
-      \ll n^{-2}
-       \left(\sum_q p_q |q-q_0|\right)^2
-       \left(\sum_q\sqrt{p_q}|q-q_0|\right)^2\|\phi_D\|_4^4
-      \ll n^{-2}s^{5/2}\sqrt D=o(1).                               \tag{11}
-$$
-The q sums are $O(\sqrt s)$ and $O(s^{3/4})$, respectively,
-by the binomial bounds, and (4) controls the fourth power
-by the second. For example the second q sum follows from
-Cauchy–Schwarz with weight $1+(q-q_0)^2/s$ and the fourth
-central moment $O(s^2)$. The exponent of n in (11) is $-.15$.
-
-We have thus replaced (10), in the indicated norm, by
-$$
-                           f(r)P(3^{q_0}u).
-$$
-The part $u\ne0$ tends to zero by (9) and $\sum |f|^4<\infty$.
-At $u=0$ the second factor is one. Removing the remaining tail
-in r proves (3), hence (1) and (2).
-
-## 7. Two and three samples
+## 4. Two and three samples
 
 Tightness (3) holds with a slightly smaller power $p=4-\epsilon$.
-Indeed this is already so for f by SOLENOID. In §4 the dyadic
-cost becomes $O(L^{1/2-(p-2)(1/4+\delta)})$ which is summable
-for sufficiently small $\epsilon$. In §5 replace $-1/3+2\epsilon'$
-by $1/2-(p-2)(5/12-\epsilon')$ using an arbitrarily small fixed
-$\epsilon'>0$ in (5), and (9) still follows for power p. For
-(11), the error has squared norm $O(n^{.61})$ on the exception
-set (8) by (4), the negligible pointwise errors in §6 and the
-same bound applied to the product
-$\phi_s(r)P(3^{q_0}u)$ with squared norm $O(\sqrt{sD})$.
-Interpolating with
-(11) gives a vanishing p-th power sum. This proves the assertion.
+Indeed this holds for f by SOLENOID. The difference $\phi_n-F_n$
+has second norm $O(n^{1/4})$ by (4) and SOLENOID (2), so its
+p-norm tends to zero by interpolation for sufficiently small
+$\epsilon>0$. In particular there is no need for spacing at
+the reduced denominator.
 
 For $j=2,3$, put $s_j=p/(p-j)$. The normalized counts of j-sums
 $$

@@ -1,10 +1,5 @@
 # Uniform point probabilities with all four counts retained
 
-**Under repair.** Splitting off t outer letters in FINITE_SUMS §3
-leaves the child denominator at $2^d$, not $2^{d-t}$. Consequently
-the use of the finite Bessel estimate at that step is unjustified.
-The conclusion in this file is pending a replacement argument.
-
 **Proposed written theorem.** We strengthen
 [FINITE_SUMS](FINITE_SUMS.md) to an estimate with the **absolute
 value inside the sum over the counts of odd steps**, with a
@@ -99,126 +94,305 @@ large integer h. Indeed transfer the $2h$-th moment against
 density at most $1/p$ before taking the root. Sum the bounds
 over v and use $\sum_v p_{k,v}^{1-1/(2h)}\le (k+1)^{1/(2h)}$.
 
-## 2. The short lifts are the only possible exceptions
+## 2. Splitting a word without changing the child denominator
 
-Write $D=\lceil n^{.60}\rceil$. We claim that
-$$
-       \sum_{a\text{ outside (6) below}} M_n(a)^4\ll n^{-c}.        \tag{5}
-$$
-The set to keep is
-$$
-             a=r+2^{n-D}u,\qquad H(r)\le B_0,\quad u\bmod 2^D .   \tag{6}
-$$
-The proof of FINITE_SUMS §§3–4 applies with the following checks.
+This proof replaces the erroneous prefix split in the first version.
+Here and below use actual integer numerators before applying a
+character. With t outer letters and $L=n-t$ inner letters one has
+$
+               C_n=2^L C_t+3^{Q_t}C'_L.
+$
+For real $\theta$ set
+$V_L(\theta)_j=\mathbb E {\bf1}_{Q_L=j}e(\theta C_L)$.
+Write $\mathcal T_q$ for translation on the count axis, sending
+mass at j to mass at $q+j$. For integer a the split is
+$
+  A_n(a)=\sum_q A_t(a)_q\,\mathcal T_q V_L(3^q a/2^n).               \tag{5}
+$
+In particular the denominator in the last phase is still $2^n$.
+We handle it by a spacing test on the **actual integers** $C_L$.
+A second split used below is exact on the grid. If $0\le b\le n$,
+then for $u\bmod2^{n-b}$,
+$
+ A_n(2^b u)=\sum_q p_{b,q}\mathcal T_q A_{n-b}(3^q u).              \tag{6}
+$
 
-Split off t outer letters at a primitive frequency a of depth d
-with $d>D$. Summing absolute values over the final count gives
-$$
-           M_d(a)\le\sum_j |A_t(a)_j|\,M_{d-t}(3^j a).
-$$
-The prefix saving by cold runs in §3 there already used the
-sum of absolute values. At the child use (4) in place of (5)
-there. The same exceptional lift conclusion follows with the
-same parameter choices. For a frequency $2^v a$ with a odd,
-$d=n-v$, peeling v outer letters gives
-$$
-              M_n(2^v a)\le\mathbb E M_d(3^{Q_v} a),
-                 \quad Q_v\sim\mathrm{Bin}(v,1/2).
-$$
-Thus both the count of exceptional exponents and the contraction
-of the squared norm on a whole subgroup in §4 there remain valid.
-The power bound in (5) follows by summing the dyadic gains
-$O(L^{-2\delta})$ for $L\gg D$.
+We give the two auxiliary estimates needed for this argument.
 
-## 3. Keeping the total count through a long average
+**High powers of two.** For $N=b+D$, $b\ge N^{.98}$ and $D\ge1$,
+$
+  \max_{u\ne0} M_N(2^b u)\ll N^{-.23},\qquad
+  \left(\sum_{0\ne u\bmod2^D} M_N(2^b u)^4\right)^{1/4}
+                  \ll N^{-.10}.                                   \tag{7}
+$
+In fact, for uniform X modulo $2^D$ and $j\ge0$,
+$
+ A_N(2^b u)_j=
+    \mathbb E_X p_{b,j-Q_D(X)} e(-u3^j X/2^D).                     \tag{8}
+$
+This follows by (6) and $C_D\equiv-3^{Q_D(X)}X\bmod 2^D$,
+using the parity bijection. For u of order $2^k$ one can
+use $D=k$ and $b=N-k$ here, with u replaced by its odd part.
+Pair X with $X+2^{k-1}$ on this smaller grid. Their characters
+are opposite for **each** j, and their counts differ by exactly
+one since only the last parity changes. The first norm over j
+is thus at most half the sum distance between adjacent translates
+of $p_{N-k}$, which is $O(b^{-1/2})$ by unimodality. This
+stronger bound implies the first part of (7).
 
-Take $l\asymp n$ and define, for $u\bmod 2^D$,
-$$
- B_l(u)_j=\sum_b p_{l,b}\,A_D(3^b u)_{j-b},
-                         \qquad N_l(u)=\|B_l(u)\|_1.
-$$
-At $u=0$ the vector is $p_{l+D}$. We prove the power saving
-$$
-                        \sum_{u\ne0}N_l(u)^4\ll n^{-c}.            \tag{7}
-$$
-If u has order $2^d$, write $u=2^{D-d}a$ with a odd. We
-can replace the pair $(l,D)$ by $(L,d)=(l+D-d,d)$ and u by a.
-This follows by combining the first $D-d$ bits with the outer
-binomial count. In fact $N_l(u)=M_{l+D}(2^l u)$.
-On any band $m\le d<2m$, (3) and averaging over the excess
-bits bound the square sum by $O(\sqrt m)$.
+For the second part, use the original D. By (8), Parseval and
+the fact that $3^j$ is odd,
+$
+          \sum_{u,j}|A_N(2^b u)_j|^2=\sum_q p_{b,q}^2\ll b^{-1/2}.
+$
+On central counts $|j-N/2|\le\sqrt N\log N$, Cauchy–Schwarz
+costs $O(\sqrt N\log N)$ in passing to the sum of $M_N^2$.
+The rest is negligible to every inverse power by the per-count
+Parseval bound in (3), the triangle inequality and binomial tails.
+This proves (7), even with room in the exponents. We shall also
+use the pointwise $O(b^{-1/2})$ without the restriction on b.
 
-If $d\ge\sqrt n$, the binomial average of $M_d(3^b a)$
-bounds $N_l(u)$. The interval argument of FINITE_SUMS §5 with
-(4) gives an upper bound $O_\epsilon(n^{-1/4+\epsilon})$,
-sufficient by the square sum $O(\sqrt D)$.
-For $1\le d<\sqrt n$ we instead use the exact input bijection.
-For uniform $X\bmod2^d$ write $Q(X)$ for its count in d steps.
-Then $C_d\equiv-3^{Q(X)}X\bmod2^d$ and the vector has entries
-$$
-      B_l(u)_j=\mathbb E_X p_{L,j-Q(X)}\ e(-a3^j X/2^d)
-                                                   \quad(j\ge0).
-$$
-Replace the probability by $p_{L,j-\lfloor d/2\rfloor}$.
-The new entries vanish since a is odd. The summed absolute
-error is at most
-$$
-     2\max_b p_{L,b}\ \mathbb E|Q(X)-\lfloor d/2\rfloor|
-                                        \ll\sqrt{d/n}
-$$
-by unimodality and the binomial variance. This gives (7)
-even when the total count is observed. In particular there
-is no need to wait for mixing modulo a long multiplicative
-order.
+**Truncation with all high frequencies present.** Suppose
+$s\to\infty$, $H(r)=o(s)$, $s\le b\le n$. In the first character
+of
+$
+              e([r]_{2^n} C_n/2^n)\, e(2^b u C_n/2^n)
+$
+one may replace $C_n/2^n$ by the outer $C_s/2^s$, taking
+$[r]_{2^s}$ there, with expected absolute error $O(e^{-c s})$.
+Indeed except with exponentially small probability the first s
+letters have count q between $.45s$ and $.55s$. In the solenoid
+character on the remaining increment the ternary character then
+vanishes and the real frequency is
+$|r|3^q/2^s\le 2^{H(r)}3^{.55s}2^{-s}$. Use
+$|e(z)-1|\ll |z|^{1/2}$ and the bounded half moment of
+$C_j/2^j$ for every j, from [TWO_COPIES §1 and the introduction](TWO_COPIES.md).
+The same argument with the infinite tail gives
+$\sum_q A_s(r)_q=f(r)+O(e^{-cs})$.
 
-## 4. Separating the early and late letters in the vector norm
+The vector obtained by the replacement is
+$
+  \sum_q A_s(r)_q\,\mathcal T_q
+                   A_{n-s}(2^{b-s}3^q u).                         \tag{9}
+$
+Importantly, **even if the u-grid is much longer than $2^s$**,
+the error for fixed r has norm
+$O(\sqrt{n+1}\, e^{-c's})$ in $\ell^2(u;\ell^1(j))$.
+For each final count j take Parseval over the full frequency grid
+modulo $2^n$ on the difference of the two first characters times
+the count indicator. This is legitimate since within this count
+all the $C_n$ are distinct modulo $2^n$. Restrict the frequencies
+to the subgroup $2^b u$, sum over j, and use Cauchy–Schwarz on
+the count coordinate. The squared absolute difference has
+expectation exponentially small as well. This proves the stated
+norm bound and also bounds the fourth norm.
 
-Use $s=\lceil n^{.62}\rceil$, $l=n-D-s$, and $q_0=\lfloor s/2\rfloor$.
-Write $\mathcal T_h V$ for the count translation with
-$(\mathcal T_h V)_j=V_{j-h}$. In the coordinates (6), the
-first split of FINITE_SUMS §6 gives
-$$
-   A_n(a)=\sum_q A_s(r)_q \mathcal T_q B_l(3^q u)
-                   +O_{\ell^1(\text{counts})}(e^{-c s}).            \tag{8}
-$$
-Indeed the early approximation only drops the short character
-on the exponentially contracted remainder. The expected absolute
-error already bounds the sum of errors with the counts displayed.
-The number of frequency pairs in (6) is $\exp(o(s))$.
+## 3. An early split and a rational alternative
 
-We may replace both occurrences of q in the translated B term
-by $q_0$ at power cost in the mixed norm. The count of the first
-s letters acts simultaneously on the total index and the last D
-letters' frequency. In particular for every nonnegative integer h,
-$$
-      \mathcal T_h B_l(3^h u)
-                     =\sum_b p_{l,b-h}\mathcal T_b A_D(3^b u).      \tag{9}
-$$
-By (3), permutation
-of the frequencies u, and the variation of the binomial kernel,
-$$
- \|\mathcal T_q B_l(3^q u)-\mathcal T_{q_0} B_l(3^{q_0}u)\|_{4,1}
-                   \ll |q-q_0| n^{-1/2} D^{1/8}.
-$$
-The q-th scalar amplitude on the short lifts has fourth norm
-at most $p_{s,q}^{3/4}$ by its maximum $p_{s,q}$ and squared
-norm at most $p_{s,q}$, using distinctness of the lifts
-modulo $2^s$. Multiplying the two norms for each q and summing
-gives a total cost
-$$
-          \ll n^{-1/2}D^{1/8}\sum_q |q-q_0|p_{s,q}^{3/4}
-          \ll n^{-1/2}D^{1/8}s^{5/8}\ll n^{-.0375}.
-$$
-For the second inequality apply Hölder to the first and second
-weighted binomial sums used in (11) of FINITE_SUMS, or use the
-usual Gaussian upper bound for the binomial mass.
+Take t even, $t=2\lfloor n^{1-\eta}/2\rfloor$, with
+$0<\eta<.005$ fixed sufficiently small below, and put
+$L=n-t$, $K=\lceil\log_2 t\rceil$, $b=t-2K$.
+The two sets to be retained are
+$
+ \begin{array}{ll}
+ \mathcal P:\ & a=r+2^b u\pmod{2^n},\quad H(r)\le t^{.01},
+                         \quad u\bmod 2^{n-b},\\
+ \mathcal R:\ & a=[r]_{2^n},\quad H(r)\le 3t .
+ \end{array}                                                       \tag{10}
+$
+In the first line the r term denotes its binary reduction.
+Each line has unique parameters for large n by clearing denominators
+and bounding the difference. We claim for some absolute $\delta>0$
+$
+                M_n(a)\ll n^{-1/4-\delta}
+                        \quad(a\notin\mathcal P\cup\mathcal R).     \tag{11}
+$
 
-Now $\sum_q A_s(r)_q=f(r)+O(e^{-c s})$ as in FINITE_SUMS §6.
-The factored vector on $u\ne0$ has power-small mixed norm by
-(7) and $\sum_r |f(r)|^4<\infty$. At $u=0$ the count vector
-$\mathcal T_{q_0}p_{n-s}$ differs from $p_n$ in first norm
-by $O(\sqrt{s/n})$ by the same binomial variation inequality.
-This proves (2).
+### 3.1. The prefix estimate
+
+There is an absolute $c_0>0$ such that
+$
+                      M_t(a)\ll t^{-c_0}\quad(a\notin\mathcal P).
+                                                                    \tag{12}
+$
+Use $m=t/2$ pairs of outer bits, their independent counts
+$l_i\sim\mathrm{Bin}(2,1/2)$ and $S_i=\sum_{j<i}l_j$. Put
+$r_i=\langle 3^{S_i}a/4^{i+1}\rangle$, with centered fractional
+part, and $I_i=3^{S_i}a/4^{i+1}-r_i\in\mathbb Z$. Then
+$
+ 4r_{i+1}=3^{l_i}r_i+w_i,\qquad
+ 4I_{i+1}=3^{l_i}I_i-w_i,\qquad w_i\in\mathbb Z,\quad |w_i|\le7 .
+$
+As in [TWO_COPIES §§3–4](TWO_COPIES.md), reordering mixed
+pairs bounds $M_t(a)$ by the expected product of
+$|\cos(\pi r_i)|$ at mixed pairs. This already allows the
+absolute value at each final count, since that count is fixed
+by the pair counts. A source is hot if $|r_i|\ge1/32$. More
+than $c_1\log t$ hot sources cost a power for any fixed $c_1>0$,
+by multiplying each hot row by a fixed factor greater than one
+that leaves its conditional expected discount at most one.
+Cold-to-cold edges have zero wrap.
+
+On the remaining paths a run of at least $\lceil t^{.002}\rceil$
+cold sources starts at a date $j\le t^{.004}$. Among the first
+$1+\lfloor c_1\log t\rfloor$ cold beginnings, condition on the
+history at one such beginning j, a stopping time, without
+conditioning on the future run length. If $I_j=0$ or
+$B=\lfloor v_2(I_j)/2\rfloor\ge m-j-K-1$, then
+$
+            a\equiv (4^{j+1}r_j)/3^{S_j}\pmod{2^{t-2K}}.
+$
+The numerator is an integer of magnitude at most $4^{j+1}$,
+giving membership in $\mathcal P$. Otherwise the run requires
+$\lceil t^{.002}\rceil-1\le B<m-j-K-1$. As in (10)–(11) of
+TWO_COPIES, except on an exponentially unlikely event in B the
+real lift $3^{S_{j+B}-S_j}4^{-B}r_j$ is cold. The complementary
+integer lift remains integral up to B. Fixing the K labels
+following B, each wrap string there confines the binomial count
+on the B intervening pairs to one value, since the period of
+three after removal of at most one factor two is at least
+$2^{2K-3}>2B$. This costs $O(B^{-1/2})$. At most $2c_1\log t$
+wraps can be nonzero, giving at most $t^{.0005}$ possible
+strings by the binomial bound for sufficiently small $c_1$.
+Summing over beginnings proves (12).
+
+### 3.2. The spacing test at the true denominator
+
+In (5) take $|q-t/2|\le\sqrt t\log n$, discarding a
+superpolynomially small error. For every $\epsilon>0$, either
+$
+       \left(\sum_{q\ \mathrm{retained}}
+                       \|V_L(3^q a/2^n)\|_1^2\right)^{1/2}
+                                      \ll_\epsilon n^\epsilon,      \tag{13}
+$
+or there are integers $Q,z,h$ with
+$
+          Qa=z+2^n h,\qquad
+          1\le Q\le 2^{2t},\quad |z|\le2^t,\qquad (h,Q)=1.         \tag{14}
+$
+
+Here is a proof. Choose a sufficiently large fixed integer H
+depending on $\epsilon$. Split the retained q's into classes
+modulo a fixed g with $3^g>4H$. In each class consider unordered
+sums with repetition of H frequencies $\theta_q=3^q a/2^n$.
+If the circular distance between sums from two different multisets
+is at most $2^{-L}$, the integer difference between the
+corresponding sums of $3^q$ is nonzero by domination of the
+largest uncancelled term. Its absolute value is at most $2^{2t}$
+for large n. This gives (14), dividing by the common factor of
+h and Q if necessary.
+
+Otherwise, on any interval of $2^L$ consecutive integers,
+the uniform $2H$-th moment of
+$P(x)=\sum c_q e(\theta_q x)$ with $\sum|c_q|^2=1$ in a
+single class is $O_H(1+L)$. Expand the H-th power. The grouped
+coefficients have squared sum at most $H!$ by the multinomial
+formula. The Gram matrix on the grouped frequencies has absolute
+row sums $O(1+L)$ by spacing and the geometric sum bound
+$\min(1,1/(2^{L+1}\|\theta-\theta'\|))$.
+For each terminal count j of the child, duality allows a
+separate such P. In the interval $[0,n^{20}2^L]$, the unnormalized
+law at that count gives mass at most $2^{-L}$ at each integer.
+Thus its contribution to the dual bound is at most
+$
+             p_{L,j}^{1-1/(2H)}\{C_H n^{20}(1+L)\}^{1/(2H)}.
+$
+Sum over j using $\sum_j p_{L,j}^{1-1/(2H)}\le (L+1)^{1/(2H)}$.
+The omitted tail costs $O(\sqrt n\,n^{-10})$ in total by the
+half moment and $|P|\le\sqrt n$.
+The triangle inequality across grades and the fixed number of
+classes proves (13).
+
+In the case (13), Cauchy–Schwarz in (5), using
+$\max_q |A_t(a)_q|\ll t^{-1/2}$ and (12), gives
+$
+                 M_n(a)\ll_\epsilon t^{-1/4-c_0/2}n^\epsilon
+$
+off $\mathcal P$. Fix $\eta$ and then $\epsilon$ small enough
+in terms of $c_0$ to obtain (11) in this case.
+
+### 3.3. When spacing fails
+
+In (14) write $Q=2^k3^m v$ with $(v,6)=1$ and set $r=z/Q$.
+If $v>1$, we get a saving faster than every power of n.
+Indeed at each pair source $i$ with $C t\le i\le n/3$ the
+phase is the centered reduction of
+$
+           3^{S_i}r/4^{i+1}
+               +3^{S_i}h 2^{n-2i-2}/Q .                          \tag{15}
+$
+For a sufficiently large constant C, except with probability
+$O(ne^{-ct})$, the first term has absolute value less than
+$2^{-2t-2}$ at **all** these dates. This follows by the binomial
+bound $S_i\le1.1 i$, since $3^{1.1}<4$. The second term has
+reduced denominator divisible by v and at most $2^{2t}$, so
+$|r_i|\ge2^{-2t-1}$ at those sites. Also, outside an event with
+the same error bound, on each interval of $\lceil C t\rceil$
+edges inside this range the total number of ones is at most
+$1.1\lceil Ct\rceil$. If every site of such an interval were
+cold, the wrap recurrence in §3.1 would shrink the phase by at
+least the factor $(4/3^{1.1})^{\lceil Ct\rceil}>2^{2t+2}$,
+a contradiction. Thus there are $\gg n/t$ hot sources, giving
+the asserted saving by the row discount over the entire word,
+pairing all but at most one letter. Here $n/t\asymp n^\eta$.
+
+If $v=1$, then $r=a-2^n h/Q$ belongs to $\mathbb Z[1/3]$ and
+$H(r)\le3t$ for large n, since $|3^m r|\le 2^t$ and
+$3^m\le2^{2t}$. For $k=0$ we are in $\mathcal R$.
+For $k>0$ we have
+$
+                a=r+2^{n-k}u \pmod{2^n},\qquad u\ \text{odd}.
+$
+Apply the pointwise version of (9) with $s=\lfloor n/2\rfloor$
+and $b=n-k$. Here $H(r)=o(s)$ and $k\le2t=o(n)$.
+By the pairing in (8) every inner vector has sum norm
+$O(n^{-1/2})$. The coefficients of the outer sum have absolute
+sum at most one. This proves (11) in the last case.
+
+## 4. Summing over the two remaining sets
+
+By (3) and (11), the fourth power sum off $\mathcal P\cup\mathcal R$
+is $O(n^{-2\delta})$. For the part of $\mathcal P$ with $u\ne0$
+take $s=\lceil n^{.02}\rceil$ in (9). Its truncation error is
+negligible in the mixed norm even after summing over r, by the
+full-grid Parseval estimate after (9) and the bound
+$\#\{H(r)\le t^{.01}\}\le \exp(O(t^{.01}))$. For each fixed r
+the remaining norm over $u\ne0$ is at most
+$O(n^{-.10}) M_s(r)$ by (7), the triangle inequality and the
+permutations $u\mapsto3^q u$. Here $b-s\ge(n-s)^{.98}$.
+The r's are distinct modulo $2^s$, so the fourth norm in r of
+$M_s(r)$ is $O(s^{1/8})$ by (3). This gives a power saving.
+The subcase $u=0$ belongs to $\mathcal R$.
+
+For $\mathcal R$ take $s=\lceil n^{1-\eta/2}\rceil$. Use
+(9) with $b=n,u=0$, and the approximation there to $f(r)$.
+These estimates cost exponentially little after summing over
+r because $t=o(s)$ and the count of r's is $\exp(O(t))$.
+We have to bound in fourth norm over r the expressions
+$
+        \sum_q A_s(r)_q (\mathcal T_q p_{n-s}-p_n)
+$
+with first norm on the count axis. If $|q-s/2|\le\sqrt s\log n$,
+the first norm of the parenthesis is
+$O(\sqrt{s/n}\log n)$ by the variation of a binomial under
+translation, comparing with the average over $p_s$.
+On the remaining counts the contribution is negligible in
+the mixed norm, since the r's are distinct modulo $2^s$ and
+$\|A_s(\cdot)_q\|_4\le\sqrt{p_{s,q}}$ by Parseval. Thus the
+cost is
+$
+                  O(\sqrt{s/n}\log n)\,\|A_s\|_{4,1}.
+$
+
+For clarity, uniform boundedness is a consequence here.
+With $X_n=\|A_n\|_{4,1}$, the preceding estimates and
+$\|f\|_4<\infty$ give
+$X_n\le C+C\sqrt{s/n}\log n\,X_s$ for all sufficiently large n.
+The coefficient of $X_s$ is eventually at most $1/2$ and $s<n$,
+so induction gives $X_n=O(1)$. Substitution proves the power
+approximation to $f(r)p_n$ on $\mathcal R$, with power-small
+mixed norm off $\mathcal R$. Finally restrict to $H(r)\le B_0$,
+using the power tail from [SOLENOID §1](SOLENOID.md). This is (2).
 
 ## 5. Inversion
 
