@@ -325,3 +325,9 @@ after normalization.
 recovering the prefix loses a factor $2/3$ on the first
 interval and no factor on the next octave. The formula
 also allows a short list of guesses and a count residue.
+
+[Tensor cost for input bits](INPUT_BITS.md) gives the exact
+leading log rank of the input-to-output matrix at each
+fixed error in the critical window. It also uses the
+arithmetic tensor preprint conditionally to treat variable
+placements and a simultaneous divisible error.
