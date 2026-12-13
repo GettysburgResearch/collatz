@@ -20,6 +20,17 @@ remains open.
   The threshold remains ineffective. The proof uses a weighted
   Subspace Theorem estimate for all translates of a primitive
   Laurent polynomial relation.
+* [DYADIC](DYADIC.md) gives an **unconditional computable
+  count** of dyadic scales where the finite height bound can
+  fail at fixed tolerance. This uses the interval theorem of
+  Evertse and Ferretti and a change of coefficient field.
+  The locations of the exceptions remain ineffective.
+* [COMPUTABLE](COMPUTABLE.md) is **conditional** on the
+  separate short logarithmic tangent vectors input through
+  [TANGENT](../cycles/TANGENT.md). It turns the threshold
+  in HEIGHT_COST into a computable one by enumerating finite
+  tests of exact relations and log inequalities. There is
+  no claim of practical constants.
 * [FINITE](FINITE.md) gives lower bounds within finite
   observations. For example the ratio $p_N(n)/n$ already
   diverges on the first $N=\lceil n^{\log\log n}\rceil$
