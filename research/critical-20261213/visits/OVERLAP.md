@@ -12,6 +12,10 @@ constants.
 | Asymptotic | $0.49$ | $0.16$ | $10^{-6}$ | $10^{-4}$ |
 | Effective | $10^{-15}$ | $10^{-17}$ | $10^{-23}$ | $10^{-23}$ |
 
+An [elementary third version](AFFINE.md) replaces the logarithmic
+forms input by a count on integer lines, with an improved explicit
+range and saving. The [applications](APPLICATIONS.md) use that version.
+
 For either row set $v=\lfloor r K\rfloor$ and $s=K-v$. For
 all sufficiently large integers $K$, **in any interval of $2^K$
 consecutive positive integers**, the number of starts satisfying
@@ -19,9 +23,7 @@ $$
              L_j(n)\ge-\epsilon K \qquad (0\le j\le K+s)           \tag{1}
 $$
 is $O(K^2\,2^{(h-\eta)K})$. The first row has an ineffective threshold.
-The second has an effectively computable threshold. See
-[APPLICATIONS](APPLICATIONS.md) for visits to a height range on
-a single trajectory, including a single period of a cycle.
+The second has an effectively computable threshold.
 
 The elementary count on the first $K$ bits with $L_K\ge0$ has
 exponent $h$. A strict gain from using extra bits is already known.
