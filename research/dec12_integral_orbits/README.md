@@ -167,6 +167,10 @@ studies the distributions needed for nearly maximal growth.
   of a field of quotients, with a version for rational clock weights
   of convergent average growth. [Lean](curves/Regular.lean)
   checks the denominator and squared-sum arguments.
+  [Bounded memory](independent/FIELD.md) removes the drift
+  restriction for a fixed number of labels, with a separate
+  argument avoiding the Subspace Theorem for the listed cases.
+  In this result the threshold on block length is ineffective.
 * [Heights in rational recurrences](curves/HEIGHT.md) gives a
   proposed \(\gg(\log n)^2\) bound on nonzero digits in a
   nonterminating greedy expansion of a rational number in any
