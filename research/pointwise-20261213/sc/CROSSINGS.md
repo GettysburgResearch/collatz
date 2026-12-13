@@ -25,7 +25,9 @@ For example no escaping orbit is eventually confined to
 $c n^\alpha\le x_n\le C n^\alpha$ with $0<\alpha<2$ and
 $0<c\le C<9c$. Take $\eta$ so small that
 $C(1+\eta)^\alpha<9c$. The theorem imposes no global polynomial
-upper bound on the orbit.
+upper bound on the orbit. [Section 3](#3-exact-returns-at-five-times-the-value)
+forces exact fivefold returns if (1) is weakened to a fifteenfold
+bound and $m_n=o(n^2)$.
 
 ## 1. Exact pairs at prescribed distances
 
@@ -116,7 +118,95 @@ would give $m_n\ge n^{3/2-o(1)}$ under (1). This numerical
 consequence is conditional on that unverified preprint. Neither
 the dichotomy nor (3)–(5) uses an irrationality exponent.
 
-## 3. Relation to earlier arguments
+## 3. Exact returns at five times the value
+
+There is a second restriction if the constant in the local upper
+bound is weakened. Fix $\eta>0$ and suppose eventually
+$$
+                   x_{t+h}<15x_t+2\qquad (1\le h\le\eta t).      \tag{6}
+$$
+For all sufficiently large n, for **every** positive p satisfying
+$$
+ \begin{split}
+      &p+2\le\eta n,\\
+      &\delta_p^{(5)}:=\lceil p\gamma-\log_2 5\rceil+\log_2 5-p\gamma
+                                 < \frac{p}{64 m_n},
+ \end{split}                                                       \tag{7}
+$$
+there is $t\ge n$ with
+$$
+       x_{t+1+p}=5x_{t+1},\qquad
+       x_{t+p}\in\{(5x_t+1)/2,\ 10x_t+3\}.                       \tag{8}
+$$
+
+In particular, if $m_n=o(n^2)$, every sufficiently large p with
+$\delta_p^{(5)}<3/p$ has such a return with $t/p\to\infty$.
+There are infinitely many such p. More quantitatively, take any
+sufficiently large continued fraction denominator Q of $\gamma$ and
+$n=\lceil(2Q+2)/\eta\rceil$. Under (6), **at least**
+$$
+                     Q\min(1,Q/(64m_n))-4                         \tag{9}
+$$
+different distances in $[Q,2Q)$ have (8) for some $t\ge n$.
+The values $x_{t+1}$ from these distances are all different.
+For example if $c i^\alpha\le x_i\le C i^\alpha$ eventually, with
+$1<\alpha<2$ and $0<c\le C<15c$, this requires
+$\gg_{c,C,\alpha} Q^{2-\alpha}$ different exact fivefold returns.
+This counts many exact integer relations on a single orbit.
+An individual fivefold return is possible even on a converging
+orbit, for example $31\mapsto155$ after nine odd steps.
+
+**Proof of (8).** The threshold $\delta_p^{(5)}$ is positive
+by unique factorization. At a date $j\ge n$ with $x_j=m_n$,
+the p states starting there are below $15m_n+2$. Hence
+$$
+ E_j(p)>p\log_2(1+1/(45m_n+6))>p/(64m_n).
+$$
+For instance $\ln(1+u)\ge u/(1+u)$ proves the final bound.
+Under (7) let t be the last date with $E_t(p)>\delta_p^{(5)}$.
+At the next date we have only a weak inequality. Write $X=x_t$,
+$Y=x_{t+p}$ and $k=\lceil p\gamma-\log_2 5\rceil-
+\sum_{i=t}^{t+p-1}a_i$. As in §1,
+$$
+        Y>5\cdot 2^k X,\qquad 3Y+1\le 5\cdot2^k(3X+1).
+$$
+The possibilities are as follows.
+
+* $k\le-2$ is impossible since
+  $0<3(2^{-k} Y-5X)\le5-2^{-k}\le1$.
+* $k=-1$ forces $2Y-5X=1$ and equality in the second comparison.
+  Thus $3Y+1=5(3X+1)/2$, proving (8) after removing all factors
+  of two. In particular $X\equiv1\pmod4$. At sufficiently late
+  dates X and Y are ternary units, forcing $X\equiv2\pmod3$.
+* $k=0$ would give $0<3(Y-5X)\le4$, impossible by oddness.
+* $k=1$ forces $Y=10X+1$ or $10X+3$. The former gives
+  $x_{t+p+1}=15X+2$, contrary to (6). For the latter
+  $3Y+1=10(3X+1)$, so again $x_{t+p+1}=5x_{t+1}$.
+* $k\ge2$ contradicts (6) directly.
+
+**Count.** For a convergent $a/Q$ the Q points
+$\{\log_2 5-p\gamma\}$, $Q\le p<2Q$, are within $1/Q$ on the
+circle of a rotated grid of spacing $1/Q$. Indeed keep $Q\gamma$
+fixed and replace $(p-Q)\gamma$ by $(p-Q)a/Q$. Braces here mean
+fractional part, which equals $\delta_p^{(5)}$ on the indicated
+argument. An open interval of length $L\le1$ thus contains at
+least $QL-4$ of them, by shrinking each end by $1/Q$. Take
+$L=\min(1,Q/(64m_n))$ to get (9) from (7). Two different p
+cannot have the same $x_{t+1}$ in (8), since its fivefold
+multiple occurs at a unique date. In the polynomial example choose
+$\eta>0$ so that $C(1+\eta)^\alpha<15c$. Then (6) holds and
+$m_n\le Cn^\alpha\ll Q^\alpha$.
+
+Finally the same grid argument on $1\le p\le Q$, replacing
+$p\gamma$ by $pa/Q$, gives a point in $(0,3/Q)$ for all sufficiently
+large Q. Indeed one grid point is in $(1/Q,2/Q)$ since $\log_2 5$
+is irrational. Hence $0<\delta_p^{(5)}<3/p$ infinitely often,
+since no fixed p works as Q goes to infinity. If $m_n=o(n^2)$,
+take $n=\lceil Kp\rceil$ with any fixed $K>2/\eta$.
+Then (7) holds for all sufficiently large such p. The chosen last
+crossing depends only on p, giving $t/p\to\infty$ as claimed.
+
+## 4. Relation to earlier arguments
 
 The order calculation is close to the folded rank comparison
 for cycles below eightfold spread in

@@ -11,6 +11,7 @@ def step(x):
 def main():
     reversals = 0
     sharp = 0
+    ties = 0
     for x in range(1, 100, 2):
         u, a = step(x)
         assert 2**a * u == 3*x+1 and u % 2
@@ -34,6 +35,28 @@ def main():
                     sharp += 1
                 else:
                     assert y >= 16*x+1
+        for k in range(-8, 3):
+            z = 5 * Fraction(2)**k
+            for y in range(max(1, int(z*x)-3), int(z*(3*x+1)/3)+5):
+                if y % 2 == 0:
+                    continue
+                v, b = step(y)
+                crossing = y > z*x and v <= z * Fraction(2)**(a-b) * u
+                assert crossing == (0 < 3*(y-z*x) <= z-1)
+                if not crossing or max(y, v) >= 15*x+2:
+                    continue
+                assert v == 5*u and (2*y == 5*x+1 or y == 10*x+3)
+                if k == -1:
+                    assert x % 4 == 1
+                    if x % 3 and y % 3:
+                        assert x % 3 == 2
+                ties += 1
+    assert ties == 75
+    x = 31
+    for _ in range(9):
+        x, _ = step(x)
+    assert x == 155
+    print(f"{ties} weak crossings at the fivefold threshold")
     assert sharp == 50
     print(f"{reversals} strict reversals, {sharp} cases at k=3")
 
