@@ -106,6 +106,11 @@ odd departures on n steps. Use natural logarithms.
   the corresponding unrestricted counts have relative error
   $O(1/n)$ uniformly at every unit address. This uses the
   analytical inputs in [CLOCKS](../trits/CLOCKS.md).
+  [Overlapping digit groups](FRACTIONAL.md) give rapid weighted
+  Fourier $\ell^q$ bounds throughout $1\le q\le2$ at
+  $0<p<2/(1+3^{2/q})$. This includes strong moments above
+  two, source progressions and a logarithmic-order expansion
+  with error $e^{-c\log^2 n}$, using [LINEAR](../trits/LINEAR.md).
 * [Strict inverse pressure](PRESSURE.md) gives an exponential-scale
   count at a fixed odd proportion p up through $.50349$ at
   record slope $.565$, uniformly in every target prime to three.
@@ -139,8 +144,8 @@ Run with `python3 -B check_jets.py`.
 displacement at the exact cuts and check individual input classes.
 Run with `python3 -B check_interior.py`.
 [Digit-list checks](check_lists.py) verify a clock inequality
-on a compact interval and test the conditional products and
-reversed lifts. Run with `python3 -B check_lists.py`.
+on a compact interval and test conditional products, cyclic
+digit groups and reversed lifts. Run with `python3 -B check_lists.py`.
 [Pressure checks](check_pressure.py) enclose the numerical
 tangents with rationals and test the record splits and stopped
 multipliers. Run with `python3 -B check_pressure.py`.

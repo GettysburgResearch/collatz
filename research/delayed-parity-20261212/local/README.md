@@ -27,6 +27,13 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
+* **[EDGE](EDGE.md)** resolves the terminal Fourier spectrum
+  at the end of the arcsine range. Up to frequencies
+  $3^{n/2+w\sqrt n}$ the squared mass is asymptotic to an
+  explicit function of w times $n^{-1/4}$. The same law holds
+  for the mean square of parity averages over random translates
+  of the critical interval. [Finite checks](check_edge.py)
+  verify the diagonal kernel and Fourier normalization.
 * **[MELLIN](MELLIN.md)** takes all starts through
   $(4/3)^{n/2}3^d$ with $d=\lfloor n^{3/4}\rfloor$, giving
   output y weight $y^{-s}$ with $s\sim 8d/(n\log3)$ as

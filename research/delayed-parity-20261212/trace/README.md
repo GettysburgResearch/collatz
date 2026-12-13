@@ -278,3 +278,7 @@ the arithmetic of the large frequencies to agreement of
 the terminal parity at two inputs. This gives a Gaussian
 law under a random translation and a fluctuation formula
 for expected Hamming distance.
+
+[Averaging width](WIDTH.md) gives a Brownian limit for
+the agreement function as a translation interval crosses
+the critical width.

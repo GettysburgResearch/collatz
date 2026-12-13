@@ -28,6 +28,14 @@ The proof uses the rational S-adic Subspace Theorem and a
 [finite fourth moment estimate](MOMENTS.md) in bases two
 and three.
 
+## Large deviations near the mean
+
+[NEAR](NEAR.md) compares the worst count over translations
+to the binomial exponent for biases close to one half.
+The comparison is through degree six at every fixed time
+ratio below two. At twice the initial binary length it
+gives the leading quadratic coefficient.
+
 ## The central parity test
 
 These notes
