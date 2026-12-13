@@ -15,6 +15,12 @@ Both escape and a second cycle remain possible in the current arguments.
   checks exact alignment with signed carries.
   [Mixed sampling](curves/MIXED.md) includes the ordinary parameter
   as another observed path and allows polynomials at suitable scales.
+* [Conditional transition](curves/CUTOFF.md) gives a Gaussian
+  profile for the number of fair initial bits on a curved input,
+  given the **exact** endpoint and odd count on the first input.
+  It includes low bits of the scaled logarithmic correction with
+  arbitrary continuation. [Lean](curves/Cutoff.lean) checks the
+  finite range and candidate bounds.
 * [A typical clock](curves/FAIR_CLOCK.md) gives a proposed power
   saving for exceptions to descent by a factor \(M^{\rho-\epsilon}\).
   Launch a positive integer near \(P(v)\) for \(1\le v\le M\).
