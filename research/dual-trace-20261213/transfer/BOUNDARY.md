@@ -52,7 +52,9 @@ meromorphic continuation.
 
 The same accumulation result holds for L at $(n,q)=(2,1)$. The
 argument for general Y uses the positive sign of the orbit weights.
-We make no such general assertion for L here.
+For L, [PRIME.md](PRIME.md) proves a natural boundary at every
+positive alphabet by a separate arithmetic argument that permits
+large interior values in place of pole accumulation.
 
 ### From words to an integer matrix
 
