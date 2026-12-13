@@ -262,3 +262,10 @@ limit and open estimate are written arguments outside Lean.
 Replay `lean -DwarningAsError=true Packing.lean` with Lean 4.36.0 and
 Std. The printed axiom list for packing on the original run was
 `[propext, Classical.choice, Quot.sound]`.
+
+[A second determinant with no boundary term](GRAM.md) uses a
+rational matrix built directly from one-step edges. It separates
+both types of failure by changing one scalar by $N^{-2}$.
+[Signed-lattice test](transfer/LATTICE.md) examines individual starts.
+[Adaptive binary boundaries](cuts/FINITE_ENTROPY.md) addresses
+nonconstant invariant labels.
