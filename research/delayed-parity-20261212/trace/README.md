@@ -368,3 +368,9 @@ odd count that become uniform, even with the arrival state
 and a polynomial phase retained. Time alone can fail
 uniformity at a modulus of order the fourth root of
 the log ratio between the input scale and the floor.
+
+[First visit to one](TARGET.md) extends that same equivalence
+to every fixed target prime to three, conditional on hitting
+it. The argument uses singularity of the correction measure
+via Weaver's interval inclusion, combined with a comparison
+for Lipschitz tests at growing precision.

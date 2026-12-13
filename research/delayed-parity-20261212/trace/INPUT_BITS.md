@@ -36,8 +36,7 @@ All logarithms are binary. We claim the following.
    one can approximate M to this accuracy with complex
    tensor rank at most
    $$
-                              2^{O_{\epsilon,\delta}(L^{1/2+\epsilon})}
-                                          \qquad(\epsilon>0).    \tag{2}
+                     2^{O_{t,\delta}(\sqrt L)}.                 \tag{2}
    $$
    The same holds at every later date. This also uses no
    arithmetic tensor theorem.
@@ -75,7 +74,8 @@ upper limit less than $1-\delta$. This proves (1), including
 the case of zero leading constant by nonnegativity.
 
 For (2), project every column to the same Fourier list
-of [INTERVAL (2)](INTERVAL.md). The sum of their squared
+of [MULTISCALE (1)](../renewal/MULTISCALE.md), with
+$C>|t|/\mu+1$. The sum of their squared
 errors divided by N is the expected mean square error on
 $\sum_y \xi_y M(u,y)$ for independent uniform signs $\xi_y$.
 Each realization is a permitted terminal test. Thus the
@@ -87,7 +87,10 @@ $$
 $$
 for $u=\sum_i 2^i u_i$, every term has rank one even with
 all bits separated. This proves (2). It works at all dates
-$n\ge J_*$ of INTERVAL, independently of the output values.
+$n\ge L/\mu-C\sqrt L$, independently of the output values.
+For the earlier cutoff $J_*$ of [INTERVAL](INTERVAL.md)
+the same argument gives $2^{O_{\epsilon,\delta}(L^{1/2+\epsilon})}$
+for any fixed $\epsilon>0$.
 It also works for terminal labels given by any function
 of the observed pair, and in particular for the component
 label of each positive starting integer.

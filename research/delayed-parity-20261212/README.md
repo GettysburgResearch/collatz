@@ -97,6 +97,34 @@ after step n as independent fair bits under the conditioning
 would assume the main missing estimate. On the ternary side
 the obstacle is a large entry whose address moves with the date.
 
+## Reading the new results
+
+* **[First visit to one](trace/TARGET.md).** Sample x uniformly
+  up to X and condition on reaching one. For each fixed modulus
+  the first arrival time becomes uniform on the residues. This
+  can fail for moduli as small as $(\log_2 X)^{1/4}$. Equation (5)
+  gives the exact criterion for moving moduli for ordinary steps,
+  shortcut steps and odd steps separately. Equation (1) treats
+  the joint clocks and every finite quotient. The proof uses
+  singularity of the correction law via Weaver's interval
+  inclusion. The same criterion applies at the first perfect
+  square on the shortcut trajectory. None of these conditional
+  conclusions gives the density of inputs reaching one.
+* [Moving floors](trace/CLOCK.md) gives a local law in sum norm
+  for the first downward crossing, with a continuous density in
+  two scaled coordinates. [QUOTIENT](trace/QUOTIENT.md) retains
+  the arrival integer even when testing the clocks modulo a
+  changing lattice. [Polynomial tests](trace/WEYL.md) extend
+  PR 232's component cancellation theorem with a rate and a
+  moving threshold.
+* [Simultaneous meetings](trace/MEET.md) gives a second short
+  test at the date in UNWEIGHTED. Take two independent starts
+  from 1 through X. The limiting chance that they agree at that
+  date is at most $1/8$, with equality precisely under positive
+  Collatz. [Entropy of the final integer](trace/LATE.md)
+  detects escape in a lower-order term. Neither unknown limit
+  has been evaluated here.
+
 ## Further tests and distribution results
 
 * [One random series](trace/README.md) reads the same series of
@@ -119,10 +147,13 @@ the obstacle is a large entry whose address moves with the date.
   finite parity sign. [Energy at moving thresholds](trace/MASS.md)
   controls the smaller coefficients, yielding [asymptotics](trace/MOMENTS.md)
   for every Fourier moment above two. The [Fourier entropy](trace/ENTROPY.md)
-  has order $\sqrt n$. [On any translated interval](trace/INTERVAL.md)
-  of $2^L$ starts the upper bound is $O_\epsilon(L^{1/2+\epsilon})$,
-  including arbitrary phases depending on the last state and
-  grade at all sufficiently late dates. Every fixed
+  has order $\sqrt n$. [On any translated interval](renewal/MULTISCALE.md)
+  of $2^L$ starts the upper bound is $O_C(\sqrt L)$ for the
+  terminal sign at every date, and for arbitrary phases on
+  terminal state and grade at $n\ge L/(1-\gamma/2)-C\sqrt L$.
+  [Repeated counts](renewal/SPACED.md) on the full period
+  give order $\sum_i\sqrt{m_i}$ for gaps $m_i$ between
+  observations, for the averaged law and typical random phases. Every fixed
   fraction of the [full-period mass](renewal/OVERLAP.md)
   needs at least $2^{c\sqrt n}$ frequencies.
   The [second moment at critical width](local/EDGE.md)
@@ -138,7 +169,9 @@ the obstacle is a large entry whose address moves with the date.
   critical date. [Input-bit tensors](trace/INPUT_BITS.md)
   give an exact leading log rank for the output incidence
   matrix. The extension with divisible errors uses the
-  OpenAI tensor preprint conditionally.
+  OpenAI tensor preprint conditionally. [MULTISCALE](renewal/MULTISCALE.md)
+  gives the ordinary rank upper bound $2^{O(\sqrt L)}$ at fixed
+  accuracy even with the bits in separate registers.
 * [One late grade](renewal/README.md) tests convergence by
   counting $q_n=n/2$ in an interval of ratio $4/3$ after a
   longer wait. This leaves a lower bound with a specified
@@ -152,6 +185,10 @@ the obstacle is a large entry whose address moves with the date.
   [placements](tensor/PLACEMENT.md) uses the OpenAI arithmetic
   tensor theorem as a conditional input. The moment counting
   bound below is independent of those preprints.
+  [PHASE](tensor/PHASE.md) gives worst-translation exponents
+  through odd fraction .5033. [CONFINEMENT](tensor/CONFINEMENT.md)
+  treats prescribed profiles, with the alternate dependency
+  route in [INPUTS](tensor/INPUTS.md).
 * [Ternary oscillations](trits/README.md) study the density
   on shrinking ternary balls at the critical second moment.
 * [Local terminal laws](local/README.md) give one estimate
@@ -178,6 +215,14 @@ the obstacle is a large entry whose address moves with the date.
   an explicit asymptotic coefficient with ineffective onset,
   and [RETURNS](escape/RETURNS.md) for a horizon bound on
   simple paths.
+* On every primitive shortcut cycle of period N each
+  nonidentity rotation differs on at least
+  $(8.72650-o(1))\log_\gamma N$ departures by
+  [PAIR_BASIS](escape/PAIR_BASIS.md). The proof uses
+  effective Subspace Theorem estimates with impractically
+  large cutoffs. [ROTATIONS](escape/ROTATIONS.md) separately
+  gives at least 64 mismatches for a nontrivial cycle under
+  its cited external computational inputs.
 * [Simultaneous digit bands](escape/README.md) proposes
   fair joint frequencies among shifted growing blocks in any
   fixed base on long paths of bounded spread. It uses a
@@ -192,6 +237,9 @@ the obstacle is a large entry whose address moves with the date.
   give 0.06618 with two dates, and [two choices of cuts](slopes/FOLD.md)
   give 0.06538 without the moment calculation.
   This power saving allows a fixed exceptional minimum.
+  [CEILING](tensor/CEILING.md) shows why even perfect collision
+  counts in this two-norm argument cannot push its exponent
+  past about .095319.
 * [FULL_DIGITS](grid/FULL_DIGITS.md) applies to **any fixed
   nonrepeating positive odd orbit**, with no growth hypothesis.
   For each fixed $0<\delta<1$, the upper density of dates with
@@ -268,7 +316,10 @@ above $4s$. The following results have different scopes.
   bound in [Chudnovsky, Theorem 11.1](https://arxiv.org/html/2610.28079v1#S11).
   With this input the last gcd count is $o(p)$. The
   [valuation bounds](cycles/FREQUENCIES.md) exclude too few
-  or too many divisions by eight. **The interval of intermediate
+  or too many divisions by eight. [CUBE_RISES](period/CUBE_RISES.md)
+  narrows that frequency to $(.0105,.17119)$ and
+  [OCCUPANCY](period/OCCUPANCY.md) restricts the normalized
+  approximation error. **The interval of intermediate
   frequencies remains open**, as do cycles with many large states.
 
 ## 4. What the December 12 OpenAI work changes
@@ -332,7 +383,7 @@ bash replay.sh --lean
 
 The [replay script](replay.sh) runs the Python controls in both modes. The Lean files
 cover [shared-input arithmetic](probe/README.md),
-[block returns](height/Blocks.lean), [odd-clock congruences](cycles/Clocks.lean)
+[block returns](height/Blocks.lean), [odd-clock congruences](cycles/Clocks.lean),
 the [finite crossing bound](bit/Crossing.lean), and
 [critical-width decoding](trace/Width.lean).
 The other implications, all limits and the transfers from cited
