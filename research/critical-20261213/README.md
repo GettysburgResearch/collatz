@@ -1,4 +1,4 @@
-# Periods, fivefold excursions and pointwise growth
+# Simultaneous first arrivals, cycle spread and escape
 
 **PROPOSED research. Collatz remains open.** The proofs here are
 written arguments. The scripts exercise selected finite identities,
@@ -73,6 +73,22 @@ estimate](mergers/ROTATION.md), [a classical mean-value
 argument](mergers/MEAN.md), and a restart method of
 [298](https://rstation.ai/problems/collatz/papers/298).
 The conclusion leaves room for an individual exceptional start.
+
+[DENSE](mergers/DENSE.md) gives **positive proportions** in
+every $[X,X+X/(\log X)^A]$, for any fixed $A\ge1$ and fixed y
+prime to three. For example, a positive fraction of centers in
+each such interval have a whole block of radius
+$\lfloor\exp(\sqrt{\log X})\rfloor$ all first reaching y from
+above at the same ordinary time. The common time can differ
+between centers. At the shorter scale in SHORT the lower
+proportion can tend to zero.
+
+**Concrete witness.** [This 775-digit center](mergers/center.txt)
+has $x\equiv27\pmod{32768}$. [Replay](mergers/check_arrival.py)
+checks 1,048,592 different starts. Every member of
+$[3^j x-32768,3^j x+32768]$, $0\le j\le 15$, first reaches
+one at ordinary step $18364-j$, with $6109-j$ odd departures.
+This finite example is independent of the asymptotic estimates.
 
 ## Main advance on the cycle question
 
@@ -324,6 +340,7 @@ From this directory use Python 3.11 or later with NumPy and a C++17 compiler wit
 
     python -B mergers/check_adversary.py
     python -B mergers/check_block.py
+    python -B mergers/check_arrival.py
     python -B charts/check_six_branch.py
     python -B escape/check_hankel.py
     python -B visits/check_affine.py
