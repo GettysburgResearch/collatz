@@ -91,7 +91,7 @@ $$
 $$
 Indeed at an odd departure the numerator with denominator
 $3^r$, using the unreduced representation with $1\le r\le m$,
-is replaced before halvings by $3p'+3^r\le(3+3^m)p'$.
+becomes $p'+3^{r-1}\le(3+3^m)p'$ before the halvings.
 The denominator drops by a factor three. Thus
 $2^{A_m(p)}\le p(3+3^m)^m$ by positivity of the final numerator.
 Use $f(p/M)\ll(1+i)^{-2}$ and sum over i. This proves the
@@ -113,7 +113,7 @@ $\rho_m$ on the two unit classes are 1 and 2 by the parity
 of the first geometric gap. This proves the ratio assertion.
 
 For the uniform lower bound use
-[PR 231, RECORD_CONES §4](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/riemann/RECORD_CONES.md).
+[INVERSE_EXCESS §§3–4](../labels/INVERSE_EXCESS.md).
 Its row sum of L at time t is the density on the trits
 of the sublaw obtained as follows. Take a fair word of t
 letters, retain strict records, and apply the word to a fresh
