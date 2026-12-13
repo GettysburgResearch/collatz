@@ -211,5 +211,14 @@ None of them settles the Collatz conjecture.
   [Tests](check_interior.py) check 3,984 weights,
   2,888 monotone increments and 125 order comparisons.
 
+* [TRANSITION](TRANSITION.md) determines the order of the
+  packing maximum with an arbitrary height ceiling M on the
+  seeds and polynomially many seeds m. A band of binomial
+  grades gives the answer at every M, including the
+  intermediate $\log\log n$ scale in the transition. The lower
+  bound is attained in expectation by independent uniform seeds
+  in an explicit interval. [Tests](check_transition.py) check
+  750 band thresholds and 660 exact convolutions.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.

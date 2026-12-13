@@ -27,6 +27,18 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
+* **[PROCESS](PROCESS.md)** gives a Bessel process limit
+  for the local density of the stationary law at its
+  own sample, divided by $2\sqrt n$. The effective time
+  is $\min(m/\nu,2k)/n$ at real width $e^{-m}$ and trit
+  depth k. The same limit holds for the mass per volume
+  of arbitrary fixed subintervals and further trit cells
+  after magnification. [BOXES](BOXES.md) gives the
+  moment limits. The key computation in [BESSEL](BESSEL.md)
+  launches binary trajectories at different dates with
+  one shared endpoint and uses a two-particle kernel
+  backward. [Finite tests](check_bessel.py) check those
+  launch labels and a discrete interval duality.
 * **[STATIONARY_ENTROPY](STATIONARY_ENTROPY.md)** proves
   entropy of order $\sqrt T$ for the normalized squared
   Fourier coefficients in either parity, including
