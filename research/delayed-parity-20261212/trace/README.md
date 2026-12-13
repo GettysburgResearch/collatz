@@ -248,3 +248,9 @@ This sharpens the upper bound of PR 229.
 at a positive primitive index h by $O(1/\log h)$ for $h>1$
 and gives a product formula along sequences attaining this
 order. The contributing scale is localized to bounded width.
+
+[All large profiles](INVERSE.md) gives a converse. For every
+fixed positive threshold, all primitive h with $(\log_2 h)|G_h|$
+above it have a two-term form with bounded coefficients.
+It also gives exact extremal constants for the mixed estimates,
+in terms of the maximum single profile.
