@@ -114,6 +114,10 @@ $$
 Thus the upper bound $x_i=O(i^2)$ alone forces a positive
 lower density of dates with division by eight or more.
 No external clock theorem enters this result.
+[THREE](cycle/THREE.md) shows that on each late interval $[p,2p)$
+of such an escape, at least three different valuation sizes
+each occur at least $10^{-24}p$ times. The sizes can vary
+between intervals.
 
 ## 1. How few even steps could an escape have?
 
@@ -246,6 +250,7 @@ From this directory use Python 3.11 or later with NumPy and a C++17 compiler wit
     python -B cycle/check_transfer.py
     python -B cycle/check_binary.py
     python -B cycle/check_triples.py
+    python -B cycle/check_three.py
     c++ -O3 -std=c++17 cycle/check_density.cpp -o /tmp/check_density && /tmp/check_density
     c++ -O3 -std=c++17 cycle/check_six.cpp -o /tmp/check_six && /tmp/check_six
 
