@@ -47,7 +47,7 @@ all summands are positive integers. With $\alpha=\log_3 2$, we have
   to prove
   \[
      \boxed{\displaystyle
-           \limsup_n A_n(2)^{1/n}\le4(1-2^{-20}).}                 \tag{1}
+           \liminf_n A_n(2)^{1/n}\le4(1-2^{-20}).}                 \tag{1}
   \]
   No implication in the reverse direction for (1) is claimed.
 
@@ -148,10 +148,12 @@ odd departures,
         2^p\le (3+1/M)^q,\qquad
         3^{2q/p}\ge4\left(\frac{3M}{3M+1}\right)^2>4(1-1/M).
 \]
-The term of the fixed start $M$ in $A_n(s)$ at multiples of the
-period gives $\limsup A_n(s)^{1/n}\ge3^{sq/p}$. A strict saving below
+The term of the fixed start $M$ in $A_n(s)$ at every sufficiently
+large date gives $\liminf A_n(s)^{1/n}\ge3^{sq/p}$, since
+$Q_n(M)=nq/p+O(p)$ and its terminal rank is bounded. A strict saving below
 $2^s$ therefore bounds $M$. Under (1) there can be no cycle with
-$M\ge2^{20}$, and (2) rules out escape. The accompanying
+$M\ge2^{20}$, and (3) rules out escape because even one fixed escaping start
+gives a strictly positive lower limit after normalization. The accompanying
 `check_radial.py` tests strict descent of each start from 2 through
 $2^{20}$ and checks the integer word identity through length 13.
 Thus (1) would suffice. Holomorphy or a pole calculation at smaller
@@ -242,3 +244,35 @@ single sequence $v_n$, proving (5).
 The exponential target (1) also suffices with $3^{2D_n}$ in place
 of $A_n(2)$ by (5) and the same cycle comparison. No bound strong
 enough for this application is established here.
+
+## 6. A short difference criterion for the maximum
+
+It suffices even to find a positive upper density of a specified
+shortfall, with a small explicit threshold. Let
+\[
+         B_N=\#\{0\le n<N:D_{n+8}-D_n\le4\}.
+\]
+Then
+\[
+                \limsup_{N\to\infty} B_N/N\ge 10^{-4}             \tag{6}
+\]
+would imply full convergence. This lower bound is open.
+
+Indeed $D_n=\max_{x>0}(L_n(x)-b(x))$ by [LEADING (2)](LEADING.md)
+and the minimization in §5. Its increments are zero or one and
+$D_{n+2}-D_n\ge1$. Write $\theta_n=\log_3 v_n$. Each shortfall
+implies $\theta_{n+8}-\theta_n>8\alpha-5$ by subtracting the two
+ceilings. Hence
+\[
+              8\theta_{N+7}\ge (8\alpha-5)B_N
+\]
+by monotonicity and $\theta_0=0$. By (6) this gives
+\[
+ \liminf_n(3^{2D_n})^{1/n}
+     \le 4\exp\!\left(-\frac{\log(256/243)}{40000}\right)
+     <4(1-2^{-20}).
+\]
+For the strict inequality use $\log(256/243)\ge13/256$ and
+$\exp(-u)\le1/(1+u)$ for $u\ge0$. Apply the extremal version of (1).
+The argument only needs the shortfalls on one unbounded sequence of
+prefixes, even if their proportion is much smaller elsewhere.
