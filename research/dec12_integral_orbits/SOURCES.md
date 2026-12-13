@@ -16,6 +16,15 @@ overlapping arguments. We have not reviewed every individual proof.
 | [233](https://github.com/GettysburgResearch/collatz/tree/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212) | 52975dae3138620482529508193c898321e9c367 | Entropy rigidity and ordinary parity bounds |
 | [234](https://github.com/GettysburgResearch/collatz/tree/85e0e791ee2021a2570f1882660a49d38cb4b568/research/integer-fibres-20261212) | 85e0e791ee2021a2570f1882660a49d38cb4b568 | Moving bands, signed remainders and cycles |
 
+The following later heads were also used for comparisons and the
+explicitly identified written inputs. Neither branch is a dependency
+of the local Lean build.
+
+| PR | Later head | Uses |
+|---|---|---|
+| [234](https://github.com/GettysburgResearch/collatz/tree/20b078a76ecd09b2a12f22e931da2d972ed71821/research/integer-fibres-20261212) | 20b078a76ecd09b2a12f22e931da2d972ed71821 | Negative cycles and exits |
+| [237](https://github.com/GettysburgResearch/collatz/tree/c3f835d39544f66026c2ee5580ecc8ccd173a084/research/delayed-parity-20261212) | c3f835d39544f66026c2ee5580ecc8ccd173a084 | Interval counts, odd-state test and real correction |
+
 ## Recovery
 
 We checked the file listings at these commits against the

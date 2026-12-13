@@ -8,8 +8,8 @@ Write
          =\begin{cases}0&x\text{ even},\\
            \log(1+1/(3x))&x\text{ odd}.\end{cases}
 \]
-Take \(\eta=0.07022\) with the written inputs of
-[PR 237, FLOOR](https://github.com/GettysburgResearch/collatz/blob/a226900d/research/delayed-parity-20261212/slopes/FLOOR.md).
+Take \(\eta=0.08873\) with the written inputs of
+[PR 237, FLOOR](https://github.com/GettysburgResearch/collatz/blob/c3f835d39544f66026c2ee5580ecc8ccd173a084/research/delayed-parity-20261212/slopes/FLOOR.md).
 Alternatively one may take **any**
 \(0<\eta<1-H_2(\log_3 2)=0.050044\ldots\) using just the
 binomial estimate and the strict record-cone estimate of that
@@ -44,9 +44,9 @@ inputs such that
 \]
 Only inputs in the assigned set are counted. All constants can
 depend on C and the fixed exponent and its inputs. For example,
-one can prescribe a grid of spacing \(M^{-0.92}\) on a unit
+one can prescribe a grid of spacing \(M^{-0.91}\) on a unit
 interval **in each component** at the stated numerical
-exponent and still obtain \(O(M^{-0.07022})\).
+exponent and still obtain \(O(M^{-0.08873})\).
 There is no convergence-rate requirement on X relative to Y.
 
 Applications include the following.
@@ -76,7 +76,7 @@ Applications include the following.
            \delta\exp(K(\log\log(10R/\delta))^2).                 \tag{3}
   \]
   Here the points are the lifts of the center divided by R.
-  For \(\delta=R^{-0.07}\) this is \(O(\delta R^{o(1)})\)
+  For \(\delta=R^{-0.09}\) this is \(O(\delta R^{o(1)})\)
   at the numerical exponent.
 
 Compare the inverse-logarithmic small-interval bound for the
@@ -104,7 +104,7 @@ We use two statements.
    satisfy \(R_i(x)\le Z^a\) for all \(1\le i\le n(Z)\),
    where \(n(Z)\ll\log(2Z)\). This follows from FLOOR (3)
    by taking a small a. One can use integer powers of two
-   as Z and \(n(Z)=2\log_2 Z\) there. For the alternative
+   as Z and \(n(Z)=170\log_2 Z\) there. For the alternative
    exponent, use \(n(Z)=\log_2 Z\) and just the last date.
    The complete binary period gives a fair binomial law at
    that date, by the parity bijection. Choose a so that

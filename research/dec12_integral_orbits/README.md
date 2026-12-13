@@ -13,6 +13,8 @@ Both escape and a second cycle remain possible in the current arguments.
   \(\lfloor v^{3/2}\rfloor\) up to a given height. This does not
   supply the required upper bound. [Lean](curves/Sampling.lean)
   checks exact alignment with signed carries.
+  [Mixed sampling](curves/MIXED.md) includes the ordinary parameter
+  as another observed path and allows polynomials at suitable scales.
 * [A typical clock](curves/FAIR_CLOCK.md) gives a proposed power
   saving for exceptions to descent by a factor \(M^{\rho-\epsilon}\).
   Launch a positive integer near \(P(v)\) for \(1\le v\le M\).
@@ -134,7 +136,7 @@ studies the distributions needed for nearly maximal growth.
   uniform power bound for the fraction of launches falling near
   selected real corrections. It allows separated lists chosen
   per component and gives a mean square Fourier bound along
-  arithmetic progressions. The exponent 0.07022 uses PR 237's
+  arithmetic progressions. The exponent 0.08873 uses PR 237's
   ten-part estimate. The binomial alternative needs only the
   strict record bound as analytic input.
   [Lean](curves/Concentration.lean) verifies the logarithmic
