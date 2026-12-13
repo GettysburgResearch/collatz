@@ -130,6 +130,12 @@ studies the distributions needed for nearly maximal growth.
 
 ## Constraints on a counterexample
 
+* [Block corrections](curves/BLOCKS.md) shows that 22 consecutive
+  blocks drawn from two words of equal weight and length \(L\ge64\)
+  force repetition when the initial state is at most \(2^L\).
+  It treats larger alphabets whose affine corrections lie in a short
+  arithmetic progression. [Lean](curves/Blocks.lean) checks
+  recurrence propagation and the rational-root test.
 * [Heights in rational recurrences](curves/HEIGHT.md) gives a
   proposed \(\gg(\log n)^2\) bound on nonzero digits in a
   nonterminating greedy expansion of a rational number in any
