@@ -112,3 +112,8 @@ or rules out a primitive positive cycle of unknown length.
   delay limit imposed unless using the damped version.
   The finite checks in check_arrival.py include five
   different odd-count weights.
+* [BOTH](BOTH.md) projects the pole kernels to nonnegative
+  time powers to get the same arbitrary inverse-log
+  accuracy in sum norm for the **whole joint law**.
+  Its approximation through any deadline uses small
+  starts observed only through that deadline.
