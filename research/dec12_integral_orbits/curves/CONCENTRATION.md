@@ -88,6 +88,11 @@ for the Hausdorff gauge of an individual precursor set. The
 quantifier in (2) is a uniform **finite input count**. It applies
 even when the label densities have no given rate of convergence.
 
+[Concentration.lean](Concentration.lean) proves the logarithmic
+telescoping rule, the two inequalities at the first maximum,
+a shift bound and the integer count for a single interval.
+The orbit estimates, recursion and Fourier corollary are written.
+
 ## 2. Inputs
 
 Let \(q_i(x)\) be the odd count before step i and
