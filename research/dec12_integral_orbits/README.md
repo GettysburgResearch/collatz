@@ -152,6 +152,11 @@ studies the distributions needed for nearly maximal growth.
   recovery for changing lengths and counts close to a common
   clock, even for some growing dictionaries. [Lean](curves/Elimination.lean)
   checks the bounds and the row update.
+  [Recovery from future blocks](independent/FUTURE.md) allows
+  \(L^c\) words with a common near-critical count for any fixed
+  \(c<1/5\) using Matveev's theorem, and gives a linear bound
+  in an elementary expanding range. [Lean](independent/Future.lean)
+  checks the finite budget, first crossing and counting steps.
 * [Heights in rational recurrences](curves/HEIGHT.md) gives a
   proposed \(\gg(\log n)^2\) bound on nonzero digits in a
   nonterminating greedy expansion of a rational number in any
