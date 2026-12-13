@@ -124,3 +124,15 @@ python3 -B check_cliques.py
 ~~~sh
 python3 -B check_cubes.py
 ~~~
+
+* [CUBE_RISES](CUBE_RISES.md) counts rises across **all cube
+  vertices** to improve the exponent at $f=o(1)$ to $0.30221$.
+  Under the same additional lower premise as RISES the permitted
+  limiting frequencies of valuation three now lie strictly
+  between **0.0105 and 0.17119**. Its certificate imports
+  the PERIOD, PROJECTED and RISES routines and uses Python
+  3.10 or newer with assertions enabled.
+
+~~~sh
+python3 -B check_cube_rises.py
+~~~

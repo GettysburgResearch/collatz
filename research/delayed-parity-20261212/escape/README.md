@@ -12,6 +12,23 @@ $T(x)=(3^e x+e)/2$, $e=x\bmod2$. All growth assertions are
 asymptotic in the size of the tested positive states. Collatz
 remains open.
 
+* **[ROTATIONS](ROTATIONS.md)** gives a uniform lower
+  bound on Hamming distance from any nonidentity rotation
+  of a primitive shortcut parity cycle of period N. It is
+  $2\log_\gamma N-O(\log\log N)$, and the ratio to
+  $\log N$ diverges if the rotation order tends to
+  infinity. For the separate numerical bound on nontrivial
+  cycles, using Bařina's verification as input gives
+  **62 mismatches** at every shift. Adding Hercher's
+  Corollary 29 gives **64**. [check_rotations.py](check_rotations.py)
+  checks the finite rational inequalities. The two external
+  computational inputs have not been replayed.
+* **[OVERLAP](OVERLAP.md)** tests approximate repetitions
+  at the start of any escape. The first p bits cannot be
+  made equal to the next p by deleting a vanishing fraction
+  in boundedly many intervals on each side. This includes
+  unequal length changes and shifts of subsequent pieces.
+  In particular the Hamming and edit distances tend to infinity.
 * **[CYCLOTOMIC](CYCLOTOMIC.md)** strengthens
   [Weaver 70](https://rstation.ai/problems/collatz/papers/70)
   on growing schedules of fixed Syracuse exponent blocks.
