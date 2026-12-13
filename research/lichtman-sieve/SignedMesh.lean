@@ -402,3 +402,75 @@ theorem accumulating_lift (d g : Nat) (N : Int) (ho : N%2 = 1) :
   rw [clear_lift, part_pow_two, part_odd _ (by omega)]
 
 end SignedMesh
+
+namespace SignedMesh
+
+/-! Reverse gap words and the exact first-passage cut in HARMONIC.md.
+The entries g encode gaps g+1. The first entry is undone last. -/
+
+def steps : List Nat → Nat
+  | [] => 0
+  | g :: w => (g+1) + steps w
+
+def offset : List Nat → Int
+  | [] => 0
+  | g :: w => 2^(g+1)*offset w + 3^w.length
+
+def inverse (w : List Nat) (y : Int) : Int := 2^steps w*y - offset w
+
+theorem inverse_nil (y : Int) : inverse [] y = y := by
+  simp [inverse, steps, offset]
+
+theorem inverse_cons (w : List Nat) (g : Nat) (y : Int) :
+    inverse (g :: w) y = 2^(g+1)*inverse w y - 3^w.length := by
+  unfold inverse
+  rw [steps, offset, Int.pow_add, Int.mul_assoc, Int.mul_sub]
+  omega
+
+theorem inverse_odd (w : List Nat) (y : Int) (ho : y%2 = 1) :
+    inverse w y % 2 = 1 := by
+  cases w with
+  | nil => rw [inverse_nil]; exact ho
+  | cons g w =>
+    rw [inverse_cons, Int.pow_succ', Int.mul_assoc]
+    have := three_pow_odd w.length
+    omega
+
+theorem inverse_clear (w : List Nat) (y : Int) (ho : y%2 = 1) :
+    clear w.length (inverse w y) = y := by
+  induction w with
+  | nil => rw [inverse_nil]; rfl
+  | cons g w ih =>
+    rw [List.length_cons, inverse_cons, Int.pow_succ', Int.mul_assoc,
+      clear_lift, part_pow_two, part_odd _ (inverse_odd w y ho), ih]
+
+theorem cutoff_passage (w : List Nat) (g : Nat) (y : Int) :
+    (0 < -inverse (g :: w) y ∧ -inverse (g :: w) y < 3^w.length) ↔
+     (offset w < 2^steps w * y ∧ 2^steps (g :: w)*y < offset (g :: w)) := by
+  have hp : -inverse (g :: w) y < 3^w.length ↔ 0 < inverse w y := by
+    rw [inverse_cons]
+    have h := Int.pow_pos (m:=g+1) (show (0:Int) < 2 by decide)
+    have hpos := Int.mul_pos h (b:=inverse w y)
+    have hneg := Int.mul_nonpos_of_nonneg_of_nonpos (Int.le_of_lt h) (b:=inverse w y)
+    constructor
+    · intro h
+      by_cases hp : 0 < inverse w y
+      · exact hp
+      · have := hneg (by omega)
+        omega
+    · intro h
+      have := hpos h
+      omega
+  rw [hp]
+  unfold inverse
+  omega
+
+theorem retained_pair (d g : Nat) (M X : Int) (hm : 0 < M)
+    (hx : X ≤ 3^(d+1)) (hn : 2^(g+1)*M + 3^d ≤ X) : 3*M ≤ X := by
+  have he : (1:Int) ≤ 2^g := Int.pow_pos (by decide)
+  have := Int.mul_le_mul_of_nonneg_right he (Int.le_of_lt hm)
+  rw [Int.pow_succ', Int.mul_assoc] at hn
+  rw [Int.pow_succ'] at hx
+  omega
+
+end SignedMesh

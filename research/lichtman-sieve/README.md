@@ -49,3 +49,26 @@ not use the equidistribution hypothesis (M) of Signed mesh.
 SignedMesh.lean also verifies the two lift identities in (1),
 the recovery at every depth $d>2y$ and the accumulating lifts in
 §3 of Tangents. The limiting analysis is a written argument.
+
+## A harmonic calculation of the sign
+
+[Harmonic](HARMONIC.md) proves a one-sided identity at every
+assigned denominator with the kernel $h(x)=\mathbb E(1/(x+R))$.
+For invariant marks the signed sum equals the contribution of
+first-step crossings, with the adverse sign for the proposed
+order-one test. This identity uses no external density estimate.
+We also derive the average over depths from the pointwise density
+equation and bounds, independently of (M). The proposed quantitative
+error for the cumulative sum is $O(\sqrt{d\log(2d)})$ with
+the additional estimate in §5.
+
+SignedMesh.lean checks reverse gap words, the first-passage
+inequalities and the pairing condition at the cutoff. Run the
+additional [finite tests](check_harmonic.py) with
+
+    python -X utf8 -B research/lichtman-sieve/check_harmonic.py
+
+These check 3,533 negative lifts including 367 first passages,
+10,599 reciprocal identities, 9,841 cutoff pairs, 692 residue
+frequencies on 16,368 odd labels and 16,849 binary cuts.
+Neither the finite counts nor the Lean code verify a limit theorem.

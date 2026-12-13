@@ -38,7 +38,8 @@ be removed by a common shift. The constants in this proof are large.
 
 ## 2. A family of short polynomial triples
 
-By removing a common power of two in (1) we may assume $p_{3,m}=0$.
+By removing a common power of two in (1) and reducing exponents
+modulo dm we may assume $p_{3,m}=0$.
 Partition the residues modulo d of the other two exponents into
 bins of width $1+\lfloor\log(3M)\rfloor$ as in [Short §1](Short.md).
 There are at most $10002^2$ pairs of bins. Work on one nonempty

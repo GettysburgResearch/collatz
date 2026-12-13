@@ -5,6 +5,15 @@ $T(2m+1)=3m+2$ on positive integers. The goal is to prove that
 every orbit reaches 1, or verify a counterexample. Every result
 here is proposed for review.
 
+* [One grade per trit address](BAND.md) gives a finite nonnegative
+  integer test for escape. At $X=n$ sum the absolute differences
+  $|3N_{n+2}(k+1,y)-4N_n(k,y)|$ of modular counts, at the sole
+  grade with $X\le 2^ny/3^k<3X$ at each y. The proposed asymptotic
+  at scale $X/\log X$ has a coefficient positive exactly when
+  a positive orbit escapes. More generally the note gives a
+  transition formula for every fixed finite combination of shifts,
+  with $X,n$ tending to infinity at arbitrary relative rates.
+  Run `python -B check_band.py` here for the finite identities.
 * [Two-coordinate spectrum](PRESSURE.md) gives a limit of finite
   rational square sums, using all positive endpoints and the ordinary
   reciprocal weight. It is zero exactly when every positive start

@@ -124,3 +124,24 @@ TraceEight as above, run
 lean -DwarningAsError=true Windows.lean
 lean -DwarningAsError=true Contacts.lean
 ~~~
+
+## Removing endpoint information altogether
+
+[NoEndpoints](NoEndpoints.md) uses only the number of odd steps
+modulo m, with m tending to infinity arbitrarily slowly. It gives
+a bounded rational test via a signed current on a finite circle.
+The matched difference and analytic inputs come from
+[Pressure](../lichtman-orbit/PRESSURE.md). The lower bound in
+case of failure uses the fact that the current can be approximated
+by a bounded number of atoms. Proving that the test vanishes
+is open.
+
+[Current.lean](Current.lean) proves the finite divergence identity
+and the bound on total current from its discrete derivative and
+mass outside a small set. [check_current.py](check_current.py)
+checks the finite current and the actual substitution tests above.
+
+~~~sh
+lean -DwarningAsError=true Current.lean
+python -B check_current.py
+~~~
