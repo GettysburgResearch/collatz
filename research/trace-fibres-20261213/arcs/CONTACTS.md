@@ -318,3 +318,13 @@ All are compatible with $M_{0H}=Dx_0$ as required for
 ordinary closure. There is no argument here that this full
 divisibility makes many partial sums vanish modulo large
 divisors of D.
+
+## 6. Formal scope
+
+[Contacts.lean](Contacts.lean) checks (4) in both orders in
+an arbitrary commutative ring with a specified inverse of
+$2^{t_i}$, the ordering test for the triple, and recovery of a
+word from the length, time and intercept. Its inputs x and y
+in the comparison are $3^i c_i$ and $3^j c_j$. Each list
+letter n represents a gap $n+1$. The selection and asymptotic
+number theory are outside the formalization.
