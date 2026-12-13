@@ -5,6 +5,14 @@ $T(2m+1)=3m+2$ on positive integers. The goal is to prove that
 every orbit reaches 1, or verify a counterexample. Every result
 here is proposed for review.
 
+* [Leading ternary digits](LEADING.md) gives a positive first-crossing
+  criterion for full convergence. The number of leading 1s in each
+  successive pair of inputs minus one is either zero or one.
+  One prescribed crossing date and level recovers the logarithmic
+  density of all failures, including both extra cycles and escape.
+  The finite crossing and open-interval identity, and monotonicity,
+  are checked in [Leading.lean](Leading.lean). The limit is a
+  written argument using the signed estimates of PR 237.
 * [One grade per trit address](BAND.md) gives a finite nonnegative
   integer test for escape. At $X=n$ sum the absolute differences
   $|3N_{n+2}(k+1,y)-4N_n(k,y)|$ of modular counts, at the sole

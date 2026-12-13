@@ -3,6 +3,9 @@
 [Simultaneous rotations](Many.md) proves a separate proposed extension of
 [Three](../lichtman-traces/Three.md) to arbitrary fixed arity. It uses
 a degree count on minors and a periodic algebraic subvariety.
+[Systems](Systems.md) treats many simultaneous polynomial equations.
+[Synchronization](Synchronization.md) then compares arbitrarily many
+ordinary Collatz dates through traces of any fixed odd power.
 
 [Five differences](AXES.md) gives a period exponent below **0.3797** even with a vanishing proportion of visits above the fourfold range.
 [A shifted octave](TAIL.md) puts a positive fraction above **3.516**
