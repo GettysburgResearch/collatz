@@ -1,7 +1,11 @@
 # Two independent dilation families for any nontrivial component label
 
-**Proposed written theorem, with a source-qualified input on inverse
-words in §4.** This applies to any binary label with finitely many
+**Proposed written theorem.** [Pole orders](POLES.md) replace
+the source-qualified inverse-word input of §4, and [automatic
+kernels](AUTOMATIC.md) replace the density and merger inputs of §6
+for exact component labels. These give a proof using only classical
+external results for that application. Both earlier arguments are
+retained below. This applies to any binary label with finitely many
 defects. The application to an exact Collatz component is in §6.
 The theorem is a restriction on possible labels. It does not imply
 that a nontrivial component exists or exclude every such component.
@@ -168,6 +172,8 @@ where it is vacuous.
 
 ## 4. Excluding $c\ge2$
 
+For the elementary alternative see [POLES](POLES.md).
+
 From any nonzero entry with address y a reverse even step $2y$
 gives a nonzero entry one level higher. A legal reverse odd step
 $(2y-1)/3$ gives one $c-1$ levels lower. Its legality here is
@@ -234,6 +240,7 @@ use the rotation comparison at this last step.
 
 ## 6. Applications to actual components
 
+For the proof using Cobham’s theorem see [AUTOMATIC](AUTOMATIC.md).
 Here we use two additional **source-qualified** inputs. First,
 the [merger estimate used in DIGITAL](../twins/DIGITAL.md#1-matching-dilations-and-ordinary-harmonics)
 gives $f(n+d)=f(n)$ outside a set of density zero for every
@@ -282,7 +289,7 @@ at this fixed n.
 
 ## 7. Independence of the three trit rows
 
-Under the hypotheses of §6 the three series of $f(3n+i)$ for
+Whenever F and Z are transcendental, the three series of $f(3n+i)$ for
 $i=0,1,2$ are linearly independent over K modulo algebraic
 series. This includes identities with arbitrary **finite
 translates** of each sequence, since polynomial shifts of
