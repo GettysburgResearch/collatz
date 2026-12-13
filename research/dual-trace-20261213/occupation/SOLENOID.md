@@ -37,8 +37,8 @@ Compare the earlier
 where even the projected single copy determines its entire history,
 and the [finite multiplicities](https://github.com/GettysburgResearch/collatz/blob/245135ea3eda0d1cbebf070d9c7a5cfc5da1840a/research/ordinary-rigidity-20261212/iris/SOLENOID.md).
 The present statements have short proofs given TWO_COPIES.
-For finite numerators there is an additional issue with frequencies
-which have no short rational lift.
+[Finite sums](FINITE_SUMS.md) treats actual finite numerators, including
+frequencies with no short rational lift.
 
 ## 1. Restriction to the discrete dual
 
