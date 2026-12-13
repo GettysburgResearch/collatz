@@ -213,3 +213,13 @@ which permits the sample scale to track precision independently
 of the dimension of the original array.
 
 [A]: https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex
+
+**Lean coverage.** [Minor.lean](Minor.lean) checks the full
+determinantal divisibility over any commutative ring when the low
+rank part is given as a sum of outer products. For this application
+multiply the minor by $2^b$ entrywise, take the ring to be the
+integers and $p=2^{b+q}$. The scaled Z has an integral outer
+product decomposition of length at most R by the same row lattice
+argument as §3. Dividing out the determinant scaling $2^{bs}$
+gives the power in §4. The lattice argument, sampling and
+asymptotic inputs are written proofs.
