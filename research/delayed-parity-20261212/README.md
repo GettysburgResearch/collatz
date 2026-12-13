@@ -1,6 +1,6 @@
 # Delayed parity and ordinary Collatz trajectories
 
-**Research proposals, 12 December 2026. Collatz is open.**
+**Research proposals, 12–13 December 2026. Collatz is open.**
 Use the shortcut $T(2u)=u$, $T(2u+1)=3u+2$. Let $Q_n(x)$
 count odd departures from x through the first n steps and
 $R_n(x)=2Q_n(x)-n$. In arguments about successive odd states
@@ -153,17 +153,19 @@ the obstacle is a large entry whose address moves with the date.
   from at most $2^{Bn}$ with $p(n)\le Dn$. The bound is
   $2^{C(B,D)n}$ throughout. This uses a common list of words
   at many heights and the classical Subspace Theorem.
-  See [the height cost](escape/HEIGHT_COST.md) for an
-  explicit asymptotic coefficient with ineffective onset.
+  See [the stronger height bound](escape/GREEDY.md) for
+  an explicit asymptotic coefficient with ineffective onset,
+  and [RETURNS](escape/RETURNS.md) for a horizon bound on
+  simple paths.
 * [Simultaneous digit bands](escape/README.md) proposes
   fair joint frequencies among shifted growing blocks in any
   fixed base on long paths of bounded spread. It uses a
   restriction estimate from PR 232.
 * [FLOOR (1)](slopes/FLOOR.md) bounds the number of starts
-  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.07022})$.
+  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.07570})$.
   Any simple path visits a translated interval of length L at
-  most $O(L^{0.92978})$ times. See the [ten-part count](tensor/TEN.md),
-  its [finite certificate](tensor/MOMENTS.md), and the inputs
+  most $O(L^{0.92430})$ times. See the [single delayed count](tensor/BALANCE.md),
+  its [two](tensor/MOMENTS.md) [certificates](tensor/SORTED.md), and the inputs
   from PR 236 and the Subspace Theorem. [Four Fourier factors](tensor/FOURTH.md)
   give 0.06618 with two dates, and [two choices of cuts](slopes/FOLD.md)
   give 0.06538 without the moment calculation.

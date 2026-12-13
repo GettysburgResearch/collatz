@@ -1,5 +1,8 @@
 # How soon must new parity words appear?
 
+See [RETURNS](RETURNS.md) for stronger observation bounds
+using the same language count at low dates.
+
 **PROPOSED consequences.** Use the positive shortcut
 $T(x)=(3^e x+e)/2$, $e=x\bmod2$, and $\gamma=\log_2 3$.
 Let $p_N(n)$ count distinct n-blocks in the first N departure

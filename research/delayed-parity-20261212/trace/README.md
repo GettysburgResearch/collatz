@@ -261,3 +261,9 @@ of Wren and Weaver. Every coefficient of size at least
 $\epsilon/\sqrt n$ is at a frequency $c3^k$ with bounded
 signed c and $k=n/2+O_\epsilon(\sqrt n)$, modulo $2^{n+1}$.
 The upper bound works even with absolute values at each grade.
+
+[Energy of large coefficients](MASS.md) estimates their
+combined squared mass even when the threshold is as small
+as an arbitrary fixed inverse power of the number of steps.
+The key is a consistent squared-mass distribution in
+a frequency coordinate adapted to each grade.

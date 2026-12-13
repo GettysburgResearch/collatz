@@ -4,9 +4,17 @@
 
 ## Bounds for ordinary minima
 
+[BALANCE](BALANCE.md) gives **0.07570** for a single odd
+departure count after about 1.64 times the binary log of
+the interval length, with the same exponent for ordinary
+minima under the transfer in [FLOOR](../slopes/FLOOR.md).
+Two collision counts share the chronological pieces of the
+path. Fractional choices of moments keep every prefix
+within its arithmetic budget. [SORTED](SORTED.md) proves
+the required binary difference bounds up to power 32.
+
 [TEN](TEN.md) gives the translated barrier exponent
-**0.07022**, hence the same exponent for ordinary minima
-under the transfer in [FLOOR](../slopes/FLOOR.md). It uses
+**0.07022** at a shorter horizon. It uses
 four projections of a collision and two disjoint windows
 chosen to limit the price of upward moves.
 [SIXTH](SIXTH.md) obtains **0.06770** at a shorter horizon
@@ -109,6 +117,10 @@ Tao's Proposition 7.3. The structural statements for tests of
 prescribed support size do not require this input.
 
 ## Finite checks
+
+Run `python3 -B check_sorted.py` in addition to the next
+command for BALANCE. It builds [this source](./check_sorted.cpp)
+and checks the [moment and price comparisons](check_sorted.py).
 
 Run `python3 -B check_fourier.py` for the [finite certificate](check_fourier.py)
 used in FOURTH, SIXTH and TEN. It builds [the C++ source](./check_fourier.cpp)

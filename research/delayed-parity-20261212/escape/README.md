@@ -12,6 +12,17 @@ $T(x)=(3^e x+e)/2$, $e=x\bmod2$. All growth assertions are
 asymptotic in the size of the tested positive states. Collatz
 remains open.
 
+* **[RETURNS](RETURNS.md)** gives a quadratic observation
+  bound for simple paths. If $\log x_0=o(n)$ and
+  $p_N(n)\le Dn$, then
+  $(N-n)/n\le\max(D,0.506(D+1)^2)+o(1)$.
+  Thus $p_N(n)/n\to\infty$ already for **every**
+  $N/n\to\infty$ on a fixed escape. For $n/N\to\rho>0$,
+  the lower bound for $p_N(n)/N$ given there is asymptotic
+  to $\sqrt{\rho/0.50528\ldots}$ as $\rho$ then goes to
+  zero. The proof counts distinct low dates and charges each
+  excursion against the same dictionary cost in GREEDY.
+  Cyclic words have a slightly stronger bound.
 * **[HORIZON](HORIZON.md)** gives an explicit asymptotic
   coefficient in the low-complexity descent theorem of 173.
   For signed integers with $n=\lfloor\log_2|x|\rfloor$

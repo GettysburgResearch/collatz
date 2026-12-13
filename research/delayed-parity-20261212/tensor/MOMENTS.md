@@ -7,6 +7,17 @@ renewal with a unit multiplier and a fourth moment on
 **primitive** characters. No Fourier decay hypothesis
 is imposed.
 
+There is a close precedent for the block step in
+[Lyapunov Weaver and Fourier Wren, rStation Collatz 110,
+v1, Lemma 2](https://rstation.ai/problems/collatz/papers/110/v1).
+They apply Hölder on a whole ternary frequency group
+with arbitrary unit coefficients and iterate a block
+atom bound, certifying an eighth moment. We use Hölder
+on primitive frequencies, tracking the increment at
+each new depth by (2) below. This distinction allows
+small fixed fourth-moment losses even when the shallow
+levels contribute significantly to the whole moment.
+
 ## 1. Propagation of the finite estimate
 
 For $b=2$ or $3$, write $\pi_n$ for $\mu_n$ or $\nu_n$
