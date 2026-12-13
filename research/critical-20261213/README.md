@@ -33,6 +33,12 @@ exceptions and have not rebuilt the external Lean proof.
 The launch estimate alone also excludes an escape eventually
 confined to $c n^2\le x_n\le 5c n^2$ for any fixed $c>0$.
 
+The same external source restricts [fixed prime factors of both clocks](cycle/CLOCK_SMOOTH.md).
+[PERIOD_COUNT](cycle/PERIOD_COUNT.md) bounds the number of distinct
+periods in every moving interval of length $H$ by $H^{.487}$ for
+large $H$, using [110](https://rstation.ai/problems/collatz/papers/110).
+A single period could still support multiple cycles.
+
 ## 1. How few even steps could an escape have?
 
 [TRAJECTORIES](escape/TRAJECTORIES.md) gives, on every fixed escape,
