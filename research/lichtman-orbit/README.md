@@ -1,10 +1,21 @@
-# Ordinary trajectories with scattered observations
+# Orbit spectra and scattered observations
 
 **OPEN.** We consider the shortcut Collatz map $T(2m)=m$,
 $T(2m+1)=3m+2$ on positive integers. The goal is to prove that
 every orbit reaches 1, or verify a counterexample. Every result
 here is proposed for review.
 
+* [Two-coordinate spectrum](PRESSURE.md) gives a limit of finite
+  rational square sums, using all positive endpoints and the ordinary
+  reciprocal weight. It is zero exactly when every positive start
+  converges. Joint time and grade translates give a measure whose
+  singular part detects extra cycles and whose absolutely continuous
+  part detects escaping components. [Two filters](FILTERS.md) recover
+  separate sums of squared component densities. These written results
+  use the signed-source estimates of PR 237 based on Tao's Proposition
+  7.3. Run `python -B check_pressure.py` here to exercise the two
+  finite identities by exact rational arithmetic. Decay of the squares
+  remains open.
 * [Rising intercepts](RISE.md) gives an upper bound
   $O(Y^{0.910709})$ for visits of any simple positive path to any
   interval of Y consecutive integers. It also allows some trits
