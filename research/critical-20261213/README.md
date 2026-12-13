@@ -156,6 +156,15 @@ run of divisions by two leaves reciprocal mass at least
 $p^{-2+1/\log_2 3-o(1)}$. A version for any fixed number of
 increasing periodic stretches is given there too.
 
+[DRIFT](mergers/DRIFT.md) applies the rotation argument to an
+actual orbit. On any $N=\lfloor s^a\rfloor$ odd steps staying
+above or at s, $0<a<1$, and for any fixed degree, there is
+$\eta>0$ such that at most $N^{1-\eta}$ dates simultaneously
+have $x_t\le s^{1+\eta}$ and $\sum_{i<t}s/x_i$ within $N^\eta$
+of any one polynomial of that degree. This rules out uniformly
+small errors in simple predictions of the cumulative correction.
+It assumes no bound on the other states.
+
 ## Late states when the odd steps divide by 2 or 4
 
 [BINARY](cycle/BINARY.md) bounds the union of these cycles up to any
