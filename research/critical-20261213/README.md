@@ -52,6 +52,12 @@ of radius at least $(X/y)^\kappa$ when $X/y$ is sufficiently
 large, for some absolute $\kappa>0$. There is no claim here
 that the blocks cover a particular start.
 
+[ADVERSARY](mergers/ADVERSARY.md) permits another player to
+prescribe further bits after seeing all previous choices. A
+linear deadline for agreement is still possible provided these
+prescriptions are sufficiently far apart, by an absolute constant.
+Spacing six can prevent agreement forever, even on just two starts.
+
 ## Main advance on the cycle question
 
 [The period bound](cycle/CLOCK.md) uses a specific
@@ -300,6 +306,7 @@ specific proof methods. They do not imply that a counterexample exists.
 
 From this directory use Python 3.11 or later with NumPy and a C++17 compiler with assertions enabled
 
+    python -B mergers/check_adversary.py
     python -B mergers/check_block.py
     python -B charts/check_six_branch.py
     python -B escape/check_hankel.py
