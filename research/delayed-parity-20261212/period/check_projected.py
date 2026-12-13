@@ -81,6 +81,12 @@ def patterns(j, k, limit):
 
 @lru_cache(maxsize=50000)
 def canonical(v, k):
+    if len(v) == k:
+        # With one axis the lexicographic minimum fixes an extreme
+        # copy first and sorts the remaining offsets. Try both signs.
+        w = sorted(v)
+        return min((0,) + tuple(t - w[-1] for t in w[:-1]),
+                   (0,) + tuple(w[0] - t for t in reversed(w[1:])))
     candidates = []
     for perm in permutations(range(k)):
         state = []

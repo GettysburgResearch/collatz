@@ -252,6 +252,21 @@ time to the next successor in order, using the multiplicity
 of that end label in the remaining multiset. Each ordering
 of the four indexed copies is counted exactly once.
 
+The calculation shares a sum among all nonconstant target
+labels. For $z_j=a/b$ write $c_r=a^r b^{4-r}$, and let
+$q_x$ denote the current mass after including the multiplicity
+of removing the previous label x. For a nonconstant target
+label t the resulting sum is
+$$
+   c_2 q_0+c_0 q_1+c_1\sum_{x\ge2} q_x
+        +(c_0-c_1)q_t+(c_2-c_1)q_{t'},
+$$
+where $t'$ is the other label on the same axis.
+This is the expansion of $\sum_x c_{q(x,t)}q_x$ directly
+from the definition of a rise. The script also checks this
+identity coefficient by coefficient. Only the resulting
+nonnegative sum is unpacked in the implementation.
+
 ## 4. Certificate and checks
 
 Run with Python 3.10 or newer, assertions enabled.
@@ -260,6 +275,8 @@ Run with Python 3.10 or newer, assertions enabled.
 python3 -B check_cube_rises.py
 ~~~
 
+The default check uses up to four worker processes. Add
+`--jobs 1` for a serial run of the same comparisons.
 The script imports the return words and comparisons from
 [check_period.py](check_period.py), the integer power rounding
 of [check_projected.py](check_projected.py) and the letter and
@@ -289,16 +306,18 @@ each starting multiset contribute to any intermediate entry.
 The radix strictly exceeds this bound.
 
 For faster integer computation the test may divide the output
-by a power of two after each letter, rounding each component
-**up** and remembering the total divisor. Thus the computed
+by a power of two after each digit step or edge step, rounding
+each component **up** and remembering the total divisor.
+Thus the computed
 entries times the divisor bound the exact unscaled entries
 above. Use the computed vector after the long return from ones
 as the comparison vector V. Start the pressure bound with the
 first actual long return, so the output from ones there is
 bounded by a fixed multiple of V even at zero entries. Test
 both return words from V, restoring the remembered divisor and
-the common denominators. The comparison checks every component
-including zeros. As in [PERIOD §3](PERIOD.md#3-return-words-and-pressure)
+the common denominators. Since the short return is a prefix
+of the long one, both are read off a single run from V.
+The comparison checks every component including zeros. As in [PERIOD §3](PERIOD.md#3-return-words-and-pressure)
 this proves the required per-block rates
 $$
            E_j=(65-41\gamma)E_{j,12}+(12\gamma-19)E_{j,41}.

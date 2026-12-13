@@ -349,3 +349,8 @@ escaping starts. [First simultaneous meeting](MEET.md)
 gives the distribution for independent starts, including
 the probability of never agreeing. The time laws allow
 arbitrary deterministic offsets on the individual clocks.
+
+[Stopping the transport](EXITS.md) gives an $O_C(\sqrt L)$
+expected bit cost for the last frequency when
+$n\ge L/\mu-C\sqrt L$ or the test uses a terminal sign.
+It allows a different last date on each path.

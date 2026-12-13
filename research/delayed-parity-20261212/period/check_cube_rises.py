@@ -1,9 +1,12 @@
 """Integer certificate for CUBE_RISES.md. Python 3.10+, assertions enabled."""
+from argparse import ArgumentParser
 from collections import Counter, defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction as F
 from functools import cache
 from itertools import combinations_with_replacement, product
 from math import prod
+from os import cpu_count
 
 from check_period import CLOCKS, HI, LO, return_words, vectors
 from check_projected import power_up
@@ -98,24 +101,64 @@ def edge_graph(j):
                        combinations_with_replacement(labels, l))
         layers.append({row: i for i, row in enumerate(rows)})
     ops = []
-    for prev, nxt in zip(layers, layers[1:]):
-        transitions = []
-        for old, new in nxt:
-            row = []
-            for letter in labels:
-                src = tuple(sorted(old + (letter,)))
-                i = prev[src, new[:-1]]
-                row.append((i, src.count(letter), edge_rise(letter, new[-1])))
-            transitions.append(row)
-        ops.append(transitions)
+    for l, (prev, nxt) in enumerate(zip(layers, layers[1:])):
+        groups = []
+        # Group destinations by the old multiset and all but the
+        # last new symbol. Only the final new symbol varies.
+        rows = product(combinations_with_replacement(labels, 3-l),
+                       combinations_with_replacement(labels, l))
+        covered = 0
+        for old, new in rows:
+            src = tuple(prev[tuple(sorted(old + (x,))), new] for x in labels)
+            extra = tuple((x, old.count(x)+1) for x in set(old))
+            lo = new[-1] if new else 0
+            for y in range(lo, len(labels)):
+                assert nxt[old, new + (y,)] == covered
+                covered += 1
+            groups.append((src, extra, lo))
+        assert covered == len(nxt)
+        ops.append(groups)
     return ops
 
 
-def edge(j, z):
+def edge_step(j, z):
+    # All columns of the edge matrix for nonconstant target labels
+    # agree off the same-axis rows, so compute their common part once.
     a, b = z.numerator, z.denominator
-    power = [a**u*b**(4-u) for u in range(5)]
-    return [[[(i, n*power[r]) for i, n, r in row if power[r]]
-             for row in mat] for mat in edge_graph(j)]
+    weights = [a**r * b**(4-r) for r in range(5)]
+    c0, c1, c2, _, c4 = weights
+    h, k = c0-c1, c2-c1
+    n = 2 + 2*j
+    for x, y in product(range(n), repeat=2):
+        if y == 0:
+            value = c0
+        elif y == 1:
+            value = c4 if x == 0 else c0 if x == 1 else c2
+        else:
+            value = c2 if x == 0 else c0 if x == 1 else c1
+            value += h*(x == y) + k*(x == (y ^ 1))
+        assert value == weights[edge_rise(x, y)]
+    ops = edge_graph(j)
+
+    def step(packed):
+        for groups in ops:
+            result = []
+            for src, extra, lo in groups:
+                q = [packed[i] for i in src]
+                for x, mult in extra:
+                    q[x] *= mult
+                total = sum(q[2:])
+                if lo == 0:
+                    result.append(c0*(total+q[0]+q[1]))
+                if lo <= 1:
+                    result.append(c4*q[0] + c0*q[1] + c2*total)
+                common = c2*q[0] + c0*q[1] + c1*total
+                for t in range(max(2, lo), n):
+                    result.append(common + h*q[t] + k*q[t ^ 1])
+            packed = result
+        return packed
+
+    return step
 
 
 def digit_map(j, c, wt, states, index, central):
@@ -154,7 +197,7 @@ def cube_operator(j, z, aux):
     units = len(ends)
     index = {v: i for i, v in enumerate(ends)}
     central = index[(int(z >= 1),)*4]
-    ops = edge(j, z)
+    step = edge_step(j, z)
     digits = {c: digit_map(j, c, weights(j, c, aux), states, index, central)
               for c in 'RT'}
     base = SCALE**4 * 24 * z.denominator**16
@@ -170,18 +213,23 @@ def cube_operator(j, z, aux):
                 columns_by_state.append(y)
             # Apply all four edge steps to packed integers. Each lane at
             # any intermediate step is covered by the same permutation bound.
+            if not raw:
+                shift = max(0, max(map(max, columns_by_state)).bit_length() - 64)
+                div <<= shift
+                columns_by_state = [[-((-a) >> shift) for a in y] for y in columns_by_state]
             upper = max(map(sum, columns_by_state))*24*max(z.numerator, z.denominator)**16
             assert upper > 0
-            spacing = upper.bit_length()
-            packed = [sum(a << (spacing*i) for i, a in enumerate(bucket))
-                      for bucket in zip(*columns_by_state)]
-            for mat in ops:
-                packed = [sum(n*packed[i] for i, n in row) for row in mat]
-            mask = (1 << spacing) - 1
-            x = [(a >> (spacing*i)) & mask for i in range(len(states)) for a in packed]
-            assert all(a <= upper for a in x)
+            width = (upper.bit_length()+7)//8
+            packed = [int.from_bytes(b"".join(a.to_bytes(width, "little") for a in ys), "little")
+                      for ys in zip(*columns_by_state)]
+            packed = step(packed)
+            width_all = width * len(states)
+            chunks = [a.to_bytes(width_all, "little") for a in packed]
+            x = [int.from_bytes(a[i:i+width], "little")
+                 for i in range(0, width_all, width) for a in chunks]
+            assert max(x) <= upper
             if not raw:
-                h = max(0, max(x).bit_length() - 88)
+                h = max(0, max(x).bit_length() - 64)
                 div <<= h
                 x = [-((-a) >> h) for a in x]  # Round upwards.
         return x, div
@@ -192,13 +240,20 @@ def cube_operator(j, z, aux):
 def cube_rate(words, apply, ones, base, central):
     test, _ = apply(ones, words[1])
     assert test[central] > 0
+    short, long = words
+    assert long.startswith(short)
+    head, u = apply(test, short)
+    tail, v = apply(head, long[len(short):])
     out = []
-    for word in words:
-        y, div = apply(test, word)
-        ratio = max(F(b, a) for a, b in zip(test, y) if a)
+    for word, y, div in ((short, head, u), (long, tail, u*v)):
+        # Compare unreduced ratios, then reduce just the maximum.
         assert len(test) == len(y)
-        assert all(b <= ratio*a for a, b in zip(test, y))
-        out.append(upward(ratio * div / base**len(word)))
+        num, den = 0, 1
+        for a, b in zip(test, y):
+            if b*den > a*num:
+                num, den = b, a
+        assert den > 0 and all(b*den <= a*num for a, b in zip(test, y))
+        out.append(upward(F(num*div, den*base**len(word))))
     return out
 
 
@@ -229,11 +284,23 @@ def direct_check(j, z, aux, op):
         assert div == 1 and y[central] == 24**len(word)*total
 
 
-def verify():
+def stage_cost(job):
+    j, i = job
+    root, tilts, aux = CASES[i]
+    words = return_words()
+    if j == 0:
+        return rate(words, *word_operator(F(root, 10000)))
+    z = F(tilts[j-1], 1000)
+    op = cube_operator(j, z, aux)
+    if j <= 3:
+        direct_check(j, z, aux, op)
+    return cube_rate(words, *op)
+
+
+def verify(jobs=1):
     assert DEPTH == 5 and S == F(4, 7)
     assert 2**1584962 < 3**1000000 < 2**1584963
     assert S < F(7877, 10000) < S * (1 + F(19, 50))
-    words = return_words()
     targets = [
         (F(30221, 100000), F(0)),
         (F(31160, 100000), F(206946, 100000)),
@@ -242,7 +309,16 @@ def verify():
     assert targets[1][0] + F(105, 10000)*targets[1][1] < F(1, 3)
     assert targets[2][0] + F(17119, 100000)*targets[2][1] < F(1, 3)
     assert len(CASES) == len(targets)
-    for (root, tilts, aux), (a, b) in zip(CASES, targets):
+    # Schedule the longest comparisons first. The serial path uses
+    # exactly the same integer calculations.
+    order = sorted(product(range(DEPTH+1), range(len(CASES))),
+                   key=lambda t: (t[0] - (2 if t[1] == 0 else 0), t), reverse=True)
+    if jobs == 1:
+        costs = dict(zip(order, map(stage_cost, order), strict=True))
+    else:
+        with ProcessPoolExecutor(max_workers=jobs) as pool:
+            costs = dict(zip(order, pool.map(stage_cost, order), strict=True))
+    for i, ((root, tilts, aux), (a, b)) in enumerate(zip(CASES, targets)):
         print("Case", root, tilts, flush=True)
         z = [F(n, 1000) for n in tilts]
         v = [F(root, 10000)] + [u*u for u in z]
@@ -251,15 +327,11 @@ def verify():
         e = [F(0)]*2
         slope = F(0)
         for j in range(DEPTH + 1):
+            cost = costs[j, i]
             if j == 0:
-                cost = rate(words, *word_operator(v[0]))
                 factor = S/2
                 freq = 1
             else:
-                op = cube_operator(j, z[j-1], aux)
-                if j <= 3:
-                    direct_check(j, z[j-1], aux, op)
-                cost = cube_rate(words, *op)
                 factor = S / 2**(3+j-(j == DEPTH))
                 freq = 8
             print("Stage", j, "log bounds", cost, flush=True)
@@ -276,4 +348,10 @@ def verify():
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
-    verify()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--jobs", type=int, default=min(4, cpu_count() or 1),
+                        help="number of worker processes, 1 for serial verification")
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    verify(args.jobs)
