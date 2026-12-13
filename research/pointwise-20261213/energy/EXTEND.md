@@ -84,3 +84,62 @@ grid points can contribute. The second term **plus one bit** covers
 this count in logarithms. We charge that bit on each middle list.
 This uses the previous approximant sizes only. Its two-grade energy
 and source bounds are replaced throughout.
+## A nine-step test reaching 19683/4096
+
+**PROPOSED, same 171 prior list inputs.** For
+$2^{21}\le z\le68\,745\,201$ more than $p/65536$ odd states
+exceed $(19683/4096)s$. In particular this exceeds $4.8s$.
+For $2048\le z\le2^{21}$ the stronger thresholds $5s$ or
+$81s/16$ in [WIDE](../cycle/WIDE.md) and the
+[main proof](README.md) give more than $p/131072$ above this
+same threshold.
+
+Mark only visits strictly above the new threshold. As in level
+two of [BLOCKS](BLOCKS.md) an unmarked grade one can occur only
+at the first two calendar ones of a group. Its true phase satisfies
+$$
+               \theta_i\le\log_2(19683/16384)=9\gamma-14.
+$$
+Use the same padded winding calendar as before. A calendar one
+with nine preceding windings of sum 14 cannot have this grade,
+since the true phase would exceed $9\gamma-14$ by the strictly
+positive corrections. No extra data are needed to apply the test.
+
+Consider the **second** one of a short group. Its next three
+windings, including itself and the next $T$, are $122$.
+Hence in any mechanical realization the phase $f_i$ at that
+position is at least $5-3\gamma$. If $f_i\ge9\gamma-14$ then
+its nine previous windings sum to 14 whenever available, since
+$f_{i-9}=f_i-(9\gamma-14)$. Thus one may restrict a short group
+to the level-one rule except at visits to
+$$
+                    [5-3\gamma,9\gamma-14)
+$$
+or when fewer than nine previous dates are available. Use the
+level-two rule at such exceptions and in every long group.
+Marked tags are still replaced by two as in BLOCKS.
+
+The interval length is $\delta=12\gamma-19$. In $l'$ consecutive
+dates of complete groups, the number of exceptional short groups
+is at most $\delta l'+12+9$. Indeed put
+$u_i=\{f_i-(5-3\gamma)\}$ and extend the mechanical orbit in
+both directions. Its interval indicator is $\delta+u_{i-12}-u_i$,
+so the error from summation is at most 12. The first nine dates
+cover the missing past.
+
+Use the weight vector of level two throughout. The extended
+[integer check](extend.py) gives full-group extra cost at most
+$1.003$ bits on restricted short groups, compared with $1.790$
+on the others. With $g\ge .169924l'-2$ full groups their total
+log cost is at most
+$$
+ \tfrac{3.907}{2}l'+(.632+1.003)g+
+          .787\big((l'-5g)/2+\delta l'+21\big)
+                                      <2.306l'+18 .
+$$
+Use the old level-two partial groups on at most twelve dates,
+adding at most $2.5+12(2.366-2.306)$ bits beyond the new rate.
+Thus $r=2.306,\ f=24$ suffice in the main proof. Take $t=14$.
+For the prior list inputs the smallest margin is $29141869/16000$
+bits. This proves the assertion with the same source qualification
+as above.

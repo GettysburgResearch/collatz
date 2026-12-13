@@ -206,6 +206,31 @@ take $n=\lceil Kp\rceil$ with any fixed $K>2/\eta$.
 Then (7) holds for all sufficiently large such p. The chosen last
 crossing depends only on p, giving $t/p\to\infty$ as claimed.
 
+**Localization and a residue.** Suppose $c i^\alpha\le x_i\le C i^\alpha$
+eventually, with $1<\alpha<2$ and $0<c\le C<16c$. There are fixed
+positive integers $K<L$ such that for every sufficiently large
+convergent denominator Q, $\gg Q^{2-\alpha}$ distances $Q\le p<2Q$
+give **distinct** $t\in[KQ,LQ]$ satisfying
+$$
+        x_{t+p}=8x_t+1,\qquad x_{t+p+2}=9x_t+2,\qquad
+                         x_t\equiv11\pmod{12}.
+$$
+Indeed choose $K$ with $C(1+3/K)^\alpha<16c$, put
+$D=1/(16C(K+3)^\alpha)$ and choose $L$ with $2/(cL^\alpha)<D$.
+The grid argument gives at least $D Q^{2-\alpha}-4$ distances with
+$D Q^{1-\alpha}<\delta_p<2D Q^{1-\alpha}$. Since
+$1/(4x)<\log_2(1+1/(3x))<1/x$ for $x\ge1$, we have
+$E_{KQ}(p)>2D Q^{1-\alpha}$ and $E_i(p)<D Q^{1-\alpha}$ for
+every $i\ge LQ$. Thus §1 gives a last crossing in the stated range,
+with $k=3$ by the envelope. Distinct p give distinct t by simplicity.
+Both $X=x_t$ and $8X+1$ are ternary units, forcing $X\equiv2\pmod3$.
+If $X\equiv1\pmod4$, then $x_{t+1}\le(3X+1)/4$ and
+$x_{t+p+3}=(27X+7)/2$. Their ratio is at least $18-o(1)$,
+contradicting the same envelope. Finally **if $C<15c$**, take K
+with $C(1+3/K)^\alpha<15c$. Using $\delta_p^{(5)}$ in place of
+$\delta_p$ in this argument localizes the same count of (8)
+to $t\in[KQ,LQ]$ by the weak comparison above.
+
 ## 4. Relation to earlier arguments
 
 The order calculation is close to the folded rank comparison

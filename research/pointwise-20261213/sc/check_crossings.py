@@ -32,6 +32,13 @@ def main():
                 assert k >= 3 and s.denominator == 1 and s % 2
                 if k == 3:
                     assert s == 1 and v == 6*x+1 and step(v)[0] == 9*x+2
+                    if x % 3 and y % 3:
+                        assert x % 3 == 2
+                        if x % 4 == 1:
+                            assert 4*u <= 3*x+1
+                            assert 2*step(step(v)[0])[0] == 27*x+7
+                        else:
+                            assert x % 12 == 11
                     sharp += 1
                 else:
                     assert y >= 16*x+1
