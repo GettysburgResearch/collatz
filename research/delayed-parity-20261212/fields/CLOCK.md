@@ -255,3 +255,83 @@ $$
 $$
 Choose $R=b=\lfloor\min(Q^{1/3},N)\rfloor$ in (4).
 This proves (2).
+
+## 5. Even a prescribed prime works
+
+**PROPOSED strengthening.** Write M for the sum inside
+the absolute values in (1) and
+$m=\min(N,\log_2 q)$. At every prescribed prime q
+tending to infinity, without a prime average,
+$$
+                \mathbb E_\chi |M|^2
+                         \ll_{C,h,a,e} \log(2m)/m .               \tag{8}
+$$
+This suffices for the weak convergence assertion in §3:
+multiples of q have fraction $O_C(1/m)$ even at fixed q
+by [RATIONAL §1](RATIONAL.md). Equations (1)–(2) still
+give power savings in the prime size after averaging.
+
+To prove (8), at each start i write the argument of the
+character as a unit residue
+$$
+          Z_i=2^{a A_i}\prod_{l=0}^h x_{i+l}^{e_l}\pmod q ,
+$$
+omitting starts giving zero in the test. By orthogonality
+it suffices to bound the maximum multiplicity of any
+one residue divided by N.
+
+Put $K=\lfloor c m\rfloor$ for a sufficiently small
+constant $c>0$ depending only on the exponents and h.
+Discard starts with $A_{i,i+h}>K$. They cost $O_{C,h}(N/K)$
+by the clock sum. Group the others by $A_i$ in intervals
+of length K. We claim that the same $Z_i$ can occur at
+most $O_{a,e,h}(\log(2K))$ times per group.
+
+Indeed let i and j be the first two dates of this residue
+in a group. They give (5) modulo q at i, with lag $j-i$.
+Let $l<s$ be any two further dates of that residue in
+the group with $l>j+h$. They give (5) modulo q at l,
+now with a **different** lag $s-l$. The resultant
+argument of §2 uses only the first polynomial's forced
+nonunit by $j+h$ and the lower bound (6) on valuations
+of roots of the second. Thus if
+$$
+                   A_{j+h,l}>C_1(1+A_{l,s+h}),                   \tag{9}
+$$
+the two polynomials have no common root after transport
+to date i. Here $C_1$ depends only on $a,e,h$, by
+the general coefficient bound in (6). The resultant,
+or a nonzero constant if appropriate, must then be
+divisible by q. Its log is $O_{a,e,h}(1+A_{i,s+h})=
+O_{a,e,h}(1+2K)$ because both constraints have bounded
+degree. This is impossible by the choice of c.
+
+Consequently (9) fails for every such pair $l,s$.
+After $j+h$ greedily select successive dates of this
+residue skipping h further dates after each selection.
+For consecutive selected dates $l,s$ the available
+clock increment is $A_{l,s+h}$, at least a fixed
+positive fraction of $A_{j+h,l}$ once the latter
+exceeds $2C_1$. Each second selection therefore
+multiplies the clock distance from $j+h$ by at least
+a fixed factor greater than one. This follows by
+taking the selected date after s, which is larger
+than $s+h$. The total distance is at most K, so
+there are $O_{a,e,h}(\log(2K))$ occurrences. The
+initial two, the at most h intervening dates after j,
+and the skipped h after each choice change only the
+constant. This proves the claim. There are $O_C(1+N/K)$
+groups, proving (8).
+
+Together with [BLOCKS (1)](BLOCKS.md), (8) identifies the
+empirical joint limit including the phase $\chi(2^{A_i})$
+at the sampled date. It has an extra independent Haar
+coordinate even on the rational periodic part. If one
+asks also for its later values, these are obtained by
+multiplication by the corresponding powers of $\chi(2)$.
+For this last joint version include the global variable
+$\chi(2)$ in the convergence of BLOCKS to the same
+$\psi(2)$, jointly with the listed rational phases.
+The vanishing terms tend to zero in probability, so
+including this bounded global coordinate does not
+change the argument.
