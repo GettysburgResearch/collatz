@@ -231,10 +231,10 @@ the obstacle is a large entry whose address moves with the date.
   fair joint frequencies among shifted growing blocks in any
   fixed base on long paths of bounded spread. It uses a
   restriction estimate from PR 232.
-* [FLOOR (1)](slopes/FLOOR.md) bounds the number of starts
-  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.08873})$.
+* [DEEP](tensor/DEEP.md) uses [FLOOR (1)](slopes/FLOOR.md) to bound the number of starts
+  $x\le X$ with $\min_{j\ge0}T^j x\ge m$ by $O(Xm^{-0.08911})$.
   Any simple path visits a translated interval of length L at
-  most $O(L^{0.91127})$ times. See [GAPS](tensor/GAPS.md), its
+  most $O(L^{0.91089})$ times. See [GAPS](tensor/GAPS.md), its
   [integer certificate](tensor/SORTED.md) and the Subspace
   Theorem input. The [single delayed count](tensor/BALANCE.md)
   still gives 0.07570. [Four Fourier factors](tensor/FOURTH.md)

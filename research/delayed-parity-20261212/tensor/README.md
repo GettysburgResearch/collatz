@@ -4,6 +4,7 @@
 
 ## Bounds for ordinary minima
 
+[DEEP](DEEP.md) raises the exponent to **0.08911** at horizon 100.
 [GAPS](GAPS.md) gives **0.08873** for the translated
 barrier and hence for ordinary minima using
 [FLOOR](../slopes/FLOOR.md). This uses a longer horizon.

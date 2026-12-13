@@ -13,9 +13,17 @@ using i128 = __int128;
 using Pair = std::pair<i64, i64>;
 
 constexpr i64 scale = i64(1) << 45;
-constexpr i64 large = i64(1) << 60;
-constexpr i64 circle = 226375608064910088LL; // floor(2*pi*2^55)
+#ifdef DEEP_MOMENT
+constexpr int depth = 24;
+constexpr int precision = 61;
+constexpr int extra = 18;
+#else
 constexpr int depth = 20;
+constexpr int precision = 60;
+constexpr int extra = 2;
+#endif
+constexpr i64 large = i64(1) << precision;
+constexpr i64 circle = 226375608064910088LL; // floor(2*pi*2^55)
 constexpr int length = 1 << depth;
 
 static void require(bool condition) {
@@ -41,9 +49,9 @@ static Complex product(Complex a, Complex b) {
 }
 
 static std::vector<Complex> roots() {
-    const i128 t = circle >> 15;
+    const i128 t = circle >> (depth+55-precision);
     const i128 c = large - t*t/(2*large);
-    const i128 s = t - ((t*t/large)*t)/(6*large);
+    const i128 s = t - ((t*t/large)*t)/(i128(6)*large);
     i128 x = large, y = 0;
     std::vector<Complex> table(length);
     for (auto& value : table) {
@@ -102,9 +110,9 @@ static void transform_squares(std::vector<Complex>& a,
 }
 
 static i64 upper(i64 numerator) {
-    // Unit of the input is 1/(2*scale). Add 10^-5 for the error,
+    // Unit of the input is 1/(2*scale). Include the certified error,
     // round strictly upward, and report in units of 10^-5.
-    return i64(i128(std::abs(numerator))*100000/(2*scale)) + 2;
+    return i64(i128(std::abs(numerator))*100000/(2*scale)) + extra;
 }
 
 static void histogram(int weight, const std::vector<Complex>& table) {
@@ -128,5 +136,9 @@ static void histogram(int weight, const std::vector<Complex>& table) {
 
 int main() {
     auto table = roots();
+#ifdef DEEP_MOMENT
+    histogram(622, table);
+#else
     for (int weight : {550, 570, 580, 600, 621, 645}) histogram(weight, table);
+#endif
 }
