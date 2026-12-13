@@ -86,6 +86,12 @@ $c j^\alpha\le x_j\le C j^\alpha$ for positive fixed constants and
 $0<\alpha<1/.499$, the odd steps dividing by eight or more have
 positive lower density. Here $C/c$ can be arbitrarily large.
 
+[MODERATE](cycle/MODERATE.md) uses just the upper bound
+$x_j=O(j^\alpha)$ for $\alpha<2.01$. On every late dyadic interval
+of p odd departures, the sum of $a_i-2$ over dates with
+$3\le a_i\le\kappa\log_2 p$ exceeds $p/(5\cdot 10^9)$,
+for every fixed $\kappa>0$. This is a weighted count.
+
 ## 1. How few even steps could an escape have?
 
 [TRAJECTORIES](escape/TRAJECTORIES.md) gives, on every fixed escape,
@@ -121,6 +127,16 @@ block this approach to finding large clean determinants.
 argument. Even-step dates cannot follow a quadratic law on a stretch
 much longer than the preceding history. This excludes certain sequences
 with $\asymp\sqrt N$ even steps, which would pass the count test.
+
+[SHADOWS](escape/SHADOWS.md) bounds the combined lengths of
+intervals compared with other trajectories or periodic words.
+On any escape or a growing sequence of primitive cycles, take
+all runs of odd divisions by two whose lengths are at least
+a fixed positive multiple of the binary log of the entry.
+Together they account for at most $1-1/\log_2 3+o(1)$ of
+these divisions. There is no bound on the number of runs
+or on the intermediate heights. The last section treats
+logarithmic windows on paths of polynomial growth.
 
 ## 2. What must happen at a prescribed time difference?
 
