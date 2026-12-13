@@ -33,6 +33,12 @@ exceptions and have not rebuilt the external Lean proof.
 The launch estimate alone also excludes an escape eventually
 confined to $c n^2\le x_n\le 5c n^2$ for any fixed $c>0$.
 
+[SIX](cycle/SIX.md) uses a six-word count to go farther in height.
+For all sufficiently large cycles the fraction above $(4096/729)s$
+is greater than $1/262144$. This ratio is about $5.619$.
+It also rules out an escape eventually in $[c n^2,5.61 c n^2]$
+for fixed $c>0$, independently of the external clock input.
+
 The same external source restricts [fixed prime factors of both clocks](cycle/CLOCK_SMOOTH.md).
 [PERIOD_COUNT](cycle/PERIOD_COUNT.md) bounds the number of distinct
 periods in every moving interval of length $H$ by $H^{.487}$ for
@@ -138,12 +144,13 @@ specific proof methods. They do not imply that a counterexample exists.
 
 ## Replays and remaining gap
 
-From this directory run with Python 3.11 or later
+From this directory use Python 3.11 or later and a C++17 compiler with assertions enabled
 
     python -B escape/check_hankel.py
     python -B visits/check_affine.py
     python -B cycle/check_lag.py
     python -B cycle/check_transfer.py
+    c++ -O3 -std=c++17 cycle/check_six.cpp -o /tmp/check_six && /tmp/check_six
 
 The estimates still permit an escape with an irregular positive
 density of even steps or a much sparser sequence such as a small
