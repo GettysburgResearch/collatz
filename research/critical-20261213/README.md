@@ -9,6 +9,25 @@ The odd clock uses $2^{a_i}x_{i+1}=3x_i+1$ on positive odd integers
 with $a_i\ge1$. An escape tends to infinity. A simple segment has
 distinct states. A primitive cycle is taken once around.
 
+## Merging all starts in an interval
+
+[BLOCK](mergers/BLOCK.md) gives the sharp order of the fraction of
+classes where a whole block of D consecutive starts fails to merge
+in t shortcut steps with equal odd counts,
+$$
+              \asymp\min(1,(\log D)/\sqrt{t+1}).
+$$
+This uses Leen's bound for a pair and the ordering method of
+[248](https://rstation.ai/problems/collatz/papers/248).
+The extra ingredient is a contraction over distinct affine
+formulas. It replaces the fourth power in
+[124](https://rstation.ai/problems/collatz/papers/124)
+by the first. In particular an arbitrary prescription of H
+low bits still allows simultaneous merger of **all**
+$3^h x+c$ for $0\le h\le H, |c|\le2^H$ in $O(H^2)$ steps on
+at least half the extensions. A merger does not decide the
+common future.
+
 ## Main advance on the cycle question
 
 [The period bound](cycle/CLOCK.md) uses a specific
@@ -257,6 +276,7 @@ specific proof methods. They do not imply that a counterexample exists.
 
 From this directory use Python 3.11 or later with NumPy and a C++17 compiler with assertions enabled
 
+    python -B mergers/check_block.py
     python -B charts/check_six_branch.py
     python -B escape/check_hankel.py
     python -B visits/check_affine.py
