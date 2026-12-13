@@ -205,3 +205,19 @@ progression has vanishing probability of the stated excess.
 
 [D]: https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/arithmetic/DENSITY.md
 [U]: https://github.com/GettysburgResearch/collatz/blob/9f319648d10ae47dd28d0f8ab412c23b3dcf254a/research/delayed-parity-20261212/local/UNWEIGHTED.md
+
+## Reproduction
+
+[Landing.lean](Landing.lean) imports the finite scaling lemma of
+[Exchange.lean](../swap/Exchange.lean). It checks positivity, the
+affine equation, the integer landing after the specified odd
+count, the remaining grade and the short interval containing
+the intercept. This is the forward implication of the finite
+calculation. It does not certify the limiting probability.
+
+[check_edge.py](check_edge.py) checks the inverse-count identity
+and the rounded formula independently for $1\le m\le8$, with
+$h=\lfloor\sqrt m\rfloor$ and with $h=4$. The 174,760 tested
+inputs gave 41,030 late crossings and 125 threshold hits. The
+horizons here are very short and these counts have no asymptotic
+interpretation.
