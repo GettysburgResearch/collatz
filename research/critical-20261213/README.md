@@ -45,6 +45,17 @@ periods in every moving interval of length $H$ by $H^{.487}$ for
 large $H$, using [110](https://rstation.ai/problems/collatz/papers/110).
 A single period could still support multiple cycles.
 
+[MOVING](cycle/MOVING.md) uses the cited curve-period Subspace
+Theorem to separate $3^p/2^A$ from **varying** rationals of
+polynomial height by an inverse power of $p$, whenever
+$|A\ln2-p\ln3|\le p^{-a}$ for fixed $a>0$.
+[NEAR](cycle/NEAR.md) gives a sharper approximation theorem when
+the harmonic mean is $p^{2+o(1)}$. In this last regime
+[RECIPROCALS](cycle/RECIPROCALS.md) shows that deleting any
+bounded number of runs of valuation one starting at Mersenne
+numbers leaves reciprocal sum $p^{-1+o(1)}$. It also gives a
+version with fixed primes and other increasing words.
+
 ## 1. How few even steps could an escape have?
 
 [TRAJECTORIES](escape/TRAJECTORIES.md) gives, on every fixed escape,
