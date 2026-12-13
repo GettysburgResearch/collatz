@@ -160,6 +160,7 @@ phases $N\le i<N+h$ and for each fixed odd b we have
 $$
     B([t^{b2^j}]R_i)\le C_b 2^j\qquad(j\ge0).                      \tag{6}
 $$
+Condition (6) follows from [the growth estimate](ARC_GROWTH.md).
 For a nonzero coefficient $g_{i,j}(x)$ at $x<0$ let
 $w=j-\lambda(i-N)$ and $z=|x|2^{-w}$. Reduce phases to this
 interval by the periodic rule. By (6) z is bounded for each b.
