@@ -122,5 +122,17 @@ None of them settles the Collatz conjecture.
   [Tests](check_shape.py) exercise 1,680 alignments, 244
   equal-depth collisions and 363 covariance identities.
 
+* [DISPERSION](DISPERSION.md) and [SPECTRUM](SPECTRUM.md)
+  show that the Gram form A on trit difference layer j has
+  operator norm of order j and rank of order $3^j$.
+  The normalized spectral law converges in all moments,
+  with upper and lower exponential tails through a fixed
+  multiple of j already at finite j. The lower bound uses
+  finite Følner sets for the affine group. We use
+  [PROGRESSIONS (4)](../local/PROGRESSIONS.md) for the
+  linear number of extra trits. [Tests](check_spectrum.py)
+  cover 100 word pairs, 2,023 spacing checks and 1,095
+  affine overlaps.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.

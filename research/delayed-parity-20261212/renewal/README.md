@@ -99,6 +99,13 @@ odd departures on n steps. Use natural logarithms.
   The proof gives estimates for the probability of many merged
   grade levels up to a linear fraction of the binary length.
   The lower bounds use the extra inputs in SHARP and MERGERS.
+* **[Two digit lists](TWO_LISTS.md)** give an absolutely
+  convergent ternary Fourier series for the Bernoulli law of
+  bias $0<p<1/5$, with continuous density bounded above and
+  below on the units. At prescribed grade $k/n$ in this range
+  the corresponding unrestricted counts have relative error
+  $O(1/n)$ uniformly at every unit address. This uses the
+  analytical inputs in [CLOCKS](../trits/CLOCKS.md).
 * [Strict inverse pressure](PRESSURE.md) gives an exponential-scale
   count at a fixed odd proportion p up through $.50349$ at
   record slope $.565$, uniformly in every target prime to three.
@@ -131,6 +138,9 @@ Run with `python3 -B check_jets.py`.
 [Window splits](check_interior.py) keep the marked letters and
 displacement at the exact cuts and check individual input classes.
 Run with `python3 -B check_interior.py`.
+[Digit-list checks](check_lists.py) verify a clock inequality
+on a compact interval and test the conditional products and
+reversed lifts. Run with `python3 -B check_lists.py`.
 [Pressure checks](check_pressure.py) enclose the numerical
 tangents with rationals and test the record splits and stopped
 multipliers. Run with `python3 -B check_pressure.py`.
