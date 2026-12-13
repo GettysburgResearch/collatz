@@ -265,3 +265,10 @@ prescribed span of windows. For arbitrarily many isolated
 readings of small relative width, neither full rank nor
 a small enough number of the integers in (4) has been shown.
 No descent or exclusion of all escapes follows here.
+
+[DualReadings.lean](DualReadings.lean) checks digit separation
+for P under the disjointness condition and the bound on the real
+value of a relation from the residual bounds. The indices there
+go from least to most significant and the common denominator M
+in `cancellation` is $2^T$. The lattice count, hull argument
+and Subspace Theorem remain written mathematics.
