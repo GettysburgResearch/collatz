@@ -20,6 +20,11 @@ remains open.
   The threshold remains ineffective. The proof uses a weighted
   Subspace Theorem estimate for all translates of a primitive
   Laurent polynomial relation.
+* [FINITE](FINITE.md) gives lower bounds within finite
+  observations. For example the ratio $p_N(n)/n$ already
+  diverges on the first $N=\lceil n^{\log\log n}\rceil$
+  dates of a fixed escape. This uses the quantitative
+  coefficient from HEIGHT_COST.
 * [COMPLEXITY](COMPLEXITY.md) proposes that on every escaping
   trajectory the number $p(k)$ of distinct length-k shortcut
   parity strings satisfies $\limsup p(k)/k=\infty$. A low

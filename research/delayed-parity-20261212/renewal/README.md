@@ -64,6 +64,12 @@ odd departures on n steps. Use natural logarithms.
   $0\le p<1/(1-\eta)$, with $\eta$ from the preceding result.
   The sharp logarithmic entropy term also follows with the
   neighborhood estimate of PR 229.
+* **[Relative local expansion](JETS.md)** uses a renewal equation
+  and finite Taylor polynomials to get binomial asymptotics
+  at all grades $|k-t/2|\le t^{1-\epsilon}$, for any fixed
+  $\epsilon>0$, in strict inverse counts. The estimates hold
+  uniformly over all targets and displacement intervals. The
+  trit input here is [TAO (1)](../harmonic/TAO.md).
 * [Gaussian tails](TAILS.md), [mergers](MERGERS.md) and
   [sharp moments](SHARP.md) give matching upper and lower bounds
   at each strict record target coprime to three. The limiting
@@ -97,6 +103,9 @@ translates including endpoints and check the word cuts. Run
 from this directory with `python3 -B check_grade.py`.
 [Cone checks](check_cone.py) compare the exact threshold balances
 and grouped trit labels. Run with `python3 -B check_cone.py`.
+[Renewal checks](check_jets.py) verify the primitive splits and
+finite Taylor residual with rational weights.
+Run with `python3 -B check_jets.py`.
 [Pressure checks](check_pressure.py) enclose the numerical
 tangents with rationals and test the record splits and stopped
 multipliers. Run with `python3 -B check_pressure.py`.
