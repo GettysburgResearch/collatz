@@ -57,6 +57,19 @@ bounded number of runs of valuation one starting at Mersenne
 numbers leaves reciprocal sum $p^{-1+o(1)}$. It also gives a
 version with fixed primes and other increasing words.
 
+[TROUGHS](cycle/TROUGHS.md) removes the smoothness restriction
+with a smaller lower bound. Put $\delta=A\ln 2-p\ln 3$. In
+particular if $p=s^{1+o(1)}$ then
+$$
+             s-1/\delta\ge s^{1/\log_2 3-o(1)}.
+$$
+This uses two consecutive homogeneous degrees in the external
+Subspace Theorem. The estimate applies with no bound on the
+highest excursion. When $1/\delta=p^{1+o(1)}$, deleting any one
+run of divisions by two leaves reciprocal mass at least
+$p^{-2+1/\log_2 3-o(1)}$. A version for any fixed number of
+increasing periodic stretches is given there too.
+
 ## Late states when the odd steps divide by 2 or 4
 
 [BINARY](cycle/BINARY.md) bounds the union of these cycles up to any
