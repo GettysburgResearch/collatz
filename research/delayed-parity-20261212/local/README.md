@@ -27,6 +27,16 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
+* **[ALL_SEEDS](ALL_SEEDS.md)** determines a sharp growth
+  threshold for the union of exact-denominator affine outputs
+  over all integer seeds through $e^{cn}$. Let $H(p_*)=p_*\log3$
+  for binary entropy in nats and $c_*=\log2-p_*\log3$. Below
+  this threshold the union size is asymptotic to
+  $2^n/\sqrt{\pi n(1-c/c_*)}$. Above it the exponential
+  rate gains $c-c_*$. At equality we have an upper bound
+  $O(2^n/\sqrt{\log n})$ for this choice of seeds.
+  [Checks](check_seeds.py) verify the tilted identity and
+  the prefix and suffix argument.
 * **[CORE](CORE.md)** identifies a decreasing family
   of sets of normalized Haar volume $1/\sqrt{\pi t}$
   asymptotically, carrying the entire stationary measure.

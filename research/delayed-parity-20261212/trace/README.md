@@ -354,3 +354,9 @@ arbitrary deterministic offsets on the individual clocks.
 expected bit cost for the last frequency when
 $n\ge L/\mu-C\sqrt L$ or the test uses a terminal sign.
 It allows a different last date on each path.
+
+[Polynomial phases](WEYL.md) gives a quantitative extension
+of PR 232's cancellation theorem for component labels. It
+allows any bounded label unchanged on each step above a
+moving threshold Y, with a negative power of $\log(X/Y)$
+as the error on the first X starts.

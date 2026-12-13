@@ -233,5 +233,17 @@ None of them settles the Collatz conjecture.
   [Tests](check_bands.py) check 10,812 off-diagonal pairs
   and 153 exact difference forms.
 
+* [CAPACITY](CAPACITY.md) removes the exponent loss from
+  the uniform arrival bound of CAPTURE and gives a cubic
+  coefficient. For every positive integer a either the
+  probability of no arrival by n is asymptotic to a
+  positive constant times $n^{-3/2}$ or it beats every
+  inverse power. The first alternative holds for a set of
+  natural density one with a typical constant determined
+  by BANDS. The deterministic bound uses FUSION and
+  a repeated comparison of adjacent surviving classes.
+  [Tests](check_arrival.py) check 600 cubic moments and
+  390 comparisons of ordered classes.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.

@@ -138,6 +138,10 @@ odd departures on n steps. Use natural logarithms.
   $n\ge L/(1-\tfrac12\log_2 3)-C\sqrt L$ with C fixed.
   The proof uses [EXITS](../trace/EXITS.md) and nested
   couplings across trit depths.
+  [Multiple observations](CHECKPOINTS.md) gives
+  $O(\sqrt{rL})$ for joint phases of r prescribed odd counts and
+  the terminal quantity, with boundedly many observation dates
+  per $L^\eta$ consecutive dates for any fixed $\eta>0$.
 * [Strict inverse pressure](PRESSURE.md) gives an exponential-scale
   count at a fixed odd proportion p up through $.50349$ at
   record slope $.565$, uniformly in every target prime to three.
@@ -185,6 +189,8 @@ and cross-term bounds numerically on small spectra. Run with
 [Multiscale checks](check_multiscale.py) test grouped branch
 orthogonality numerically and the changing-scale frequency
 code exactly. Run with `python3 -B check_multiscale.py`.
+[Observation checks](check_checkpoints.py) verify marked branch
+sums and exact gap cuts. Run with `python3 -B check_checkpoints.py`.
 [Pressure checks](check_pressure.py) enclose the numerical
 tangents with rationals and test the record splits and stopped
 multipliers. Run with `python3 -B check_pressure.py`.

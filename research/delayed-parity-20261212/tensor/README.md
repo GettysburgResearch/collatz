@@ -58,6 +58,10 @@ can supply every remaining parity. This uses the different
 research hypotheses of [PRESSURE](../renewal/PRESSURE.md).
 [Scalar and stopping checks](check_phase.py) accompany it.
 
+[INPUTS](INPUTS.md) separates the hypotheses. The worst
+translation rates can use an ergodic entropy input from PR 231
+and elementary averaging in place of uniform inverse supply.
+
 [SEGMENTS](SEGMENTS.md) computes the rate for any fixed
 number of consecutive blocks prescribed simultaneously
 with odd fractions between .4996 and .5004.
@@ -68,6 +72,12 @@ odd counts at every date with a diverging sublinear
 tolerance. It works for measurable slope profiles between
 zero and .506 before contraction, and yields an exact
 first hitting count on an interval beginning at one.
+
+[TIGHT](TIGHT.md) extends the fixed-terminal and first-hit
+results to slope profiles in compact subintervals of
+$(0,.6090897)$ in the iterated limit of increasing tube
+width. At any fixed finite width C the rate loses at
+least a constant times $(1+C)^{-2}$.
 
 [SHAPES](SHAPES.md) identifies the local frequencies of
 paths achieving that rate. There can be two profiles

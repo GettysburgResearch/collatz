@@ -136,3 +136,14 @@ python3 -B check_cubes.py
 ~~~sh
 python3 -B check_cube_rises.py
 ~~~
+
+* [OCCUPANCY](OCCUPANCY.md) uses phase-dependent scores in
+  the projected count. Under the same additional period premise,
+  the scaled error **$s(\sum_i a_i/p-\log_2 3)$** has all its
+  limiting values in **$(0.2169,0.2946)$**. It also gives
+  separate frequency bounds near the floor and above $3s$.
+  The certificate has the same Python requirements.
+
+~~~sh
+python3 -B check_occupancy.py
+~~~
