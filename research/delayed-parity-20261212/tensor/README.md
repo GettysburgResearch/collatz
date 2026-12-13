@@ -11,6 +11,10 @@ Two copies of the integer intervals containing the
 omitted intercepts allow entire pieces of zero rise
 to drop out of the estimate.
 
+[CEILING](CEILING.md) bounds the best saving possible
+from these two collision norms alone by about .095319.
+This is an obstruction for the proof method.
+
 [BALANCE](BALANCE.md) gives **0.07570** for a single odd
 departure count after about 1.64 times the binary log of
 the interval length, with the same exponent for ordinary
@@ -53,6 +57,12 @@ through .5033. Near the critical time one intermediate state
 can supply every remaining parity. This uses the different
 research hypotheses of [PRESSURE](../renewal/PRESSURE.md).
 [Scalar and stopping checks](check_phase.py) accompany it.
+
+[SHAPES](SHAPES.md) identifies the local frequencies of
+paths achieving that rate. There can be two profiles
+at a tie. The non-binomial profile includes an abrupt
+change from below-average odd density to almost all odd
+steps in the upper tail.
 
 [NEAR](NEAR.md) compares the worst count over translations
 to the binomial exponent for biases close to one half.

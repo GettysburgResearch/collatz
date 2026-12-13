@@ -197,5 +197,19 @@ None of them settles the Collatz conjecture.
   grade. [Tests](check_capture.py) check 8,176 paths,
   200 first arrivals and 2,300 fixed-grade class sets.
 
+* [INTERIOR](INTERIOR.md) upgrades the posterior theorem to
+  all grades except two boundary strips of power-smaller width.
+  Every inner grade at a typical endpoint occurs from every
+  integer seed of absolute size at most
+  $\exp(n^{1/2-\eta})$, simultaneously. The intersection of
+  all these supports of exact denominator $2^n$ has the same
+  leading size as their union. The upper endpoint of the
+  limiting grade range also determines the limiting logarithmic
+  height of the trit spike in MAXIMUM along a fair raw or
+  geometric walk. The proof uses the class count in CAPTURE
+  and the uniform tie estimate in FUSION.
+  [Tests](check_interior.py) check 3,984 weights,
+  2,888 monotone increments and 125 order comparisons.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.
