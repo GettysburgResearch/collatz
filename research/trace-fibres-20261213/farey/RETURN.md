@@ -343,3 +343,18 @@ minimum is sufficiently large.
 an interval of dates. It does not imply the same bound from an
 initial diameter alone. A single orbit need not supply three such
 tracks. No conclusion about all cycles or divergence follows here.
+
+## Reproduction
+
+From this directory use Lean 4.36.0 and Python 3.10 or later.
+
+```sh
+lean -DwarningAsError=true Cuts.lean
+python3 -X utf8 -B check_return.py
+```
+
+The standalone finite tests check 8,516 parsing cases, 80 grouped
+words, 1,641 rounded fixed profiles and 203,400 ordered map comparisons.
+They also run with `python3 -O`. These are corroborating tests.
+The general statements outside the scope of `Cuts.lean` rely on
+the written proofs above.
