@@ -58,6 +58,22 @@ linear deadline for agreement is still possible provided these
 prescriptions are sufficiently far apart, by an absolute constant.
 Spacing six can prevent agreement forever, even on just two starts.
 
+[SHORT](mergers/SHORT.md) places first arrivals inside a
+**given** interval. Put $M=\lfloor\sqrt{\log X}\rfloor$ and
+$L=\log M$. For fixed y prime to three, every
+$$
+          [X,X+X\exp(-L^{1.005})]
+$$
+for sufficiently large X contains an interval of radius
+$X^\kappa$ for some absolute $\kappa>0$ whose members first
+reach y together. The ambient relative width is smaller than
+any fixed inverse power of $\log X$ eventually. This uses the
+clock input below, the inputs to TARGET, [a rotation
+estimate](mergers/ROTATION.md), [a classical mean-value
+argument](mergers/MEAN.md), and a restart method of
+[298](https://rstation.ai/problems/collatz/papers/298).
+The conclusion leaves room for an individual exceptional start.
+
 ## Main advance on the cycle question
 
 [The period bound](cycle/CLOCK.md) uses a specific
