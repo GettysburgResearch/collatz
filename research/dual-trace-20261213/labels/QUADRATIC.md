@@ -124,7 +124,7 @@ $$
 It is important that all $F_i$ belong to the **same** field L.
 To see this put $L_0=A(F,Y)$, which is stable under D by (2).
 The extension over $A(F)$ is separable, so the minimal relation
-of Y over A has nonzero derivative in the Y variable. Its
+of Y over $A(F)$ has nonzero derivative in the Y variable. Its
 derivative in the F variable vanishes, since Y is a square in L
 and F is separating over B. More explicitly, for a primitive
 irreducible polynomial relation over K, the partial derivative in F
