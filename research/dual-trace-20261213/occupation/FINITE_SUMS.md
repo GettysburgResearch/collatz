@@ -106,9 +106,9 @@ alternative to spacing, and uses per-count Parseval on the
 full grid to handle errors on exponentially long subgroups.
 
 Sum the vector in ALL_COUNTS (2) along the count axis to obtain
-$
+$$
        \|\phi_n-F_n\|_4\ll n^{-c}
-$
+$$
 with $F_n([r]_{2^n})=f(r)$ on $H(r)\le n^{.58}$ and zero
 elsewhere. This proves (3) by the summability in SOLENOID.
 

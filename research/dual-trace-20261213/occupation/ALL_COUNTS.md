@@ -97,39 +97,40 @@ over v and use $\sum_v p_{k,v}^{1-1/(2h)}\le (k+1)^{1/(2h)}$.
 ## 2. Splitting a word without changing the child denominator
 
 This proof replaces the erroneous prefix split in the first version.
-Here and below use actual integer numerators before applying a
+[Lean](AffineSplit.lean) checks the split, the top-bit pairing below
+and a counterexample to shrinking the denominator. Use integer numerators before applying a
 character. With t outer letters and $L=n-t$ inner letters one has
-$
+$$
                C_n=2^L C_t+3^{Q_t}C'_L.
-$
+$$
 For real $\theta$ set
 $V_L(\theta)_j=\mathbb E {\bf1}_{Q_L=j}e(\theta C_L)$.
 Write $\mathcal T_q$ for translation on the count axis, sending
 mass at j to mass at $q+j$. For integer a the split is
-$
+$$
   A_n(a)=\sum_q A_t(a)_q\,\mathcal T_q V_L(3^q a/2^n).               \tag{5}
-$
+$$
 In particular the denominator in the last phase is still $2^n$.
 We handle it by a spacing test on the **actual integers** $C_L$.
 A second split used below is exact on the grid. If $0\le b\le n$,
 then for $u\bmod2^{n-b}$,
-$
+$$
  A_n(2^b u)=\sum_q p_{b,q}\mathcal T_q A_{n-b}(3^q u).              \tag{6}
-$
+$$
 
 We give the two auxiliary estimates needed for this argument.
 
 **High powers of two.** For $N=b+D$, $b\ge N^{.98}$ and $D\ge1$,
-$
+$$
   \max_{u\ne0} M_N(2^b u)\ll N^{-.23},\qquad
   \left(\sum_{0\ne u\bmod2^D} M_N(2^b u)^4\right)^{1/4}
                   \ll N^{-.10}.                                   \tag{7}
-$
+$$
 In fact, for uniform X modulo $2^D$ and $j\ge0$,
-$
+$$
  A_N(2^b u)_j=
     \mathbb E_X p_{b,j-Q_D(X)} e(-u3^j X/2^D).                     \tag{8}
-$
+$$
 This follows by (6) and $C_D\equiv-3^{Q_D(X)}X\bmod 2^D$,
 using the parity bijection. For u of order $2^k$ one can
 use $D=k$ and $b=N-k$ here, with u replaced by its odd part.
@@ -142,9 +143,9 @@ stronger bound implies the first part of (7).
 
 For the second part, use the original D. By (8), Parseval and
 the fact that $3^j$ is odd,
-$
+$$
           \sum_{u,j}|A_N(2^b u)_j|^2=\sum_q p_{b,q}^2\ll b^{-1/2}.
-$
+$$
 On central counts $|j-N/2|\le\sqrt N\log N$, Cauchy–Schwarz
 costs $O(\sqrt N\log N)$ in passing to the sum of $M_N^2$.
 The rest is negligible to every inverse power by the per-count
@@ -155,9 +156,9 @@ use the pointwise $O(b^{-1/2})$ without the restriction on b.
 **Truncation with all high frequencies present.** Suppose
 $s\to\infty$, $H(r)=o(s)$, $s\le b\le n$. In the first character
 of
-$
+$$
               e([r]_{2^n} C_n/2^n)\, e(2^b u C_n/2^n)
-$
+$$
 one may replace $C_n/2^n$ by the outer $C_s/2^s$, taking
 $[r]_{2^s}$ there, with expected absolute error $O(e^{-c s})$.
 Indeed except with exponentially small probability the first s
@@ -171,10 +172,10 @@ The same argument with the infinite tail gives
 $\sum_q A_s(r)_q=f(r)+O(e^{-cs})$.
 
 The vector obtained by the replacement is
-$
+$$
   \sum_q A_s(r)_q\,\mathcal T_q
                    A_{n-s}(2^{b-s}3^q u).                         \tag{9}
-$
+$$
 Importantly, **even if the u-grid is much longer than $2^s$**,
 the error for fixed r has norm
 $O(\sqrt{n+1}\, e^{-c's})$ in $\ell^2(u;\ell^1(j))$.
@@ -193,36 +194,36 @@ Take t even, $t=2\lfloor n^{1-\eta}/2\rfloor$, with
 $0<\eta<.005$ fixed sufficiently small below, and put
 $L=n-t$, $K=\lceil\log_2 t\rceil$, $b=t-2K$.
 The two sets to be retained are
-$
+$$
  \begin{array}{ll}
  \mathcal P:\ & a=r+2^b u\pmod{2^n},\quad H(r)\le t^{.01},
                          \quad u\bmod 2^{n-b},\\
  \mathcal R:\ & a=[r]_{2^n},\quad H(r)\le 3t .
  \end{array}                                                       \tag{10}
-$
+$$
 In the first line the r term denotes its binary reduction.
 Each line has unique parameters for large n by clearing denominators
 and bounding the difference. We claim for some absolute $\delta>0$
-$
+$$
                 M_n(a)\ll n^{-1/4-\delta}
                         \quad(a\notin\mathcal P\cup\mathcal R).     \tag{11}
-$
+$$
 
 ### 3.1. The prefix estimate
 
 There is an absolute $c_0>0$ such that
-$
+$$
                       M_t(a)\ll t^{-c_0}\quad(a\notin\mathcal P).
                                                                     \tag{12}
-$
+$$
 Use $m=t/2$ pairs of outer bits, their independent counts
 $l_i\sim\mathrm{Bin}(2,1/2)$ and $S_i=\sum_{j<i}l_j$. Put
 $r_i=\langle 3^{S_i}a/4^{i+1}\rangle$, with centered fractional
 part, and $I_i=3^{S_i}a/4^{i+1}-r_i\in\mathbb Z$. Then
-$
+$$
  4r_{i+1}=3^{l_i}r_i+w_i,\qquad
  4I_{i+1}=3^{l_i}I_i-w_i,\qquad w_i\in\mathbb Z,\quad |w_i|\le7 .
-$
+$$
 As in [TWO_COPIES §§3–4](TWO_COPIES.md), reordering mixed
 pairs bounds $M_t(a)$ by the expected product of
 $|\cos(\pi r_i)|$ at mixed pairs. This already allows the
@@ -239,9 +240,9 @@ $1+\lfloor c_1\log t\rfloor$ cold beginnings, condition on the
 history at one such beginning j, a stopping time, without
 conditioning on the future run length. If $I_j=0$ or
 $B=\lfloor v_2(I_j)/2\rfloor\ge m-j-K-1$, then
-$
+$$
             a\equiv (4^{j+1}r_j)/3^{S_j}\pmod{2^{t-2K}}.
-$
+$$
 The numerator is an integer of magnitude at most $4^{j+1}$,
 giving membership in $\mathcal P$. Otherwise the run requires
 $\lceil t^{.002}\rceil-1\le B<m-j-K-1$. As in (10)–(11) of
@@ -260,16 +261,16 @@ Summing over beginnings proves (12).
 
 In (5) take $|q-t/2|\le\sqrt t\log n$, discarding a
 superpolynomially small error. For every $\epsilon>0$, either
-$
+$$
        \left(\sum_{q\ \mathrm{retained}}
                        \|V_L(3^q a/2^n)\|_1^2\right)^{1/2}
                                       \ll_\epsilon n^\epsilon,      \tag{13}
-$
+$$
 or there are integers $Q,z,h$ with
-$
+$$
           Qa=z+2^n h,\qquad
           1\le Q\le 2^{2t},\quad |z|\le2^t,\qquad (h,Q)=1.         \tag{14}
-$
+$$
 
 Here is a proof. Choose a sufficiently large fixed integer H
 depending on $\epsilon$. Split the retained q's into classes
@@ -294,9 +295,9 @@ For each terminal count j of the child, duality allows a
 separate such P. In the interval $[0,n^{20}2^L]$, the unnormalized
 law at that count gives mass at most $2^{-L}$ at each integer.
 Thus its contribution to the dual bound is at most
-$
+$$
              p_{L,j}^{1-1/(2H)}\{C_H n^{20}(1+L)\}^{1/(2H)}.
-$
+$$
 Sum over j using $\sum_j p_{L,j}^{1-1/(2H)}\le (L+1)^{1/(2H)}$.
 The omitted tail costs $O(\sqrt n\,n^{-10})$ in total by the
 half moment and $|P|\le\sqrt n$.
@@ -305,9 +306,9 @@ classes proves (13).
 
 In the case (13), Cauchy–Schwarz in (5), using
 $\max_q |A_t(a)_q|\ll t^{-1/2}$ and (12), gives
-$
+$$
                  M_n(a)\ll_\epsilon t^{-1/4-c_0/2}n^\epsilon
-$
+$$
 off $\mathcal P$. Fix $\eta$ and then $\epsilon$ small enough
 in terms of $c_0$ to obtain (11) in this case.
 
@@ -317,10 +318,10 @@ In (14) write $Q=2^k3^m v$ with $(v,6)=1$ and set $r=z/Q$.
 If $v>1$, we get a saving faster than every power of n.
 Indeed at each pair source $i$ with $C t\le i\le n/3$ the
 phase is the centered reduction of
-$
+$$
            3^{S_i}r/4^{i+1}
                +3^{S_i}h 2^{n-2i-2}/Q .                          \tag{15}
-$
+$$
 For a sufficiently large constant C, except with probability
 $O(ne^{-ct})$, the first term has absolute value less than
 $2^{-2t-2}$ at **all** these dates. This follows by the binomial
@@ -340,9 +341,9 @@ If $v=1$, then $r=a-2^n h/Q$ belongs to $\mathbb Z[1/3]$ and
 $H(r)\le3t$ for large n, since $|3^m r|\le 2^t$ and
 $3^m\le2^{2t}$. For $k=0$ we are in $\mathcal R$.
 For $k>0$ we have
-$
+$$
                 a=r+2^{n-k}u \pmod{2^n},\qquad u\ \text{odd}.
-$
+$$
 Apply the pointwise version of (9) with $s=\lfloor n/2\rfloor$
 and $b=n-k$. Here $H(r)=o(s)$ and $k\le2t=o(n)$.
 By the pairing in (8) every inner vector has sum norm
@@ -369,9 +370,9 @@ For $\mathcal R$ take $s=\lceil n^{1-\eta/2}\rceil$. Use
 These estimates cost exponentially little after summing over
 r because $t=o(s)$ and the count of r's is $\exp(O(t))$.
 We have to bound in fourth norm over r the expressions
-$
+$$
         \sum_q A_s(r)_q (\mathcal T_q p_{n-s}-p_n)
-$
+$$
 with first norm on the count axis. If $|q-s/2|\le\sqrt s\log n$,
 the first norm of the parenthesis is
 $O(\sqrt{s/n}\log n)$ by the variation of a binomial under
@@ -380,9 +381,9 @@ On the remaining counts the contribution is negligible in
 the mixed norm, since the r's are distinct modulo $2^s$ and
 $\|A_s(\cdot)_q\|_4\le\sqrt{p_{s,q}}$ by Parseval. Thus the
 cost is
-$
+$$
                   O(\sqrt{s/n}\log n)\,\|A_s\|_{4,1}.
-$
+$$
 
 For clarity, uniform boundedness is a consequence here.
 With $X_n=\|A_n\|_{4,1}$, the preceding estimates and
@@ -426,7 +427,7 @@ $$
    \sum_{\mathbf j}\ \max_{2^n y=\sum_i\sigma_i\psi_i}
      \left|2^n\Pr(\mathbf q=\mathbf j,\ \sum_i\sigma_iP_i=y)
                              -p(\mathbf j)g_\sigma(y)\right|
-                                    \ll n^{-c}.                    \tag{10}
+                                    \ll n^{-c}.                    \tag{16}
 $$
 Indeed, for each tuple the fixed shifts
 $d_{i,j_i}=\pi(3^{j_i} Z_{i,j_i}/2^n)$ turn the equation into
@@ -439,7 +440,7 @@ $g_\sigma$ the terms of height at most $B_0$ therefore
 change by at most exponentially small times the absolute
 coefficient sum. The remaining tail has the power saving
 used above, and the other tuples have exponentially small
-product probability. This proves (10).
+product probability. This proves (16).
 
 The restriction to the indicated representatives can also
 be relaxed to any lifts with real coordinates bounded by
@@ -449,7 +450,7 @@ neighborhood of half in place of the displayed count range.
 It still applies when the representatives depend on the entire
 tuple of counts.
 
-In particular the all-positive version of (10) gives a local
+In particular the all-positive version of (16) gives a local
 limit with the same limiting density on **every** specified
 fibre. This still averages over four independent histories.
 No lower bound on the probability for a single prescribed
