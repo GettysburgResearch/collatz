@@ -137,6 +137,26 @@ to sum these bounds in the Fejér smoothing. This supplies
 its grid law (6) conditionally on each complete H-cell.
 The lower bound $W^\circ\ge1$ permits normalization.
 
+For clarity on a negative $a_j$, such as in $3N-n$,
+we use the signed extension in CURVES §§3–5. At a single
+prospective date the row in CURVES (7) is $3^e a_j$.
+After removing $u=v_2(a_j)$ low bits its row becomes the
+signed odd integer $3^{e+Q_u}a_j 2^{-u}$. No two such
+rows have ratio in $3^{\mathbb Z}$, so
+[PAIR_KERNEL (1)](../slopes/PAIR_KERNEL.md) applies directly.
+The order, carry and tightness comparisons from PR 230
+are applied to individual positive integer marginals,
+where the law is dominated by a constant times the
+uniform integer law, regardless of orientation.
+At the landing in CURVES §5, replacing the parameter by
+$z=\lfloor3^{q_0}2^{-t_{\max}}x_j(v)\rfloor$ uses
+$|a_j|$ for the multiplicity bound. The resulting candidate
+slopes in z are the positive $2^a3^b$ there. The final
+circle density estimate uses the absolute derivative of
+$\log_2 x_j(v)$, comparable to $1/N$ for either sign.
+No signed version of the positive-slope statement in
+PR 230 on its own is assumed.
+
 Now the argument of PRIMES §§3–4 applies to this law with
 fixed linear templates, the grid just obtained, and upper
 and lower bounds for $W^\circ$ independent of j. More
@@ -220,3 +240,41 @@ $\log(n+h_l)/\log N=1+O(1/\log N)$ to transfer (2) directly.
 Knowledge of global averages of the unmarked weights is
 separate from (2). In particular (2) does not give a lower
 bound for the weight with *two* specific prime indicators.
+
+## 4. Whole intervals at once
+
+The block assertion in §1 holds simultaneously for all offsets
+$|h|\le D_N$ with $\log(2+D_N)=o(\sqrt{\log N})$.
+In fact for each arm there is an event of complementary
+weight
+$$
+            \ll N\frac{1+\log(2+D_N)}{\sqrt{\log N}}              \tag{5}
+$$
+on which all the starts $x_j(n)+h$ agree in both states
+and odd counts by date $m=\lfloor(\log_2 N)/4\rfloor$.
+Apply [PR 222, MIXED_AFFINE_FAMILIES (1)](https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/MIXED_AFFINE_FAMILIES.md)
+with common slope 1, offsets $-D_N,\ldots,D_N$, exponent
+$1/2$ and center zero. Its initial grade range is zero and
+its log weight is $O(1+\log(2+D_N))$. The event is a union
+of residue classes modulo $2^m$, so condition 2 gives (5).
+
+At the same cost, for $h_0=\lfloor\log(2+D_N)\rfloor$, also
+include **all** the starts
+$$
+       2^a3^b x_j(n)+r,\qquad 0\le a,b\le h_0,\qquad
+                                           0\le r<2^a3^b .
+$$
+By the proof of MIXED_AFFINE_FAMILIES (2), after a steps
+from each of these starts the family has slopes powers of
+three with exponents at most $2h_0$ and offsets
+$\exp(O(h_0))$ in magnitude. Include them in the same
+application of (1). The states now agree at the respective
+dates $a+m$, taking $a=0$ for the original interval.
+All these positive integer trajectories stay above any
+fixed cutoff through those dates by halving alone.
+
+In (5), taking $D_N=\lfloor\exp(c\sqrt{\log N})\rfloor$
+costs $O(c)+o(1)$ after normalization by N, with a constant
+independent of $0<c<1$. This suffices to retain a strictly
+positive normalized lower bound on a selected event by
+taking c small in terms of that bound.

@@ -196,3 +196,20 @@ set all $n+h_i$ have $O_a(1)$ prime factors, so $w(n)\ll_a
 This argument requires only one prime indicator in any
 single asymptotic sum. It supplies no lower bound for the
 pair at one specified nonzero separation.
+
+## 4. A larger interval with a common trajectory
+
+One may add to (2) the requirement that **all** starts within
+$\lfloor\exp(c\sqrt{\log N})\rfloor$ of n agree at date
+$\lfloor(\log_2 N)/4\rfloor$ in both state and odd count.
+This includes every prime in that neighborhood. In particular
+every integer there lies in the prescribed component. The larger
+simultaneous family of dyadic and ternary intervals in
+[TRANSFER §4](TRANSFER.md#4-whole-intervals-at-once)
+can be imposed as well, including at the other prescribed arms.
+Here $c>0$ may depend on the mark choices, densities and sieve
+data. To see this, discard the bad sets in TRANSFER (5) in
+the weighted estimate with a positive lower limit after (5)
+above, choosing c small enough that the limit inferior remains
+positive. The pointwise bound on the remaining weights gives
+the same order of lower bound for the count.

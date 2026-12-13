@@ -154,9 +154,9 @@ orbit calculation.
 On $[N,2N]$ one may additionally discard all n with
 $P(n)$ divisible by a prime at most $N^a$, at cost
 $$
-          sum_{substack{Nle nle2N\
-                          pmid P(n) 	ext{for some }ple N^a}}
-                  w(n)ll a^2 N/L^k,qquad 0<a<1/10,              \tag{6}
+          \sum_{\substack{N\le n\le2N\\
+                          p\mid P(n)\ \text{for some }p\le N^a}}
+                  w(n)\ll a^2 N/L^k,\qquad 0<a<1/10,              \tag{6}
 $$
 where p in the condition denotes a prime. The implied constant
 is independent of a. Indeed, fix the offending p and one
