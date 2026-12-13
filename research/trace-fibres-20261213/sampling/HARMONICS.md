@@ -25,8 +25,9 @@ In particular for $F=1$ this subtracted series has limit zero
 at **every nonzero integer frequency**, since the one-trit
 expression then has bounded numerator sum and $P_1=0$.
 For an ordinary invariant label the mean and the series in
-(1) give different tests. We do not prove that a nonconstant
-invariant label must give a nonzero coefficient.
+(1) give different tests. For a nonconstant invariant label [RIGID](RIGID.md)
+and [INVERT](INVERT.md) force infinitely many nonzero
+coefficients and give a pointwise reconstruction.
 
 ## 1. Convergence and a change of grid
 

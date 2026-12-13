@@ -56,7 +56,8 @@ $2\phi(t)P_\infty(N)+o(1)$ at each length N.
 If all positive starts reach 1 then $P_\infty$ vanishes
 identically. Indeed $D_{d,\infty}(N)=O(2^{-N})$, and any
 fractional part of N can be used with bounded t.
-We do not show the converse. The reduced-denominator test
+The converse, even from vanishing oscillation, is given in
+[RIGID (2)](RIGID.md). The reduced-denominator test
 [EXTRA (1)](EXTRA.md) does give an equivalence. In that
 test fewer than d rational steps can be charged and h must be
 short. Here a is simply read at a single nominal odd date.
