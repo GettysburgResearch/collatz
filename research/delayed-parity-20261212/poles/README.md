@@ -34,3 +34,9 @@ or rules out a primitive positive cycle of unknown length.
   1,373 first-visit cells, 1,937 repeated visits and 3,360
   correction products. Pole detection and limiting profiles
   remain written arguments.
+* [INVERSION](INVERSION.md) recovers each slope's basin density
+  from residues at nonzero multiples of one explicitly given
+  frequency. The smallest eigenvalue gives a monotone bound and,
+  under the closed support estimate in PR 234, exponential accuracy
+  in the matrix size for exact residues. The sharp window has a
+  limiting distribution with independent phases across slopes.
