@@ -54,7 +54,12 @@ There is no exclusion of escape or of cycles here.
 gives $p(n)/n\to\infty$, also for signed rationals.
 [PR 237, GREEDY §2](https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/escape/GREEDY.md)
 uses a basis ordered by real size in a shifted system of columns.
-We adapt that argument. See also [rStation 235 v1, Theorem 5.2](https://rstation.ai/problems/collatz/papers/235/v1)
+We adapt that argument.
+[PR 237, DYADIC](https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/escape/DYADIC.md)
+already gives an unconditional algorithm bounding the number of
+low-complexity scales in a related height test. The contribution
+here is explicit double exponential dependence on A and hence
+the displayed iterated logarithm in (3). See also [rStation 235 v1, Theorem 5.2](https://rstation.ai/problems/collatz/papers/235/v1)
 on fixed local forms and a binomial obstruction for returning pairs.
 For quantitative interval arguments with periodic descriptions see
 [Weaver 15 v2](https://rstation.ai/problems/collatz/papers/15/v2) and
@@ -330,7 +335,8 @@ Otherwise take a minimal nonempty vanishing subsum. There are
 at most $2^D$ choices. Divide by the negative of one term.
 The resulting nondegenerate equation has $u\le D-1$ variables
 $U^{b-b'}$ in the group of tuples of positive rational
-$\{2,3\}$-units, of rank $2u$. By AV Theorem 6.2 there are at
+$\{2,3\}$-units, of rank $2u$, viewed over an algebraic closure of the rationals.
+By AV Theorem 6.2 there are at
 most
 $$
                     (8u)^{4u^4(3u+1)}
