@@ -28,6 +28,15 @@ $3^h x+c$ for $0\le h\le H, |c|\le2^H$ in $O(H^2)$ steps on
 at least half the extensions. A merger does not decide the
 common future.
 
+[LINEAR](mergers/LINEAR.md) proves that **some** extension always
+works in $O(H)$ steps. For $K H\le n\le H^2$ the fraction of
+extensions that work is $\exp(-\Theta(H^2/n))$. The proof pauses
+a biased choice of parity bits at the first equality of counts,
+allowing time to merge the actual values. This gives
+$\log D_{\max}(k)\asymp k$ for the largest length of a consecutive
+block merging with exactly k odd steps, in the setting of
+[287](https://rstation.ai/problems/collatz/papers/287).
+
 ## Main advance on the cycle question
 
 [The period bound](cycle/CLOCK.md) uses a specific
