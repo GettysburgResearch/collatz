@@ -58,3 +58,11 @@ or rules out a primitive positive cycle of unknown length.
   integral of the discrepancy. This uses no delay record.
   [check_trace.py](check_trace.py) also tests the resolvent
   subtraction at four rational parameters on each reversed history.
+* [VISITS](VISITS.md) replaces the log correction by a sparse
+  binary sum so that each actual cycle has an identifiable
+  fundamental pole, without first grouping by slope. Residues
+  at powers of two times $2\pi i$ alone recover every positive
+  input's membership in the standard basin. This is an
+  inverse result requiring exact asymptotic information.
+  [check_visits.py](check_visits.py) tests 680 finite digit
+  combinations and 72 signed first-arrival identities.
