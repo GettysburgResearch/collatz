@@ -20,7 +20,7 @@ def old(z, a, b):
     assert h >= r+9 and d+2 < wind(2)
     bits = [(8*l+1).bit_length(), a+1, b+1,
             (1+(1 << (d+1-r))).bit_length()]
-    return count(4*l, 3, 13, bits)
+    return count(4*l, 3, 12, bits)
 
 
 def main():

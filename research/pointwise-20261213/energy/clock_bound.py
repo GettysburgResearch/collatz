@@ -22,7 +22,7 @@ def enclosure(bits):
 def block(x, y, stop):
     width = x.bit_length() - stop
     if width <= 768:
-        a, b, c, d, size, largest = 1, 0, 0, 1, 0, 0
+        a, b, c, d, size, largest = g.mpz(1), g.mpz(0), g.mpz(0), g.mpz(1), 0, 0
         while y.bit_length() > stop:
             q, r = divmod(x, y)
             q = int(q)

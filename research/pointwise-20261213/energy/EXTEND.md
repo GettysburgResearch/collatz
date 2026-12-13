@@ -5,7 +5,8 @@
 $$
   8192\le \log_2 s\le 68\,745\,201 ,
 $$
-more than $p/32768$ distinct odd states exceed $128s/27$. The
+more than $p/32768$ distinct odd states exceed $128s/27$. For
+$z\ge 2^{21}$ in this range the fraction improves to $1/16384$. The
 part above $2^{21}$ **in the logarithm** is source-qualified
 by the two middle list bounds in 171 rows of the
 [PR 228 occupation receipts](https://github.com/GettysburgResearch/collatz/blob/40982e3712b42f081b0a94d6fc763b48c5deb10c/research/ordinary-20261202/coordinator/occupation_lattice_receipts.txt).
@@ -38,10 +39,11 @@ $g\ge.169924l'-2$ this is less than $2.285l'+1$.
 In the partial-group check the two extra costs are 1 and 3.
 Thus one may take $r=2.285$, $f=6$ in (2) of the main proof.
 
-Use $t=13$. If at most $p/32768$ states exceeded $128s/27$, the
-marks would number at most $p/32768+2$, since the added interval
+Use $t=13$ for the fresh range and $t=12$ for the upper range.
+Put $\tau=2^{-t}$. If at most $\tau p/4$ states exceeded $128s/27$, the
+marks would number at most $\tau p/4+2$, since the added interval
 of length three contains at most two odd integers. This is less
-than $\tau p/3$ by the clock bound, with $\tau=2^{-13}$. The
+than $\tau p/3$ by the clock bound. The
 same more-than-half argument still works since $1/3+2\tau/3<1/2$.
 [extend.py](extend.py) checks the strict comparison at this cost.
 

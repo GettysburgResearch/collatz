@@ -24,7 +24,7 @@ def descend(x, y, stop):
     """Partial Euclidean descent to about stop bits, returning its matrix."""
     width = x.bit_length() - stop
     if width <= 512:
-        a, b, c, d = 1, 0, 0, 1
+        a, b, c, d = mpz(1), mpz(0), mpz(0), mpz(1)
         while y.bit_length() > stop:
             q, r = divmod(x, y)
             a, b, c, d = a*int(q) + b, a, c*int(q) + d, c

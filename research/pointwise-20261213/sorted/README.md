@@ -36,8 +36,10 @@ specified in §6 give
 The [earlier outlier theorem](https://github.com/GettysburgResearch/collatz/blob/40982e3712b42f081b0a94d6fc763b48c5deb10c/research/ordinary-20261202/coordinator/PHYSICAL_OUTLIER_OCCUPATION.md)
 gives a stronger spread and occupation conclusion through
 \(2^{77,000,000}\). The argument here reaches the larger upper endpoint
-by a different count at exactly fourfold spread. It proves no
-all-height exclusion.
+by a different count at exactly fourfold spread. Using the longer
+[clock bound](../energy/README.md#1-the-clock-comparison) in this
+packet as input extends the endpoint to \(2^{119,000,000}\) in §6.
+This proves no all-height exclusion.
 
 ## 1. Rank order and the size of curvature
 
@@ -314,11 +316,8 @@ This proves (1).
 
 ## 6. An explicit height range
 
-The computational input here is the stated output of
-[LONG_CLOCK_EXCLUSIONS, (1)](https://github.com/GettysburgResearch/collatz/blob/40982e3712b42f081b0a94d6fc763b48c5deb10c/research/ordinary-20261202/cycles/LONG_CLOCK_EXCLUSIONS.md).
-We take it as an external premise, without claiming a new check
-of that computation. In fact the following general version makes
-the dependence explicit. Put \(z=\log_2 s\). Assume
+We separate the period estimate from the computational input.
+Put \(z=\log_2 s\). Assume
 \[
  \begin{gathered}
     65536\le z\le 2^{27},\qquad
@@ -347,9 +346,23 @@ since \(L\le\log_3(8s)+1\le (2/3)z<2^{26.5}\). Thus \(p\le 2^K\).
 Apply (10) at \(p\) to obtain \(z<32+2\log_2p\),
 contradicting \(z\ge65536\).
 
-The cited computation gives (10)'s clock bound with
+Taking the earlier
+[LONG_CLOCK_EXCLUSIONS, (1)](https://github.com/GettysburgResearch/collatz/blob/40982e3712b42f081b0a94d6fc763b48c5deb10c/research/ordinary-20261202/cycles/LONG_CLOCK_EXCLUSIONS.md)
+as an external premise gives (10)'s clock bound with
 \(K=33,554,432\), since \(14,465,969<2^{32}\).
 This covers \(65536\le z\le80,000,000\).
+
+Alternatively assume the large instance of
+[the clock comparison, (1)](../energy/README.md#1-the-clock-comparison)
+from [clock_bound.py](../energy/clock_bound.py). Multiplying its
+inequality by the denominator gives (10)'s clock bound with
+\(K=50,000,000\). Since
+\(31\cdot220+13\cdot119,000,000=1,547,006,820<31K\), we obtain
+\[
+      65536\le\log_2 s\le119,000,000
+                   \quad\Longrightarrow\quad X>4s .
+\]
+
 For smaller minima we use the earlier
 [EXACT_FINITE_FOUR](https://github.com/GettysburgResearch/collatz/blob/40982e3712b42f081b0a94d6fc763b48c5deb10c/research/ordinary-20261202/creative/EXACT_FINITE_FOUR.md),
 which in turn uses [Bařina's verification](https://doi.org/10.1007/s11227-025-07337-0).

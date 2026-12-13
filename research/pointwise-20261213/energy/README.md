@@ -1,7 +1,5 @@
 # Many odd states above five times the minimum
 
-**Checkpoint.** The lattice checks have passed. The long clock computation is in progress. The large-range claims below require that input.
-
 **PROPOSED written theorem with numerical inputs.** For a primitive
 positive odd cycle
 $$
@@ -56,6 +54,19 @@ endpoints to pairs $u>v>0$, so reversing the positive Euclidean
 steps certifies every quotient in the prefix on the whole interval.
 The bottom left entry is the final denominator, checked strictly
 above the cutoff to cover the next quotient as well.
+
+The full replay gave the following outputs. The bit count in
+the last column is the bit length of the final denominator.
+
+| $b$ | Arb enclosure bits | Common quotients | Maximum quotient | Final bits |
+|---|---|---|---|---|
+| 65,536 | 131,584 | 38,547 | 59,599 | 65,662 |
+| 50,000,000 | 100,000,512 | 29,203,239 | 35,381,579 | 50,000,126 |
+
+Run `python -B clock_bound.py` from this directory with gmpy2
+2.3.2 and python-flint 0.9.0. The option `--short` checks only
+the first line. Both lines were computed twice with the same
+integer and interval algorithms.
 
 ## 2. Counting ordinary sources
 
