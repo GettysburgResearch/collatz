@@ -36,6 +36,10 @@ which gives equidistribution when \(\log M/\log\log S\to\infty\)
 and \(M\le S^{1-\delta}\) for fixed \(\delta>0\). Ruling out
 concentration allows nonuniform limiting distributions.
 
+[ARC_ENTROPY](ARC_ENTROPY.md) gives a stronger estimate for unions
+of many shrinking arcs. It implies linear entropy on arbitrary
+growing blocks of digits.
+
 ## Some applications
 
 * **Every pair, including arbitrary lags.** For any \(\delta>0\)
@@ -122,8 +126,8 @@ at their starting date s. At most \(KL/K'\) dates fail by greedily
 removing a violating prefix at the first failing date and continuing
 to its right. Fix \(K'>4K/\delta\).
 
-For each fixed A, marks with \(|F_t|\le A\) are \(o(L)\): two
-marks in one exact interval at distance h require \(2^h\) to
+For each fixed A, marks with \(|F_t|\le A\) are \(o(L)\). Indeed
+two marks in one exact interval at distance h require \(2^h\) to
 divide the first nonzero integer by the exact equation. Hence
 there are at most \(1+\lfloor\log_2 A\rfloor\) such small marks
 in each interval when \(A\ge1\). Discard small marks with a cutoff
