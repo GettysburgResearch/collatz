@@ -184,6 +184,9 @@ studies the distributions needed for nearly maximal growth.
   with the threshold depending on that multiplier.
   [Lean](coordinates/Readings.lean) checks the finite-place
   divisibility, gap estimates and information accounting.
+  [Dual estimates](coordinates/DUAL_READINGS.md) also charge
+  the size of the iterated sumset via the volume of a lattice
+  and count short relations when the rank drops.
 * [Short algebraic relations](curves/FLATS.md) bound the dates with
   a sparse binary description on an odd path, or a sparse ternary
   description on a shortcut path. [Lean](curves/DateSet.lean) checks
