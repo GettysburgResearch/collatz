@@ -245,3 +245,29 @@ total variation by retaining a finite set of labels of
 arbitrarily large limiting mass, using the countable-density
 input cited in DIGITAL. This argument needs no uniform rate
 in the individual component or in TENSORS.
+
+## 5. Checked portions
+
+[Coset.lean](Coset.lean) proves the three averaging inequalities
+over rational-valued functions given normalized linear averages,
+translation invariance, Fubini, invariance of the coset average
+and commutation of the directions. In particular
+$\mathrm{TwinCoset.three}$ bounds the eighth power of the original
+correlation by the cube average with a possibly different group
+in each direction, as in §1 with a final application of Jensen.
+No linear independence of translating directions is needed.
+Lean 4.36 with Std and warnings as errors reports only propext,
+Classical.choice and Quot.sound. The group instantiations,
+Fourier bounds, sieves, cohomology arguments and asymptotics are
+outside this formal check.
+
+[check_systems.py](check_systems.py) checks the two descriptions
+of the local Fourier factor on 662 character-shift pairs, 1,245
+instances of the cleared leading-jet identity, and the cube
+calculation on all 531,441 inputs for three free coefficients per
+variable over the field of three elements. In the cube check
+the divisor cutoff is one, so the total lcm degree is at most
+three. The script uses this sharper bound in place of $kR$.
+The direct and CRT sums after clearing denominators both equal
+837,551,016. These small-field checks concern finite identities
+and do not test the large-field saving.
