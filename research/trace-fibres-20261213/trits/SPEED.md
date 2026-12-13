@@ -263,3 +263,11 @@ $A>\max(g,B(h))$. All source assertions above concern stationary
 positive-entropy laws. They do not determine the fastest inverse
 path at a specified positive integer and do not eliminate any
 individual trajectory solely on the basis of its empirical law.
+
+[InverseCut.lean](InverseCut.lean) checks finite parts of TRITS and
+(6). The theorems cover slope cancellation after the first unequal
+trit, recovery from the length, clock and numerator, uniqueness of
+the record clock for rational d, and recovery of the word from the
+root residue and the cell index of its numerator. The geometric
+majorant, entropy estimates and limiting arguments are written
+proofs.
