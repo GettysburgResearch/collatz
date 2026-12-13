@@ -8,11 +8,23 @@ It allows the actual logarithmic corrections at every step.
 
 The starting point is
 [PR 232, Sections](https://github.com/GettysburgResearch/collatz/blob/fa63693e44312363bec66d8d3acb71dd55c68248/research/pointwise-20261212/distances/SECTIONS.md).
-That argument excludes a bounded additive triple for one irrational
-rotation using a recurrence bound iterated at most D times. We retain
-the discrepancy of one at the cut. Two changes give the shorter bound.
-We compare both a return map on an ordered set and its action on cuts.
-We also treat variable rotation increments by parsing the emitted word.
+The later
+[Fast Sections](https://github.com/GettysburgResearch/collatz/blob/fa63693e44312363bec66d8d3acb71dd55c68248/research/pointwise-20261212/distances/FAST_SECTIONS.md)
+on the same branch already gives the polynomial horizon for a fixed
+irrational rotation. It gives the short list of successive jumps,
+uses threshold maps in a separate density estimate, and obtains
+the physical diameter exponent $1/(1+\tau)^2$ in §4. We retain
+the jump argument and the discrepancy of one at the cut.
+Here we apply the fixed point argument also to the threshold maps
+to determine the direction of each return on the original chain.
+Then a direct parsing of the word allows variable rotation increments
+and improves the physical diameter exponent to $1/(1+\tau)$.
+
+[The Lean check](Cuts.lean) uses only Std. It proves the direction
+and stabilization steps from monotonicity, shared fixed points
+and shared fixed cuts on the indicated chain. The word parsing,
+the jump argument supplying those hypotheses, and the physical
+application are written mathematics.
 
 ## 1. The finite result
 
@@ -319,7 +331,7 @@ For any $\tau\ge1$ and $c>0$ with $\|m\alpha\|\ge c m^{-\tau}$
 for all positive m, both the required S and the horizon are
 $O_{c,\tau}((D+2)^{1+\tau})$. Existence of some such exponent is
 the usual lower bound for a nonzero linear form in $\log 2,\log 3$,
-for example the Baker–Wüstholz input in
+for example [Beukers, Theorem 5.2.3](https://webspace.science.uu.nl/~beuke106/diophantine/LinearForms.pdf) as in
 [PR 229, Order](https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/orbit/ORDER.md).
 No recently announced numerical irrationality exponent is required.
 In particular, on a segment of M steps at height at least S, three
