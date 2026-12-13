@@ -74,3 +74,8 @@ or rules out a primitive positive cycle of unknown length.
   cycles at disjoint rational angles. [check_boundary.py](check_boundary.py)
   tests 4,272 grid histories and 66,196 cycle candidates, with
   exact rational weights and floating-point phase comparisons.
+* [LOCAL](LOCAL.md) gives exact normalized local $L^1$ limits
+  for partial sums and for radial approach. A sublogarithmic
+  bound on **one** subsequence on **one** open arc for the
+  trit-only sum would already rule out escape. It also gives
+  a continuous family of tests using a single biased gap law.
