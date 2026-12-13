@@ -113,5 +113,63 @@ def probabilities():
     return checks
 
 
+def weighted_doubling():
+    # Finite-step input can be any density. Check the algebraic
+    # recurrence with the next density on the even branch and the
+    # current density on the odd branch. All values are rational.
+    checks = 0
+    def current(y):
+        return Fraction(1, 2) if 0 < y <= 2 else Fraction(0)
+    def period(g, t, odd):
+        t %= 1
+        return sum(g(x-(1+odd)*t)
+                   for x in range(9) if not odd or x % 2)
+    for z in (Fraction(-2, 5), Fraction(0), Fraction(1), Fraction(4, 3)):
+        lam = (1+z)/2
+        def following(y):
+            return (current(2*y)+z*current((2*y-1)/3)/3)/lam
+        for t in (Fraction(j, 41) for j in range(-82, 83)):
+            lh = sum(period(current, (t+i)/3, True) for i in range(3))/3
+            rhs = period(current, 2*t, False)-lam*period(following, t, False)+z*lh
+            require(rhs == period(current, t, True))
+            checks += 1
+        # Telescoping a weighted doubling difference in SHARP (4).
+        for m in range(2, 15):
+            for r in range(1, m):
+                values = [Fraction(j**2+1, j+2) for j in range(m+r+1)]
+                total = sum(lam**(m-j)*(values[j]-lam*values[j-1])
+                            for j in range(m-r, m+r+1))
+                require(total == lam**(-r)*values[m+r]-lam**(r+1)*values[m-r-1])
+                checks += 1
+    return checks
+
+
+def inversion():
+    # WINDOWS (4)-(5), evaluated at rational values x of cos(z).
+    checks = 0
+    n = 38
+    u = [Fraction(comb(2*j, j), 4**j) for j in range(n+1)]
+    b = [v-(u[j-1] if j else 0) for j, v in enumerate(u)]
+    def product_series(a, b):
+        return [sum(a[j]*b[k-j] for j in range(k+1)) for k in range(n+1)]
+    for x in (Fraction(-1), Fraction(-3, 5), Fraction(0), Fraction(1, 3), Fraction(1)):
+        alpha, beta = (x+1)/2, (x-1)/2
+        cosine = [Fraction(1), x]
+        for _ in range(2, n+1):
+            cosine.append(2*x*cosine[-1]-cosine[-2])
+        kernel = [sum(Fraction(comb(t, j)**2, 4**t)*cosine[abs(2*j-t)]
+                      for j in range(t+1)) for t in range(n+1)]
+        inverse = product_series([alpha**j*v for j, v in enumerate(b)],
+                                 [beta**j*v for j, v in enumerate(b)])
+        require(product_series(inverse, kernel) == [1]+[0]*n)
+        checks += 1
+    for l in range(n+1):
+        row = [sum(b[j]*u[n-k-j] for j in range(l-k+1)) for k in range(l+1)]
+        require(min(row) >= 0 and sum(row) == sum(u[j]*u[n-j] for j in range(l+1)))
+        checks += 1
+    return checks
+
+
 if __name__ == "__main__":
-    print(dict(phases=phases(), split=split(), probabilities=probabilities()))
+    print(dict(phases=phases(), split=split(), probabilities=probabilities(),
+               weighted_doubling=weighted_doubling(), inversion=inversion()))
