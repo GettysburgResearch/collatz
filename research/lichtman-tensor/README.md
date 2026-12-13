@@ -1,6 +1,8 @@
 # Iterated projection on the folded odd orbit
 
 [Five differences](AXES.md) gives a period exponent below **0.3797** even with a vanishing proportion of visits above the fourfold range.
+[A shifted octave](TAIL.md) puts a positive fraction above **3.516**
+times the minimum, conditional on the cube-root lower period exponent.
 
 **PROPOSED, written argument with integer certificates.** Take the odd
 Collatz recurrence $2^{a_i}x_{i+1}=3x_i+1$ on positive odd integers, with
@@ -381,3 +383,28 @@ input from the arithmetic tensor or abc preprints. It borrows
 Lichtman's idea of using two descriptions of one sum, here the
 original Fourier product and the successive weighted difference
 sums. No finite-field weight bound is transferred to an integer orbit.
+
+## Lean checks
+
+[Projection.lean](Projection.lean) proves the finite translated
+Cauchy inequality used in the recursion, including the convolution
+identity for combining independent autocorrelation kernels. This
+gives a direct proof of that step on any finite abelian group.
+Choose the maps a and b as the carries of the two selected
+groups, negating the second map. Take k to be the convolution of
+the individual interval weights whose autocorrelations are the
+triangular majorants on the free variables. The translate in
+the theorem covers the fixed extra signs in [TAIL](TAIL.md).
+[Tags.lean](Tags.lean) proves backward recovery in that calendar
+and uniqueness of both regular words for a nonzero difference.
+
+Tested with Lean 4.36.0 and Mathlib on the search path.
+
+~~~sh
+lean Projection.lean
+lean Tags.lean
+~~~
+
+The files cover these finite lemmas only. They do not formalize
+the Subspace Theorem, the entropy estimates, the numerical
+certificates or the asymptotic conclusions.

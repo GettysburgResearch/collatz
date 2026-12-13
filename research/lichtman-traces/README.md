@@ -100,3 +100,27 @@ finite rotation, lcm, separation, lower example and size controls.
 lean -DwarningAsError=true Rigidity.lean
 python -B check_short.py
 ~~~
+
+## Two observations on an ordinary trajectory
+
+[Windows](Windows.md) gives a sharp square-root scale in the
+time mean and proves that two nearby matches force alignment.
+[Three](Three.md) lifts a relation with **three terms and two
+independent rotations** to characteristic zero. A second comparison
+under squaring handles the case of a plane of polynomial solutions.
+[Contacts](Contacts.md) applies this to two arbitrary dates on an
+ordinary path. The bound for simultaneous matches to u and a
+smaller target v depends only on the gap and u, regardless of how
+high the observed states are. The exceptional case forces a real
+descent to at most v in the trajectory of u.
+
+[Windows.lean](Windows.lean) proves the short gap alignment,
+and [Contacts.lean](Contacts.lean) verifies the implication from
+the lifted integer equation to the actual descent. The three-term
+lifting argument itself is a written proof. After building
+TraceEight as above, run
+
+~~~sh
+lean -DwarningAsError=true Windows.lean
+lean -DwarningAsError=true Contacts.lean
+~~~
