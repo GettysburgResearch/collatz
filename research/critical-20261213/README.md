@@ -207,6 +207,20 @@ between intervals. [EVEN](cycle/EVEN.md) shows that the
 three can be chosen to include 1 and an even valuation. It tests
 the forward shortcut words by a separate integer calculation.
 
+[DRAWDOWN](cycle/DRAWDOWN.md) shows that long repeated valuation
+blocks on a cycle require a large decline at high levels.
+[SHARED](cycle/SHARED.md) gives a tradeoff independent of the
+maximum height on every large primitive odd cycle. If the largest
+valuation is $a_*$ and two distinct states have h matching
+preceding valuations and f matching future shortcut parities,
+$$
+         a_*+h\log_2 3+f\le (\log_2 3-1)p+o(p).
+$$
+More generally one may replace the two matching terms by
+the binary log of the part of their difference supported
+on any fixed finite set of primes. The proof uses the
+classical rational Subspace Theorem.
+
 ## 1. How few even steps could an escape have?
 
 [TRAJECTORIES](escape/TRAJECTORIES.md) gives, on every fixed escape,
