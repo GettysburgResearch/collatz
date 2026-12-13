@@ -162,3 +162,18 @@ asymptotic regime.
 lean -DwarningAsError=true Twins.lean
 python -B check_twins.py
 ~~~
+
+[Conditional meetings](Masks.md) uses the carry produced by
+ordinary multiplication on trit strings. It gives cancellation of
+all nonconstant ternary digit characters against component, phase
+and cycle-entry labels. With the stated inputs, this yields
+asymptotic independence of two labels for most **specified**
+polynomial shifts, and of three labels on a single line after
+averaging the shift. [Carry.lean](Carry.lean) proves the exact
+two-increment calculation at every digit. The analytic
+implications are written proofs.
+
+~~~sh
+lean -DwarningAsError=true Carry.lean
+python -B check_masks.py
+~~~
