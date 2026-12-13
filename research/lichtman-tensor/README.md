@@ -6,6 +6,10 @@ a degree count on minors and a periodic algebraic subvariety.
 [Systems](Systems.md) treats many simultaneous polynomial equations.
 [Synchronization](Synchronization.md) then compares arbitrarily many
 ordinary Collatz dates through traces of any fixed odd power.
+[Three translated traces](Coincidences.md) remove every reference
+height for repeated comparisons. They detect two parity mismatches
+between arbitrary launches, and force a periodic finite word at
+sufficiently frequent modular returns.
 
 [Five differences](AXES.md) gives a period exponent below **0.3797** even with a vanishing proportion of visits above the fourfold range.
 [A shifted octave](TAIL.md) puts a positive fraction above **3.516**

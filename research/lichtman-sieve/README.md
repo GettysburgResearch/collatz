@@ -72,3 +72,25 @@ These check 3,533 negative lifts including 367 first passages,
 10,599 reciprocal identities, 9,841 cutoff pairs, 692 residue
 frequencies on 16,368 odd labels and 16,849 binary cuts.
 Neither the finite counts nor the Lean code verify a limit theorem.
+
+## A density-free short-word estimate
+
+[Short words](SHORT_WORDS.md) uses two cutoffs in the total
+length of a gap word. Tilt the geometric letter law and take
+an inverse power of the distance between the least odd trit
+representative and the real offset. For the longer cutoff the
+sum tends to that inverse power summed over odd failures, with
+exponentially summable upward variation. The shorter cutoff has
+the same limit restricted to escaping starts, with summable
+shortfall at power two. These statements need no real density
+or arrival-time hypothesis. The vanishing estimate is open.
+
+SignedMesh.lean checks the uncapped clock, capture by the
+longer cutoff and the no-return inequality for its indicator.
+For a finite comparison use
+
+    python -X utf8 -B research/lichtman-sieve/check_short_words.py
+
+This covers 4,110 longer words including 953 shorter words,
+12,330 rational tilted identities, and 172,764 instances of the
+no-return inequality.

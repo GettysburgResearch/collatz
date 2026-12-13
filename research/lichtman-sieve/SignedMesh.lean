@@ -474,3 +474,99 @@ theorem retained_pair (d g : Nat) (M X : Int) (hm : 0 < M)
   omega
 
 end SignedMesh
+
+namespace SignedMesh
+
+/-! The exact clock and the one-sided comparison in SHORT_WORDS.md. -/
+
+def valuation (x : Int) : Nat :=
+  if x = 0 then 0 else if x % 2 = 0 then valuation (x / 2) + 1 else 0
+termination_by x.natAbs
+decreasing_by omega
+
+theorem valuation_part (x : Int) : 2^valuation x * part x = x := by
+  induction x using part.induct with
+  | case1 => simp [part_zero]
+  | case2 x hx he ih =>
+    rw [valuation, ite_eq_right hx, ite_eq_left he, part.eq_def x, ite_eq_right hx,
+      ite_eq_left he, Int.pow_succ', Int.mul_assoc, ih]
+    omega
+  | case3 x hx he =>
+    rw [valuation, ite_eq_right hx, ite_eq_right he, part.eq_def x, ite_eq_right hx,
+      ite_eq_right he]
+    simp
+
+def clock (x : Int) : Nat → Nat
+  | 0 => 0
+  | j+1 => clock x j + valuation (3*run j x+1)
+
+theorem clock_bound (x : Int) (hp : 0 < x) (ho : x%2 = 1)
+    (n : Nat) (he : ∀ i, i < n → run i x ≠ 1) :
+    3^n * 2^clock x n * run n x ≤ 10^n * x := by
+  induction n with
+  | zero => simp [clock, run]
+  | succ i ih =>
+    have hv := run_pos _ hp ho i
+    have hh := he i (by omega)
+    have hi : 3 * (2^valuation (3*run i x+1) * S (run i x)) ≤ 10 * run i x := by
+      rw [S, ite_eq_right (by omega), valuation_part]
+      omega
+    have nz : 0 ≤ (3:Int)^i * 2^clock x i :=
+      Int.mul_nonneg (Int.pow_nonneg (by decide)) (Int.pow_nonneg (by decide))
+    rw [run, clock, Int.pow_add 2, Int.pow_succ' 3, Int.pow_succ' 10]
+    calc
+      _ = 3^i*2^clock x i*(3*(2^valuation (3*run i x+1)*S (run i x))) := by ac_rfl
+      _ ≤ 3^i*2^clock x i*(10*run i x) := Int.mul_le_mul_of_nonneg_left hi nz
+      _ = 10*(3^i*2^clock x i*run i x) := by ac_rfl
+      _ ≤ 10*(10^i*x) := Int.mul_le_mul_of_nonneg_left (ih (fun k hk => he k (by omega))) (by decide)
+      _ = _ := by ac_rfl
+
+theorem short_capture (x : Int) (hp : 0 < x) (ho : x%2 = 1)
+    (n : Nat) (he : ∀ i, i < n → run i x ≠ 1)
+    (hx : 10000^n * x^4 ≤ 10368^n) : 4*clock x n ≤ 7*n := by
+  have hv := run_pos x hp ho n
+  have h1 := clock_bound x hp ho n he
+  have h2 : (3:Int)^n * 2^clock x n ≤ 10^n*x := by
+    have hh := Int.mul_le_mul_of_nonneg_left (show (1:Int) ≤ run n x by omega)
+      (Int.mul_nonneg (Int.pow_nonneg (m:=n) (show (0:Int) ≤ 3 by decide))
+        (Int.pow_nonneg (m:=clock x n) (show (0:Int) ≤ 2 by decide)))
+    rw [Int.mul_one] at hh
+    exact Int.le_trans hh h1
+  have h3 := pow_base_mono (Int.mul_nonneg (Int.pow_nonneg (by decide))
+    (Int.pow_nonneg (by decide))) h2 4
+  rw [Int.mul_pow, Int.mul_pow, ← Int.pow_mul, ← Int.pow_mul, ← Int.pow_mul] at h3
+  apply Classical.byContradiction
+  intro h
+  have h4 := two_mono _ (clock x n * 4) (show 7*n+1 ≤ _ by omega)
+  rw [Int.pow_succ'] at h4
+  have h5 := Int.le_trans (Int.mul_le_mul_of_nonneg_left h4
+      (Int.pow_nonneg (m:=n*4) (show (0:Int) ≤ 3 by decide))) h3
+  rw [Nat.mul_comm n 4, Int.pow_mul, Int.pow_mul, Int.pow_mul, Int.mul_left_comm,
+    ← Int.mul_pow] at h5
+  change 2 * (10368:Int)^n ≤ 10000^n * x^4 at h5
+  have := Int.pow_pos (m:=n) (show (0:Int) < 10368 by decide)
+  omega
+
+theorem once_one (x : Int) (i n : Nat) (hi : run i x = 1) (hin : i ≤ n) :
+    run n x = 1 := by
+  induction n with
+  | zero => rw [show i = 0 by omega] at hi; exact hi
+  | succ k ih =>
+    by_cases h : i = k+1
+    · rw [h] at hi; exact hi
+    · rw [run, ih (by omega)]
+      decide +kernel
+
+theorem short_no_return (x : Int) (hp : 0 < x) (ho : x%2 = 1) (n : Nat)
+    (hx : 10000^n * x^4 ≤ 10368^n)
+    (hnext : 4*clock x (n+1) ≤ 7*(n+1)) : 4*clock x n ≤ 7*n := by
+  by_cases he : ∀ i, i < n → run i x ≠ 1
+  · exact short_capture x hp ho n he hx
+  · have hit : run n x = 1 := by
+      apply Classical.byContradiction
+      intro bad
+      exact he (fun i hi heq => bad (once_one x i n heq (by omega)))
+    rw [clock, hit, show valuation (3*1+1) = 2 by decide +kernel] at hnext
+    omega
+
+end SignedMesh
