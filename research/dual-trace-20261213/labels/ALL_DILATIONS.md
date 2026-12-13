@@ -190,3 +190,32 @@ check selected arithmetic implications only. The constructions
 of the fields, the formal deformations, the pole estimates, and
 the resulting independence theorem have not been formalized
 in Lean here.
+
+### A Lean proof of the final denominator contradiction
+
+[Denominators.lean](Denominators.lean) proves the last arithmetic
+step in both FIRST_UNKNOWN §5 and POLE_RECORDS §5. It avoids
+recognizing rational centers in a local field. Write the finitely
+many increasing step ratios in lowest terms $B_i/A_i$, with
+a common divisor $p>1$ of the $A_i$ coprime to each $B_i$.
+Choose nearest centers from the finite 3-adic limit set.
+For each center choose integer representatives at all depths r,
+forming the center function $c_i(r)$. Then
+$$
+               3^r\mid x_i-c_i(r)\quad\text{for all large i}
+$$
+at each r. The list of transition types is finite since it records
+two center functions, $A_i,B_i$ and the bounded integer
+$A_i x_{i+1}-B_i x_i$.
+
+The theorem `Collatz.Denominators.finiteAlphabet` rules out
+any such strictly increasing integer sequence. After passing
+an initial segment every transition recurs arbitrarily late.
+Reading it at those later occurrences gives transport of the
+deviations modulo every $3^r$. Two returns to the same center
+eliminate the center at each precision and therefore give an
+exact integer equality. For one fixed return and one arbitrarily
+late return this makes arbitrarily high powers of p divide a
+fixed nonzero integer. This part is checked in Lean 4.36 with
+Std. Compactness and the proof that only finitely many limit
+points occur are written arguments.
