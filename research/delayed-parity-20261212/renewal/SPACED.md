@@ -6,9 +6,10 @@ It also covers observations at every step. We use
 [ENTROPY](../trace/ENTROPY.md), [LISTS](LISTS.md) and
 [OVERLAP](OVERLAP.md), including their stated dependencies.
 In particular the lower bound uses [FUSION (1)](../probe/FUSION.md)
-and displacement capacity as in ENTROPY §4. The S-adic Subspace
-Theorem input in OVERLAP is needed here only for a bounded
-number of observation dates.
+and displacement capacity as in ENTROPY §4. The preliminary proof in §5
+uses the S-adic Subspace Theorem input of OVERLAP when r
+stays bounded. The general proof in §§7–8 removes this
+dependency by using the marks to control the cross terms.
 
 ## 1. Statement
 
@@ -51,11 +52,12 @@ uniformly in r and m,
   Fourier entropy. Some phase choices have much smaller
   entropy when r grows, for example $b_v=1$ by ENTROPY.
 
-The upper bounds allow arbitrary fixed observation times
+**All these bounds** extend in §§7–8 to arbitrary observation times
 $0<t_1<\cdots<t_r=n$ with
 $S=\sum_{i=1}^r\sqrt{t_i-t_{i-1}}$, $t_0=0$.
 There is no condition on their spacing. We use this more
-general schedule through §3. Here and below, logarithms of
+general schedule through §3. The independent phases can also
+be replaced by independent uniform signs in the third assertion. Here and below, logarithms of
 probabilities and entropies are in bits.
 
 ## 2. Projection and the upper list
@@ -379,3 +381,169 @@ $$
 for large n, proving the assertion. The same argument
 works for independent signs with a factor of two in
 the variance bound and three in place of two in (11).
+
+## 7. A single long first gap, with arbitrary later observations
+
+We now prove the stronger assertion needed to allow every
+schedule in the lower bounds and to drop the Subspace Theorem
+dependency in §5. The phase averaging is important for this
+strengthening.
+
+Suppose the first observation occurs at time M, with
+arbitrary later observations including the terminal count
+at n. Put $k=n-M$. For every fixed $0<\delta<1$, uniformly
+in n and the later schedule, we claim
+$$
+     \rho_n(A)\ge\delta
+               \quad\Longrightarrow\quad
+              \log_2 |A|\gg_\delta \sqrt M
+                          \quad\text{as } M\to\infty.            \tag{12}
+$$
+Use a projection cutting strictly inside this first gap.
+Choose $\ell=\lfloor\eta M\rfloor$, $i=k+\ell$, where
+$0<\eta<1/8$ will be fixed sufficiently small depending
+on $\delta$. Consider
+$$
+                 k+\lceil M/2\rceil\le j<n,\qquad d=j-i.
+$$
+The first observation at horizon j is after $d+\ell$
+steps. Start with any B at level i of projected mass
+$L_{n,0}\ge\delta$. Define $L_{j,s},D_{j,s}(c)$ as
+in §4. Use the following version of (8),
+$$
+     L_{j,s}=\sum_a P_d(a)L_{i,s+a},\qquad
+     R_{j,s}=\sum_a w_d(a)L_{i,s+a}.
+$$
+We assert that (9) still holds, now with numerator error
+$O_c(\eta)+o(1)$ as $M\to\infty$.
+
+Indeed project to level i after the first d steps.
+The individual squares of (9) still give the stated
+main term, including $o(1)$ in the numerator by
+OVERLAP (5). For the cross term the prefix grades
+$a,a'$ need no longer be equal. We show that, given
+the two prefixes, its absolute value after averaging
+the phases, before any constant factor, is at most
+$$
+    \sum_g\sqrt{P_\ell(g)P_\ell(g+a-a')}
+                      \ll \exp\big(-c_0(a-a')^2/\ell\big)        \tag{13}
+$$
+for an absolute $c_0>0$. To see this, the two functions
+of the remaining binary input have affine arguments
+with odd slopes $3^a,3^{a'}$. Split each function by
+the count $g,g'$ over the next $\ell$ steps. Independent
+phase averaging annihilates terms with $a+g\ne a'+g'$
+since these first observed counts already distinguish
+the profiles. For every phase choice the function
+restricted to g on the first arm has squared norm
+$P_\ell(g)$ by the parity bijection and invertibility
+of the argument substitution. The analogous assertion
+holds on the other arm. Parseval and Cauchy–Schwarz on
+the restricted frequency set give the sum in (13).
+For its bound at least one of the two binomial arguments
+deviates from $\ell/2$ by at least $|a-a'|/2$. Split
+accordingly and apply Cauchy–Schwarz and the binomial
+tail bound.
+
+In the normalized survival main term $W_d$ of OVERLAP §3
+the weight of the pairs with $a-a'=v$ is
+$O(|v|/d)$, by the maximal binomial atom and the
+normalizer of order $\sqrt d$. Hence the average of
+(13) is $O(\ell/d)=O(\eta)$, using the summable
+Gaussian bound with that weight. The error in the
+joint survival law is $o(d^{-1/2})$ in sum norm.
+This proves the assertion about (9), uniformly in B.
+
+We need the new entropy above the projection, because
+the arbitrary schedule below i could already have
+large entropy. Iterate (10) all the way down to i.
+The gain argument of §4 still works by fixing $\eta$
+small enough that the two scaled probabilities remain
+separated for $L_{j+1,s}\ge\delta/2$. Thus
+$$
+   L_{n,0} E_{n,0}\ge
+       \sum_s P_{n-i}(s)L_{i,s} E_{i,s}
+                          +c_\delta\sqrt M.                     \tag{14}
+$$
+The distribution of $\pi_i h$ on the event $\pi_i h\in B$
+is a mixture of the corresponding conditioned laws
+at i multiplied by $3^s$, with weights
+$P_{n-i}(s)L_{i,s}/L_{n,0}$ by (2). Its entropy is
+bounded by their weighted average plus
+$\log_2(1+n-i)$. Subtracting this entropy with
+weight $L_{n,0}$ in (14) gives for M large
+$$
+   \int_{\pi_i h\in B} I_{i,n}^{\rho_n}(h)\,d\rho_n(h)
+                              \gg_\delta \sqrt M .               \tag{15}
+$$
+Indeed conditioning on this event leaves the distribution
+over each of its individual residues unchanged.
+Also $\|I_{i,n}^{\rho_n}\|_2\ll\sqrt M$ by (6), since
+there is no observation strictly inside the removed
+prefix.
+
+If (12) fails, take a sequence of lists with mass at
+least $\delta$ and $\log_2 |A|=o(\sqrt M)$. Set
+$B=\pi_i A$. The integral in (15) over A itself is at
+most $\log_2|A|+O(1)$ since the conditional information
+is bounded by the full information. By Cauchy–Schwarz
+the projected event has gained a fixed positive mass
+depending only on $\delta$. By (2) some multiplied
+image of B achieves this mass at horizon i. Its first
+observation is now after $\ell$ steps, and its log size
+remains $o(\sqrt\ell)$. Iterate a fixed number of times
+as in §5, retaining the same $\delta,\eta$. No lower
+bound on the ratio of the first gap to the whole
+horizon was used, so every iteration gives the same
+gain. This proves (12). In particular the case $M=n$
+itself covers the averaged law with one observation,
+without the spectral separation input of OVERLAP §3.
+
+## 8. Sharp order for every schedule
+
+For arbitrary positive gaps $m_u=t_u-t_{u-1}$ with
+$t_r=n$ the lower bounds of §1 and §6 hold with
+$$
+                             S=\sum_{u=1}^r \sqrt{m_u}.
+$$
+More precisely the assertions are uniform for every
+fixed mass fraction as $n\to\infty$. No extra analytical
+inputs beyond §7 and the proof of (5) are needed.
+
+To prove the claim for $\rho_n$, suppose that along
+some sequence $\rho_n(A)\ge\delta$ and
+$\log_2|A|=o(S)$. Then
+
+1. $r=o(S)$, since the maximal atom is bounded by
+   $\prod_u\sum_aP_{m_u}(a)^2\le 2^{-r}$ as in §5.
+2. $\max_u\sqrt{m_u}=o(S)$. Otherwise on a subsequence
+   project to level $n-t_{u-1}$ for a maximizing u and
+   apply (2) to find a multiplied image of the list with
+   at least the same mass. Its first gap $m_u$ tends
+   to infinity, contradicting (12).
+
+Choose an observation boundary so that the prefix and
+suffix of the schedule each have square-root sum
+$(1/2+o(1))S$, possible by the second property. Use i
+equal to the length of the suffix and $B=\pi_i A$.
+Apply the proof of (7) over the prefix segments.
+Each gap $m_u$ greater than the fixed threshold there
+contributes at least $c_\delta\sqrt{m_u}$ to
+$L_{n,0} E_{n,0}$. Indeed that proof uses the identities
+at the next observation for each j and requires no
+equality of the other gap lengths. All shorter gaps
+combined have square-root sum $O_\delta(r)=o(S)$.
+Thus the projected event has information integral
+$\gg_\delta S$. By (5) the same argument as in §5
+gives a list at i with a fixed gain in mass. Its log
+size is still of smaller order than the suffix square-root sum.
+Iterate with that suffix a fixed number of times.
+Both properties above persist under each such cut,
+and the gain gives a contradiction.
+
+Finally the concentration proof of §6 still applies.
+The largest profile mass is now
+$\prod_u\max_a P_{m_u}(a)=o(1)$ uniformly, by the
+factor $2^{-r}$ when r grows and the bound from the
+largest gap when r stays bounded. This proves the
+claim also for a single random array of phases or signs.

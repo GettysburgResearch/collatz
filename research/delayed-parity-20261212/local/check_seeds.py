@@ -1,7 +1,9 @@
 """Finite checks for ALL_SEEDS, including the prefix grid and suffix fusion."""
 
+from collections import Counter, defaultdict
 from fractions import Fraction
-from math import exp, log
+from itertools import combinations
+from math import comb, exp, log
 
 
 def tilted_constants():
@@ -78,9 +80,46 @@ def control(t, length, a):
     return covered
 
 
+def subset_counts(n, a, size):
+    """Check the exact covering and collision formulas by enumerating subsets."""
+    pairs = words(n)
+    trits = Counter((q, c % 3**q) for q, c in pairs)
+    support = defaultdict(set)
+    retained = [[] for _ in range(a + 1)]
+    all_outputs = [[] for _ in range(a + 1)]
+    for seed in range(a + 1):
+        for q, c in pairs:
+            y = 3**q * seed + c
+            if y % 2 == 0:
+                continue
+            all_outputs[seed].append(y)
+            if 3**q * seed <= n * 2**n or c > n * 2**n:
+                continue
+            if trits[q, y % 3**q] * 3**q > n * comb(n, q):
+                continue
+            assert seed not in support[y]
+            support[y].add(seed)
+            retained[seed].append(y)
+        assert len(all_outputs[seed]) == 2**(n - 1)
+
+    covered = collisions = 0
+    for chosen in combinations(range(a + 1), size):
+        histogram = Counter(y for seed in chosen for y in retained[seed])
+        covered += len(histogram)
+        collisions += sum(v * (v - 1) for v in histogram.values())
+    assert covered == sum(comb(a + 1, size) - comb(a + 1 - len(v), size)
+                          for v in support.values())
+    assert collisions == comb(a - 1, size - 2) * sum(
+        len(v) * (len(v) - 1) for v in support.values())
+    return collisions
+
+
 if __name__ == "__main__":
     tilted_constants()
     total = sum(control(t, length, 19)
                 for t in range(1, 7) for length in range(1, 8 - t))
     assert total > 0
     print(f"ALL_SEEDS threshold identities and {total} fused pairs passed")
+    collisions = sum(subset_counts(n, 15, 3) for n in range(2, 9))
+    assert collisions > 0
+    print(f"SPARSE_SEEDS and SEED_WINDOW subset identities with {collisions} collisions passed")

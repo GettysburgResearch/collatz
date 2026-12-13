@@ -142,11 +142,12 @@ odd departures on n steps. Use natural logarithms.
   $O(\sqrt{rL})$ for joint phases of r prescribed odd counts and
   the terminal quantity, with boundedly many observation dates
   per $L^\eta$ consecutive dates for any fixed $\eta>0$.
-  **[Regular observations](SPACED.md)** give a matching
-  lower bound at $n=rm=L-1$ for counts observed every m
-  dates. With probability tending to one for a joint array
-  of independent signs, the log list size for every fixed
-  fraction is of order $r\sqrt m=\sqrt{rn}$.
+  **[Full periods with observations](SPACED.md)** give the
+  sharp order for every schedule of grades ending at $n=L-1$.
+  For each fixed fraction, with probability tending to one
+  for a joint array of independent signs, the log list size
+  is of order $\sum_i\sqrt{m_i}$ where $m_i$ are the gaps.
+  Equal spacing gives $\sqrt{rn}$ at r marks.
 * [Strict inverse pressure](PRESSURE.md) gives an exponential-scale
   count at a fixed odd proportion p up through $.50349$ at
   record slope $.565$, uniformly in every target prime to three.

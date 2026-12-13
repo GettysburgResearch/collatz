@@ -27,6 +27,18 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
+* **[SEED_WINDOW](SEED_WINDOW.md)** gives a sharp normal
+  transition for the fraction of all seed-word pairs
+  yielding distinct outputs of exact denominator $2^n$,
+  on the entire real line. At $\log(A/M)=\nu n+o(\sqrt n)$
+  for M seeds through height A, the best fraction is
+  $1/2+o(1)$ and a uniform subset attains it in probability.
+* **[SPARSE_SEEDS](SPARSE_SEEDS.md)** gives matching upper
+  and random-subset lower bounds when the number of
+  selected seeds is exponentially smaller than the full
+  interval. It sharpens the height cutoff for the portion
+  of an ordinary simple path giving at most order
+  $2^n/\sqrt n$ distinct dyadic outputs.
 * **[ALL_SEEDS](ALL_SEEDS.md)** determines a sharp growth
   threshold for the union of exact-denominator affine outputs
   over all integer seeds through $e^{cn}$. Let $H(p_*)=p_*\log3$

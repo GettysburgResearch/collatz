@@ -360,3 +360,11 @@ of PR 232's cancellation theorem for component labels. It
 allows any bounded label unchanged on each step above a
 moving threshold Y, with a negative power of $\log(X/Y)$
 as the error on the first X starts.
+
+[First passage on two clocks](CLOCK.md) gives a local law
+in sum norm at a moving floor. [Finite quotients](QUOTIENT.md)
+classifies all joint modular observations of time and
+odd count that become uniform, even with the arrival state
+and a polynomial phase retained. Time alone can fail
+uniformity at a modulus of order the fourth root of
+the log ratio between the input scale and the floor.

@@ -256,5 +256,14 @@ None of them settles the Collatz conjecture.
   of labels in CAPACITY. [Tests](check_small.py) check
   1,134 physical classes and 84,240 thinning masks.
 
+* [GAP_CLASSES](GAP_CLASSES.md) gives the same small-class
+  law with a fixed number k of geometric gaps and
+  normalization $\sqrt{2k}$. This version averages over the
+  physical seed. Eligibility of a signed shift depends on
+  source bits, and late arrivals into the candidate list
+  are controlled by grade tails. [Tests](check_gap_classes.py)
+  check 19,944 signed shifts, 6,579 equal-grade comparisons
+  and 2,693 eligible fusions.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.
