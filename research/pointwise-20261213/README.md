@@ -41,6 +41,14 @@ with $x_t\equiv11\bmod12$ on scales comparable to each large
 convergent denominator $Q$. Under $C<15c$ there is a corresponding
 family of exact fivefold returns.
 
+[PACKING](sc/PACKING.md) gives multiplicity without a growth
+envelope. For a convergent denominator $Q$ put $H=Q^2/m_n$.
+If $H$ is large, at least $c\log H$ ninefold rises on the tail
+have disjoint endpoints and duration at most $2Q+3$. Either there
+is a sixteenfold rise within that duration or there are at least
+$H/128-4$ disjoint exact $8X+1$ and $9X+2$ returns as above,
+starting at $X\le512m_n$ for $n\ge1$.
+
 **Next question.** Can the identities at *different* shifts hold on
 the same orbit? A calculation on a single pair is insufficient.
 Fast escape, and sufficiently irregular slow escape, remain possible
@@ -85,11 +93,22 @@ $(2/3)2^{-\lfloor k/8\rfloor}$ and $(5/6)2^{-\lfloor k/8\rfloor}$.
 For escape the resulting components are pairwise disjoint. The
 pointwise implication needs no assumption about typical parity bits.
 
+### Allowing the inserted word to change
+
+[BRIDGE](peers/BRIDGE.md) gives a different construction. Compare
+$x$ with $y=\lfloor x/13\rfloor$. Restore $X=13Y+12$ and equal
+odd counts at unboundedly many boundaries. This transfers failure
+and gives disjoint escapes. Any pair of prescribed finite words
+can be inserted at synchronized positions in such a block with
+linear overhead. Even an arbitrary first prefix at any starting
+residue modulo 13 extends to such a boundary in linear length.
+These finite properties hold because one can **choose** the
+connecting bits. They exhibit the limitation of factor tests.
+
 **Missing step.** These implications neither produce a positive
 integer with such a stream nor force a least failure to have one.
-The next substantive extension would allow the inserted word to
-change at each occurrence while maintaining an integral smaller
-companion. Agreement for arbitrarily long *changing* finite inputs
+The open issue is to force the required joins along the stream
+of one fixed ordinary start. Agreement for arbitrarily long *changing* finite inputs
 would not suffice.
 
 ## 3. A cycle cannot stay near fourfold spread
