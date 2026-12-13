@@ -105,6 +105,16 @@ of p odd departures, the sum of $a_i-2$ over dates with
 $3\le a_i\le\kappa\log_2 p$ exceeds $p/(5\cdot 10^9)$,
 for every fixed $\kappa>0$. This is a weighted count.
 
+[DENSITY](cycle/DENSITY.md) uses a finer exact computation
+and a choice of how to group six pieces. Every sufficiently
+long segment of p distinct odd departures satisfies
+$$
+ \max(\#\{x_i>p^{2.001}\},\#\{a_i\ge3\})>10^{-11}p .
+$$
+Thus the upper bound $x_i=O(i^2)$ alone forces a positive
+lower density of dates with division by eight or more.
+No external clock theorem enters this result.
+
 ## 1. How few even steps could an escape have?
 
 [TRAJECTORIES](escape/TRAJECTORIES.md) gives, on every fixed escape,
@@ -236,6 +246,7 @@ From this directory use Python 3.11 or later with NumPy and a C++17 compiler wit
     python -B cycle/check_transfer.py
     python -B cycle/check_binary.py
     python -B cycle/check_triples.py
+    c++ -O3 -std=c++17 cycle/check_density.cpp -o /tmp/check_density && /tmp/check_density
     c++ -O3 -std=c++17 cycle/check_six.cpp -o /tmp/check_six && /tmp/check_six
 
 The estimates still permit an escape with an irregular positive

@@ -146,6 +146,7 @@ require at least one undeleted departure between stretches,
 including cyclically. Increasing means $3^q>2^a$ for q letters
 of sum a. The proof does not bound the intervening heights
 or the duration of the remaining excursion.
+
 ### Proof of (3)
 
 Suppose on a subsequence $W\le R^{-1-e}$ for some
@@ -187,7 +188,7 @@ $$
         u_i=1+h_i-t_i\ge0,\qquad
         u_i\le D+(\gamma/g)h_i .                                  \tag{4}
 $$
-Write the i-th term as $P_i/(2^{K_i}Q_i)$ with positive
+For finite $h_i$ write the i-th term as $P_i/(2^{K_i}Q_i)$ with positive
 $P_i=R^{o(1)}$ and $Q_i=R^{u_i+o(1)}$ by the preceding divisibility.
 
 We claim that the relative error of the first j terms is at least
