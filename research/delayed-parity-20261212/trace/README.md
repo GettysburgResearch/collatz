@@ -301,3 +301,9 @@ on the prefix. The two-step control already detects the
 shorter denominator. The proof uses only the binomial bound
 on this prefix. In (9) the higher-digit phase really has
 the shorter denominator, giving the separate signed check.
+
+[Fourier entropy](ENTROPY.md) gives matching square-root
+bounds for the entropy of the squared transform, uniformly
+over arbitrary phases on the grades. A code using intervals
+of dates captures all but a fixed small mass on a common
+list of $2^{O(\sqrt n)}$ frequencies.

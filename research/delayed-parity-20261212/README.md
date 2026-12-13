@@ -118,7 +118,11 @@ the obstacle is a large entry whose address moves with the date.
   locates all Fourier coefficients of order $1/\sqrt n$ in the
   finite parity sign. [Energy at moving thresholds](trace/MASS.md)
   controls the smaller coefficients, yielding [asymptotics](trace/MOMENTS.md)
-  for every Fourier moment above two.
+  for every Fourier moment above two. The [Fourier entropy](trace/ENTROPY.md)
+  has order $\sqrt n$. The [second moment at critical width](local/EDGE.md)
+  of the interval-averaged sign has order $n^{-1/4}$. For
+  [agreement at a random translation](trace/SHIFTS.md) the
+  [varying width](trace/WIDTH.md) gives a Brownian limit.
 
 * [One late grade](renewal/README.md) tests convergence by
   counting $q_n=n/2$ in an interval of ratio $4/3$ after a
@@ -241,7 +245,8 @@ above $4s$. The following results have different scopes.
   After a single deletion of $O(M+s^{1/3-0.0001})$ dates,
   $O_\delta(p/H)$ bounds the count **summed over an interval of
   H shifts**. This gcd result needs no Vojta or abc assumption.
-* For $M=o(p)$ the upper period exponent is below 0.38997 by
+* For $M=o(p)$ the proposed upper period exponent is below 0.38344 by
+  [PROJECTED](period/PROJECTED.md), sharpening
   [GROUPED](cycles/GROUPED.md). A lower bound $p\ge s^{1/3-o(1)}$
   follows from the separate **unverified** numerical irrationality
   bound in [Chudnovsky, Theorem 11.1](https://arxiv.org/html/2610.28079v1#S11).

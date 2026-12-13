@@ -1,4 +1,4 @@
-"""Check the suffix cut, folded spacing and Fourier multiplier in APERTURE."""
+"""Check the suffix cut, folded spacing and Fourier multiplier in APERTURE and CORNER."""
 from cmath import exp
 from itertools import product
 from math import pi, sin
@@ -36,6 +36,30 @@ def check_cut(n):
                 assert not candidates
 
 
+def check_adaptive(n):
+    for word in product((0, 1), repeat=n):
+        records = cuts(word)
+        for scale in range(1, n + 1):
+            def crossed(i):
+                return 3**sum(word[i:]) * 2**scale <= 2**(n - i)
+
+            index = next((i for i in reversed(records) if crossed(i)), None)
+            possible = []
+            for i in records:
+                suffix = cuts(word[i:])
+                if not crossed(i):
+                    continue
+                if len(suffix) > 1:
+                    h = suffix[1]
+                    if crossed(i + h):
+                        continue
+                    assert 2**(n - i) <= 2**(scale + h) * 3**sum(word[i:])
+                possible.append(i)
+            assert possible == ([] if index is None else [index])
+            if index is None:
+                assert not crossed(0)
+
+
 def check_spacing(n):
     for q in range(n + 1):
         mod = 3**q
@@ -70,6 +94,7 @@ def check_multiplier():
 if __name__ == "__main__":
     for length in range(1, 10):
         check_cut(length)
+        check_adaptive(length)
         check_spacing(length)
     check_multiplier()
-    print("Aperture suffix cut and spacing through n=9, box multipliers checked.")
+    print("Aperture suffix cuts and spacing through n=9, box multipliers checked.")

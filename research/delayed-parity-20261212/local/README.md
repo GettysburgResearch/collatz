@@ -27,6 +27,12 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
+* **[CORNER](CORNER.md)** treats simultaneous ternary depth
+  k and real aperture $e^m$. On either parity class of
+  numerators the corresponding stationary squared Fourier
+  mass is asymptotic to $2\sqrt{\min(m/\nu,2k)/\pi}$.
+  Each cutoff controls the other beyond a transition
+  of square-root scale.
 * **[APERTURE](APERTURE.md)** gives the exact growth
   $2\sqrt{m/(\pi\nu)}$ of the stationary squared Fourier
   sum up to real frequency $e^m$ with all ternary depths

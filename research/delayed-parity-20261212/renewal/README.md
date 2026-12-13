@@ -111,6 +111,15 @@ odd departures on n steps. Use natural logarithms.
   $0<p<2/(1+3^{2/q})$. This includes strong moments above
   two, source progressions and a logarithmic-order expansion
   with error $e^{-c\log^2 n}$, using [LINEAR](../trits/LINEAR.md).
+* **[Sharp threshold near the fair bias](NEAR.md)** gives
+  the exact strong $L^s$ threshold for the ternary density
+  when $|p-1/2|$ is small. This includes critical moments
+  above two on the lower-bias side, the endpoint power
+  tail and its constant, and subcritical expansions and
+  source progression bounds. The [grade barrier proof](BARRIER.md)
+  uses the analytical inputs in [trits/BARRIER](../trits/BARRIER.md)
+  and [LINEAR](../trits/LINEAR.md). The neighborhood size is
+  not effective.
 * [Strict inverse pressure](PRESSURE.md) gives an exponential-scale
   count at a fixed odd proportion p up through $.50349$ at
   record slope $.565$, uniformly in every target prime to three.
@@ -146,6 +155,9 @@ Run with `python3 -B check_interior.py`.
 [Digit-list checks](check_lists.py) verify a clock inequality
 on a compact interval and test conditional products, cyclic
 digit groups and reversed lifts. Run with `python3 -B check_lists.py`.
+[Blocked checks](check_near.py) test the root cut and signed
+source comparison at all grades of small blocks. Run with
+`python3 -B check_near.py`.
 [Pressure checks](check_pressure.py) enclose the numerical
 tangents with rationals and test the record splits and stopped
 multipliers. Run with `python3 -B check_pressure.py`.
