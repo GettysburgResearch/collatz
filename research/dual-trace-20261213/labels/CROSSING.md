@@ -170,3 +170,19 @@ Thus low initial slopes are impossible even when the formal
 arc has a strictly smaller slope than the initial drop of a
 chosen relation. The remaining question concerns drops above
 $\log_2 3$.
+
+## 5. Checked arithmetic
+
+[Heights.lean](Heights.lean) checks the floor inequality and
+absence of roots in (4), the three-index arithmetic of §1, and
+a finite-window form of the last contraction, with Lean 4.36
+and Std. For the latter, the maximum in §4 can be restricted to
+$s-C_3(q+1)\le j\le s$ because only that many shifts occur in
+the polynomial and its fixed auxiliary rational functions.
+Fix q with multiplier below one and enlarge that multiplier if
+needed to a rational a/b below one. After increasing the starting
+index and clearing the denominator b this gives the hypotheses
+of `no_positive_heights`. Its proof shows by descent on an integer
+bound that the heights would vanish eventually. The function
+field estimates and all formal series arguments are written
+proofs outside this Lean module.
