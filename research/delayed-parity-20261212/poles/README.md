@@ -102,4 +102,13 @@ or rules out a primitive positive cycle of unknown length.
   through the indicated strict-cone results.
   [check_arrival.py](check_arrival.py) checks 26,762
   arrivals through shortcut time 32, 439 strict cells
-  and 96 signed coefficients in a finite field.
+  and 480 signed coefficients in a finite field.
+* [RESONANCES](RESONANCES.md) extends the size and time
+  series to both clock phases. For every B it gives a
+  sum over frequencies near possible poles with error
+  $O_B((\log X)^{-B})$, uniformly in both phases for
+  $1\le x\le X$. The amplitudes are signed sums over
+  starts through $\exp((\log X)^\epsilon)$, with no
+  delay limit imposed unless using the damped version.
+  The finite checks in check_arrival.py include five
+  different odd-count weights.

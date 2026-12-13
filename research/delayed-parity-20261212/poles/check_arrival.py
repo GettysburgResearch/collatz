@@ -1,4 +1,4 @@
-"""Finite identities in ARRIVAL.md, including the exact first maximum.
+"""Finite identities in ARRIVAL.md and RESONANCES.md, including the exact first maximum.
 
 The times are complete through N by backward generation. The series
 identities are checked by rational reduction modulo a prime exceeding
@@ -36,17 +36,29 @@ def arrivals():
 
 
 def signed(rows):
+    count = 0
+    odds = {1: 0}
+    for row in rows[1:]:
+        for x in row:
+            odds[x] = (x % 2) + odds[step(x)]
     for s in range(3):
-        coeff = [sum(reciprocal(x, 1 + s) for x in row) % P for row in rows]
-        base = (1 + 3**s) * reciprocal(2, 1 + s)
-        for n in range(1, N + 1):
-            lhs = coeff[n] - base * coeff[n - 1]
-            rhs = -(n == 2)
-            for x in rows[n - 1]:
-                rhs += 3**s * ((3 * reciprocal(2 * x - 1, 1 + s)
-                                if x % 3 == 2 else 0)
-                               - reciprocal(2 * x, 1 + s))
-            assert (lhs - rhs) % P == 0
+        for v in (1, -1, 2, 3, 17):
+            def mass(x):
+                return pow(v, odds[x], P) * reciprocal(x, 1 + s)
+
+            coeff = [sum(mass(x) for x in row) % P for row in rows]
+            base = (1 + v * 3**s) * reciprocal(2, 1 + s)
+            for n in range(1, N + 1):
+                lhs = coeff[n] - base * coeff[n - 1]
+                rhs = -v * (n == 2)
+                for x in rows[n - 1]:
+                    rhs += v * pow(v, odds[x], P) * 3**s * (
+                        (3 * reciprocal(2 * x - 1, 1 + s) if x % 3 == 2 else 0)
+                        - reciprocal(2 * x, 1 + s)
+                    )
+                assert (lhs - rhs) % P == 0
+                count += 1
+    return count
 
 
 def cut(x):
@@ -97,7 +109,7 @@ def decomposition(rows):
 if __name__ == "__main__":
     assert __debug__
     rows = arrivals()
-    signed(rows)
+    checked = signed(rows)
     roots, cells = decomposition(rows)
     print(f"{sum(map(len, rows))} arrivals through shortcut time {N}, "
-          f"{roots} roots, {cells} strict cells, {3 * N} signed coefficients")
+          f"{roots} roots, {cells} strict cells, {checked} signed coefficients")
