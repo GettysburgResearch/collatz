@@ -112,5 +112,15 @@ None of them settles the Collatz conjecture.
   together. [Tests](check_weak.py) check 117 cross terms,
   155 tilted words and 243 square majorants.
 
+* [AFFINE](AFFINE.md) separates the trit law of bias $3/4$
+  from every image $2^d x+h$ for integer $d\ge0$ and nonzero
+  integer h. [SHAPE](SHAPE.md) obtains an exact tail measure
+  common up to normalization to the signed eigenfunctions and
+  the centered Poisson solution. The same measure controls
+  the squared trit differences at high levels. It includes
+  the original tilted law and a nonzero part singular to it.
+  [Tests](check_shape.py) exercise 1,680 alignments, 244
+  equal-depth collisions and 363 covariance identities.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.

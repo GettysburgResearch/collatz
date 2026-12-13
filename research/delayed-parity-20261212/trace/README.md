@@ -233,6 +233,6 @@ strictly positive normalized growth using negative inputs.
 
 [Tripling separation](SEPARATION.md) shows that two masked
 terminal parity Fourier coefficients related by $3^D$, for
-D between two and any bounded multiple of the word length,
+D on any fixed positive proportional scale in the word length,
 cannot both have polynomial size. It uses the classical
 Subspace Theorem and a fair-bit run estimate.

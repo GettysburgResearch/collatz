@@ -8,11 +8,11 @@ $$
      \left|\mathbb E_x 1_{Q_m(x)=q}\sigma_m(x)
                 \exp(-2\pi i h x/2^{m+1})\right|.
 $$
-For any $A>0$, fixed $C>2$, uniformly for odd h and
-integers $2m\le D\le Cm$,
+For any $A>0$, fixed $0<\delta<C$, uniformly for odd h and
+integers $\delta m\le D\le Cm$,
 $$
  \boxed{\displaystyle
-             \min\{a_m(h),a_m(3^D h)\}\ll_{A,C} m^{-A}.}          \tag{1}
+             \min\{a_m(h),a_m(3^D h)\}\ll_{A,C,\delta} m^{-A}.}          \tag{1}
 $$
 The onset is ineffective. This gives a useful mean-square
 bound **over translations at each such slope**, without
@@ -23,7 +23,7 @@ $$
  \mathbb E_c\left(\sum_{q,r}
     \left|\mathbb E_X 1_{Q_m(X)=q,\ Q_m(Y)=r}
                  \sigma_m(X)\sigma_m(Y)\right|\right)^2
-                     \ll_{A,C} m^{-A}.}                          \tag{2}
+                     \ll_{A,C,\delta} m^{-A}.}                          \tag{2}
 $$
 This is different from the estimate with a supremum over
 translations and a slope average in [DUAL](../probe/DUAL.md).
@@ -235,7 +235,10 @@ start from last to first, dropping subsequent existence
 requirements. Choose d fixed and large. For precision,
 (4) gives $\mathbb E[\beta^W 1_{\{W\le C_A\log m\}}]
 \ge m^{-2A}/2$ by increasing $C_A$. So there is a path
-with fewer than d successes as well as the bound on W.
+with fewer than d successes as well as the bound on W. We can also require
+$\max_{t\le J}|A_t-t|\le m^{2/3}$ by Hoeffding and
+a union bound, since the discarded probability is smaller
+than any polynomial.
 Each observation of $R+1<B$ dates can cut at most one
 later maximal long run at its start, and the final R dates
 can account for only boundedly many long exits. Thus the
@@ -262,6 +265,13 @@ $$
             |c_i|\le 2^{O_A(\sqrt m\log m)} .                    \tag{7}
 $$
 This includes the last term even if it is kept separately.
+The extra condition on counts gives, for every term,
+$$
+                 p_i=(m+1-b_i)/2+O_A(m^{2/3}).                   \tag{8}
+$$
+Indeed it gives this first for each jump, then after grouping
+since an interval used there has length $O_A(\sqrt m\log m)$.
+The final single term uses $b_i=0$, $p_i=A_J+1$.
 
 ## 5. Separating two descriptions
 
@@ -274,10 +284,20 @@ the notation of SEPARATED. The sum vanishes modulo
 $2^{m+1}$.
 
 No zero subsum minimal by inclusion can meet both lists.
-Otherwise the nonempty sum of its terms from the second
-list has no vanishing subsum and is divisible by $3^D$.
-By [SEPARATED (4)](../slopes/SEPARATED.md) at three it
-has 3-order at most $m+1+o(m)$, a contradiction.
+Indeed within a minimal vanishing subsum all the $b_i$
+are equal up to $o(m)$. A linear gap in the ordered list
+would give a nonempty proper subsum on the lower side
+with 2-order at least the first b on the upper side.
+By [SEPARATED (4)](../slopes/SEPARATED.md) at two it has
+2-order at most the smallest b on the lower side plus
+$o(m)$, impossible. There are only boundedly many terms.
+Therefore by (8) the original $p_i$ in this minimal
+subsum also agree up to $o(m)$, say with p. If it met
+both lists, the nonempty sum of its terms from the
+second list would have no vanishing subsum and would be
+divisible by three to order at least $p+D-o(m)$ because
+of the first list. By SEPARATED (4) at three it has
+3-order at most $p+o(m)$, a contradiction.
 Delete zero subsums until none remain. Each list still
 sums to an odd integer, so there is at least one 2-adic
 unit. Applying the same bound at two shows that the total
