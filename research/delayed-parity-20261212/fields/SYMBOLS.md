@@ -51,7 +51,8 @@ finite polynomial rings is not an assumption.
 * With no observation, all but $O_A(\log^2 L)$ of the L
   available bits can be read as jointly fair signs with error
   $O_A(L^{-A})$. Section 5 shows that **some diverging loss
-  is necessary**. The optimal loss is open.
+  is necessary**. [RANK](RANK.md) sharpens the statement
+  to every diverging loss for convergence in probability.
 * Even conditional on the first k shortcut parities, use
   any $d\le L-k-C\log^2 L$, since $B=2^{L-k}$ exactly.
   One may also retain any side observation with at most

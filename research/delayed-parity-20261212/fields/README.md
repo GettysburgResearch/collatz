@@ -1,4 +1,4 @@
-# Quadratic characters along ordinary Collatz trajectories
+# Characters along ordinary Collatz trajectories
 
 **PROPOSED written results.** A transfer of the punctured-line
 argument in [Jared Duker Lichtman, A short proof of the twin prime
@@ -9,6 +9,77 @@ tested Collatz state becomes an affine linear polynomial over a
 prime field, with its actual carries retained. The resulting
 character estimate uses the classical Weil bound. No conjecture
 about primes or new cohomological estimate is assumed.
+
+## Reading guide
+
+The results here are proposed written arguments. Collatz
+remains open. The distinction between a fixed orbit, a changing
+finite path, a uniform input and a sampled character matters.
+
+**Ordinary integer information.** [FAILURE](FAILURE.md)
+adds a computable integer to the terminal state which
+is zero on unrepeated paths and on paths reaching the
+standard cycle. The entropy of this corrected integer
+at late dates has coefficient $(1-d_1)/2$ on
+$\log_2\log_2 N$, with $d_1$ the density reaching one.
+A sublogarithmic estimate in that scale remains missing.
+[RADICAL](RADICAL.md) proves that, with high probability
+on a uniform octave, all sufficiently large prime factors
+of each odd state are simple and disappear through the
+first visit to an arbitrarily slowly growing floor.
+The theorem leaves fixed exceptional starts uncontrolled.
+
+**One prime shared by many observations.** Below we fix
+an initial parity word, retain its high integer parameter,
+and use the classical Weil bound. With a much larger prime,
+[SYMBOLS](SYMBOLS.md) and [RANK](RANK.md) give a sharp
+threshold for reading the first odd states as Legendre
+signs. [SUFFIX](SUFFIX.md) handles arbitrary schedules.
+At the critical spacing the obstruction involves the
+maximum of a Brownian motion. [MEET](MEET.md) calculates
+an early coincidence law at equal odd indices.
+
+**One long simple path.** [ORBIT](ORBIT.md) bounds the
+rank of prime valuations on any positive-density set of
+dates, modulo every prime. Here N counts odd states,
+with starting log height $O(N)$. The rank is at least
+a constant times $(\log N)^{3/2}\sqrt{\log\log N}$.
+[STEINHAUS](STEINHAUS.md) gives a single computable
+completely multiplicative circle character with all
+finite blocks distributed like independent Haar on any
+escaping path. [MODULUS](MODULUS.md) gives versions
+with a uniform finite-field character, including a
+polynomial bound on the size of the field.
+
+**A prescribed growing modulus, allowing repeated states.**
+At primes, [RATIONAL](RATIONAL.md) and [BLOCKS](BLOCKS.md)
+identify the complete joint limits of the exponents and
+character values via rational periodic words. Their
+resonances may include negative or nonintegral phases on
+changing positive paths. [CLOCK](CLOCK.md) separates the
+character of the cumulative power of two from these limits.
+At powers of two or three, [WILD](WILD.md) shows that
+the first nonzero derivative of each rational product
+changes the required precision. A single-coordinate
+test can miss strong dependence. [DEPTH](DEPTH.md)
+solves the realization problem at two when the conductor
+exponent is sublinear in the sample size. [INCOMING](INCOMING.md)
+exhibits a further dependence on the preceding word at three.
+
+Each note gives the map, quantifiers and proof inputs.
+The finite checks here can be run in this directory
+with assertions enabled.
+
+```sh
+for test in check_*.py; do python3 -B "$test" || exit 1; done
+```
+
+These are bounded algebra and counting tests only. For
+example `check_wild.py` computes exact finite character
+errors by orthogonality and `check_incoming.py` samples
+finite backward words to test the ternary entry identity.
+They do not certify the asymptotic estimates or any all-time
+claim about a positive orbit.
 
 ## 1. A sharp limit on the number of independent readings
 
