@@ -243,3 +243,8 @@ asymptotic $\sqrt{N/\pi}$ for the sum of squared absolute
 [Paper 95](https://rstation.ai/problems/collatz/papers/95)
 constants on positive indices prime to six through $2^N$.
 This sharpens the upper bound of PR 229.
+
+[Sharp logarithmic decay](PRIMITIVE.md) bounds each constant
+at a positive primitive index h by $O(1/\log h)$ for $h>1$
+and gives a product formula along sequences attaining this
+order. The contributing scale is localized to bounded width.

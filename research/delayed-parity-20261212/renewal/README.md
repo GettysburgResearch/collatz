@@ -78,6 +78,17 @@ odd departures on n steps. Use natural logarithms.
   $\epsilon>0$, in strict inverse counts. The estimates hold
   uniformly over all targets and displacement intervals. The
   trit input here is [TAO (1)](../harmonic/TAO.md).
+* [Single input classes](BURN.md) give the same relative
+  estimate on prescribed progressions, and the lower-tail
+  test can fix arbitrary initial bits of length
+  $o(\sqrt n\log n)$ with the stated grade correction.
+  [Interior windows](INTERIOR.md) allow prescribed parity
+  letters in $o(\log n)$ windows of length $n^{2/3-\tau}$
+  outside the last $n^{2/3-\tau/2}$ dates, at a strict
+  central grade and any target prime to three. Each event
+  has probability within a factor $1+o(1)$ of that on a
+  uniform word of the same grade. These statements use
+  [PROGRESSIONS](../local/PROGRESSIONS.md).
 * [Gaussian tails](TAILS.md), [mergers](MERGERS.md) and
   [sharp moments](SHARP.md) give matching upper and lower bounds
   at each strict record target coprime to three. The limiting
@@ -117,6 +128,9 @@ and grouped trit labels. Run with `python3 -B check_cone.py`.
 [Renewal checks](check_jets.py) verify the primitive splits and
 finite Taylor residual with rational weights.
 Run with `python3 -B check_jets.py`.
+[Window splits](check_interior.py) keep the marked letters and
+displacement at the exact cuts and check individual input classes.
+Run with `python3 -B check_interior.py`.
 [Pressure checks](check_pressure.py) enclose the numerical
 tangents with rationals and test the record splits and stopped
 multipliers. Run with `python3 -B check_pressure.py`.

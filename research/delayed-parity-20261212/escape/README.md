@@ -20,6 +20,13 @@ remains open.
   The threshold remains ineffective. The proof uses a weighted
   Subspace Theorem estimate for all translates of a primitive
   Laurent polynomial relation.
+* [PATCHES](PATCHES.md) allows a positive fraction of
+  unrestricted bits in aligned n-blocks. For every fixed r,
+  no common $O(n)$-bit reference can serve every aligned block
+  of an escaping tape at arbitrarily large n using at most r
+  pieces of copied substrings or their powers plus literal
+  pieces totaling at most $0.31n$ bits per block. This uses
+  the arithmetic estimate in HEIGHT_COST.
 * [DYADIC](DYADIC.md) gives an **unconditional computable
   count** of dyadic scales where the finite height bound can
   fail at fixed tolerance. This uses the interval theorem of
