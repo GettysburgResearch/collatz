@@ -184,3 +184,37 @@ use rational elimination, including control matrices with an extra
 loop, an extra two-cycle, a pinned tree or an open chain. Those graphs
 are controls only. The estimates and the limit above are written
 arguments. No asymptotic statement follows from the sample values.
+
+## 5. Counting components when either kind may be infinite
+
+For $u>0$ let $A_N(q,u)=u\,\partial_u\log Z_N(q,u)$. This is a
+rational expression in q and u. With the order of limits as written,
+$$
+ \begin{aligned}
+ \#\mathcal E&=\lim_{u\to\infty}\lim_{N\to\infty} A_N(q_N,u),\\
+ \#\mathcal C&=\lim_{u\to\infty}\lim_{N\to\infty}
+                          (A_N(1,u)-A_N(q_N,u)).
+ \end{aligned}                                                   \tag{6}
+$$
+Either answer can be infinite, including the first when the second
+is finite. Indeed at fixed positive u local uniform convergence in
+(1) allows differentiation, and the limit products have no zero there.
+The difference cancels the escaping terms **at finite u**, leaving
+$\sum_{C\in\mathcal C}u r(C)/(1+u r(C))$. The first expression gives
+the same formula on $\mathcal E$. Each summand increases to one,
+so apply monotone convergence. Taking the u limit first in either
+finite positive definite matrix would just give N, losing the
+separation.
+
+There is an additional one-limit formula when only the cycles
+are of interest. With $R$ as in §2,
+$$
+              \#\mathcal C=\lim_{N\to\infty}
+                       \operatorname{Tr}(R(1)-R(q_N)).
+$$
+Indeed the uncompressed kernel dimension difference equals the
+number of extra cycles contained in the finite interval, since
+the open trees each cancel one dimension. By (5) the absolute
+trace error is at most $16N^{-5}+16/N$. In particular rounding
+the rational trace recovers the exact finite count for $N\ge33$.
+This does not give an upper bound for future cutoffs.
