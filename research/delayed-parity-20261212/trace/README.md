@@ -282,3 +282,22 @@ for expected Hamming distance.
 [Averaging width](WIDTH.md) gives a Brownian limit for
 the agreement function as a translation interval crosses
 the critical width.
+
+[Conditional laws](CONDITIONAL.md) allow all except a
+slowly growing number of top bits of the translation to
+be fixed at a typical value. For a random interval of
+translations at critical width they identify the centered
+distribution inside the interval.
+
+The [finite controls](check_profiles.py) work in the exact
+dyadic cyclotomic rings through n = 7. They check 3,586
+masked coefficients, 11,260 splits at full precision,
+1,757 splits of a higher-digit phase, 3,550 squared-mass
+projections, 510 translation identities and 14 orders of three.
+
+**Correction to the early draft through 4ff900eb.**
+[TERMINAL (5)](TERMINAL.md) requires the full denominator
+on the prefix. The two-step control already detects the
+shorter denominator. The proof uses only the binomial bound
+on this prefix. In (9) the higher-digit phase really has
+the shorter denominator, giving the separate signed check.

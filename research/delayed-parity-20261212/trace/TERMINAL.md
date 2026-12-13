@@ -73,13 +73,19 @@ and $m=\lfloor D/5\rfloor$. Cut into a prefix of length
 $n-m$ and a suffix of length m. The joined intercept formula
 gives
 $$
-  M_{n,q}(h)=\sum_{j=0}^m M_{n-m,q-j}(h)\,
-                       M_{m,j}(h3^{-q+j}) .                      \tag{5}
+  M_{n,q}(h)=\sum_{j=0}^m L^{(n)}_{n-m,q-j}(h)\,
+                       M_{m,j}(h3^{-q+j}),                       \tag{5}
+$$
+where the prefix sum retains the **full denominator**:
+$$
+  L^{(n)}_{l,b}(h)=2^{-l}\sum_{w:|w|=l,\ Q_l(w)=b}
+                     e([h3^{-b} C_w]_{2^{n+1}}/2^{n+1}).
 $$
 Indeed the first intercept gets multiplied by $3^j$ and
-the second by $2^{n-m}$, with the total character frequency
-$h3^{-q}$. Use zero for missing grades. Each prefix
-coefficient is $O(n^{-1/2})$ by the binomial bound.
+the second by $2^{n-m}$, with total character frequency
+$h3^{-q}$. Only the suffix phase reduces to its own
+length. Use zero for missing grades. Each prefix sum is
+bounded by $\pi_{n-m}(q-j)=O(n^{-1/2})$ in magnitude.
 Take suffix indices maximizing the two absolute values
 of the suffix coefficients separately for q and $q'$.
 The corresponding frequencies differ by multiplication by
