@@ -1,6 +1,6 @@
 # Many odd states above five times the minimum
 
-**Checkpoint.** The large clock and lattice jobs are running. The range claims below require both numerical inputs.
+**Checkpoint.** The lattice checks have passed. The long clock computation is in progress. The large-range claims below require that input.
 
 **PROPOSED written theorem with numerical inputs.** For a primitive
 positive odd cycle
