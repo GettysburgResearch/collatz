@@ -1,5 +1,10 @@
 # Uniform point probabilities with all four counts retained
 
+**Under repair.** Splitting off t outer letters in FINITE_SUMS §3
+leaves the child denominator at $2^d$, not $2^{d-t}$. Consequently
+the use of the finite Bessel estimate at that step is unjustified.
+The conclusion in this file is pending a replacement argument.
+
 **Proposed written theorem.** We strengthen
 [FINITE_SUMS](FINITE_SUMS.md) to an estimate with the **absolute
 value inside the sum over the counts of odd steps**, with a

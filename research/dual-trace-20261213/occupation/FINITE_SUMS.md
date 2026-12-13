@@ -1,5 +1,10 @@
 # A local limit on the entire binary grid for four Collatz numerators
 
+**Under repair.** Splitting off t outer letters in FINITE_SUMS §3
+leaves the child denominator at $2^d$, not $2^{d-t}$. Consequently
+the use of the finite Bessel estimate at that step is unjustified.
+The conclusion in this file is pending a replacement argument.
+
 **Proposed written theorem.** For an n-bit word w written with the
 outermost letter first define
 $$
