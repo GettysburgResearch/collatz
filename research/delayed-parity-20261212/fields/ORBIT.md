@@ -369,3 +369,73 @@ the span of all earlier endpoint vectors. Hence the
 chosen combinations are independent simultaneously
 over every prime field. Their integer Smith factors
 are all one, proving part 2.
+
+## 6. Subsets of dates, and products at two dates
+
+Two variants of the elementary rank bound will be useful.
+For each fixed K and $\delta>0$ we have the following.
+
+* The **single** states from any $\delta N$ or more dates
+  have rank $\gg_{C,\delta}R$ modulo every prime.
+* For at least $\delta N$ pairs $i<j<N$ with **distinct**
+  first endpoints and $j-i\le K$, the products $x_i x_j$
+  have rank $\gg_{C,\delta,K}R$ modulo squares.
+
+Both conclusions permit deletion of a sufficiently small
+constant times R prime coordinates. We give the details,
+as separation between the two endpoints matters.
+
+For the first variant take consecutive dates i and j in
+the selected subset. For the second take the given pairs.
+Both endpoint lists have multiplicities $\le K$ in the
+second variant and at most one in the first. The total
+of $A_{i,j}$ is $O_{C,K}(N)$, using disjointness of the
+interval interiors in the first variant and multiplicity
+at most K in the second. Hence $\gg_{C,\delta,K} N$
+pairs have a common triple $h=j-i,A=A_{i,j},c$ where
+$$
+                   2^A x_j=3^h x_i+c
+$$
+and $h,A,c$ are bounded positive integers. This uses the
+clock tail bound and then the pigeonhole principle.
+In the first variant no dependence on K is needed.
+
+For the first variant, at fixed paired classes and p the
+equation in (4) becomes
+$3^h D y^p+c=2^A E'z^p$. With
+$\alpha=(2^A E'/(3^h D))^{1/p}$ the hits have
+$$
+           0<\alpha-y/z\le c/(p3^h D y^{p-1}z)\ll_c z^{-2},
+$$
+using $z\ll_c D^{1/p} y$. Ratios strictly increase with y.
+In a dyadic interval $Z\le z<2Z$ these distinct rationals
+are separated by at least $1/(4Z^2)$, so there are $O_c(1)$
+of them. Thus hits with $H_i\le\sqrt N$ cost $O_{C,\delta}(\sqrt N)$
+by $H_j\le H_i+h$. The rest obey the same bound by the
+first-endpoint window argument of §2. Now use §3 with
+these pairs and this bound, encoding both projections.
+
+For the second variant suppose $x_i x_j=D y^2$ with D
+squarefree. Then
+$$
+       (2\cdot3^h x_i+c)^2-4\cdot 3^h 2^A D y^2=c^2.
+$$
+Again the distinct ratios $(2\cdot3^h x_i+c)/y$
+in a dyadic interval for y lie within $O_c(1/y^2)$
+of the same real number, and give $O_c(1)$ hits there.
+This handles $H_i\le\sqrt N$. In a window of clock length
+$\lfloor\sqrt N/1280\rfloor$ from a higher hit there
+can be at most four such higher first endpoints. Otherwise
+include the five second endpoints as well. The total clock
+span is at most $\sqrt N/640$ for large N and there are
+at most ten distinct dates. By CLASSES (1) the valuation
+map on those dates modulo two has kernel dimension at
+most three, even deleting two and three. The five formal
+pair sums are independent since their first positions
+are distinct and each second position is later. Their
+images thus have rank at least two, contrary to the fixed
+class. This proves the $O_{C,\delta,K}(\sqrt N)$ multiplicity
+bound. In §3 choose the pivots for the product subspace
+and encode the two endpoint projections separately.
+They determine the projected product and hence its full
+class. The same contradiction proves the second variant.
