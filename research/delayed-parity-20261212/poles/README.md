@@ -85,3 +85,11 @@ or rules out a primitive positive cycle of unknown length.
   of PRESSURE it gives the exact radii near bias one half
   in that branch, and a separate expression for the rate
   contributed by segments with high odd counts.
+* [CRITICAL](CRITICAL.md) uses the same positive trit
+  coefficients at exponents $\lfloor k\log_2 3\rfloor$.
+  One bounded subsequence of the first radial derivative
+  at any of a dense set of angles at bias $3/4$ forces
+  finite cycles, no escapes and a square moment of delay.
+  A natural boundary is equivalent to the failure of
+  uniform logarithmic delay to finitely many cycles.
+  The argument is elementary and also treats Gevrey bounds.
