@@ -185,7 +185,14 @@ $$
 $$
 with $C_2$ independent of $\delta$. The exponent stays a fixed
 distance above one for small $\epsilon,\delta$.
-Choose $\tau$ small and then $\delta$ sufficiently small.
+For clarity, first impose a fixed upper bound on $\delta$ so
+that $e^{C_2\delta}\le2$ and $A-\nu-\omega$ stays bounded
+away from one. Choose $\tau$ sufficiently small for the
+nonlinear bounds, the taper comparison and the interval
+displacements below, uniformly for that range of $\delta$.
+Finally take $\delta$ sufficiently small for the remaining
+strict inequalities. Decreasing $\delta$ preserves the other
+choices.
 Contributions with all $t\le1-\tau$ have cost strictly less
 than $1-c_0$ for some $c_0>0$, since
 $\sum t^{A-\nu-\omega}\le(1-\tau)^{A-\nu-\omega-1}\sum t$.
@@ -214,7 +221,7 @@ $$
        (w_m/M_s)(1-u)^a+
        e^{C_2\delta}(u+C_3/n)^{a-\omega}+o(1/n).
 $$
-By shrinking $\tau$ the nonlinear error is at most
+For the stated small $\tau$ the nonlinear error is at most
 $u/4+o(1/n)$ uniformly, by the elementary power bound on a sum
 and $a-\omega>1$. A negative u contributes an $O(1/n)$
 loss only. Thus for some $c_4>0$ the competitor satisfies
