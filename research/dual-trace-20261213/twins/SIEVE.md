@@ -131,3 +131,15 @@ $(1-g(P))/(1-1/|P|)^2$ is its local factor. Omitting U costs a
 bounded factor. The omitted primes dividing h have factors at least
 one and the other omitted factors have product bounded away from zero.
 This proves (1), absorbing bounded n into the constants.
+
+## Formal scope
+
+[Carry.lean](Carry.lean) uses Std and multiplies all centered phases
+and carries by the denominator. The theorem TwinCarry.dyadic proves
+injectivity for arbitrary parameters with q at least two, p and q
+odd, and any starting index. TwinCarry.cancellation locates a separated
+phase from each nonzero letter. TwinCarry.nonresonant gives at least
+one such phase for every nonzero dyadic frequency. Lean 4.36.0 checked
+the file with warnings as errors. The dyadic and nonresonant theorems
+report only propext, Classical.choice and Quot.sound. The analytic
+inequalities and sieve are written arguments.
