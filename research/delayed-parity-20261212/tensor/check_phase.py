@@ -1,4 +1,4 @@
-"""Scalar enclosures and finite stopping checks for PHASE.md."""
+"""Scalar enclosures and finite stopping checks for PHASE.md and SEGMENTS.md."""
 
 from fractions import Fraction as Q
 
@@ -30,9 +30,16 @@ def check_scalars():
     require(tangent > (1-g0*beta)*entropy(beta)[1], "strict pressure")
     require(-logs(2*v)[0]/(g0-1) < kappa_beta, "width loss")
     require((1-p)/(1-v)*(1-entropy(v)[1]) > 1-entropy(p)[0], "join")
-    require(kappa_beta*(1-g1*beta) > logs(Q("1.0008"))[1],
-            "crossing a time cut")
     print("PHASE strict tangent and width comparisons passed")
+    a, b, c = Q(".4995"), Q(".5004"), Q(".000003")
+    require(kappa_beta*(1-g1*beta) > logs(Q("1.001"))[1],
+            "crossing a time cut")
+    # Bounded above on [.4996,.5004] by symmetry and monotonicity.
+    require(1-entropy(b)[0] <= c*(1-g1*b), "cost bound")
+    require(1-entropy(a)[1] > c*(1-g0*a), "tangent value")
+    require(c < -logs(2*a)[1]/(g1-1), "tangent slope")
+    require(-logs(2*a)[0]/(g0-1) < kappa_beta, "mixed width loss")
+    print("SEGMENTS crossing and tangent comparisons passed")
 
 
 def check_stopping():

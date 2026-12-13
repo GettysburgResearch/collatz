@@ -58,6 +58,11 @@ can supply every remaining parity. This uses the different
 research hypotheses of [PRESSURE](../renewal/PRESSURE.md).
 [Scalar and stopping checks](check_phase.py) accompany it.
 
+[SEGMENTS](SEGMENTS.md) computes the rate for any fixed
+number of consecutive blocks prescribed simultaneously
+with odd fractions between .4996 and .5004.
+The earliest forced terminal can supply all later blocks.
+
 [SHAPES](SHAPES.md) identifies the local frequencies of
 paths achieving that rate. There can be two profiles
 at a tie. The non-binomial profile includes an abrupt

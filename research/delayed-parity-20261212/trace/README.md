@@ -340,3 +340,12 @@ branch weights, 104,832 phase conditions, 95,244 width
 identities, 724 sufficient prefix tests, 2,265 crossing
 diameters and 83,328 list boundaries. These are finite
 checks of the written arguments.
+
+[Two scales of terminal entropy](LATE.md) gives a proposed
+second term for uniform starts from 1 through X. At the
+critical date the coefficient of $\log_2\log_2 X$ is
+$(1+d_\infty)/4$, where $d_\infty$ is the density of
+escaping starts. [First simultaneous meeting](MEET.md)
+gives the distribution for independent starts, including
+the probability of never agreeing. The time laws allow
+arbitrary deterministic offsets on the individual clocks.
