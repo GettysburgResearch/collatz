@@ -38,6 +38,15 @@ $\log D_{\max}(k)\asymp k$ for the largest length of a consecutive
 block merging with exactly k odd steps, in the setting of
 [287](https://rstation.ai/problems/collatz/papers/287).
 
+[EXPONENTIAL](mergers/EXPONENTIAL.md) applies LINEAR to blocks of
+consecutive exponents. At $X^{1-o(1)}$ indices $X\le k<2X$,
+the powers $3^k,\ldots,3^{k+L}$ merge by $\lfloor\log_2 X\rfloor$
+shortcuts for any $L=o(\log X)$. So do the Mersenne starts of
+exponents $2k-1$ through $2k+2L$, after their initial rises
+and three further shortcuts. There are two separate mergers.
+A smaller-source estimate of [248](https://rstation.ai/problems/collatz/papers/248)
+persists on the larger blocks.
+
 [TARGET](mergers/TARGET.md) turns the linear deadline into
 **simultaneous first arrivals**. At every sufficiently late
 ordinary time h and for every target y prime to three,
@@ -229,6 +238,16 @@ More generally one may replace the two matching terms by
 the binary log of the part of their difference supported
 on any fixed finite set of primes. The proof uses the
 classical rational Subspace Theorem.
+
+[GIANT](cycle/GIANT.md) concerns a return to a small endpoint.
+For example, assume a final division of exponential size on
+a cycle from its minimum. At the last crossings from below of
+any fixed distinct exponential levels below that drop, the
+odd labels satisfy no nonzero polynomial relation of bounded
+degree and subexponential coefficient height. Coprime polynomial
+values have only a subexponential common divisor. The hypotheses
+involve the actual heights on the way back and allow arbitrary
+valuation words.
 
 ## 1. How few even steps could an escape have?
 
