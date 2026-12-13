@@ -12,6 +12,17 @@ $T(x)=(3^e x+e)/2$, $e=x\bmod2$. All growth assertions are
 asymptotic in the size of the tested positive states. Collatz
 remains open.
 
+* **[EFFECTIVE_ROTATIONS](EFFECTIVE_ROTATIONS.md)** gives
+  $s(p)\gg\min(m,\log\log N)\log N$ for the number of
+  mismatches at every rotation of order m on a primitive
+  shortcut cycle. It makes the asymptotic part of ROTATIONS
+  effective. For any K distinct departure states on one path
+  and $L=\log_2(K/(\log_2(x_0+1)+p+1))\to\infty$, at least
+  $(1/12-o(1))L\log_2 L$ pieces of period at most p are
+  required to spell the departure bits.
+  [HIGH_PIECES](HIGH_PIECES.md) adapts the interval method
+  of [Weaver 15](https://rstation.ai/problems/collatz/papers/15)
+  on the shortcut clock.
 * **[ROTATIONS](ROTATIONS.md)** gives a uniform lower
   bound on Hamming distance from any nonidentity rotation
   of a primitive shortcut parity cycle of period N. It is

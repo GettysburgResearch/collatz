@@ -27,6 +27,14 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
+* **[CORE](CORE.md)** identifies a decreasing family
+  of sets of normalized Haar volume $1/\sqrt{\pi t}$
+  asymptotically, carrying the entire stationary measure.
+  It gives inverse moments and an almost sure $1/2$
+  exponent of local density. [MEANDER](MEANDER.md)
+  gives a Brownian meander process under normalized
+  volume sampling on these sets, continued by stopped
+  Brownian motion past the conditioning time.
 * **[PROCESS](PROCESS.md)** gives a Bessel process limit
   for the local density of the stationary law at its
   own sample, divided by $2\sqrt n$. The effective time

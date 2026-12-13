@@ -24,8 +24,11 @@ Use $\gamma=\log_2 3$ and $c=\gamma-1$.
   $$
   In particular $s(p)/\log N\to\infty$ whenever
   $m(p)\to\infty$, including all $0<p=o(N)$ and all unit
-  shifts. The proof uses classical logarithm bounds and
-  [GREEDY](GREEDY.md) and has an ineffective threshold.
+  shifts. The proof here uses classical logarithm bounds and
+  [GREEDY](GREEDY.md) with an ineffective threshold.
+  [EFFECTIVE_ROTATIONS](EFFECTIVE_ROTATIONS.md) now gives
+  an **effective** proof with the stronger uniform bound
+  $s(p)\gg\min(m(p),\log\log N)\log N$.
 * **Numerical.** For a nontrivial cycle, taking the published
   [Bařina verification](https://doi.org/10.1007/s11227-025-07337-0)
   through $2^{71}$ as input gives **at least 62 mismatches

@@ -220,5 +220,18 @@ None of them settles the Collatz conjecture.
   in an explicit interval. [Tests](check_transition.py) check
   750 band thresholds and 660 exact convolutions.
 
+* [BANDS](BANDS.md) gives the Fourier energy at every logarithmic
+  frequency scale of arbitrary bounded grade functions,
+  keeping the cross terms through a signed comparison of two
+  binomial bridges. The centered energy in any arc of critical
+  width has a power saving. Consequently any fixed square-integrable
+  test decorrelates from the grade at a typical translation in
+  an interval of critical length. This strengthens the beta
+  arrival law of CAPTURE to conditional convergence given the
+  seed, in probability over the seeds. The proof uses FUSION
+  and the one-sided interval estimate.
+  [Tests](check_bands.py) check 10,812 off-diagonal pairs
+  and 153 exact difference forms.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.
