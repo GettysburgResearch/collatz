@@ -1,0 +1,306 @@
+# Global rank on every long simple odd path
+
+**PROPOSED written theorem.** Take distinct positive odd
+integers $x_0,\ldots,x_{N-1}$ with
+$2^{a_i}x_{i+1}=3x_i+1$, $a_i\ge1$.
+Write $H_i=\log_2 x_i$ and assume $H_0\le C N$,
+with C fixed. Let $0<\delta<1$ and E be **any** set of
+at least $\delta N$ edges $i\in[0,N-2]$. Use binary logs,
+and put
+$$
+       U=\log N,\qquad
+       R=\frac{U^{3/2}}{\log U},\qquad
+       R'=R\frac{\log\log U}{\log U}.
+$$
+We consider N sufficiently large. Uniformly in these choices:
+
+1. For **every** prime p, the valuation vectors of the
+   $x_i$ and $x_{i+1}$ at edges in E have rank
+   $\gg_{C,\delta} R$ over $\mathbb F_p$. The same applies
+   over the rationals. In particular the square classes
+   alone require this many generators.
+2. There are $\gg_{C,\delta} R'$ distinct edges in E and
+   integer exponents $b_i,c_i$ at those edges so that
+   the valuation vectors of
+   $$
+                         x_i^{b_i}x_{i+1}^{c_i}                    \tag{1}
+   $$
+   generate a free direct summand of the prime valuation
+   lattice **of rank the number chosen**. Equivalently
+   the same chosen vectors are independent over every
+   prime field. This part uses the second bound of
+   [POWERS (1)](../divisors/POWERS.md), hence the classical
+   Baker–Wüstholz theorem. Part 1 is elementary.
+
+One may delete up to a sufficiently small constant times
+R prime coordinates beforehand in part 1, or times $R'$
+in part 2. In the latter case we mean that the direct
+summand conclusion holds after deletion. Part 2 concerns
+products on edges. We do not select single states there.
+
+This applies to prefixes on every fixed escaping trajectory,
+and to one lap of every cycle of least odd period N regardless
+of its spread. Indeed on a cycle $A=\sum_{i<N}a_i\le2N$
+by multiplying the recurrences. The denominator
+$2^A-3^N$ is a positive integer, and the numerator
+$\sum_{i<N}3^{N-1-i}2^{a_0+\cdots+a_{i-1}}$ has log less
+than $4N$. This proves the starting bound with $C=4$
+at any phase. One may drop the final wraparound edge at
+a cost of one edge. The conclusions require prime diversity
+on any hypothetical failure but do not exclude a failure.
+
+The elementary inputs are [CLASSES](../divisors/CLASSES.md)
+and a projection argument related to
+[SATURATION](../divisors/SATURATION.md). We give the needed
+uniform estimates below. In particular there is **no**
+upper-height test on the dates, and no lower bound on
+the initial state relative to N.
+
+## 1. The information cost on a chosen set of primes
+
+Use $v(x)=(v_\ell(x))_\ell$, over the primes. For any
+chosen set S of r primes, $1\le r\le U^2$, the integer
+vector $v(x_i)|_S$ can be encoded losslessly with mean
+length over the dates
+$$
+                         \ll_C [r\log(2r)]^{2/3}                  \tag{2}
+$$
+bits. The set S is known to both sides and can be chosen
+after seeing the trajectory.
+
+For a subpool of b primes all at least $2^w$, $w\ge1$,
+count the incidences $v_\ell(x_i)\ge k$, $k\ge1$.
+Partition the dates into consecutive groups of h dates
+and a possible shorter last group. First occurrences
+within groups cost at most $b(1+N/h)$. Every further
+one can be charged to a pair $i<j$ in the same group
+with $\ell^k\mid\gcd(x_i,x_j)$. Write
+$A_{i,j}=\sum_{i\le t<j}a_t$. Then
+$$
+      2^{A_{i,j}} x_j=3^{j-i}x_i+
+                 \sum_{t=i}^{j-1}3^{j-1-t}2^{A_{i,t}} .
+$$
+The final sum is positive with log $O(A_{i,j})$, so
+at most $O(A_{i,j}/(kw))$ primes can be charged to the
+pair. A group's total clock bounds each such $A_{i,j}$
+there. Since $a_i\le 2+H_i-H_{i+1}$, the sum of these
+group clocks is $\le2N+H_0$. Thus the total incidence
+count divided by N is at most
+$$
+   b/N+b/h+O_C(h^2/(kw))\ll_C b/N+b^{2/3}(kw)^{-1/3},              \tag{3}
+$$
+taking $h=\lceil(bkw)^{1/3}\rceil$ when $b>0$.
+
+Use (3) separately below $\sqrt r$ and above or at it,
+with $w=1$ and $w=\max(1,\tfrac12\log r)$ respectively.
+The sum of the two bounds is
+$O_C(r/N+r^{2/3}(k\log(2r))^{-1/3})$.
+Encode the support by a continuation bit per entry,
+a final stop bit and the index in S for each member in
+order. For the positive exponents use a prefix code of
+length $O(1+\log v_\ell)$, for instance binary length
+in unary followed by binary digits. The support cost
+uses $k=1$ and the exponent cost sums (3) at powers
+of two. There are only $O_C(\log N)$ powers to test since
+$H_i\le H_0+i$. These bounds yield (2). This use of the
+affine intercept controls the integer valuations before
+taking **any** residue.
+
+## 2. Two consecutive power classes
+
+For any fixed prime p and any fixed pair of classes
+$D,E'$ modulo positive rational pth powers, at most
+$O_C(\sqrt N)$ edges with **one fixed** $a_i=a$ have
+$x_i$ in class D and $x_{i+1}$ in class $E'$.
+Take their unique positive integer representatives with
+exponents in $[0,p-1]$. At a hit
+$$
+            x_i=D y^p,\quad x_{i+1}=E'z^p,\qquad
+                          3D y^p+1=2^a E'z^p.                    \tag{4}
+$$
+Order the hits by y. They have distinct y and their
+ratios $y/z$ strictly increase. For the next pair
+$y',z'$ put $\alpha=(2^a E'/(3D))^{1/p}$. Then
+$$
+ \frac1{zz'}\le y'/z'-y/z
+         <\alpha-y/z\le\frac1{3pD y^{p-1}z}.
+$$
+Also $z\le (4D)^{1/p}y$. It follows that
+$y'/y>z'/z\ge 3y^{p-2}$.
+Thus there are $O_C(\sqrt N)$ hits with
+$H_i\le\sqrt N$.
+
+For the rest, first take $p\le N$. On dates with
+$H_i>\sqrt N$ apply [CLASSES (1)](../divisors/CLASSES.md)
+to any five hits in a division clock window of length
+$\lfloor\sqrt N/320\rfloor$ starting at the first hit.
+Their ranks outside two and three are at most one
+since the first class is fixed, contradicting the rank
+lower bound two. The log p condition there holds for
+large N. Start successive windows at the first unused
+hit. The clock bound gives $O_C(\sqrt N)$ windows.
+If $p>N$ and high hits are possible, each y is bounded
+by $2^{C+1}$ since $H_i\le(C+1)N$. This proves the
+uniform claim. For $p\ge3$ the growth above also gives
+$O_C(\log N)$ hits without the window argument.
+
+## 3. Fixed-prime rank
+
+Throughout take $\eta=1/200$, $M=\lfloor N^{1/10}\rfloor$.
+Discard edges with $a_i>M$ at a cost $O_C(N/M)$.
+If all endpoint vectors in E belong modulo p to a
+subspace of rank r, choose r pivot prime coordinates
+so that projection is injective on that subspace. If
+$r=0$ use the empty projection. For $r\le c R$,
+(2) and Markov give, on all but $\delta N/4$ edges,
+codes of length $\le\eta U$ at **both ends**, on taking
+$c=c(C,\delta)$ sufficiently small. Indeed
+$[r\log(2r)]^{2/3}=O(c^{2/3}U)$ in that range.
+There are at most $O(N^{2\eta})$ pairs of codes.
+Each determines both full classes modulo p by projection.
+By §2 there are at most $O_C(MN^{2\eta}\sqrt N)=o(N)$
+remaining edges in E. This contradicts the size of E
+and proves part 1. The rational rank is at least any
+rank after reduction. Deleting prime rows can lower
+the rank by at most the number deleted.
+
+## 4. Prime fields allowed to vary across edges
+
+For part 2 retain a subfamily of at least $\delta N/2$
+edges in E, either all low with $H_i\le U^{10}$ or all
+high with $H_i>U^{10}$. Use the same choice throughout.
+Let G be the group generated by both endpoints of at most
+$c R'$ previously chosen edges in this subfamily and the
+at most $c R'$ deleted primes. We claim there is a further
+edge i in the subfamily such that
+$$
+     \text{for each prime p, at least one of }x_i,x_{i+1}
+                    \text{ lies outside }G\mathbb Q_+^{\,p}.      \tag{5}
+$$
+Here $c=c(C,\delta)$ is small. It suffices to bound the
+number of edges where both endpoints are covered at the
+**same** prime p, which can vary with the edge.
+
+Take the integer valuation matrix of the generators and
+a nonzero minor D of order r, the rational rank. Use
+$D=1$ at rank zero. Denote its rows and columns by I,J.
+We have $r\le3cR'$,
+$\log|D|=O_C(r U)$ by Hadamard, and
+$\log|D|=O(r\log U)$ in the low case because then
+$H_{i+1}\le H_i+1$. Call primes dividing D exceptional.
+
+**Exceptional primes in the low case.** For each such p
+let $k_p$ be the deficiency from r of the minor's rank
+modulo p. Then $\sum k_p\log p\le\log|D|$, since a
+deficiency $k_p$ implies $p^{k_p}\mid D$ by the integer
+Smith form. We can enlarge I by at most $k_p$ rows
+to obtain a projection injective on the full generator
+span modulo p. Adjoin these extra rows for all exceptional
+primes together. Their total number is
+$O(r\log U/\log\log U)$, by taking $k_p\le r$ for the
+primes below $\sqrt{\log U}$ and using the weighted
+sum above the cutoff. Thus the final set of rows has
+size $O(c R)$. It suffices for every prime.
+
+**Exceptional primes in the high case.** We can discard
+all their double hits directly. For each such p a window
+starting at a high hit with division clock length
+$L=\lfloor U^{10}/(64(r+4))\rfloor$ contains at most
+$r+3$ high hits for this p. Indeed $r+4$ first endpoints
+in the generator span modulo p would contradict CLASSES (1),
+since $\log p\le\log|D|=O_C(rU)\le U^{10}/(4(r+4))$
+for large N. The clock sum gives a total of
+$O_C((r+3)(1+N/L))$ hits per exceptional prime. There
+are $O_C(rU)$ of them, hence the discarded total is $o(N)$.
+Use only I for the remaining primes in this case.
+
+In either case (2) applied to the chosen common projection
+leaves at most $O(N^{2\eta})$ code pairs, on discarding
+at most $\delta N/8$ edges for long codes. As before
+discard $a_i>M$. At each of the primes $p\le M$ or any
+remaining exceptional prime a pair of integer projections
+determines the two full classes on hits. By §2 the total
+over these primes is
+$$
+                O_C((M+rU)M N^{2\eta}\sqrt N)=o(N).              \tag{6}
+$$
+
+For all other primes use the same rational reconstruction
+as [SATURATION §2](../divisors/SATURATION.md). For each
+of the two fixed integer projections let y be its
+restriction to I. With B the generator matrix put
+$$
+                  w=B_{\cdot,J}B_{I,J}^{-1}y .
+$$
+Use the zero vector if $r=0$. The entries of $Dw$
+are integers of bit size $O_C((r+1)U)$ by the
+determinant formula. At any hit with $p\nmid D$, the
+full valuation vector equals w modulo p. All vectors
+can be taken on the finite union of prime coordinates
+of generators and states.
+
+If either w has a coordinate outside the **integer set**
+$\{0,\ldots,M\}$, fix one such coordinate $\ell$ for the
+code pair. Dates where $v_\ell$ of that endpoint exceeds
+M cost $O_C(1+N/M)$ per pair. In fact consecutive such
+dates have clock gap $\gg M$ by the intercept estimate
+in §1. Otherwise the prime must divide one of the
+nonzero integers $D(w_\ell-t)$, $0\le t\le M$. This
+gives $O_C(M(r+1)U)$ possible primes per pair. With §2
+their total cost, including the earlier large-coordinate
+discard, is
+$$
+         O_C\big(N^{2\eta}
+           (1+N/M+M^2(r+1)U\sqrt N)\big)=o(N).
+$$
+
+Finally suppose both w vectors have all entries in that
+integer set. For $p>M$, the first endpoint must be
+$x_i=D_0 z^p$ for the single integer $D_0$ represented
+by its w. This uses nonnegativity of the actual valuations.
+There is at most one occurrence with $z=1$. The others
+have $H_i>M$. The second estimate of
+[POWERS (1)](../divisors/POWERS.md) for $f(X)=X$
+gives $O_C(N/\sqrt M)$ of these, even allowing p
+to vary. Summed over code pairs this is still $o(N)$.
+This proves (5).
+
+## 5. Choosing one product per edge
+
+Repeat (5) greedily until $\lfloor cR'\rfloor$ edges
+are selected. A previously selected edge can never meet
+(5) again. Work in the integer prime lattice with the
+prescribed deleted coordinates removed. Before each edge
+take the saturation of the subgroup spanned by **both**
+endpoints of all earlier edges, meaning the intersection
+of their rational span with the lattice. We need a product
+on the new edge primitive modulo this saturation.
+
+To ensure that (5) works for this last requirement, use
+the following refinement of §4 at exceptional primes.
+Projection on I is injective modulo every p on the
+saturated span whenever it is so on a rank-r minor of
+a basis of that span. At $p\nmid D$ this already holds,
+as the original r independent columns still have rank r.
+For $p\mid D$ in the low case, I sees rank at least
+$r-k_p$ even on the saturated span. Adjoin at most
+$k_p$ further pivot rows for **that span** instead.
+In the high case the exceptional-prime window bound
+only used rank at most r. The saturated span has rank r
+modulo p by Smith form. Thus §4 holds with the span
+saturated at every prime, with identical bounds.
+Including the deleted prime generators before saturating
+is equivalent to saturating after deletion in the
+quotient by those prime axes.
+
+The quotient lattice by this saturation is free abelian.
+The two new endpoint vectors project to columns in it
+which never both vanish modulo any p. The gcd of all
+their entries is therefore one. By the two-column
+Smith form, some integer combination is a primitive
+vector in this quotient. Choose that combination for (1).
+Modulo each prime the resulting vector lies outside
+the span of all earlier endpoint vectors. Hence the
+chosen combinations are independent simultaneously
+over every prime field. Their integer Smith factors
+are all one, proving part 2.
