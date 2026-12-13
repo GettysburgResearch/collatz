@@ -94,10 +94,10 @@ Indeed each affine constant term belongs to the interval
 from zero to the indicated bound, by comparison with the
 all-ones word.
 
-Retain just the indices i with $a_i\ge100d^2$.
-The omitted lengths sum to at most $100d^3$. With at
-most one retained index, $\sum a_i\le V_{d-1}+100d^3$
-already implies (3) for $V_0\ge 1000d^3$. Suppose henceforth
+Put $B_d=(4d+4)4^d$. Retain just the indices i with $a_i\ge B_d$.
+The omitted lengths sum to at most $dB_d$. With at
+most one retained index, $\sum a_i\le V_{d-1}+dB_d$
+already implies (3) for $V_0\ge 10dB_d$. Suppose henceforth
 there are b retained indices with $2\le b\le d$.
 We work with these b coordinates of Y.
 
@@ -147,18 +147,18 @@ $$
                    v_2(Y_i)=\sum_{h=0}^i a_h-1 .
 $$
 Between consecutive **retained** coordinates the valuations
-increase by at least $100d^2$. Consequently Y satisfies
+increase by at least $B_d$. Consequently Y satisfies
 no nonzero integral linear equation with coefficients
-strictly smaller in magnitude than $2^{100d^2}$.
+strictly smaller in magnitude than $2^{B_d}$.
 In particular every form evaluation used above is nonzero.
 
 For the product Q of all form evaluations in absolute value
 at $\infty,2,3$, (6) gives
 $$
    \log_2 Q\le V_{d-2}+V_{d-1}-(V_d-V_0)/c
-                           +100d^3+d(1+\log_2 C_d).                \tag{7}
+                           +dB_d+d(1+\log_2 C_d).                \tag{7}
 $$
-A failure of (3) for $V_0\ge1000d^3$ thus gives
+A failure of (3) for $V_0\ge10dB_d$ thus gives
 $\log_2 Q<-n$.
 
 For fixed d all form systems are from a computable finite
@@ -178,7 +178,7 @@ Theorem 2.3. Here all forms have Euclidean height at most
 $C_d$, so by EF Proposition 17.5 the exceptional space has
 Euclidean height at most
 $$
-             C_d^{4b}<2^{100d^2}.
+             C_d^{4^b}<2^{B_d}.
 $$
 As in PAIRS §3 it has a nonzero integral equation within
 that bound by its primitive Plücker coordinates.

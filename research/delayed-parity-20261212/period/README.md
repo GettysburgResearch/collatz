@@ -147,3 +147,14 @@ python3 -B check_cube_rises.py
 ~~~sh
 python3 -B check_occupancy.py
 ~~~
+
+* [CLEAN](CLEAN.md) combines CLIQUES, CUBES, CUBE_RISES and
+  OCCUPANCY. The polynomial cliques, their common partners and
+  the edge copies can all pass the frequency and near-rational
+  partner tests at **every** relative date of their windows.
+  In particular the valuation-three rate lies in
+  $(0.0075,0.176)$ on each indicated logarithmic interval.
+  [RECTANGLES](../cycles/RECTANGLES.md) then gives a uniform
+  bound on large gcd occurrences across any two such windows
+  at logarithmic scale. This written corollary uses only the
+  preceding certificates and no period hypothesis.

@@ -77,7 +77,7 @@ $V_s$ since the states at its start are distinct and their
 difference is divisible by the corresponding power of two.
 It follows that $U+c K\le\gamma V_s$.
 
-We call a gap large if $a_i\ge100$. Consider any d successive
+We call a gap large if $a_i\ge65536$. Consider any d successive
 large gaps with $3\le d\le7$. Relabel them $0,\ldots,d-1$
 locally, **retaining the original envelope** $V_i$, so that
 local $V_0$ can be much larger than U. We claim
@@ -157,9 +157,9 @@ The binary valuations
 $$
             v_2(Y_i)=\sum_{h=0}^i a_h-1
 $$
-increase by at least 100 each time. Thus there is no
+increase by at least 65536 each time. Thus there is no
 nonzero integral equation on Y with all coefficients
-strictly below $2^{100}$ in magnitude. The term of least
+strictly below $2^{65536}$ in magnitude. The term of least
 valuation would be unique. In particular none of the
 chosen forms vanish.
 
@@ -186,13 +186,13 @@ in (6).
 
 By EF Proposition 17.5 and the bound following its
 equation (2.21), the Euclidean height of T is at most
-$6^{4d}$ since the forms have Euclidean norms below six.
+$6^{4^d}$ since the forms have Euclidean norms below six.
 A proper rational subspace has a nonzero integral equation
 whose largest coefficient is at most its Euclidean height.
 Indeed, use the equation obtained by wedging a variable
 vector with a primitive integral Plücker vector for T
 and taking a nonzero coordinate form. Since
-$6^{28}<2^{100}$, Y cannot lie in T. Adding the finitely
+$6^{4^7}<2^{65536}$, Y cannot lie in T. Adding the finitely
 many startup scales and summing over the grids, bases and
 dimensions proves the claim (4).
 
@@ -232,7 +232,7 @@ using the lower bound on $\gamma$.
 | upper bound on $F_j$ | 3.398 | 4.459 | 5.597 | 6.884 | 8.302 |
 
 Hence every ordinary block of b gaps, including any final
-small gap in it, takes V to at most $\rho^b V+100$.
+small gap in it, takes V to at most $\rho^b V+65536$.
 The additive errors give a convergent geometric sum
 after dividing by $\rho$ raised to the cumulative number
 of gaps. Exceptional blocks and the unfinished run contribute

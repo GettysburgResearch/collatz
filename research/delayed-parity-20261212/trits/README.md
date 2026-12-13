@@ -245,5 +245,16 @@ None of them settles the Collatz conjecture.
   [Tests](check_arrival.py) check 600 cubic moments and
   390 comparisons of ordered classes.
 
+* [SMALL](SMALL.md) resolves the small-class endpoint for the
+  physical affine walk of PR 230 MAXWELL. For the number M
+  of covering words at a sampled endpoint,
+  $\Pr(M\le s)\sim 4(s/\sqrt n)^3/(3\sqrt\pi)$ through
+  $s\to\infty$, $s/\sqrt n\to0$. The cubic upper bound
+  reaches s equal to one. The critical third reciprocal moment
+  $\mathbb E(\sqrt n/M)^3$ is asymptotic to
+  $(2/\sqrt\pi)\log n$. The proof selects a random subset
+  of labels in CAPACITY. [Tests](check_small.py) check
+  1,134 physical classes and 84,240 thinning masks.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.

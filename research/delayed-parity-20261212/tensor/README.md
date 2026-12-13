@@ -79,6 +79,13 @@ $(0,.6090897)$ in the iterated limit of increasing tube
 width. At any fixed finite width C the rate loses at
 least a constant times $(1+C)^{-2}$.
 
+[CONFINEMENT](CONFINEMENT.md) gives the sharp coefficient
+of this inverse-square loss for a favorable terminal and
+for translated intervals of natural width. It gives the
+exact rate at each fixed tube width and constant slope,
+by a finite matrix at rational slopes and convergent phase
+averages at irrational slopes.
+
 [SHAPES](SHAPES.md) identifies the local frequencies of
 paths achieving that rate. There can be two profiles
 at a tie. The non-binomial profile includes an abrupt

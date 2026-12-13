@@ -142,6 +142,11 @@ odd departures on n steps. Use natural logarithms.
   $O(\sqrt{rL})$ for joint phases of r prescribed odd counts and
   the terminal quantity, with boundedly many observation dates
   per $L^\eta$ consecutive dates for any fixed $\eta>0$.
+  **[Regular observations](SPACED.md)** give a matching
+  lower bound at $n=rm=L-1$ for counts observed every m
+  dates. With probability tending to one for a joint array
+  of independent signs, the log list size for every fixed
+  fraction is of order $r\sqrt m=\sqrt{rn}$.
 * [Strict inverse pressure](PRESSURE.md) gives an exponential-scale
   count at a fixed odd proportion p up through $.50349$ at
   record slope $.565$, uniformly in every target prime to three.
@@ -191,6 +196,9 @@ orthogonality numerically and the changing-scale frequency
 code exactly. Run with `python3 -B check_multiscale.py`.
 [Observation checks](check_checkpoints.py) verify marked branch
 sums and exact gap cuts. Run with `python3 -B check_checkpoints.py`.
+[Regular-spacing checks](check_spaced.py) test Fourier
+projections, translated energies and random sign arrays.
+Run with `python3 -B check_spaced.py`.
 [Pressure checks](check_pressure.py) enclose the numerical
 tangents with rationals and test the record splits and stopped
 multipliers. Run with `python3 -B check_pressure.py`.
