@@ -74,6 +74,18 @@ With the external clock input, $s\le p^{1/.501+o(1)}$ while
 the maximum exceeds $p^{2.003}$. Thus even relative to the minimum
 the spread must grow at least as a positive power of the period.
 
+[TWOS](cycle/TWOS.md) improves the binary estimate to $O(H^{.489})$
+by reading the valuations backwards. All but $o(p)$ odd states then
+exceed $p^{2.04}$. [RARE](cycle/RARE.md) handles sparse **dates**
+of larger valuations with no bound on their individual sizes. On a
+sufficiently large cycle with at most $2^{-20}p$ such dates, maximum
+over minimum must exceed $X^{.001}$ with the external clock input.
+
+Independently of that input, on any escape eventually satisfying
+$c j^\alpha\le x_j\le C j^\alpha$ for positive fixed constants and
+$0<\alpha<1/.499$, the odd steps dividing by eight or more have
+positive lower density. Here $C/c$ can be arbitrarily large.
+
 ## 1. How few even steps could an escape have?
 
 [TRAJECTORIES](escape/TRAJECTORIES.md) gives, on every fixed escape,
@@ -180,6 +192,7 @@ From this directory use Python 3.11 or later with NumPy and a C++17 compiler wit
     python -B cycle/check_lag.py
     python -B cycle/check_transfer.py
     python -B cycle/check_binary.py
+    python -B cycle/check_triples.py
     c++ -O3 -std=c++17 cycle/check_six.cpp -o /tmp/check_six && /tmp/check_six
 
 The estimates still permit an escape with an irregular positive
