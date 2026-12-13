@@ -137,3 +137,9 @@ pairs. There were 5,460 unequal keys at the three small deadlines
 12, 16 and 10. These examples deliberately use small fields outside
 the range of the paper and small dates. They check identities only,
 and do not provide numerical evidence of asymptotic coalescence.
+
+[Growing fields and prescribed patterns](LARGE_FIELD.md) proves a
+separate joint transfer for every specified list of affine forms,
+including a twin and Goldbach pair tested on the same input.
+The field grows with the degree there. The fixed-field argument
+above uses Lichtman's two-prime asymptotic.
