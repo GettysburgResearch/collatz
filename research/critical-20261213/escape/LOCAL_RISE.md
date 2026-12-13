@@ -116,3 +116,118 @@ has denominator \(d\le32 z^2\). Its numerator \(B\) lies between
 This gives the claimed bound. The next-denominator condition gives
 \(0<r\gamma-b<1/(32z^2)\). Thus the waiting time can be taken
 polynomial in the bit bound, of order \(z^{107}\).
+
+## Near doubling within a shorter time
+
+In the proof one may take **any** integer \(b\) with
+\(r\gamma-b\le 1/(32z^2)\) and retain
+\(x_{j+r}/x_j>2^{1+r\gamma-b}\). No lower bound on this signed
+difference was used. By pigeonholing the fractional parts of
+\(0,\gamma,\dots,32z^2\gamma\) into \(32z^2\) equal cells, choose
+\(1\le r\le32 z^2\) with \(|r\gamma-b|<1/(32z^2)\).
+A segment through index \(256z^5+2z\) therefore contains a rise
+by a factor exceeding \(2^{1-1/(32z^2)}\) at this prescribed lag,
+which can be selected before seeing the path. This uses no
+power-separation estimate.
+
+## Exact drops at upper approximants
+
+There is a converse in the other time direction. Suppose the simple
+segment ends at \(x_N\le2^z\), \(z\ge512\). For an integer \(r\ge4\)
+put
+\[
+ b=\lceil r\gamma\rceil,\quad \delta=b-r\gamma,\quad
+ R=\frac{r}{2\delta},\quad d=\lceil4z/r\rceil,\quad
+ B=(64z^3+d)r.
+\]
+Suppose \(\delta\le1/(128z^2)\) and \(R\le2^z\). If
+\(N\ge(1+\lfloor R\rfloor)B\), then some \(j\) satisfies
+\(x_j>2x_{j+r}\). If all the states exceed \(R\), the shorter
+condition \(N\ge B\) suffices.
+
+Indeed, suppose there is no such drop anywhere. From any date
+\(u\ge B\) with \(x_u\le2^z\), we show that some earlier date
+in \([u-B,u)\) has state at most \(R\). First
+\(x_{u-dr}\le2^{z+d}\le2^{2z}\). On the grid
+\[
+  i_h=u-B+hr,\quad 0\le h\le 64z^3,
+\]
+write \(k'_j=b-A_{j,r}\). If \(k'_{i_h+t}\ge0\) for all
+\(h<64z^3,\ 0\le t\le4z\), sum backwards from the last
+grid point \(u-dr\). At every grid point \(i_v\),
+\[
+     \log_2 x_{i_v}+\sum_{v\le h<64z^3} k'_{i_h}
+          \le 2z+64z^3\delta\le 5z/2
+\]
+since the corrections now subtract. A run of at least \(8z^2\)
+zeroes follows, as
+\(64z^3>5z/2+(5z/2+1)8z^2\). Along this run
+\(A_{i_{h+1},t}-A_{i_h,t}=-k'_{i_h+t}\le0\), so the prefix
+counts for the first \(4z\) shortcut steps increase weakly.
+Their sum must increase strictly at each transition, and has
+available range at most \(8z^2-2z\), again impossible.
+
+Thus some \(k'_j<0\) on the grid with the allowed offsets,
+and \(j+r\le u\) since \(dr\ge4z\). Our assumption
+\(x_j/x_{j+r}\le2\) now forces
+\[
+  \delta\le\sum_{j\le i<j+r}\log_2(1+1/(3x_i))
+        <\sum_{j\le i<j+r}1/(2x_i).
+\]
+This gives the required earlier small state. Iterating from \(N\)
+would produce more than \(\lfloor R\rfloor\) distinct positive
+integers at most \(R\), a contradiction.
+
+## A prescribed lag forcing an exact factor of two in one direction
+
+Take \(z\ge512\), \(L=8z^3\), and **any** \(r\ge1\) with
+\(|r\gamma-b|\le1/(32z^2)\) for some integer \(b\).
+Suppose the segment of distinct states extends through \(Lr+2z\)
+and both \(x_0,x_{Lr}\le 2^z\). Then for some
+\(0\le j\le(L-1)r+2z\),
+\[
+                x_{j+r}>2x_j\quad\text{or}\quad x_j>2x_{j+r}.
+\]
+Only those two sampled endpoints require a height bound.
+In particular the lag \(r\le32z^2\) chosen by pigeonholing above
+guarantees this test within \(256z^5+2z\) steps.
+
+To see this, put \(b_i=b-A_{i,r}\) and
+\[
+ f_i=\log_2(x_{i+r}/x_i)-b_i.
+\]
+The next value satisfies
+\[
+       f_{i+1}=\log_2\big((x_{i+r}+1/3)/(x_i+1/3)\big)-b_i .
+\]
+Suppose the conclusion fails. The ratios then lie strictly
+between one half and two by oddness. Neither log can be zero
+by distinctness, and both lie in \((-1,1)\) with the same sign.
+Subtracting the same integer leaves their signs equal and nonzero.
+Thus all \(f_i\) have one sign.
+
+If positive, then every \(b_i\le0\). This is exactly the impossible
+case of the forward prefix argument with \(k_i=-b_i\ge0\).
+If negative, then every \(b_i\ge0\). Sum backwards from the
+bounded endpoint \(x_{Lr}\) to get
+\[
+  \log_2 x_{hr}+\sum_{h\le v<L} b_{vr}
+        \le z+L/(32z^2)\le 3z/2 .
+\]
+The same long run of at least \(2z^2\) zeroes follows.
+As in the reverse argument, along it the first \(2z\) prefix
+counts increase weakly. Their sum must increase strictly at each
+transition, exceeding its range. This proves the exact alternative.
+
+In fact if \(r\gamma-b\le 1/(32z^2)\) and \(f_0>0\), the rise
+\(x_{j+r}>2x_j\) is forced with only \(x_0\le2^z\) and the same
+time horizon. Indeed in the absence of such a rise a positive
+\(f_i\) implies \(b_i\le0\). If \(x_{i+r}>x_i\), the next log
+is positive. Otherwise the correction \(+1/3\) raises the log,
+again giving \(f_{i+1}>0\). This propagates positivity and yields
+the forward contradiction. In particular this applies to any
+upper approximant with
+\[
+  0<b-r\gamma<\log_2(1+1/(3x_0)),
+\]
+because \(f_0\) includes at least the log correction from \(x_0\).

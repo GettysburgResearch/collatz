@@ -35,7 +35,15 @@ bound for the Bernoulli convolution of ratio $2/3$.
 the additive structure of **late** exceptional dates. See
 [DOUBLING](escape/DOUBLING.md) for the simpler whole-prefix
 restriction and [FREIMAN](escape/FREIMAN.md) for a stronger version
-conditional on the cited result of Raghavan.
+conditional on the cited result of Raghavan. [DISCREPANCY](escape/DISCREPANCY.md)
+extends the range for well-distributed dates. [MASK](escape/MASK.md)
+shows a limitation. A set with only $O(\log^2 N)$ dates can already
+block this approach to finding large clean determinants.
+
+[QUADRATIC](escape/QUADRATIC.md) uses a separate binary Padé
+argument. Even-step dates cannot follow a quadratic law on a stretch
+much longer than the preceding history. This excludes certain sequences
+with $\asymp\sqrt N$ even steps, which would pass the count test.
 
 ## 2. What must happen at a prescribed time difference?
 
@@ -50,7 +58,10 @@ $$
 The starting value need not be a future minimum. One can choose
 $r\le2^{636}z^{104}$. The proof orders *all* the early parity
 prefix counts along a chain of dates, then uses ordinary integer
-size to prevent repetition.
+size to prevent repetition. With a lag $r\le32z^2$ chosen in advance
+one gets a factor $>2^{1-1/(32z^2)}$ rise within $256z^5+2z$ steps.
+If $x_{8z^3r}\le2^z$ too, one gets either a more-than-twofold
+rise or a more-than-twofold drop at that same lag.
 
 [LAG](cycle/LAG.md) gives a related restriction for every length
 $r$ below the primitive odd period $p$. Both extremes of the sums
