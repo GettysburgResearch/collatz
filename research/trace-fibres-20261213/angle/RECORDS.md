@@ -119,7 +119,7 @@ following reduction avoids any lower restriction on N,
 including for the intermediate $u_i$.
 
 For a prescribed integer N shift the entire cell by a
-fixed positive integer multiple of $3^{8n}$ so that its
+fixed integer multiple of $3^{8n}$ so that its
 center is in $[3^{8n},3\cdot 3^{8n}]$. At all dates the
 change of $u_i$ is integral and for $i<n$ divisible by $Q_i$.
 The phases, digit weights and labels are unchanged, while
