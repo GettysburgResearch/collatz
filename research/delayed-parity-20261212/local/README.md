@@ -27,6 +27,15 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
+* **[UPPER_TAIL](UPPER_TAIL.md)** gives a relative binomial
+  estimate for positive deviations of $d=\lfloor n^\kappa\rfloor$
+  with any fixed $1/2<\kappa<1$. For example take all starts
+  up to $(4/3)^{n/2}3^{d/2}$ and count $q_n\ge n/2+d$.
+  For shorter initial intervals, a positive sum over paths of
+  length $O(d)$ from inputs with $O(d^2/n)$ bits gives the
+  extra term. The log rate then detects maximal growth from
+  those short inputs. [Finite checks](check_upper.py) verify
+  the cut and fair normalization.
 * [TRIANGLES](TRIANGLES.md) derives the
   [Weaver–Wren](https://rstation.ai/problems/collatz/papers/48/v2)
   quantitative version of
