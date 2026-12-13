@@ -86,3 +86,15 @@ python3 -B check_graph.py
 ~~~sh
 python3 -B check_near_rank.py
 ~~~
+
+* [PROJECTED](PROJECTED.md) improves the period upper exponent
+  of PERIOD from $0.38887$ to **$0.38344$** under the same
+  hypothesis. A collision argument from [BALANCE](../tensor/BALANCE.md)
+  uses a single prescribed piece to bound the number of possible
+  lists of integer carries. The proof uses the Subspace Theorem
+  input of PR 234. The certificate imports check_period.py and
+  has the same Python requirements.
+
+~~~sh
+python3 -B check_projected.py
+~~~

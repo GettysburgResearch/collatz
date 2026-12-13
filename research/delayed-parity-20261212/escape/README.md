@@ -154,6 +154,17 @@ remains open.
   Conditional entropy remains positive for the largest base
   given the full histories of the others, which forces
   independence by a relative form of CIRCLE.
+* **[WINDOW](WINDOW.md)** goes up to
+  $o((\log N)^{3/2})$ leading digits on high segments.
+  For example, in base six, if the N sampled states all
+  exceed $6^W N$, almost all show every fixed word at fair
+  frequency among the first W fractional digits of the
+  mantissa, for $W\to\infty$ in that range. The result
+  applies to bases composed of two and three, and to other
+  bases under an extra odd-count discrepancy hypothesis.
+  It also gives the same window length for ordinary powers
+  $a^i$ in any multiplicatively independent integer base.
+  The proof uses Ford's explicit Vinogradov mean value bound.
 * [LEADING](LEADING.md) tests the **first W fractional digits
   of the leading mantissa** on any fixed nonrepeating trajectory,
   no upper bound on growth required. For $W\to\infty$ up to

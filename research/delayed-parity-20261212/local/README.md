@@ -27,6 +27,14 @@ results awaiting review. The Collatz conjecture remains open.
   relative to a normal tail as small as any prescribed inverse
   power of n. A joint law covers growing suffixes and terminal
   congruences on the same sample.
+* **[APERTURE](APERTURE.md)** gives the exact growth
+  $2\sqrt{m/(\pi\nu)}$ of the stationary squared Fourier
+  sum up to real frequency $e^m$ with all ternary depths
+  included, in the half-integer normalization of that note.
+  It gives the same constant for a single central grade
+  and strong square-sum convergence on fixed real windows.
+  [Finite checks](check_aperture.py) verify the short
+  suffix cut, the folded spacing and the box multiplier.
 * **[EDGE](EDGE.md)** resolves the terminal Fourier spectrum
   at the end of the arcsine range. Up to frequencies
   $3^{n/2+w\sqrt n}$ the squared mass is asymptotic to an
