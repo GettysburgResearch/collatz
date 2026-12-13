@@ -20,6 +20,9 @@ error in the cumulative asymptotic of
 The argument below derives it from Parseval on finite
 parity signs.
 
+For stronger rates using the full expansion see
+[SHARP](SHARP.md).
+
 ## 1. A sampling law in sum norm
 
 Consider either of the following probability laws.

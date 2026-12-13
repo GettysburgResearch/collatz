@@ -54,6 +54,9 @@ The remaining upper bound for the interval starting at
 one is pointwise in the translation. It does not follow
 from (1).
 
+For stronger rates using the full expansion see
+[SHARP](SHARP.md).
+
 ## 1. High frequencies and small exponents
 
 Take $D=\lceil\sqrt n\rceil$ and $X=2^{2D}$. The squared
