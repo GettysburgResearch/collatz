@@ -7,6 +7,10 @@ $R_n(x)=2Q_n(x)-n$. In arguments about successive odd states
 we use $2^{a_i}x_{i+1}=3x_i+1$, with $x_i$ odd, and
 $\gamma=\log_2 3$.
 
+**[The polynomial twin-prime follow-up](TWINS.md)** covers the
+short signed sum, the sharp neighbor test, two clock laws,
+cycle residues and the proposed bounded-gap sieve.
+
 A failure would either reach an extra cycle or escape to infinity.
 The first section gives tests for both failures and a separate
 test for escape. The next two sections give restrictions on what
