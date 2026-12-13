@@ -177,3 +177,14 @@ implications are written proofs.
 lean -DwarningAsError=true Carry.lean
 python -B check_masks.py
 ~~~
+
+## One random point instead of the whole trace
+
+[Point](Point.md) proves an absolute distance gap using the failure
+of an exponent to be a field automorphism. It gives a positive
+lower bound on a single field experiment per date along any
+nonterminating orbit, including degrees growing arbitrarily slowly.
+[Distance.lean](Distance.lean) verifies the finite counting
+inequalities. [check_point.py](check_point.py) tests all exponent
+residues for degrees 2 through 10 and the orbit inequality in
+degrees 7 through 10.

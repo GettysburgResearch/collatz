@@ -570,3 +570,32 @@ theorem short_no_return (x : Int) (hp : 0 < x) (ho : x%2 = 1) (n : Nat)
     omega
 
 end SignedMesh
+
+namespace SignedMesh
+
+/-! The second filter on the longer list from SHORT_WORDS.md §4. -/
+
+def scaled (x : Int) (j : Nat) : Int := 2^clock x j * run j x
+
+theorem scaled_step (x : Int) (hp : 0 < x) (ho : x%2 = 1) (j : Nat) :
+    scaled x (j+1) = 3 * scaled x j + 2^clock x j := by
+  have h := run_pos x hp ho j
+  unfold scaled
+  rw [clock, run, Int.pow_add, Int.mul_assoc, S, ite_eq_right (by omega),
+    valuation_part, Int.mul_add, Int.mul_one, Int.mul_left_comm]
+
+theorem angular_no_return (x : Int) (hp : 0 < x) (ho : x%2 = 1) (j : Nat)
+    (hf : scaled x (j+1) ≤ 16 * 3^(j+1) * x) :
+    scaled x j ≤ 16 * 3^j * x := by
+  rw [scaled_step x hp ho, Int.pow_succ',
+    show 16*(3*3^j)*x = 3*(16*3^j*x) by ac_rfl] at hf
+  have := Int.pow_pos (m:=clock x j) (show (0:Int) < 2 by decide)
+  omega
+
+theorem angular_filter (x b : Int) (j : Nat)
+    (hoff : scaled x j - b = 3^j * x) :
+    scaled x j ≤ 16 * 3^j * x ↔ 16 * b ≤ 15 * scaled x j := by
+  rw [Int.mul_assoc 16, ← hoff]
+  omega
+
+end SignedMesh

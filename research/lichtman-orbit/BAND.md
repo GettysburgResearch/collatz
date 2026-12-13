@@ -43,7 +43,7 @@ is open.** Extra cycles are a separate question, as in
 [the two-coordinate spectrum](PRESSURE.md).
 
 The inputs are the following written arguments from PR 237.
-[TRIT `1–3](https://github.com/GettysburgResearch/collatz/blob/9f319648d10ae47dd28d0f8ab412c23b3dcf254a/research/delayed-parity-20261212/harmonic/TRIT.md)
+[TRIT §§1–3](https://github.com/GettysburgResearch/collatz/blob/9f319648d10ae47dd28d0f8ab412c23b3dcf254a/research/delayed-parity-20261212/harmonic/TRIT.md)
 gives the inverse interpretation, the existence and positivity criterion
 for $\bar U$, and the signed mass identity used below. The same signed
 comparison with the mark of any union of components gives the individual
@@ -321,4 +321,4 @@ in §6 tends to $\nu\bar U$. Indeed (7) with $r=r_l$ gives summable
 octave bounds after grouping by component and multiplying by the
 remaining factor $U(T^r x)$. By TRIT §3 with the invariant component
 indicator, each limiting coefficient is nonnegative, and their sum is
-$\nu\bar U$. Combining `5–7 proves (2).
+$\nu\bar U$. Combining §§5–7 proves (2).

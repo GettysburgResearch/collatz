@@ -94,3 +94,29 @@ For a finite comparison use
 This covers 4,110 longer words including 953 shorter words,
 12,330 rational tilted identities, and 172,764 instances of the
 no-return inequality.
+
+Sections 4–6 of Short words add a second filter to the longer
+list. Every escaping path retains at least $1/16$ in the product
+of $3x/(3x+1)$ over its odd departures. Thus the real-offset
+cutoff $16B\le15\cdot2^t y$ detects escape with an exponentially
+small upper error just as for the larger list. Its opposite,
+together with exclusion of a finite verified set of endpoints,
+certifies a genuine nonstandard cycle. No such witness is known.
+
+    python -X utf8 -B research/lichtman-sieve/check_survival.py
+
+This script verifies first descent below $2^{20}$ and a rational
+upper bound for the sum of reciprocals of odd states at or above
+that threshold on any simple path. The path argument and estimates
+past the finite calculation are written proofs. Lean checks the
+algebraic identity and no-return comparison for the new filter.
+
+At the higher floor $2^{68}$ the same certificate gives a
+stronger restriction in [Short words §7](SHORT_WORDS.md).
+On any forward-invariant set where T acts injectively, the
+combined base-two logarithmic loss of all odd states above
+that floor is less than one. For any finite family of distinct
+cycles above the floor, the sum of their shortcut periods is
+the ceiling of $\log_2 3$ times the sum of their odd counts.
+Applying that conclusion to every nonstandard cycle uses the
+external computational input specified in §7.

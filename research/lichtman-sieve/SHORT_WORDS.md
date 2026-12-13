@@ -164,3 +164,205 @@ at most $1/M$ by comparison with the integer power sum.
 For a nonempty limiting set include its minimum and take M
 through all smaller candidates. For the empty set take $M\to\infty$.
 This proves (2) without a restriction relating $s_j$ to j.
+
+## 4. Two nested cutoffs with exponential upper errors
+
+The same longer word list admits an additional test that selects
+escape with **the same exponential one-sided error** as for $P_j$.
+Keep only its terms with
+$$
+                  16B\le15\cdot2^t y,\quad\text{or}\quad
+                           R\le15y/16.                           \tag{4}
+$$
+Write $V_j(s)$ for this smaller sum. Then
+$$
+ \boxed{\begin{aligned}
+  V_j(s)&\longrightarrow Z_D(s),\\
+  Z_D(s)&\le V_j(s)+L_j(s),\\
+  V_{j+1}(s)&\le V_j(s)+L_j(s).
+ \end{aligned}}                                                   \tag{5}
+$$
+In particular $V_j+\sum_{i\ge j}L_i$ decreases to the escape
+mass. Both tests in (5) and (3) now have a decreasing envelope.
+Only the simple octave argument is needed if one replaces $15/16$
+in (4) by $1-2^{-200}$. The proof of the sharper constant uses
+the small integer certificate [check_survival.py](check_survival.py)
+in §5.
+
+Indeed $(y-R)/y=U_j(x)$. On every escape $U_j(x)\ge1/16$ at
+every j, as proved next. Along any path this product is
+decreasing, and on bounded paths it tends to zero. Thus (5)
+follows exactly as in §2, including the no-return assertion.
+For the weaker elementary constant, the three bases in the
+definition of $\delta$ in §3 are all below $2\cdot99/100$, as
+is seen by taking fifth powers. The sum of reciprocals is at
+most $4\sum_{k\ge0}(.99)^k=400$. Use $\log 2>2/3$.
+
+## 5. A quantitative loss bound on a simple path
+
+We bound the sum of reciprocals of *odd* states on a finite or
+infinite simple shortcut path, taking just the states at least
+$2^{20}$. First consider an
+infinite simple path. We account for the missing images at the
+end of a finite path below.
+
+Partition the states at least $2^{20}$ by
+$$
+      a2^h\le z<(a+1)2^h,\qquad
+          8\le a\le15,\quad h\ge17 .
+$$
+Among the odd z in this interval the number with q odd departures
+in the next h dates is $\binom{h-1}{q-1}$. The affine expression
+for the image puts it in
+$$
+          [a3^q,(a+1)3^q+(3/2)^h).
+$$
+It is a ternary unit because the first departure is odd.
+Every interval of integral length M with integral endpoints,
+right endpoint excluded, contains at most $2\lfloor M/3\rfloor+2$
+units. As images are distinct, the count of odd path states
+at this pair $(a,h)$ is at most
+$$
+ B_h=\sum_{q=1}^h\min\left\{
+    \binom{h-1}{q-1},
+    2\left\lfloor \frac{3^q+\lceil(3/2)^h\rceil}{3}\right\rfloor+2
+                                    \right\}.                    \tag{6}
+$$
+An upper bound for the reciprocal sum is thus
+$$
+                 \left(\sum_{a=8}^{15}1/a\right)
+                      \sum_{h\ge17}2^{-h}B_h.
+$$
+The first factor is below one. Through $h=900$ the product
+is less than $8.150446$ by exact rational calculation in
+[the certificate](check_survival.py).
+
+For $h>900$ use $r=99/100$. In the part $q>3h/5$ the sum
+in (6) is at most $3^h2^{-3h/5}$. For smaller q the second
+bound summed over q costs at most
+$3^{3h/5}+h(3/2)^h$ by the geometric sum, absorbing the rounding
+in the second term. Hence $2^{-h}B_h\le4r^h$. Indeed
+$3^5<2^8 r^5$, $3^3<2^5 r^5$, and $h(3/4)^h\le r^h$ holds at
+901 and persists by the ratio test. The remaining contribution
+is less than $0.046706$.
+
+For a finite simple path, in the group indexed by h only use
+states with at least h subsequent steps on the path in (6).
+The remaining states, across all eight a at this h, are at most
+h in number. Their additional reciprocal sum over all h is at
+most $\sum_{h\ge17} h/(8\cdot 2^h)<0.000035$.
+Thus in either case the reciprocal sum is less than
+$207/25<12\log2$, using the first two terms of
+$\log2=2\operatorname{atanh}(1/3)$ for the last strict inequality.
+
+The same certificate follows each odd integer from 3 to $2^{20}-1$
+until its first smaller odd value. The maximum number of odd steps
+needed is 115. By induction all these values converge, so an
+escaping trajectory lies above that range. The logarithmic loss
+on all its odd departures satisfies
+$$
+           -\log U_j(x)
+              \le \tfrac13\sum_{i<j}(S^ix)^{-1}
+                < 4\log2 .
+$$
+This proves the bound in (4).
+
+
+## 6. A finite certificate for a nonstandard cycle
+
+Let G consist of one and the odd states, including endpoints,
+on the first-smaller paths in §5. It is finite and forward
+invariant under S, and every element reaches one. In particular
+it contains all positive odd values below $2^{20}$.
+
+For any word in the longer list the pair of comparisons
+$$
+                     y\notin G,\qquad 16B>15\cdot2^t y            \tag{7}
+$$
+**certifies an actual nonstandard cycle**. Indeed all the odd
+states on the path through y lie outside G. If the shortcut
+path up to y were simple, the finite-path bound in §5 would
+give $U_j(x)>1/16$, contrary to (7). Thus there was a repetition,
+and the endpoint y itself is periodic. Its cycle excludes one.
+Conversely every odd start entering a nonstandard cycle eventually
+supplies such a word at all large depths, since its product
+tends to zero. This witness uses only the two comparisons after
+the finite preparatory calculation of G. We have no word passing
+(7).
+
+For example form two partial sums $A_j,C_j$ with weight
+$(3^j/(2^t y-B))^s$ from the longer list. In both require
+$y\notin G$ and $x=(2^t y-B)/3^j\le\theta^j$. Use (4) for
+$A_j$ and the strict opposite inequality for $C_j$.
+Put $H_j=\sum_{x>\theta^j,\ x\ {\rm odd}}x^{-s}$. Then
+$$
+ \begin{aligned}
+       C_j &\nearrow Z_{F\setminus D}(s),\\
+       A_j+H_j &\searrow Z_D(s),\\
+       A_j+C_j+H_j &\searrow Z_F(s).
+ \end{aligned}
+$$
+Indeed, below the growing cutoff every odd x still outside G
+at depth j appears in the longer list by §2. Entry to G is
+irreversible, and (7) persists since it certifies a nonstandard
+cycle and the product continues to decrease. Unseen x above
+the cutoff are charged in full by $H_j$. Taking limits for each
+x and then using summability proves all three limits. These
+envelopes can also be implemented by subtracting the known small
+odd-power sum from the full odd-power sum for $H_j$. No
+quantitative upper bound on how long a path can stay unresolved
+is obtained here.
+
+## 7. A common clock bound for a whole family of cycles
+
+The same estimate at a higher floor gives a constraint on the
+**sum of periods**. Let A be any set of positive integers with
+$T(A)\subseteq A$ and T injective on A. Then
+$$
+  \boxed{\displaystyle
+   \sum_{\substack{x\in A,\ x\ {\rm odd}\\x\ge2^{68}}}
+          \log_2\!\left(1+\frac1{3x}\right)<1.}                   \tag{8}
+$$
+In particular one may take the union of every periodic orbit and
+one escaping ray from each escaping component, simultaneously.
+Choose the least start of each such component, for instance.
+Rays that have no common trajectory point are disjoint also
+after every step.
+
+For (8), each power of T is injective on A. Thus the proof of
+(6) holds unchanged, starting the h sum at 65. The rational
+calculation in [check_survival.py](check_survival.py) gives a
+reciprocal sum below $2.027721$ through 900, plus a tail below
+$0.046706$. Even adding the finite-path allowance of $0.000035$
+gives a sum less than
+$$
+            3(2/3+2/81+2/1215)<3\log2.
+$$
+Use $\log(1+1/(3x))\le1/(3x)$. This proves (8), and also
+gives $U_j>1/2$ on any simple segment with all odd departures
+at least $2^{68}$.
+
+Now choose any nonempty finite family of distinct positive
+cycles all of whose odd points are at least $2^{68}$. Let
+$q_i,n_i$ be their respective odd counts and primitive shortcut
+periods. Multiplying the actual step ratios around each cycle,
+then taking base-two logarithms, gives
+$$
+  0<\sum_i(n_i-q_i\log_2 3)<1,\qquad
+  \boxed{\displaystyle
+                \sum_i n_i=\left\lceil\log_2 3\sum_i q_i
+                                             \right\rceil.}      \tag{9}
+$$
+Thus the individual ceilings add with no extra unit on any
+finite subfamily. For example at most one such cycle can have
+$\{q_i\log_2 3\}\le1/2$. Even if there are infinitely many, the
+sum of their positive defects is strictly below one by (8).
+
+The floor-qualified results above require no external
+computational verification. If one takes the
+[published verification of Bařina](https://doi.org/10.1007/s11227-025-07337-0)
+through $2^{71}$ as an external input, every nonstandard
+positive cycle and every escaping ray satisfies this floor.
+Then one may also replace $15/16$ by $1/2$ in (4)–(5), using
+$R\le y/2$. We did not replay that verification. The smaller
+finite computation in §5 is independent of it.

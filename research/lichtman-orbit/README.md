@@ -5,6 +5,13 @@ $T(2m+1)=3m+2$ on positive integers. The goal is to prove that
 every orbit reaches 1, or verify a counterexample. Every result
 here is proposed for review.
 
+* [Radial singularities](RADIAL.md) studies power series with
+  nonnegative integer trit counts. One escaping start forces a
+  natural boundary for every sufficiently large integer moment.
+  An exponential upper bound at the second moment would settle
+  full convergence with the included check through $2^{20}$.
+  The bound is open. Run `python -B check_radial.py` for the
+  finite identities and descent check.
 * [Leading ternary digits](LEADING.md) gives a positive first-crossing
   criterion for full convergence. The number of leading 1s in each
   successive pair of inputs minus one is either zero or one.
