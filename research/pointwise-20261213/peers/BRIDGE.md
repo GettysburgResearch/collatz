@@ -121,3 +121,75 @@ $(12,0)$ are sufficient. An obstruction at a least escape would
 have to concern the organization of whole prefixes or joins.
 No enumeration of forbidden finite factors alone can separate the
 loop streams from all other streams by their sets of factors.
+## Starting from a prescribed prefix
+
+**B4.** For each $r\in[0,12]$ and **every** first word $P$ of
+length $n$, one can append $O(n+1)$ bits to complete an edge
+$r\to12$. In particular, for $r=12$ the original $P$ can start
+a loop, with no intervening bits. Here the corresponding second
+word is forced, even in the initial segment. The same proof works
+with a prescribed second word instead.
+
+Track the odd-count difference $k$ (first minus second). At an
+arbitrary intermediate date use
+$$
+             AX-BY=d,\qquad
+       A=3^{\max(-k,0)},\quad B=13\cdot3^{\max(k,0)} .
+$$
+Start at $k=0,d=r$. Because both coefficients are odd, the current
+bits $u,v$ satisfy $u-v\equiv d\bmod2$ and either determines the
+other. Update $k$ by $u-v$. For equal bits, $d$ becomes $d/2$ or
+$(3d+A-B)/2$ at $00$ or $11$ respectively, where the two bits here
+are simultaneous. For the other possibilities the table gives
+**twice** the new offset.
+
+| $(u,v)$ | Old imbalance | Twice the new offset |
+|---|---|---|
+| $(1,0)$ | $k\ge0$ | $3d+A$ |
+| $(1,0)$ | $k<0$ | $d+A/3$ |
+| $(0,1)$ | $k>0$ | $d-B/3$ |
+| $(0,1)$ | $k\le0$ | $3d-B$ |
+
+These are identities from the two affine steps. In particular the
+updates are integral. A finite string of freely chosen first bits
+can always be realized at starts $x\equiv r\bmod13$ by the same
+residue argument as in B3. The forced second bits follow by induction.
+For prescribed second bits, choose $y$ realizing them, then $x=13y+r$.
+
+After $P$ put $m=|k|$. To reduce a nonzero imbalance, first make
+$d$ odd while keeping $k$ fixed. Put $h=\nu_2(A-B)$, finite since
+13 is not a power of three. If $2^{h+1}\nmid d$, at most $h$
+simultaneous zeros suffice. Otherwise take simultaneous ones once,
+giving valuation exactly $h-1$, then $h-1$ simultaneous zeros.
+Now choose the unequal bits which reduce $|k|$ by one. Repeat down
+to zero.
+
+This costs at most $6m+5$ steps. Indeed over the successive levels
+$i=m,m-1,\ldots,1$ the valuations are either all $\nu_2(13\cdot3^i-1)$
+or all $\nu_2(3^i-13)$. Each is at most $2m+4$. For $t\ge3$ the
+levels with valuation at least $t$ occupy at most one class modulo
+$2^{t-2}$, by the order of 3 modulo $2^t$. The order follows by
+squaring from $\nu_2(3^2-1)=3$, each squaring increasing the
+valuation by one. Summing the level counts bounds the total by
+$$
+       2m+\sum_{t=3}^{2m+4}\big(1+m/2^{t-2}\big)\le5m+2.
+$$
+Add $m$ unequal steps. When balance is restored, the two words
+have equal length $N\le7n+5$ and weight. Their affine constants
+give (1) with incoming $r$ and outgoing $d$, since the state
+identity holds on their realizations. Thus $\log(2+|d|)=O(n+1)$
+by the constant bound in B2. Finish by B2 steps 1 and 3.
+[check_prefix.py](check_prefix.py) checks the updates and the
+balanced identity on all 26,611 prefix and residue cases through
+length ten.
+
+**Consequence and limitation.** For each fixed residue, the first
+streams in B1 contain a dense countable intersection of open sets
+in the binary sequence space. Indeed, for each $N$ require some
+prefix of length at least $N$ giving an edge $r\to12$. This is open
+and B4 makes it dense. Two such dates on the same stream determine
+a loop between them, by the forced second bits and balanced offsets.
+Yet if $x$ and $\lfloor x/13\rfloor$ both reach one, every sufficiently
+late pair of states lies in $\{1,2\}^2$ and no such late return
+occurs. The extension theorem alone supplies no recurrence statement
+for even one fixed positive start.
