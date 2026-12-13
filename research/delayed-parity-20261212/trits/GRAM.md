@@ -54,7 +54,8 @@ Use complex scalars, or real scalars for real eigenvalues.
                  \liminf_{b\uparrow2}
                           (2-b)\int |h|^b\,dm>0 .               \tag{2}
   $$
-  No weak-$L^2$ upper bound is asserted.
+  The companion [WEAK](WEAK.md) supplies two-sided
+  weak-$L^2$ bounds for the constructed functions.
 
 ## 2. A positive semidefinite limit on trit differences
 

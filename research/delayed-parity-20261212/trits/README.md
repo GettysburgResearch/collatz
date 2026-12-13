@@ -103,5 +103,14 @@ None of them settles the Collatz conjecture.
   split proof. [Tests](check_gram.py) cover 180 matrix entries,
   eight trit layers and 174 centered projections.
 
+* [WEAK](WEAK.md) reaches the weak $L^2$ endpoint for those
+  signed eigenfunctions. Every nonzero single-layer construction
+  has two-sided tail bounds of order $x^{-2}$. For the centered
+  Poisson solution H the negative tail beats every power and
+  the positive tail has order $x^{-2}$. The new estimate uses
+  the Green series to control all the absolute trit differences
+  together. [Tests](check_weak.py) check 117 cross terms,
+  155 tilted words and 243 square majorants.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.

@@ -142,7 +142,7 @@ date after the last odd departure up to and including the
 next odd state. Conversely for $(p,t)$ with $q_t(p)=j$ these
 gaps are uniquely determined by the odd dates, reading the
 list in reverse order. This proves (4), first for the two
-nonnegative sums separately. At fixed depth they are finite
+nonnegative sums separately. At fixed depth their total masses are finite
 since each kernel is bounded.
 
 For $1\le t<N$ the positive odd p give, summed over t,
@@ -362,7 +362,7 @@ the preceding bounds. On the support of what remains,
 $\lfloor2^i x\rfloor=B_w+p$ for some $i\ge I$, so
 $\lfloor2^I x\rfloor$ has at most $s^{1/2}+\lceil s^{2/3}\rceil$
 ones by subadditivity and truncation. In the indicated
-range its bit length is $I+O_a(\log s)$. Thus at most
+range its bit length is at most $I+O_a(\log s)$. Thus at most
 $2^{o(s)}$ intervals of length $2^{-I}$ are required,
 by a binomial count. Their normalized grid count is at most
 $2^{o(s)}(2^{-I}+3^{-s})$ uniformly in the translation.
