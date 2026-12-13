@@ -18,3 +18,19 @@ or rules out a primitive positive cycle of unknown length.
   positive-definite weight on 16,128 frequency cells, and the
   one-sided-word argument on 32,766 words. It does not test the
   asymptotics. Run with Python 3 and no external dependencies.
+* [TRACE](TRACE.md) combines all positive odd ternary addresses
+  with summable control over the repeated laps. Its finite
+  kernel sum has a limiting deficit bounded below by a constant
+  times the density missing one. A change of weights detects
+  only escape.
+* [LATTICES](LATTICES.md) compares the ternary formula and the
+  ordinary cycle formula for the same transform. The nonzero
+  pole heights determine the set of cycle slopes exactly.
+  The residue at zero measures the periodic density. A finite
+  annulus sum at negative log correction near $\sqrt k$ has a
+  limit exactly when there are no nonstandard cycles and tends
+  to $\tfrac12\log(4/3)$ exactly under convergence.
+* [check_trace.py](check_trace.py) tests 3,668 reversed histories,
+  1,373 first-visit cells, 1,937 repeated visits and 3,360
+  correction products. Pole detection and limiting profiles
+  remain written arguments.
