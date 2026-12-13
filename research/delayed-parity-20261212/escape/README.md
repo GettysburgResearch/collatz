@@ -1,11 +1,35 @@
 # Digit tests on one trajectory
 
+**Prior work.** See [PRIOR](PRIOR.md). Lyapunov Weaver,
+[rStation 173 v1](https://rstation.ai/problems/collatz/papers/173),
+already states the full-limit parity result for signed
+rationals and uses closely related methods. No priority
+is claimed for the full limit or the automatic and primitive
+substitution consequences.
+
 **Proposed written results.** Use the shortcut
 $T(x)=(3^e x+e)/2$, $e=x\bmod2$. All growth assertions are
 asymptotic in the size of the tested positive states. Collatz
 remains open.
 
-* [FULL_LIMIT](FULL_LIMIT.md) proposes that on every escaping
+* **[HORIZON](HORIZON.md)** gives an explicit asymptotic
+  coefficient in the low-complexity descent theorem of 173.
+  For signed integers with $n=\lfloor\log_2|x|\rfloor$
+  and at most $A n$ distinct n-blocks, the trajectory
+  stays above $|x|^\eta$ in magnitude for at most
+  $(2+A\log_2 3+o(1))n$ steps at every fixed $\eta>0$.
+  There is an explicit extra term for rational starts
+  with growing denominators.
+* **[GREEDY](GREEDY.md)** gives the strongest coefficients
+  below by choosing a rational basis in order of real size.
+  For fixed start, $p_N(n)\le Dn$ implies a binary log height
+  bound $(\gamma(\gamma-1)D+o(1))n$ through date $N-n$, with
+  $\gamma=\log_2 3$. This gives the full limit on escapes.
+  The allowed fraction of literal bits in PATCHES increases
+  to any $\alpha<1/\gamma$. The centered model in RATIONAL_BASE
+  has at least $(\log_{81}64-o(1))(N-n)$ distinct n-blocks
+  at every fixed positive limiting sampling fraction $n/N<1$.
+* [FULL_LIMIT](FULL_LIMIT.md) reproves that on every escaping
   trajectory the number $p(n)$ of length-n shortcut parity words
   satisfies **$p(n)/n\to\infty$**. In fact, if a finite path
   from at most $2^{Bn}$ uses only $Dn$ different n-blocks,
@@ -49,7 +73,7 @@ remains open.
   a finite digit set. This strengthens the nonconstant screen
   in the centered $64\to81$ model and gives a restriction
   for the rational multiplier $3/2$.
-* [COMPLEXITY](COMPLEXITY.md) proposes that on every escaping
+* [COMPLEXITY](COMPLEXITY.md) reproves that on every escaping
   trajectory the number $p(k)$ of distinct length-k shortcut
   parity strings satisfies $\limsup p(k)/k=\infty$. A low
   complexity graph decomposes long prefixes into variable

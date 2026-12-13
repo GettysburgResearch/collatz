@@ -1,5 +1,10 @@
 # Unbounded linear factor complexity ratio on every escape
 
+**Prior result.** [rStation 173 v1](https://rstation.ai/problems/collatz/papers/173)
+already gives the full limit for signed rationals. The
+finite graph and compression are closely related to its
+§3. See [PRIOR](PRIOR.md).
+
 **PROPOSED written theorem.** Let $T(x)=(3^e x+e)/2$ on the
 positive integers, $e=x\bmod2$. Let $e_0e_1\ldots$ be the
 shortcut departure parities on any fixed trajectory and let

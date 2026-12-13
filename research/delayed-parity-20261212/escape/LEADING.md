@@ -1,5 +1,9 @@
 # Leading digits on one nonrepeating trajectory
 
+For previous work on infinitely many occurrences inside
+**fixed** leading windows see [rStation 203](https://rstation.ai/problems/collatz/papers/203)
+and [PRIOR](PRIOR.md).
+
 **PROPOSED written theorems.** Use the positive shortcut
 $T(x)=(3^e x+e)/2$, $e=x\bmod2$. Fix any trajectory of a
 positive integer with no repeated state. Use its first N states,

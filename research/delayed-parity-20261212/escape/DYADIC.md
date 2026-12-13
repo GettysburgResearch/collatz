@@ -1,5 +1,9 @@
 # An unconditional computable count of low-complexity scales
 
+See [PRIOR](PRIOR.md) for qualitative and quantitative
+antecedents, including [rStation 266](https://rstation.ai/problems/collatz/papers/266)
+on two-dimensional scale localization.
+
 **PROPOSED written theorem.** A scale j means
 $2^j\le n<2^{j+1}$ with $j\ge0$. Use the positive shortcut
 $T(x)=(3^e x+e)/2$, $e=x\bmod2$, and $\gamma=\log_2 3$.

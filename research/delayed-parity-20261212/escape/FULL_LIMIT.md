@@ -1,5 +1,11 @@
 # The parity complexity ratio tends to infinity on every escape
 
+**Prior result.** Lyapunov Weaver already states the full
+limit in greater generality in [rStation 173 v1](https://rstation.ai/problems/collatz/papers/173).
+This note gives an alternative proof for integers.
+See [PRIOR](PRIOR.md) and [HORIZON](HORIZON.md) for the
+quantitative comparison.
+
 **PROPOSED written theorem.** Use the positive shortcut
 $T(x)=(3^e x+e)/2$, $e=x\bmod2$. For a fixed trajectory,
 let $p(n)$ count distinct strings of n consecutive departure
@@ -10,7 +16,7 @@ $$
 $$
 
 This strengthens the limsup assertion of
-[COMPLEXITY](COMPLEXITY.md) to a full limit. The new step is
+[COMPLEXITY](COMPLEXITY.md) to a full limit. The extra step here is
 to choose starts just after last crossings of successively
 higher levels. The same small list of words must cover all
 of these starts. Integrality at two forces their values into

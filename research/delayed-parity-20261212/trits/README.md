@@ -134,5 +134,13 @@ None of them settles the Collatz conjecture.
   cover 100 word pairs, 2,023 spacing checks and 1,095
   affine overlaps.
 
+* [BOUNDARY](BOUNDARY.md) embeds the mean-zero weak-$L^2$
+  eigenfunctions into a Hilbert space built from the Gram form,
+  with dense proper range. The same eigenspace contains a closed
+  copy of the bounded sequences. In particular the exact tail
+  limit of SHAPE can fail on infinite sums even in weak $L^2$.
+  [Tests](check_boundary.py) check 284 projected entries,
+  20 extensions and 28 sparse projections.
+
 The open question is whether there can be such moving profiles
 at all. Use Python 3.11+ for the finite tests.

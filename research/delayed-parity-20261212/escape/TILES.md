@@ -1,5 +1,10 @@
 # Integer endpoints exclude bounded dictionaries of long parity words
 
+**Prior results.** The automatic and primitive substitutive
+consequences are covered by [rStation 16 v3](https://rstation.ai/problems/collatz/papers/16).
+See [PRIOR](PRIOR.md) for [rStation 173](https://rstation.ai/problems/collatz/papers/173)
+and related slope-translation and dictionary methods.
+
 **PROPOSED written theorem.** Use the positive shortcut
 $T(x)=(3^e x+e)/2$, $e=x\bmod2$. A word is any consecutive
 string of the actual departure parities. We use the classical
