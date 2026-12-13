@@ -117,7 +117,7 @@ def shell(n, rank):
 def sample(lo, hi, n, rank):
     B, K, g, w, b, m = shell(n, rank)
     z = lo.bit_length() - 1
-    cap = clock(lo, hi) * (w - EPS - F(m, 16 * z))
+    cap = clock(lo, hi) * (w - EPS - F(m, min(16 * z, 4096)))
     d = diameter(hi, w, b)
     require(0 < cap and d < 1 << K and n < 3000, (z, n, rank))
     return B, K, g, d, cap

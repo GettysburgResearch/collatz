@@ -1,4 +1,4 @@
-# More than one visit above $9s/2$ per $16\lfloor\log_2 s\rfloor$ odd steps on average
+# More than one visit above $9s/2$ per 4096 odd steps on average
 
 **PROPOSED written proof with an exact finite certificate.** Consider a
 primitive cycle of the positive odd Collatz map
@@ -10,7 +10,7 @@ $$
   2^{71}\le s<2^{2048}
   \quad\Longrightarrow\quad
   \frac{\#\{0\le i<p:2x_i>9s\}}p >
-                \frac1{16\lfloor\log_2s\rfloor}.                 \tag{1}
+                \frac1{\min(16\lfloor\log_2s\rfloor,4096)}.                 \tag{1}
 $$
 
 The counted states may have arbitrary height. In particular this
@@ -42,7 +42,7 @@ that the frequency of **any arc** differs from its length by at most
 $2\Delta+1/q<\eta=10^{-8}$.
 
 Let $z=\lfloor\log_2s\rfloor$ and suppose the frequency of bad dates,
-meaning $2x_i>9s$, is at most $1/(16z)$. Set
+meaning $2x_i>9s$, is at most $1/\min(16z,4096)$. Set
 $Y_i=4s\,2^{\theta_i}=c_i x_i$, with $c_i$ a power of two.
 Always $c_i\le4$. On good dates $c_i\in\{1,2,4\}$, and $c_i=1$
 requires $\theta_i\le 2\gamma-3<0.17$. The mean of $2^{-\theta_i}$
@@ -83,7 +83,7 @@ length $w+2\cdot10^5/S$. Indeed subtract each candidate time shift
 from that bad date. Hence at least
 
 $$
- C=P\left(w-\eta-\frac{m}{16\lfloor\log_2 L\rfloor}\right)>0
+ C=P\left(w-\eta-\frac{m}{\min(16\lfloor\log_2 L\rfloor,4096)}\right)>0
 $$
 
 starts have all $n+1$ dates good. Their initial labels lie in an
@@ -226,8 +226,8 @@ $\sum_{i<n}\lfloor(ai+b)/m\rfloor
 ## Replay
 
 Run `python -B check_finite.py` here with Python 3.10+ and NumPy.
-The replay passed on 259 slabs, with 16 direct checks, 175 shared-letter
-or disjoint tent checks and 68 grouped long-slab bounds. The checker
+The replay passed on 259 slabs, with 16 direct checks, 178 shared-letter
+or disjoint tent checks and 65 grouped long-slab bounds. The checker
 chooses cells and cuts by cost estimates and tests
 each final upper bound strictly against $C$ by integer arithmetic.
 The choice rules themselves need no optimality guarantee.
