@@ -194,14 +194,15 @@ of $r$ consecutive valuations must differ from their mean by at
 least $(2\gamma/(\gamma-1)-o(1))/(\log_2 s)^2$ as the minimum $s$
 grows. This also gives a bound of order $1/\log s$ at bounded spread.
 
-[RETURNS](escape/RETURNS.md) finds more than $U^{.001}$
-different lags giving ratios within $U^{-.001}$ in binary log
-of a nonidentity power of four, on every sufficiently long
-simple odd segment under $U$ with $\lfloor U^{.49}\rfloor$
-departures. The endpoints belong to arithmetic progressions
-of prescribed length up to $U^{.001}+1$ with all binary logs
-close modulo one. This uses a classical unit equation estimate
-and a weak two-logarithm bound.
+[RETURNS](escape/RETURNS.md) uses only the initial height.
+Take $N$ distinct consecutive odd states starting at $x_0\le N^{2.042}$.
+For every integer $1\le v\le N^{.0021}$, more than $N^{.0021}$
+lags give endpoint ratios within $N^{-.0021}$ in binary log
+of a nonidentity power of four. Each pair bounds an arithmetic
+progression of $v+1$ dates with all binary logs close modulo one.
+This uses a classical unit equation estimate and a weak
+two-logarithm bound. With CLOCK it applies to every sufficiently
+large primitive cycle, regardless of the maximum.
 
 ## 3. What is uniform in the location of an interval?
 
