@@ -226,8 +226,8 @@ $$
 If $a=b'=0$ then $2^K\mid N$ and the new integer in (7)
 is exactly $3^P N/2^K$ where P is the scaled arm count in
 this new block. It is nonzero and loses K powers of two.
-Thus there must be a block with $(a,b')\ne(0,0)$ before the
-sum of these later lengths exceeds $4g$. More precisely a
+Thus there must be a block with $(a,b')\ne(0,0)$ at or before
+the block on which the sum of these later lengths first exceeds $4g$. More precisely a
 branch of the expansion either stops with no retained classes
 or has such a block within a fixed number of steps, since
 $\min k_i\gg g$. The level stays in $[g/2,2g]$ throughout
