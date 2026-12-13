@@ -294,6 +294,14 @@ a contradiction. This proves (2).
 
 For iteration put $u_n=\max(h_n,(\log n)^{-1/4})$ for $n\ge2$. Then $u_n\le u_m/(1+\epsilon)$ for all sufficiently large $n$, since $(\log m/\log n)^{1/4}\to0$. Each step lowers $\log^* n$ by at most two once $m\ge\log\log n$. Stopping at a fixed threshold gives the claimed bound.
 
+## Lean scope
+
+[Exponent.lean](Exponent.lean) proves the arithmetic used in (14) and (19) using Lean 4.36.0 with Std. In `AdaptiveExponent.recover`, two signed affine inputs with unequal low prefixes give two parity tapes. Any second choice of exponent and common offset giving those same two tapes has the same exponent modulo $2^k$ at precision $r+k+2$ if $2^r\nmid a(X'-X)$. In (14), take the formal $r$ equal to the prefix length plus $v_2(a)$. The theorem allows the two common offsets in the alternative decodings to differ.
+
+`AdaptiveExponent.halfShift` pairs a primitive residue with its antipode at an exponent difference of half a period. `AdaptiveExponent.zeroPeriod` proves exact cancellation over a complete period for every integer-valued test reversing sign under the antipodal shift, including the difference of the two antipodal indicators. This is enough for the primitive character cancellation in (19) by pairing. The probability estimates, the Fourier norm bounds, scalar input, coding argument and final rate are written mathematics.
+
+From this directory run `lean -DwarningAsError=true Exponent.lean`. All three printed axiom lists were `[propext, Classical.choice, Quot.sound]` on the original run.
+
 ## What remains open
 
 The finite argument applies even when the coloring is required to be invariant only above a fixed floor. It can concentrate its entropy estimates on the information-bearing positions, but grants an arbitrary source-dependent answer on each occupied grade component. It does not show that a given boundary ever disappears or force the labels on different components to agree. Those conclusions would need a further argument using the actual ordinary dynamics, including low states. No assertion of Collatz convergence or cycle exclusion follows.
