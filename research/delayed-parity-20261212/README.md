@@ -8,8 +8,8 @@ we use $2^{a_i}x_{i+1}=3x_i+1$, with $x_i$ odd, and
 $\gamma=\log_2 3$.
 
 **[The polynomial twin-prime follow-up](TWINS.md)** covers the
-short signed sum, the sharp neighbor test, two clock laws,
-cycle residues and the proposed bounded-gap sieve.
+odd-state and leading-digit tests, the proposed 0.08911
+saving, the derivative example and the bounded-gap sieve.
 
 A failure would either reach an extra cycle or escape to infinity.
 The first section gives tests for both failures and a separate

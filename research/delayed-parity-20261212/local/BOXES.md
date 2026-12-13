@@ -214,9 +214,9 @@ using zero when k is infinite. With $\delta_\pm=(1\pm\eta)\delta$
 we have the sandwich, writing $g[\delta]$ for the
 plus density at real width $\delta$ and this depth,
 $$
- (1-\eta)g[\delta_-](\bar X+(-U,Z))
-        \ \le\ g[\delta](\bar X)\
-        \le\ (1+\eta)g[\delta_+](\bar X+(U,Z)).
+ (1-\eta)g[\delta_-] (\bar X+(-U,Z))
+        \ \le\ g[\delta] (\bar X)\
+        \le\ (1+\eta)g[\delta_+] (\bar X+(U,Z)).
 $$
 This follows by inclusion of real intervals and
 translation invariance of the trit balls. The reversed

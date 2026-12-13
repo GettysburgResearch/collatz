@@ -74,7 +74,7 @@ pass to a further limit \(Z,X,Y,L,J\). Conditional on almost
 every Z, X and Y are continuous martingales starting at zero
 with
 \[
-    [X]=L,\quad [Y](t)=t-L(t),\quad [X,Y]=0,\qquad
+    [X]=L,\quad [Y] (t)=t-L(t),\quad [X,Y]=0,\qquad
              2L(t)=t-J(t).
 \]
 Indeed at each date one of the two has a fresh fair increment
