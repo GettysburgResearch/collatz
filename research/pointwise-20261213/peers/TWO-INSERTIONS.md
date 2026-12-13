@@ -1,134 +1,165 @@
-# Arbitrary initial words and two lengths of insertion
+# Arbitrary initial words with one, two or three extra odd steps
 
-**PROPOSED.** Same shortcut map and bit convention as
-[DISJOINT.md](DISJOINT.md). This argument uses only elementary
-arithmetic. It adds a second allowed length of the extra odd run and
-allows an arbitrary initial word.
-
-Let $B=110$, $A=1$, and fix **any** finite shortcut parity prefix $P$.
-Fix finitely many disjoint nonempty open intervals in $(0,1)$.
-For every sufficiently large $k$, suppose a positive integer $x$
-has parity sequence starting with $P$ and continuing forever as an
-arbitrary concatenation of
+**PROPOSED.** Use the shortcut $T$ and bit convention of
+[DISJOINT.md](DISJOINT.md). Let $B=110$, $A=1$ and fix any finite
+parity prefix $P$. Fix finitely many disjoint nonempty open intervals
+in $(0,1)$. For all sufficiently large $k$ suppose a positive integer
+$x$ starts with $P$ and continues forever as an arbitrary concatenation
+of
 $$
- B,\quad B^k A,\quad B^k AA.
+                  B,\qquad B^k A,\qquad B^k AA,\qquad B^k AAA.
 $$
-Then $x$ escapes, and for **each** prescribed interval there is a
-smaller positive integer $y$ with $y/x$ in the interval that also
-escapes. All the orbits in this conclusion are disjoint, including the
-original. The threshold depends on $P$ and the intervals. There is no
-assumption that a positive integer realizes such an infinite word.
+Then $x$ escapes, and **each** prescribed interval contains $y/x$
+for a smaller positive escaping start $y$ with the same initial parity
+prefix $P$. All these orbits, including the original, are pairwise disjoint.
 
-## A common coefficient for both insertions
+The threshold depends on $P$ and the intervals. For empty $P$ and
+just one smaller disjoint orbit without a specified ratio, $k\ge12$
+suffices, or $k\ge5$ with the last block type omitted. The statement
+is conditional on the infinite word at an ordinary positive start.
 
-Put $Q_k=2^{3k+2}$. At every block boundary after $P$ the current
-state $z$ agrees with the negative cycle $-5$ through $B^k11$, so
-$z=Q_k u-5$ for a positive integer $u$. Under the three blocks the
-parameter changes by
+## A common integer coefficient
+
+Put $Q_k=2^{3k+2}$. At each boundary after $P$ the state $z$ agrees
+with the negative cycle $-5$ through $B^k11$, so $z=Q_k u-5$ with
+$u$ a positive integer. The parameter changes by
 $$
- B:\quad u' =9u/8,\qquad
- B^k A^a:\quad u'=\frac{3^{2k+a}u-(3^a-2^a)}{2^{3k+a}},
- \quad a=1,2.
+ B:\quad u'=9u/8,\qquad
+ B^k A^a:\quad u'=\frac{3^{2k+a}u-(3^a-2^a)}{2^{3k+a}}.
 $$
-Indeed the formal maps $T_B$ and $T_A$ satisfy
-$T_B(z)+5=9(z+5)/8$ and $T_A(z)+5=3(z+5)/2-2$.
-The integer parameter increases strictly, so the given orbit escapes.
+Indeed $T_B(z)+5=9(z+5)/8$ and $T_A(z)+5=3(z+5)/2-2$.
+The integer parameter strictly increases. As the block lengths are
+bounded for this fixed $k$, the orbit escapes.
 
-For $0<c<Q_k$ integer seek words $W_a$ of length $3k+a$ and odd
-count $2k+a$ with
+Seek an integer $c$ and words $W_a$ for the allowed $a$, of length
+$3k+a$ and odd count $2k+a$, with the formal affine evaluations
 $$
  2^{3k+a}(T_{W_a}(-5)+5)=-(3^a-2^a)c.                     \tag{1}
 $$
-These are formal affine evaluations. With $cu-5$ as the companion,
-the word $W_a$ now gives $cu'-5$ exactly. On a $B$ block use $B$
-itself. Integer endpoints ensure that the words are the true parities,
-by the elementary parity argument in DISJOINT.md. Thus any positive
-companion escapes.
+The companion $z'=cu-5$ now takes $W_a$ to $cu'-5$ on $B^k A^a$
+and takes $B$ to $cu'-5$ on $B$. Integrality of each endpoint forces
+the actual parities by the elementary argument in DISJOINT.md.
+Whenever $z'$ starts positive it therefore escapes.
 
-At $k=5$ take $c=115484$. Direct evaluation gives (1) for
+[check_insertions.py](check_insertions.py) supplies explicit words and
+checks two starting identities.
+
+* At $k=5$, $c=115484$ works for $a=1,2$. To raise $k$ by one,
+  append $110$ to both words, or $101$ to $W_1$ and $011$ to $W_2$.
+  In coordinates $z+5$ the three triples have slope $9/8$ and offsets
+  $0,2/8,5/8$ respectively. Thus (1) persists with
+  $c'=9c-eQ_k$, $e\in\{0,1\}$.
+* At $k=12$, $c=191629695460$ works for $a=1,2,3$. For each of
+  24 digits $d$ in the script there are three words $V_a$ of length
+  39 with 26 ones and
+  $8^{13}(T_{V_a}(-5)+5)=m_a d$, where $(m_1,m_2,m_3)=(4,10,19)$.
+  The script reconstructs each word from its affine numerator,
+  then checks it in the forward direction. Appending $V_a$ to $W_a$
+  raises $k$ by 13 with
+  $c'=9^{13}c-2Q_k d$, since $2^a m_a=8(3^a-2^a)$.
+
+The identities allow arbitrary intermediate $c$. Only the final
+coefficient will be used for an actual companion. In either family,
+prepending $B$ to all partner words raises $k$ by one and multiplies
+$c$ by eight, preserving $\mu=c/Q_k$. The two starting slopes are
+strictly between zero and one and have a prime factor greater than
+three in the reduced numerator. This gives the stated small thresholds
+for empty $P$, by the disjointness argument below.
+
+## Steering the slope
+
+Take a rational $b>1$ and a finite integer digit set $D$ of minimum
+zero, maximum $M$ and largest consecutive gap $g$. Suppose its digits
+are distinct modulo the reduced denominator of $b$ and
 $$
- W_1=1111000111110101,\qquad W_2=11101011010110111 .
+             |D|>b^2,\qquad (b^2-1)g\le M.
 $$
-To pass from $k$ to $k+1$, either append $110$ to both words, or
-append $101$ to $W_1$ and $011$ to $W_2$. In coordinates $z+5$
-the three triple maps have slope $9/8$ and offsets $0,2/8,5/8$.
-Consequently (1) persists with
+Starting with $0<t<M/(b-1)$, the updates $t\mapsto bt-d$ for $d\in D$
+can reach any open real interval at every sufficiently large length.
+
+Indeed after $n$ updates the results are
+$b^n t-\sum_{j=0}^{n-1}d_j b^j$. Fix a target $t_*$ in the interval
+and a small $\delta>0$. Reserve finitely many disjoint sets of **odd**
+positions as follows. Arbitrarily far out, there are two digit sums
+on a finite string of odd positions whose positive difference is
+less than $\delta$. For $m$ positions beginning at $j$ and spaced by
+two, the $|D|^m$ sums are distinct by clearing denominators at the
+highest difference. Their span is $O(b^j(b^2)^m)$. Use pigeonhole
+with $j$ fixed, then shift the whole string up by an even number of
+positions until the difference belongs to $[\delta/b^2,\delta]$.
+Repeat beyond the last used position until the differences sum to
+at least $g$. By switching from the smaller to the larger option in
+each pair successively, the reserved sums begin at some fixed $s$,
+reach at least $s+g$ and have gaps at most $\delta$ along this sequence.
+
+For $n$ sufficiently large all remaining weights include every even
+position. They start at one and have consecutive ratios at most $b^2$.
+Their digit sums have gaps at most $g$. Indeed for each weight $w$,
+$g(w-1)\le M\sum_{v<w}v$ by telescoping the consecutive weight gaps.
+Thus translating the preceding sums by successive digits times $w$
+preserves the gap bound. The maximum remaining sum is
+$M(b^n-1)/(b-1)-O_\delta(1)$. We can now approximate
+$b^n t-t_*-s$ from below to within $g$, by the strict bounds on $t$.
+The reserved positions fill that residual to within $\delta$.
+
+Apply this assertion to the respective updates as follows.
+
+| Allowed lengths | $b$ | $t$ | $D$ |
+|---|---|---|---|
+| $1,2$ | $9/8$ | $8\mu$ | $\{0,1\}$ |
+| $1,2,3$ | $(9/8)^{13}$ | $8^{13}\mu/2$ | the 24 digits |
+
+The script checks the hypotheses by exact integers. All updates
+preserve $v_2(c)=2$.
+
+## Imposing the prefix congruence
+
+Write $\beta=9/8$ and $\ell_a=(3/2)^a$. We need the final slope to
+be one modulo $3^q$, where $q$ counts the ones in $P$. Choose a fixed
+$r\ge1$ with $2r\ge q$. For two lengths, finish with $r$ successive
+choices $e=1$. This sends $\mu$ to $1+\beta^r(\mu-1)$.
+
+For all three lengths, use the three words $R_a$ in the script.
+Each has length $36-a$, odd count $24-a$ and satisfies, for
+$D_*=3016578537$,
 $$
- c'=9c-eQ_k,\qquad
- \mu'=\frac{9\mu-e}{8},\qquad \mu=c/Q_k,\quad e\in\{0,1\}.
+ 2^{36-a}(T_{R_a}(-5)+5)=h_a D_*,\qquad (h_1,h_2,h_3)=(36,30,19).
 $$
-In particular $v_2(c)=2$ throughout. If the last choice is one,
-then $3\nmid c$.
-
-## Attaining a prescribed slope
-
-From any initial $0<\mu<1$ the two updates can reach every fixed
-open subinterval of $(0,1)$ at **every sufficiently large length**.
-Here is a deterministic proof. Write $b=9/8$, $t=8\mu$. After $n$
-updates the results for $t$ are
+Append $R_a B^r A^a$ to $W_a$. This raises $k$ by $12+r$. Indeed (1)
+says $T_{W_a}(-5)+5=-4(\ell_a-1)\mu$. The $R_a$ have slopes
+$\beta^{12}/\ell_a$ and offsets in the shifted coordinate equal to
+$216D_*(\ell_a-1)/(8^{12}\ell_a)$. The final $A^a$ multiplies by
+$\ell_a$ and subtracts $4(\ell_a-1)$. Thus (1) holds with
 $$
- b^n t-\sum_{j=0}^{n-1}\varepsilon_j b^j,
- \qquad \varepsilon_j\in\{0,1\}.
+ \mu'=1+\beta^r(\beta^{12}\mu-54D_*/8^{12}).
 $$
-Fix an interior target $t_*$ of the scaled interval and a sufficiently
-small $\delta>0$. Reserve finitely many disjoint sets of odd positions
-as follows. Arbitrarily far out there are two subset sums of a finite
-string of odd positions whose positive difference is less than
-$\delta$. For $m$ positions beginning at $j$ and spaced by two, the
-$2^m$ sums are distinct by the rational root theorem, and span at most
-$O(b^j (b^2)^m)$. Use $b^2<2$ and pigeonhole. Translating this string
-up by even positions makes the difference lie in
-$[\delta/b^2,\delta]$. Repeat beyond the last used position until
-the differences sum to at least one. By switching successively from
-the smaller to the larger option in each pair we obtain sums starting
-at some fixed $s$, ending at least at $s+1$, with gaps at most $\delta$.
+The new coefficient $Q_{k+12+r}+9^{12+r}c-54D_*9^r Q_k$ still
+has two-adic valuation two.
 
-For $n$ beyond this fixed collection, all remaining weights include
-every even position below $n$. They start with one and have consecutive
-ratios at most $b^2<2$. Their subset sums have gaps at most one. Indeed
-each weight is at most one plus the sum of its predecessors, so adding
-each weight preserves that bound on the gaps. The total remaining
-weight is $8(b^n-1)-O_\delta(1)$. For all large $n$ we can therefore
-approximate $b^n t-t_*-s$ from below to within one, since $0<t<8$.
-The reserved positions fill that residual to within $\delta$. This
-proves the assertion. No intermediate update could have left $(0,1)$
-and then returned, by the two update formulas.
+Both finishing rules give a slope congruent to one modulo $3^{2r}$.
+Each target interval has an open preimage, so steering still works.
+For three lengths, use the padding by $B$ only **after** finishing,
+equally for all targets, to cover the other 12 classes of $k$. This
+leaves all slopes unchanged.
 
-## Transport through the initial prefix
+## From the initial prefix to ordinary starts
 
-Let $P$ have length $L$, odd count $q$, and affine numerator
-$3^q x+J$. For a fixed $r\ge1$ with $2r\ge q$, end with $r$ choices
-$e=1$. This sends $\mu$ to $1+(9/8)^r(\mu-1)$, so any prescribed
-open target interval in $(0,1)$ still has a nonempty open preimage
-there. It also makes the **final** dyadic slope satisfy
-$\mu\equiv1\pmod{3^q}$. Use the preceding construction for each
-target, first shrinking its interval strictly inside itself.
-
-At the first boundary after $P$ the companion
-$z'=\mu(z+5)-5$ now satisfies $z'\equiv z\pmod{3^q}$. Pull it back by
-the same prefix to
+Write $z=T_P(x)=(3^q x+J)/2^L$ with $q$ ones in $L$ bits. Since
+$z\ge Q_k-5$, $x$ tends uniformly to infinity with $k$. For each
+target interval choose a smaller interval with closure inside it and
+obtain a final slope $\mu$ there. Then $z'=\mu(z+5)-5\equiv z$
+modulo $3^q$. Use the same prefix to reach $z'$ from the integer
 $$
- y=x+2^L(z'-z)/3^q
-   = \mu x +(\mu-1)(J+5\cdot2^L)/3^q.
+ y=x+2^L(z'-z)/3^q=\mu x+(\mu-1)(J+5\cdot2^L)/3^q.
 $$
-This is an integer with the required prefix. Since $z\ge Q_k-5$,
-$x$ grows uniformly without bound as $k$ grows for this fixed prefix.
-Thus $y$ is positive and $y/x$ belongs to the desired interval for all
-large $k$. At synchronized block boundaries the limiting ratios to
-the original are $c/Q_k$ and between companions $c/c'$. Each $c$
-has two-adic valuation two, is coprime to three, and is larger than
-four for large $k$. No such ratio is a product of integer powers of
-two and three. By the fixed-time-shift argument of DISJOINT.md,
-the orbits are pairwise disjoint.
+Thus $y/x$ is in the target for large $k$, and $0<y<x$.
 
-**Extra finite identity.** At $k=12$, $c=191629695460$ also satisfies
-(1) for all $a=1,2,3$, using the three explicit words in
-[check_insertions.py](check_insertions.py). It gives one smaller
-divergent start when the initial prefix is empty and all three
-insertion lengths are allowed. Prepending $B$ to all three partner
-words and multiplying $c$ by eight extends this to all $k\ge12$.
-The two-choice slope argument above is asserted only for $a=1,2$.
+At aligned boundaries the limiting ratios to the original tail are
+$\mu$, and between companions $\mu/\mu'$. Before the common padding,
+each $c$ has two-adic valuation two, is coprime to three and grows
+without bound since the chosen positive slopes are bounded away from
+zero. No ratio is a product of integer powers of two and three.
+The fixed-time-shift argument in DISJOINT.md now proves disjointness.
 
-**Open.** This rules out a least divergent start under the stated
-language restriction. The proof supplies no bound linear in $q$
-on the required $k$, and does not treat general parity sequences.
+**Open.** The proof gives no linear threshold in $q$ for these joint
+choices, and does not treat general parity sequences.

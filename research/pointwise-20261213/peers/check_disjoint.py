@@ -24,6 +24,16 @@ def test_block(k, coeffs):
 
 
 def test():
+    for j in range(3):
+        u = (5 * pow(81, -1, 32)) % 32 + 32*j
+        v = (81*u - 5) // 32
+        assert trace(32*u - 5, "11011") == 32*v - 5
+        assert trace(23*u - 5, "01111") == 23*v - 5
+        x = (-7 * pow(23, -1, 128)) % 128 + 128*j
+        z = trace(x, "11")
+        assert (z+5) % 32 == 0
+        y = (23*x - 25) // 32
+        assert 0 < y < x and trace(y, "11") == 23*((z+5)//32) - 5
     prev, count = 1, 2
     coeffs = {26: "1011", 17: "0111"}
     for k in range(1, 13):

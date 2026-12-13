@@ -111,6 +111,23 @@ is excluded at a least divergent or least failing start.
 Each run of three is an extra $A$ before a $B$. Apart from a possible
 initial $A$, attach each such extra bit to the preceding $B$.
 
+### All runs of two or four odd shortcuts separated by a halving
+
+The same conclusion holds for **every infinite concatenation of $110$
+and $11110$**. Move each extra $A^2$ to the preceding $B$, leaving
+an optional initial $A^2$ followed by blocks $B,BA^2$. Every boundary
+still starts with $B11$, so write $z=32u-5$. A $BA^2$ changes $u$ to
+$v=(81u-5)/32$. The companion $23u-5$ follows $01111$ to $23v-5$,
+since $2^5(T_{01111}(-5)+5)=-115$. It follows $B$ on $B$ as before.
+Both trajectories escape and the limiting ratio $23/32$ proves
+disjointness. If the initial $A^2$ occurs, $z=(9x+5)/4$ and
+$$
+ 23u-5+1=9(23x+7)/128.
+$$
+Thus $128$ divides $23x+7$ and $y=(23x-25)/32$ is an integer
+following $A^2$ to $23u-5$. It lies strictly between zero and $x$
+since $x\ge15$.
+
 **Scope.** This uses smaller orbits in distinct components, unlike the
 common-future certificates of [Weaver 1/v3](https://rstation.ai/problems/collatz/papers/1/v3).
 Indeed all finite block concatenations here are realized on ordinary
