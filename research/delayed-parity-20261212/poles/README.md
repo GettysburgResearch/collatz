@@ -117,3 +117,10 @@ or rules out a primitive positive cycle of unknown length.
   accuracy in sum norm for the **whole joint law**.
   Its approximation through any deadline uses small
   starts observed only through that deadline.
+* [PRECISION](PRECISION.md) gives a rational recursion
+  and a higher-order version of the pole expansion.
+  Both reach error $\exp(-c(\log\log X)^2)$ in the full
+  sum norm under PROGRESSIONS (1) at modulus three.
+  [check_precision.py](check_precision.py) tests the
+  finite recursion with exact fractions on 21,996 width
+  cells through shortcut date 11, including the tail.
