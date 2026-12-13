@@ -82,7 +82,7 @@ affine numerator by a fixed additive quantity.
 
 ## 2. Signed sums on one segment
 
-On a segment $W$ of $l\ge14$ departures put $m_W=3^l$ and
+On a segment $W$ of $14\le l\le10^8$ departures put $m_W=3^l$ and
 $h_W=2^{\sum b_i}$. For each allowed tag word set
 $$
  C_W=\sum_{i=0}^{l-1}3^{l-1-i}2^{\sum_{t<i}b_t}c_i ,

@@ -5,7 +5,11 @@ from itertools import product
 from fractions import Fraction as F
 
 DEN = 10**6
+# j = 3 uses different eligibility in the short and long groups.
 V = {
+    3: (1000000, 184019, 165876, 120557, 59361, 36926, 23842, 11000,
+        20867, 15319, 3101, 2758, 2275, 2981, 5215, 11140, 11086, 14860,
+        60494, 134543, 64772, 154589, 225257, 306504),
     1: (1000000, 182920, 164944, 118800, 49443, 27207, 6645, 4657,
         3927, 3927, 1670, 1069, 1783, 2842, 5183, 11150, 11099, 14881,
         60599, 134709, 64845, 154767, 225452, 306732),
@@ -14,8 +18,8 @@ V = {
         78965, 179772, 304027, 200353, 597523, 475209, 418010)
 }
 # Units of 1/1000 bit
-EXTRA = {1: 970, 2: 1790}
-RATE = {1: 2226, 2: 2366}
+EXTRA = {1: 970, 2: 1790, 3: 970}
+RATE = {1: 2226, 2: 2366, 3: 2285}
 
 
 def weight(j, t):
@@ -23,6 +27,8 @@ def weight(j, t):
 
 
 def group(j, n):
+    if j == 3:
+        j = 1 if n == 5 else 2
     return tuple((b, b == 1 and i < 2*j) for i, b in
                  enumerate((2, 1, 2, 1, 2, 1, 2)[:n]))
 
@@ -61,13 +67,18 @@ def test(j):
     assert v[0] == DEN and all(0 < x <= DEN for x in v)
     assert below(F(15), 3907)
     assert below(F(36, 15), 1264)
-    assert F(3907, 2) + (632+a)*F(169926, 10**6) < r
+    if j == 3:
+        d = F(169924, 10**6)
+        assert F(3907, 2)+(632+a)*d+776*(1-5*d)/2 < r
+        assert abs(632+a-5*776//2) < 500
+    else:
+        assert F(3907, 2) + (632+a)*F(169926, 10**6) < r
     for n in (5, 7):
         w = group(j, n)
         ratios = [F(sum(z*weight(j, t) for t, z in row(w, u)), v[u])
                   for u in range(len(v))]
         base = 6 * 15**((n-1)//2)
-        assert below(max(ratios)/base, a), (j, n, float(max(ratios)/base))
+        assert below(max(ratios)/base, a+(776 if j == 3 and n == 7 else 0)), (j, n, float(max(ratios)/base))
         for k in range(n):
             end = w[:k]
             start = w[n-k:]
@@ -76,12 +87,12 @@ def test(j):
                 z = dict(row(start, u)).get(0, 0)
                 assert below(F(z*DEN, v[u]), k*r + 1000), (n, k, u)
             z = sum(count*weight(j, t) for t, count in row(end, 0))
-            assert below(F(z, DEN), k*r + 1500), (n, k, z)
+            assert below(F(z, DEN), k*r + (3000 if j == 3 else 1500)), (n, k, z)
         print(f"Grade bound {j}, length {n}: full and cut groups passed.")
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run without -O")
-    for j in (1, 2):
+    for j in (1, 2, 3):
         test(j)
