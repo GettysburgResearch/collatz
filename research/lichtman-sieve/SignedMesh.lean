@@ -313,3 +313,92 @@ theorem reached_mark (x : Int) (j : Nat) (hit : run j x = 1) (n : Nat) :
   omega
 
 end SignedMesh
+
+namespace SignedMesh
+
+/-! Signed inverse paths for the tangent digits in TANGENTS.md. -/
+
+theorem part_double (m : Int) : part (2*m) = part m := by
+  by_cases h : m = 0
+  · simp [h]
+  · rw [part.eq_def, ite_eq_right (by omega), ite_eq_left (by omega)]
+    rw [show 2*m/2 = m by omega]
+
+theorem part_pow_two (g : Nat) (m : Int) : part (2^g*m) = part m := by
+  induction g with
+  | zero => simp
+  | succ n ih => rw [Int.pow_succ', Int.mul_assoc, part_double, ih]
+
+theorem part_odd (m : Int) (ho : m % 2 = 1) : part m = m := by
+  rw [part.eq_def, ite_eq_right (by omega), ite_eq_right (by omega)]
+
+theorem three_pow_odd (d : Nat) : (3:Int)^d % 2 = 1 := by
+  induction d with
+  | zero => decide
+  | succ n ih => rw [Int.pow_succ]; omega
+
+theorem clear_lift (d : Nat) (m : Int) :
+    clear (d+1) (2*m-3^d) = clear d (part m) := by
+  have h := three_pow_odd d
+  rw [clear, ite_eq_right (by omega), Int.sub_add_cancel, part_double]
+
+def lift (d : Nat) (y : Int) := 2^d*(y+1)-3^d
+
+theorem lift_zero (y : Int) : lift 0 y = y := by
+  simp [lift]
+
+theorem lift_step (d : Nat) (y : Int) :
+    lift (d+1) y = 2 * lift d y - 3^d := by
+  unfold lift
+  rw [Int.pow_succ', Int.pow_succ, Int.mul_assoc, Int.mul_sub]
+  omega
+
+theorem lift_odd (d : Nat) (y : Int) (ho : y%2 = 1) :
+    lift d y % 2 = 1 := by
+  cases d with
+  | zero => rw [lift_zero]; exact ho
+  | succ n => rw [lift_step]; have := three_pow_odd n; omega
+
+theorem lift_clear (d : Nat) (y : Int) (ho : y%2 = 1) :
+    clear d (lift d y) = y := by
+  induction d with
+  | zero => rw [lift_zero, clear]
+  | succ n ih => rw [lift_step, clear_lift, part_odd _ (lift_odd n y ho), ih]
+
+theorem two_three_growth (d : Nat) :
+    ((d:Int)+2)*2^d ≤ 2*3^d := by
+  induction d with
+  | zero => decide
+  | succ n ih =>
+    have h : 2 * (2:Int)^n ≤ 2 * 3^n :=
+      Int.le_trans (Int.mul_le_mul_of_nonneg_right (by omega) (Int.pow_nonneg (by decide))) ih
+    rw [Int.pow_succ, Int.pow_succ, show ((n+1:Nat):Int) = n + 1 by omega,
+      show ((n:Int)+1+2) = (n+2)+1 by omega,
+      ← Int.mul_assoc, Int.add_mul, Int.one_mul]
+    omega
+
+theorem lift_negative (d : Nat) (y : Int) (hd : 2*y < d) :
+    lift d y < 0 := by
+  have h := Int.mul_lt_mul_of_pos_right (show 2*(y+1) < d+2 by omega)
+    (Int.pow_pos (m:=d) (show (0:Int) < 2 by decide))
+  rw [Int.mul_assoc, Int.mul_comm (y+1)] at h
+  have := two_three_growth d
+  unfold lift
+  omega
+
+theorem all_large_depths (d : Nat) (y : Int) (ho : y%2 = 1) (hd : 2*y < d) :
+    ∃ N : Int, 0 < N ∧ N%2 = 1 ∧ clear d (-N) = y := by
+  refine ⟨-lift d y, ?_, ?_, ?_⟩
+  · have := lift_negative d y hd
+    omega
+  · have := lift_odd d y ho
+    omega
+  · rw [Int.neg_neg, lift_clear d y ho]
+
+theorem accumulating_lift (d g : Nat) (N : Int) (ho : N%2 = 1) :
+    clear (d+1) (-(2^(g+1)*N + 3^d)) = clear d (-N) := by
+  rw [show -(2^(g+1)*N + 3^d) = 2*(2^g*(-N))-3^d by
+    rw [Int.pow_succ', Int.mul_assoc, Int.mul_neg, Int.mul_neg]; omega]
+  rw [clear_lift, part_pow_two, part_odd _ (by omega)]
+
+end SignedMesh

@@ -32,3 +32,20 @@ numerical versions of (3) on each positive odd integer y. The
 integer numerator of the mark is exactly N when the orbit avoids
 one and $N\ge100y^4$, and is at most $8j$ if the j-th odd iterate
 is one. It does not formalize (M) or the limiting analysis.
+
+## The centered trace
+
+[Tangents](TANGENTS.md) starts from any bounded mark b on the
+positive odd integers. Its trace is a periodic function formed by
+sampling a real density at positive shifts on a dyadic sequence of
+scales. Assuming the real density estimates specified there, the
+averaged right jump at $\log_2 N$ has digits
+$b(A_d(-N))$ in base three for a Boolean mark. Every marked start
+occurs among the digits on every open arc. For nonnegative marks,
+a single marked start forces infinite variation on every open arc.
+The regularity criterion for Collatz in §3 remains open. It does
+not use the equidistribution hypothesis (M) of Signed mesh.
+
+SignedMesh.lean also verifies the two lift identities in (1),
+the recovery at every depth $d>2y$ and the accumulating lifts in
+§3 of Tangents. The limiting analysis is a written argument.

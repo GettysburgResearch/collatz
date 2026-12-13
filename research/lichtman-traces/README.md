@@ -82,3 +82,21 @@ with `Algebra.trace` for a root of $a^3=a+1$ over a binary extension
 of degree three. It also proves the exact pairs theorem of
 [Local §1](Local.md) for simple powers. The general recurrence
 and quantitative lifting arguments are written proofs.
+
+## Detecting a nonzero boundary with short extensions
+
+[Short](Short.md) treats any two exponents below $2^L$ with distinct
+odd parts. Some odd extension degree of order at most
+$\sqrt{L\log(2L)}$ distinguishes them. For s terms the bound
+increases by roughly $\sqrt s$. [Anchor](Anchor.md) gives a simpler
+proof with one small endpoint and a lower bound of order $\sqrt L$.
+These are written arguments. [Rigidity.lean](Rigidity.lean)
+checks the rational function implication from more than four times
+the degree many paired samples, including the monomial conclusion,
+in characteristic zero. [check_short.py](check_short.py) verifies
+finite rotation, lcm, separation, lower example and size controls.
+
+~~~sh
+lean -DwarningAsError=true Rigidity.lean
+python -B check_short.py
+~~~
