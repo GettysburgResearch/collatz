@@ -171,6 +171,10 @@ studies the distributions needed for nearly maximal growth.
   restriction for a fixed number of labels, with a separate
   argument avoiding the Subspace Theorem for the listed cases.
   In this result the threshold on block length is ineffective.
+  [Certificate search](curves/CERTIFICATES.md) gives a terminating
+  algorithm for both thresholds for exact clocks and any fixed
+  dictionary size. It uses the tensor argument in a prime quotient.
+  There is no practical runtime guarantee.
 * [Heights in rational recurrences](curves/HEIGHT.md) gives a
   proposed \(\gg(\log n)^2\) bound on nonzero digits in a
   nonterminating greedy expansion of a rational number in any
