@@ -163,6 +163,10 @@ studies the distributions needed for nearly maximal growth.
   \(c<1/5\) using Matveev's theorem, and gives a linear bound
   in an elementary expanding range. [Lean](independent/Future.lean)
   checks the finite budget, first crossing and counting steps.
+  [Tape generating functions](curves/REGULAR.md) proves regularity
+  of a field of quotients, with a version for rational clock weights
+  of convergent average growth. [Lean](curves/Regular.lean)
+  checks the denominator and squared-sum arguments.
 * [Heights in rational recurrences](curves/HEIGHT.md) gives a
   proposed \(\gg(\log n)^2\) bound on nonzero digits in a
   nonterminating greedy expansion of a rational number in any
@@ -187,6 +191,8 @@ studies the distributions needed for nearly maximal growth.
   the proof.
 * [Translated ranks](tensor/SHIFTS.md) and a
   [polynomial product](tensor/PADE.md) constrain sparse even dates.
+  [A formal parameter](tensor/DEFORMATION.md) forces a double
+  specialization root at the top of a family of relations.
   [Grouped powers](independent/POWERS.md) gives full rational
   function rank for short Hermite–Padé rows at most orders,
   with an extra determinant factor at the sample point.
