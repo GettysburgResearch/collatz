@@ -20,3 +20,15 @@ They do not test an asymptotic claim. With a deliberately shortened
 one-step mark at depth four the logarithmically smoothed first
 difference times $\log 2$ is $-1/128$. The main test uses $r^2$
 odd steps at depth r for a reason.
+
+[SignedMesh.lean](SignedMesh.lean) was checked with Lean 4.36.0 and
+only its standard library.
+
+    lean research/lichtman-sieve/SignedMesh.lean
+
+It proves the exact denominator shift and the uniform clipped-mark
+error including early zero absorption. It also proves finite
+numerical versions of (3) on each positive odd integer y. The
+integer numerator of the mark is exactly N when the orbit avoids
+one and $N\ge100y^4$, and is at most $8j$ if the j-th odd iterate
+is one. It does not formalize (M) or the limiting analysis.

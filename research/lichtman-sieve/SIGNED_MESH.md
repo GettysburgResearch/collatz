@@ -355,4 +355,3 @@ The denominator difference smooths the ordinary endpoint law
 without discarding its contribution. Any cancellation argument
 must retain the term of order $r^{-1/2}$, or prove that its
 coefficient is zero.
-

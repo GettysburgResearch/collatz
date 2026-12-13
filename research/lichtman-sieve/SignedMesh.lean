@@ -1,0 +1,315 @@
+import Std
+
+/-!
+Arithmetic of the signed mesh in SIGNED_MESH.md. The denominator
+is assigned, so common powers of three need not be removed.
+-/
+
+namespace SignedMesh
+
+def part (x : Int) : Int :=
+  if x = 0 then 0 else if x % 2 = 0 then part (x / 2) else x
+termination_by x.natAbs
+decreasing_by omega
+
+theorem part_zero : part 0 = 0 := by rw [part]; simp
+
+theorem part_three (x : Int) : part (3 * x) = 3 * part x := by
+  induction x using part.induct with
+  | case2 x hx h2 ih =>
+      rw [part.eq_def (3 * x), ite_eq_right (by omega), ite_eq_left (by omega)]
+      rw [part.eq_def x, ite_eq_right hx, ite_eq_left h2, show 3 * x / 2 = 3 * (x / 2) by omega]
+      exact ih
+  | case3 x hx h2 =>
+      rw [part.eq_def (3 * x), ite_eq_right (by omega), ite_eq_right (by omega)]
+      rw [part.eq_def x, ite_eq_right hx, ite_eq_right h2]
+  | case1 =>
+      simp [part_zero]
+
+
+
+def S (y : Int) : Int := if y = 0 then 0 else part (3*y+1)
+
+def clear : Nat → Int → Int
+  | 0, p => p
+  | r+1, p => if p = 0 then 0 else clear r (part (p + 3^r))
+
+def run (j : Nat) (y : Int) : Int :=
+  match j with
+  | 0 => y
+  | i+1 => S (run i y)
+
+theorem S_zero : S 0 = 0 := by simp [S]
+
+theorem clear_zero (r : Nat) : clear r 0 = 0 := by cases r <;> simp [clear]
+
+theorem one_trit (r : Nat) (p : Int) :
+    clear (r+1) (3*p) = S (clear r p) := by
+  induction r generalizing p with
+  | zero =>
+    by_cases h : p = 0
+    · simp [h, S_zero, clear_zero]
+    · rw [clear.eq_2, ite_eq_right (by omega), clear, clear, S, ite_eq_right h]
+      simp
+  | succ r ih =>
+    by_cases h : p = 0
+    · simp [h, S_zero, clear_zero]
+    · rw [clear.eq_2, ite_eq_right (by omega), clear.eq_2 p, ite_eq_right h]
+      rw [Int.pow_succ', ← Int.mul_add, part_three, ih]
+
+theorem trit_shift (r j : Nat) (p : Int) :
+    clear (r+j) (3^j*p) = run j (clear r p) := by
+  induction j with
+  | zero => simp [run]
+  | succ j ih =>
+    rw [← Nat.add_assoc, Int.pow_succ', Int.mul_assoc, one_trit, ih, run]
+
+/-- Four times the capped gap deficit on positive odd inputs. -/
+def cost (x : Int) : Int :=
+  if x ≤ 0 then 0 else
+    if (3*x+1)%8 = 0 then -4 else if (3*x+1)%4 = 0 then 0 else 4
+
+theorem cost_bd (x : Int) : -4 ≤ cost x ∧ cost x ≤ 4 := by
+  unfold cost
+  repeat' first | split | omega
+
+def total (x : Int) : Nat → Int
+  | 0 => 0
+  | n+1 => total x n + cost (run n x)
+
+def mark (n : Nat) (x : Int) : Int := max 0 (min n (total x n))
+
+theorem mark_range (n : Nat) (x : Int) : 0 ≤ mark n x ∧ mark n x ≤ n := by
+  unfold mark
+  omega
+
+theorem run_step (n : Nat) (x : Int) : run n (S x) = run (n+1) x := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [run.eq_2, run.eq_2 x, ih]
+
+theorem total_diff (n : Nat) (x : Int) :
+    total (S x) n - total x n = cost (run n x) - cost x := by
+  induction n with
+  | zero => simp [total, run]
+  | succ n ih =>
+    rw [total, total, run_step]
+    omega
+
+theorem one_step_bound (n : Nat) (x : Int) :
+    -8 ≤ mark n (S x) - mark n x ∧ mark n (S x) - mark n x ≤ 8 := by
+  have := total_diff n x
+  have hx := cost_bd x
+  have hy := cost_bd (run n x)
+  unfold mark
+  omega
+
+theorem uniform_difference (n j : Nat) (x : Int) :
+    -8*j ≤ mark n (run j x) - mark n x ∧ mark n (run j x) - mark n x ≤ 8*j := by
+  induction j with
+  | zero => simp [run]
+  | succ j ih =>
+    rw [run]
+    have h := one_step_bound n (run j x)
+    omega
+
+/-- Integer numerator of the uniform sieve error, including early zeros. -/
+theorem on_divisible_inputs (n r j : Nat) (p : Int) :
+    let err := mark n (clear (r+j) (3^j*p)) - mark n (clear r p);
+    -8*j ≤ err ∧ err ≤ 8*j := by
+  rw [trit_shift]
+  exact uniform_difference n j _
+
+
+theorem part_pos (x : Int) (h : 0 < x) :
+    0 < part x ∧ part x % 2 = 1 ∧ part x ≤ x := by
+  induction x using part.induct with
+  | case1 => omega
+  | case2 x hx h2 ih =>
+    rw [part.eq_def, ite_eq_right hx, ite_eq_left h2]
+    have := ih (by omega)
+    omega
+  | case3 x hx h2 =>
+    rw [part.eq_def, ite_eq_right hx, ite_eq_right h2]
+    omega
+
+theorem part_nonpos (x : Int) (h : x ≤ 0) : part x ≤ 0 := by
+  induction x using part.induct with
+  | case1 => exact Int.le_of_eq part_zero
+  | case2 x hx h2 ih =>
+    rw [part.eq_def, ite_eq_right hx, ite_eq_left h2]
+    exact ih (by omega)
+  | case3 x hx h2 =>
+    rw [part.eq_def, ite_eq_right hx, ite_eq_right h2]
+    exact h
+
+theorem mark_nonpos (x : Int) (hx : x ≤ 0) (n : Nat) : mark n x = 0 := by
+  have hr (j : Nat) : run j x ≤ 0 := by
+    induction j with
+    | zero => exact hx
+    | succ j ih =>
+      rw [run, S]
+      split
+      · omega
+      · exact part_nonpos _ (by omega)
+  have ht : total x n = 0 := by
+    induction n with
+    | zero => rfl
+    | succ i ih =>
+      rw [total, ih, cost, ite_eq_left (hr _)]
+      rfl
+  unfold mark
+  omega
+
+def penalty (x : Int) : Nat :=
+  if (3*x+1)%8 = 0 then 3 else if (3*x+1)%4 = 0 then 2 else 1
+
+theorem step (x : Int) (hp : 0 < x) (ho : x%2 = 1) :
+    0 < S x ∧ S x % 2 = 1 ∧ 2^penalty x*S x ≤ 3*x+1 := by
+  rw [S, ite_eq_right (by omega)]
+  have h := part_pos (3*x+1) (by omega)
+  refine ⟨h.1,h.2.1,?_⟩
+  rw [part.eq_def (3*x+1), ite_eq_right (by omega), ite_eq_left (by omega)]
+  unfold penalty
+  split
+  · rw [part.eq_def, ite_eq_right (by omega), ite_eq_left (by omega)]
+    rw [part.eq_def, ite_eq_right (by omega), ite_eq_left (by omega)]
+    have := part_pos ((3*x+1)/2/2/2) (by omega)
+    omega
+  · split
+    · rw [part.eq_def, ite_eq_right (by omega), ite_eq_left (by omega)]
+      have := part_pos ((3*x+1)/2/2) (by omega)
+      omega
+    · have := part_pos ((3*x+1)/2) (by omega)
+      omega
+
+def score (x : Int) : Nat → Nat
+  | 0 => 0
+  | n+1 => score x n + penalty (run n x)
+
+theorem run_pos (x : Int) (hp : 0 < x) (ho : x%2 = 1) (n : Nat) :
+    0 < run n x ∧ run n x % 2 = 1 := by
+  induction n with
+  | zero => exact ⟨hp,ho⟩
+  | succ i ih =>
+    have ht := step _ ih.1 ih.2
+    exact ⟨ht.1, ht.2.1⟩
+
+theorem total_penalty (x : Int) (hp : 0 < x) (ho : x%2 = 1) (n : Nat) :
+    total x n = 8*n - 4*score x n := by
+  induction n with
+  | zero => simp [total, score]
+  | succ i ih =>
+    have hv := run_pos _ hp ho i
+    rw [total, score, ih, cost, ite_eq_right (by omega)]
+    unfold penalty
+    split <;> (try split) <;> omega
+
+
+theorem escapes_bound (x : Int) (hp : 0 < x) (ho : x%2 = 1)
+    (he : ∀ i, run i x ≠ 1) (n : Nat) :
+    3^n * 2^score x n * run n x ≤ 10^n * x := by
+  induction n with
+  | zero => simp [score, run]
+  | succ i ih =>
+    have hv := run_pos _ hp ho i
+    have hh := he i
+    have ht := step _ hv.1 hv.2
+    have hi : 3 * (2^penalty (run i x) * S (run i x)) ≤ 10 * run i x := by
+      omega
+    have nz : 0 ≤ (3:Int)^i * 2^score x i :=
+      Int.mul_nonneg (Int.pow_nonneg (by decide)) (Int.pow_nonneg (by decide))
+    rw [run, score, Int.pow_add 2, Int.pow_succ' 3, Int.pow_succ' 10]
+    calc
+      _ = 3^i*2^score x i*(3*(2^penalty (run i x)*S (run i x))) := by ac_rfl
+      _ ≤ 3^i*2^score x i*(10*run i x) := Int.mul_le_mul_of_nonneg_left hi nz
+      _ = 10*(3^i*2^score x i*run i x) := by ac_rfl
+      _ ≤ 10*(10^i*x) := Int.mul_le_mul_of_nonneg_left ih (by decide)
+      _ = _ := by ac_rfl
+
+private theorem pow_base_mono {x y : Int} (hz : 0 ≤ x) (h : x ≤ y) (n : Nat) :
+    x^n ≤ y^n := by
+  induction n with
+  | zero => simp
+  | succ i ih =>
+    rw [Int.pow_succ, Int.pow_succ]
+    exact Int.le_trans (Int.mul_le_mul_of_nonneg_right ih hz)
+      (Int.mul_le_mul_of_nonneg_left h (Int.pow_nonneg (by omega)))
+
+private theorem two_mono (a b : Nat) (h : a ≤ b) : (2:Int)^a ≤ 2^b := by
+  have hk : b = (b-a)+a := by omega
+  conv => rhs; rw [hk, Int.pow_add]
+  have hp : 0 < (2:Int)^(b-a) := Int.pow_pos (by decide)
+  have he := Int.mul_le_mul_of_nonneg_right (show (1:Int) ≤ 2^(b-a) by omega)
+    (Int.pow_nonneg (m:=a) (show (0:Int) ≤ 2 by decide))
+  rwa [Int.one_mul] at he
+
+private theorem separation (n : Nat) :
+    ((n:Int)+100)*10000^n ≤ 100*10368^n := by
+  induction n with
+  | zero => decide
+  | succ i ih =>
+    rw [Int.pow_succ, Int.pow_succ, Int.natCast_add, Int.natCast_one,
+      Int.add_mul, Int.add_mul]
+    rw [Int.add_mul] at ih
+    have hn : (0:Int) ≤ (i:Int)*10000^i :=
+      Int.mul_nonneg (by omega) (Int.pow_nonneg (by decide))
+    simp only [← Int.mul_assoc, Int.one_mul] at *
+    have hp : (0:Int) ≤ 10000^i := Int.pow_nonneg (by decide)
+    omega
+
+
+/-- If the path avoids 1, the numerator of the clipped mark is N
+once N is at least 100 times the fourth power of the input. -/
+theorem full_mark (x : Int) (hp : 0 < x) (ho : x%2 = 1)
+    (he : ∀ i, run i x ≠ 1) (n : Nat) (hn : 100*x^4 ≤ (n:Int)) :
+    mark n x = n := by
+  have ht := total_penalty x hp ho n
+  suffices h : 4*score x n ≤ 7*n by unfold mark; omega
+  apply Classical.byContradiction
+  intro h
+  have hl : 7*n ≤ 4*score x n := by omega
+  have h1 := escapes_bound x hp ho he n
+  have h2 : (3:Int)^n*2^score x n ≤ 10^n*x := by
+    have hr := run_pos x hp ho n
+    have hh := Int.mul_le_mul_of_nonneg_left (show (1:Int) ≤ run n x by omega)
+      (Int.mul_nonneg (Int.pow_nonneg (m:=n) (show (0:Int) ≤ 3 by decide))
+        (Int.pow_nonneg (m:=score x n) (show (0:Int) ≤ 2 by decide)))
+    rw [Int.mul_one] at hh
+    exact Int.le_trans hh h1
+  have h3 := pow_base_mono (Int.mul_nonneg (Int.pow_nonneg (by decide))
+    (Int.pow_nonneg (by decide))) h2 4
+  rw [Int.mul_pow, Int.mul_pow, ← Int.pow_mul, ← Int.pow_mul, ← Int.pow_mul] at h3
+  have h4 := two_mono _ (score x n * 4) (show 7*n ≤ _ by omega)
+  have h5 := Int.le_trans (Int.mul_le_mul_of_nonneg_left h4
+      (Int.pow_nonneg (m:=n*4) (show (0:Int) ≤ 3 by decide))) h3
+  rw [Nat.mul_comm n 4, Int.pow_mul, Int.pow_mul, Int.pow_mul, ← Int.mul_pow] at h5
+  change (10368:Int)^n ≤ 10000^n * x^4 at h5
+  have bound := Int.le_trans (separation n)
+    (Int.mul_le_mul_of_nonneg_left h5 (show (0:Int) ≤ 100 by decide))
+  rw [show 100 * ((10000:Int)^n * x^4) = 10000^n*(100*x^4) by ac_rfl,
+    Int.mul_comm ((n:Int)+100)] at bound
+  have bad := Int.le_of_mul_le_mul_left bound (Int.pow_pos (by decide))
+  omega
+
+theorem reached_mark (x : Int) (j : Nat) (hit : run j x = 1) (n : Nat) :
+    mark n x ≤ 8*j := by
+  have fix (i : Nat) : run i 1 = 1 := by
+    induction i with
+    | zero => rfl
+    | succ i ih =>
+      rw [run, ih]
+      decide +kernel
+  have ht : total 1 n = 0 := by
+    induction n with
+    | zero => rfl
+    | succ i ih => rw [total, ih, fix]; decide
+  have hm : mark n 1 = 0 := by
+    unfold mark
+    omega
+  have h := uniform_difference n j x
+  rw [hit, hm] at h
+  omega
+
+end SignedMesh

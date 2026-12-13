@@ -45,3 +45,20 @@ The link with [Lichtman, §§2 and 4](https://github.com/primitiveprime/TwinGold
 is methodological. A Frobenius orbit identifies all halving steps
 and leaves the odd transition to be tested separately. The paper's
 large odd-characteristic estimate gives no bound in characteristic two.
+
+## A separate theorem for the family of all binary extensions
+
+[Separation](Separation.md) proves a sharp bound on how many
+extension degrees can simultaneously miss a nonzero odd polynomial.
+It gives a finite test for a union of genuine integer cycles and for
+two-point connectivity in a box. [Separation.lean](Separation.lean)
+proves the main consecutive-degree polynomial implication and
+[check.py](check.py) supplies finite checks.
+
+With the indicated Mathlib checkout built, run from this directory
+
+~~~sh
+lean -DwarningAsError=true TraceEight.lean
+lean -DwarningAsError=true Separation.lean
+python -B check.py
+~~~
