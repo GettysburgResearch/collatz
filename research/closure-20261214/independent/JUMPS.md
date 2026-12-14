@@ -83,6 +83,8 @@ Indeed $q(j)=0$ above $N$ extends $f$ by $f(k)=f(\lfloor k/2\rfloor)$ for $k>2N$
 
 ## Persistence on a binary interval
 
+The tail restriction and the dimension bound here were obtained earlier by [PR 223, Dyadic addresses of a persistent unlike pair](https://github.com/GettysburgResearch/collatz/blob/f8602319553c29b7ed11d180369f7ef381fb0c5e/research/astra-nine-hour-resolution-20261128/wild/DYADIC_BOUNDARY_ADDRESSES.md). That proof even gives a strict improvement of the dimension and analyzes transport to the tripled address. Here is the short derivation from (1).
+
 Suppose an invariant binary label has $f(n)\ne f(n+1)$. Write $L=f(n)$ and $R=f(n+1)$. There is exactly one choice $e\in\{0,1\}$ for which $2n+e$ and $2n+e+1$ carry $L,R$ in that order. This simply compares the midpoint $f(2n+1)$ with the two endpoints. Continue indefinitely, getting a binary ray of digits. The following restriction uses the odd rule.
 
 **After the first occurrence of 10, all subsequent zeroes occur at the same parity of digit positions as the zero of this 10.** Following a digit zero immediately after a one leaves the left endpoint $m$ equal to two modulo four. For an exact check at every length, write $x=m+1$. Taking $j$ successive ones gives endpoints $2^j x-1$ and $2^j x$. Switching to zero at this point means
