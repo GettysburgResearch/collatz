@@ -2,6 +2,8 @@
 
 **Proposed written theorem, with the source qualifications of [the coordinator's cover](../coordinator/COVER.md) and [BLOCKLAW](BLOCKLAW.md).** The normalization here is different. The intercept is measured in absolute units at the target. We use the grouping and pole argument of the coordinator, first **averaged over a whole octave of targets**. The passage to a single arbitrary root uses a new cut and a short trit observation. We need neither clock recovery nor small Rényi orders as inputs.
 
+[PR 229, SHARP](https://github.com/GettysburgResearch/collatz/blob/46657d97a124a06125db19a9890f46edc367a3a3/research/pursuit-20261211/arithmetic/SHARP.md) already gives the neighborhood order in the target-normalized coordinate, uniformly for arbitrary stopping sets. [PR 230, COVER](https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/fiber/COVER.md) gives a localized estimate and a critical Hausdorff result. [PR 234, CONTENT](https://github.com/GettysburgResearch/collatz/blob/20b078a76ecd09b2a12f22e931da2d972ed71821/research/integer-fibres-20261212/spectrum/CONTENT.md) even calculates the limiting neighborhood constant for the first-hit log residual at each fixed target. The point here is to remove the target factor in the **absolute intercept** for strict words, allow repeated visits, and establish an octave average for all bounded intercepts. The subsequent [zero-margin examples](CRITICAL.md) show why the normalization matters.
+
 Use the notation of [ENTROPY](ENTROPY.md), and the strict law of BLOCKLAW. For $0<p<1$ define $K_y(p)$ to be the closure of the intercepts $\beta_w$ of legal inverse words at the positive integer $y$ satisfying
 $$
            S_j=j-\alpha q_j>p j
@@ -148,4 +150,20 @@ $$
 $$
 This proves (1) for unit roots. At a multiple of three all legal inversions are even forever, so $K_y(\rho)=\{0\}$.
 
-The estimate (2) has no strictness or first-visit condition, but it is averaged. The last argument does use strictness at the individual root. Extending it to every positive root for all bounded intercepts, without replacing the real variable by a target-normalized one, would need another argument for the portions with small $S_t$.
+The estimate (2) has no strictness or first-visit condition, but it is averaged. The last argument does use strictness at the individual root. [The construction at zero linear margin](CRITICAL.md) rules out a uniform version for all bounded intercepts at every positive root.
+## 5. Every positive linear margin works
+
+In fact for every fixed $0<a<\rho$, (1) holds for $K_y(a)$ with an implied constant depending on $a$. Thus (1) as an upper estimate extends by monotonicity to every positive linear margin. [The zero-margin construction](CRITICAL.md) shows this is sharp, even for first hits with bounded runs.
+
+Use the same last cut as in §4 with $p=a/2$ and the initial requirement $S_t>a t$. We still have $S_t\le2M$, $t\asymp_a M$ at the cut. We must sum $A_w G_m(y_w)$ over $a$-strict prefixes in the cut strip, now with the test for the new $p$. Decompose such a word $w=v u$ at the last minimum of the **original** $D_t=22t-35q_t$. Thus $v\in\mathcal N$ is $a$-strict and $u$ is $\rho$-strict at $y_v$. The proof of (3) in ENTROPY, without the upper factor $\Lambda$, gives
+$$
+   \sum_{\substack{|v|=l,\ v\in\mathcal N,\ {\rm legal\ at}\ y\\
+                   v\ {\rm is}\ a\text{-strict}}} A_v\ll_a e^{-c_a l}.
+$$
+Indeed the legal sources are in an interval of length $O_a(2^{S_v})$ at each grade, and their first $\lfloor a l\rfloor$ forward bits have at least $22/35$ ones in proportion by the weak minimum.
+
+Terms with $|v|>M/2$ are exponentially small even after summing over all $O_a(M)$ possible suffix lengths, by the uniform strict row bound for $u$ and boundedness of $G_m$. For the other terms fix $v$. The strip for $u$ has upper level
+$$
+                 M'=M-(S_v-p|v|)\in[M/2,M]
+$$
+and width one. Apply the same central-grade LP calculation as in §4 at $y_v$ with this shifted level. The proof of (5) in ENTROPY is unchanged for a real $M'$ and this $p$ in place of $\rho/2$ there, since the binomial center is now $M'/(1-\alpha/2-p)$ and the lengths are comparable to $M'$. This bounds the suffix sum by $O_a(N^{-1/2})$ uniformly in $v$. The nonunit case has only an even suffix and is immediate. Sum with the displayed bound on $A_v$ to obtain the claim.

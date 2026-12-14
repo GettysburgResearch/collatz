@@ -2,6 +2,8 @@
 
 **Proposed written theorem, conditional on the cited source chain.** Use [the strict block law](BLOCKLAW.md) and [finite decoding](DECODE.md). We calculate the second order term at *every* unit root, with constants independent of its size. This concerns the **real** intercept after forgetting the path, not the entropy of the word itself. The qualitative wandering clock is credited in DECODE.
 
+For fixed ordinary first-hit targets the earlier [PR 230, MAXWELL](https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/fiber/MAXWELL.md) obtains a finer limiting distribution in the log residual, and [PR 234, CONTENT](https://github.com/GettysburgResearch/collatz/blob/20b078a76ecd09b2a12f22e931da2d972ed71821/research/integer-fibres-20261212/spectrum/CONTENT.md) obtains the exact neighborhood constant following [PR 229, SHARP](https://github.com/GettysburgResearch/collatz/blob/46657d97a124a06125db19a9890f46edc367a3a3/research/pursuit-20261211/arithmetic/SHARP.md). The uniformity here concerns the strict law in the absolute real intercept at all roots and includes all positive moments of the rescaled mass. [The support argument](COVER.md) independently supplies the small-mass estimate for that law and extends (2) down to order zero.
+
 Let $y$ be any positive integer prime to three. Draw the strict inverse path at $y$ and put
 $$
  Z=\beta_\infty,\qquad
