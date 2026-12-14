@@ -1,0 +1,57 @@
+# From odd endpoint words to a finite scan
+
+**Status.** Lean checks the implications and decoder below. The uniform residue exclusion remains open. The proof includes the small positive inputs and uses no external numerical verification.
+
+## The arithmetic test
+
+Use the notation of [the starting note](../START.md). For reversed gaps $w=(a_1,\ldots,a_g)$ with $a_i\ge1$, let $t=\sum a_i$ and
+
+$$
+C(w)=2^t Z_g=\sum_{i=1}^g3^{i-1}2^{t-\sum_{j\le i}a_j}.
+$$
+
+Take any power of two $g\ge512$ and $Y=3^k$ with $12Y>g$ and $50k\le19g$. Look for a positive odd $D<3^g$ with $Y\le D<3Y$ and $2^tD\equiv C(w)\pmod{3^g}$. The two open tests further restrict $t$.
+
+| Test to exclude | Additional condition | Number of possible totals |
+|---|---|---|
+| `EmptyBins` | $Y2^t<g3^g<12Y2^t$ | At most four per $g,k$ |
+| `EmptyTight` | $D2^t<g3^g<4D2^t$ | At most two per $g,D$ |
+
+**Either exclusion implies ordinary Collatz.** In both cases $t<3g$. The second exclusion asks less, since each of its hits is also a hit in the first. See [the single-clock crossing](../trits/README.md) for a different restriction with just one possible total per $g,D$.
+
+For any $s>0$ in the starting note, a coarse hit contributes $(g3^g/(Y2^t))^s>1$ on its own. Thus the proposed probability bound implies the first exclusion. This real-valued observation is outside Lean. The proofs in this directory use only arithmetic after clearing denominators. A long but finite excursion could in principle violate one of the exclusions.
+
+## Kernel-checked reduction
+
+1. [Witness.lean](Witness.lean) proves by kernel computation that every positive start through 200 hits one. A least failure $m$ is odd and every shortcut iterate is at least $m$. After $g$ odd steps the reversed exact gaps and endpoint satisfy
+   $$
+   2^tD=C(w)+3^g m,\qquad 2^tD\,m^g\le (3m+1)^g m,
+   \qquad 2^g(D+1)\le3^g(m+1).
+   $$
+2. [Window.lean](Window.lean) chooses a dyadic $2m\le g<4m$ and establishes $50k<19g$ for $k=\lfloor\log_3 D\rfloor$. Its `price` theorem gives $m(3m+1)^g<g(3m)^g$ throughout the full integer interval $[2m,4m]$. It uses a cubic lower approximation to $(d/(d+1))^n$ at $d=3m,\ n=2m$. This proves the strict inequality at $2m$. Squaring proves it at $4m$, and one-step comparisons propagate it inward.
+3. [Bins.lean](Bins.lean) combines these facts in `First.collision`. It yields the exact witness for both tests. The theorems `of_bins` and `of_tight` apply the respective open exclusions.
+
+## Why the finite search only needs source runs
+
+[Decode.lean](Decode.lean) proves that a positive odd address decodes to an odd source $x$. The proof peels the head gap by setting $E=(2^{a_1}D-1)/3$. It establishes integrality, positivity and oddness and recovers the tail congruence with endpoint $E$. Iteration gives
+
+$$
+2^tD=C(w)+3^g x.
+$$
+
+The exact equality makes $x$ unique. Because all the endpoints are odd, each forward gap is the exact valuation and $x,g$ determine $w,D$. The upper bound in the tight test gives $x<g$. In the coarse test it gives $x<3g$.
+
+[Scan.lean](Scan.lean) proves `scan_iff`. For either mode, the open exclusion is **equivalent** to the return value being true on every eligible scale. Evaluating one scale takes at most $g$ or $3g$ source runs with $g$ odd steps per run. This is a finite reference algorithm without any uniform runtime claim for the unbounded problem. For example,
+
+```lean
+import Scan
+open Collatz.Gaps
+#eval scan true 512   -- tight
+#eval scan false 512  -- coarse
+```
+
+Both evaluations returned true. These are smoke tests. Neither is imported into a proof.
+
+## Replay
+
+Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.

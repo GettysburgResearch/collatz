@@ -1,0 +1,72 @@
+# A single total at each positive endpoint
+
+**Status.** Proposed sufficient criterion for ordinary Collatz. The reduction is kernel checked in [Crossing.lean](Crossing.lean). The uniform exclusion it requests is **open**. Everything here uses the shortcut map in [the starting note](../START.md). The tilted input law from that note can be replaced by any distribution with positive probability on each positive gap.
+
+## Exact event
+
+For a word of positive gaps $w=(a_1,\ldots,a_g)$ in reverse time, put $L_i=\sum_{j\le i}a_j$, $t=L_g$ and
+
+$$
+C(w)=\sum_{i=1}^g 3^{i-1}2^{t-L_i}.
+$$
+
+The trit condition at an integer $y$ is $2^t y\equiv C(w)\pmod{3^g}$. In the notation of the starting note this is $y=[Z_g]$ provided $0\le y<3^g$.
+
+**Open input.** For every dyadic $g\ge64$ and odd $g/4<y<3^g$, exclude every such word satisfying
+
+$$
+\frac{g3^g}{2}<2^t y<g3^g.
+\tag{1}
+$$
+
+It suffices to check $g\le t$ and $2^t<4\cdot3^g$. The first follows from the gap lengths, the second from (1) and the lower bound on $y$. For a fixed $g,y$ the interval (1) admits **at most one integer total** $t$. For fixed $g$, the real intervals in $y$ for consecutive totals have disjoint interiors. The test discards the entire contribution from every other total at that endpoint. There is no free parameter $k$ to optimize.
+
+## Why it suffices
+
+Take a least positive integer $m$ avoiding one. It is odd and $m>32$ by the finite base case in the Lean file. Its odd iterates $x_i$ all satisfy $x_i\ge m$. Write $b_i=v_2(3x_i+1)$ and $A_i=\sum_{j<i}b_j$. The normalized height
+
+$$
+V_i=\frac{2^{A_i}x_i}{3^i}
+$$
+
+starts at $m$ and satisfies
+
+$$
+V_{i+1}=V_i+\frac{2^{A_i}}{3^{i+1}}
+       =V_i\left(1+\frac{1}{3x_i}\right).
+$$
+
+Let $h$ be the first power of two at least $2m$. Then $2\le h/m<4$ and $V_h\le m\exp(h/(3m))<h$. Indeed $\log r-r/3$ is concave and positive at $r=2,4$.
+
+Choose the **first dyadic** $g$ with $V_g<g$. Then $m<g\le h<4m$, hence $g\ge64$. Minimality of the crossing and strict increase give
+
+$$
+g/2\le V_{g/2}<V_g<g.
+$$
+
+Taking $y=x_g$ and $t=A_g$ yields (1). Also $y\ge m>g/4$ and $y<g3^g/2^g<3^g$. Expanding the affine recurrence with $w=(b_{g-1},\ldots,b_0)$ gives $2^t y=3^g m+C(w)$, exactly the required trit congruence. This includes nontrivial cycles as well as escape.
+
+In Lean, the estimate at $h$ uses natural numbers only. Put $n=h/32$, $r=16n$. The short block estimate
+
+$$
+(3m+1)^n(3m-n)\le(3m)^n 3m
+$$
+
+follows by induction. Since $m\le r\le 2m$, the minimum of $r(48m-r)^{32}$ is at an endpoint, as checked by one-sided power differences. The two strict numerical checks are $2\cdot47^{32}>48^{32}$ and $4\cdot46^{32}>48^{32}$. Combining the estimates gives $m(3m+1)^h<h(3m)^h$.
+
+## What an exact search has to distinguish
+
+Every admitted word yields a unique odd source $x$ in $[1,g)$. Starting at $y$, invert the gaps in order by $z\mapsto(2^a z-1)/3$. Reducing the congruence modulo three gives integrality. Positivity and oddness follow since $2^a z$ is positive even and congruent to one modulo three. Cancelling the first term in the congruence and dividing by three yields the same condition for the residual word. Iterating gives $2^t y=3^g x+C(w)$, so $1\le x<g$. Every intermediate value, including $y$, is odd. Hence the forward valuations are exact, and $x$ determines the full word uniquely. In particular the exclusion is an arithmetic assertion about actual small sources. Treating trit targets as independently uniform would lose the condition under investigation.
+
+A sufficiently delayed finite trajectory could violate the open input. For instance, allowing $g=32$ would admit $x=27$, $y=3077$, $t=44$, although 27 reaches one. The cutoff is material.
+
+## Replay and scope
+
+From this directory, run
+
+```sh
+lean Crossing.lean
+python -B replay.py
+```
+
+Tested with Lean 4.36.0 and its bundled Std. The file prints the axioms of `singleClockCriterion` and `Window.unique`. The former is conditional on the displayed open input and uses only `propext`, `Classical.choice`, and `Quot.sound`. The latter uses only `propext` and `Quot.sound`. Neither uses native compilation as an axiom. The positive inverse argument and the Python enumeration are separate from Lean. The replay covers $g=32$ with the relaxed cutoff and all seven powers of two from $64$ through $4096$, with no hits in those seven cases. It makes no claim above that range.
