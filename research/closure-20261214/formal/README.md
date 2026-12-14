@@ -21,6 +21,8 @@ Take any power of two $g\ge512$ and $Y=3^k$ with $12Y>g$ and $50k\le19g$. Look f
 
 For any $s>0$ in the starting note, a coarse hit contributes $(g3^g/(Y2^t))^s>1$ on its own. Thus the proposed probability bound implies the first exclusion. This real-valued observation is outside Lean. The proofs in this directory use only arithmetic after clearing denominators. A long but finite excursion could in principle violate one of the exclusions.
 
+The [shifted test](SHIFTS.md) uses a different family of integral lengths. It requires one omitted shift out of a whole interval at each scale.
+
 ## Kernel-checked reduction
 
 1. [Witness.lean](Witness.lean) proves by kernel computation that every positive start through 200 hits one. A least failure $m$ is odd and every shortcut iterate is at least $m$. After $g$ odd steps the reversed exact gaps and endpoint satisfy

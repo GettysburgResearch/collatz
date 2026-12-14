@@ -1,4 +1,4 @@
-import Scan
+import Shift
 
 open Collatz.Gaps
 
@@ -18,3 +18,11 @@ open Collatz.Gaps
 #print axioms run_spec
 #print axioms scan_iff
 #print axioms of_scan
+#print axioms First.strip
+#print axioms Strip.distinct_lengths
+#print axioms Strip.unique_clock
+#print axioms Strip.unique_endpoint
+#print axioms Strip.two_near
+#print axioms Strip.unique_near
+#print axioms First.shifts
+#print axioms of_missing_shift
