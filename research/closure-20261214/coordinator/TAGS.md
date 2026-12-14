@@ -12,7 +12,7 @@ $$
  \frac{\sqrt D}{C_*}\sum_y\int_{V_r(K_{h,y})}F(y,z)\,dz
                          =\mathbb E F(Y,Z)+o(1).}                    \tag{1}
 $$
-Here F can vary with the parameters subject only to a Lipschitz bound in z of $2^{h+o(D)}$ at each y, with the same bound on every line. Equivalently, one can allow a test of the **absolute** intercept $Y(1-2^Z)$ with Lipschitz constant $2^{o(D)}$ on the relevant range. A sequence formulation of (1) supplies uniformity over all tests with a specified sublinear exponent. In particular
+Here F can vary with the parameters subject only to a Lipschitz bound in z of $2^{h+o(D)}$ at each y, with the same bound on every line. Equivalently, one can allow a test of the **absolute** intercept $Y(1-2^Z)$ with Lipschitz constant $2^{o(D)}$ on the relevant range. Here $2^Z$ is bounded away from zero by simple-path packing, and the same bound up to a constant holds on the neighborhoods. A sequence formulation of (1) supplies uniformity over all tests with a specified sublinear exponent. In particular
 $$
  \sum_{2^{h-1}\le y<2^h}
  \left|\frac{\sqrt D}{C_*}|V_r(K_{h,y})|-\Pr(Y=y)\right|\to0 .        \tag{2}
