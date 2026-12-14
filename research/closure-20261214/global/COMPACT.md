@@ -4,7 +4,9 @@
 does very little to the worst possible trit mass. At a single exact
 central clock the elementary spacing upper bound can be approached
 within a logarithmic factor, even at ordinary targets. This limits
-one possible approach to [PLATEAU](PLATEAU.md). The arithmetic
+one possible approach to [PLATEAU](PLATEAU.md). See
+[SATURATION](SATURATION.md) for matching lower and upper orders
+with an additional simultaneous merger input. The arithmetic
 relation between the target and the size of the mark is important.
 
 The only analytic input for the mass lower bounds is the uniform

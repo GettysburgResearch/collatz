@@ -62,6 +62,7 @@ In fact let m be the least nonnegative integer with $y<b3^m$. The levels from m 
 Now use that each y occurs only once, even across distinct j. Divide (4) by $2^h y$ and sum over all positive y on the right. In each block $[i3^\ell,(i+1)3^\ell)$ there are at most $F_\ell(h)$ members of $E_\ell$. Their summed contribution with the parenthesis omitted is at most $F_\ell(h)/(2^h i)$. This gives the first line of (3). The separate correction costs at most $H(a,b)/(3\cdot 2^h)$.
 
 Take $a=4,b=1024,h=69+8k$ for all $k\ge0$. These blocks partition all integers from $2^{71}$ onward. [separation.py](separation.py) verifies the sum of (3) is below $1.061227$ with integer and rational arithmetic. It uses $N(h)/2^h\le2(99/100)^h$ from the binomial estimate of LAYERS for $h\ge1205$. This proves (1). For a finite simple path one may have to remove the last h departures in each test before applying injectivity. The total extra reciprocal weight is at most $\sum_{h=69+8k}h/(4\cdot2^h)<10^{-15}$.
+
 ## From shortcut reciprocals to odd toll
 
 On a finite path from x to y put $U=\sum 1/z$ over the departures and O the odd part of this sum. Shifting one step gives

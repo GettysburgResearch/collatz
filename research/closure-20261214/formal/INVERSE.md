@@ -1,30 +1,29 @@
 # Recovering the inverse branch from the current state
 
-**Proposed theorem.** Let a two-sided stationary ergodic shortcut
-parity tape have odd fraction $p\ge\log_3 2$. Its **entire past**
-is almost surely determined by the pair of states in $\mathbb Z_2$
-and $\mathbb Z_3$ at the current date. This holds at positive and
-at zero entropy. The proof gives a finite predictor test on ordinary
-integers. It requires neither independence nor a mixing rate.
+**Proposed finite and conditional results.** For each ordinary
+shortcut path we bound how well one can predict the previous
+parity from the current residue modulo $6^n$. The cost depends on
+the observed logarithmic drawdowns. The related [trit predictor](PREDICT.md)
+uses only trits and a single table across all paths, at a larger
+precision. Both proofs start with the same list estimate.
 
-For example, suppose the empirical parity law of a single escaping
-orbit converges to an ergodic law. For each $\epsilon>0$ there is a
-finite $m$ and a function of the current state modulo $6^m$ that
-predicts whether the last departure was odd with limiting error
-at most $\epsilon$. The function may depend on the limiting law.
-A quantitative version applies even to a finite interval, using its
-average logarithmic drawdown. See §2.
+For stationary ergodic tapes the 3-adic state has exact pointwise
+dimension even given the entire one-sided future. We give an
+entropy formula and show that positive entropy suffices for a
+nonatomic conditional law at **every** odd density. This is used
+in [the normality theorem](TAPES.md).
 
-The 3-adic projection has exact pointwise dimension
-$h/(p\log_2 3)$, even given the whole one-sided future, where $h$ is
-the entropy rate of the tape in bits per date. See §3. In particular
-a nonzero entropy limit has a singular but nonatomic trit law. We
-use the nonatomic conclusion in [the normality theorem](TAPES.md).
-For comparison, the entropy dimension formula for **independent
-geometric gaps** including the low-$p$ regime is due to Leen, as
-discussed in [rStation 135](https://rstation.ai/problems/collatz/papers/135/v1).
-The point here is to handle arbitrary ergodic tapes and also the
-conditional law.
+**Prior work.** [Dependent gap codes][prior] already proves
+unconditional exact dimension and recovery from the trit state
+alone in the regime corresponding to $p\ge\log_3 2$, for general
+stationary ergodic gaps. In particular the two-state recovery
+argument below gives a short alternative for a weaker conclusion.
+We also use the integer list method of that work. For independent
+geometric gaps the entropy dimension formula covering the other
+regime as well is due to Leen, as discussed in
+[rStation 135](https://rstation.ai/problems/collatz/papers/135/v1).
+
+[prior]: https://github.com/GettysburgResearch/collatz/blob/36c64bdf5d3e7f13a0bd949a01c3a9d6371681ed/research/astra-global-20261128/broad/DEPENDENT_GAP_DIMENSION.md
 
 The results impose restrictions on limiting statistics. They leave
 open whether any such law occurs on an escape. They do not exclude
@@ -199,19 +198,23 @@ $$
 
 Here and below $h=H(e_0\mid\mathcal P_0)$ is in bits, and the
 conditional law is evaluated at the same sampled tape as the center.
+Put
+$$
+ F=H(e_0\mid Y_0),\qquad R=H(e_0\mid Y_1).
+$$
+
 For both the unconditioned law of $Y_0$ and its law given
 $\mathcal F_0^+$, if $p>0$,
 
 $$
  \frac{h}{\max(p,\alpha)}
- \ \le\ \liminf_m L_m(\nu,Y_0)
- \ \le\ \limsup_m L_m(\nu,Y_0)
+ \ \le\ \lim_m L_m(\nu,Y_0)=\frac{F-R}{p}
  \ \le\ \min(\gamma,h/p)
  \quad\text{almost surely}.                                   \tag{5}
 $$
 
-This yields the dimension in the introduction on dividing by
-$\gamma$ for $p\ge\alpha$. Since $h\le H_2(p)<1\le p\gamma$ in
+The local dimension is this limit divided by $\gamma$. For
+$p\ge\alpha$ it is exactly $h/(p\gamma)$. Since $h\le H_2(p)<1\le p\gamma$ in
 this regime, it is strictly below one. Positive $h$ gives
 nonatomic conditional laws for **every** $p$. To see singularity
 when the limit is below full dimension, fix any intermediate
@@ -268,13 +271,14 @@ $(n+1)(1+2^{\delta n})2^{-(h-\delta)n}$ per cell.
 The elementary estimate and $\delta\downarrow0$ give the lower
 bound.
 
-To transfer it to the law given $\mathcal F_0^+$ take a longer
+To transfer an unconditional lower bound $c$ to the law
+given $\mathcal F_0^+$ take a longer
 word of length $K=\lceil(1+\delta)m/p\rceil$ immediately before
 zero. Almost surely, eventually it has at least $m$ odds, so
 determines the trit cell. Its conditional probability given
 $\mathcal F_0^+$ is at most $2^{\delta m}$ times its
 unconditional probability, by the two information statements
-above. Write $c=h/\lambda$. Call the sample good when the two
+above. Call the sample good when the two
 conditions on this word hold and its trit cell has unconditional
 probability at most $2^{-(c-\delta)m}$. These are eventually true.
 For each fixed future the good contribution per cell is bounded
@@ -284,7 +288,71 @@ cell at least the probability of that longer word for all large
 $m$. Let $\delta$ decrease to zero to obtain the remaining upper
 bound $h/p$.
 
-## 4. What the determinism does and does not say
+## 4. Exact information balance at every density
+
+Here is an elementary version of the projection entropy argument
+for this recurrence. We include it to identify the limit in (5)
+also when $0<p<\alpha$. For the unconditioned trit law let
+$I_j(Y_i)$ be the information of the occupied cell modulo $3^j$,
+so $I_0=0$. Write $f_j$ and $b_j$ for the information in the
+actual label $e_0$ given respectively $Y_0\bmod3^j$ and
+$Y_1\bmod3^j$. The symbol $b_j$ here is a log probability cost.
+All are finite almost surely on their realized events.
+
+For $j\ge1$ one has the exact identity
+
+$$
+ I_j(Y_1)=I_{j-e_0}(Y_0)+f_{j-e_0}-b_j.                       \tag{6}
+$$
+
+Indeed, at fixed realized label the terminal cell and the source
+cell at the indicated precisions specify exactly the same event.
+Compute the joint probability of that event and label from each
+side. This uses the unconditioned stationary law and no assumption
+of conditional independence.
+
+As $j\to\infty$, the costs $f_j,b_j$ converge almost surely to
+$f,b$ of means $F,R$ by martingale convergence. Their suprema
+are integrable. For instance, for either fixed label $a$, stop
+at the first $j$ at which its conditional probability given the
+source cell is below $2^{-u}$. On each disjoint first crossing
+event the probability of additionally realizing $a$ is at most
+$2^{-u}$ times its probability. Sum and take the union over the
+two labels, giving $\Pr(\sup_j f_j>u)\le 2^{1-u}$. The terminal
+case is identical.
+
+Starting from $I_m(Y_0)$ telescope (6) backwards to the $m$-th
+past odd. This takes $n_m\sim m/p$ steps almost surely, ends
+with $I_0=0$ and adds the corresponding shifted costs. At a fixed
+cutoff $J$ the steps whose source precision is below $J$ form a
+last segment of length $o(n_m)$, since $n_{m-J}/n_m\to1$. Their
+total absolute cost divided by $n_m$ tends to zero by Birkhoff
+for the integrable suprema, subtracting the averages up to the two
+endpoints. On the other steps, replacing the costs by the shifts
+of $f,b$ has upper average error at most
+
+$$
+ \mathbb E\left[\sup_{j\ge J}|f_j-f|+\sup_{j\ge J}|b_j-b|\right].
+$$
+
+This follows again by Birkhoff and tends to zero with $J$.
+Consequently $I_m(Y_0)/m\to(F-R)/p$ almost surely.
+
+Apply the conditional lower-bound transfer in §3 with
+$c=(F-R)/p$. The conditional upper limit is at most the
+unconditional limit, since the probability of landing in a cell
+whose conditional mass is less than $2^{-\delta m}$ times its
+unconditional mass is at most $2^{-\delta m}$. Sum over cells at
+each fixed future, then apply Borel–Cantelli. This proves (5).
+
+In particular $p\ge\alpha$ gives $F-R=h$. The finite comparison
+in [PREDICT (2)](PREDICT.md) gives $R=0$ there, hence $F=h$.
+In the other regime the lower bound in (5) implies
+$F-R\ge p\gamma h$, even for arbitrarily small positive $h$.
+For example $h=1$ forces full local dimension.
+
+
+## 5. What the determinism does and does not say
 
 An ergodic component with $p\ge\alpha$ cannot carry positive
 entropy **of the inverse branch given both states**. This is
@@ -293,12 +361,13 @@ For example independent Bernoulli departures of bias
 $p\in[\alpha,1)$ give positive entropy and satisfy all the
 conclusions above as abstract tapes. For them $Y_0$ and the past
 are jointly independent of the future, so even $Y_0$ alone
-recovers the past. Equations (1)–(2) for general tapes retain the
-future in the conditioning.
+recovers the past. For general tapes this last conclusion uses the stronger
+argument of [Dependent gap codes][prior] or [PREDICT](PREDICT.md).
 
 A proof excluding a class of limits by branch uncertainty would
 have to establish uncertainty in the actual limiting state law,
 not just exhibit several legal inverse branches of individual
-residues. Likewise the order of limits in the predictor conclusion
-does not furnish one modulus or one predictor for every law and
-error tolerance.
+residues. The rate at which the local drawdown becomes sublinear can
+depend on the law. The universal tables in [PREDICT](PREDICT.md)
+therefore come without one fixed modulus for all laws and error
+tolerances.

@@ -60,12 +60,15 @@ Both evaluations returned true. These are smoke tests. Neither is imported into 
 
 ## Inverse branches and normal digits
 
-[Inverse branches](INVERSE.md) proves in writing that the full
-two-sided parity tape can be recovered almost surely from the
-current pair of 2-adic and 3-adic states for every stationary
-ergodic tape of odd fraction at least $\log_3 2$. It gives a
-finite prediction bound on ordinary trajectories and exact
-conditional local dimensions in that regime.
+[One trit predictor](PREDICT.md) constructs one table at each
+precision, independent of the orbit or its law. Its input is only
+the low trits of the current state. Its total logarithmic loss for
+predicting the previous parity is bounded on **every** finite unit
+path by local drawdowns and explicit errors.
+
+[Inverse branches](INVERSE.md) supplies the finite list estimate,
+partly checked in [Branch.lean](Branch.lean), a direct test using
+both low bits and trits, and exact conditional local dimensions.
 [Normal digits](TAPES.md) proves a separate almost sure theorem
 for every positive-entropy ergodic tape, with no restriction on
 odd fraction. The binary and ternary digits of the two states
