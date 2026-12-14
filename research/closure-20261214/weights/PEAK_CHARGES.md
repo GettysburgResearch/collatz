@@ -101,9 +101,13 @@ the first along an unbounded sequence.
 
 Two exact subfamilies illustrate the effect of the receiving tree.
 
-* If $k$ is odd then $L_k\ge\phi(4k+1)$. Indeed $b$ is even and
-  $Tk=b/2=Tb$, giving $P_B(k)=P_B(b)+\phi(k)$ if $B$ exits.
-  Also $M_A\ge\phi(a)$.
+* If $v_2(k)$ is even then $L_k\ge\phi(4k+1)$. In fact take
+  $k=4^j q$ with $q$ odd and put $p=3^j q$. We have
+  $T^{2i}b=3^{i+1}4^{j-i}q+1$ for $0\le i\le j$, by
+  $T^2(4v+1)=3v+1$. All intervening states are below $n=2b$.
+  At the end $T^{2j}b=3p+1$, so $T^{2j+1}b=Tp$. If $B$ exits,
+  comparison of the two slopes to this common point gives
+  $P_B(p)-P_B(b)=\log(1+1/(3k))$. Also $M_A\ge\phi(a)$.
 * If $k\equiv2\pmod4$ then $L_k=0$. Here $b\equiv3\pmod4$ and
   $b,Tb$ are odd, with $Tb<n$ and $T^2b\ge n$. The only predecessor
   of $Tb$ inside the graph is $b$, and $b\equiv1\pmod3$ has none
@@ -111,7 +115,8 @@ Two exact subfamilies illustrate the effect of the receiving tree.
 
 The formulas work unchanged if $\phi$ is restricted to $x<B_0'$
 for any fixed cutoff $B_0'$, except that the stated lower bound on
-odd $k$ then uses the restricted toll. In particular the resulting
+even $v_2(k)$ then uses the restricted toll, since $p<a$ and the
+competing path from $p$ has just one step before the meeting. In particular the resulting
 sum $Q_{B_0'}(Y)$ can only decrease for $Y\ge B_0'$.
 
 ## 3. Calculating the short paths at the top
@@ -217,4 +222,6 @@ In fact all breakpoints are ratios of powers of three to powers of
 two, so two logarithms suffice. The check gives
 $J_4=-(3/8)\log2+(17/48)\log3$ and
 $J_8=-(203/384)\log2+(365/768)\log3\simeq0.1556975652$.
-These are lower bounds on the baseline.
+These are lower bounds on the baseline. [SPARSE_PEAKS](SPARSE_PEAKS.md)
+isolates the nonlocal part of the loss sum on a sparse set of trit
+addresses.
