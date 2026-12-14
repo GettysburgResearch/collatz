@@ -58,6 +58,21 @@ Both evaluations returned true. These are smoke tests. Neither is imported into 
 
 [Normal digits](NORMAL.md) develops a separate obstruction to ranks using empirical digit statistics, full congruence data and phases. A segment of dates containing only larger states with asymptotically normal digit statistics can be long enough to force a visit by any adaptive update of length at most $(\log_2 n)/3$. The argument is a written proof with some finite arithmetic lemmas checked in [Shadow.lean](Shadow.lean).
 
+## Inverse branches and normal digits
+
+[Inverse branches](INVERSE.md) proves in writing that the full
+two-sided parity tape can be recovered almost surely from the
+current pair of 2-adic and 3-adic states for every stationary
+ergodic tape of odd fraction at least $\log_3 2$. It gives a
+finite prediction bound on ordinary trajectories and exact
+conditional local dimensions in that regime.
+[Normal digits](TAPES.md) proves a separate almost sure theorem
+for every positive-entropy ergodic tape, with no restriction on
+odd fraction. The binary and ternary digits of the two states
+are jointly normal and pass delayed prediction tests. These
+limit results give no conclusion at the full growing height of
+a prescribed ordinary start.
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.

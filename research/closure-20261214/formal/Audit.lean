@@ -1,5 +1,6 @@
 import Shift
 import Shadow
+import Branch
 
 open Collatz.Gaps
 
@@ -31,3 +32,10 @@ open Collatz.Gaps
 #print axioms Shadow.translate
 #print axioms Shadow.mark_injective
 #print axioms Shadow.adaptive
+#print axioms Branch.budget_iff
+#print axioms Branch.cost_bound
+#print axioms Branch.recover
+#print axioms Branch.encode_injective
+#print axioms Branch.affine
+#print axioms Branch.observed
+#print axioms Branch.suffix

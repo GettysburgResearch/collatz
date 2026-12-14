@@ -2,6 +2,8 @@
 
 **Proposed written theorem.** The depth-free bound of [COVER](COVER.md) holds for entire collections of targets together. In particular, take every positive integer, stop at the first visit to the minimum of its entire future, and collect all log corrections up to these stops. The open $r$-neighborhood of the **closure** of this set has length $O(1/\sqrt{\log(1/r)})$. The same bound applies to all full corrections of all escaping positive integers together. The argument allows unrelated stopping times and has no hypothesis on their growth.
 
+[PR 229, SHARP](https://github.com/GettysburgResearch/collatz/blob/46657d97a124a06125db19a9890f46edc367a3a3/research/pursuit-20261211/arithmetic/SHARP.md) already includes the union bound for each stopping rule, including the rule for minima, without the sparsity condition. We state explicitly the sum over labeled parts away from the empty marks for use in [PRODUCT](PRODUCT.md). The proof here uses the elementary group count and pair input of COVER.
+
 ## Formulation
 
 Use $S$ on positive odd integers, $T$ on all positive integers, and the notation of COVER. Initial even halvings have zero cost. Fix a set $D$ of positive odd targets with
