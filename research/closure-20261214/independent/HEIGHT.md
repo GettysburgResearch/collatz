@@ -76,69 +76,56 @@ For (3), take $m=1$ and $L=1$. Either construction can be placed inside $[X/C,X]
 
 It remains to show that small downward jumps would force the opposite inequality to (5) and (6), up to smaller errors. The proof below uses the two ordinary moves together with a third, artificial move. In a path used for comparison we allow a downward step from $z+m$ to $z$. Such a step need not be a Collatz move.
 
-Suppose (2) fails at a fixed $m$ and $1/2<\sigma<1$. Then for every sufficiently large $R$,
+Here is a general form that also gives a test for polynomial peak height in [CRITERION](CRITERION.md). For a nonnegative nonincreasing function $\omega$ on large real arguments, put
 $$
-       F(z)-F(z+m)\le \epsilon_R z^{-\sigma}
-       \quad(z\ge R),\qquad \epsilon_R\downarrow0.                  \tag{7}
+            \Omega(t)=\sum_{j\ge0}\omega(2^jt).
 $$
-For example, use the supremum of the positive parts after scaling by $z^\sigma$.
 
-**Comparison lemma.** If $w,v$ obey (4) and are sufficiently large, (1) for valuations 1 and 2 and (7) imply
+**Comparison lemma.** Suppose (1) holds at valuations 1 and 2 and
 $$
-          D(v)-D(w)\le o_m(w^{-\sigma}+v^{-\sigma})                  \tag{8}
+               F(z)-F(z+m)\le\omega(z)                              \tag{7}
 $$
-as $\min(w,v)\to\infty$.
+for all sufficiently large integers $z$. For every sufficiently large $w,v$ obeying (4),
+$$
+ D(v)-D(w)\ll_m 1/w+1/v+\Omega(w/2)+\Omega(v/2),                    \tag{8}
+$$
+where this is a one-sided upper bound. The estimate is uniform even if $v/w$ is unbounded.
 
-**Two initial sequences.** Go upwards from $P_0=w$ by first subtracting either zero or $m$ to obtain a multiple of $2^{e+1}$, and applying $\mathcal A$ to get $P_{i+1}$. This is possible since $P_i$ stays divisible by $2^e$. Build a second sequence upwards from $Q_0=v$ by adding zero, $m$ or $2m$ to get $\widetilde Q_j\equiv1\bmod 3^{f+1}$ and setting
+**First fix the rounding rule for an ascent.** From $P_0=w$ subtract either zero or $m$ to make the result divisible by $2^{e+1}$ and apply $\mathcal A$. Iterate to get $P_i$, all divisible by $2^e$. The limit
 $$
-                  Q_{j+1}=1+B(\widetilde Q_j-1).
+      W=\lim_{i\to\infty} A^{-i}P_i
+          \in [w-3m,w],\qquad P_i=A^iW+O_m(1)                       \tag{9}
 $$
-It stays one modulo $3^f$. This second path will be used in reverse, each move then consisting of $\mathcal B$ and at most two downward steps.
+exists by geometric summation. This infinite construction is only used to select the ratio below.
 
-Geometric summation gives
+**A finite word with controlled subtractions.** Choose integers $n\ge e$ and $l\ge f$, both multiples of $L$. Use the word of $n$ moves $\mathcal A$ followed by $l$ moves $\mathcal B$. Before each move we may subtract $rm$ for $r\in\{0,1,2,3\}$. We claim the choices can be made so that every move is ordinary, the first $n-e$ moves agree with (9), and the endpoint $v'$ obeys
 $$
-              P_n=A^n(w+O_m(1)),\qquad Q_l=B^l(v+O_m(1)),            \tag{9}
+      v'\equiv v\bmod m,\qquad
+      |v'-A^n B^{-l}W|\le C_m                                      \tag{10}
 $$
-uniformly in length. For large enough $w,v$ both grow geometrically. All the artificial steps in these two parts of the path together cost
-$$
-                    o_m(w^{-\sigma}+v^{-\sigma})
-$$
-in the upper bound on the change of $F$, uniformly in $n,l$, by (7) and a geometric series. At multiples of $L$ the residues of $P_n,Q_l$ modulo $q$ are equal by (4).
+for a fixed constant $C_m\ge1$. For this assertion first do the algebra on signed integers. Positivity for the chosen lengths is checked below.
 
-**Connecting them far out.** Take arbitrarily large integers $N$ from a sequence specified below. Choose $n,l$ the first multiples of $L$ with $P=P_n,\ Q=Q_l$ respectively at least $N^2$. Then $P,Q\asymp_m N^2$. We show there is a path from $P$ to $Q$ with
+Prescribe residue $v\bmod 2^e$ at the end. Working backwards, prescribe a residue modulo $2^e$ at each preceding place by the inverse formulas
 $$
-             F(Q)-F(P)\le\log(Q/P)+o_m(1)                            \tag{10}
+                         2y/3,\qquad (4y-1)/3 .
 $$
-as $N\to\infty$. The estimates below are uniform for these choices of $P,Q$. There is no relation required between $N$ and the initial $w,v$ once $N$ is large enough.
+Use the modular inverse of three. The starting residue is zero since there are at least $e$ initial $\mathcal A$ moves. At each date, assuming the current integer has its prescribed residue, subtract the least nonnegative multiple of $m$ to make the departure the inverse of the next residue modulo $2^{e+1}$ for $\mathcal A$, or modulo $2^{e+2}$ for $\mathcal B$. A lift of the next residue gives the same inverse at this precision. The adjustment uses at most three downward steps since $m/2^e$ is odd. This makes the move integral and yields precisely the required next residue. In the first $n-e$ moves the next residue is zero, giving the rule in (9).
 
-Choose positive multiples $E,J$ of $L$ with $E\ge e,\ J\ge f$. Start a word with $E$ moves $\mathcal A$, end with $J$ moves $\mathcal B$, and fill the middle with blocks $\mathcal A^L,\mathcal B^L$ in a suitable order. For the moment count only the nominal log increments $\log A,-\log B$. Choose block counts $i,j\ge0$ of size $O_m(N)$ so the total $s$ lies in
+The endpoint agrees with $v$ modulo $2^e$. It is one modulo $3^f$ by the final $l$ moves since all subtractions are multiples of $3^f$ and $\mathcal B(z)-1=3(z-1)/4$. Modulo $q$ the complete ascent and descent both act as the identity. This proves the congruence. At every ascent date $i$ the value is $A^i W+O_m(1)$ since only the last $e$ moves can differ from (9). At every descent date $j$ the value is $A^n B^{-j}W+O_m(1)$ since the errors enter a contracting recursion. This proves (10).
+
+**Choosing the lengths.** Since $\log A/\log B$ is irrational by unique factorization, choose $n,l$ as above with
 $$
-       \log(Q/P)+K/N\ \le s\le\log(Q/P)+(K+C_m)/N,                   \tag{11}
+                v+C_m<A^n B^{-l} W<v+C_m+1 .
 $$
-where $K$ is a sufficiently large fixed constant and $C_m$ is fixed independently of $K$. Order the middle blocks to keep all partial sums bounded in terms of $m$, independently of $K$ when $N\ge K+C_m$. For example choose a positive block when the running middle sum is nonpositive and a negative one otherwise, until one type runs out. The remaining sum is monotone to a bounded endpoint.
+Indeed the positive multiples of $L\log A$ are dense modulo $L\log B$ even with arbitrarily many initial multiples removed. The unrestricted length is essential here. Equation (10) gives $v\le v'\le v+2C_m+1$, so finish with $O_m(1)$ downward steps to $v$.
 
-Here are the approximation details. The irrational number $\alpha=\log A/\log B$ has infinitely many coprime approximations $p/N$ with $|\alpha-p/N|\le N^{-2}$ by the pigeonhole principle. Irrationality follows from unique factorization. Modulo one, the values $i\alpha$ for $N\le i<2N$ are within $2/N$ of the respective points $ip/N$, a full grid. Thus $i\alpha-j$ can land in any specified interval of length $6/N$ with bounded location, with $j\ge0$ and $j=O(N)$ for large $N$. Apply this after subtracting the fixed prefix and suffix contributions and dividing by $L\log B$. These are the choices of $N$ and the justification of (11).
-
-**Implementing the word.** Prescribe the terminal residue $Q\bmod 2^e$. Working backwards, prescribe a residue modulo $2^e$ at each preceding place by the respective inverse formulas
+For sufficiently large $w,v$, throughout this construction the adjusted departures and intermediate values are positive. At ascent date $i$ they are at least $A^i w/2$, and at descent date $j$ at least $B^{l-j}v/2$, by the uniform additive bounds. Thus there are $O_m(1)$ downward steps in each successive doubling range in each part. Their total allowance by (7) is $O_m(\Omega(w/2)+\Omega(v/2))$. The ordinary moves cost
 $$
-                         2y/3,\qquad (4y-1)/3.
+             n\log A-l\log B=\log(v/w)+O_m(1/v+1/w)
 $$
-Division by three here is modular. The starting residue is zero by the initial $E$ moves, in agreement with $P$. At each date the current integer has its prescribed residue. Before applying the next move subtract $rm$ with $0\le r\le3$ to make it the inverse of the *next* residue modulo $2^{e+1}$ for $\mathcal A$, or modulo $2^{e+2}$ for $\mathcal B$. In these inverse formulas a lift of the next residue gives the same answer at the stated precision. This adjustment is possible because $m/2^e$ is odd. The move is now ordinary and yields the prescribed next residue.
+by (9) and the choice of the lengths. This proves (8).
 
-The resulting endpoint $Q'$ agrees with $Q$ modulo $2^e$. It is one modulo $3^f$ by the final $J$ moves since all subtractions are multiples of $3^f$ and $\mathcal B(z)-1=3(z-1)/4$. Modulo $q$ each complete block acts as the identity and subtractions change nothing. Thus $Q'\equiv Q\bmod m$.
-
-At any prefix the actual value is $P$ times the exponential of the nominal partial sum, up to $O_m(N)$ additive error. Indeed each move contributes a bounded additive error and each intervening product is bounded by the partial sum bound. The constants are independent of $K$ for all sufficiently large $N$. This also proves that all the integers, including the adjusted departures, are positive and of size $\asymp_m N^2$. Equivalently one can implement the congruences first on signed integers and then apply this size estimate.
-
-Consequently $Q'=P\exp(s)+O_m(N)$. By (11) and $Q\ge N^2$, taking $K$ larger than the error constant makes $Q'\ge Q$ with $Q'-Q=O_m(N)$. Finish with downward steps to $Q$. There have been only $O_m(N)$ artificial steps, all at size $\asymp_m N^2$. By (7) they cost $O_m(N^{1-2\sigma})=o_m(1)$. This proves (10).
-
-**Completion.** Adding the allowances from $w$ to $P$, from $P$ to $Q$, and from $Q$ to $v$, the nominal log contributions are
-$$
-       n\log A+\log(Q/P)-l\log B
-                 =\log(v/w)+O_m(1/v+1/w)
-$$
-by (9). First let $N\to\infty$ with $v,w$ fixed. Then let the endpoints grow. Since $\sigma<1$ the last error and the artificial step costs give (8). Combining (8) with the actual ordinary paths in (5) and (6) proves (2).
-
-The very high connection and the ordinary low path play different roles. Testing a word on both sides by local multipliers can lose the effect of the ordinary excursion, which is of order $1/u$ in log size. The connection shows that even potential functions with unknown size at infinity cannot absorb that effect through small downward changes on a fixed lattice.
+**Completion of (2).** Failure of (2) implies (7) with $\omega(R)=o(R^{-\sigma})$ by taking the supremum of the positive parts for $z\ge R$. Then $\Omega(R)=o(R^{-\sigma})$ since $\sigma>0$. As $\sigma<1$, (8) contradicts (5) or (6). The return path itself can contain non-Collatz steps. Their total cost is controlled only because the proposed height is subject to the local one-sided bound.
 ## Replay
 
-[height.py](height.py) checks the ordinary paths and finite initial parts of both sequences at 23 moduli, then checks 69 connections with equal target and source and a total of 12,277 ordinary moves. The connection test chooses the block counts by direct search for a near-one nominal product. It verifies every imposed valuation and the terminal residue and size by exact arithmetic. The asymptotic estimates and approximation argument are written proofs.
+[height.py](height.py) checks the ordinary paths at 23 moduli, then 69 returns with a total of 21,093 ordinary moves. The finite test replaces the width one in the length selection by a larger fixed width depending only on $m$. It brackets $W$ using the geometric remainder in (9) and verifies every imposed valuation, the final residue and the size estimate by exact arithmetic. The limiting arguments are written proofs.

@@ -60,6 +60,13 @@ Both evaluations returned true. These are smoke tests. Neither is imported into 
 
 ## Inverse branches and normal digits
 
+[Loss on large drops](LOSS.md) gives trit-only prediction on arbitrary
+finite paths. It bounds the total logarithmic loss for the observed
+inverse labels by truncated downward variation and a fixed overhead.
+For an $m$-step simple path without a drop by more than a fixed
+factor the overhead and the entire bill are $O(\log m)$ bits,
+even with unrestricted expansion.
+
 [One trit predictor](PREDICT.md) constructs one table at each
 precision, independent of the orbit or its law. Its input is only
 the low trits of the current state. Its total logarithmic loss for

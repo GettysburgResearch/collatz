@@ -65,50 +65,44 @@ def path(m, e, f, q, L):
                 assert (p-r) % q == 0
 
 
-def bridge(m, e, f, q, L, N):
-    # Use Q = P and explicit bounded-length searches for the nominal product.
-    P = start(2**e, 3**f) + 4096*m*N*N
-    A, B = Rat(3, 2)**L, Rat(4, 3)**L
-    E, J = e//L + 1, f//L + 1
-    up, down = E, J
-    prod = A**up / B**down
-    while not (1+Rat(1, N) < prod < 1+Rat(50, N)):
-        if prod <= 1+Rat(1, N):
-            up += 1
-            prod *= A
-        else:
-            down += 1
-            prod /= B
-        assert up + down < 4*N
-    i, j = up-E, down-J
-    word = [1]*(E*L)
-    r = Rat(1)
-    while i+j:
-        if i and (r <= 1 or not j):
-            word.extend([1]*L)
-            i -= 1
-            r *= A
-        else:
-            word.extend([2]*L)
-            j -= 1
-            r /= B
-    word.extend([2]*(J*L))
+def bridge(m, e, f, q, L, ratio):
+    # Explicit allowance for the last e ascent moves and bounded descent errors.
+    C = 12*m*((3**e + 2**e - 1)//2**e + 1)
+    v = 1 + (100*C//3**f)*3**f
+    w = start(2**e, q) + m*((ratio*v)//m)
+    assert (v-w) % q == 0
+    # For this finite test use an interval of width C in place of 1.
+    # P_n - 3m <= A**n W <= P_n makes the choice fully rational.
+    p, n, l = w, 0, 0
+    scale = Rat(1)
+    B = Rat(4, 3)**L
+    while True:
+        while p-3*m > (v+C)*scale*B:
+            scale *= B
+            l += L
+        if n >= e and l >= f and p-3*m > (v+C)*scale and p < (v+2*C)*scale:
+            break
+        for i in range(L):
+            p = move(p-m*((p >> e) % 2), 1)
+            n += 1
+        assert n < 200000
 
-    # Propagate the required terminal residue backward.
-    c = [P % (1 << e)]
+    word = [1]*n + [2]*l
+    c = [v % (1 << e)]
     for a in reversed(word):
         h = (1 << a)*c[-1] - (1 << (a-1)) + 1
         c.append(h*pow(3, -1, 1 << e) % (1 << e))
     c.reverse()
     assert c[0] == 0
-    x = P
+    x = w
     for t, a in enumerate(word):
         assert x % (1 << e) == c[t]
         h = (1 << a)*c[t+1] - (1 << (a-1)) + 1
-        x = next(x-r*m for r in range(4) if (3*(x-r*m)-h) % (1 << (e+a)) == 0)
-        x = move(x, a)
-    assert x >= P and (x-P) % m == 0
-    assert x - P <= 51*P//N
+        z = next(x-r*m for r in range(4) if (3*(x-r*m)-h) % (1 << (e+a)) == 0)
+        if t < n-e:
+            assert z == x-m*((x >> e) % 2)
+        x = move(z, a)
+    assert v <= x <= v+3*C and (x-v) % m == 0
     return len(word)
 
 
@@ -120,7 +114,7 @@ if __name__ == "__main__":
         q, f = remove(n, 3)
         L = lcm(order(3, 2, q), order(4, 3, q))
         path(m, e, f, q, L)
-        for N in (257, 1024, 4096):
-            total += bridge(m, e, f, q, L, N)
+        for ratio in (Rat(1, 8), Rat(1), Rat(15)):
+            total += bridge(m, e, f, q, L, ratio)
             runs += 1
     print("checked", runs, "connections comprising", total, "ordinary moves")

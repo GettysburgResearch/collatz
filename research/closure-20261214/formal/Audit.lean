@@ -1,6 +1,7 @@
 import Shift
 import Shadow
 import Branch
+import Loss
 
 open Collatz.Gaps
 
@@ -39,3 +40,6 @@ open Collatz.Gaps
 #print axioms Branch.affine
 #print axioms Branch.observed
 #print axioms Branch.suffix
+#print axioms Loss.variation
+#print axioms Loss.terminal
+#print axioms Loss.candidate
