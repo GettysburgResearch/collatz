@@ -1,4 +1,5 @@
 import Shift
+import Shadow
 
 open Collatz.Gaps
 
@@ -26,3 +27,7 @@ open Collatz.Gaps
 #print axioms Strip.unique_near
 #print axioms First.shifts
 #print axioms of_missing_shift
+#print axioms Shadow.shadow
+#print axioms Shadow.translate
+#print axioms Shadow.mark_injective
+#print axioms Shadow.adaptive

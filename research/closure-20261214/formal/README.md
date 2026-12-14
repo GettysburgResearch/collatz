@@ -54,6 +54,10 @@ open Collatz.Gaps
 
 Both evaluations returned true. These are smoke tests. Neither is imported into a proof.
 
+## Digit ranks on growing trajectories
+
+[Normal digits](NORMAL.md) develops a separate obstruction to ranks using empirical digit statistics, full congruence data and phases. A segment of dates containing only larger states with asymptotically normal digit statistics can be long enough to force a visit by any adaptive update of length at most $(\log_2 n)/3$. The argument is a written proof with some finite arithmetic lemmas checked in [Shadow.lean](Shadow.lean).
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.
