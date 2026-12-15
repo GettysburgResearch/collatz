@@ -27,7 +27,7 @@ $$
                   a\,3^{s/4}\le\beta\le1 .}                         \tag{1}
 $$
 
-Every permitted parameter has finitely supported witnesses arbitrarily far out, also after any fixed finite killing. They can be nonnegative at every positive parameter. In particular a **whole interval** inside the spectral disk has no right approximate eigenvectors while the outer annulus has them. This is stronger than the disk computation or a dual approximate vector. The exact numerical value of $\beta$ is left open.
+Every permitted parameter has finitely supported witnesses arbitrarily far out, also after any fixed finite killing. They can be nonnegative at every positive parameter. In particular a **whole interval** inside the spectral disk has no right approximate eigenvectors while the outer annulus has them. This is stronger than the disk computation or a dual approximate vector. With the additional prescribed-composition input, [INNER](../coordinator/INNER.md) evaluates $\beta$ in closed form.
 
 ## 1. The two integer sets and the missing radii
 
