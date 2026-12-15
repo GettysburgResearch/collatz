@@ -43,7 +43,7 @@ def check_landings():
                 b = b * 3**p + p * 2**j
             assert (q, b % 2**i) not in words
             words[q, b % 2**i] = b
-        for a in range(1, 160, 2):
+        for a in range(1, 160):
             for q in range(i + 1):
                 b = words.get((q, -a % 2**i))
                 date, state = land(a, q)
@@ -63,7 +63,7 @@ def check_arms():
             q, r = move(v, i)
             assert 2**(2*q) * abs(v) >= 2**i
             assert abs(r) <= 3**q * (1 + abs(v))
-            for a in (1, 3, 55):
+            for a in (1, 2, 3, 54, 55):
                 for c in (1, 3):
                     assert move(c * 2**i * a + v, i) == (q, c * 3**q * a + r)
                     probes += 1
