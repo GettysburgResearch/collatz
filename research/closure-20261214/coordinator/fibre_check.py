@@ -67,6 +67,9 @@ def signed(n):
 
 
 if __name__ == "__main__":
+    equal_cells = {7: 1, 6: 2, 2: 8, 1: 125, 0: 4}
+    assert sum(n*3**e for e, n in equal_cells.items()) == 4096
+    assert sum(e*n*3**e for e, n in equal_cells.items()) == 24576
     columns(14)
     for n in (4, 6, 8, 10, 12):
         refine(n)
