@@ -5,7 +5,7 @@ $p\ne1/2$. The Bernoulli intercept in the real and trit coordinates
 together has an explicit common part with every rational affine
 image. After deleting finitely many prescribed prefix matches,
 even approximate coincidence in both coordinates has exponentially
-small mass in the square root of the precision.
+small mass in the precision.
 
 This concerns the joint law of the two coordinates, with no fixed
 trit root. Compare the more specialized [trits/DYADIC](../trits/DYADIC.md)
@@ -66,7 +66,7 @@ $$
 Uniformly over such joint measures, the mass satisfying (3) with
 **unmatched** first $b,b'$ bits is
 $$
-                           O_{p,F}(e^{-c_{p,F}\sqrt L}) .          \tag{4}
+                           O_{p,F}(e^{-c_{p,F} L}) .          \tag{4}
 $$
 In the exact equality $E=0$, the two streams also agree after
 their matched prefixes, almost surely on the equality event.
@@ -118,8 +118,8 @@ $X,Y$ and using the inverse map, these error bounds hold for
 large $L$ by the same expansion with initial error $-E/A$.
 
 Discard outcomes on which any of the first $n+1$ tails has
-real intercept larger than $K=\exp(\epsilon\sqrt n)$ on either
-side. This costs $O(e^{-c_\epsilon\sqrt n})$ for any fixed
+real intercept larger than $K=\exp(\epsilon n)$ on either
+side. This costs $O(e^{-c_\epsilon n})$ for any fixed
 $\epsilon>0$. Indeed $B_\infty$ has a finite positive moment
 by choosing $0<s<1$ so small that
 $\mathbb E(3^{X_1}/2)^s<1$ and summing the moments of the
@@ -194,55 +194,202 @@ choose $\delta>0$ with
 $\mathbb E\exp(-\lambda\sigma(1-2e)+\delta)\le1$ for a fresh
 bit. Then $\mathbb E\exp(-\lambda\sigma Z+\delta J)\le1$
 for each candidate. Thus for any fixed $\eta>0$,
-the mass of genuine pairs with $J\ge\eta\sqrt n$ is at most
+the mass of genuine pairs with $J\ge\eta n$ is at most
 $$
-                     O_{A,D}(n(K+1)e^{\lambda|k|-\delta\eta\sqrt n}).
+                     O_{A,D}(n(K+1)e^{\lambda|k|-\delta\eta n}).
                                                                     \tag{8}
 $$
 
-## 5. Few differences force a long prescribed residue
+
+## 5. Many equal blocks
 
 Assume the normalized map is not the identity. On a genuine pair
 the relation at **no** $i$ has both $A_i=1$ and $D_i^*=0$.
 Indeed (6) would force identical prefixes, hence $A=1$ and
-$D=0$ by the formulas in §2.
+$D=0$ by the definitions.
 
-Suppose $J<\eta\sqrt n$. Throughout the comparison the slope
-from source to target is $A3^j$ or its inverse with $|j|\le J$.
-If the current slope $u$ differs from one then
-$$
-                 v_2(u-1)\le C_A+(1+J)\log_2 3.                   \tag{9}
-$$
-This follows just by clearing denominators and bounding the
-nonzero numerator. If $u=1$, the translation $v$ in that
-direction is $\pm D_i^*\ne0$, with $M v\in\mathbb Z$ by (5)
-since $d_i=0$, and $|v|\le 2K+1$. Thus
-$v_2(v)\le \log_2(M(2K+1))$.
+Suppose $J<\eta n$. We can give the positions of all differences
+and both bits there at a cost of $\exp(o_\eta(1)n)$ choices as
+$n\to\infty$, with $o_\eta(1)\to0$ as $\eta\downarrow0$.
+This fixes **all slopes** $A_i$ in advance. We will use the
+cost in a union bound, without conditioning the bits on the
+given data.
 
-Choose $\eta$ sufficiently small and then $\epsilon$ sufficiently
-small. Some run of equal bits has length at least
-$l=\lfloor\sqrt n\rfloor$, by the bound on $J$. At its beginning
-we have either $u=1$ and $v_2(v)<l$, or $u\ne1$ and
-$v_2(u-1)\le l/2$. The former is impossible. Indeed the next
-$l$ equal parities require the current source residue $z$ to
-satisfy
+Take a large fixed even $h$, put $u=h/2$ and use grid dates
+$i=G,2G,\ldots,\lfloor n/G\rfloor G$, with a fixed spacing
+$G\ge h$ specified in §6. Write $N=\lfloor n/G\rfloor$.
+At most $\eta n$ of these dates have a mismatch in the
+preceding $h$ bits through $i$. At all remaining dates, (6)
+gives
 $$
-                         (u-1)z+v\equiv0\pmod{2^l}.               \tag{10}
+                 (A_i-1)U_i(Y)+D_i^*\equiv0\pmod{2^h}.             \tag{9}
 $$
-In the latter case (10) fixes at least $\lfloor l/2\rfloor$
-new low bits and hence that many source parities. For any
-specified beginning of a run, the current affine data from
-a candidate are determined by the source history already
-exposed. Under independent source bits the probability that
-these data fall into the latter case and the run succeeds
-is at most $\max(p,1-p)^{\lfloor l/2\rfloor}$.
+Indeed these are the initial $h$ parities of the residues
+in (6), so equality forces congruence modulo $2^h$.
 
-Sum this over at most $n$ beginnings and the lists in §3.
-By choosing $\epsilon$ small enough, this bound and (8)
-are both exponentially small in $\sqrt n$. Adding the
-discarded-tail bound proves (4).
+Suppose at least $N/4$ such dates have $v_2(A_i-1)<u$.
+Fix a candidate from §3. In either source direction the current
+translation in (6) is known from the source bits already exposed
+in reverse order. The inverse slope has the same valuation of
+its difference from one. Thus at each of these dates (9) fixes
+at least $u$ low bits, hence $u$ source parities. The disjoint
+windows give probability at most
+$\max(p,1-p)^{u N/4}$ for each candidate and mismatch description.
+For this product estimate, the tested dates are fixed by the
+description. At a test, require the slope generated by the
+already exposed bits to equal the specified one, or declare
+failure. This bound is exponentially small in $n$ for fixed
+$h,G$, even after summing over candidates and descriptions
+if $\eta,\epsilon$ are sufficiently small.
 
-## 6. The identity and the common mass
+The remaining case has many dates with
+$v_2(A_i-1)\ge u$. Here (9) may give no new source bits
+in that direction. Instead it requires $v_2(D_i^*)\ge u$.
+We use the real coordinate to test this requirement.
+
+## 6. A real test at the same scale on the other stream
+
+We specify the constants and an elementary concentration estimate.
+Write $\gamma=\log_2 3$,
+$S_X(j)=j-\gamma Q_j(X)$ and $\nu=1-\gamma p>0$.
+Choose a fixed small $\beta>0$ with $\beta\gamma<1/16$,
+and put $K_0=2^{h/8}$. Say a starting date $i$ is good
+for a stream if for every $j\ge\beta h$,
+$$
+                    S(i+j)-S(i)\ge\nu j/2 .                      \tag{10}
+$$
+On a good date, for $h$ sufficiently large,
+$B_\infty$ of that tail is at most $K_0$. This follows
+by bounding the first $\lceil\beta h\rceil$ terms by
+$O(h3^{\beta h})$ in total and the rest by a geometric series.
+
+Take an integer $m=\lceil C_1 h\rceil$ with $C_1$ large
+enough that $m\ge\beta h$ and $K_0 2^{-\nu m/2}\le2^{-u}$.
+Take $G=\lceil C_2 h\rceil$ with $G\ge h$ and
+$\nu G/2>m+2$. We can discard, at exponentially small cost
+in $n$, the event that either stream has more than $N/100$
+bad dates among the first $3n+1$ dates, including date zero.
+
+Here are details of the last assertion. For each starting
+date, a failure in (10) at length $j$ has probability
+$O(e^{-c j})$ by independence. If there are more than
+$N/100$ bad dates, choose a violating interval at the first
+bad date, then at the first bad date not covered, and continue.
+The intervals are disjoint and their total length $L'$ is at
+least $N/100$. They number at most $L'/(\beta h)$. For
+$L'\le 10n$ the number of ways to choose them is at most
+$\binom{3n+1}{s}\binom{L'-1}{s-1}$ at a given number $s$.
+The log of this bound is
+$O((L'/h)\log(2+h))$, since $n/L'=O(G)=O(h)$.
+After taking $h$ sufficiently large this is absorbed by the
+exponential deviation cost for disjoint intervals. For $L'>10n$
+the last interval has length at least $L'-3n$ since all starts
+are at most $3n$, so a direct union bound suffices. The estimate
+applies to each marginal by domination.
+
+### 6.1. A large slope or its inverse
+
+Take $\eta$ small compared with $1/G$. In the remaining case
+of §5, after discarding bad grid dates on either stream, there
+are at least $N/2$ equal-block dates with $v_2(A_i-1)\ge u$.
+By taking at least $N/4$ of them and possibly swapping the
+two streams, we can assume $d_i\ge0$ on all selected dates.
+This choice of orientation is for the real test alone.
+Use the same notation $A_i=a3^{d_i}$ in the chosen direction,
+clearing the fixed denominators of $a$ and the translations
+with an odd $M$ prime to three, enlarged if needed. Thus
+$M D_i^*\in\mathbb Z$ at every selected date by (5).
+After inversion, the divisibility of the translation by $2^u$
+still holds because the slope is a two-adic unit.
+
+We cannot have $A_i=1$ on such a date. Otherwise
+$|M D_i^*|\le M(2K_0+1)<2^u$ for large $h$, forcing
+$D_i^*=0$. Consequently
+$|M(A_i-1)|\ge2^u$. By (5), writing $\|\,\cdot\,\|$ for
+distance to the nearest integer, we have the test
+$$
+ \begin{split}
+  w_i&=M|a|3^{d_i}2^{-u}\ \ge1/2,\\
+             \|w_i B_\infty(Y^{(i)})\|
+                      &\le M(K_0+1)2^{-u}.                       \tag{11}
+ \end{split}
+$$
+The right side tends to zero with $h$.
+
+### 6.2. Locating disjoint trials
+
+For each such $i$, take $j_i$ to be the first $j\ge i$ with
+$$
+         w_i\,2^{S_Y(i)-S_Y(j)}\le1 .
+$$
+The left side at that time, called $\lambda_i$, lies in
+$[1/2,1]$ by (11) and the step sizes of $S_Y$.
+Since $d_i\le |k|+\eta n$ even in the chosen orientation,
+(10) gives $j_i\le2n$ for small $\eta$ and large $n$.
+The test has moved to a bounded real scale.
+
+We need separation of these dates. The level that $S_Y$ must
+reach is
+$$
+        S_Y(i)+\log_2 w_i
+           = S_X(i)+\log_2(M|a|)+\gamma k-u .                    \tag{12}
+$$
+Hence for successive selected dates the levels differ by
+more than $m+2$ by (10) on the **other** stream $X$.
+The overshoot is at most one, even if $j_i=i$ by (11).
+Thus the $j_i$ increase with spacings greater than $m$:
+a later level cannot first be attained before the earlier
+one, and $S_Y$ increases by at most one per step.
+
+We can now remove indices where $j_i$ or $j_i+m$ is a bad
+date on $Y$, at the cost of at most $2N/100$ indices.
+There remain at least $N/5$ disjoint trials.
+
+### 6.3. Probability cost
+
+Fix the mismatch description and any specified subset of at
+least $N/5$ grid dates. This specifies the $w_i$.
+The $j_i$ are stopping times using just the initial bits of
+$Y$ in the **original** order. On a successful trial, truncate
+$B_\infty(Y^{(i)})$ first at $j_i$, then after $m$ further
+bits. By (10) at $j_i$ and the bound at $j_i+m$, (11) implies
+$$
+             \|\theta_i+\lambda_i B_{m,\infty}(Y^{(j_i)})\|
+                              \le (M(K_0+1)+1)2^{-u},             \tag{13}
+$$
+where $B_{m,\infty}$ denotes the real partial sum and
+$\theta_i$ and $\lambda_i$ are known at $j_i$.
+
+Under $\mathcal B_p$ the next $m$ bits are fresh. The probability
+of (13) tends to zero uniformly in the shift and in
+$1/2\le\lambda_i\le1$ as $h\to\infty$. Indeed $B_{m,\infty}$
+converges almost surely to a nonatomic real variable. For
+nonatomicity, a largest atom would be at some $x>0$ since
+the probability of all zero bits is zero. The first-bit
+recursion forces an atom of the same mass at $2x$, and then
+at all its successive doublings, which is impossible.
+Uniformity follows by compactness of shifts modulo one and
+of the displayed multiplier range, since for any limit
+parameters the equality to an integer is a countable test
+of a nonatomic variable.
+
+Take $h$ large enough that the conditional probability is at
+most $2^{-20}$, for both orientations. For the specified subset
+the probability that the stopping times have the required
+spacings and all tests hold is at most $2^{-20N/5}$, by iterating
+conditional expectations at those times. In this estimate no
+future goodness or actual match is conditioned on. If a time
+is too early for the preceding test to be finished we simply
+declare failure. Summing over at most $2^N$ subsets and the
+two orientations still gives exponential decay, using the
+marginal domination of the single stream tested. Finally
+choose $\eta$ sufficiently small so that the mismatch
+descriptions cost less than this saving and the saving of
+§5, and then $\epsilon$ sufficiently small for §5 and (8).
+
+This completes (4).
+
+## 7. The identity and the common mass
 
 For the identity normalized map and exact equality, a coupling
 can only use identical streams almost surely. If it used a

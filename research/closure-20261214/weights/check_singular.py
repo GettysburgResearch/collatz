@@ -74,7 +74,36 @@ def test(n):
                     assert dd == (3**e*d + e-aa*h)/2
 
 
+def check_scan():
+    for x in product(range(2), repeat=3):
+        for y in product(range(2), repeat=3):
+            X = (0, 0, 0, 0, 0, 0, 0, 0)*2
+            Y = x+y+(0,)*30
+            exponent = 3
+            previous = None
+            for i in range(1, 10, 4):
+                d = exponent + sum(Y[:i])-sum(X[:i])
+                wi = power(3, d)/8
+                j = i
+                while wi*power(3, sum(Y[i:j])) > 2**(j-i):
+                    j += 1
+                lam = wi*power(3, sum(Y[i:j]))/2**(j-i)
+                assert F(1, 2) <= lam <= 1
+                assert lam == (power(3, exponent)/8 *
+                               power(2, i-j) *
+                               power(3, sum(Y[:j])-sum(X[:i])))
+                assert previous is None or j > previous+2
+                previous = j
+                assert j <= len(Y)
+                _, before = data(Y[i:j])
+                _, after = data(Y[j:])
+                _, total = data(Y[i:])
+                assert wi*total/2**(len(Y)-i) == (
+                    wi*before/2**(j-i) + lam*after/2**(len(Y)-j))
+
+
 def main():
+    check_scan()
     assert matches(F(1), F(0)) == {((), ())}
     assert matches(F(1, 2), F(0)) == {((0,), ())}
     assert matches(F(3, 2), F(1, 2)) == {((1,), ())}
@@ -83,7 +112,7 @@ def main():
         assert not matches(A, F(0))
     for n in range(6):
         test(n)
-    print("checked fixed-prefix maps, congruences and updates through length 5")
+    print("checked fixed-prefix maps, congruences, updates through length 5 and real scans")
 
 
 if __name__ == "__main__":
