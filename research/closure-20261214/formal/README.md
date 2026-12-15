@@ -125,6 +125,14 @@ moduli prime to six on many scales of the actual binary height,
 even given a longer parity word. The signed walk and congruences
 are checked in [Auxiliary.lean](Auxiliary.lean).
 
+[Separated dates](STENCILS.md) treats a fixed number of
+heights jointly and rules out approximate integer polynomial
+relations selected by local parities. [Predicting with a
+clock](CLOCKS.md) gives a power saving on the advantage in
+guessing a long parity word instead of the whole integer,
+given a label evolving by a permutation. An application
+allows the leading bits together with time modulo n.
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.
