@@ -133,6 +133,13 @@ guessing a long parity word instead of the whole integer,
 given a label evolving by a permutation. An application
 allows the leading bits together with time modulo n.
 
+[Transporting polynomial constraints](TRANSPORT.md) excludes
+positive-frequency congruences at every modulus of positive
+power size on a flat path. The test may use powers or polynomials
+of the date and running counts, together with unbounded fixed
+coefficients. On bounded bands this reaches every diverging
+modulus, including powers of two and three.
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.
