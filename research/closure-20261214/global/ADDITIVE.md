@@ -277,8 +277,8 @@ At $p=1/3$, the loss $A_d$ in (4) is at most
 $\log(1+3^{-d})$ and can be tested from above by (3) at
 larger finite L. See [check_additive.py](check_additive.py)
 for exact small checks. The additional proposed result
-[DYADIC](../weights/DYADIC.md), with its indicated sparse-clock
-inputs, proves $A_d=0$ for every sufficiently large even d
+[DYADIC](../weights/DYADIC.md)
+proves $A_d=0$ for every sufficiently large even d
 in the full range (1). Thus (6) improves to
 $2^{(C_p\delta+o(1))n}$ with that input. We have no such
 claim for a specified small d such as six. The zero exponent

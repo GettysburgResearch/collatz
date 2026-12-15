@@ -37,7 +37,7 @@ $$
             \ \Rightarrow\ (z-\tfrac12\gamma N)_+,
                  \qquad N\sim {\cal N}(0,1).                       \tag{3}
 $$
-Indeed L is finite almost surely. In particular the TV distance of this block from fair has lower limit at least $\Phi(2z/\gamma)$. Use the set of atoms with information below $m-t^{1/4}$, of fair mass at most $2^{-t^{1/4}}$. For $m\ge (b+\epsilon)t$ the distance tends to one. For $m\le (b-\epsilon)t$ these arguments give full entropy to first order. For fixed positive ordinary trit targets, [CONTIGUOUS](CONTIGUOUS.md) now supplies the matching TV upper bound below b with any fixed linear margin. The corresponding real-side upper bound is left open here.
+Indeed L is finite almost surely. In particular the TV distance of this block from fair has lower limit at least $\Phi(2z/\gamma)$. Use the set of atoms with information below $m-t^{1/4}$, of fair mass at most $2^{-t^{1/4}}$. For $m\ge (b+\epsilon)t$ the distance tends to one. For $m\le (b-\epsilon)t$ these arguments give full entropy to first order. For fixed positive ordinary trit targets, [CONTIGUOUS](CONTIGUOUS.md) now supplies the matching TV upper bound below b with any fixed linear margin. For the real law at positive integers see [REAL_BLOCK](REAL_BLOCK.md) for the corresponding upper bound.
 
 ## 2. The real law
 
