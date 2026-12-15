@@ -5,8 +5,8 @@ The initial object is a weighted inverse row at a prescribed
 ternary address. Instead of its total mass, test the actual
 terminal trits by an arbitrary function on a growing number
 of digits. For zero-mean tests we obtain rapid decay in
-$L^2$ of the starting address, with the same bound for
-**every** test of unit $L^2$ norm at the indicated precision.
+$L^v$ of the starting address, with the same bound for
+**every** test of unit $L^1$ norm at the indicated precision.
 In fact there is a pointwise bound for the whole terminal
 distribution in starting Haar norm. This includes individual
 terminal trit cylinders of depth $n^{1-\delta}$.
@@ -30,27 +30,28 @@ $$
 $$
 This is the density transform for $F_w$. The formula uses the
 indicator before evaluating the inverse. Let $A$ denote
-$\mathbb E A_w$ in any of these models.
+$\mathbb E A_w$ in any of these models, for a fixed $1<v\le2$.
 
 * **Fixed count.** Uniform words with the stated $t,n$,
   either unrestricted or ending with one. Assume $p=n/t$
-  belongs to a compact subinterval of $0<p<1/2$.
+  belongs to a compact subinterval of $0<p<1$
+  satisfying $(1-p)^v+3^{v-1}p^v<1$.
 * **Geometric gaps.** Stop at the $n$-th one of iid
-  Bernoulli-$p$ bits, $0<p<1/2$.
+  Bernoulli-$p$ bits, with the same strict condition.
 * **Finite memory.** Take $n$ gaps as in [MEMORY](MEMORY.md)
-  with $\rho(A_2)<1$ there, from any given history.
+  with $\rho(A_v)<1$ there, from any given history.
 
 For any fixed $0<\delta<1$, $l\le n^{1-\delta}$ and
 every $B>0$,
 $$
  \boxed{\quad
-         \|Af-(A1)\textstyle\int f\,dm\|_2
-                   \ll_{\delta,B} (1+n)^{-B}\|f\|_2
+         \|Af-(A1)\textstyle\int f\,dm\|_v
+                   \ll_{\delta,B} (1+n)^{-B}\|f\|_1
              \qquad (f\ \text{on the first }l\text{ trits}).\quad}   \tag{1}
 $$
 More strongly, for every fixed $d\ge1$ we have
 $$
-       \sum_{\xi\in\Xi_l}\|A\chi_\xi\|_2^d
+       \sum_{\xi\in\Xi_l}\|A\chi_\xi\|_v^d
                               \ll_{\delta,B}(1+n)^{-B}.          \tag{2}
 $$
 There is also a linear range. For any fixed
@@ -70,12 +71,13 @@ Fourier inversion and (2) at $d=1$ give
 $$
      \boxed{\quad
      \left\|\max_{z\bmod3^l}
-       \left|3^l A(y,z)-A1(y)\right|\right\|_{L^2_y(m)}
+       \left|3^l A(y,z)-A1(y)\right|\right\|_{L^v_y(m)}
                   \ll_{\delta,B} (1+n)^{-B}.\quad}                 \tag{2a}
 $$
 This also holds for small fixed linear depth with a polynomial
-upper bound. For $l\le n^{1-\delta}$ the same rapid error in
-(1) thus holds with $\|f\|_1$ in place of $\|f\|_2$.
+upper bound. Applying (2a) to the individual terms of a test
+gives (1). For the fixed-count and geometric models $v=2$ is
+available for $0<p<1/2$, and every $1<v<2$ at $p=1/2$.
 
 The fixed-count row $A1$ is exactly $R_{t,n}$ or $C_{t,n}$
 of [LOWER](LOWER.md). For example one may combine (1)
@@ -121,9 +123,11 @@ $x_i=2^{-L}\xi_i$, the squared multiplier is the clock
 mask at $x_1$. The terminal character determines all earlier
 indices, so Parseval sums the products without cross terms.
 
-Suppose the clock condition MARKOV (2) holds at $q=2$.
-By the triangle inequality, the $L^2$ norm after further
-averaging is at most the mean square root of (5). This
+Suppose the clock condition MARKOV (2) holds at $q=v/(v-1)$.
+The conditional transform of a character has $L^1$ norm at
+most one by positivity. Thus by interpolation and the
+triangle inequality, the $L^v$ norm after further averaging
+is at most the mean of the $1/q$ power of (5). This
 bound also works on restricting to **any event of clock
 strings**, keeping its probability in the weights. The
 reversed chain satisfies the same conditions. Thus we have
@@ -134,7 +138,7 @@ At linear depth the allowed bound on $l\log3$ is any fixed
 fraction below $m_0\bar b$, the mean total log expansion.
 
 A bounded extra **outer** bit string only costs a constant in
-$L^2$ by its bounded grade. A bounded extra **inner** string
+$L^v$ by its bounded grade. A bounded extra **inner** string
 first replaces $\chi_\xi$ by the sum in (3) of boundedly many
 characters of order at most $3^{l+O(1)}$. Distinct $\xi$ give
 disjoint sets. Thus the summed estimate still holds, by
@@ -146,8 +150,8 @@ selected by conditioning and then summed with their weights.
 
 For fixed counts generate iid Bernoulli-$p$ bits before
 conditioning. The clock partition of [TILTED §2][T] has
-MARKOV (2) at $q=2$ since
-$(1-p)^2+3p^2<1$. Use an inner remainder of one to $L$ bits
+MARKOV (2) at $q=v/(v-1)$ since
+$(1-p)^v+3^{v-1}p^v<1$. Use an inner remainder of one to $L$ bits
 so the optional last-one constraint is fixed there. Given
 this remainder, the grade constraint is a clock event.
 Normalize by its original total event probability, including
@@ -179,13 +183,13 @@ margin for a chosen linear depth. Use the triangle inequality
 also in $\ell^d$ of the norm list indexed by $\xi$.
 For the other lengths compare the path weights
 $p^n(1-p)^{t-n}$ to those at one of two nearby parameters
-$p_-<p<p_+<1/2$. Use $p_-$ for $n/t$ too small and $p_+$
+$p_-<p<p_+$ in the same strict range. Use $p_-$ for $n/t$ too small and $p_+$
 for $n/t$ too large. The ratio is at most $e^{-c_0t}$
 by choosing the comparison parameters close enough to $p$,
 as follows by differentiating the log likelihood per bit.
 At either comparison parameter the mass row for this one
-length is dominated by $W_n$, bounded in $L^2$ by TILTED.
-Thus (4) bounds the omitted operator norms by
+length is dominated by $W_n$, bounded in $L^v$ by TILTED.
+Thus positivity bounds the omitted single-character norms by
 $O(e^{-c_0t})$. On $\Xi_l$ the extra factor $3^{l/d}$
 in the $\ell^d$ norm is harmless for sublinear $l$, and
 for linear $l$ by increasing $d$ or reducing $c$.
@@ -215,13 +219,13 @@ where $\lambda(u),h_u$ are the positive Perron eigenvalue
 and right eigenvector of the matrix with entries
 $\sum_{g:\sigma(s,g)=s'} p_{s,g}e^{u g}$.
 For small $u$ these positive probabilities still satisfy
-the strict second-moment condition by continuity.
+the strict spectral condition by continuity.
 Since $(\log\lambda)'(0)=\mathbb E G$, the likelihood
 ratio of the original law to the tilted one is
 $O(\lambda(u)^n e^{-ut})$, exponentially small for
 $t/n$ separated from the mean and $u$ of the corresponding
-sign sufficiently small. Apply (4) and the uniform-in-$n$
-$L^2$ bound for the two comparison laws from MEMORY, then
+sign sufficiently small. Apply positivity and the uniform-in-$n$
+$L^v$ bound for the two comparison laws from MEMORY, then
 choose $d$ and $c$ as in the geometric case. This completes (1)–(2).
 
 
@@ -233,7 +237,7 @@ $j+n$, using the same $n$ in their right sides. More
 precisely, condition Haar on a particular $j$-trit cell,
 form the operator of grade $j+n$, and divide it by the
 mass $W_j$ on that cell. Assume $W_j>0$ and take the
-$L^2$ norms in (1)–(2) over this conditional Haar law.
+$L^v$ norms in (1)–(2a) over this conditional Haar law.
 
 Indeed the legal prefixes of $j$ gaps are fixed throughout
 the cell, with constant weights summing to $W_j$. For each
@@ -241,7 +245,7 @@ prefix the new trit state is Haar on the full trit space
 when the unseen input tail is Haar. The remaining gap law
 starts in a specified history. The normalized output is
 therefore a convex mixture of terms each satisfying the
-same $L^2$ estimate. For (2) use the triangle inequality
+same $L^v$ estimate. For (2) use the triangle inequality
 in the sequence norm as well. The same argument gives
 the linear-depth polynomial estimate.
 
@@ -249,7 +253,7 @@ There is also a version in which the prefix chooses an
 arbitrary terminal test for the remaining $n$ steps.
 Given the cell and the prefix, let this test have mean zero
 and norm at most one, using $l\le n^{1-\delta}$ trits.
-The conditional $L^2$ bound still holds, since it did
+The conditional $L^v$ bound still holds, since it did
 not require the same test for all terms.
 
 ## 5. Additive smoothing to larger linear depths
@@ -272,7 +276,7 @@ $$
 For the linear range of §1 the left side is polynomially
 bounded. Indeed Fourier inversion bounds the expected maximum
 by the sum over nonzero characters of the product of the
-mean absolute coefficients. Bound each by its $L^2$ norm,
+mean absolute coefficients. Bound each by its $L^v$ norm,
 and apply Hölder over characters and (2). Unit dilations
 permute the character lists. This use of independence
 does not give the same estimate when all launches coincide.
