@@ -55,6 +55,7 @@ Join maximal couplings of these observations, completing unobserved bits by the 
 $$
       P_z^+(E)=2^{-N}\binom Nq\big(1+O(N^{-1/2+\epsilon})\big).          \tag{3}
 $$
+
 ## 2. Conditioning the terminal residue
 
 Let $M_N^z$ be the strict raw measure of LADDER giving a word of weight j the mass $3^j/2^N$. Let $s\le r\le N$ and let g, bounded by one, test only the first $N-r$ bits and the present count $Q_N$. We use g vanishing outside E. For each $D>0$ there is $c_D>0$ such that if $\log m\le c_D r$, then
@@ -101,6 +102,7 @@ This ensures legality and is equivalent to the desired constraint. The last scor
 ## Limitations
 
 The clock range is central and the inverse score is strict. A cheap inverse history connecting minima from [BUFFER](BUFFER.md) can be far from both hypotheses. The estimate does not give a forward bridge law conditioned on one prescribed ordinary source.
+
 ## Replay
 
 [bridges.py](bridges.py) checks finite strict origins, the odd-source condition, the bridge swap and the joint source-class and parity identity through eleven bits. The analytic estimates are separate.

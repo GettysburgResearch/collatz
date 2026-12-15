@@ -30,7 +30,8 @@ from two and three. In particular along any subsequence of
 positions selected using those other coordinates with positive
 lower density, the same empirical conclusion holds. The
 exceptional null set may depend on the prescribed rule.
-We make no individual normality assertion in bases coprime to six.
+[UNITS](UNITS.md) supplies the extra argument extending joint
+normality to **all** distinct integer bases.
 
 This extends [TAPES](TAPES.md). The two main ingredients are the
 small Fourier spectrum in §2 and a bound on how often a sum of
@@ -42,6 +43,13 @@ the path limit. Our conclusion for ordinary paths is in §5.
 
 [join]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/escape/JOININGS.md
 [circle]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/escape/CIRCLE.md
+
+For the isometric extension argument in §1 and the use of
+independent copies and addition in §2 see also
+[PR 233, AUXILIARY §2][aux] and [ALTERNATING §§4–5][alt].
+
+[aux]: https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/horizon/AUXILIARY.md
+[alt]: https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/horizon/ALTERNATING.md
 
 ## 1. Coordinates and conditional laws
 

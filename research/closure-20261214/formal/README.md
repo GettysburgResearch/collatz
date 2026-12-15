@@ -83,7 +83,11 @@ are jointly normal and pass delayed prediction tests.
 [Mixed bases](MIXED.md) proves joint normality on any stationary
 profinite extension in every distinct list of bases divisible by
 two or three. It also bounds the conditional Fourier spectrum at
-all large levels. These limit results give no conclusion at the full growing height of
+all large levels. [Other primes](UNITS.md) proves full pointwise
+information dimension at moduli prime to six, extending joint
+normality to **all** distinct integer bases. The ordinary version
+takes the segment limit before the depth limit.
+These limit results give no conclusion at the full growing height of
 a prescribed ordinary start.
 
 ## Replay

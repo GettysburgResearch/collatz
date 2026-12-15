@@ -23,6 +23,18 @@ geometric gaps the entropy dimension formula covering the other
 regime as well is due to Leen, as discussed in
 [rStation 135](https://rstation.ai/problems/collatz/papers/135/v1).
 
+More generally [PR 230, ERGODIC][sharp] and
+[PR 231, ERGODIC][sharp2] give the **sharp** expression
+$\min(\gamma,h/p)$ for the unconditioned information rate per
+trit in (5) below. The proof here is independent of the separate
+inverse entropy input of those notes and gives the lower bound
+needed for normality. We explain how to combine the results in §4.
+For recovery in the wider low-entropy regime see
+[PR 231, PREDICTION][kepler].
+
+[sharp]: https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/surplus/ERGODIC.md
+[sharp2]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/trit/ERGODIC.md
+[kepler]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/kepler/PREDICTION.md
 [prior]: https://github.com/GettysburgResearch/collatz/blob/36c64bdf5d3e7f13a0bd949a01c3a9d6371681ed/research/astra-global-20261128/broad/DEPENDENT_GAP_DIMENSION.md
 
 The results impose restrictions on limiting statistics. They leave
@@ -350,6 +362,44 @@ in [PREDICT (2)](PREDICT.md) gives $R=0$ there, hence $F=h$.
 In the other regime the lower bound in (5) implies
 $F-R\ge p\gamma h$, even for arbitrarily small positive $h$.
 For example $h=1$ forces full local dimension.
+
+
+**Comparison with the sharp gap formula.** Assume the proposed
+theorem of [PR 231, ERGODIC][sharp2]. Then at every $p>0$
+the limit in (5) equals $\min(\gamma,h/p)$ and therefore
+
+$$
+                         F-R=\min(p\gamma,h).
+$$
+
+Here is the transfer. Condition on an odd origin and use the
+successive past gaps between odds, including the gap from the
+origin to the first previous odd. The induced backward shift
+preserves this law as in [MIXED §4](MIXED.md), and is ergodic
+since saturating an invariant event between its visits gives a
+shift-invariant event of the original process. The gap has mean
+$1/p$ by partitioning the timeline between consecutive odds.
+This gives finite entropy by comparison with the distribution
+$2^{-j}$ on positive integers. A cylinder of $m$ successive gaps
+of total length $n_m$ has induced probability exactly $1/p$
+times the probability of the parity cylinder from $-n_m$ through
+zero, inclusive. Hence the information rate is $h/p$, by
+Shannon–McMillan–Breiman in reverse time and $n_m\sim m/p$.
+This also identifies the entropy rate of the gap process by
+the finite-entropy countable-alphabet version of the theorem.
+
+The trit address at an odd origin is exactly the one in the gap
+formula. Conditioning on the odd origin leaves the limit in
+(5) unchanged for its unconditioned cell calculation. Indeed
+the ratio of the odd-conditioned and ordinary cell masses is
+the conditional probability of an odd origin given the cell,
+divided by $p$. It converges to a finite positive number almost
+surely **on the odd event**, by the martingale theorem. The
+information per digit for the induced law converges also in
+mean by the uniform tail bound $3^m 2^{-tm}$ above $t>\gamma$.
+Comparing with the entropy limit in the cited theorem proves
+the assertion. Thus this comparison includes arbitrary dates
+and conditioning on the full future in (5).
 
 
 ## 5. What the determinism does and does not say

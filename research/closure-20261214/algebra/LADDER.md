@@ -150,7 +150,7 @@ This trit function has mean zero by Haar substitution. The same holds after the 
 
 ## 5. Coupling by replacing a short terminal block
 
-The coupling argument here was developed jointly with the [trit analysis in this pass](../trits/). It relies on the **present count** in (9). A bound for the distant past alone would not justify keeping the current total in the replacement.
+The coupling argument here was developed jointly with the [forward coupling in this pass](../trits/STOP.md). It relies on the **present count** in (9). A bound for the distant past alone would not justify keeping the current total in the replacement.
 
 Take integers $1\le r_t\le t$ for $t\ge1$, with $t-r_t$ nondecreasing to infinity and $r_t=t^{o(1)}$, so that the error in (9) at $r=r_t$ decays faster than every power of t. These choices can be uniform in z. For example, on $T_j\le t<T_{j+1}$ use $r_t=\lceil t^{1/j}\rceil$, starting with $j=2$ after a bounded initial range. Take the successive $T_j$ large enough that (9) with $B=j(j+2)$ bounds the error there by $t^{-j}$. Dropping the exponent at a threshold preserves the required monotonicity of $t-r_t$.
 

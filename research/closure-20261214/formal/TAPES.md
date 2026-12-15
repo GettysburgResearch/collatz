@@ -22,10 +22,19 @@ Proposition 5 there gives convergence in law at **each height**
 for Bernoulli parity, with an explicit bound. Here we obtain Haar
 mass one in the height average for every positive-entropy ergodic
 law, at almost every individual origin, including even origins.
-We add the ternary direction and the prediction conclusion. We do
-not obtain the single-height Bernoulli bound by this argument.
+The separate individual normality results are already in the
+repository. [PR 230, NORMAL][binary] includes the binary assertion
+and independence from local tape windows for affine inputs.
+[PR 239, TRITS][trits] includes the ternary one at odd origins
+and treats polynomial images. The points here are the arbitrary
+delayed prediction tests, the joint conclusion, and the route to
+[all integer bases](UNITS.md). We do not obtain the single-height
+Bernoulli bound by this argument.
 The distinction between a typical origin for a limiting law and
 the particular initial integer is essential. See §5.
+
+[binary]: https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/ramanujan2/NORMAL.md
+[trits]: https://github.com/GettysburgResearch/collatz/blob/741b359c05b85b652cd5865d20c8f71968b1196f/research/trace-fibres-20261213/trits/TRITS.md
 
 ## 1. The two filtrations
 

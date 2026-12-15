@@ -70,3 +70,21 @@ python -B replay.py
 ```
 
 Tested with Lean 4.36.0 and its bundled Std. The file prints the axioms of `singleClockCriterion` and `Window.unique`. The former is conditional on the displayed open input and uses only `propext`, `Classical.choice`, and `Quot.sound`. The latter uses only `propext` and `Quot.sound`. Neither uses native compilation as an axiom. The positive inverse argument and the Python enumeration are separate from Lean. The replay covers $g=32$ with the relaxed cutoff and all seven powers of two from $64$ through $4096$, with no hits in those seven cases. It makes no claim above that range.
+
+## A separate line on the inverse real boundary
+
+The subsequent notes study the actual harmonic inverse law, with its imported estimates specified in each proof. They do not infer the law of forward bits at any fixed integer.
+
+* [BLOCKLAW](BLOCKLAW.md) couples counts and terminal binary and trit addresses on many scales, uniformly at every positive unit root under the strict law.
+* [DECODE](DECODE.md) treats finite-precision observations, all roots and growing clock offsets simultaneously. It credits the earlier qualitative joining theorem.
+* [ENTROPY](ENTROPY.md) and [COVER](COVER.md) give $N-\frac12\log_2 N+O_s(1)$ for the order-$s$ entropy of the absolute real intercept on the strict law, uniformly in the target for $0\le s<\infty$. The proofs distinguish absolute from target-normalized observations and cite the preceding fixed-target results.
+* [LOGARITHMIC](LOGARITHMIC.md) gives the uniform absolute cover even for a prefix slope bound $B(1+t)^{-P}$ with $P>19.983$. [CRITICAL](CRITICAL.md) rules this out for $P=1$ by explicit steering in any prescribed unit class, even with first hits, bounded runs and terminating targets.
+
+Additional exact finite replays from this directory use standard Python.
+
+~~~sh
+python -B check_observations.py
+python -B steering.py
+~~~
+
+The first checks the last-minimum convention, signed Chinese remainder tests, calibration, a looser cut and octave accounting. The second constructs a first-hit word of length 36,798, checking 129 grid points in the shorter test interval $[1/8,5/32]$ and 901 weak minima there. It uses an arbitrary positive unit lift for the full word and checks the terminating lift separately on seven trits. Neither replay verifies the asymptotic estimates or the imported results.
