@@ -107,6 +107,15 @@ def bridge(m, e, f, q, L, ratio):
 
 
 if __name__ == "__main__":
+    # The single-reset excursion in ENDPOINT.
+    for k in range(2, 13):
+        d = 2**(k+2)
+        n = next(i for i in range(2**k, 2**(k+1)) if (21*pow(3, i+1, d)+1) % d == 0)
+        u = 21 << n
+        for a in [1]*n + [2] + [1]*k:
+            u = move(u, a)
+        assert u == 3**k*(21*3**(n+1)+1)//d
+
     total, runs = 0, 0
     for m in (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 18, 21, 24, 27,
               30, 36, 45, 60, 84, 120, 180):

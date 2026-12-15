@@ -79,8 +79,11 @@ both low bits and trits, and exact conditional local dimensions.
 [Normal digits](TAPES.md) proves a separate almost sure theorem
 for every positive-entropy ergodic tape, with no restriction on
 odd fraction. The binary and ternary digits of the two states
-are jointly normal and pass delayed prediction tests. These
-limit results give no conclusion at the full growing height of
+are jointly normal and pass delayed prediction tests.
+[Mixed bases](MIXED.md) proves joint normality on any stationary
+profinite extension in every distinct list of bases divisible by
+two or three. It also bounds the conditional Fourier spectrum at
+all large levels. These limit results give no conclusion at the full growing height of
 a prescribed ordinary start.
 
 ## Replay

@@ -2,9 +2,9 @@
 
 **Proposed written theorem, with external analytic input.** Let H be the stationary ternary density from [PR 231, TERNARY_TRACE](https://github.com/GettysburgResearch/collatz/blob/a73ba296/research/ordinary-descent-20261212/riemann/TERNARY_TRACE.md). Condition the reverse shortcut history on **one fixed target** z by the H-transform below. The target can be any positive integer prime to three, including an integer on an exceptional orbit if one exists.
 
-For each $\epsilon>0$ the inverse history and a simple symmetric random walk W can be coupled so that almost surely
+The inverse history and a simple symmetric random walk W can be coupled so that almost surely, for every $\epsilon>0$,
 $$
-             \max_{0\le t\le N}|R_t-W_t|=O_\omega(N^{1/4+\epsilon}),
+             \max_{0\le t\le N}|R_t-W_t|=O_\omega(N^{\epsilon}),
              \qquad R_t=2Q_t-t,                                      \tag{1}
 $$
 where $Q_t$ counts the inverse odd bits in t shortcut steps. This gives a pointwise renewal equation for the graph of [ANCHORS](ANCHORS.md). There is no mass missing at infinite waiting time, even at an individual positive trit target. The result does not assert such randomness for the forward orbit of a fixed integer.
@@ -36,7 +36,7 @@ $$
 $$
 with $\Phi$ the standard normal distribution function.
 
-Indeed read the reverse bits to the first visit of R to $+1$. In forward order their excess of odd over even bits is one and every nonempty prefix has strictly positive excess. The last inverse bit is odd. The preceding bit, if present, is odd too since an even bit there would require an earlier visit to $+1$. Thus the shortcut source is $3\bmod4$. In forward odd gaps the prefix condition is exactly that of a single edge of ANCHORS, including at the intermediate even steps because they lower the excess. The word has $2n-1$ bits, n odd, and weight $A_w=\lambda_n$. By (1) all positive levels are reached almost surely, for example by the law of the iterated logarithm for W. Summing (2) on the first-passage cylinders gives (3). Iterating gives $2N_h-h$ as the first visit to h. The reflection principle for W and its ordinary central limit theorem give (4) via (1), using any $\epsilon<1/4$.
+Indeed read the reverse bits to the first visit of R to $+1$. In forward order their excess of odd over even bits is one and every nonempty prefix has strictly positive excess. The last inverse bit is odd. The preceding bit, if present, is odd too since an even bit there would require an earlier visit to $+1$. Thus the shortcut source is $3\bmod4$. In forward odd gaps the prefix condition is exactly that of a single edge of ANCHORS, including at the intermediate even steps because they lower the excess. The word has $2n-1$ bits, n odd, and weight $A_w=\lambda_n$. By (1) all positive levels are reached almost surely, for example by the law of the iterated logarithm for W. Summing (2) on the first-passage cylinders gives (3). Iterating gives $2N_h-h$ as the first visit to h. The reflection principle for W and its ordinary central limit theorem give (4) via (1), using any $\epsilon<1/2$.
 
 ## 2. Strict histories
 
@@ -148,36 +148,33 @@ $$
 $$
 This trit function has mean zero by Haar substitution. The same holds after the finite-trit approximation of L, which now uses at most $\sqrt r$ trits. Apply (7), absorbing the polynomial supremum again, and use the uniform lower bound on $\Lambda(z)$ for units. This proves (9) for all r by increasing the constant on bounded ranges.
 
-## 5. Coupling blocks
+## 5. Coupling by replacing a short terminal block
 
-We detail the probabilistic argument since conditional control of a *single* bit without the present count would not suffice for the construction. Fix $0<\theta<1/4$ and write $n_j=j(j+1)/2$. At block j put $a=n_{j-1}$ and $r=\lceil j^\theta\rceil$. Work under $P_z^+$ with $\mathcal F_a$ the first a bits. For $r\le b\le j$, the joint law of $\mathcal F_a$ and the sum $R_{a+b}-R_a$ is within $O_B(j^{-B})$ in total variation, for every B, of the following experiment.
+The coupling argument here was developed jointly with the [trit analysis in this pass](../trits/). It relies on the **present count** in (9). A bound for the distant past alone would not justify keeping the current total in the replacement.
 
-1. Keep the actual law through $a+r$ and set $U=R_{a+r}-R_a$.
-2. Report the first a bits and U plus an independent fair walk of $b-r$ steps.
+Take integers $1\le r_t\le t$ for $t\ge1$, with $t-r_t$ nondecreasing to infinity and $r_t=t^{o(1)}$, so that the error in (9) at $r=r_t$ decays faster than every power of t. These choices can be uniform in z. For example, on $T_j\le t<T_{j+1}$ use $r_t=\lceil t^{1/j}\rceil$, starting with $j=2$ after a bounded initial range. Take the successive $T_j$ large enough that (9) with $B=j(j+2)$ bounds the error there by $t^{-j}$. Dropping the exponent at a threshold preserves the required monotonicity of $t-r_t$.
 
-Indeed at each $a+r\le t<a+b$, the joint law of the first a bits and $R_t$ advances to that at $t+1$ by fair convolution up to an error bounded by (9). For any test of the next sum, take g to be half the difference of that test at the two possible next sums. It depends only on the first a bits and $Q_t$. There are at most j such errors, each $O_D(j^2r^{-D})$, and convolution contracts total variation. Taking D sufficiently large proves the claim.
+Define law $L_t$ on infinite sign sequences by sampling the first t signs with their actual strict law $P_z^+$, and all subsequent signs independently and fairly. In particular $L_0$ is entirely fair. Couple $L_t$ to $L_{t+1}$ as follows.
 
-For $b=j$, couple the actual block sum to this experiment by maximal coupling conditional on the past. The unconditional probability of disagreement is $O_B(j^{-B})$ by the joint bound, since the past has the same marginal in both experiments. Here U belongs to the auxiliary experiment. It need not agree with the sum of the first r signs of the actual block after coupling. Complete the actual block from its conditional law and the independent fair tail from its conditional law given its sum. Prepend r fresh fair signs to the fair tail to get a whole fair block. Perform this construction successively using only the actual past to choose the joint law of the next pair of blocks. Conditional on the paired past $\mathcal G_{j-1}$ the fair block has its ordinary product law, and the actual block has its correct conditional law given $\mathcal F_a$. Thus concatenation gives a simple random walk W and the desired actual marginal.
+* The joint marginal of the prefix through $t-r_t$, the total through t, and sign $t+1$ differs between the two laws in total variation by at most the error from (9). Indeed the first two coordinates have the same marginal. Conditional on them the final sign is fair under $L_t$, and (9) bounds the mean absolute conditional bias under $L_{t+1}$ by testing its sign.
+* Couple these observations maximally, then sample the remaining parts through date $t+1$ according to their respective conditional laws. Use identical fair signs after $t+1$ even in case of disagreement. For the initial link from $L_0$ to $L_1$ one may resample the first sign without any estimate.
 
-Let $D'_j$ denote the actual block sum minus the fair block sum. Its absolute value is at most $2r$ except on a disagreement, and is always at most $2j$. In particular
+Join the successive couplings as a Markov chain of sequences, starting at $L_0$. On a successful link t the prefix through $t-r_t$ is unchanged. Also every total at dates $n\ge t$ is unchanged, because the total through t and all later signs agree. Only finitely many links fail almost surely, by Borel–Cantelli. Hence each prefix eventually stabilizes and the limiting sequence has law $P_z^+$ since all its finite marginals agree. Use the initial sequence to define W.
+
+For a fixed date n, successful links through $t<n$ preserve its total. Each failed link in this part changes it by at most $2(t+1)$. For $t\ge n$ a successful link preserves all signs through $n-r_n$ by monotonicity. If every link from n onward succeeds, the total can therefore change by at most $2r_n$ over **all** those links combined. In general one may instead begin this last comparison after the final failure. Writing M for the last failed link, including the initial one, we have simultaneously for all n
 $$
-       \mathbb E[(D'_j)^2]\ll j^{2\theta},\qquad
-       \|\mathbb E(D'_j\mid\mathcal G_{j-2})\|_1\ll_B j^{-B}
-                         \quad(j\ge2).                               \tag{11}
+             |R_n-W_n|\le 2r_n+O((1+M)^2).
 $$
-For the second estimate the fair sum has zero conditional mean. The actual future given the paired past depends only on the actual past. At every step of block j the prefix through $n_{j-2}$ ends at least $j-1$ steps before the count preceding that step. Apply (9) with lag $j-1$ to arbitrary bounded functions of this prefix, and sum over the block.
+For $n\le M$ use the trivial $2n$ bound. The tail of M decays faster than every power, uniformly in the unit target of the strict law. This proves (1) for all positive exponents simultaneously under that law. For (2) sample the finite initial word of §2, apply the coupling conditionally to its strict continuation, and prepend independent fair signs for that finite duration. This proves (1).
 
-Split $D'_j$ into
+### A uniform consequence for strict histories
+
+For any $\eta,B>0$, uniformly in the starting unit of the strict law,
 $$
-    (D'_j-\mathbb E_{j-1}D'_j)
-     +(\mathbb E_{j-1}D'_j-\mathbb E_{j-2}D'_j)
-     +\mathbb E_{j-2}D'_j ,
+      \Pr\!\left\{\max_{t\le n}|R_t-W_t|>n^\eta\right\}
+                         \ll_{\eta,B} n^{-B}.                         \tag{11}
 $$
-where $\mathbb E_i$ conditions on $\mathcal G_i$. The first two sequences are martingale differences for their respective filtrations, with second moments $O(j^{2\theta})$. The third is absolutely summable almost surely by (11). The maximal partial sums through J are therefore $O_\omega(J^{1/2+2\theta})$ by the $L^2$ maximal inequality on dyadic J and Borel–Cantelli.
-
-Within block j, the largest absolute displacement from its start is $O_\omega(j^{1/2+\theta})$ for both walks. For the actual walk apply the block experiment separately for each b, using $|U|\le r$, the fair subgaussian tail and a union bound. For $b<r$ the deterministic bound r suffices. The failure probabilities at a sufficiently large fixed multiple of $j^{1/2+\theta}$ are summable in j.
-
-Since $n_J\asymp J^2$, the two estimates give (1) with $\epsilon=\theta$ under the strict law. For (2), sample the finite initial word from §2, apply the coupling conditionally to the remaining strict history and prepend independent fair signs for the initial duration. That duration is almost surely finite. This proves the result.
+This follows from the displayed bound using $r_t=t^{o(1)}$ and the tail of M. In particular, for fixed $0<\eta<1/2$, uniformly at integer heights $n^\eta\le h=o(\sqrt n)$, the probability under $P_z^+$ of failing to reach h by time n is asymptotic to $\sqrt{2/\pi}\,h/\sqrt n$. Apply (11) with exponent $\eta/2$ and compare to a fair walk at heights $h\pm\lceil n^{\eta/2}\rceil$. The reflection principle reduces those probabilities to a central window for a fair sum, where the binomial formula and Stirling give the asymptotic. In (2) the finite initial word need not have a uniform tail, so (11) is only asserted here for the strict law.
 
 ## Scope
 

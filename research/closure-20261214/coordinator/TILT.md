@@ -2,6 +2,8 @@
 
 **Proposed written theorem.** At any positive integer target of subexponential size the count of inverse paths with a fixed clock of mean at least two has the same exponential rate as the Haar average. The estimate is uniform, including exceptional targets and clocks approaching mean two from either side. For an arbitrary trit target it suffices to impose a fixed ceiling on the **real** offset. The uniform upper bound uses just [PR 231, FLATTENING §2][F]. The lower bound at every unit in §5 uses separate inputs. [CEILING](CEILING.md) solves the extremal problem for all exponentially growing offset budgets.
 
+[PR 231, EXCURSIONS](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/kepler/EXCURSIONS.md) already gives this exponent at subexponential ordinary targets and proves rigidity of the extremizers. Its initial score bound can also be obtained directly from a real offset ceiling. Our purpose here is an alternate proof by clipping product probabilities on fixed blocks, using the same compression of excursions as there. This gives the moving exponential allowance in [CEILING](CEILING.md) and the extension to an interval of biases **above** one half in [SLOPE](SLOPE.md).
+
 In [FLATTENING §4][F] the unrestricted worst trit count at clocks between two and three is exponentially larger than the average. The restriction here removes the entire exponential discrepancy in this range. It still permits subexponential losses. In particular the result does not exclude a single surviving critical word.
 
 ## 1. Two values of an address
@@ -86,7 +88,7 @@ We may use integer representatives separately for separate pieces since only a s
 
 ## 4. Choosing a scale without assuming a rate in (3)
 
-Fix $0<\eta<1/4$. Given a block length $m$, choose an integer $L=L(m,\eta)$ as large as needed below. Mark for removal the **whole** pieces (5) of length $>L$. There are at most $n/L$ of these. On each remaining stretch take consecutive blocks of length $m$ from its start, leaving a final remainder of length $<m$. A block starting at a cut has nonnegative increment through its end unless it ends below that cut, which the definition forbids. A block starting inside a piece can lose at most $(\gamma-1)$ times the length of that piece. Indeed each increment is at least $1-\gamma$ and after the next cut the score never goes below the score at that cut.
+Fix $0<\eta<1/4$. Given a block length $m$, choose an integer $L=L(m,\eta)$ as large as needed below. Mark for removal the **whole** pieces (5) of length $>L$. There are at most $n/L$ of these. On each remaining stretch take consecutive blocks of length $m$ from its start, leaving a final remainder of length $<m$. A block starting at a cut has nonnegative increment through its end by definition of that cut. A block starting inside a piece can lose at most $(\gamma-1)$ times the length of that piece. Indeed each increment is at least $1-\gamma$ and after the next cut the score never goes below the score at that cut.
 
 If the starting piece has length at most $\eta m$, (4) costs at most $\eta m$ bits per block. Call the lengths in $(\eta m,L]$ intermediate. An intermediate piece of length $r$ contains at most $1+r/m$ block starts, each costing at most $m$ bits by (4). With $N_r$ the number of pieces of length $r$, the total restoration cost is thus at most
 $$

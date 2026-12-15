@@ -26,7 +26,7 @@ $$
             \sum_{i=0}^{n-1} h(x_i),\qquad
             h(s)=\log(1+1/(3s)),
 $$
-over all finite odd orbit segments $x_0,\ldots,x_n=y$ avoiding 1. Include the empty sum. This function satisfies
+over all finite odd orbit segments $x_0,\ldots,x_n=y$ avoiding 1. Include the empty sum. This is the odd-endpoint version of the affine envelope in [ENVELOPE](../coordinator/ENVELOPE.md) and [LINEAR](../weights/LINEAR.md). At odd $y>1$ it equals the supremum over shortcut depths of the quantity $L_r(y)$ in LINEAR, since initial even steps have zero cost and the rest of the path groups into complete odd steps. This function satisfies
 $$
                        G(Sx)\ge G(x)+h(x)
 $$
