@@ -1,3 +1,4 @@
+import Transport
 import Shift
 import Shadow
 import Branch
@@ -58,3 +59,10 @@ open Collatz.Gaps
 #print axioms Auxiliary.formula
 #print axioms Auxiliary.equal_offsets
 #print axioms Auxiliary.lifts
+#print axioms Transport.univ
+#print axioms Transport.grid
+#print axioms Transport.obstruction
+#print axioms Transport.Action.transport
+#print axioms Transport.Action.stabilizer
+#print axioms Transport.combine
+#print axioms Transport.collision

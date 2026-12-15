@@ -326,3 +326,18 @@ Flatness at the scale of L by itself need not give this
 comparison for very slowly growing moduli. Also the number
 of coordinates and the degree here must stay fixed. There is
 no descent assertion.
+
+## Kernel-checked parts
+
+[Transport.lean](Transport.lean) checks three finite steps
+with Lean Std. First, it proves the integer grid divisibility
+implication and its coefficient obstruction for any dimension,
+degree and integer origin, with a multiplier depending only
+on dimension and degree. It uses synthetic division, so the
+argument does not assume factorials are invertible modulo M.
+It also checks (7) and its stabilizer consequence for abstract
+composable changes of coordinates. Finally the ordinary branch
+identity is used to combine launch lists on each piece and
+recover the low bits of the initial sum from the list of
+records. The dimension arguments, analytic input and asymptotic
+count are outside Lean.
