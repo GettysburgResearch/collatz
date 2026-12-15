@@ -86,6 +86,8 @@ The subsequent notes study the actual harmonic inverse law, with its imported es
 
 * [RATIONAL](RATIONAL.md) and [DYADIC](DYADIC.md) classify nonzero common mass when a rational affine change matches the trit targets as well. The first uses the denominator at an extra prime to bound equal-grade waits. The second gives an exact formula after a finite prefix test.
 
+* [TRANSLATION](TRANSLATION.md) gives a sharp total variation window for simultaneous ternary and real shifts, and a construction of nonrational changes with common mass.
+
 Additional exact finite replays from this directory use standard Python.
 
 ~~~sh
@@ -93,6 +95,7 @@ python -B check_observations.py
 python -B steering.py
 python -B check_strip.py
 python -B check_matched.py
+python -B check_translation.py
 ~~~
 
-The first checks the last-minimum convention, signed Chinese remainder tests, calibration, a looser cut and octave accounting. The second constructs a first-hit word of length 43,070, checking 129 grid points in the shorter test interval $[1/8,5/32]$ and 1,852 weak minima there. It uses an arbitrary positive unit lift for the full word and checks the terminating lift separately on seven trits. The third tests the landing and first-passage calendars on 14,844 cuts, the fair last-exit identity and 6,000 simultaneous signed lifts. The fourth tests 32,041 prefix pairs, 7,609 adjusted states and 934 waits at a tie. None of the replays verifies the asymptotic estimates or the imported results.
+The first checks the last-minimum convention, signed Chinese remainder tests, calibration, a looser cut and octave accounting. The second constructs a first-hit word of length 43,070, checking 129 grid points in the shorter test interval $[1/8,5/32]$ and 1,852 weak minima there. It uses an arbitrary positive unit lift for the full word and checks the terminating lift separately on seven trits. The third tests the landing and first-passage calendars on 14,844 cuts, the fair last-exit identity and 6,000 simultaneous signed lifts. The fourth tests 32,041 prefix pairs, 7,609 adjusted states and 934 waits at a tie. The fifth checks 10,248 paired prefix tests including 246 matches via nonintegral companions. None of the replays verifies the asymptotic estimates or the imported results.
