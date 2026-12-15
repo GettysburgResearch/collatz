@@ -181,6 +181,13 @@ a logarithmic gap cap. At other supercritical entropies
 one gets the optimal exponential rate at exact totals and
 arbitrary terminal unit cells through $o(n)$ trits.
 
+[Critical tree statistics](TREE.md) gives the log moment
+generating function near zero for every finite bit potential
+on a level of the negative tree. The formula survives
+simultaneous logarithmic gap caps and prescribed terminal
+trits. It determines local deviation rates and the empirical
+trit law on macroscopic subintervals.
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.

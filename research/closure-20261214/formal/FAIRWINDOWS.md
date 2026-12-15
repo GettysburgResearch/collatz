@@ -105,7 +105,10 @@ $\tfrac12 U_y(t-1,k)$ from the unrestricted strict mass.
 The asymptotic for either total follows from $U=K*J$ with
 rapidly summable $J$ there, as in [LOWER §2](LOWER.md).
 
-We bound the cost of a run of $L$ zero bits. Throughout
+We bound the cost of a run of $L$ zero bits. By decreasing
+the cap to $\lceil 2\log_2 t\rceil$ if necessary we may
+assume $L=O(\log t)$, since excluding a shorter run also
+excludes a longer one. Throughout
 this proof, by rapid error at date $a$ we mean
 $O_B((1+a)^{-B})$ for every $B>0$, uniformly in the
 chosen date of the run and the starting unit. Write
