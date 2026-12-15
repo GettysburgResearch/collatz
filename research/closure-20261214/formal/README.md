@@ -140,6 +140,13 @@ of the date and running counts, together with unbounded fixed
 coefficients. On bounded bands this reaches every diverging
 modulus, including powers of two and three.
 
+[Lower tails](LOWER.md) gives all finite moments of the
+negative log trit density simultaneously throughout compact
+subintervals of the absolutely continuous range. The bound
+allows arbitrary prescribed initial trits, with an explicit
+cost for the number prescribed. For an individual input the
+construction reaches a good finite cylinder.
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.
