@@ -2,6 +2,10 @@
 
 **PROPOSED, source-qualified.** An escaping component would have positive density. A single class of starts which merge with one another *without any time shift* has finite reciprocal sum. Its upper counting exponent is given by an explicit series over roots of strict record cones. In particular a gap below exponent one is equivalent to exponential growth of the smallest site at every sufficiently late date. This is a statement about all sites of the component. The existence of such a component remains **OPEN**.
 
+[PR 233, MINIMA (2)][minima] gives the upper counting exponent in terms of the growth of corrected minima, for each single date. The series in terms of record roots and the statement for the union of later dates here give another route. See also [WIDTH](WIDTH.md) for the conversion of its notation and [TYPICAL](TYPICAL.md) for individual scales.
+
+[minima]: https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/horizon/MINIMA.md
+
 Use the shortcut $T(2x)=x,\ T(2x+1)=3x+2$. Let $C$ be a component of an escaping positive integer $y$, meaning the set of all positive integers whose forward paths intersect its path. Set
 $$
  C_i=\{x:\exists t\ge\max(0,-i),\ T^t x=T^{t+i}y\},\qquad

@@ -2,6 +2,10 @@
 
 **PROPOSED written theorem, source-qualified.** The root series in [DATES](DATES.md) can be evaluated on the exponential scale. Its abscissa is determined by **one number**, the slowest exponential growth rate of the date minima. This includes highly irregular growth. There is no assumption that a fixed orbit follows the minima.
 
+**Relationship to prior work.** The exponent (1) for each single date is already implied by [PR 233, MINIMA (2)][minima]. There $p=(1+a)/\gamma$ since $H_j=P_j\asymp m_j$, and $v(p)=3^{\sigma-1}$ gives exactly (1). Summing its grade counts through $k=(\log_3 X)+O_C(1)$ gives the cumulative upper exponent by geometric comparison and a subsequence of the largest grades. We give a separate proof via (5)–(8) below. The union of all later dates, the moving estimates (2), and localization at individual input scales in [TYPICAL](TYPICAL.md) are useful additional conclusions.
+
+[minima]: https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/horizon/MINIMA.md
+
 Use the shortcut $T(2x)=x,\ T(2x+1)=3x+2$, a hypothetical escaping component $C$, its dates $d$, date sets $C_i$, minima $m_i$, and $C_{\ge i}$ as in DATES. Put
 $$
  \gamma=\log_2 3,\qquad \kappa=1/\gamma,\qquad

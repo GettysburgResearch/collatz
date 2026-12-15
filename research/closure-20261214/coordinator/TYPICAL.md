@@ -2,6 +2,10 @@
 
 **PROPOSED written theorem, source-qualified.** We use the hypotheses and notation of [WIDTH](WIDTH.md), in particular [PR 237, PRESSURE (1)–(4)](https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/renewal/PRESSURE.md) including its frequency conclusion. The result concerns a **single** synchronization class of a hypothetical escaping positive integer. It gives a converse to the exponent formula, including irregular or arbitrarily slow growth. It also specifies the parities on almost all near-maximal families of starts. It does not give a parity law on the positive escaping trajectory used to define the class.
 
+**Relationship to prior work.** Both the upper exponent and the lower bound $\sigma(b)$ follow from the sharper fixed-grade bounds of [PR 233, MINIMA (2)][minima], as explained in [WIDTH](WIDTH.md). We give the proof here to address attainment along each prescribed sequence of scales, necessity in the limit criterion, and the parity and location of the starts responsible for attainment.
+
+[minima]: https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/horizon/MINIMA.md
+
 ## Statement
 
 Take $T(2x)=x,\ T(2x+1)=3x+2$, $Q_t$ counting odd departures, and a positive $y$ whose orbit escapes. Write
