@@ -39,6 +39,13 @@ The estimate is simultaneous even where the two frequency
 components are chosen to nearly cancel one another in a
 finite affine prefix.
 
+For comparison, at the **fair** parameter $p=1/2$ there
+are substantially sharper estimates in
+[PR 237, JOINT][j] and [INVERSE][i] on mixed characters and
+[PR 238, TWO_COPIES][t] on joint sums. Here we treat biased
+parameters including $p=1/3$, and seek finite exponents
+without computing the optimal ones.
+
 The decay proof is elementary. It strengthens the carry argument
 of [ARCS](ARCS.md) by leaving **two windows of bits hidden**
 and testing whether two different counts in those windows
@@ -275,3 +282,7 @@ No pointwise estimate at an individual trit address, or
 convergence of the critical tree series of [ATOMS](ATOMS.md),
 is deduced here.
 
+
+[j]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trace/JOINT.md
+[i]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trace/INVERSE.md
+[t]: https://github.com/GettysburgResearch/collatz/blob/68a0d5c036e57c43e157c8f86d32e7c326e78b4b/research/dual-trace-20261213/occupation/TWO_COPIES.md
