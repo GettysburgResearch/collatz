@@ -116,6 +116,15 @@ trajectory must have state above $N^{1/h+\delta}$ for some
 $\delta>0$ depending on the law. This uses the proposed additive
 lifts of PR 232 and the Subspace Theorem.
 
+[Independent pieces](RESAMPLING.md) gives an exponentially
+small chance that parity words resampled at independent dates
+fit any candidate flat segment. Its entropy gap holds also for
+nonergodic limits on long flat trajectories. [Auxiliary
+residues](AUXSCALES.md) puts near-full conditional entropy at
+moduli prime to six on many scales of the actual binary height,
+even given a longer parity word. The signed walk and congruences
+are checked in [Auxiliary.lean](Auxiliary.lean).
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.

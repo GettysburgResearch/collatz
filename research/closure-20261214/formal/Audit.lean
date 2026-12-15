@@ -3,6 +3,7 @@ import Shadow
 import Branch
 import Loss
 import Equality
+import Auxiliary
 
 open Collatz.Gaps
 
@@ -49,3 +50,11 @@ open Collatz.Gaps
 #print axioms Equality.eachFlag
 #print axioms Equality.mixing
 #print axioms Equality.tower
+#print axioms Auxiliary.actual
+#print axioms Auxiliary.forward
+#print axioms Auxiliary.backward
+#print axioms Auxiliary.endpoint
+#print axioms Auxiliary.endpoint_unique
+#print axioms Auxiliary.formula
+#print axioms Auxiliary.equal_offsets
+#print axioms Auxiliary.lifts
