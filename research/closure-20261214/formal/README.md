@@ -172,8 +172,8 @@ initial phases. [Finite-memory gaps](MEMORY.md) gives
 the exact absolute-continuity threshold and strong
 integrability through the second moment for positive
 bounded finite-memory sources. [Terminal tests](TERMINAL.md)
-proves rapid fixed-time mixing in starting Haar norm for
-growing trit windows and smoothing for independent launches.
+controls every terminal trit cell simultaneously through
+depth $n^{1-\delta}$, in starting Haar norm.
 
 ## Replay
 

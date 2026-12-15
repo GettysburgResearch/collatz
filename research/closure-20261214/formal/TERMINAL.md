@@ -7,8 +7,9 @@ terminal trits by an arbitrary function on a growing number
 of digits. For zero-mean tests we obtain rapid decay in
 $L^2$ of the starting address, with the same bound for
 **every** test of unit $L^2$ norm at the indicated precision.
-A further conclusion gives pointwise smoothing of sums of
-terminal trits with independent initial addresses.
+In fact there is a pointwise bound for the whole terminal
+distribution in starting Haar norm. This includes individual
+terminal trit cylinders of depth $n^{1-\delta}$.
 
 ## 1. Rows and claims
 
@@ -47,7 +48,7 @@ $$
                    \ll_{\delta,B} (1+n)^{-B}\|f\|_2
              \qquad (f\ \text{on the first }l\text{ trits}).\quad}   \tag{1}
 $$
-For some sufficiently large fixed $d$ we further have
+More strongly, for every fixed $d\ge1$ we have
 $$
        \sum_{\xi\in\Xi_l}\|A\chi_\xi\|_2^d
                               \ll_{\delta,B}(1+n)^{-B}.          \tag{2}
@@ -61,8 +62,20 @@ taking $d$ sufficiently large depending on $c$ and the
 source. Here $\mathbb E G$ is the stationary mean gap,
 using $1/p$ in the first two models. In the fixed-count
 model the inequality needs a fixed positive margin.
-For the finite-memory model the linear range will use
-exponential concentration of the total length.
+For sufficiently small fixed $c>0$ one may take $d=1$
+in the linear range too.
+
+**Full terminal distribution.** Use $A(y,z)=A1_{z+3^l\mathbb Z_3}(y)$.
+Fourier inversion and (2) at $d=1$ give
+$$
+     \boxed{\quad
+     \left\|\max_{z\bmod3^l}
+       \left|3^l A(y,z)-A1(y)\right|\right\|_{L^2_y(m)}
+                  \ll_{\delta,B} (1+n)^{-B}.\quad}                 \tag{2a}
+$$
+This also holds for small fixed linear depth with a polynomial
+upper bound. For $l\le n^{1-\delta}$ the same rapid error in
+(1) thus holds with $\|f\|_1$ in place of $\|f\|_2$.
 
 The fixed-count row $A1$ is exactly $R_{t,n}$ or $C_{t,n}$
 of [LOWER](LOWER.md). For example one may combine (1)
@@ -116,7 +129,7 @@ strings**, keeping its probability in the weights. The
 reversed chain satisfies the same conditions. Thus we have
 the individual-frequency bound from MARKOV (3) through
 $m_0^{1-\delta'}$ trits, for fixed $\delta'>0$, as well as
-the high-power sum of MARKOV (5). We will use $\delta'<\delta$.
+the sums of MARKOV (5) and §6, including first powers. We will use $\delta'<\delta$.
 At linear depth the allowed bound on $l\log3$ is any fixed
 fraction below $m_0\bar b$, the mean total log expansion.
 
@@ -124,7 +137,7 @@ A bounded extra **outer** bit string only costs a constant in
 $L^2$ by its bounded grade. A bounded extra **inner** string
 first replaces $\chi_\xi$ by the sum in (3) of boundedly many
 characters of order at most $3^{l+O(1)}$. Distinct $\xi$ give
-disjoint sets. Thus the high-power estimate still holds, by
+disjoint sets. Thus the summed estimate still holds, by
 the triangle inequality and increasing the tested depth by
 a constant. These observations apply equally to fixed strings
 selected by conditioning and then summed with their weights.
@@ -174,8 +187,8 @@ At either comparison parameter the mass row for this one
 length is dominated by $W_n$, bounded in $L^2$ by TILTED.
 Thus (4) bounds the omitted operator norms by
 $O(e^{-c_0t})$. On $\Xi_l$ the extra factor $3^{l/d}$
-in the $\ell^d$ norm is harmless by increasing $d$ if
-necessary.
+in the $\ell^d$ norm is harmless for sublinear $l$, and
+for linear $l$ by increasing $d$ or reducing $c$.
 
 For finite memory, use the bit chain and the $L$-clocks
 in MEMORY §3. At fixed total $t$ leave the outermost
@@ -209,13 +222,13 @@ $O(\lambda(u)^n e^{-ut})$, exponentially small for
 $t/n$ separated from the mean and $u$ of the corresponding
 sign sufficiently small. Apply (4) and the uniform-in-$n$
 $L^2$ bound for the two comparison laws from MEMORY, then
-increase $d$ as in the geometric case. This completes (1)–(2).
+choose $d$ and $c$ as in the geometric case. This completes (1)–(2).
 
 
 ## 4. Keeping arbitrarily supplied initial trits
 
 For geometric or finite-memory gaps one may prescribe
-**any** $j$ trits first and retain (1)–(2) at total grade
+**any** $j$ trits first and retain (1)–(2a) at total grade
 $j+n$, using the same $n$ in their right sides. More
 precisely, condition Haar on a particular $j$-trit cell,
 form the operator of grade $j+n$, and divide it by the
@@ -239,7 +252,7 @@ and norm at most one, using $l\le n^{1-\delta}$ trits.
 The conditional $L^2$ bound still holds, since it did
 not require the same test for all terms.
 
-## 5. Additive smoothing for independent launches
+## 5. Additive smoothing to larger linear depths
 
 At $y$ let $\nu_y$ be the unnormalized measure on terminal
 trits at depth $l$ obtained from the weighted inverse row,
@@ -280,7 +293,16 @@ $$
                      \ll_{\delta,B}(1+n)^{-B}\|f\|_{L^2(m_U)}.   \tag{7}
 $$
 Both sides have the same change of measure factor.
-This also holds after $j+n$ steps in any specified unit
+The normalized terminal probabilities themselves approach
+uniform over all unit residues of depth $l$ at this rate.
+Indeed apply (2a) to the six-gap law, restrict $z$ to units,
+and change from the full mass $3/2$ on input units to the
+unit row mass one. Explicitly the controlled maximum becomes
+$$
+ \max_{z\in U\bmod3^l}
+ \big|2\cdot3^{l-1}P^n(y,z+3^l\mathbb Z_3)-1\big|.
+$$
+This and (7) also hold after $j+n$ steps in any specified unit
 cylinder of depth $j$ for the starting norm. Indeed
 $|P^{j+n}f|^2\le P^j |P^n f|^2$ and the reverse Haar kernel
 of $P$ resets any $j$-trit test in $j$ steps, as in

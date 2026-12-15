@@ -7,13 +7,14 @@ success probability for recovering the **entire initial word**
 of prescribed length, with a uniform error tending to zero.
 In particular at $p=1/3$ the leading answer is the probability
 of fitting between two binomial cutoffs. We also give the full
-transition on almost every individual trit fibre.
+transition on almost every individual trit fibre and on almost every real fibre.
 
 Use [SINGULAR](SINGULAR.md) and [PACKETS](PACKETS.md) including
 the Subspace Theorem input of the latter. The statement on
-individual trit fibres additionally uses [PR 237, BRIDGE][bridge]
-and [TILTED][tilt] with their analytical inputs. Neither statement
-assumes termination or a pointwise bound at ordinary trit targets.
+individual fibres additionally uses [PR 237, TILTED][tilt] for
+trits and [PR 232, REAL_TILT][real] for the real coordinate,
+with their analytical inputs. Neither statement assumes
+termination or a pointwise bound at ordinary trit targets.
 
 ## 1. Statements
 
@@ -54,19 +55,29 @@ The lower estimate in (1) holds without the condition on $h$.
 If $h>r$ alone one has (1) at $K=\infty$, and if $h>u$ alone
 one has (1) at $M=\infty$.
 
-**Almost every trit fibre.** Suppose $h>r$. Let $P_{n,z}(M)$
-denote the optimal chance under the conditional law given $Z=z$,
-with real observation $\lfloor2^M Y\rfloor$. For almost every
-$z$ for the law of $Z$,
+**Individual coordinates.** Write $P^Z_{n,z}(M)$ for the
+optimal success probability under the conditional law given
+$Z=z$, observing $M$ binary places of $Y$ and the integer part.
+Write $P^Y_{n,y}(K)$ analogously given $Y=y$ and observing
+$K$ trits. For each $\epsilon>0$ the following hold at almost
+every value under the respective coordinate law:
 $$
-                 \boxed{\displaystyle
-      \sup_M |P_{n,z}(M)-\Pr(S_n\le M)|\ \longrightarrow\ 0 .}     \tag{2}
+ \boxed{\begin{aligned}
+   h>r:\quad&\sup_M|P^Z_{n,z}(M)-\Pr(S_n\le M)|
+                            \ll_{z,\epsilon} n^{-1/2+\epsilon},\\
+   h>u:\quad&\sup_K|P^Y_{n,y}(K)-\Pr(Q_n\le K)|
+                            \ll_{y,\epsilon} n^{-1/2+\epsilon}.
+ \end{aligned}}                                                   \tag{2}
 $$
-The probability on the right in (2) uses an ordinary binomial
-count of bias $p$, independently of $z$. This gives the Gaussian
-limit $\Phi(x/(\gamma\sqrt{p(1-p)}))$ at
-$M=un+x\sqrt n+o(\sqrt n)$. No prescribed exceptional address
-is included by this conclusion.
+The probabilities on the right use an ordinary binomial count
+of bias $p$, independently of the specified coordinate.
+In particular the first gives the limit
+$\Phi(x/(\gamma\sqrt{p(1-p)}))$ at
+$M=un+x\sqrt n+o(\sqrt n)$. These are almost-everywhere
+assertions with no conclusion for a prescribed exceptional
+address or a specified ordinary integer. With both analytical
+inputs of (2), the error in (1) in the two-sided range is
+$O_\epsilon(n^{-1/2+\epsilon})$.
 
 ## 2. Separation of shifted tails
 
@@ -267,105 +278,172 @@ one cell length. If $h>r$ the success probability on this
 event is thus $o(1)$ too. The binomial atom bound again
 absorbs the boundary bands. This proves (1).
 
-## 5. The count given the full trit address
 
-For the rest of the proof assume $h>r$. Write $m_3$ for trit
-Haar probability and $D_p$ for the density of $Z$, given by
-[TILTED][tilt] for this parameter range. The input we need
-from [BRIDGE §§1–3][bridge] is its expansion (1), including
-the rapidly summable clock increments in §3 and the strong
-derivatives of $D_p$ in some $L^v(m_3)$ with $v>1$. Such a
-$v$ exists on a neighborhood of $p$ since the derivative
-at $v=1$ of $(1-p)^v+3^{v-1}p^v$ is negative by $h>r$.
+## 5. The count given either full coordinate
 
-We claim
-$$
-     d_{\rm TV}(\mathcal L(Q_n\mid Z=z),\operatorname{Bin}(n,p))
-                            \longrightarrow0                     \tag{7}
-$$
-for almost every $z$ for the law of $Z$. Let $D_{n,q}$ denote
-the density of $Z$ conditional on $Q_n=q$, retaining the true
-infinite tail. Let $R_{n,q}$ denote the finite row from BRIDGE
-where Haar is used in place of the tail. Then
-$$
-             \sum_q P_{n,q}\|D_{n,q}-R_{n,q}\|_v
-                                     \ll_A n^{-A},                \tag{8}
-$$
-where $P_{n,q}=\Pr(Q_n=q)$. Indeed choose the $n\bmod L$ initial
-bits and block length $L$ of BRIDGE §3 so the count through $n$
-is measurable from the given clocks. On an infinite iid string
-the conditional density increments after the last such block
-have total expected norm $O_A(n^{-A})$. Their sum accounts
-exactly for the difference in (8), by conditioning on the count
-and taking the triangle inequality. For the identification with
-the infinite trit law, test on any fixed finite trit cylinder.
-The density construction stabilizes there once enough ones
-have occurred.
+For the rest of the proof take $V=Y$ with $h>u$, or $V=Z$
+with $h>r$. In either case the law of $V$ has a density $D$
+in $L^v$ of its reference measure for some $v>1$, the measure
+being Lebesgue or probability trit Haar. These are respectively
+[REAL_TILT (1)][real] and [TILTED (1)][tilt]. For the latter
+choose $v>1$ close enough to one, since the derivative at
+one of $(1-p)^v+3^{v-1}p^v$ is negative by $h>r$.
 
-Restrict first to $|q-np|\le n^{3/5}$. On this range the
-first-order BRIDGE expansion gives
+We claim for each $\epsilon>0$ and almost every $w$ for the
+law of $V$ that
 $$
- R_{n,q}=D_{q/n}
-   -\frac{(q/n)(1-q/n)}{2(n-1)}D''_{q/n}+O_{L^v}(n^{-2}).
+ d_{\rm TV}(\mathcal L(Q_n\mid V=w),\operatorname{Bin}(n,p))
+                               \ll_{w,\epsilon} n^{-1/2+\epsilon}.   \tag{7}
 $$
-Taylor expand $D_{q/n}$ at $p$ through order two and replace
-$D''_{q/n}$ by $D''_p$ in the second term. The total error in
-$L^v$ is $O(n^{-6/5})$. Hence the sum over $q$ of the absolute
-pointwise differences from $D_p$, weighted by $P_{n,q}$, tends
-to zero almost everywhere. Indeed the displayed polynomial terms
-after subtracting $D_p$ go uniformly to zero at every point
-where the fixed derivatives are finite, and the weighted errors
-are summable in $L^1$. The omitted counts have exponentially
-small total weight in $n^{1/5}$, and each row is a probability
-density, so their contributions are summable as well. By (8)
-we may use $D_{n,q}$ in this argument. Divide by $D_p(z)$,
-which is finite and positive for almost every $z$ under its own
-law, and use Bayes' formula. This proves (7).
-
-## 6. Passing the decoding bounds to individual trits
-
-Use $K=\infty$ and still take $b=\lceil n^\alpha\rceil$.
-The lower-bound errors on the safe event in §3 are summable
-over all $n$ and $M\le2n$, so their conditional probabilities
-given $Z=z$ tend to zero uniformly over these $M$ for almost
-every $z$. Larger $M$ require only the decoder at $2n$.
-
-For the upper bound when $S_n>M+b$, the errors in the second
-argument with extra information in §4 can also be made summable. In fact the
-sampled posterior of a prefix $w$ of length $l$ given $Z$ is
+Here is the density input, stated separately since the full
+infinite coordinate is observed. Use the iid block clocks of
+the relevant paper, which reveal the grade on each block of
+some fixed length $L$. For real $V$ they reveal just this
+grade, for trit $V$ also the grade in the first two positions.
+Give also a bounded number $s<L$ of letters individually at
+the very beginning and start the blocks after these letters.
+Let $G$ be the density conditional on the complete clock
+information, including the $s$ letters. Let $G_j$ be its
+conditional expectation given just those letters and the
+first $j$ clocks. Then
 $$
-               \pi_w 3^{Q_l}\frac{D_p(Z^{(l)})}{D_p(Z)},           \tag{9}
+               \mathbb E\|G-G_j\|_1\ll_A(1+j)^{-A}                \tag{8}
 $$
-where $\pi_w$ is its Bernoulli probability and $Z^{(l)}$ is
-the trit intercept of the suffix. This follows by changing
-variables in the trit prefix map. The negative log of the first
-two factors is $(h-r)l$ up to errors less than $(h-r)l/4$
-except with probability exponentially small in $l$, by the
-binomial concentration bound. Also
-$\Pr(D_p(Z)<2^{-x})\le2^{-x}$ and
-$\Pr(D_p(Z)>2^x)\le 2^{-(v-1)x}\|D_p\|_v^v$,
-and likewise for the suffix. Thus the posterior in (9) exceeds
-$2^{-(h-r)l/2}$ with exponentially small probability. So
-the unconditional chance of a successful guess from the full
-trits alone is exponentially small in $l$, as is the failure
-probability of the real tail bound used in §4.
+for every $A$, uniformly over the finitely many $s$.
 
-Apply the resulting unconditional estimates to the original
-Bayes decoder defined from both the real cell and the exact
-trits. Given $Z=z$, that decoder is optimal for almost every
-$z$, simultaneously for all the finitely observed real cells
-and all $n,M$ by countability. Its total success probability
-is at least the conditional safe mass minus the conditional
-errors of the §3 decoder on that mass. Its successes
-on the event $S_n>M+b$ have summable unconditional probabilities
-over $n,M\le2n$, hence vanish uniformly given almost every $z$.
-Here $M>2n$ cannot satisfy the latter event. Finally (7) and
-the binomial atom bound remove the two boundary bands. This
-proves (2).
+For the trit case this follows by summing the expected
+increment estimates of [TILTED §2][tilt]. The conditional
+construction with Haar input stabilizes on any fixed finite
+trit cylinder once enough ones have occurred, which identifies
+the limiting density. A function of the first $j$ clocks
+approximating $G$ with this accuracy gives the same estimate
+for $G_j$ by conditional expectation, losing at most a factor
+two. The extra initial letters act by a fixed affine injection
+given those letters and preserve total variation distance.
 
-[check_recovery.py](check_recovery.py) tests the finite precision
+For the real case, as in [coordinator/FIBRES §2](../coordinator/FIBRES.md)
+one can work at the level of individual clock densities in
+[REAL_TILT §2][real]. We give the reduction. Start with $s=0$.
+The band bound there gives almost surely a conditional density
+$G$ and, for a Schwartz kernel $\phi$ with compactly supported
+Fourier transform equal to one near zero, gives
+$$
+       \mathbb E\|G-G*\phi_m\|_v\ll_A(1+m)^{-A},
+           \qquad \phi_m(x)=e^m\phi(e^m x).
+$$
+Indeed that argument bounds the expectation of the $1/q$
+power of the squared Fourier norm on each frequency band by
+an arbitrary inverse power of the log frequency, for some
+$q\ge2$. For the difference of two consecutive smoothings,
+interpolate its bounded $L^1$ norm with the $L^2$ norm
+controlled by a fixed number of these bands, using
+$v=q/(q-1)$ and interpolation weight $2/q$ on $L^2$.
+Then sum over $m$ before averaging densities. The same
+estimate holds for the expected $L^1$ error, by Hölder on
+$[-m^D,m^D]$ and by a positive moment of the unconditional
+law and rapid kernel decay outside, taking $D$ sufficiently
+large for each desired power.
+
+Condition on all clocks and sample the first $jL$ bits from
+their conditional lists. Couple two continuations, one from
+the given remaining clocks and the other from fresh iid bits.
+This couples $G$ to $G_j$. Their random real values differ by
+$3^{Q_{jL}}2^{-jL}$ times a difference of two suffix values.
+For small fixed $a\in(0,1)$ the expected $a$-th power of
+this difference of **full** values, averaged over all clocks,
+is exponentially small in $j$ by independence from the
+prefix and $\mathbb E(3^{X_1}/2)^a<1$. Translates of $\phi_m$
+separated by $z$ differ in $L^1$ by at most $C(e^m|z|)^a$,
+by integrating the derivative and using also the trivial bound.
+Choose $m=\lfloor c j\rfloor$ for sufficiently small $c>0$.
+This proves (8) after smoothing, and the preceding estimate
+and conditional expectation allow both smoothings to be removed.
+The bounded initial string is handled by the same affine
+injection argument as for trits.
+
+For a given $n$, use $s=n\bmod L$ so $Q_n$ is measurable from
+the clocks and those letters. Put $j=\lfloor n^\alpha\rfloor$
+for $0<\alpha<1/2$. The joint density row
+$\mathbb E[\mathbf1_{Q_n=q}G]$ in the coordinate $w$, after
+replacing $G$ by $G_j$, changes by an error whose $L^1$ norms
+summed over $q$ are $O_A(n^{-A})$ for every $A$, by (8).
+Divide by $D(w)$ to get conditional probabilities. The sum of
+the absolute pointwise errors is $O_{w,A}(n^{-A})$ almost
+everywhere under $D$, by Markov and Borel–Cantelli.
+
+For the replacement law the conditional count distribution
+is a mixture of translates of $\operatorname{Bin}(n-s-jL,p)$,
+with translation between zero and $s+jL$. The remaining
+clocks are still fresh. By unimodality and the binomial atom
+bound every such mixture is within $O_p((s+jL)/\sqrt n)$
+in total variation of $\operatorname{Bin}(n,p)$. Indeed a
+unit shift costs at most the largest atom, and the original
+binomial itself is such a mixture. Taking $\alpha\le\epsilon$
+proves (7).
+
+## 6. Passing the decoding bounds to individual coordinates
+
+As in §3 take $b=\lceil n^\alpha\rceil$, with $0<\alpha<1/2$.
+The probability of error on the safe event there is summable,
+even after multiplying by an arbitrary fixed power of $n$
+and summing over $M,K\le2n$ and the choices of infinite
+observations. Consequently its conditional probability is
+smaller than any fixed inverse power eventually, uniformly
+over those choices, given almost every value of either
+coordinate. This follows by applying Markov and Borel–Cantelli
+to the conditional probabilities. For the lower bound on
+optimal conditional success probability use the decoder of
+§3 with the given full coordinate and the other cell.
+
+In the two arguments of §4 with extra information given, the
+one-coordinate guessing probability itself is exponentially
+small in $l$ under the corresponding density input. Indeed for
+the realized word $w$ of length $l$ the posterior given $V$ is
+$$
+             \pi_w J_V\,\frac{D(V^{(l)})}{D(V)},\qquad
+  J_Z=3^{Q_l},\qquad J_Y=2^{S_l},                                 \tag{9}
+$$
+where $\pi_w=p^{Q_l}(1-p)^{l-Q_l}$ and $V^{(l)}$ denotes
+the suffix coordinate. This is the change of variables in the
+prefix affine map. The negative log of $\pi_w J_V$ is within
+$\Delta l/4$ of $\Delta l$ except with exponentially small
+probability, by the binomial deviation bound, where $\Delta$
+is $h-r$ or $h-u$ respectively. Also
+$\Pr(D(V)>2^x)\le 2^{-(v-1)x}\|D\|_v^v$.
+For trits $\Pr(D(V)<2^{-x})\le2^{-x}$.
+For the real coordinate the latter probability is at most
+$2^{-x/2}+\Pr(Y>2^{x/2})$ by cutting the real line, again
+exponentially small in $x$. The same estimates hold for
+the suffix. Thus the posterior exceeds $2^{-\Delta l/2}$
+with exponentially small probability. As in §4 this bounds
+the success probability of any guess by an exponential
+in $-l$.
+
+Use this with $l=\lfloor b/2\rfloor$ in §4. For $V=Z$ consider
+the event $S_n>M+b$ with complete trits given, and for $V=Y$
+the event $Q_n>K+b$ with the full real coordinate given.
+The probability of a correct guess on the event is smaller
+than every power of $1/n$ in each case. The discarded real
+tail bound in §4 also has this rate by a positive moment.
+Use these bounds for the optimal decoder from the full
+coordinate and the cell of the other coordinate. This is also
+an optimal decoder conditionally on almost every value of
+the full coordinate, simultaneously over all $n$ and finitely
+specified numbers of places by countability. Its successes
+on the indicated events have conditional probabilities
+smaller than any fixed inverse power eventually, uniformly
+through $2n$ places as before. Beyond $2n$ places the upper
+events are empty and the lower bound follows from monotonicity.
+
+Finally (7) and the binomial atom bound absorb both boundary
+bands of width $b$. Taking $\alpha\le\epsilon$ proves the
+conditional statements (2). With both density inputs, the
+same **unconditional** error estimates and boundary bounds
+give an $O_\epsilon(n^{-1/2+\epsilon})$ error in (1).
+
+[check_recovery.py](check_recovery.py) tests finite precision
 and prefix formulas.
 
-[bridge]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trits/BRIDGE.md
+[real]: https://github.com/GettysburgResearch/collatz/blob/fa63693e44312363bec66d8d3acb71dd55c68248/research/pointwise-20261212/recovered/REAL_TILT.md
 [tilt]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trits/TILTED.md
 
