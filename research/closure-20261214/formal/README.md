@@ -90,6 +90,12 @@ takes the segment limit before the depth limit.
 These limit results give no conclusion at the full growing height of
 a prescribed ordinary start.
 
+[Equality cases](EQUALITY.md) separates the mean-gap and entropy
+thresholds for recovering the past. At gap entropy $\log_2 3$
+even a mixing four-gap source can have $1/3$ bit of residual
+choice given the full address. [Equality.lean](Equality.lean)
+checks the transition and counting tables.
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.

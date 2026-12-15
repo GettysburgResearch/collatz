@@ -2,6 +2,7 @@ import Shift
 import Shadow
 import Branch
 import Loss
+import Equality
 
 open Collatz.Gaps
 
@@ -43,3 +44,8 @@ open Collatz.Gaps
 #print axioms Loss.variation
 #print axioms Loss.terminal
 #print axioms Loss.candidate
+#print axioms Equality.data
+#print axioms Equality.balanced
+#print axioms Equality.eachFlag
+#print axioms Equality.mixing
+#print axioms Equality.tower
