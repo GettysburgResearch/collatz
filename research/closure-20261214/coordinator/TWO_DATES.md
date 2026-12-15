@@ -112,9 +112,9 @@ because $D_m s_m/m=o(1)$ with $D_m=\lceil\sqrt m\log(2+m)\rceil$. If $F_n(y_n)>1
 For the second, $b_n(v)\ge n/8$ for large n. If $s_n$ is bounded then $G_n(y_n)\ge1/(64v)-s_n/n$. Otherwise $s_m\to\infty$ by monotonicity and $G_n(y_n)\ge s_m/256-s_n/n\to\infty$. This gives the second part. In both arguments concentration at a moving endpoint is allowed.
 
 In fact there is a dichotomy. If $s_n\to\infty$ the larger of the two first responses tends to $+\infty$. To see this, on any subsequence with $F_n(y_n)\le B$ for a fixed $B>1$, replace 1 by B in the proof of (4) to get $s_m=O_B(\log^2(2+n))$. Apply (5) at m to conclude $F_m(y_m)\to\infty$. If instead $s_n\to s_\infty<\infty$, then
-$
+$$
                  F_n(y_n)=s_\infty\, b_n(v)/n+o(1).
-$
+$$
 Indeed each fixed captured x has $b_n(x)-b_n(v)$ eventually constant. Use the bound 2 for the absolute difference of normalized surpluses and summability of the captured weights. Thus only one date is needed in this case, even for the first response.
 
 ## 5. A quantitative obstruction to sparsity of the signal
