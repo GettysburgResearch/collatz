@@ -88,6 +88,8 @@ For instance a path taking time t much larger than $\log x$ forces a deficit at 
 
 ## 4. A finite test uniform over all addresses
 
+Compare [PR 237, INCREMENTS](https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/harmonic/INCREMENTS.md) for the earlier equivalence between mere vanishing at odd sites and absence of escape. Here the rate sees finite delays as well.
+
 Define
 $$
         D_j=\max_{1\le y\le3^{j+1}}
@@ -96,7 +98,7 @@ $$
 Only in this section $D_j$ denotes the displayed maximum. As a function of y the numerator is periodic with period $3^{j+1}$. The same maximum therefore works over the entire positive axis. The finite densities are rational and obtainable recursively by summing a geometric series over each gap class, as in [delay_check.py](delay_check.py).
 
 The following are **equivalent**.
-   
+
 1. $D_j\ll_A(1+j)^{-A}$ for every A.
 2. $\sup_{y\in U}y^{-1}H(y)\mathbb E_y (1+L)^r<\infty$ for every $r>0$, with U the positive ordinary units.
 3. There are finitely many positive cycles and every x enters one within $O_\epsilon(x^\epsilon)$ shortcut steps, for each $\epsilon>0$.

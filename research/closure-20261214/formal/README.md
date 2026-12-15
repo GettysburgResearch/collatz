@@ -158,6 +158,14 @@ or more. Every stationary law on the allowed alphabet with
 entropy at least log three has generic inverse paths from
 every unit using only those gaps.
 
+[Cutting at minima](PIECES.md) gives the corresponding largest
+pressure with a growth constraint on every prefix. This
+computes the critical decay at every fixed gap cap for the
+negative tree. [Exact capped clocks](CAPPED.md) prescribes
+the total and terminal trit while retaining the hard cap
+and local pattern bounds. Run `python -B check_capped.py`
+for the eight-gap steering table.
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.
