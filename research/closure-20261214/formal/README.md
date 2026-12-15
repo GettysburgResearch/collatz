@@ -109,6 +109,13 @@ the sharp limiting expected loss both with and without uniformity
 over ergodic laws of fixed odd fraction. It also reaches the
 critical Bernoulli bias in the common decoder theorem.
 
+[Strict packing](PACKING.md) sharpens the single-orbit entropy
+test for an ergodic limiting law of positive entropy $h$. Along
+the sample sizes giving that limit, almost every date on a simple
+trajectory must have state above $N^{1/h+\delta}$ for some
+$\delta>0$ depending on the law. This uses the proposed additive
+lifts of PR 232 and the Subspace Theorem.
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.
