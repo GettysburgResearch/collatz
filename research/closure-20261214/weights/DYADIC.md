@@ -1,6 +1,6 @@
 # High Fourier moments of the dyadic parity law
 
-**PROPOSED theorem, with the sparse-clock estimates of [PR 231, GAPS][G].**
+**PROPOSED theorem, elementary probability and arithmetic.**
 Write $T(x)=(3^e x+e)/2$ on $\mathbb Z_2$, $e=x\bmod 2$.
 Let $\eta_p$ be the probability law on $\mathbb Z_2$ for which successive
 parities of $T$ are iid Bernoulli-$p$. This specifies a unique probability
@@ -9,7 +9,7 @@ $\mathbb Z[1/2]/\mathbb Z$ with counting measure and the Fourier convention
 $\widehat\eta(\xi)=\int e^{2\pi i \xi x}\,d\eta(x)$, where the pairing is
 read modulo one.
 
-For each $0<p<1$ with $p\ne\log_3 2$ there is a finite $d_0=d_0(p)$ such that
+For each $0<p<1$ there is a finite $d_0=d_0(p)$ such that
 $$
        \boxed{\qquad \sum_\xi |\widehat\eta_p(\xi)|^{d_0}<\infty .\qquad}      \tag{1}
 $$
@@ -32,119 +32,222 @@ We do not obtain (1) for a specific small $d$ such as six. The constants
 in the argument are large. Also (1) concerns the dyadic law, with no
 direct pointwise conclusion for a trit target.
 
+The strategy of paying for sparse jumps by an entropy argument is
+inspired by [PR 231, GAPS][G]. Here the boundary conditions are
+different. We start at an unknown dyadic frequency and end at
+**exactly zero**. In particular, every intermediate phase is trit
+integral. This gives a short congruence test on the time of a jump
+and a way to reconstruct many intervening labels for free. The proof
+below is self-contained and includes zero drift $p=\log_3 2$.
+
 [G]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/rational/GAPS.md
 
-## 1. A reversed endpoint for the sparse-clock estimates
+## 1. The entropy bound
 
-Use natural logs and entropies. Consider the model
+Use natural logs and entropies. A clock $r_i\in\{0,1,2\}$ has
+reference law $\pi=\operatorname{Bin}(2,p)$.
+Take **any** joint law of a frequency $\xi$ of order as in (2)
+and of $n$ clocks $r_0,\ldots,r_{n-1}$. Set $x_0=\xi$ and compute
+$x_{i+1}$ by multiplying $x_i$ by four and dividing by $3^{r_i}$
+in the dyadic character group. Use the centered representatives
 $$
-        M=4,\quad Q_i=3^{r_i},\qquad Q_i x_{i+1}=M x_i+a_i ,
-   \quad a_i\in\mathbb Z,\quad -1/2<x_i\le1/2,\quad 0\le i<n .
+       3^{r_i}x_{i+1}=4x_i+a_i,\qquad
+       -1/2<x_i\le1/2,\qquad a_i\in\mathbb Z,\quad |a_i|\le7.
 $$
-Here $r_i\in\{0,1,2\}$, with reference law $\pi=\operatorname{Bin}(2,p)$,
-and we assume
+These labels are deterministic given $\xi$ and clocks through $i$.
+We have $x_n=0$, $x_i\ne0$ for $i<n$. Every $x_i$ is also a
+rational number integral at three. Write $V_i=v_3(x_i)$ for
+$i<n$. The jumps are the nonzero labels. In particular there
+is a jump at $n-1$. Let $J$ count the jumps, $B=\mathbb E J$,
 $$
-                     2\log2-2p\log3>0.                            \tag{3}
+                K=\mathbb E_\xi D\big(
+        \mathcal L((r_i)_{i<n}\mid\xi)\ \Vert\ \pi^n\big).
 $$
-Sections 1–3 give the theorem for this range. Section 4 addresses the
-range of strictly negative drift. The zero-drift case is left open.
+Thus $K$ is the divergence of the whole process from drawing $\xi$
+as before and then independent clocks with law $\pi$.
 
-Take **any** joint law of a random frequency $\xi$ of order as in (2)
-and of the $n$ clocks $r_i$. Set $x_0=\xi$ in the chosen interval.
-Compute $x_{i+1}$ by multiplication by $M$ and division by $Q_i$
-in the dyadic character group. This gives unique labels, and
+We claim
 $$
-                x_n=0,\qquad x_i\ne0\quad (0\le i<n).
+                  H(\xi)+\log(n+1)\ll_p B+K .                     \tag{3}
 $$
-Write $K=\mathbb E_\xi D(\mathcal L((r_i)_{i<n}\mid \xi)\Vert\pi^n)$.
-Compare to drawing $\xi$ first with its actual law and then drawing
-independent clocks with law $\pi$. The divergence of the whole path
-from this reference law equals $K$. In particular it includes the
-cost of any dependence of the clocks on the initial phase.
+We give an encoding of $\xi$ given the clocks. We use the elementary
+concentration bound $2\exp(-c u^2/l)$ for deviations of size $u$
+of a sum of $l$ independent bounded increments. This follows by
+exponential Markov since the log moment generating function of a
+centered bounded variable is $O(t^2)$ for bounded $t$.
+Scan the path in consecutive intervals. Starting at $s<n$,
+run through $h$ zero labels to the next jump $t=s+h$.
+In some cases also take extra steps after that jump. Then
+resume at the first unused step. Decisions are made using
+$\xi$ and observed clocks only.
 
-Write $J$ for the number of nonzero labels (jumps), $B=\mathbb E J$.
-There is a jump at $n-1$. Write $h_1,\ldots,h_J$ for the lengths of
-the zero runs **before** the successive jumps, including the initial
-run. We claim
+We will verify the following facts for each interval, uniformly
+in the entrance data ($\xi$ and clocks strictly before $s$).
+
+* Given the clocks, its length and a backward reconstruction of
+  $x_s$ from the phase at its right end can be coded in
+  $O_p(\log(2+h))$ bits.
+* Except on a specified event, $\log(2+h)$ is bounded by a
+  constant times the number of jumps in the interval.
+  The exception is decided by its end. For dyadic $N$ the
+  conditional probability under the reference law of the exception
+  with $N\le h<2N$ is $O_p(N^{-c})$ for some $c=c(p)>0$.
+
+Here is why this suffices. Charge the exceptional intervals
+$Y=\log(2+h)$ and all others zero. Uniformly at an entrance,
+$\mathbb E_{\rm ref} e^{\lambda Y}\le C_0$ for small $\lambda>0$
+by dyadic summation. Iterate this inequality over the at most $n$
+intervals, stopping when the scan ends. This gives
+$\mathbb E_{\rm ref}\exp(\lambda\sum Y-(\log C_0)\#\text{intervals})\le1$.
+By the entropy inequality $\mathbb E Z\le K+\log\mathbb E_{\rm ref}e^Z$
+and the fact that each interval contains a jump, we have
 $$
-           \mathbb E\sum_{j=1}^J\log(2+h_j)\ \ll_p\ B+K .           \tag{4}
+                \mathbb E\sum_{\rm intervals}\log(2+h)\ll B+K .
 $$
-The absence of a boundary charge $O(\log(n+1))$ is important.
+The codes below give the interval lengths in forward order,
+using prefix codes for $h$ and a bounded number of type bits.
+Since the total length $n$ is known, decoding back from $x_n=0$
+gives $H(\xi\mid(r_i))\ll B+K$. Also every interval has length
+at most $C(1+h)$, giving $\log(n+1)\ll\sum \log(2+h)$.
+Finally $K$ dominates the mutual information between $\xi$ and
+the clocks. This proves (3) once we justify the two facts.
 
-Here are the details of the changes to [GAPS][G], for which we use
-the inputs of that argument, including finite irrationality type of
-$\log 4/\log 3$. Use $D_i=1+\log(1/|x_i|)$ at $i<n$ and
-$b_i=\log M-\log Q_i$ with reference mean $\bar b>0$.
-The entropy charge (5) of GAPS applies verbatim from any entrance,
-including date zero, since the reference future clocks are iid given
-the past and $\xi$. In particular the irregular-run estimate (6)
-applies starting at date zero. A gap is irregular if its sum of the
-$b_i$ is below $\bar b h/2$.
+## 2. Tests at a long run
 
-* In GAPS §3 consider the same integral from $i+1$ to $i+c_0D_i$
-  at a sufficiently deep jump $i$. Its end is **before** $n$.
-  Indeed for $1\le u\le c_0D_i$ the expansion
-  $$
-   (Q_i\cdots Q_{i+u-1})x_{i+u}= M^u x_i+
-      \sum_{l=i}^{i+u-1}M^{i+u-1-l}(Q_i\cdots Q_{l-1})a_l
-  $$
-  has $|M^u x_i|<1/2$ and the integer sum is nonzero modulo $Q_i$,
-  since $0<|a_i|<Q_i$. Taking $u=n-i$ here is impossible.
-  Geometric separation of the active centers and the bounded
-  integral on a regular gap follow exactly as in that section.
-  There is no active center on the initial gap. Thus that proof
-  yields $\mathbb E\sum_{i:a_i\ne0}\log(1+D_i)\ll B+K$
-  with no end term.
-
-* The middle exits in GAPS §4 are at depths
-  $\lambda\log R<D_i\le R^\alpha$, where $R$ is the depth at the
-  scan entrance. The parameters obey
-  $0<\alpha<\alpha'<\alpha''<\delta<1/4$.
-  The exceptional test there is valid also for the initial phase
-  since it uses only the specified entrance and the clock law.
-  For each retained exit the integral through $i+R^\delta/2$
-  again ends before $n$. Otherwise put
-  $u=\max(n-i,\lceil R^{\alpha''}\rceil)\le R^\delta$. The expansion
-  just displayed, now at $n-i$, shows that $M^u x_i$ is an integer
-  nonzero modulo $Q_i$, hence not divisible by $3^2$. This uses
-  $x_n=0$ and coprimality of $M$ and $Q_i$. It contradicts the
-  exclusion of GAPS (9) for this $u$. The integration bound of
-  GAPS §4 on the actual gaps therefore gives $O(B+K)$ with no
-  end term.
-
-* In GAPS §5 consider an exit after $t$ zero steps at depth
-  $D_i\le\lambda\log R$. When there are at least
-  $P=\lceil\log R\rceil$ steps left including this jump, use
-  the same test and the same charge to the next $P$ steps.
-  Otherwise declare the exit exceptional and observe through $n$.
-  From the entrance the number of remaining steps is known,
-  leaving at most $P$ possible $t$. For each,
-  $t\log M-(\sum_{l<t}r_l)\log3=R-D_i$, indexing locally.
-  Thus $t\gg R$, and at most $O(1+\log R)$ values of the sum
-  are possible. Each has reference probability $O(R^{-1/2})$
-  by the binomial atom bound. This gives the required power
-  saving also for these late exits, uniformly from the entrance.
-
-Run the scan of GAPS §6, now starting at date zero. Every zero run
-has an exit, so the unfinished-run payment is absent. In the last
-exceptional case of the third bullet the remaining steps cost
-$O(\log R)$ as well, covered by the same exceptional test via GAPS
-(5). All the other charges in §6 apply as stated there. This gives
-(4), adding $O(B)$ for the base cost per jump.
-
-## 2. Frequency entropy
-
-Given the clocks, the labels determine $\xi$ by recursion back from
-$x_n=0$. Each nonzero label takes only boundedly many possible values,
-and the lengths of zero runs can be coded by prefix codes costing
-$O(\log(2+h_j))$ bits each. The end is known since $n$ is given.
-It follows from (4) that
+For bounded $h$ take only the run and jump and give the jump
+label. Otherwise put $N\le h<2N$ with $N$ dyadic and sufficiently
+large. Write $m=\sum_{s\le i<t}r_i$. Until the jump,
 $$
- H(\xi\mid (r_i)_{i<n})\ll B+K,\qquad H(\xi)\ll B+K .               \tag{5}
+                   x_t=4^h 3^{-m}x_s,\qquad V_t=V_s-m .           \tag{4}
 $$
-Indeed $K$ dominates the mutual information. Also
-$\prod_{j=1}^J(2+h_j)\ge 1+\sum_j(1+h_j)=n+1$, so
-$\log(n+1)\ll B+K$.
+Fix $\alpha=1/4$. All probability bounds in this section are
+under the reference law. At any fixed candidate $h$, each
+possible $m$ has probability $O_p(N^{-1/2})$ by the binomial
+atom bound.
+
+### A. $|x_t|\ge 1/8$ and $V_t\le N^\alpha$
+
+There are $O(N^\alpha)$ options for $m$, and for each, at most
+two possible $h$ by the real size in (4). This costs
+$O(N^{\alpha-1/2})$ in probability. Declare the interval
+exceptional, take it through the jump and give the label.
+
+### B. $|x_t|<1/8$
+
+Then $0<|a_t|<3^{r_t}$ since $|4x_t|<1/2$. Trit integrality
+of $x_{t+1}$ implies $V_t<r_t\le2$. Thus there are only two
+options for $m$.
+
+Put $P=\lceil C\log N\rceil$ for a sufficiently large fixed $C$.
+Take $P$ steps beginning at the jump, or all remaining steps
+if fewer, and give all their labels. In the latter case declare
+an exception. This costs $O(PN^{-1/2})$ in probability since
+there are at most $P$ candidates for $h$.
+
+In the full $P$ steps we only need to bound the probability of
+fewer than $\epsilon P$ jumps, which we declare exceptional.
+For each fixed candidate $h$, future clocks beginning at $t$ have
+the same iid law, independent of the first $h$ clocks. In a union
+bound over $h$ we may use a **common** future string to count
+candidates, then average. Let $R$ be its sum of clocks. By bounded
+independent increments, the contribution from $R<pP$ is at most
+$O(Ne^{-c_p P})$, negligible with our choice of $C$.
+
+Fix these $P$ clocks with $R\ge pP$, their labels, and $V_t=0$ or
+$1$. By expansion there is a known integer $Z$ with
+$3^R x_{t+P}=4^P x_t+Z$. Trit integrality gives
+$$
+            4^{P+h}3^{V_t}(3^{-V_s}x_s)\equiv -Z\pmod{3^R}.       \tag{5}
+$$
+The parenthesis is a known unit. Thus $h$ is uniquely determined
+in $[N,2N)$, if it exists. Indeed four has order $3^{l-1}$
+modulo $3^l$ by cubing, and $3^{R-V_t-1}>2N$ by choosing $C$ large.
+The number of strings of labels with fewer than $\epsilon P$
+jumps is at most $\exp(o_\epsilon(1)P)$ by the binomial bound,
+where $o_\epsilon(1)\to0$ as $\epsilon\downarrow0$.
+Choose $\epsilon$ small after $C$. Multiplying by the
+$O(N^{-1/2})$ bound for $m$ gives the required power saving.
+
+### C. $V_t>N^\alpha$
+
+This entails $|x_t|\ge1/8$ by B. Write
+$\mu=\log4-2p\log3$. When $\mu<0$, (4) and $|x_s|\le1/2$
+require a large deviation of the sum of log multipliers over
+the $h$ steps. Even after summing over $h$ this costs
+$O(Ne^{-c_p N})$. Declare an exception and take the single
+jump as in A.
+
+Now take $\mu\ge0$. Set $H=\lfloor N^\alpha/8\rfloor$ and take
+$H$ steps beginning at the jump. We first prove that these steps
+exist and that **no labels in this part need be coded**. Locally
+from $t$ write
+$$
+ R_j=\sum_{t\le i<t+j}r_i,\quad S_j=j\log4-R_j\log3,\qquad
+ L_j=e^{S_j}x_t-x_{t+j}\qquad (0\le j\le H).
+$$
+For each such $j$ within the path, $L_j$ is an integer. In fact
+its denominator divides $3^{R_j}$ by expansion and both terms
+are trit integral since $V_t\ge8H$. Also $|L_j|\le4^j$.
+If $t+j=n$, we would have $L_j\ne0$ divisible by $3^{6H}$, a
+contradiction. Thus $t+H<n$. In backward decoding use
+$$
+                 L_H\equiv -x_{t+H}\pmod{3^{6H}} .
+$$
+Its size bound gives uniqueness, so we recover $x_t$ and hence
+$x_s$ by (4). The clock string and the coded value of $h$ suffice.
+
+It remains to show that the number of jumps in this part is
+at least $c_p\log H$ except with probability $O(H^{-c'_p})$.
+Declare an exception when this fails. Under the reference law
+we may first prove the probability bound for fresh iid clocks
+at any fixed such $x_t$. The event that $t$ is the first jump
+is known just after drawing $r_t$. Conditioning on that clock
+costs at most a factor $1/\min_r\pi(r)$, and subsequent clocks
+are still iid. Thus summing over first-jump histories does not
+lose a factor $N$.
+
+The relation $a_{t+j}=4L_j-3^{r_{t+j}}L_{j+1}$ gives a restriction
+on every zero run of length $l$ from a date $j$ with $L_j\ne0$:
+$$
+               3^{R_{j+l}-R_j}\ \mid\ L_j .                      \tag{6}
+$$
+Except with probability $O(H^{-2})$ we have $R_{j+l}-R_j\ge p l$
+on all subintervals of length $l\ge C_p\log H$, by concentration
+and a union bound.
+
+If $\mu>0$, except for a further probability $O(H^{-2})$ we have
+$S_j\ge\mu j/2$ throughout $C_p\log H\le j\le H$, increasing
+$C_p$ if necessary. So $L_j\ne0$ there because $|x_t|\ge1/8$.
+Any zero run from $j$ there has length at most $C'_p j$
+by (6) and $|L_j|\le4^j$. Each such run or jump multiplies the
+date by at most a constant, hence $\gg_p\log H$ jumps are needed.
+
+Suppose $\mu=0$. With probability $1-O(H^{-c})$ all the following
+hold:
+$$
+ \max_{j\le H}|S_j|\le H^{3/5},\qquad
+ \max_{j\le H} S_j\ge H^{2/5},\qquad
+ |S_i-S_j|\le H^{3/8}\quad (|i-j|\le H^{2/3}).                    \tag{7}
+$$
+The first and third follow from bounded-increment concentration.
+For the middle one stop the centered walk at exit from
+$(-H^{9/20},H^{2/5})$. The expected time to exit is
+$O(H^{9/10})$ by stopping the squared walk minus variance times
+time, initially with a bounded cutoff. The chance of a lower
+exit is $O(H^{-1/20})$ by stopping the walk itself, using bounded
+overshoots. This proves (7).
+
+On a one-sided interval of length $\lfloor H^{2/3}\rfloor$
+adjoining a maximizing date, $S_j$ tends uniformly to positive
+infinity by (7). Thus $L_j\ne0$ there. But $|L_j|\le 2e^{H^{3/5}}$
+throughout by the first bound, so (6) restricts all zero runs
+in that interval to length $O(H^{3/5})$. This forces
+$\gg H^{1/15}$ jumps and finishes case C.
+
+These cases verify both facts of §1. In each case the coded
+data, including the type, specify exactly how many steps the
+scan took and reconstruct the path in the given interval
+backwards once the phase at its right end is known.
 
 ## 3. Paying for the jumps
 
@@ -173,11 +276,11 @@ date either has conditional probability at least $\pi(1)/2$ of
 $r_i=1$, or has a conditional divergence cost bounded below by
 a positive constant. Thus the expected number of active dates is
 $O_p(L+K)$. At any jump at least one of $|x_i|,|x_{i+1}|$ is
-$\ge1/18$, since $M+Q_i\le13$ and the label is a nonzero integer.
-As $x_n=0$, this bounds $B$ as well. Consequently (5) gives
+$\ge1/18$, since $4+3^{r_i}\le13$ and the label is a nonzero integer.
+As $x_n=0$, this bounds $B$ as well. Consequently (3) gives
 $$
                  H(\xi)\le C(L+K),\qquad
-                 \log n\le C(L+K).                               \tag{6}
+                 \log n\le C(L+K).                               \tag{8}
 $$
 
 Finally take the law of $\xi$ proportional to $g(\xi)^d$ on the
@@ -188,86 +291,10 @@ $$
          K+L=\mathbb E[-\log g(\xi)],\qquad
          \log Z=H(\xi)-d(K+L)\le (1-d/C)\log n .
 $$
-This proves (2) under (3).
+This proves (2).
 
 
-## 4. Negative drift by the reversed lift
-
-Now suppose $2p\log3>2\log2$. We prove (6) in this case too. The
-argument of §3 then applies unchanged. Reverse the paths for the
-arbitrary joint law of §1:
-$$
-           z_i=x_{n-i},\qquad
-           4 z_{i+1}=3^{r_{n-1-i}}z_i+c_i,\qquad c_i=-a_{n-1-i}.
-$$
-Here $z_0=0$, all later $z_i$ are nonzero, the first label is
-nonzero, and the mean log expansion
-$\bar b=2p\log3-2\log2$ is positive. Let $K'$ be the sum of
-the expected conditional divergences of the reversed clocks from
-$\pi$ given **both reversed past strings**. Let $H'$ be the sum of
-the conditional entropies of $c_i$ given those past strings and
-the current reversed clock. We have the exact identity
-$$
-                         H(\xi)=K-K'+H'.                           \tag{7}
-$$
-Indeed $(\xi,(r_i))$ and the reversed path data (clocks and labels)
-determine each other. Compute their joint entropy in each order,
-subtracting the same clock cross entropy.
-
-Only §§2, 3 and 7 of GAPS are needed for the reversed model.
-We record why they apply with a variable numerator $3^{r_{n-1-i}}$
-instead of fixed $M$, and fixed denominator four.
-
-* With $b_i=r_{n-1-i}\log 3-\log 4$, disjoint irregular zero
-  gaps (sum below $\bar b h/2$) have expected total length
-  $O(B+K')$ by the same entropy payment and bounded independent
-  reference increments as in GAPS (6). The reference law now uses
-  the same conditional kernels for the reversed labels after each
-  clock is drawn.
-* In GAPS §3 the deep-jump expansion uses a product of the variable
-  numerators bounded by $9^u$, all coprime to four. At any
-  sufficiently deep jump the integer sum is nonzero modulo four
-  since $0<|c_i|<4$. Thus the same short-interval depth bound
-  (7) of GAPS holds. The rest of its integration proof uses only
-  that bound, the positive mean expansion and the irregular-gap
-  estimate. The end term is $O(\log(n+1))$ since
-  $D_i=1+\log(1/|z_i|)\le1+i\log4$ at $i\ge1$ by the denominator.
-  This gives, for any $\epsilon>0$,
-  $$
-      \mathbb E\sum_{i\ge1:c_i\ne0}\log(1+D_i)
-               \le C_\epsilon B+\epsilon K'+C\log(n+1).
-  $$
-* The phase $z_i$ is determined by the reversed past. The proof
-  of GAPS (11) applies: on zero steps $D_{i+1}=D_i-b_i$, and at
-  jumps the loss for the bounded potential $1/(H+D_i)$ is
-  $O(1/H)$. The increments are bounded, with conditional mean
-  differing from $\bar b$ by at most a constant times the square
-  root of the corresponding clock divergence. Using the same
-  code with probability proportional to $(1+D_i)^{-2}$ on
-  jumps therefore gives
-  $$
-                     H'\le C B+\tfrac14 K'+C\log(n+1).             \tag{8}
-  $$
-
-In this direction the logarithmic boundary cost can be absorbed.
-For a regular gap of length $h$ beginning at date $i\ge1$,
-$\bar b h/2\le i\log4$ by the denominator bound and the expansion
-along the gap. Thus the ratio $(i+h)/i$ is bounded. Multiply these
-ratios along the path from date one, including also each jump step
-with ratio at most two. For an irregular gap use
-$\log((i+h)/i)\le\log(1+h)\le C_\epsilon+\epsilon h$.
-The first bullet now gives, for every $\epsilon>0$,
-$$
-                  \log(n+1)\le C_\epsilon B+\epsilon K'.
-$$
-Use this first with small $\epsilon$ in (8), giving
-$H'\le C B+K'/2$. By (7),
-$H(\xi)+K'/2\le K+C B$, hence $\log(n+1)\ll B+K$ as well.
-The jump payment of §3 used no assumption on drift, so this proves
-(6) and completes the claim.
-
-[check_dyadic_fourier.py](check_dyadic_fourier.py) checks the finite
-identity behind the mask estimate, the two endpoint conventions and
-the frequency/label bijection. The asymptotic estimates use the
-arguments above.
-
+[check_dyadic_fourier.py](check_dyadic_fourier.py) checks finite
+Fourier pairings, the endpoint conventions and the reconstruction
+identities of the scan. The asymptotic estimates use the argument
+above.

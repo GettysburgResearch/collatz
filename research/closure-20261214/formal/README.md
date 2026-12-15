@@ -147,6 +147,11 @@ allows arbitrary prescribed initial trits, with an explicit
 cost for the number prescribed. For an individual input the
 construction reaches a good finite cylinder.
 
+[Stationary policies](POLICY.md) compares the optimal loss of
+a finite inverse policy with one increment of the trit
+density. It gives faster than polynomial convergence as the
+window grows, including at the critical tilt for atoms.
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.
