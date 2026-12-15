@@ -308,3 +308,70 @@ rational points.
 [C]: https://github.com/GettysburgResearch/collatz/blob/20b078a76ecd09b2a12f22e931da2d972ed71821/research/integer-fibres-20261212/spectrum/CUTS.md
 [A]: https://github.com/GettysburgResearch/collatz/blob/20b078a76ecd09b2a12f22e931da2d972ed71821/research/integer-fibres-20261212/spectrum/AFFINE.md
 
+
+## 6. Excluding entire neighborhoods of rational addresses
+
+There is a deterministic sequence $D_n$ growing faster than
+$n^C$ for every fixed C such that the following holds, with
+$\theta=\sum_{i\ge0} w_i2^{-i-1}$.
+
+$$
+ \boxed{\displaystyle
+ \lim_{B\to\infty}\limsup_{n\to\infty}
+ \Pr\left\{\exists a/d\in[0,1],\ 1\le d\le D_n,\quad
+ |\theta-a/d|\le 2^{-B\sqrt n\,(1+\log_2 d)}
+ \ \middle|\ \mathcal D_n\right\}=0 .}                            \tag{11}
+$$
+
+In particular every polynomial bound on d works, with the
+displayed neighborhood for **each** d. The point is that even
+a denominator with potentially large multiplicative order has
+very short period once enough initial digits pass the finite
+test. We also need a sharper length estimate than substituting
+that period directly in (1).
+
+Write $\mathcal L_h$ for the passing words in [Z]. Choose integers
+$H_n$ with $H_n/\log n\to\infty$, $H_n\le n^{1/4}$ and
+$\max_{1\le h\le H_n}|\mathcal L_h|\le n^{1/4}$ for all
+sufficiently large n. This is possible by the zero entropy bound,
+first taking any constant times $\log n$ and then diagonalizing
+upwards. Use $D_n=2^{H_n-1}$.
+
+Take a reduced fraction in the event of (11), and put
+$h=\lceil\log_2 d\rceil+1$, $J=v_2(d)$. For fixed $B\ge1$
+there are at least
+$$
+            M=\left\lfloor(B/2)\sqrt n(1+\log_2 d)\right\rfloor
+$$
+common initial digits of $\theta$ and a suitable expansion of
+$a/d$ for all large n. Indeed a different endpoint of a binary
+cell of depth M lies at distance at least $1/(d2^M)$ from
+the rational. At a dyadic value choose the expansion on the
+appropriate side, including the actual expansion in case of
+equality. In that case the rational has period one after J.
+
+For the nondyadic case consider the complete remainders
+$\{2^{J+i}a/d\}$ for $0\le i\le|\mathcal L_h|$. Each has a
+passing initial word of length h, since these words are factors
+of the common prefix ($J+|\mathcal L_h|+h\le M$). Two such
+words agree, so the remainders coincide by spacing $1/d$ and
+$2^{-h}<1/d$. Multiplication by two is invertible modulo the
+remaining odd denominator. Thus the period P starting at J is at
+most $|\mathcal L_h|$. This proves $P,J\le n^{1/4}$.
+
+Run §§2–5 with $A=1$. Keep all passing candidates with these
+bounds on $P,J$, using the denominator $d'$ in lowest terms of
+the infinite rational expansion of each candidate. In (4) the
+choice of s now satisfies
+$$
+         s\le(\lceil\log_2 d'\rceil+3)(k+1)+P .
+$$
+Indeed the positive correction $1-\alpha$ has denominator at
+most $d'$, so the bound on halvings from below 2 uses this
+logarithm. Rounding up still costs at most P. The negative
+correction already has $q_s=s$. Consequently if the event of
+(11) holds then a candidate provides all the probes, since
+$M\ge J+s$ for $k\le\lceil RD\sqrt n\rceil$ and B large enough
+depending only on R and D. The family argument from (5) onward
+is unchanged, proving (11).
+
