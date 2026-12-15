@@ -126,4 +126,3 @@ $$
 This is summable since $m_j\ge2^{cj}$ eventually. This proves (3).
 
 The obstruction left here is quantitative. The simple-path packing controls the total toll but gives no strict upper bound below one for the exponent in (2). Conversely the positive density of the whole component does not force divergence of the sum in (1) for any individual date.
-

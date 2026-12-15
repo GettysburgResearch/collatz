@@ -181,7 +181,7 @@ can be used in this last statement.
 Suppose C is escaping. For every $\epsilon_0>0$,
 $$
  \lim_{c\uparrow1/\mu}\ \limsup_{n\to\infty}
-  \Pr\left\{ I_C,\ 
+  \Pr\left\{ I_C,\,
        \left|D_L/\sqrt n-(\gamma/\mu)V_n\right|>\epsilon_0
                                   \ \middle|\ A_J\right\}=0 .      \tag{7}
 $$
@@ -201,7 +201,7 @@ we can therefore ensure the following exception bound for
 any prescribed $\lambda>0$, choosing z and then a constant H
 independently of N:
 $$
-   \Pr\{X\in C,\ 
+   \Pr\{X\in C,\,
         \text{no visit to z at a time within }
                     H\sqrt N\text{ of }N/\mu\}\le\lambda .         \tag{8}
 $$
@@ -349,4 +349,3 @@ first equality in (9). The second follows by successive
 differences since $H_k-H_{k-1}=\sum_{d_C\ge k}p_C^2/d_C$.
 The shortcut has only the standard cycle of length two
 as observed in MEETING.
-

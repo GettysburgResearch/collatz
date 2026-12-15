@@ -53,4 +53,3 @@ if __name__ == "__main__":
     n = check_ray()
     check_integral()
     print(f"37 period inversions, {n} ray shifts, 3 Gaussian integral checks")
-

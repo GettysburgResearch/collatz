@@ -223,4 +223,3 @@ which cycles through all six residues modulo nine. Thus
 the trit state is still determined by the parity past. In
 forward time the Markov property leaves exactly the entropy
 $F$ per label given that past.
-

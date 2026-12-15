@@ -47,4 +47,3 @@ def levels(n):
 if __name__ == "__main__":
     for n in (3, 6, 9):
         levels(n)
-

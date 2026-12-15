@@ -87,4 +87,3 @@ if __name__ == "__main__":
         for odd in range(length//2+1, length):
             cycle_test(length, odd)
     print("Row, alignment and exact vanishing checks passed,", check_rows(), "lags.")
-

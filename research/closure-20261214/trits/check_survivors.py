@@ -82,4 +82,3 @@ if __name__ == "__main__":
     coefficients()
     for d in range(1, 8):
         check(d)
-

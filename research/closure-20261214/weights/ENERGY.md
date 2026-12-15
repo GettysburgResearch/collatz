@@ -479,4 +479,3 @@ inequality for the $\ell^d$ norm proves (1) for these $d$.
 [check_energy.py](check_energy.py) checks finite phase splits,
 dyadic shifts, the last-run arithmetic and the relation to
 the terminal sign. It does not test the asymptotic bounds.
-

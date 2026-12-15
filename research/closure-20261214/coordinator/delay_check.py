@@ -43,4 +43,3 @@ if __name__ == "__main__":
                 assert strict(k,y)>0
         diffs = [abs(rho(k,y%m)-rho(k-1,y%(m//3)))/y for y in range(1,m+1)]
         print(k-1, diffs.index(max(diffs))+1, float(max(diffs)))
-

@@ -95,4 +95,3 @@ if __name__ == "__main__":
     count, shifts = lifted(146, 8, 18)
     assert shifts >= {0, 1, 2, 3}
     print("extra-shift fixture", count, "comparisons, shifts", sorted(shifts))
-

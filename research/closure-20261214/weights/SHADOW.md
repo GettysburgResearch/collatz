@@ -105,4 +105,3 @@ For a positive path with $N$ departures in the repeated word $11110111000$, (2) 
 For contrast, on the cycle $5,7,10$ the check gives $G=0$ and $V_i$ equal to the cycle site with the extra origin 9 at the even phase. This agrees with [SEPARATED](../algebra/SEPARATED.md) on the corresponding positive words. The cycle of 17 shows how differently the comparison can behave when the spacing condition is dropped.
 
 [check_shadow.py](check_shadow.py) certifies the small-input tests, verifies the table and compares (2) with unrestricted finite positive inverse trees. These are finite-endpoint statements. Extending a positive path to a later endpoint can change the maximizing ancestors.
-

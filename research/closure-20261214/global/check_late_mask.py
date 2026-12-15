@@ -64,4 +64,3 @@ if __name__ == "__main__":
         for d in (0, 1):
             check_indices(n, 7*n+d)
     print("Signed grade polynomials and all alias indices passed.")
-

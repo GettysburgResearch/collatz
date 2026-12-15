@@ -47,4 +47,3 @@ def finite():
 if __name__ == "__main__":
     constants()
     finite()
-

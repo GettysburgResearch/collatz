@@ -65,4 +65,3 @@ if __name__ == "__main__":
     for v in range(128):
         assert word(8*v + 4, 3)[0] == word(8*v + 5, 3)[0] == 3*v + 2
     print("First passage, affine lift, count and forbidden-bracket checks passed")
-

@@ -73,4 +73,3 @@ def scan(n):
 if __name__ == "__main__":
     for n in range(1, 9):
         scan(n)
-

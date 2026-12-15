@@ -171,4 +171,3 @@ $$
                 0\le j<\ln(A/B)/\nu-\epsilon\ln A,
 $$
 a cone length $2N-h-1-j$ places the minimum in $(B,A]$. The single-row estimate [MINIMUM (7)](MINIMUM.md) applies uniformly since all shifts are $O_s(\ln N)$. Summing gives a lower bound of $(f(0)+o(1))(\ln(A/B)/\nu-\epsilon\ln A)/\sqrt N$ for small fixed $\epsilon$. Let $\epsilon$ go to zero, and then let $r$ decrease to zero for the endpoint case. The unresolved upper bound at small scales is exactly where extremely long ordinary residual times could enter.
-

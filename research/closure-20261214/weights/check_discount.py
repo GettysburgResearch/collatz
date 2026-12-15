@@ -86,4 +86,3 @@ if __name__ == "__main__":
     check_discount(Fraction(4, 3), 128)
     check_discount(Fraction(7, 5), 256)
     check_capped(128, 10)
-

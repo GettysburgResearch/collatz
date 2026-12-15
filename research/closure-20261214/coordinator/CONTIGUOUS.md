@@ -104,4 +104,3 @@ For a change of measure the upper-range separating event remains typical by abso
 This proves a block result with a fixed proportional margin. It does not replace a moving inverse address of size $2^{\Theta(t)}$ by a fixed address. The factor $X/2^l$ and the multiplicity in §3 explain the limitation. Even at a fixed y the theorem does not assign an accurate relative probability to an exponentially rare individual reading. The ordinary forward parity path of a specified x can be exactly such a reading.
 
 [contiguous_check.py](contiguous_check.py) tests the inverse-word factor, the class mean and the grouped multiplicity with exact arithmetic.
-

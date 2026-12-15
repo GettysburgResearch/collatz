@@ -250,4 +250,3 @@ The choice of subsequences and segments can even be made
 from different orbit families tending to the **same** $\mu$.
 This gives the dependence of the strict gain on $\mu$ alone.
 No uniformity over all ergodic laws is implied.
-

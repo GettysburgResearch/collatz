@@ -323,4 +323,3 @@ law it is eventually absent almost surely. This proves the
 claim with an almost sure eventual limit of computable tables.
 No assertion that these finite scales are useful computationally
 follows from the construction.
-

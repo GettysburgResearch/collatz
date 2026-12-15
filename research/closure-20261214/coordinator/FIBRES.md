@@ -31,7 +31,7 @@ Use binary logs throughout and $\gamma=\log_2 3$. Fix any length L and any funct
 
 * If $H(a)<L\gamma/2$, for every fixed $B>0$,
 $$
- \sup_{x\in\mathbb Z_{>0}}\ 
+ \sup_{x\in\mathbb Z_{>0}}\,
  f(x)\left\|{\cal L}_{\mathbb P_x}(\mathcal O_{\ge n})
                -a^{\otimes\mathbb N}\right\|_{\rm TV}
                            \ll_{\psi,B}(1+n)^{-B}.                 \tag{2}

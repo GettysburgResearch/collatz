@@ -77,4 +77,3 @@ if __name__ == "__main__":
             checked += 2**(2*k)
         print("n =", k, "signed numerators", scores)
     print("Inputs checked", checked)
-

@@ -238,4 +238,3 @@ has only absolute precision and cannot replace its
 relative counterpart in that tilted range.
 
 [T]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/riemann/TERNARY_TRACE.md
-

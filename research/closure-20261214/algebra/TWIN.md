@@ -132,4 +132,3 @@ $$
 This loses a positive fraction of N in odd count at the shorter shortcut test. On the odd clock put $n=q(w)$. To obtain the last n odd departures the candidate must include these N bits and at least $n-q(f)\gg N$ earlier bits. Hence it loses a positive fraction of N in elapsed clock there too. This establishes §1.
 
 The signed calculation is used only on a finite lifted cylinder. It does not supply an infinite positive orbit, and a target allowed to leave these cylinders need not exhibit the obstruction.
-

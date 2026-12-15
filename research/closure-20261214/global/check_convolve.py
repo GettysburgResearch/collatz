@@ -41,4 +41,3 @@ if __name__ == "__main__":
         for s in (Fraction(0), Fraction(22, 7), Fraction(-39, 13)):
             check_lifts(grades, s)
     print("Balanced supports and shifted lift enumeration passed.")
-

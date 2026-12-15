@@ -116,4 +116,3 @@ if __name__ == "__main__":
     print("binomial lap terms", verify_laps())
     verify_edges()
     print("binomial edges passed")
-

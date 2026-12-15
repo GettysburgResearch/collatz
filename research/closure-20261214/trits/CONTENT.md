@@ -27,7 +27,7 @@ Choose $M\le N$ with $N-M\le2$ of the form $n+\lfloor n^{1/3}\rfloor$ so that th
 $$
  \begin{split}
    x_j(v)&=\lfloor 2^{S_j^*}(y-v)\rfloor,\\
-   I_{j,d}(v)&={\bf1}_{\{T^{t_j}(x_j(v)+d)=y,\ 
+   I_{j,d}(v)&={\bf1}_{\{T^{t_j}(x_j(v)+d)=y,\,
         Q_{t_j}(x_j(v)+d)=j,\ \text{strict reverse word}\}},\\
    D_d(v)&=\sum_j p(\theta_j) I_{j,d}(v),\qquad E_d=\{D_d>0\}.
  \end{split}

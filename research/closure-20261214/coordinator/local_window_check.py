@@ -47,4 +47,3 @@ def check_scales():
 
 if __name__ == "__main__":
     print("independent lifts", check_lifts(), "cell phases", check_scales())
-

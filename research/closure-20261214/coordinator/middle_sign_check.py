@@ -58,4 +58,3 @@ if __name__ == "__main__":
     for i in range(1, 10):
         gap_table(2*i)
     print("signed trajectories", sum(check(n, 4096) for n in range(1, 17)))
-

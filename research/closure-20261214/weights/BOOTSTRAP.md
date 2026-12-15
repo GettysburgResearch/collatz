@@ -287,4 +287,3 @@ constants follow from PACKETS §5.
 finite graded packet decomposition and the shifted graded
 intercept identity. It does not test limiting estimates or
 give a numerical threshold.
-

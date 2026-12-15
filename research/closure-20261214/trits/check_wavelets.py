@@ -72,4 +72,3 @@ def check_arms():
 
 if __name__ == "__main__":
     print(check_landings(), "exact zeros,", check_arms(), "signed probes")
-

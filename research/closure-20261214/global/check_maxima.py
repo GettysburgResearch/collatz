@@ -50,4 +50,3 @@ if __name__ == "__main__":
         window(n)
     comparison()
     print("Effective phases, parity windows and norm identity passed.")
-

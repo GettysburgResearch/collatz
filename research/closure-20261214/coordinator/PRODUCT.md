@@ -34,7 +34,7 @@ $$
   0.4t\le Q_t(x)\le0.6t,\qquad
   0\le\beta=T^t x-3^{Q_t(x)}2^{-t}x\le X^\delta
 $$
-for any sufficiently small fixed $\delta>0$, with $c_0=c_0(\delta)>0$. Use the parity bijection and the bounded $3/4$ moment of $\beta$ in [COVER §1](COVER.md). For these inputs $y=T^t x$ lies between $X^{0.6}$ and $X^{0.97}$ for large $X$. On a dyadic block $Y\le y<2Y$ the number of such inputs for any given $y$ is $O((1+\log X)X^{1+\delta}/Y)$, by fixing $Q_t$ and solving the displayed affine relation with the indicated error. 
+for any sufficiently small fixed $\delta>0$, with $c_0=c_0(\delta)>0$. Use the parity bijection and the bounded $3/4$ moment of $\beta$ in [COVER §1](COVER.md). For these inputs $y=T^t x$ lies between $X^{0.6}$ and $X^{0.97}$ for large $X$. On a dyadic block $Y\le y<2Y$ the number of such inputs for any given $y$ is $O((1+\log X)X^{1+\delta}/Y)$, by fixing $Q_t$ and solving the displayed affine relation with the indicated error.
 
 Induct on the number of times the exponent $0.98$ is multiplied into itself. At exponent one the claim with threshold $X$ follows from the single block, using for instance $\delta=0.01$. Given the bound at exponent $\gamma\le1$ with saving $c$, any good-block input at $X$ failing the bound at exponent $0.98\gamma$ must land in a failing block at exponent $\gamma$, since $Y^\gamma\le X^{0.97\gamma}$. There are $O(Y^{1-c})$ such outputs per dyadic block. The preimage estimate summed over these blocks costs $O((1+\log X)^2 X^{1+\delta-0.59c})$. Choose $\delta<0.2c$ and add the exceptional inputs in the first block. This gives another positive power saving. A finite iteration proves the assertion.
 

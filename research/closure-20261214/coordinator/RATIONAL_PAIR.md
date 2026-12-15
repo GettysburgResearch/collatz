@@ -125,4 +125,3 @@ $$
 This proves the second part and completes (1). The argument does not require the starts to have exact denominator $3^q$.
 
 The arithmetic identities used here and the application to real fibres are tested in [rational_pair_check.py](rational_pair_check.py).
-

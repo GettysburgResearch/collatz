@@ -106,4 +106,3 @@ if __name__ == "__main__":
     check_tangents()
     totals = [inspect(y) for y in range(1, 30) if y % 3]
     print("gap words, nonempty weak prefixes", *map(sum, zip(*totals)))
-

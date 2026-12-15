@@ -100,4 +100,3 @@ It has **no adjacent zeros**. Thus avoiding adjacent zeros alone does not force 
 An adjacent-zero obstruction is simpler. At any occurrence of $100$ on a trajectory, the starting integer $y$ of that word and $y-1$ merge with equal odd counts in three steps. Indeed $y=8b+5$, and the two paths $100$ and $001$ both end at $3b+2$. Consequently a trajectory of successive least ordinary representatives within their own corrected levels would have to avoid both this pattern and the 32-letter one. These necessary restrictions do not establish absence of a positive trajectory. Nor do (2) or (5) by themselves bound the portion of a general level lying above the cut.
 
 [check_branch.py](check_branch.py) compares the classification with exhaustive finite incoming trees, the invariant with all four transition formulas, and the explicit collisions with direct iteration.
-

@@ -80,4 +80,3 @@ In particular $\alpha_n(j)=n^{-1} e^{\mathrm i\theta_n j}$ for $n<j\le2n$, zero 
 The argument for (2) is a consequence of the source estimates tested in [source.py](source.py). The additional [finite checks](three_dates.py) verify the block and overlap arithmetic, including different possible cycle periods, independent of the asymptotic inputs.
 
 [R]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/riemann/RECORD_CONES.md
-

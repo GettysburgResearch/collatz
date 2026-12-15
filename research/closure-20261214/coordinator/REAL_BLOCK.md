@@ -59,4 +59,3 @@ For the sampled prefix, $-\log_2 P(I_s)=\gamma Q_s+O_{\Pr}(\log(2+t))$ at $s=a,t
 $\gamma(Q_t-Q_a)+O_{\Pr}(\log(2+t))$. The actual count increment differs from a fair count by a tight quantity. Use the event that conditional information is at most $m-t^{1/4}$ as in CONTIGUOUS §5. This proves the upper range and the transition lower bound. Approximation by a density on a fixed prefix gives the claimed absolutely continuous changes as there.
 
 In particular the comparison here is **averaged over** the revealed prefix, even when its length grows linearly with t. Either conditional law may be singular on the full tape. Neither TV assertion allows an extra condition on a prescribed second coordinate of vanishing probability.
-

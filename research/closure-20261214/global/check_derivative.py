@@ -61,4 +61,3 @@ if __name__ == "__main__":
     for depth in range(1, 100):
         binomial_differences(depth)
     print("Finite translated trit measures and count boundaries passed.")
-

@@ -374,4 +374,3 @@ correction already has $q_s=s$. Consequently if the event of
 $M\ge J+s$ for $k\le\lceil RD\sqrt n\rceil$ and B large enough
 depending only on R and D. The family argument from (5) onward
 is unchanged, proving (11).
-

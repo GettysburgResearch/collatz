@@ -386,4 +386,3 @@ at an ergodic limit allows a single exceptional word,
 precisely the size of obstruction in START.
 
 [E]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/trit/ERGODIC.md
-

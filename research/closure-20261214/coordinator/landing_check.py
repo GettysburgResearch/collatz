@@ -90,4 +90,3 @@ if __name__ == "__main__":
     print("rational logarithm inequalities passed")
     for floor in [17, 113, 10**12 + 1]:
         print(floor, check(floor, floor+100000, 16))
-

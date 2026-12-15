@@ -81,4 +81,3 @@ if __name__ == "__main__":
     check_orbits()
     check(32, 9)
     check(71, 8)
-

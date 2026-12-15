@@ -86,4 +86,3 @@ if __name__ == "__main__":
                     for N in (16, 22, 27, 30) for a in (1, 2, 5))
         print("cycle", c[0], "G", data[0], "H", data[1],
               "bits", data[-1], "positive rows", count)
-

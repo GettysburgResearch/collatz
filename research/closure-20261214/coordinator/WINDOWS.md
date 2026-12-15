@@ -92,4 +92,3 @@ This proves the entropy claim, with L equal to $|W|$.
 Given W the last m letters consist of a known part, possibly empty, and the last $\min(m,(t-L)_+)$ letters in a strict prefix of length $(t-L)_+$. Its comparison process can be taken fair with a law independent of W. The positive excess of marginal information over conditional information is at most $-\log\Pr(W)$, simultaneously for every m. In the other direction a likelihood ratio bound gives a tail $2^{-h}$ for excess above h at each m, so the expected maximum costs $O(\log(2+t))$. For entropy alone the difference is between zero and $\mathsf H(W)$. This proves (1) and (2).
 
 The distinction between the size of L and the information in W is important. If an integer travels for an extremely long time before first arriving at y, recording the start can be cheap regardless of the duration. The next note [DELAY](DELAY.md) relates this to time bounds.
-

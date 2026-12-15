@@ -51,4 +51,3 @@ if __name__ == "__main__":
     increments()
     blocks()
     print("Exact row increments, block overlaps and cycle checks passed.")
-

@@ -83,4 +83,3 @@ Indeed on these dates the least start necessarily wins and there is no repeat. T
 The test of §4 can omit escapes that spend time at low heights infinitely often. [RAYS](RAYS.md) gives a universal construction with expanding first exits, allowing longer jumps. Neither construction proves extinction.
 
 [check_discount.py](check_discount.py) compares both inverse algorithms with exhaustive incoming trees on bounded examples, checks prefix optimality and verifies the retained edges, with exact rational comparisons.
-

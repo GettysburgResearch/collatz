@@ -164,4 +164,3 @@ The bracket is positive. At earlier horizons of this stage follow the previously
 At every stage, (6) fails for every history. As $n,L\to\infty$ we have $\log_3(1+|Z_0|)=o(n)$, proving the second line of (1). Choose K successively with $u/d\to0$ and large enough to allow at least two distinct good child cylinders at each node. For instance keep two and iterate. The nested binary family gives a perfect set.
 
 The random extension here occupies only a controlled portion of the clock. A path that follows the all-ones stretch can pay for slow progress later. A path that tries to do well at the first signed cut loses that stretch or must use a different negative cycle. The count (7) handles that option as well.
-

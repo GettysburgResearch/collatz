@@ -111,4 +111,3 @@ $$
                          A_W\Lambda(X_{|W|}).
 $$
 The empty word is included. On the right choose W from these terms with their normalized weights, put $L=|W|$, and continue by the strict law at its endpoint. This is a finite mixture since $|W|\le35q/22$. In §3 the small cuts all obey the grade bound and the V sum uses (6) of [T][T] through grade q. Thus the same proof applies with $H_q$ and this law, including (4) with these substitutions. This normalization may be very large. An additive error $o(n^{-1/2})$ in (1) does not assert small relative error when the delayed kernel itself is much smaller than $n^{-1/2}$.
-

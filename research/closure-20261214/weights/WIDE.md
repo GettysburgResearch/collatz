@@ -114,4 +114,3 @@ $$
 Here all positions needed for the two-bit tests are present, since $M+1\le n$. Iterate through the zero markers. The next row is always in class 2 modulo six, on which the projection of LEADING is the identity, giving (1) before and after compression. The successive powers through $H$ therefore have single, distinct, strictly increasing supporting indices. This completes the proof.
 
 The count permits an exponentially thin set of ordinary starts and controls a finite initial stretch at each. It leaves open how every fixed start could eventually be eliminated.
-

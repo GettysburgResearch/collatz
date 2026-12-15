@@ -56,4 +56,3 @@ def check(n):
 if __name__ == "__main__":
     total = sum(check(n) for n in range(1, 13))
     print(f"checked {total} adjacent pairs, {4*total} finite class means")
-

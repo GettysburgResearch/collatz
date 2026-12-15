@@ -204,4 +204,3 @@ $s\ge0$ from $2/3$ to zero. Finally $\log Z_j(e^u)/j$ tends to
 $-\log(1-e^u/3)$ near zero by (5), with derivative $1/2$ there.
 Exponential Markov bounds at small positive and negative u give
 the asserted tails.
-

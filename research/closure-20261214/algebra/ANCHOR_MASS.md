@@ -127,4 +127,3 @@ by the bound on the mark. From reflection and the central limit theorem the law 
 ## 4. Open step and replay
 
 Equation (1) is a common-target reformulation. It does not supply the lower bound $\nu$ or a way to rule out (2). In particular replacing the exact surplus-h terminal set by all walks positive through a long finite prefix would lose the specified terminal state. [anchor_mass.py](anchor_mass.py) checks the finite profile decompositions, the shifted first-arrival recurrence and the correspondence at four. The asymptotic laws use the written proofs.
-

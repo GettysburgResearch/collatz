@@ -74,4 +74,3 @@ def strict_tests():
 
 if __name__ == "__main__":
     print("class vectors", means(), "labels", labels(), "score cuts", strict_tests())
-

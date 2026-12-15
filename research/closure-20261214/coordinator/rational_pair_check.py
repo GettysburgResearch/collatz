@@ -74,4 +74,3 @@ def test_fibres():
 
 if __name__ == "__main__":
     print("rational grid offsets", test_grids(), "inverse weights", test_fibres())
-

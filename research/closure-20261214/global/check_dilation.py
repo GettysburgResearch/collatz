@@ -50,4 +50,3 @@ if __name__ == "__main__":
         words(n)
     compare()
     print("Discrete parity dictionary, adjacent signs and norm checks passed.")
-

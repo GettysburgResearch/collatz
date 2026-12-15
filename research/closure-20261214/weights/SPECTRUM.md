@@ -212,4 +212,3 @@ escaping component.
 
 [check_spectrum.py](check_spectrum.py) verifies the finite cone
 decomposition and weighted width bound on exact predecessor trees.
-

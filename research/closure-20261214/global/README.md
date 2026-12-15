@@ -101,4 +101,3 @@ and endpoint collisions see [COMPACT.md](COMPACT.md),
 [INTERVALS.md](INTERVALS.md) and [SATURATION.md](SATURATION.md).
 
 [P]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trace/PRIMITIVE.md
-

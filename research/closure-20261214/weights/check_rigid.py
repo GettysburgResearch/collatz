@@ -93,4 +93,3 @@ def check_map(N):
 if __name__ == "__main__":
     print("inverse trees", check_trees(14))
     print("retained edges", check_map(100000))
-

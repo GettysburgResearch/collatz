@@ -90,4 +90,3 @@ is $3^k P(z_i)$ by the common future, with precisely the k of (1). The product c
 These properties hold on **all finite words** in this language. To count gap words of length n, split by the last letter. One obtains the Fibonacci recurrence with counts 1 and 2 at lengths zero and one. Each finite word has arbitrarily large ordinary positive realizations by trit lifting or the parity dictionary. The proof does not put all prefixes on one fixed positive integer. Excluding that possibility would require an additional argument.
 
 [separated.py](separated.py) checks the layer inequalities and the complete equality cases on finite unrestricted inverse trees.
-

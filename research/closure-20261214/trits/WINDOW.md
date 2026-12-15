@@ -47,7 +47,7 @@ arithmetic averages. Define $J_{n,c}=n^{3/2}\mathbb E_a Z_{n,c}(a)^2$.
 $$
  \boxed{\displaystyle
     \text{every positive integer reaches one}
-                \ \Longleftrightarrow\ 
+                \ \Longleftrightarrow\,
                  \liminf_{n\to\infty} J_{n,c}=0 .}                 \tag{1}
 $$
   In the convergence case the limit is zero. In case of any

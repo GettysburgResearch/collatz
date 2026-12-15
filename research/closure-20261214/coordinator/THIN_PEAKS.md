@@ -63,4 +63,3 @@ Use [LOCAL_WINDOW (6)](LOCAL_WINDOW.md) directly on the interval $[1,Ry]$ in the
 ## 4. Cycles
 
 If there are no extra cycles, (3) and PEAKS immediately give (1). Otherwise let y be the minimum of an extra cycle and choose a fixed odd nonperiodic trit unit z with $Sz=y$, as in PEAKS. From z go to y, then make i full laps for $0\le i\le c\sqrt g$ with fixed $c>0$. Write j for the number of shortcut steps used and r for their odd count. Now $j=O_y(\sqrt g)$, $r\le j$. Prepend strict records of length $2g-j$ and grade $g-r$ into z in the required progression. By (2), PEAKS (4) and the central binomial lower bound, each such family contributes $\gg_{y,z,c}1$ to $A_g(y;b,M)$. The families are disjoint since a given x visits z at most once. Consequently the maximum in (1) is at least a positive constant times $\sqrt g/Y\to\infty$.
-

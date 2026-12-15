@@ -47,4 +47,3 @@ if __name__ == "__main__":
     check_window()
     overlaps = sum(check_start(x) for x in range(3, 10001))
     print("Full partition and log-window checks passed, overlap cases", overlaps)
-

@@ -92,4 +92,3 @@ if __name__ == "__main__":
         for q in range(length // 2 + 1, length):
             count += check_phase(length, q, scaled)
     print("additions and polarization passed, phase labels", count)
-

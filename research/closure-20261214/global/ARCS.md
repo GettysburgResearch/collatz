@@ -261,4 +261,3 @@ is at most $2\pi\mathbb E B_7<7$. Hence on the intervals it
 is below $16/25$. If both rational terms were trivial,
 the frequency restriction in (2) gives $|s|\ge1/2$.
 This completes (2).
-

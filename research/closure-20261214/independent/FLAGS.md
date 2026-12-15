@@ -65,7 +65,7 @@ A fixed coordinate may concentrate on periodic residues during long stretches. T
 
 Suppose $m\ge2$. For each coordinate allow an eligible subset $E_{j,N}$ of its $N$ dates. Assume
 $$
-       \lim_{k\to\infty}\limsup_{N\to\infty}\ 
+       \lim_{k\to\infty}\limsup_{N\to\infty}\,
           \max_{r\bmod2^k}
           N^{-1}\#\{i\in E_{j,N}:X_{j,i}\equiv r\pmod{2^k}\}=0
                             \quad(1\le j\le m).                    \tag{4}

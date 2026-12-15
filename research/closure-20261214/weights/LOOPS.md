@@ -241,4 +241,3 @@ bound at an individual trit target.
 [check_loops.py](check_loops.py) checks the integer return,
 the graded carry bounds and the prefix-suffix comparisons
 at small sizes.
-

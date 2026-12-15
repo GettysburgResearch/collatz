@@ -294,4 +294,3 @@ profile statistic on the right of (9) in place of the
 conditional probability. The global full-circle energy in
 [SYNTHESIS (5)](../global/SYNTHESIS.md) alone cannot
 identify these local measurements.
-

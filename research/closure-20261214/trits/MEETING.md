@@ -346,4 +346,3 @@ the remaining upper bound, completing (1)–(3).
 [C]: https://github.com/GettysburgResearch/collatz/blob/20b078a76ecd09b2a12f22e931da2d972ed71821/research/integer-fibres-20261212/spectrum/CUTS.md
 [T]: https://github.com/GettysburgResearch/collatz/blob/804b0170ac090082ec214586bd2674dacc4f116f/research/trace-fibres-20261213/sampling/TWIST.md
 [E]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/riemann/RECORD_CONES.md
-

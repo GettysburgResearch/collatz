@@ -160,4 +160,3 @@ arbitrarily many successive lifts.
 [check_exceptional.py](check_exceptional.py) checks the
 integer alternatives and the injectivity assertion on
 finite samples.
-

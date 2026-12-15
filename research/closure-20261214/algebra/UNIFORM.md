@@ -95,4 +95,3 @@ It follows that $\sum_{i=1}^n M_i^{-1}\le B$ uniformly. On shortcuts include the
 For $1\le i\le n$ we have $1/M_i=(M_n/M_i)/M_n\ge c_1/M_n$ by the uniform factor lower bound, with $c_1=\min(1,c/K)$. Hence $M_n\ge c_1 n/B$. Pick a fixed block length large enough that this is at least two. Concatenating these blocks and the bounded final remainder proves condition 2.
 
 This criterion does not force expansion on an entire ordinary escaping component. In particular a ratio bound at a single launch, uniform only in the endpoint time, does not provide the factor hypothesis. [uniform.py](uniform.py) replays the strict cut and interval bound on finite trees.
-

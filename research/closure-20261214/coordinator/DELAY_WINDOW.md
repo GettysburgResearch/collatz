@@ -78,4 +78,3 @@ $$
              b/t=\mu(1-\max(\lambda,\alpha))_+
 $$
 up to a fixed margin, and $\mathsf H_{y_j}(I_t)/t$ tends to $\mu(1-\lambda)_+$. Even exponentially growing y are covered. The moving loss is a direct reading of the number of elapsed steps, including on a hypothetical orbit of zero exponential speed.
-

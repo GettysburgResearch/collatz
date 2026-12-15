@@ -236,4 +236,3 @@ two admit only the standard positive cycle.
 
 [check_filters.py](check_filters.py) checks short sign words
 and the elementary order bound on finite ranges.
-

@@ -135,4 +135,3 @@ The proof applies also to step one with precisely the same choices. Subtract the
 For $a=0$, (2) in particular supplies an actual central strict path at every trit unit with any prescribed terminal string of length $l<(\mu/\gamma)n$ by a fixed margin. At $n=2q$ the available number of trits per odd step is $2/\gamma-1=0.261859\ldots$. This concerns exact raw counts and includes exponentially small target proportions. There is no assertion of prescribed parity bits for a **fixed** forward start. There remain exponentially many prospective sources per class in the interior of the range.
 
 [local_window_check.py](local_window_check.py) checks the independent trit lift in (4), the scale cancellation and the circle identity (8), including negative offsets in the base representation.
-

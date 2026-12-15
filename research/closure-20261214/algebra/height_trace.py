@@ -100,4 +100,3 @@ if __name__ == '__main__':
     for target in range(1, 61):
         verify(target, 15)
     print("joint barriers and minimum cut verified, 60 targets, heights 1-6, lengths 1-15")
-

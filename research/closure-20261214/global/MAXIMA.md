@@ -352,4 +352,3 @@ checks of the effective phase sign, the window length and
 the two-value comparison.
 
 [C]: https://github.com/GettysburgResearch/collatz/blob/20b078a76ecd09b2a12f22e931da2d972ed71821/research/integer-fibres-20261212/spectrum/CUTS.md
-

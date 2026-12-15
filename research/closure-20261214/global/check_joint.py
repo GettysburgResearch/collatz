@@ -83,4 +83,3 @@ if __name__ == "__main__":
     for n in range(1, 9):
         check_energy(n)
     print("Both scaled carry cases and exact signed-energy comparisons passed.")
-

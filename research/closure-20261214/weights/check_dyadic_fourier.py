@@ -89,4 +89,3 @@ if __name__ == "__main__":
     print("checked high-valuation decoding through H=6")
     for n in range(1, 5):
         test(n)
-

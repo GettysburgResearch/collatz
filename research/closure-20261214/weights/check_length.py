@@ -53,4 +53,3 @@ if __name__ == "__main__":
             assert a[1] >= b[1] >= c[1]
             print("penalty", p, "horizon", n, "counts", *(r[0] for r in results))
             winner.cache_clear()
-

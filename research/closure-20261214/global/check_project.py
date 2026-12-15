@@ -71,4 +71,3 @@ if __name__ == "__main__":
     for n in range(1, 9):
         check(n)
     print("Affine spacing, suffix and scanner identities checked through 8 bits.")
-

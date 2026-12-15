@@ -414,4 +414,3 @@ proving equality.
 
 [check_singular.py](check_singular.py) checks the reversal,
 affine updates, and some finite matching decisions.
-

@@ -79,4 +79,3 @@ $$
 The sum is over the chosen roots of this component. The extension to negative j costs $o(1)$ by the late date condition. Use the absolute-difference version of (4) with $D=1$, and the elementary integral for the distance between equal-variance translated Gaussians. The step from sums to integrals costs $o(1)$ by the same variation estimate. Removing the root truncation proves (2) for these smoothed samples. Approximate the original uniform law as in §2, using contraction of sum norm under deterministic maps, to conclude.
 
 [P]: https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/ramanujan/PAIR.md
-

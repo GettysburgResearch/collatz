@@ -149,4 +149,3 @@ def check(m, n):
 if __name__ == "__main__":
     check(5, 300)
     check(8, 900)
-

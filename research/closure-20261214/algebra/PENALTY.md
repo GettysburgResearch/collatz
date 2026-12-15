@@ -9,7 +9,7 @@ $$
 such that outside it one has
 $$
      \boxed{\quad
-      \liminf_{n\to\infty}\ 
+      \liminf_{n\to\infty}\,
          \inf_{\text{all paths from }y}
          \frac1n\#\{1\le j\le n:T_j-t_j(y)\ge L\}
                         \ \ge\ \exp(-CL).
@@ -54,4 +54,3 @@ such words with too few successes. Each word determines the first n trits of eve
 Outside this set all sufficiently long prefixes with the indicated cost upper bound have the required occurrences, uniformly over paths. At a large horizon n consider any path. If every $j\in[\lceil n/2\rceil,n]$ has loss at least L, the desired bound already holds. Otherwise take a j there with smaller loss. By (2) its prefix costs at most $(a+\delta)j$ for large n. By (3) the disjoint occurrences therefore give at least $pj/(4m)\ge pn/(8m)$ distinct dates with loss at least L. Absorbing the factor m into the absolute exponential proves (1).
 
 This statement permits paths of asymptotically optimal speed. A positive frequency of fixed additive losses is compatible with a mean loss per elapsed step tending to zero. Excluding a bounded-loss path at a positive ordinary target would require an additional argument.
-

@@ -254,7 +254,7 @@ the bounded number of bins and $n+1$ counts. Together with
 §2 this gives some $\kappa>0$ for which
 
 $$
- \Pr\{ I_M(C_0\bmod M)\le(1-\delta)L,\ 
+ \Pr\{ I_M(C_0\bmod M)\le(1-\delta)L,\,
               \text{all typical events hold}\}\le M^{-\kappa} \tag{5}
 $$
 
@@ -333,4 +333,3 @@ digits. It does not show that the extra coordinates have Haar
 law, that they are independent of the parity tape, or that
 a single nonescaping or escaping integer orbit has a
 positive-entropy empirical law.
-

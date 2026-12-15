@@ -375,4 +375,3 @@ n. Consequently the weighted integral is bounded below by
 a positive constant times
 $\sum_{n\ {\rm large}} n^{a-(d-1)/2}$, proving the asserted
 divergence, including the borderline.
-

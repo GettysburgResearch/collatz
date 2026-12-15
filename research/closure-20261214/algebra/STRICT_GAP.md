@@ -93,4 +93,3 @@ Again the bracket is less than one. The signed prefix count includes every negat
 Choose the good children, complete their designated paths by fast supply, and nest the cylinders as in NO_RAY §5. Every limiting target inherits the positive-exponent bound at all horizons. At each stage, every ray has $Q_T<\tau T$ or $Q_L<\tau L$, using integrality and the definition of J. Both lengths tend to infinity. This proves (1).
 
 [strict_gap.py](strict_gap.py) verifies the numerical inequalities by integer powers and checks the finite signed-prefix obstruction and the separation estimate on small cylinders. As in NO_RAY these targets cannot be ordinary positive integers.
-

@@ -86,4 +86,3 @@ def inequalities():
 if __name__ == "__main__":
     inequalities()
     print("total tested leaves", verify_grades())
-

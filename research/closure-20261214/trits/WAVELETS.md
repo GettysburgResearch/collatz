@@ -37,7 +37,7 @@ There is a real constant $c_\psi$, given in (4) below and
 nonzero for some such test, with
 $$
  \boxed{\displaystyle
- \lim_{J\to\infty}\ \limsup_{n\to\infty}\ 
+ \lim_{J\to\infty}\ \limsup_{n\to\infty}\,
     \mathbb E_a\left|
      \frac1J\sum_{j=1}^J W_{M_j}(a)-c_\psi(F(a)-p)
              \right|^2=0 .}                                      \tag{1}

@@ -56,4 +56,3 @@ if __name__ == '__main__':
             for lift in (0, 1, 5):
                 total += verify(w, trajectory(w, lift))
     print(f"{count} words, three lifts each, {total} ancestor comparisons")
-

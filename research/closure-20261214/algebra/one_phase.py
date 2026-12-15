@@ -90,4 +90,3 @@ if __name__ == "__main__":
     print("row values", sum(verify_iteration(n, t) for n in (1, 2, 4, 9)
                             for t in range(3, 10)))
     print("packet cases", sum(verify_packets(n) for n in (1, 2, 4, 9, 20)))
-

@@ -33,4 +33,3 @@ if __name__ == "__main__":
     for d in range(1, 1001):
         check_order(d)
     print("Alternating filters and order bounds passed.")
-

@@ -72,4 +72,3 @@ def verify(y, depth):
 if __name__ == "__main__":
     counts = [verify(y, 15) for y in range(3, 403)]
     print("sites and roots", tuple(map(sum, zip(*counts))))
-

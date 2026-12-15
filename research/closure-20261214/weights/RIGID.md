@@ -144,4 +144,3 @@ Keep the edge if $G(u)\in\mathcal D$. This map runs exactly $L$ odd departures t
 The difficult step left is ordinary termination of this partial injection. The condition on the **frequency** of zeros alone would be weaker than their spacing, and a rare cluster of consecutive zeros is not excluded by large exponential growth.
 
 [check_rigid.py](check_rigid.py) checks finite inverse trees, width, the displacement arithmetic and the expanding partial injection.
-

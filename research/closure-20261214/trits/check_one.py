@@ -82,4 +82,3 @@ if __name__ == "__main__":
     integrals()
     print(f"{pairs} adjacent date checks, {words} rational two-bit checks")
     print("12 numerical Gaussian factors within 1e-10")
-

@@ -203,4 +203,3 @@ and its prefix conditions at small horizons. Vanishing of (1) in
 the limit at zero would exclude escapes. Additional cycles require
 a separate argument, for example their nonzero part of
 [LINEAR (1)](LINEAR.md).
-

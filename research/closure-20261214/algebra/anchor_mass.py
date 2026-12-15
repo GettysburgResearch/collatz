@@ -76,4 +76,3 @@ if __name__ == '__main__':
             killed(target, 14, h)
     total = sum(sections(x, 200) for x in range(1, 20001))
     print("killed recurrence and record sections verified, anchors hitting one:", total)
-

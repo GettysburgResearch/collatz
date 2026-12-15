@@ -77,4 +77,3 @@ if __name__ == "__main__":
             examples += 1
     print(f"{predecessors} odd predecessors, {examples} selected records, "
           f"{2*examples} exact grade and phase identities")
-

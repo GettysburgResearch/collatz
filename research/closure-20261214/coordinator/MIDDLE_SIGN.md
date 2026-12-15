@@ -113,4 +113,3 @@ $$
 The first term accounts for $x=y$. With $j\le2t+1$, $X=2^{10t}$ this tends exponentially to zero. Thus the finite cutoff preserves all conclusions.
 
 [middle_sign_check.py](middle_sign_check.py) checks the finite identity (2), the first-entry cancellation at one and unrestricted-gap weights at small sizes. The estimates above concern the limit, far beyond these checks.
-

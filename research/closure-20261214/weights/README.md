@@ -65,4 +65,3 @@ do not supply values at prescribed ordinary trit addresses.
 
 The accompanying Python scripts check finite identities or
 examples. They do not verify the analytical limits.
-

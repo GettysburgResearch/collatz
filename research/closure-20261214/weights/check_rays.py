@@ -116,4 +116,3 @@ if __name__ == "__main__":
     assert counts[2] > 0
     print("ordinary with larger finite budgets", counts)
     print("synthetic mixed collision", mixed_test())
-

@@ -53,4 +53,3 @@ if __name__ == "__main__":
                 check(period, number, grade)
                 count += 1
     print("Exact periodic corrections and affine lifts passed", count, "cases")
-

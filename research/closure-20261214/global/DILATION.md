@@ -332,4 +332,3 @@ finite dictionary and two-label norm calculations are
 checked in [check_dilation.py](check_dilation.py).
 
 [C]: https://github.com/GettysburgResearch/collatz/blob/20b078a76ecd09b2a12f22e931da2d972ed71821/research/integer-fibres-20261212/spectrum/CUTS.md
-

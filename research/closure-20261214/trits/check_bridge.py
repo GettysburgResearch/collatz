@@ -89,4 +89,3 @@ if __name__ == "__main__":
                 endpoint(k, n, a)
     print("Cleared:", totals[0], "uncleared:", totals[1], "endpoint checks:", 165)
     print("Scores at a=7:", *(str(s) for s in scores[1::2]))
-

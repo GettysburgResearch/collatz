@@ -306,4 +306,3 @@ $1/a$ in the same proof. These are finite-precision necessary
 conditions. A small density of mistakes may still prevent
 backward iteration on ordinary paths, and we have not ruled
 out escapes or cycles.
-

@@ -177,4 +177,3 @@ individual-path optimization restricted to means in
 $[\beta,K]$. In particular, the mean in PIECES §2 satisfies
 the strict form. None of these exponential estimates supplies
 a lower bound uniform in a growing cap.
-

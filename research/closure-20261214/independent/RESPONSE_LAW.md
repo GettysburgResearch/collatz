@@ -43,7 +43,7 @@ If none exists, write $H_n(v)=\max_{0\le j\le n}R_j(v)$. Then
 $$
  \boxed{\displaystyle
  \frac{A_k(n)}{n^k}=\sup_{C\ {\rm escaping}}
-   \max\left\{M^*(C)\Big(\frac{R_n(v_C)}n\Big)_+^k,\ 
+   \max\left\{M^*(C)\Big(\frac{R_n(v_C)}n\Big)_+^k,\,
               \nu d_C\Big(\frac{H_n(v_C)}n\Big)^k\right\}+o(1).}     \tag{4}
 $$
 Use zero for an empty supremum. The first term allows the largest synchronized mass at any fixed date. The second uses the largest earlier imbalance and the limiting mass in the distant past. No limiting odd frequency is assumed.

@@ -28,7 +28,7 @@ The inequality follows by convexity of $\ln R_s$ and its negative derivative at 
 **Uniform bound.** For each fixed $s$ as above, as $n\to\infty$,
 $$
   \boxed{\displaystyle
-  \sup_{y\in\mathbb Z_3}\ 
+  \sup_{y\in\mathbb Z_3}\,
        \sum_{\substack{|w|=n,\ w\ {\rm legal\ at}\ y\\
                          \min_{0\le i\le n} S_i\ge-b}}
                    D_s(w)\le 2^{s b+o(n)}\qquad(b\ge0).}        \tag{1}

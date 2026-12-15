@@ -429,4 +429,3 @@ must be a nonzero coefficient at an odd $m$ prime to three.
 [check_packets.py](check_packets.py) checks the finite identities
 underlying the calculation. It does not check the Subspace Theorem
 argument or the limiting coefficient.
-

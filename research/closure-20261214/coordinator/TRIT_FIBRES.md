@@ -34,7 +34,7 @@ zero otherwise. Indeed at finite depth $m>q$ the numerator before division by $\
 
 Write $\beta=22/35,\ D_t=22t-35Q_t$, and call a word strict if $D_s>0$ at all positive prefix lengths s. At each m take the measure
 $$
-      3^m\mathbf1_{\{Z\equiv y\bmod 3^m,\ 
+      3^m\mathbf1_{\{Z\equiv y\bmod 3^m,\,
                     \text{strict through the }m\text{-th one}\}}
                        \,d\Pr .
 $$

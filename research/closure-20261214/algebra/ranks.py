@@ -109,4 +109,3 @@ if __name__ == '__main__':
     split()
     means()
     print("Exact ordinary splits and periodic means passed.")
-

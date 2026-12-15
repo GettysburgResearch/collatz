@@ -85,7 +85,7 @@ Given $r\in[1,2]$, select one of the prefixes in the covering and replace $r$ by
 
 For a nonempty open interval $I\subset(1,2)$ we claim
 $$
- \sup_y H(y)P_y\big\{\beta_\infty\in I,\ 
+ \sup_y H(y)P_y\big\{\beta_\infty\in I,\,
                 A_t\le(1+t)^{-1}\ \text{for all }t\big\}=\infty,  \tag{3}
 $$
 where the supremum may be restricted to the terminating odd targets of §2 in **any** prescribed finite unit class. Here $P_y,H$ use [BLOCKLAW](BLOCKLAW.md), including its source qualifications. The chosen finite prefixes obey both parts of (1) and come from ordinary first hits. There is no run restriction on their subsequent infinite tails.

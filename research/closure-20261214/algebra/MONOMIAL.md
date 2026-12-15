@@ -111,4 +111,3 @@ For completeness, a finite deterministic partial table supporting this input mus
 ## 5. Boundary
 
 A relation with unbounded denominators along a single path or an exceptional input omitting a word need not supply a total table. Excluding the latter was unnecessary for the nonlinear part. The affine assertion for a single path uses the full-language hypothesis. [monomial.py](monomial.py) checks the finite branch identities and time adjustments for the integral launches. The general classification is a written argument.
-

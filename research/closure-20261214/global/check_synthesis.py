@@ -55,4 +55,3 @@ if __name__ == "__main__":
                 assert sum(x*y for x, y in zip(now, last+last)) == 0
             last = now
     print("Finite grid, terminal transform, energy and orthogonality passed.")
-

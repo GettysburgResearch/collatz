@@ -427,4 +427,3 @@ For infinitely many cycles combine the lower estimate
 with (6) on finite collections, then let their total
 period grow without bound. No averaging in n or in
 the measured grade was needed.
-

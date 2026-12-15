@@ -138,4 +138,3 @@ $$
 Thus $D_i$ is bounded by a geometric tail tending to zero as $\epsilon\downarrow0$. This proves the claim and makes (7) applicable with $K_i\to\infty$ in density. If the negative-tree series diverges, $F_i(K_i)$ must also tend to infinity in density. We have no finite upper bound contradicting that conclusion. In particular (7) places no bound on the total contribution of levels **above** the cutoff.
 
 [check_stack.py](check_stack.py) tests finite versions of the decomposition, including the possible extra shifts and the negative-cycle correction.
-

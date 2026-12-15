@@ -46,7 +46,7 @@ with falling factorials. Each of the s factors is $1+O_A(\sqrt{\log N/N}+s/N)$. 
 
 For every $s\le t<N$, apply LADDER (9) with lag s. The joint observations
 $$
-        (\text{first }t-s\text{ bits},\ Q_t,\ 
+        (\text{first }t-s\text{ bits},\ Q_t,\,
                         \text{bits }t+1,\ldots,N)
 $$
 under $L_t,L_{t+1}$ have total variation distance $O_D(N^{-D})$ for every D. This is the conditional-bias argument in LADDER §5, with the independent future appended. These observations determine E. Thus all $L_t(E)$ have the same estimate as $L_s(E)$ by summation. After conditioning on E the distances are still $O_D(N^{-D})$ by taking a larger power first.

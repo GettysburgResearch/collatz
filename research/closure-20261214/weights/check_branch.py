@@ -88,4 +88,3 @@ if __name__ == "__main__":
     collision(5, "100", 2)
     collision(3680763897, "10110110110110110101010110110101", 2988155504)
     print("equal-count collisions verified")
-

@@ -133,4 +133,3 @@ $$
 There is no such conclusion here for the opposite sign. The unresolved mass in that direction is exactly the late minimum sum in (4). Neither (1) nor (2) bounds the trace divided by z at a growing sequence of positive integer targets. In particular they do not preclude concentration on an escaping orbit.
 
 [height_trace.py](height_trace.py) checks the two-barrier telescope and the last-minimum decomposition at finite horizons by exact arithmetic. No computational rate of convergence in h is claimed.
-
