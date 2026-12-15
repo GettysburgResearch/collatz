@@ -270,6 +270,111 @@ it gives no estimate on the rate of growth or boundedness of
 $W_{1/3,k}(-1)$ as k increases. Condition (1) is sufficient.
 We do not claim it is optimal for Fourier summability.
 
+
+## 4. A larger range for the uniform lower bound
+
+The **lower** estimate resulting from (3) extends beyond
+the range of absolute Fourier convergence in (1). Put
+$H(p)=-p\log p-(1-p)\log(1-p)$. Suppose
+$$
+                 H(p)>2p\log3,\qquad 0<p<1.                      \tag{7}
+$$
+This holds up to the root $p=0.2615395\ldots$ since $H(p)/p$
+decreases strictly. Write $R_{n,k}=3^kN_n(k,\cdot)/\binom nk$
+and let $C_{n,k}$ denote the same trit density for uniform words
+conditioned to have their innermost bit one. Then for $p=k/n$ in
+any fixed compact subinterval of (7), at every unit y, uniformly
+for n sufficiently large,
+$$
+                  \boxed{\quad R_{n,k}(y),\ C_{n,k}(y)\gg1.\quad} \tag{8}
+$$
+Also $W_{p,k}$ is bounded away from zero on units, uniformly in all
+$k\ge1$ and p in the same compact interval. No upper estimate
+outside (1) with $u=1$ is asserted here.
+
+To prove this, enlarge the compact interval slightly within (7).
+Use (4) with $\alpha=1/2$, and choose L sufficiently large and
+coprime to six. In the clocks of §3,
+$\mathbb E\log d=LH(p)-O(\log L)$ by removing the entropy of the
+clock and at most one bit for the swap. Thus
+$\mathbb E\log (Q/d^{1/2})<0$ uniformly. Refine these clocks by
+**occasionally revealing all digits**. At each block use an
+independent coin with a fixed sufficiently small positive
+probability of revelation. On revelation the clock gives the
+entire word, its digit list is a singleton and $s=1$. Otherwise
+the original data apply. This preserves the strict expectation
+inequality and the dyadic test. The average binary law is unchanged.
+By Taylor expansion on the fixed finite alphabet, for all sufficiently
+large fixed q one now has $\mathbb E(Q/d^{1/2})^{1/q}<1$.
+
+Use the conditional densities $g_{\omega,i}$ of §3 for the refined
+clocks, and set $h_i=\min(1,g_{\omega,i})$. By (6), here with
+$u=1$, and (4),
+$$
+  \mathbb E\|h_i-h_{i-1}\|_\infty
+     \le \mathbb E \|g_{\omega,i}-g_{\omega,i-1}\|_{\mathcal F_1}^{1/q}
+                                  \ll_A(1+i)^{-A}.                \tag{9}
+$$
+In fact almost surely the sum of the $1/q$ powers on the right
+before expectation is finite. Hence the unclipped densities
+converge uniformly for almost every clock string to a continuous
+probability density $g_{\omega,\infty}$. These are supported on
+units since an odd bit occurs almost surely. By (9)
+$$
+              h_p(y)=\mathbb E_p \min(1,g_{\omega,\infty}(y))
+$$
+is continuous jointly in p and y, has strictly positive integral
+at each p and vanishes off the units. Its joint continuity also
+follows by uniform approximation by the expected finite tests.
+Since mixing the full conditional laws gives $\mu_p$, the function
+$h_p$ is a density minorant.
+
+For $N=Li$, $K/N=p$, consider the experiment with iid
+Bernoulli-p bits conditioned to contain K ones at length N.
+Then
+$$
+       R_{N,K}(y)\ \ge\ \mathbb E_{N,K}h_i(y)=h_p(y)+o(1),         \tag{10}
+$$
+uniformly in p and y. The same lower bound applies to $C_{N,K}$.
+Indeed conditioning additionally on revealing the last block and
+having its innermost bit one gives $C_{N,K}$ after expectation
+of $g_{\omega,i}$. These events are measurable from the refined
+clocks. In either experiment the total conditioning cost under
+iid bits is $O(\sqrt N)$ by Stirling and the fixed coin probability.
+By (9), terms after the first $\lfloor N^{1/4}/L\rfloor$ blocks
+can therefore be deleted from the telescoping sum at cost $o(1)$.
+On the remaining bits the conditioned law is sampling without
+replacement from a population of N bits with K ones, or $N-1$
+bits with $K-1$ ones. It differs from iid Bernoulli-p by $o(1)$
+in total variation, by coupling to sampling with replacement and
+using the union bound for coincident indices. The earlier
+revelation coins are unaffected. The clipped test is bounded by
+one, proving (10) and its conditioned version.
+
+Fix a parameter in the original interval. On a neighborhood of
+that parameter and a unit cylinder $B\bmod3^d$ the function
+$h_p$ is bounded below by a positive constant. For any unit y and
+any n choose $1\le e\le2L\cdot3^d$ such that
+$$
+              e\equiv n\bmod L,\qquad (2^e y-1)/3\in B .
+$$
+Indeed 2 generates the units modulo $3^{d+1}$ and L is coprime to
+the period. Prescribe the outermost inverse gap e before using
+(10) on the remaining $N=n-e$ bits with $K=k-1$. In the
+unconditioned fixed-count row this multiplies the lower bound by
+$3\binom{n-e}{k-1}/\binom nk$. For the innermost-one row the
+factor is $3\binom{n-e-1}{k-2}/\binom{n-1}{k-1}$. Both are
+bounded below since e is bounded and $k/n$ stays in a compact
+subinterval of $(0,1)$. Shrink the parameter neighborhood first
+so that $K/N$ lies in the original neighborhood for n large.
+A finite subcover proves (8).
+
+The first-gap identity for $\mu_p$ similarly transfers its
+density minorant on B to a positive lower bound almost everywhere
+on the units, using boundedly many choices of gap. Averaging over
+trit cylinders proves the assertion about $W_{p,k}$.
+
+
 [C]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trits/CLOCKS.md
 [T]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trits/TILTED.md
 [B]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trits/BRIDGE.md
