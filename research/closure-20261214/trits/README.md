@@ -80,11 +80,16 @@ The subsequent notes study the actual harmonic inverse law, with its imported es
 * [ENTROPY](ENTROPY.md) and [COVER](COVER.md) give $N-\frac12\log_2 N+O_s(1)$ for the order-$s$ entropy of the absolute real intercept on the strict law, uniformly in the target for $0\le s<\infty$. The proofs distinguish absolute from target-normalized observations and cite the preceding fixed-target results.
 * [LOGARITHMIC](LOGARITHMIC.md) gives the uniform absolute cover even for a prefix slope bound $B(1+t)^{-P}$ with $P>19.983$. [CRITICAL](CRITICAL.md) rules this out for $P=1$ by explicit steering in any prescribed unit class, even with first hits, bounded runs and terminating targets.
 
+* [STOP](STOP.md) couples the whole forward count path on an arbitrary translated interval through its own contraction passage. The final date and count are exact on the coupling event.
+* [MAXWELL](MAXWELL.md) and [CONTENT](CONTENT.md) give the local amplitude distribution and exact entropy constants at every finite nonnegative order on every strict trit fibre. CONTENT also counts the neighborhoods of marks from exceptional strict words.
+* [PROGRESSION](PROGRESSION.md) and [INTERSECTION](INTERSECTION.md) treat simultaneous affine observations with pairwise ratios outside $2^{\mathbb Z}3^{\mathbb Z}$. For any fixed list of $d$ such rational slopes the absolute strict neighborhoods at precision $2^{-M}$ overlap in length at most $O_\epsilon(M^{-d/2+\epsilon})$, uniformly over the targets and translations.
+
 Additional exact finite replays from this directory use standard Python.
 
 ~~~sh
 python -B check_observations.py
 python -B steering.py
+python -B check_strip.py
 ~~~
 
-The first checks the last-minimum convention, signed Chinese remainder tests, calibration, a looser cut and octave accounting. The second constructs a first-hit word of length 36,798, checking 129 grid points in the shorter test interval $[1/8,5/32]$ and 901 weak minima there. It uses an arbitrary positive unit lift for the full word and checks the terminating lift separately on seven trits. Neither replay verifies the asymptotic estimates or the imported results.
+The first checks the last-minimum convention, signed Chinese remainder tests, calibration, a looser cut and octave accounting. The second constructs a first-hit word of length 36,798, checking 129 grid points in the shorter test interval $[1/8,5/32]$ and 901 weak minima there. It uses an arbitrary positive unit lift for the full word and checks the terminating lift separately on seven trits. The third tests the landing and first-passage calendars on 14,844 cuts, the fair last-exit identity and 6,000 simultaneous signed lifts. None of the replays verifies the asymptotic estimates or the imported results.

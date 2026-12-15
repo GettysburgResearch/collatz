@@ -103,6 +103,12 @@ The associated finite tests apply even on ordinary paths with
 only some qualifying dates. This uses the proposed sharp trit
 entropy theorem of PR 231.
 
+[Optimal loss curves](COST.md) shows that a derivative of binary
+entropy prices low local odd counts in every path. It gives
+the sharp limiting expected loss both with and without uniformity
+over ergodic laws of fixed odd fraction. It also reaches the
+critical Bernoulli bias in the common decoder theorem.
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.
