@@ -7,6 +7,8 @@ The following two properties are **equivalent**.
 1. Eventually any two zeros of $t$ are separated by at least two ones.
 2. On one ordinary orbit in the component, eventually any two even departures are separated by at least two odd departures.
 
+**Relationship to [SEPARATED](../algebra/SEPARATED.md).** Its finite layer theorem and §3 give property 2 implying property 1 and the exact minimizing sets along the supplied trajectory. Section 5 below is a second proof of that direction. The focus here is the reverse implication, starting just with the bits of the minima and no trajectory assumed to attain them successively.
+
 If either holds, there is a date $J$ and an actual trajectory $y_{j+1}=T y_j$ for $j\ge J$ such that
 $$
  \boxed{\qquad t_j=y_j\bmod2,\qquad
@@ -128,7 +130,7 @@ Every rival in the infinite component at any fixed date meets this actual orbit 
 
 ## 6. The remaining integer problem
 
-Take the odd states immediately after the zeros of such a trajectory. They belong to
+Take the odd states immediately after the zeros of such a trajectory. This is the increasing language of [MONOMIAL](../algebra/MONOMIAL.md) with a whole run of ones and its following zero grouped into one step. The states belong to
 $$
                      \mathcal D=\{u\ge1:u\equiv1\bmod3,\
                                            u\equiv-1\bmod4\}.
