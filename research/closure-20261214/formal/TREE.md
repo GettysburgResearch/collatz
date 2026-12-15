@@ -318,5 +318,72 @@ also gives the joint limit with finitely many nearby bits.
 It gives no estimate on the trit distribution at one
 specified date of the path.
 
+## 5. Local counts at any ergodic law, at exact grade
+
+The same argument gives a local counting law beyond the
+neighborhood in (2). Fix **any stationary ergodic binary
+process** $\lambda$ with odd frequency $p>0$, entropy rate
+$h$, and
+$$
+                           h>p\log3 .
+$$
+In particular $p<1$. Take any integers $k_j$ with
+$k_j/(j+k_j)\to p$, put $t=j+k_j$ and require exactly
+$k_j$ ones and $j$ zeros. For a positive integer $R$ let
+$N_{j,R}$ count legal words satisfying these counts and
+matching the $\lambda$ frequencies of all bit patterns
+of lengths through $R$ within $1/R$. Use any of the
+terminal and gap restrictions of §1. Then
+$$
+ \boxed{\quad
+    \lim_{R\to\infty}\lim_{j\to\infty}\frac{1}{t}\log N_{j,R}
+                           = h-p\log3,\quad}                     \tag{10}
+$$
+again in both liminf and limsup senses. This holds on
+$P_j$ with the convention of §1. It also holds for
+**every sequence of supplied trit units** if one counts
+legal binary words directly from those units, with no
+first-bit restriction and prescribing any terminal signed
+cell. Even the upper bound needs no ordinary size or
+barrier requirement on these targets. With $h\le p\log3$
+the analogous upper rate is at most zero, with no claim
+of nonemptiness.
+
+Indeed for the lower bound use the induced gap law of
+$\lambda$ of mean $1/p$ and entropy $h/p$. In §3 only
+finite mean and finite one-gap entropy are required for
+the clipping, mixture and finite-test approximation.
+The mean is in the required interior for sufficiently
+large fixed caps, since the entropy of the geometric
+law with this mean dominates $h/p>\log3$. Replace $n$
+in that construction by $k_j$, keeping $m_0$ unchanged.
+At an arbitrary supplied unit omit the initial zero
+and increase the first phase's total by one to compensate.
+Use all the pattern indicators in place of the potential,
+converting the per-gap frequencies to per-bit frequencies
+by dividing by the limiting mean gap. The resulting
+lower rate per bit is $p(h/p-\log3)$.
+
+For the upper estimate along any diagonal of increasing
+$R,j$ on which the sets are nonempty, sample uniformly
+and take a random date, **without deleting any pieces**.
+The entropy upper bound (5) holds with $\theta=1$
+directly, since the entering trit state is determined by
+the known initial address and preceding bits. The limiting
+bits have law $\lambda$ and their trit states are fixed by
+the future almost surely. Hence the joint limit is ergodic
+and (6) gives the asserted upper bound. One can take a
+diagonal tending to the iterated upper limit because
+the tests are nested. This proves (10).
+
+The positive rate condition is essential. For a mean gap
+at most $\log_2 3$, including the limiting small-source
+range of [START](../START.md), even the maximum binary
+entropy obeys $h<p\log3$. Indeed the entropy per gap is
+bounded by the geometric entropy at that mean, which is
+strictly less than $\log3$ there. Thus the upper result
+at an ergodic limit allows a single exceptional word,
+precisely the size of obstruction in START.
+
 [E]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/trit/ERGODIC.md
 
