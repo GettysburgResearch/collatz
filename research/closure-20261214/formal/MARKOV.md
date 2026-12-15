@@ -306,6 +306,96 @@ $D_n\ge c n^{1-\delta/2}-O(1)$. On all remaining strings
 use $F_q\le F_{q'}$ and the minimum jump bound. This proves
 (3) by the summation argument of CLOCKS §5.
 
+
+## 5. Summing over all initial phases
+
+There is a further gain. Let $\Xi_l$ be the nonzero characters
+of order dividing $3^l$, identified with their fractions on
+the circle. Put $U_n(x)=\mathbb E Z_n(x)^{1/q}$ using the
+second convention. For all sufficiently large fixed $p$,
+$$
+ \begin{aligned}
+    \sum_{x\in\Xi_l} U_n(x)^p&\ll_{\delta,A,p} (1+n)^{-A}
+                    &&(l\le n^{1-\delta},\quad A>0),\\
+    \sum_{x\in\Xi_l} U_n(x)^p&\ll_p (1+n)^{C_p}
+                    &&(l\le c n,\quad c\log3<\bar b).
+ \end{aligned}                                                     \tag{5}
+$$
+The constants in the second line can depend on $c>0$.
+In particular the range of the polynomial bound goes up to
+any fixed fraction below the mean real expansion expressed
+in trits.
+
+Here are details. For $l\le C_0 n$ the proof through strict
+loss in §4 gives, uniformly at each specified start,
+$$
+                    F_q\le -c_1(B+\mathcal K)+C_1\log(n+1).
+                                                                    \tag{6}
+$$
+The depth bound $O(n+1)$ is the only restriction on the
+starting order used before the minimum-jump argument.
+For (6) combine the strict $-cB$ bound above its logarithmic
+threshold with a small positive proportion of the general
+bound $C B-\mathcal K/2+C\log(n+1)$ from GAPS (11) and
+the entropy chain rule. Below the threshold the general
+bound itself suffices.
+
+Restrict temporarily to clock strings with
+$\sum_{i<n}b_{t_i}\ge l\log3+1$. In the variational formula
+for $\sum_x U_n(x)^p$ one now has a random start $X$,
+with conditional law on clocks and labels given $X$.
+Multiplying the log sum by $q/p$ gives the supremum of
+$$
+                    (q/p)H(X)+\mathbb E_X F_q(X),               \tag{7}
+$$
+where all clock divergences and entropy terms of $F_q(X)$
+are computed conditionally on that start. This follows by
+applying the finite log-sum formula first within each
+starting phase, then over starts.
+
+Given the clock and label strings the start is unique.
+Indeed distinct possible initial representatives are
+separated by at least $3^{-l}$ and following equal labels
+multiplies their difference by the total real expansion,
+giving final separation greater than one. Write $T,A$
+for the clock and label strings and average $B,\mathcal K$
+over the starts. We obtain
+$$
+ \begin{aligned}
+ H(X)&\le I(X;T)+H(A)\\
+     &\le \mathcal K+C\big(B+\mathcal K+\log(n+1)\big).
+ \end{aligned}                                                     \tag{8}
+$$
+The first cost is bounded by the average divergence of
+the conditional clock strings from the fixed reference,
+hence by the causal cost. For the second, encode all jump
+positions and labels by a self-delimiting code for the
+length of each intervening zero run and the nonzero symbol.
+One may give the number of jumps and the initial zero length
+at cost $O(\log(n+1))$. Each following run of length $h$
+costs $O(1+\log(1+h))$ by giving the bit length in unary
+then the binary digits. This one code works without knowing
+the initial phase or the clocks. Its expected length has
+the bound in (8) by GAPS (3) applied conditionally on $X$.
+Taking $p$ large absorbs the resulting term in (7) into
+(6), giving the polynomial estimate on these clocks.
+
+For the first line of (5) impose also the drift requirement
+at all dates $k\ge n^{1-\delta/2}$ of §4. Then
+$B/\log(n+1)$ tends uniformly to infinity, giving every
+power saving in (7). The excluded clock probability is
+$O(\exp(-c_2 n^{1-\delta/2}))$. For the second line the
+excluded probability is $O(\exp(-c_3 n))$ by the strict
+margin on $c$. On each excluded set use $F_{q'}$ as in §4,
+obtaining $q\log U_n^{\rm exc}(x)$ at most
+$C\log(n+1)$ minus a fixed positive multiple of the
+corresponding exponent. For the first line this absorbs
+the count $|\Xi_l|\le3^{n^{1-\delta}}$ on summing the
+powers. For the second choose $p$ sufficiently large also
+relative to the margin to absorb $3^{cn}$. Splitting the
+expectation over the two sets proves (5).
+
+
 [C]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trits/CLOCKS.md
 [G]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/rational/GAPS.md
 [U]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/rational/CUTS.md
