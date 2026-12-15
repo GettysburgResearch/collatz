@@ -96,6 +96,13 @@ even a mixing four-gap source can have $1/3$ bit of residual
 choice given the full address. [Equality.lean](Equality.lean)
 checks the transition and counting tables.
 
+[One inverse decoder](UNIVERSAL.md) gives a Borel decoder valid
+for every ergodic law of entropy below $\log_2 3$ per gap.
+It is an almost sure eventual limit of computable finite tables.
+The associated finite tests apply even on ordinary paths with
+only some qualifying dates. This uses the proposed sharp trit
+entropy theorem of PR 231.
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.

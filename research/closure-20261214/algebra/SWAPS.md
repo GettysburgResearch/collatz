@@ -81,3 +81,16 @@ $$
                     2^s\sum_{j\bmod K}\psi(2^{a+s}j)\,p_s(y-Mj),
 $$
 with $p_s$ for allowance $d-a$. We may subtract $\bar p_s$ since the signs average to zero. Summing absolute values over one period modulo Q costs at most $2^s K\|p_s-\bar p_s\|_1$. Each residue occurs at most $1+D/(K2^s)$ times in the transported interval. As $K2^{4m}\ll_C D$, (3) gives $O_{A,C}(D\ell^{-A})$ after summing over s. Sum over a to obtain (1).
+## 4. More trits in bounded tests
+
+One can increase the range of k in (1), (2) and (3) to
+$$
+                           k\le C m^{1-\delta}
+$$
+for any fixed $0<\delta<1$, with $\ell$ in place of m for (1) and constants also depending on $\delta$. Here is the modification avoiding the exponential loss in k from §1.
+
+In the notation there, use the first
+$J=\lfloor(\delta/2)\log_{20}m\rfloor$
+epochs of WHITE_EPOCHS §§3–6 at conductor $3^{m+k}$. The initial number of pairs is $N=\lfloor(m+k-1)/2\rfloor$ and an epoch with r pairs remaining leaves $\lceil r/20\rceil$. At least $N/20^J\gg m^{1-\delta/2}$ pairs remain after all these epochs. Thus **all** their tests use the actual m gaps, since fewer than $k+1$ pairs were added. In each epoch the conditional expectation of the exponential majorant for its own tests is at most any fixed $\eta>0$ for all sufficiently large m, uniformly in the initial ordinate, by WHITE_EPOCHS (4) and §6. Iterating gives $\eta^J$. Taking $\eta=20^{-2(A+1)/\delta}$ proves (2) in the wider range.
+
+The stopping argument in §2 still has $\log_2 Q=(\log_2 3+o(1))m$ and $m-j\ge m/10$, so the enlarged range in (2) handles the tail upon increasing C. Likewise $m=\lfloor\ell/32\rfloor$ in §3 and $3^k=2^{o(\ell)}$, so (1) follows. This is an absolute error estimate for bounded tests. Resolving single classes with a **relative** power saving by this argument still requires $k=O(\log \ell)$.
