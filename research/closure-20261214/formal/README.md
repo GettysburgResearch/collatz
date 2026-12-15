@@ -173,7 +173,13 @@ the exact absolute-continuity threshold and strong
 integrability through the second moment for positive
 bounded finite-memory sources. [Terminal tests](TERMINAL.md)
 controls every terminal trit cell simultaneously through
-depth $n^{1-\delta}$, in starting Haar norm.
+a small fixed linear depth, in starting Haar norm.
+
+[Supplied terminal trits](FAIRWINDOWS.md) removes that
+exceptional set for strict fair central counts, including
+a logarithmic gap cap. At other supercritical entropies
+one gets the optimal exponential rate at exact totals and
+arbitrary terminal unit cells through $o(n)$ trits.
 
 ## Replay
 

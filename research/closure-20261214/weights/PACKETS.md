@@ -15,6 +15,19 @@ Theorem with primes two and three. A related sparse-frequency argument
 is in [PR 231, CUTS §1][cuts]. We need both the real and the trit
 version of the argument here.
 
+For the fair terminal parity sign, the corresponding profile
+and inverse theorems are in [Wren and Weaver, Paper 95 v2][95]
+and [PR 237, TERMINAL][terminal], with the mixed real and trit
+character in [JOINT][joint]. Here the primitive dyadic Fourier
+coefficient equals $1-2p$ times a conjugated terminal coefficient
+with a **biased** parity prefix, as detailed in
+[ENERGY](ENERGY.md). That note uses the results here to obtain
+a uniform shifted profile and a leading term for high moments.
+
+[95]: https://rstation.ai/problems/collatz/papers/95/v2
+[terminal]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trace/TERMINAL.md
+[joint]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trace/JOINT.md
+
 ## 1. Conclusions
 
 There are coefficients $C_p(m)$ for nonzero integers, invariant under

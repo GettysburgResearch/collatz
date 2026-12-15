@@ -479,6 +479,103 @@ over the at most $3^{cn}$ starts. The logarithmic error
 in (6)–(9) gives the asserted polynomial bound.
 
 
+## 7. Rapid decay at linear depth
+
+**Strengthening of (3), (5) and §6.** For every fixed
+$c>0$ with $c\log3<\bar b$, the estimate (3) holds
+uniformly on the initial orders $m\le cn$, and
+$$
+ \boxed{\quad\sum_{x\in\Xi_l}U_n(x)^p\ll_A(1+n)^{-A}
+               \quad(l\le cn,\ A>0)\quad}                        \tag{10}
+$$
+for all sufficiently large fixed $p$ depending on $c$.
+For every fixed $p>0$ it holds with sufficiently small
+fixed $c>0$. Only the polynomial estimates of §§5–6
+are directly needed to begin this improvement.
+
+The key is to use **both** the number of jumps and the
+logarithms of gap lengths in the final Diophantine step.
+Write $T_i$ for the grade through the first $i$ clocks.
+On any string with
+$$
+                 M^n\ge e^{\epsilon n}3^{l+T_n},
+$$
+for fixed $\epsilon>0$, every path from $x_0\in\Xi_l$
+satisfies
+$$
+             J+\sum_{\rm gaps}\log(1+h)=\omega(\log(n+1))         \tag{11}
+$$
+uniformly as $n\to\infty$. Here $J$ counts jumps and
+$h$ counts the zero dates between successive jumps or
+after the last one.
+
+Suppose otherwise along a sequence. There are $O(\log n)$
+jumps and only boundedly many gaps longer than $\sqrt n$.
+Thus the jump dates belong to a bounded number of groups
+of diameter $O(\sqrt n\log n)$. Include date zero as
+well, by adding a singleton. Take a subsequence on which
+the number of groups is constant and their rescaled dates
+converge. Unite groups whose limiting dates agree. This
+gives boundedly many clusters of diameter $o(n)$ separated
+by $\gg n$. With $m$ the exact starting order exponent put
+$Y_i=3^{m+T_i}x_i$. These are integers prime to three, and
+$$
+      Y_n=M^nY_0+
+             \sum_{0\le i<n}M^{n-1-i}3^{m+T_i}a_i .              \tag{12}
+$$
+Include the initial term in the first cluster. Sum within
+each cluster and discard any later zero sums. The first
+sum $V_0$ is nonzero since modulo three the initial term
+is a unit and all others vanish. It is divisible by
+$M^{n-o(n)}$, using an integer exponent. Each nonzero
+later sum $V_j$ is
+$$
+                 M^{n-1-i_j}3^{m+T_{b_j}}d_j
+$$
+where $b_j,i_j$ are its first and last jump dates and
+$d_j$ is a nonzero integer of size $\exp(o(n))$. This
+uses only the diameter, bounded grades and bounded
+labels. With just the first cluster the size bound
+$|Y_n|\le3^{m+T_n}$ is impossible.
+
+Pass to a subsequence with a fixed positive number of
+later sums. Apply the rational Subspace Theorem at
+$\infty,2,3$ to the vector of nonzero $V_j$, with the
+coordinate forms except for replacing the first real
+form by the sum, as in [PRESSURE §6][P]. The product
+of the absolute values is at most
+$$
+       |Y_n| M^{-n+o(n)}\prod_{j>0}|d_j|
+                           \le \exp(-\epsilon n+o(n)).
+$$
+The height is at most $\exp(O(n))$. A fixed nonzero
+rational linear relation follows on a subsequence, which
+is impossible. The last included cluster has strictly
+least dyadic valuation even after multiplication by its
+fixed coefficient, since the separations are linear
+and $\log|d_j|=o(n)$. This proves (11).
+
+For the fixed start restrict to clocks satisfying the
+expansion condition with sufficiently small $\epsilon$.
+For (10) use the same good clocks as in §5 with a fixed
+linear margin in place of the additive one, or as in §6
+with $j_0=\lceil\epsilon' n\rceil$. In each case the
+good clocks satisfy the expansion condition above, for
+a suitable fixed $\epsilon>0$. The exceptional estimates
+used in §§5–6 are exponentially small after the indicated
+choices of $p,c$. On good clocks the upper bound for the
+variational objective, by (6) and absorption via (8) or
+(9) if needed, is
+$$
+                 -c_2(B+\mathcal K)+C_2\log(n+1).
+$$
+By GAPS (3) conditional on the start, the expectation
+of the left side of (11) is $O(B+\mathcal K+\log(n+1))$.
+It follows that the displayed variational bound divided
+by $\log(n+1)$ tends to $-\infty$. This proves (10) and
+the strengthened (3).
+
+
 [C]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trits/CLOCKS.md
 [G]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/rational/GAPS.md
 [U]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/rational/CUTS.md

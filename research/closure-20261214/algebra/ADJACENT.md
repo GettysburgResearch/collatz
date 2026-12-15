@@ -2,7 +2,7 @@
 
 **Proposed theorem, subject to the analytical inputs in §2.** Use only adjacent odd counts at the same date and endpoint. Take ordinary reciprocal masses as in [PAIR_SPECTRUM](PAIR_SPECTRUM.md). No weights from the affine corrections are required. We obtain a **finite limit without dividing by the date or its square root**, with a lower bound from a single failure, including a cycle. It has an exact expression on ordinary integers in terms of eventual agreement at equal dates, with a specified difference of grades.
 
-The earlier [PR 237, SQUARE][S] gives a bounded adjacent-grade escape test with the correction included. In that case every periodic component disappears from the limiting energy. Here a cycle yields a nonzero contribution at a particular edge of the grade distribution. The estimate uniform through arbitrarily long cycles is essential for the new conclusion. We do not obtain the upper bound forcing the limit to vanish.
+The earlier [PR 237, SQUARE][S] gives a bounded adjacent-grade escape test with the correction included. For corrected labels, [PR 237, FIBRES §5][F] gives an intrinsic grade-difference formula on escaping components. In that case every periodic component disappears from the limiting energy. Here a cycle yields a nonzero contribution at a particular edge of the grade distribution. The estimate uniform through arbitrarily long cycles is essential for the new conclusion. We do not obtain the upper bound forcing the limit to vanish.
 
 ## 1. Result
 
@@ -184,3 +184,4 @@ The arithmetic description of (1) and the estimates (2)–(3) use the cited conv
 [R]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/riemann/RECORD_CONES.md
 [S]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/harmonic/SQUARE.md
 
+[F]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/harmonic/FIBRES.md

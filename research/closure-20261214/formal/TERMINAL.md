@@ -58,7 +58,7 @@ There is also a linear range. For any fixed
 $$
              c< (\mathbb E G)\log_3 2-1,
 $$
-the left side of (2) is polynomially bounded for $l\le cn$,
+(2) holds with the same rapid decay for $l\le cn$,
 taking $d$ sufficiently large depending on $c$ and the
 source. Here $\mathbb E G$ is the stationary mean gap,
 using $1/p$ in the first two models. In the fixed-count
@@ -74,8 +74,8 @@ $$
        \left|3^l A(y,z)-A1(y)\right|\right\|_{L^v_y(m)}
                   \ll_{\delta,B} (1+n)^{-B}.\quad}                 \tag{2a}
 $$
-This also holds for small fixed linear depth with a polynomial
-upper bound. Applying (2a) to the individual terms of a test
+This also holds for small fixed linear depth with the same
+rapid bound. Applying (2a) to the individual terms of a test
 gives (1). For the fixed-count and geometric models $v=2$ is
 available for $0<p<1/2$, and every $1<v<2$ at $p=1/2$.
 
@@ -133,7 +133,7 @@ strings**, keeping its probability in the weights. The
 reversed chain satisfies the same conditions. Thus we have
 the individual-frequency bound from MARKOV (3) through
 $m_0^{1-\delta'}$ trits, for fixed $\delta'>0$, as well as
-the sums of MARKOV (5) and §6, including first powers. We will use $\delta'<\delta$.
+the sums of MARKOV (5) and §§6–7, including first powers. We will use $\delta'<\delta$.
 At linear depth the allowed bound on $l\log3$ is any fixed
 fraction below $m_0\bar b$, the mean total log expansion.
 
@@ -247,7 +247,7 @@ starts in a specified history. The normalized output is
 therefore a convex mixture of terms each satisfying the
 same $L^v$ estimate. For (2) use the triangle inequality
 in the sequence norm as well. The same argument gives
-the linear-depth polynomial estimate.
+the linear-depth rapid estimate.
 
 There is also a version in which the prefix chooses an
 arbitrary terminal test for the remaining $n$ steps.
@@ -273,8 +273,7 @@ $$
       \left|3^l\Lambda(\{z\})-\prod_{i=1}^d \nu_{Y_i}(1)\right|
                          \ll_{\delta,B} (1+n)^{-B}.\quad}         \tag{6}
 $$
-For the linear range of §1 the left side is polynomially
-bounded. Indeed Fourier inversion bounds the expected maximum
+The same rapid estimate holds for the linear range of §1. Indeed Fourier inversion bounds the expected maximum
 by the sum over nonzero characters of the product of the
 mean absolute coefficients. Bound each by its $L^v$ norm,
 and apply Hölder over characters and (2). Unit dilations
