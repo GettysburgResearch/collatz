@@ -166,6 +166,15 @@ the total and terminal trit while retaining the hard cap
 and local pattern bounds. Run `python -B check_capped.py`
 for the eight-gap steering table.
 
+[Markov clocks](MARKOV.md) extends the trit Fourier lift
+estimate to finite Markov clocks and growing nonzero
+initial phases. [Finite-memory gaps](MEMORY.md) gives
+the exact absolute-continuity threshold and strong
+integrability through the second moment for positive
+bounded finite-memory sources. [Terminal tests](TERMINAL.md)
+proves rapid fixed-time mixing in starting Haar norm for
+growing trit windows and smoothing for independent launches.
+
 ## Replay
 
 Use Lean 4.36.0 with its bundled Std, then run `bash replay.sh` from this directory. The script builds into a temporary directory and checks the declarations in [Audit.lean](Audit.lean). The printed dependencies consist only of standard `propext`, `Classical.choice` and `Quot.sound`, or subsets. The mathematical entry point for the scan is `Collatz.Gaps.of_scan`.

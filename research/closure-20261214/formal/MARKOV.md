@@ -5,8 +5,9 @@ changes to the summable lift theorem [PR 237, CLOCKS (1)][C].
 The first admits finite Markov clocks. The second permits a
 specified nonzero initial phase of growing ternary denominator.
 The latter change applies also to the original iid clocks.
-It is useful for testing a terminal trit observable instead of
-the constant one.
+In §6 we sum first powers over all nonzero initial phases of
+order dividing $3^l$ with $l\le n^{1-\delta}$. This tests the
+entire terminal trit distribution in [TERMINAL](TERMINAL.md).
 
 This is a proof by modification of the pinned sources. It
 uses their analytical arguments, including [PR 231,
@@ -394,6 +395,88 @@ the count $|\Xi_l|\le3^{n^{1-\delta}}$ on summing the
 powers. For the second choose $p$ sufficiently large also
 relative to the margin to absorb $3^{cn}$. Splitting the
 expectation over the two sets proves (5).
+
+
+
+## 6. Recovering the initial phase many times
+
+The first line of (5) holds for **every fixed $p>0$**, in
+particular $p=1$. For every fixed $p>0$ the second line
+holds as well when $c>0$ is sufficiently small depending on
+the clock data, $q$ and $p$. The improvement uses repeated
+decoding of the same initial phase. It is important to encode
+changes of clock grade between jumps rather than giving a
+full clock string or giving absolute grades at every jump.
+
+Take a fixed large integer $R$ with
+$(\log M)/R<\bar b/4$. Consider disjoint multiplicative
+intervals $[j,k)$ with $k=Rj$, starting at an integer $j_0$
+and multiplying the endpoints by $R$, with $k\le n$.
+Write $s$ for the number of these intervals and
+$T_i=\sum_{v<i}r_{t_v}$. Restrict to clocks with
+$$
+             k\log M-T_k\log3\ge k\bar b/2
+                                \qquad (j_0\le k\le n).
+$$
+Choose $j_0$ so that $l\log3<j_0\bar b/4$.
+
+On **each** interval, give $T_j,T_k$ and the dates,
+labels and cumulative grades $T_i$ of the nonzero labels
+within the interval. These data determine $X$ without any
+other clocks. Indeed
+$$
+ 3^{T_k-T_j}x_k
+   =M^{k-j}x_j+\sum_{j\le i<k} M^{k-1-i}3^{T_i-T_j}a_i.
+$$
+Thus $x_j$ lies in an interval of length
+$3^{T_k-T_j}/M^{k-j}$. Its denominator divides $3^{l+T_j}$,
+and
+$$
+                     3^{l+T_k}< M^{k-j}
+$$
+by the drift assumption and choice of $R,j_0$. This determines
+$x_j$ uniquely. The earlier lift equations give
+$3^{T_j}x_j=M^j X\bmod1$. Multiplication by $M^j$ is bijective
+on fractions of denominator dividing $3^l$, so this recovers
+$X$.
+
+For each interval use $O(\log(n+1))$ bits for the endpoint
+grades, jump count, and first jump date and grade if present.
+Encode every later jump by its nonzero label, distance from
+the preceding jump and increase in $T$ since then. A gap of
+$h$ intervening zeros makes the increase at most $L(h+1)$.
+The self-delimiting code of §5 therefore costs
+$O(1+\log(1+h))$ per later jump. Include the first nonzero
+label as well. The interior gaps used by different intervals
+are disjoint. Since each transcript recovers $X$, the entropy
+of **each** transcript bounds $H(X)$. Add these inequalities
+and use GAPS (3) conditional on the start to get
+$$
+        sH(X)\le C(B+\mathcal K+\log(n+1))+Cs\log(n+1).          \tag{9}
+$$
+The constant does not depend on $s$, $n$ or $j_0$.
+
+For $l\le n^{1-\delta}$ take
+$j_0=\lceil n^{1-\delta/2}\rceil$, increasing it by one if
+necessary. Then $s\gg_{\delta,R}\log n$. Insert (9) in (7).
+For any fixed $p>0$, the multiple of $B+\mathcal K$ can
+now be absorbed into (6), leaving a negative multiple of
+$B$ plus $O_p(\log(n+1))$. As in §4 the minimum number
+of jumps divided by $\log n$ tends uniformly to infinity.
+The excluded probability is at most $C e^{-c_4 j_0}$, so
+the exceptional estimate of §5 still dominates the count
+of starts. This proves every power saving, using an extra
+constant when splitting a positive power of a sum.
+
+For the polynomial bound, first choose a small fixed
+$\epsilon>0$ and take $j_0=\lceil\epsilon n\rceil$.
+By making $\epsilon$ sufficiently small we ensure $s$
+is large enough to absorb the term in (9) for the given
+$p$. Now choose $c$ sufficiently small for both the
+condition on $l\log3$ and the exceptional estimate, which
+has exponential cost in $\epsilon n$ before the sum
+over the at most $3^{cn}$ starts. The logarithmic error
+in (6)–(9) gives the asserted polynomial bound.
 
 
 [C]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trits/CLOCKS.md
