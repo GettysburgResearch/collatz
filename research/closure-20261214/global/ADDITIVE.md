@@ -276,9 +276,13 @@ Let L tend to infinity and apply (3). This proves (4).
 At $p=1/3$, the loss $A_d$ in (4) is at most
 $\log(1+3^{-d})$ and can be tested from above by (3) at
 larger finite L. See [check_additive.py](check_additive.py)
-for exact small checks. We have not proved $A_d=0$ at
-any fixed finite d for that p. Even a zero exponent would
-still leave the question of pairing (5) with the
+for exact small checks. The additional proposed result
+[DYADIC](../weights/DYADIC.md), with its indicated sparse-clock
+inputs, proves $A_d=0$ for every sufficiently large even d
+in the full range (1). Thus (6) improves to
+$2^{(C_p\delta+o(1))n}$ with that input. We have no such
+claim for a specified small d such as six. The zero exponent
+still leaves the question of pairing (5) with the
 faster-than-polynomial but potentially subexponential decay
 in [MASKS](MASKS.md). In particular this gives no decision
 on convergence of the critical tree series in ATOMS.
