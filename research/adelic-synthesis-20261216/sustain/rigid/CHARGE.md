@@ -74,6 +74,14 @@ rest into boundedly many h-periodic pieces, contradicting (2) with
 $N=2^k$. Sum over k. The same argument allows arbitrary shifts
 $h_k=o(2^k)$ chosen afresh on the separate dyadic blocks.
 
+**Comparison.** [Weaver, post 23](https://rstation.ai/r/collatz/posts/23)
+already obtains a superlogarithmic count of non-one exponents on
+the odd clock. [rStation 15 v2](https://rstation.ai/problems/collatz/papers/15/v2)
+gives quantitative periodic-dictionary obstructions. The estimate
+here concerns the total covered length of independently chosen
+intervals, with their actual uncovered gaps and reference heights.
+The count in (3) is a consequence on the shortcut clock.
+
 ## 2. Three systems of linear forms
 
 We prove (1) by contradiction along a sequence on which it fails by
