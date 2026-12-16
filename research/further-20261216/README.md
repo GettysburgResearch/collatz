@@ -20,7 +20,7 @@ A [nested variant](sieve/TRIT_TAIL.md) tests the same endpoint against sets of r
 
 For any fixed odd launch, [the three-offset estimate](words/COEFFICIENTS.md) gives multiplicative independence modulo **every kth power** of any one, two or three distinct late offsets. The proof uses [the triple argument](offsets/TRIPLES.md), then excludes polynomial identities using root orders. [Lean](words/Roots.lean) checks this last exclusion for arbitrary lists and multiplicities. [Prime multiplicity](words/RANK.md) gives a separate abc-only bound for larger products with exponent one on every factor.
 
-## The strongest square-class result
+## Square classes of four offsets
 
 For each fixed positive odd launch X, the [product of any one, two or three prefix offsets](offsets/TRIPLES.md) at distinct positive dates through a latest date N has squarefree part at least \(2^{\eta_X N}\) once N is large, for some \(\eta_X>0\). There is no growth restriction. The proposed proof combines the pair estimate below with truncated Vojta. On an exceptional curve it finds polynomials vanishing together at a rational parameter. At that parameter the triple product after normalization is negative, yet on the actual points it is positive. This rules out a constant times a polynomial square.
 
@@ -40,7 +40,7 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 
 [Power classes of the offset](offsets/CLASSES.md) uses rational abc twice, once on an individual prefix and again on the interval between two matching classes. At all sufficiently late dates from each fixed launch a square class occurs at most twice. For every higher power a class occurs at most once. The proof permits unbounded individual valuations. [The Lean proof](offsets/Conclusion.lean) takes the classical abc statement as a hypothesis and proves the eventual multiplicity bounds from the path equations. No step yet forces a repeated class on a hypothetical escaping trajectory or nontrivial cycle.
 
-[Mixed](offsets/MIXED.md) reduces the four-date squarefree problem to a single curve containing all four coordinates. In this case [Curve4](words/CURVE4.md) excludes parameter degrees up to 17 by a [finite search](words/check_curve4.py) and a polynomial divisibility argument. [Gaps](words/GAPS.md) and [interpolation at zero](offsets/MOMENTS.md) extend the exclusion through 25. For arbitrary degree the [Wronskian argument](words/WRONSKIAN.md) and [weighted lattice estimate](words/TINY.md) exclude a sequence of such polynomial models whose first degree is negligible compared with the last. Models of comparable degrees above the cutoff remain open.
+[Mixed](offsets/MIXED.md) reduces the four-date squarefree problem to a single curve containing all four coordinates. In this case [Curve4](words/CURVE4.md) excludes parameter degrees up to 17 by a [finite search](words/check_curve4.py) and a polynomial divisibility argument. [Gaps](words/GAPS.md) and [interpolation at zero](offsets/MOMENTS.md) extend the exclusion through 25. For arbitrary degree the [Wronskian argument](words/WRONSKIAN.md) and [weighted lattice estimate](words/TINY.md) exclude a sequence of such polynomial models whose first degree is negligible compared with the last. The finiteness proof uses none of these finite searches. It gives no explicit upper bound to compare with 25.
 
 ## Other tests on an individual orbit
 
@@ -57,6 +57,8 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 [Weighted windows](states/WINDOWS.md) and [products of three or more states](states/CURVES.md) use a [moving-parameter argument](states/MOVING.md) for local products on a path. [Entropy](states/ENTROPY.md) treats individual states on high segments. If the minimum $m$ has $\log m\ge N^\alpha$ for fixed $\alpha>0$, one may discard $o(N)$ dates and separate all remaining reduced state ratios by a positive multiple of $\log m$ in log height. With abc and heights at most a fixed power of $m$, this gives $N-o(N)$ distinct square classes.
 
 [Local estimates](states/LOCAL.md) allow deep excursions outside the two sampled dates. [Windows with growing gaps](states/CLOCK_WINDOWS.md) gives a corresponding product test for bounded numbers of dates. [Matrix scaling](states/SCALING.md) retains the full exponents in the prime factorizations. Under rational abc the vectors of prefix offsets at any positive density of dates through N have rational rank at least a constant times $N^{2/3}$, even after removing primes of sufficiently small total log weight.
+
+[Rank at small states](states/LOW_RANK.md) raises the bound to a constant times $N/H$ when the marked states have log height at most H.
 
 ## Choosing a predecessor
 

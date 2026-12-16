@@ -60,7 +60,13 @@ on the grid. The estimate (2) here cannot establish that correlation.
 For comparison [Mixing (1)][mix] treats three inputs with prescribed
 product and two independent degrees of freedom. That result also
 treats a geometric progression with random ratio. Our proof for a
-fixed affine line uses the following inputs, including their dependencies.
+fixed affine line adapts the common-residue comparison of
+[Block][block] and the repeated depth reduction of [Flow][flow].
+Flow already treats a common unit multiplied by powers of two
+at several depths, including the joint law of clocks, their
+exact coincidences and the terminal values. Here the distinct
+odd slopes in (1) and arbitrary shifts are the additional feature.
+We use the following inputs, including their dependencies.
 
 * The limiting law and diffusive covariance [Law (2)][law], for
   any fixed bounded real mark on the positive odd integers.
@@ -410,3 +416,5 @@ by the full unit law. This yields (2).
 [mix]: https://github.com/GettysburgResearch/collatz/blob/741b359c05b85b652cd5865d20c8f71968b1196f/research/trace-fibres-20261213/angle/MIXING.md
 [two]: https://github.com/GettysburgResearch/collatz/blob/68a0d5c036e57c43e157c8f86d32e7c326e78b4b/research/dual-trace-20261213/occupation/TWO_STARTS.md
 [pair]: https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/synchronization/PAIR.md
+[block]: https://github.com/GettysburgResearch/collatz/blob/741b359c05b85b652cd5865d20c8f71968b1196f/research/trace-fibres-20261213/flow/BLOCK.md
+[flow]: https://github.com/GettysburgResearch/collatz/blob/741b359c05b85b652cd5865d20c8f71968b1196f/research/trace-fibres-20261213/flow/FLOW.md
