@@ -59,6 +59,15 @@ using the same parity and uniform height restrictions. There are
 only boundedly many such dates, as proved below. One can include
 any bounded number of additional observations.
 
+**Comparison.** [rStation 138, §§1–2, (10)–(13)](https://rstation.ai/problems/collatz/papers/138)
+already uses the unshifted prime-power separation and proves much
+broader counting results, including prime pools chosen after sampling.
+Here the pool is fixed. The new issue addressed by (1)–(2) is the
+combined weight even on isolated dates observed at different primes,
+measured against the actual intervening minima. See also the rank
+and visit results in [rStation 137](https://rstation.ai/problems/collatz/papers/137).
+No priority claim is made.
+
 ## 2. Separation at a prime
 
 On $s<t$ write $h=t-s$, $d=q_t-q_s$. The integer intercept is
