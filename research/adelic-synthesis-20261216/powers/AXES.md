@@ -136,3 +136,73 @@ $\log T$. The same mean-of-squares bound gives
 $D_P(a)\ge-\tfrac14 R_2\log T$. Combining gives (1).
 
 [E]: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex#L663-L1183
+
+## A pointwise separation lemma for the actual orbit
+
+The preceding calculation has a stronger consequence on **one** path.
+It needs no distributional hypothesis on the angles, no upper bound on
+excursions, no monotonicity of the selected dates, no bound on $x_0$ and
+no asymptotic Diophantine theorem. Let $A=\max a$ and suppose every
+selected $x_{i(u)}\ge S>1$. This floor is only imposed at the marks.
+
+Use the stronger version of (1) retaining prime 2. Put $z=U/l$,
+$z'=V/l$ in $[1,T]$. Write
+$$
+  q_i=(v_p(2^{t_i}x_i)\log p)_{p\ne3},\qquad
+  \Delta=\mathbf E\left\|q_{i(lz)}/z-q_{i(lz')}/z'\right\|_1.
+$$
+Thus $\Delta/l$ can replace $\mathcal D$ in (1). Then
+$$
+                   \boxed{\Delta\ge\frac{B\log S}{40AT^2}.}              \tag{2}
+$$
+
+**Proof.** Abbreviate $i=i(lz)$. Fix a sampled vector $q_*=q_{i_*}/z_*$
+whose mean distance from the samples is at most $\Delta$. At least half
+the probability lies on the set $W$ where
+$\|q_i-zq_*\|_1\le2T\Delta$. Its Lebesgue measure is at least $B/(2A)$
+because the density of $z$ is $a(lz)/(Bz)$. Put $L=\log S$,
+$y=\|q_*\|_1\ge L/T$, $E=4T\Delta$. The case $E\ge L/6$ already gives
+(2), since $B/A\le\log T$.
+
+For $z<z'$ in $W$, set $j=i(lz')$, $d=y(z'-z)$. If $d>E$ then
+$\|q_j\|_1>\|q_i\|_1$ and hence $j>i$. Indeed
+$$
+   \|q_{k+1}\|_1-\|q_k\|_1=\log(3+1/x_k)\ge\log3.
+$$
+It follows that $(j-i)\log3\le d+E$, and also
+$(t_j-t_i)\log2\le d+E$ by the first coordinate. Since the vector
+$(z'-z)q_*$ is nonnegative, the negative part of $q_j-q_i$ has mass
+at most E. On restriction to primes greater than 3 this gives
+$$
+                 \log\gcd(x_i,x_j)\ge \log x_i-E\ge L-E.
+$$
+The gcd divides the strictly positive intercept
+$$
+ M_{ij}=2^{t_j-t_i}x_j-3^{j-i}x_i
+       =\sum_{k=i}^{j-1}3^{j-1-k}2^{t_k-t_i}<3^{j-i}2^{t_j-t_i}.
+$$
+Thus $L-E<2(d+E)$. No two members of $W$ can have scaled distance
+$d$ in $(E,G)$ with $G=(L-3E)/2>L/4$.
+
+Cover $W$ greedily from its leftmost point, using the closure if needed.
+Each cluster lies within $E/y$ of its left endpoint and successive
+left endpoints have distance at least $G/y$. Consequently
+$$
+ \frac{B}{2A}\le |W|\le \frac{E}{y}\left(1+\frac{y(T-1)}G\right)
+                    \le \frac{5TE}L.
+$$
+This proves (2), including the zero-distance limit.
+
+**Consequence.** Even with an arbitrary real metric and balanced flag
+weights as above, actual comparison slack is at least
+$$
+         \frac{B^2\log S}{160lAT^2}-K(T)R_2 .
+$$
+Since $R_2\le AB/l$, every fixed-width family with $B/A$ bounded below
+and $A=o(\log S)$ leaves positive slack of order at least
+$(B/l)\log S$. In particular a fixed order over a fixed ratio of
+frequencies cannot work on the high tail of an escaping orbit. This is
+an obstruction for these marks with coordinate flags. Moving the flags
+to rational translates, using a ramified cover, letting the frequency
+support become sparse, or scaling the jet order beyond this estimate
+requires a separate argument.
