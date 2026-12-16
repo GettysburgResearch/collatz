@@ -9,7 +9,7 @@ $$
  F_i(s)=f_i(\lfloor 2^s\rfloor),\quad G_{i,R}(t)=F_i(R+[t]_d),\quad
  A_{i,\delta}(s)=\frac1\delta\int_0^\delta F_i(s+w)\,dw.
 $$
-Here $[t]_d$ means reduction to $[0,d)$. At negative arguments extend $F_i$ by zero. Our input from Diffusion is, uniformly for integer $|u|\le C\sqrt R$ at any fixed C,
+Here $[t]_d$ means reduction to $[0,d)$. At negative arguments extend $F_i$ by zero. Our input from Diffusion is, for some absolute $\kappa>0$, uniformly for integer $|u|\le C\sqrt R$ at any fixed C and even for varying labels invariant above $B\le R^\kappa$, 
 $$
  \int_0^d G_{1,R}(t)G_{2,R}(t+u)\,\frac{dt}{d}
      =p_1p_2+(p_{12}-p_1p_2)
@@ -36,7 +36,7 @@ $$
        \left(\sqrt{\frac d{8a}}\left|s+2\sqrt{\frac{1-a}d}\,Z\right|\right)
                                                      \quad(0<a\le1).
 $$
-In particular $\Psi_a(0)=(2/\pi)\arcsin\sqrt a$. At zero shift the covariance depends only on the exponent of the **larger** window.
+In particular $\Psi_a(0)=(2/\pi)\arcsin\sqrt a$. At zero shift the covariance depends only on the exponent of the **larger** window. All conclusions also hold as asymptotic identities up to $o(1)$ for varying labels invariant above $B_N\le N^{\kappa/2}$, using their own means on the right. We claim no rate in (2) under the qualitative convergence hypotheses on widths, shifts and the fixed sampling density.
 
 Here is an example on integers. Take uniform integer $x\in[X,2X)$, $0<a<1$, $H=\lfloor X^{1-a}\rfloor$, and a Boolean invariant f of mean p. Then
 $$
@@ -105,7 +105,7 @@ $$
 $$
 Truncate the scaled displacement at a large fixed constant, apply (1) uniformly there, and remove the truncation by tightness. Since $R/N\to a$ this proves (2) for $0<a<1$.
 
-If $a=0$ the larger-width mean converges to its constant in $L^2$ on bounded t intervals by Square-root rotation (4), applied also at rank $N+u\sim N$. The integral of the other factor against the fixed density tends to its own mean by Harmonic on fixed intervals and approximation of the density in $L^1$. For clarity, if the width varies, pass to a subsequence with a limiting width in $[0,1]$. Translation continuity of the density passes to the limit under its average over this width, including at zero. If $a=1$ both physical widths are at most $2^{o(N)}$. Each averaging can again be removed by the pair estimate, including bounded widths by comparison with the finitely many neighboring integer shifts. Apply (4) to reduce the wraps at rank N and (5) to reduce to circle integration, then use (1). This settles the endpoint cases.
+If $a=0$ the larger-width mean converges to its constant in $L^2$ on bounded t intervals by Square-root rotation (4), applied also at rank $N+u\sim N$. For varying cutoffs this follows directly from the already proved equal-width case at any fixed exponent $a_0>0$. In fact split the larger interval into subintervals of width $2^{-a_0N}$, omitting a vanishing relative remainder. By Jensen and enlarging the bounded t interval by one at either end, the resulting $L^2$ error squared is at most a fixed constant times $\Psi_{a_0}(0)+o(1)$, using the same label twice. Send $a_0$ to zero. The integral of the other factor against the fixed density tends to its own mean by Harmonic on fixed intervals and approximation of the density in $L^1$. For clarity, if the width varies, pass to a subsequence with a limiting width in $[0,1]$. Translation continuity of the density passes to the limit under its average over this width, including at zero. If $a=1$ both physical widths are at most $2^{o(N)}$. Each averaging can again be removed by the pair estimate, including bounded widths by comparison with the finitely many neighboring integer shifts. Apply (4) to reduce the wraps at rank N and (5) to reduce to circle integration, then use (1). This settles the endpoint cases.
 
 At $s=0$ the expectation in (2) for $0<a<1$ equals
 $$
@@ -119,17 +119,17 @@ $\delta(t)=\log_2(1+H/2^{N+t})$, between two fixed positive multiples of $2^{-aN
 
 ## 5. What a stopped mark tests
 
-The derivation needs only invariance at sufficiently high starts if (1) is available for those marks. To be precise, suppose (1) and the mean law hold for labels satisfying $f(Tx)=f(x)$ for $x>B$ with a fixed cutoff B. The comparisons in §§2–4 take place above B for all sufficiently large N, because every shortcut from a positive integer decreases size by at most a factor two. In the odd-step transfer all the retained intervals have large log width. In the proof of Harmonic §1 an initial odd word of total $\le4j$ from a shell of length W uses $j=\lfloor(\log_2 W)/8\rfloor$, so all its states on that shell remain above B. The initial even extraction can be restricted to powers of two up to $W^{1/2}$ and then applied on the reduced width. This proves the needed single-coordinate transfer. Any fixed low cutoff in the rotation comparison must be taken above the exceptional ranks.
+For $B_N\le N^{\kappa/2}$ all terminal applications of (1) at $R\asymp N$ meet its cutoff condition. The same argument covers the endpoint $a=0$ by the fixed-exponent subdivision in §4. The comparisons in §§2–4 take place above $B_N$ for all sufficiently large N, because every shortcut from a positive integer decreases size by at most a factor two. In the odd-step transfer all the retained intervals have large log width. In the proof of Harmonic §1 an initial odd word of total $\le4j$ from a shell of length W uses $j=\lfloor(\log_2 W)/8\rfloor$, so all its states on that shell remain above $B_N$. The initial even extraction can be restricted to powers of two up to $W^{1/2}$ and then applied on the reduced width. This proves the needed single-coordinate transfer, also by Diffusion §2. The fixed-length mean law used in §4 is uniform at ranks $\asymp N$ by the same argument and Harmonic (1).
 
 There is a useful extension by uniform approximation. Suppose $|f(x)|\le1$ and
 $$
                   |f(Tx)-f(x)|\le C/x\qquad(x>B)
 $$
-with C and B fixed. For $M>B$ make a new mark $f^{[M]}$ by recording the original f at the first state $\le M$, whenever such a state is reached. On an orbit avoiding this cutoff and reaching a cycle, use f at the smallest point of that cycle. On an escaping orbit avoiding the cutoff, use the limit of f along the orbit. In each case $f^{[M]}$ is invariant at every $x>M$, and
+for some C and cutoff B. For $M>B$ make a new mark $f^{[M]}$ by recording the original f at the first state $\le M$, whenever such a state is reached. On an orbit avoiding this cutoff and reaching a cycle, use f at the smallest point of that cycle. On an escaping orbit avoiding the cutoff, use the limit of f along the orbit. In each case $f^{[M]}$ is invariant at every $x>M$, and
 $$
        \|f-f^{[M]}\|_\infty\ll C M^{\theta-1},\qquad
        \theta=h_2(1/\alpha)<1.                                                 \tag{7}
 $$
-Indeed a finite injective trajectory segment has at most $O(Y^\theta)$ points in $[Y,2Y)$ by [Critical](CRITICAL.md), including segments with the last edge deleted. Sum $C/Y$ over its high points and then the dyadic Y starting at M. The segment until first entry or until first visit to the chosen cycle point has no repeats. The same estimate on an escape gives the existence of the limit by summability. This proves (7). Uniform approximation passes the means, products and (1)–(3) to such fixed marks under the stated fixed-cutoff inputs.
+Indeed a finite injective trajectory segment has at most $O(Y^\theta)$ points in $[Y,2Y)$ by [Critical](CRITICAL.md), including segments with the last edge deleted. Sum $C/Y$ over its high points and then the dyadic Y starting at M. The segment until first entry or until first visit to the chosen cycle point has no repeats. The same estimate on an escape gives the existence of the limit by summability. This proves (7). Uniform approximation gives existence of the individual means at each fixed C and B, by taking $M\to\infty$ first for that mark. It passes (2)–(3) also to a varying sequence with, for example, $B\le N^{\kappa/4}$ and $C\le N^{\kappa(1-\theta)/4}$, by setting $M=N^{\kappa/2}$. The uniform error in (7) then tends to zero, including in means and products.
 
-For a fixed target z the indicator of ever visiting z is invariant at every $x\ne z$. The marks in [Stopped](../dual/STOPPED.md) with a **fixed** frequency satisfy (7) via their real and imaginary parts. The constants and exceptional cutoffs in this reasoning cannot vary freely with N. In particular, a large limiting local variance for a stopped set does not certify a second orbit component. A proof of universal convergence would still need an input that distinguishes an actual invariant label from a label with a finite stopping defect.
+For a fixed target z the indicator of ever visiting z is invariant at every $x\ne z$. The marks in [Stopped](../dual/STOPPED.md) with fixed or sufficiently slowly growing frequency satisfy the conditions via their real and imaginary parts. This argument gives no extension to the frequencies of order $\sqrt N$ in its resonance test. In particular, a large limiting local variance for a stopped set does not certify a second orbit component. A proof of universal convergence would still need an input that distinguishes an actual invariant label from a label with a finite stopping defect.
