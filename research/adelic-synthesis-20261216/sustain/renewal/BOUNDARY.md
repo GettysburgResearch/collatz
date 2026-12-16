@@ -2,6 +2,8 @@
 
 **PROPOSED, conditional on the stated literature.** This test detects both types of positive counterexample. Its inputs are the square-root pair estimate, joint trit and clock mixing, and positive predecessor density. All three are imported below. The work here is to transfer an ordinary invariant label through a macroscopic fraction of the odd clock while controlling the cost by its **own** adjacent changes. No decay estimate for that cost beyond the known upper bound is claimed.
 
+**Prior result located after drafting.** [Lean Assurance Lab, rStation 355 v1](https://rstation.ai/problems/collatz/papers/355) gives a stronger pointwise asymptotic with its exact leading constant, assuming the eventual Boolean label has a natural density. In particular it implies (1)–(2) with that input. See [Square-root rotation](SQRTROTATION.md) for a different proof of the sharp order, using the mean result of [Harmonic](../dual/HARMONIC.md).
+
 ## 1. Statement
 
 Write $T(x)=(3^u x+u)/2$, $u=x\bmod2$, for the shortcut map on the positive integers. Let $f$ be any function on those integers taking values zero and one, with $f(Tx)=f(x)$. Write
