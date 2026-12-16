@@ -2,6 +2,65 @@
 
 **Draft research. Collatz remains OPEN.** The proposed arguments below are grouped by the inference they would need for closure. A hypothesis about an escaping positive integer means one fixed trajectory. An estimate on a full residue system is a separate kind of statement. All documents use the shortcut map $T(x)=(3^{x\bmod 2}x+(x\bmod 2))/2$ unless odd departure dates are specified. See the [parent packet](../README.md) for the comparison papers and the initial joint tensor.
 
+## What one label costs at every modulus
+
+Assume the stated joint trit, pair, clock and density inputs. If
+the indicator f of reaching 1 is nonconstant, use one tensor of
+ordinary integers, with indices modulo X and representatives
+chosen in $[0,X)$,
+$
+             T(i,j,k)=f(X+[i+j+k]_X).
+$
+[Entropy](dual/ENTROPY.md) gives two proposed lower bounds for
+approximating T at a small fixed error. Put $R=\log_2 X$.
+Real slice rank costs at least $R^{3/2-o(1)}$. For a fit by r
+slices modulo any $m\ge2$, the cost $r\log m$ is at least
+$R^{1-o(1)}$. The modular statement allows a separate fit and
+separate error set at each modulus. It would take an **upper**
+construction using invariance at the bottom of the orbit to
+derive a contradiction.
+
+* [Dissociated](dual/DISSOCIATED.md) transports one frequency
+  through a stopped walk. The new frequencies have distinct
+  orders at three. A Riesz product detects a shared sparse error
+  and bounds their combined amplitude. [Middle](dual/MIDDLE.md)
+  uses two draws of the clock and [Cross](dual/CROSS.md) to
+  control the total energy in each middle frequency band.
+  [Exact packets](renewal/EXACTPACKETS.md) removes the power
+  loss in the one-pair argument at all widths.
+* [Label rank](dual/LABELRANK.md) supplies the real projection
+  inequality and finite modular tests. [XOR](dual/XOR.md)
+  explains why a product of signs helps even at density one
+  half. The entropy argument bounds the energy seen by an
+  arbitrary partition using one character from each band.
+* [Tuples](renewal/TUPLES.md) gives a positive lower bound for
+  **all** of a fixed number of prescribed displacements to meet
+  before the lower cutoff. [Dyadic shift](renewal/DYADICSHIFT.md)
+  detects extra common steps at large powers of two.
+  [Offsets](dual/OFFSETS.md) gives the typical law, also along
+  polynomial sequences. [Haar offset](renewal/HAAROFFSET.md)
+  and [Sharp](renewal/SHARP.md) treat the distinct binary
+  probability space.
+* [Parity](bridge/PARITY.md) and [Finite arcsine](bridge/FINITE_ARC.md)
+  locate a transition in the mass of long runs of equal digits
+  in the finite parity spectrum. [Gauge](circle/GAUGE.md) studies
+  a separate natural phase law under additional hypotheses.
+
+## Sharper integer and inverse restrictions
+
+* [Prime layers](rigid/LAYERS.md) estimates the total exponent
+  weight at a prime after its largest occurrence is removed.
+  [Product bands](rigid/BANDS.md) gives a multiplicative moment
+  inequality without an upper bound on the number of halvings.
+  [Transpose](audit/TRANSPOSE.md) makes an integer polynomial
+  by fixing even departures and counting odd ones.
+* [Gauss](orbit/GAUSS.md) uses complete sums to bound temporal
+  rank uniformly over unit endpoints. [Drift](orbit/DRIFT.md)
+  and [Counts](orbit/COUNTS.md) study a different inverse rule
+  with exponents at most six. They give unaveraged mixing in
+  Haar mean and local counts on most residue classes. A specific
+  positive integer can still be exceptional.
+
 ## How to read the new reductions
 
 The two possible failures need different conclusions. For escape, [Mass](dual/MASS.md) reduces the issue to control of **one moving positive integer**. For cycles, [Third](circle/THIRD.md) and [Deadline](circle/DEADLINE.md) give necessary spectral and digit conditions. To treat both at once, [Boundary](renewal/BOUNDARY.md) asks how often adjacent launches can belong to different orbit components.
@@ -20,10 +79,10 @@ $\lfloor 3^M2^{-\nu}x\rfloor$, where the ratio stays between two
 fixed positive constants and $|M|=O(\sqrt R)$. [Meeting](dual/MEETING.md)
 proposes that the probability of a common state **before either
 path first reaches B** is
-$
+$$
       \operatorname{erfc}(|2M-\nu|\sqrt{d/(8R)})+o(1)
         \qquad (R\to\infty,\ B\to\infty).
-$
+$$
 Both times are free to differ. A moving absorbing set lets us test
 actual intersections by random signs on the first landing points.
 The argument treats the remaining time until the cutoff as the
