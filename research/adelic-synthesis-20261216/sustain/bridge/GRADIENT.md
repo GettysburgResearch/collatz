@@ -41,7 +41,7 @@ $$
        \{t:\ \|2^r t\|\le 2^{-Dr}\ \text{for infinitely many }r\}.
                                                                     \tag{4}
 $$
-In particular it is singular continuous and gives full mass to a set of irrational Liouville numbers of Hausdorff dimension zero.
+In particular it is singular continuous and gives full mass to a set of irrational Liouville numbers of Hausdorff dimension zero. Moreover $\mu$ is mutually singular with each of its translates by a **non-dyadic** angle. Multiplication by any odd integer is injective on one common set of full measure.
 
 For the ordinary interpretation let $f$ be any Boolean label with natural density $\rho$ and $f(Tx)=f(x)$ for all sufficiently large positive $x$. Put $b_x=f(x+1)-f(x)$, $d=2-\log_2 3$ and $L=\log_2 Y$. Conditional on the fixed-affine-pair theorem of [paper 355, C1358](https://rstation.ai/problems/collatz/papers/355), on the circle we have weak convergence
 $$
@@ -192,7 +192,9 @@ $$
    \Re\int |P(t)|^2e(q2^r t)\,d\mu(t)
                          \ge (c_B/2)\int |P|^2\,d\mu.
 $$
-The positive constant is independent of $P$. Approximating a Borel indicator by trigonometric polynomials in $L^2(\mu)$ approximates it by their squared moduli in $L^1(\mu)$. This proves (3).
+The positive constant is independent of $P$. In addition the imaginary part tends to zero uniformly over the same $q$. On $\mathcal E$ the two coefficients are identical and the intervals are real, so only (11) can contribute. Approximating the square root of a nonnegative $L^1(\mu)$ function by trigonometric polynomials in $L^2(\mu)$ approximates the function by their squared moduli in $L^1(\mu)$. This proves (3) and the imaginary-part assertion with $d\mu|_B$ replaced by any finite positive measure absolutely continuous with respect to $\mu$.
+
+If $\mu$ and its translate by $\beta$ had a nonzero common positive submeasure, apply the last conclusion to this submeasure and its translate back by $-\beta$. At frequency $2^r$ their coefficients would both have vanishing imaginary part and real part bounded away from zero on the positive side. The ratio is $e(2^r\beta)$, hence would tend to one. This forces $\beta$ dyadic, since sufficiently small nonzero distances to the nearest integer double at the next step. For a nonzero difference of two points identified by multiplication by an odd integer, the difference is a non-dyadic rational. Removing the corresponding null sets for the countably many such differences gives the simultaneous injectivity assertion.
 
 ## 7. Reading the spectral measure
 
