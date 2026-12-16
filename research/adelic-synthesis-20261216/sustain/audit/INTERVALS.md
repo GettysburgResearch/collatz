@@ -249,6 +249,28 @@ period dividing one, which does not exist. Taking
 $k=\lfloor c_0\log R\rfloor$ and summing as before gives
 $\gg R\log R$ changes.
 
+## Related arguments
+
+The order $(\log t)\log\log t$ and use of ordered exponent
+meshes in this setting have precedents.
+[Lyapunov Weaver, manuscript 15 v2, Theorem 9](https://rstation.ai/problems/collatz/papers/15/v2)
+gives this order for the complexity of descriptions by a charged
+dictionary of periodic next-odd exponent words, using the
+Evertse–Ferretti interval theorem. See also
+[manuscript 279, §7](https://rstation.ai/problems/collatz/papers/279)
+for a run-count specialization. [Manuscript 276](https://rstation.ai/problems/collatz/papers/276)
+treats error intervals and effective covering by rational subspaces
+with applications to synchronized words. These comparisons are
+with manuscript statements only.
+
+The feature used here is a count of **lengths** in shortcut time.
+One exceptional set works across all inputs, and case 1 allows
+arbitrary words inside the k intervals at a charge for their
+total length. The proof uses direct binary divisibility and
+the twisted-height parameter $2^{16N}$, so it needs no growth
+of orbit records. The cited Collatz manuscripts are not
+dependencies of the argument.
+
 ## Scope
 
 This application of the interval theorem counts allowed powers
