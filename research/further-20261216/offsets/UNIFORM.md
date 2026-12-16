@@ -117,3 +117,38 @@ Suppose the visit is at date n. By the same normalization,
                        B_X=\frac{2^{A_n}\xi_y}{3^n X}.
 \]
 Fix y and a value B from the finite list. The constant \(C=\xi_y/B\) must be rational for any such launch. Since \(X=C2^{A_n}/3^n\) is odd and integral, \(A_n=-v_2(C)\) and \(n\le v_3(C)\). This gives only finitely many possible X for that choice of y and B. There are finitely many choices, proving (1).
+
+## 5. Lean scope and an absolute visit bound
+
+There is a separate elementary proof of the last step in
+[Visits.lean](Visits.lean), [Launch.lean](Launch.lean) and
+[Heights.lean](Heights.lean). In shortcut time let q count odd
+departures through n steps. The formalized limit is
+$$
+     B_X=\lim_n \frac{2^n T^n X}{3^{q(X,n)}X}
+$$
+for odd X with an injective shortcut orbit. At odd returns the
+expressions are exactly $z_i/X$, so the limit agrees with (2).
+
+The count is unconditional. Over a full binary period of length
+$2^n$, the weights $2^q$ have sum $3^n$. Pairing the two lifts of
+each residue proves this by induction. Among visits below $32^k$
+use $n=5k$. Visits with $q\ge 3k$ contribute at most
+$(243/8)^k$ dates. All others have distinct images below
+$2\cdot 27^k$. In particular any finite set of dates whose
+states are at least $32^k$ has reciprocal sum at most
+$2976(31/32)^k$, by summing over successive shells.
+
+The theorem **LaunchCount.finite_preimage** proves that among
+odd starts with injective shortcut orbits, the map $X\mapsto B_X$
+has finite inverse images of finite sets. Indeed the normalized
+sequence is nondecreasing, exceeds one after the first step and is
+bounded by the exponential of the reciprocal sum. A fixed limit
+above one therefore forces entry into a bounded interval. Two
+starts of the same limit meeting the same y must take the same
+number of shortcut steps to reach it, by comparing the powers of
+two after cancelling the common tail. The number of starts at
+one time and target is finite. This proof does not require an
+arithmetic input. The finiteness of the set of candidate limits
+in §§1–3 and its application to offset factorization are written
+mathematics, outside this formal proof.
