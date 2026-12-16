@@ -1,6 +1,6 @@
 # Exact inverse tail constant and the singular law of large gains
 
-**PROPOSED.** This strengthens [Inverse §§1–3](INVERSE.md) using a scalar flux identity. The normalized large-gain sets converge weakly to a constant times a singular measure supported on all ternary units. We compute its local dimension. The arguments are for ternary Haar measure. They provide no automatic control on the shrinking positive-integer test of Inverse §5.
+**PROPOSED for the maximum incoming gain.** The tilted law, its dimension and an analogous Gaussian transition for a different conditioning occur in [Weaver 9 §§3–6](https://rstation.ai/problems/collatz/papers/9). See [prior work](PRIOR.md). This strengthens [Inverse §§1–3](INVERSE.md) using a scalar flux identity. The normalized large-gain sets converge weakly to a constant times a singular measure supported on all ternary units. We compute its local dimension. The arguments are for ternary Haar measure. They provide no automatic control on the shrinking positive-integer test of Inverse §5.
 
 Use the shortcut affine branches
 $$
