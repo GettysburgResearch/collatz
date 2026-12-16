@@ -7,6 +7,9 @@ from pathlib import Path
 import subprocess
 import os
 
+if not __debug__:
+    raise RuntimeError("Run with assertions enabled. Remove -O and unset PYTHONOPTIMIZE.")
+
 columns = "n,m,h,samples,seed,tries1,tries2,n00,n01,n10,n11,cpu".split(",")
 plan = {256: (10,100000), 1024: (20,50000), 4096: (30,25000), 16384: (32,10000)}
 

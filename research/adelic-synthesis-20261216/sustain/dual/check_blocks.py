@@ -4,6 +4,9 @@ import math
 from fractions import Fraction
 from sys import argv
 
+if not __debug__:
+    raise RuntimeError("Run with assertions enabled. Remove -O and unset PYTHONOPTIMIZE.")
+
 
 def exact(k, depth):
     states = [(y, y, 0) for y in range(2**k | 1, 2**(k+1), 2)]
@@ -39,8 +42,19 @@ def read(paths):
 def check(data):
     last = max(k for k,q in data)
     depth = max(q for k,q in data)
+    if last < 0 or depth < 0 or len(data) != (last+1)*(depth+1):
+        raise ValueError("expected a complete rectangle starting at (0,0)")
     for k in range(last+1):
         a = [data[k,q] for q in range(depth+1)]
+        for r in a:
+            m, u, v = r["mass"], r["maximum"], r["fourth"]
+            assert all(math.isfinite(t) and t > 0 for t in (m, u, v))
+            # For positive weights, max(w)^2 <= sum(w^2) <= max(w) * sum(w).
+            assert u*u <= v*(1+2.e-11) and v <= u*m*(1+2.e-11)
+            assert (1 << k) <= r["launch"] < (2 << k) and r["launch"] % 2
+            assert r["endpoint"] > 0 and r["endpoint"] % 2
+            assert 0 <= r["ongoing_count"] <= max(1, (1 << k)//2)
+            assert (r["ongoing_count"] == 0) == (r["ongoing"] == 0)
         assert all(0 <= r["ongoing"] <= r["mass"]*(1+1.e-11) for r in a)
         assert all(r["maximum"] <= r["mass"]*(1+1.e-11) for r in a)
         assert all(s["mass"] <= r["mass"]*(1+1.e-11) and
@@ -67,7 +81,7 @@ def table(data,k,depth):
         s = math.fsum(x["mass"] for x in a)
         p = max(a, key=lambda x:x["maximum"])
         f = math.fsum(x["fourth"] for x in a)
-        print(k, q, "%.9g" % s, p["launch"], "%.6g" % (p["maximum"]/s),
+        print(k, q, "%.9g" % s, p["launch"], "%.10g" % (p["maximum"]/s),
               "%.6g" % (s*s/f) if f else "-", sum(x["ongoing_count"] for x in a))
 
 

@@ -6,6 +6,9 @@ from math import asin, erfc, isqrt, log2, pi, sqrt
 from pathlib import Path
 import subprocess
 
+if not __debug__:
+    raise RuntimeError("Run with assertions enabled. Remove -O and unset PYTHONOPTIMIZE.")
+
 plan = {256:10000, 1024:10000, 4096:5000, 16384:3000, 65536:200}
 rounds = 64
 d = 2-log2(3)
@@ -32,7 +35,8 @@ def check(job, rows):
             k+=1
             assert row[:6]==[n,m,h,b,size,seed]
             joint,land,unknown=row[6:]
-            assert 0<=joint<=land<=size-unknown<=size
+            # Entry from above is always the even step 2z -> z.
+            assert 0<=joint==land<=size-unknown<=size
             assert last<=joint+unknown
             last=joint
 
@@ -60,7 +64,7 @@ def validate_table(rows):
     merged={}
     for row in rows:
         n,m,h,b,trials,meet,land,unknown=row
-        assert n in plan and 0<=meet<=land<=trials-unknown<=trials
+        assert n in plan and 0<=meet==land<=trials-unknown<=trials
         assert trials==plan[n]*rounds
         merged.setdefault(n,[]).append([n,m,h,b,trials,0,meet,land,unknown])
     assert merged.keys()==plan.keys()
