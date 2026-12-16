@@ -2,6 +2,8 @@
 
 **PROPOSED, conditional on the inputs of [Critical pair](CRITICALPAIR.md), [Pair rotation](PAIRROTATION.md) and [Harmonic](../dual/HARMONIC.md).** We use the pair bound of Leen, joint clock and trit mixing (J), and the real logarithmic-form bound as specified there. For the nonconstant-label conclusions we also use the positive predecessor lower density of [Boundary §2](BOUNDARY.md). These outside inputs are taken as stated.
 
+**Prior result.** [Lean Assurance Lab, rStation 355 v1, C1357 and C1358](https://rstation.ai/problems/collatz/papers/355) already proves a comparable-height two-point limit for a fixed eventual Boolean label and a stronger sharp asymptotic for fixed affine disagreements. In particular its main theorem at $g=h=c_0=0$, $c=1$ gives the limit of $\sqrt j\,b_j$ with its exact constant, summing the two orientations. This includes the criterion (3) below. Our derivation of (2)–(3) is an alternative consequence of the stopped-mask estimates and does not identify that constant. We retain (1) for its direct error bound uniform over the labels. [Arcsine](ARCSINE.md) gives the corresponding power-window covariance when one has a diffusive limit.
+
 Use the shortcut T and real invariant labels $f(Tx)=f(x)$ on the positive integers with $|f|\le1$. Write $\alpha=\log_2 3$, $d=2-\alpha$,
 $$
  F(s)=f(\lfloor2^s\rfloor),\quad
