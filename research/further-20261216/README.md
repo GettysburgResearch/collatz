@@ -64,6 +64,10 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 
 [Exact intercepts](inverse/CONTACTS.md) gives an elementary necessary condition for escape. In every sufficiently large octave there would have to be a target with many inverse words sharing exactly the same large dyadic intercept. A stronger quantitative version uses a prescribed-target merger estimate. The matching upper estimate that could exclude escape is open.
 
+## Critical incoming paths
+
+[Logarithmic limit](ladder/LOGARITHMIC.md) gives a pointwise weighted Green sum limit for Haar-almost every ternary target at critical bias. The formula applies in both cases of the stopped-block dichotomy. [Collisions](ladder/COLLISIONS.md) tests the square-integrability criterion to 1,536 trits and bounds the identical-word contribution. Boundedness remains open. Neither an almost-everywhere assertion nor the empirical results settle any particular positive orbit.
+
 ## Reproduction
 
 Use Lean 4.26.0 and mathlib at `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. From that project run `lake env sh /absolute/path/to/further-20261216/replay.sh`. The [runner](replay.sh) builds in temporary directories and runs the Python checks.
