@@ -12,7 +12,7 @@ Suppose two such paths agree at time t, use **different bits** at t, and agree a
 $$
                  w=(D-C)/(3^a-3^b).
 $$
-Indeed C and D have opposite parity from the initial bits, so they differ, forcing $a\ne b$. Consequently
+Indeed C and D have opposite parities, each matching its own initial bit, so they differ, forcing $a\ne b$. Consequently
 $$
           1\le -v_2(w)=v_2(3^{|a-b|}-1)\le 2+\log_2 m.           \tag{1}
 $$
