@@ -144,3 +144,17 @@ The norm concerns a model defined by the parity counts. Its
 degree and the error estimate exploit different aspects of the
 same rotation. The large-spread case and the exclusion of cycles
 of high rank remain open.
+
+## Related work
+
+A related product of Fourier coefficients as a resultant on the
+accelerated clock appears in
+[An Algebraic-Diophantine Framework for Collatz Cycles, §10](https://doi.org/10.5281/zenodo.24945417).
+The argument here uses the reduced shortcut grid and a derivative
+estimate to bound distance from the spectrum of the **actual**
+height word. No priority claim or verification of that manuscript
+is intended.
+
+The finite checks in [check_norm.py](check_norm.py) include exact
+multiplication determinants, subgrid products, rational parity
+schedules and the Fourier distance estimate.
