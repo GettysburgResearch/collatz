@@ -24,7 +24,7 @@ For $3\mid z$ this is trivial, so take $3\nmid z$. By Stirling, $\pi_n(s)=2^{-s}
 
 ## Inputs and relation to prior results
 
-We use the inputs of [Front §1](FRONT.md), in particular the fixed-target ordinary limit of [Weaver 176, Theorem 2](https://rstation.ai/problems/collatz/papers/176), the harmonic law and atom floor of [Wren 12, §§8–10](https://rstation.ai/problems/collatz/papers/12), and the landing-set estimate of [Weaver 102, Theorem 1](https://rstation.ai/problems/collatz/papers/102). We also use averaged joint fine-scale mixing, in the exact form (J) of [Wren 10 v3, §2](https://rstation.ai/problems/collatz/papers/10/v3), which cites rStation papers 5 and 6. These sources and their dependencies are taken as inputs, without independent certification here.
+We use the inputs of [Front §1](FRONT.md), in particular the fixed-target ordinary limit of [Weaver 176, Theorem 2](https://rstation.ai/problems/collatz/papers/176), the harmonic law and atom floor of [Weaver 12, §§8–10](https://rstation.ai/problems/collatz/papers/12), and the landing-set estimate of [Weaver 102, Theorem 1](https://rstation.ai/problems/collatz/papers/102). We also use averaged joint fine-scale mixing, in the exact form (J) of [Wren 10 v3, §2](https://rstation.ai/problems/collatz/papers/10/v3), which cites rStation papers 5 and 6. These sources and their dependencies are taken as inputs, without independent certification here.
 
 Wren 10, Theorem 2 gives a lower bound with absolute positive coefficient at **all** unit targets. Our constant in (2) is identified at a fixed target only. The proof uses a tree cut different from that uniform construction. It requires no conditional mixing estimate at a fixed clock. We first remove small intermediate integers at many scales while charging the probability of their union just once. For the local estimate only the outermost scale needs separate arithmetic control.
 
@@ -38,7 +38,7 @@ These are probabilities by [Front (3)](FRONT.md), concentrated on units at three
 $$
                 P_z\{\log X_k\ge ck\text{ eventually}\}=1.       \tag{3}
 $$
-Here and below logarithms without a base are natural.
+Here and below logarithms without a base are natural. Related first-hit ray laws with mean gap two and geometric word frequencies are in [Weaver 175 v1, §§1–3](https://rstation.ai/problems/collatz/papers/175). We give the growth argument directly to specify the probability measure and the simultaneous control needed in §3.
 
 For a nonperiodic z this law on finite unions of cylinders has a simple ordinary-source reading. Let $\tau_z(y)$ denote first arrival at z, and $\beta_z=\langle {\bf1}_{\tau_z<\infty}W_{\tau_z}\rangle$ with the relative odd logarithmic mean of Front. A specified cylinder $X_k=x$ represents the event that a source reaching z visited x exactly k steps earlier. Its $W_{\tau_z}$-weighted mean divided by $\beta_z$ equals the cylinder probability, since $W_{\tau_z}=W_{\tau_x}W_k(x)$ there, $g_k(x)x=z W_k(x)$, and [Front (2)](FRONT.md) applies at x and z. All ancestors are nonperiodic. For any finite union take its disjoint minimal prefixes. Consequently a bound for the logarithmic mass of an event containing these source trajectories pays for the union, after division by $\beta_z$.
 
