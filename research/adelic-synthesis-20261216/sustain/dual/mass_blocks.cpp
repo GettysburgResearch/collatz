@@ -4,6 +4,8 @@
 // Arguments: first shell, last shell (inclusive), odd steps, worker count.
 // Shell k contains odd launches in [2^k, 2^(k+1)). Never continue after a
 // word-size overflow. Floating values are diagnostics, not certificates.
+// Optional environment variable MASS_PREFIX gives a private checkpoint path
+// prefix. Use the same executable, depth and architecture for resumption.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -80,6 +82,16 @@ void process(U lo,U hi,int depth,Table &out){
         fixed=fixed.later(); fixed.add(terminal[j]); out[j].add(fixed);
     }
 }
+// Only reload trusted local checkpoints. These are native-format scratch
+// files. Write a new file and rename it after the full state is flushed.
+bool save(const std::string &file, U next, const Table &s) {
+    std::string tmp=file+".tmp";
+    auto f=std::fopen(tmp.c_str(),"wb");
+    if(!f)return false;
+    bool ok=std::fwrite(&next,sizeof(U),1,f)==1 &&
+            std::fwrite(s.data(),sizeof(Row),s.size(),f)==s.size();
+    return std::fclose(f)==0 && ok && std::rename(tmp.c_str(),file.c_str())==0;
+}
 int main(int argc,char **argv){
     if(argc!=5){std::fprintf(stderr,"usage: mass_blocks FIRST LAST DEPTH WORKERS\n");return 1;}
     int first=std::atoi(argv[1]),last=std::atoi(argv[2]),depth=std::atoi(argv[3]),workers=std::atoi(argv[4]);
@@ -94,7 +106,21 @@ int main(int argc,char **argv){
         const int batch=256;
         Table sums(depth+1);
         std::vector<Table> buf(batch,Table(depth+1));
-        for(U base=lo;base<hi;base+=stride*batch) {
+        U begin=lo;
+        const char *prefix=std::getenv("MASS_PREFIX");
+        std::string path;
+        if(prefix && *prefix){
+            path=std::string(prefix)+"."+std::to_string(k)+"."+std::to_string(depth);
+            if(auto f=std::fopen(path.c_str(),"rb")){
+                if(std::fread(&begin,sizeof(U),1,f)!=1 ||
+                   std::fread(sums.data(),sizeof(Row),sums.size(),f)!=sums.size() ||
+                   std::fgetc(f)!=EOF || begin<lo || begin>hi ||
+                   (begin<hi && (begin-lo)%(stride*batch)!=0))return 3;
+                std::fclose(f);
+                std::fprintf(stderr,"resume shell %d at %llu\n",k,(unsigned long long)begin);
+            }
+        }
+        for(U base=begin;base<hi;base+=stride*batch) {
             int parts=int(std::min<U>((hi-base+stride-1)/stride,batch));
             #pragma omp parallel for num_threads(workers) schedule(dynamic,1)
             for(int j=0;j<parts;j++){
@@ -104,6 +130,13 @@ int main(int argc,char **argv){
             }
             for(int j=0;j<parts;j++)
                 for(int q=0;q<=depth;q++)sums[q].add(buf[j][q]);
+            U next=std::min(hi,base+stride*batch);
+            if(!path.empty() && (next==hi || ((next-lo)/(stride*batch))%8==0)){
+                if(!save(path,next,sums))return 3;
+                if(next==hi || ((next-lo)/(stride*batch))%64==0)
+                    std::fprintf(stderr,"shell %d %.3f%% %.1fs\n",k,
+                        100.*double(next-lo)/(hi-lo),omp_get_wtime()-start);
+            }
         }
         for(int q=0;q<=depth;q++){
             auto &a=sums[q];
