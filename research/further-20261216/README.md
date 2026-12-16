@@ -40,7 +40,7 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 
 [Power classes of the offset](offsets/CLASSES.md) uses rational abc twice, once on an individual prefix and again on the interval between two matching classes. At all sufficiently late dates from each fixed launch a square class occurs at most twice. For every higher power a class occurs at most once. The proof permits unbounded individual valuations. [The Lean proof](offsets/Conclusion.lean) takes the classical abc statement as a hypothesis and proves the eventual multiplicity bounds from the path equations. No step yet forces a repeated class on a hypothetical escaping trajectory or nontrivial cycle.
 
-[Mixed](offsets/MIXED.md) reduces the four-date squarefree problem to a single curve containing all four coordinates. In this case [Curve4](words/CURVE4.md) excludes parameter degrees up to 17 by a [finite search](words/check_curve4.py) and a polynomial divisibility argument. [Gaps](words/GAPS.md) constrains larger degrees, which remain open.
+[Mixed](offsets/MIXED.md) reduces the four-date squarefree problem to a single curve containing all four coordinates. In this case [Curve4](words/CURVE4.md) excludes parameter degrees up to 17 by a [finite search](words/check_curve4.py) and a polynomial divisibility argument. [Gaps](words/GAPS.md) and [interpolation at zero](offsets/MOMENTS.md) extend the exclusion through 25. For arbitrary degree the [Wronskian argument](words/WRONSKIAN.md) and [weighted lattice estimate](words/TINY.md) exclude a sequence of such polynomial models whose first degree is negligible compared with the last. Models of comparable degrees above the cutoff remain open.
 
 ## Other tests on an individual orbit
 
