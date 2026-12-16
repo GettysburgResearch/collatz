@@ -1,6 +1,6 @@
 # What an incoming clock can show about the outgoing orbit
 
-**PROPOSED, with the same joint estimate (J) as [Trace](TRACE.md).** A large resonant contribution from the predecessors of a fixed target can occur even for a target known to reach one. The incoming and outgoing factors are separated by keeping the actual endpoint at a later date. The test below involves a single fixed odd target and requires no comparison across components.
+**PROPOSED, with the same joint estimate (J) as [Trace](TRACE.md).** A large resonant contribution from the predecessors of a fixed target can occur even for a target known to reach one. The incoming and outgoing factors are separated by keeping the actual endpoint at a later date. The test below involves a single fixed odd target and requires no comparison across components. [Stopped](../dual/STOPPED.md) gives the complementary incoming resonance with an ordinary height cutoff, including all initial powers of two.
 
 ## 1. Two sequences at a single target
 
