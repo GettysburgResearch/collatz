@@ -16,7 +16,7 @@ Unless otherwise stated all physical integers here are positive odd. Let $\lambd
 We use the following prior results as stated, including their dependencies. We do not independently certify the manuscripts.
 
 * [Lyapunov Weaver, rStation 176 v1, Theorem 2](https://rstation.ai/problems/collatz/papers/176) proves the **ordinary** limit $h(z)=\lim_n\rho_n(z)$ at each fixed odd z and identifies it by the logarithmic stopping-location law. Valbuena's earlier Cesàro identification, the component laws and the minimum law are recorded there in §1. That paper also gives the scalar moment at exponent two and the first-order critical occupation formula. We rely on the fixed-target result and the component and minimum laws.
-* We use the uniform positive lower bound $h(z)\ge\alpha>0$ when $3\nmid z$, recorded in [Fourier Wren, rStation 12, §§8–9](https://rstation.ai/problems/collatz/papers/12). It also follows by summing [Wren 10 v3, Theorem 2](https://rstation.ai/problems/collatz/papers/10/v3) over the central range of clock lengths and passing to the limit.
+* We use the uniform positive lower bound $h(z)\ge\alpha>0$ when $3\nmid z$, recorded in [Lyapunov Weaver, rStation 12, §§8–9](https://rstation.ai/problems/collatz/papers/12). It also follows by summing [Wren 10 v3, Theorem 2](https://rstation.ai/problems/collatz/papers/10/v3) over the central range of clock lengths and passing to the limit.
 * For the uniform estimate outside finitely many orbits in §3 we use [Lyapunov Weaver, rStation 102 v1, Theorem 1](https://rstation.ai/problems/collatz/papers/102), including its failure label. Any bound tending uniformly to zero for the largest limiting first-landing atom, including failure, suffices there. Sections 1 and 2 need no quantitative estimate for first landings.
 
 Use $\langle F\rangle=\lim_{A\to\infty}(2/\log A)\sum_{x\le A,\ x\text{ odd}} F(x)/x$ when it exists. If $\tau_z$ is the first odd time at z, the identification is
@@ -35,7 +35,7 @@ $$
              \rho_n\le K h\quad(n\ge1),\qquad Lh=h,
              \qquad K=2/\alpha                                      \tag{3}
 $$
-are also Wren 12, Corollary 7. For a direct check, $Lh\le h$ by Fatou, and $\rho_1\le2$ with $\rho_1=0$ on multiples of three. Thus $\rho_1\le K h$, which propagates through L. Dominated convergence in L now gives equality. In particular
+are also Weaver 12, Corollary 7. For a direct check, $Lh\le h$ by Fatou, and $\rho_1\le2$ with $\rho_1=0$ on multiples of three. Thus $\rho_1\le K h$, which propagates through L. Dominated convergence in L now gives equality. In particular
 $$
                     p(z)=\sum_{Sx=z}p(x)                            \tag{4}
 $$
