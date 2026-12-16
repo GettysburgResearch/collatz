@@ -8,14 +8,16 @@ Assume the stated joint trit, pair, clock and density inputs. If
 the indicator f of reaching 1 is nonconstant, use one tensor of
 ordinary integers, with indices modulo X and representatives
 chosen in $[0,X)$,
-$
+$$
              T(i,j,k)=f(X+[i+j+k]_X).
-$
-[Entropy](dual/ENTROPY.md) gives two proposed lower bounds for
+$$
+The argument of [Entropy](dual/ENTROPY.md), sharpened by
+[Mask phase](renewal/MASKPHASE.md) and [Exact](dual/EXACT.md),
+gives two proposed lower bounds for
 approximating T at a small fixed error. Put $R=\log_2 X$.
-Real slice rank costs at least $R^{3/2-o(1)}$. For a fit by r
+Real slice rank costs at least $c_f R^{3/2}$. For a fit by r
 slices modulo any $m\ge2$, the cost $r\log m$ is at least
-$R^{1-o(1)}$. The modular statement allows a separate fit and
+$c_f R$ with a positive label-dependent constant. The modular statement allows a separate fit and
 separate error set at each modulus. It would take an **upper**
 construction using invariance at the bottom of the orbit to
 derive a contradiction.
@@ -45,6 +47,53 @@ derive a contradiction.
   locate a transition in the mass of long runs of equal digits
   in the finite parity spectrum. [Gauge](circle/GAUGE.md) studies
   a separate natural phase law under additional hypotheses.
+
+## Which translations are exceptional?
+
+Take the same starting point and add one prescribed integer D.
+An initial agreement of m parities is automatic if $2^m$ divides D.
+The following are proposed results. The laws for ordinary starts
+use the external inputs in the linked proofs.
+
+* [Multiplier](dual/MULTIPLIER.md) gives the **exact limiting
+  law** for typical shifts of prescribed binary valuation m with
+  a positive fraction of the bits free. With log displacement
+  $bR$, $0<b<1$, $m/(bR)\to q$ and $\kappa=1-\tfrac12\log_2 3$,
+  the probability of meeting above a growing cutoff tends to
+  $(2/\pi)\arcsin\sqrt{(1-b)/(1-\kappa qb)}$.
+  [Deterministic](renewal/DETERMINISTIC.md) uses a digit test
+  for individual shifts and [Strip](dual/STRIP.md) bounds the
+  count of exceptions to that test. [Far shift](renewal/FARSHIFT.md)
+  controls the comparison far from equality of counts.
+* [Levels](dual/LEVELS.md) determines exponents for the number
+  of unusually early counted mergers and small count separations
+  **in binary Haar law**. For any nonzero integer D the limit
+  $K(D)$ of the expected absolute count difference equals the
+  expected number of departures from a count tie. [Uniform](dual/UNIFORM.md)
+  reads two words backward from the first counted merger.
+  [Branching](orbit/BRANCHING.md) proves an even stronger
+  lower bound by forward binomial conditioning. In particular
+  $K(D)$ grows faster than every fixed power of $\log\log |D|$.
+  [Holds](orbit/HOLDS.md) limits the time lost to any fixed
+  number of intervals of shared parities.
+* [Paired trials](dual/PAIRS.md) measures how two survival
+  events depend on the same source. The table includes the
+  conditional sampling argument and its raw integer counts.
+
+## Entropy of inverse histories
+
+[Rényi](audit/RENYI.md) proposes a formula at **every** order
+$v\in[1,\infty]$ for arbitrary independent positive gaps of
+common law p with an exponential moment. The entropy per trit
+of the resulting Syracuse law tends to the smaller of
+$\log_2 3$ and the order-v entropy of p in bits.
+[Sharp excess](audit/SHARP_EXCESS.md) extracts the largest
+number of inverse histories at a prescribed excess of halving
+steps. [Tower](audit/TOWER.md) changes to least representatives,
+[Modes](audit/MODES.md) computes the resulting temporal
+cancellations and [Rectangle](audit/RECTANGLE.md) gives the
+local Smith orders. Limiting rates over trit classes still
+allow a moving positive endpoint to be exceptional.
 
 ## Sharper integer and inverse restrictions
 
