@@ -2,11 +2,26 @@
 
 **Draft research. Collatz remains OPEN.** The proposed arguments below are grouped by the inference they would need for closure. A hypothesis about an escaping positive integer means one fixed trajectory. An estimate on a full residue system is a separate kind of statement. All documents use the shortcut map $T(x)=(3^{x\bmod 2}x+(x\bmod 2))/2$ unless odd departure dates are specified. See the [parent packet](../README.md) for the comparison papers and the initial joint tensor.
 
+## The shared arithmetic object
+
+The most direct synthesis now uses the **tilted ternary density** $h_q(z)=3^q\sigma(z+3^q\mathbb Z_3)$. The gap probabilities of $\sigma$ are $3/4^a$ for $a=1,2,\ldots$. Read [prior work](dual/PRIOR.md) first. In particular, [Weaver 176](https://rstation.ai/problems/collatz/papers/176) already has the reciprocal-square escape criterion, and [Weaver 9](https://rstation.ai/problems/collatz/papers/9) has the tilted dimension and a related transition.
+
+| Reading | What follows from the proposed arguments |
+| --- | --- |
+| Ordinary positive integers | [Mass](dual/MASS.md) integrates $h_q$ against the reciprocal squares of all positive odd integers. The result decreases to the total reciprocal-square mass of corrected heights of escaping odd launches. At each fixed integer the density tends to zero. A single escaping orbit forces a nonvanishing atom at a moving integer. |
+| Binary and ternary | [Two places](dual/TWO_PLACES.md) shows the rational table gains two ternary orders per depth in its increments. It vanishes at two on positive orbit endpoints. [Dyadic](orbit/DYADIC.md) strengthens the binary order to $\gg\sqrt{q\log\log q}$. |
+| Real and auxiliary ranks | [Poles](dual/POLES.md) uses $h_q(2^{i+j+k})$. The cyclic matrix has full rational rank, a rank-one residue at each genuinely new denominator prime, and a precise rank jump at the next trit. At depth five a possible prime actually cancels. |
+| Simultaneous observation | [Masks](dual/MASKS.md) gives exponential multiplicative-character cancellation with coupled constraints on real growth, angular phase, binary observations and auxiliary residues. The absolute error dominates the weight of a single fixed launch. |
+| Frequency reduction | [Lowpass](circle/LOWPASS.md), [Sieve](dual/SIEVE.md) and [Depth](circle/DEPTH.md) remove negative periodic contamination in alternative ways. The missing estimate is signed cancellation on the positive representatives. |
+| Moving endpoints | [Powers](dual/POWERS.md) identifies the reweighted bulk and simultaneous mergers. [Motion](bridge/MOTION.md) describes the moving atomic profile. [Trit](renewal/TRIT.md), [Front](bridge/FRONT.md), [Clock](bridge/CLOCK.md) and [Track](bridge/TRACK.md) separate the critical order-one results, with explicit outside inputs. |
+
+The strongest missing implication on this route is uniform integrability in [Mass §3](dual/MASS.md). A global comparison would also need to control the growth of the common denominator in [Poles §4](dual/POLES.md). Neither the local congruences nor a sharp typical law gives that implication.
+
 ## Can one ordinary integer lie in exceptional cylinders at every scale?
 
 [Inverse](dual/INVERSE.md) assigns an endpoint $z$ the largest possible incoming multiplicative gain $D(z)$. On positive integers, $D(z)\le z$. For each escaping component its positive cluster value of $D(z)/z$ is the reciprocal of the smallest corrected height in the component. There are no other positive cluster values. In particular **excluding escape is equivalent to proving $D(z)=o(z)$**.
 
-For a Haar-random ternary endpoint, [Law](dual/LAW.md) gives $\Pr(D>s)\sim c/s^2$ with $0<c\le1$. The conditional ternary distribution has dimension $\frac83\log_3 2-1$. The proposed proof first controls all overlaps on a stopped family of words by combining the real correction, binary launch class and ternary endpoint class. A telescoping integral then identifies the limiting constant. The zeroth Fourier term at scale $s$ is small even when summed over $O(s)$ integer endpoints. A single positive integer in a very deep cylinder can still survive. [Inverse §5](dual/INVERSE.md) states the precise outstanding nonzero-frequency estimate.
+For a Haar-random ternary endpoint, [Law](dual/LAW.md) gives $\Pr(D>s)\sim c/s^2$ with $0<c\le1$. The conditional ternary distribution has dimension $\frac83\log_3 2-1$. [Tail](audit/TAIL.md) and [Cutoff](audit/CUTOFF.md) extend this to growing thresholds and joint observation of past trits and future parity bits in a finite integer sample. [Overlap](audit/OVERLAP.md), [Rematch](audit/REMATCH.md) and [Rates](audit/RATES.md) treat the branch errors. The proposed proof first controls all overlaps on a stopped family of words by combining the real correction, binary launch class and ternary endpoint class. A telescoping integral then identifies the limiting constant. The zeroth Fourier term at scale $s$ is small even when summed over $O(s)$ integer endpoints. A single positive integer in a very deep cylinder can still survive. [Inverse §5](dual/INVERSE.md) states the precise outstanding nonzero-frequency estimate.
 
 [Edge](rigid/EDGE.md) reads the same ordinary trajectory from a signed Fourier test on an interval adjacent to zero. It also proves that the corrected real height is finite on every escape. [Tile](rigid/TILE.md) recovers the odd states by dividing an interval endpoint by its width in a volume-one fundamental domain in $\mathbb R\times\mathbb Z_2$. The central binary fiber must land on a **fixed** negative ordinary integer for a positive escape.
 
@@ -21,12 +36,14 @@ Form the cube $A(i,j,k)=T^{i+j+k}(X)$ of side $n$ with $N=3n-3$. Different prime
 | Varying $X$, $N/\log_2 X\to c>1$ finite | [Local](dual/LOCAL.md), [Seam](dual/SEAM.md) and [No floor](audit/NO_FLOOR.md) force rank $\gg\min(N^{1/4},\epsilon^{-1/16})$ at linear total log precision, even for descending paths. The final varying-launch argument uses the classical $p$-adic Subspace Theorem via [Compression](bridge/COMPRESSION.md). |
 | Exact fits at primes dividing a single state | [Unshifted](bridge/UNSHIFTED.md) proposes a square-root log-precision bound at fixed rank on sufficiently long segments staying above launch, using a second determinant on the discrepancy dates. See its exact hypotheses. |
 
+[Universal](bridge/UNIVERSAL.md) extends the square-root bound for fixed exact rank to arbitrary primes under its stated floor and length hypotheses.
+
 The central direction still missing is **an upper bound** on the cost of describing an orbit when it avoids descent. [Fixed §2](audit/FIXED.md) gives a changing family of long finite non-descents where the desired existence of bounded-rank fits fails. This rules out an inference from short finite floors alone.
 
 ## Complementary ways to test an escape or a cycle
 
 * [Root](orbit/ROOT.md) stores the odd clock in one polynomial and bounds the degree of the factor carrying the contact at three in the binary completion. [Forest](orbit/FOREST.md) and [Exceptions](orbit/EXCEPTIONS.md) treat a separate conditional approach.
 * [Critical](renewal/CRITICAL.md), [Collision](renewal/COLLISION.md) and [Window](renewal/WINDOW.md) bound translated interval counts and finite labelled images. Window distinguishes its effective constants from previously reported larger asymptotic gains.
-* [Translates](circle/TRANSLATES.md) strengthens the [pair constraint](../CYCLE.md) for squarefree periods with three prime factors and gives rational controls. [Matches](circle/MATCHES.md) and [Moving](circle/MOVING.md) use the Subspace Theorem to limit long matching runs on distinct trajectories.
+* [Translates](circle/TRANSLATES.md) strengthens the [pair constraint](../CYCLE.md) for squarefree periods with three prime factors and gives rational controls. [Spectrum](circle/SPECTRUM.md) obtains a polynomial rank constraint by exploiting the real rotation. [Joint](circle/JOINT.md) treats any fixed number of reduced prime powers together. [Matches](circle/MATCHES.md) and [Moving](circle/MOVING.md) use the Subspace Theorem to limit long matching runs on distinct trajectories.
 
 No positive cycle of unknown period is excluded by the escape criterion. No formal proof or all-depth computation is claimed. Scripts with names beginning with check_ are finite tests of the accompanying statements.
