@@ -85,3 +85,15 @@ $$
    \le m_q(\log D_q+q\log3),
 $$
 since each unscaled row has nonnegative entries summing to $3^q$. The sharper real row norm in [Pressure](PRESSURE.md) can also be used. The left side by itself is at most $(m_q-1)\log D_q$. This is the precise shortfall for this test. Resolving it requires extra information on the selected **ordinary** entries, or a different global comparison. Full rational rank and many rank-one residues coexist here unconditionally.
+
+## 5. The least denominator can actually drop
+
+**Exact finite control.** [check_places.py](check_places.py) with the argument pair
+`--depth 9` computes all integer entries of $B_q h_q$ via (1) of Two places and the doubling cycle. Taking the gcd with $B_q$ gives
+$$
+      B_q/D_q=\begin{cases}
+        1&1\le q\le4,\\
+        163&5\le q\le9.
+      \end{cases}
+$$
+In particular the prime 163 in the fifth possible denominator does **not** provide a nonzero rank-one residue. At the genuine prime 13 the observed circulant ranks at depths 2, 3 and 4 are 1, 13 and 49. The script computes matrix ranks by polynomial gcd modulo selected primes through depth 6. It checks the lift sums and ternary divisibilities through depth 9 and the independent reverse expansion modulo $2^{32}$ through depth 7. These bounded checks give no assumption about cancellation at larger depths.
