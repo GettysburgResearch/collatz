@@ -21,7 +21,7 @@ $$
 $$
 whose every $D_j$ through $2k-\lfloor k/8193\rfloor$ is at least $-2^{-37}k$. Thus the power saving also applies before merging, for the indicated barrier.
 
-[Lyapunov Weaver, paper 28 v3, Theorem A](https://rstation.ai/problems/collatz/papers/28) already gives an unspecified positive power saving at the clock $k^2$, with an ineffective threshold. Its Theorem 1 gives the effective logarithmic refinement using a two-sided barrier. [Critical](CRITICAL.md) records a shorter proof of that rate for synchronized-injective sets. The proof here combines the finite collision argument with a geometric sequence of elementary compression exponents. The numerical exponent is deliberately small, with no comparison asserted to the unknown size of the earlier power saving.
+[Lyapunov Weaver, paper 28 v3, Theorem A](https://rstation.ai/problems/collatz/papers/28) already gives an unspecified positive power saving at the clock $k^2$, with an ineffective threshold. Its Theorem 1 gives the effective logarithmic refinement using a two-sided barrier. [Critical](CRITICAL.md) records a shorter proof of that rate for synchronized-injective sets. The proof here combines the finite collision argument with a geometric sequence of elementary compression exponents. [Weaver, paper 93 v1, §8](https://rstation.ai/problems/collatz/papers/93) already gives a much larger **numerical** gain $1/351$ for labelled compression with an ineffective threshold, used also in [paper 102 §2](https://rstation.ai/problems/collatz/papers/102) and [PR 238, Stationary Trace §1](https://github.com/GettysburgResearch/collatz/blob/68a0d5c036e57c43e157c8f86d32e7c326e78b4b/research/dual-trace-20261213/occupation/STATIONARY_TRACE.md). The focus here is an explicit bound and clock without the ineffective separation input. We do not claim the best exponent or certify those manuscripts.
 
 ## 1. An elementary approach to the entropy exponent
 
@@ -110,3 +110,8 @@ This proves (1) and the sharper large-$k$ version.
 * If a start $x\ge k^2$ never goes below $x/2$ through time $k+p$, then each log correction from the odd additions is at most $2/(3x\ln2)$, in base two, so $D_j\ge -1-4k/(3x\ln2)\ge-2$ in this range for large $k$. Thus (2) bounds actual halving failures in the interval up to an additive $k^2$ for the small starts. This statement concerns individual starting heights as barriers.
 
 **Open.** A path can remain sparse and retain one congruence-compatible ordinary launch. A bound for all of its distinct states does not bound the full predecessor population. The two-window argument does not force one given positive start to halve and gives no contradiction for a fixed positive cycle. No claim of mathematical priority is made.
+
+
+## Finite checks
+
+Run [check_window.py](check_window.py) with Python 3. The checks cover elementary constant inequalities, 87,380 word and shift pairs, 36,576 starts in short translated windows, 34,810 paired rows including diagonal pairs, and 237 sampled long-clock valuations. The short examples deliberately violate the suffix length ratio. Three of their 735 tested families fail the injectivity test, a control against extending it to arbitrary length ratios. No all-depth statement follows from these checks.
