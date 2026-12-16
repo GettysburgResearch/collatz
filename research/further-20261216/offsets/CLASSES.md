@@ -106,3 +106,9 @@ One way to pursue descent from here is to compare the *same* prefix offset with 
 ## Checkable final inequalities
 
 [Bounds.lean](Bounds.lean) checks the four final linear arithmetic implications using Lean 4.26.0 and Std. Use the integer floor of \(1000d\) and the ceiling of \(1000\log x_l\), allowing one extra unit in the radical inequality. Run `lean -DwarningAsError=true Bounds.lean` here. The Lean file assumes the displayed bounds. It does not verify the application of abc or the factorization argument.
+
+## Lean verification of the deduction
+
+[Conclusion.lean](Conclusion.lean) proves `PrefixPower.eventual` from the rational abc proposition and the odd path equations. It gives one cutoff date per path for all exponents at once. [Clock](Clock.lean) reduces the nonprimitive equations and proves the logarithmic inequality. [Orbit](Orbit.lean) supplies the identities and bounds. [Power](Power.lean) proves (2) and the exclusion for all higher powers. [Squares](Squares.lean) proves the factorization argument, the two quantitative bounds in terms of the clock, and exclusion of triples. The common-class hypotheses are written as simultaneous factorizations with one positive integer D. They require no separate proof that D is power-free. The identification with classes by unique prime factorization, the comparison of (1) with `Late`, and the stated corollary in terms of the date are written arguments.
+
+For a local build use Lean 4.26.0 with mathlib at `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. From a matching mathlib checkout run `lake env sh /absolute/path/to/offsets/check.sh`. The script builds into an empty temporary directory. The axiom report for `eventual` lists only propositional extensionality, classical choice and quotient soundness. The abc input is a hypothesis of the theorem. The build does not import the external proof.
