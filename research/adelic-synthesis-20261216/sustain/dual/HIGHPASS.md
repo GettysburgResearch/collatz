@@ -112,7 +112,7 @@ factor by $B=R^{-1+\epsilon}n^{1/16}$.
   weights meet the piece and variation limits of Weighted. Their
   event weights sum in mean to at most one.
 * For each i there is a single majorant of
-  $|Z_{i,q}(x_i+z_i)-P_i(x_i+z_i)|$ **for all q** by a sum
+  $|Z_{i,q}(x_i+z_i)-P_i(x_i+z_i)|$ **for all retained q** by a sum
   or integral of pair tests with total coefficients $O(\sqrt n\log R)$,
   except for a uniform $O_A(R^{-A})$ error and a negligible set
   for the actual clipped choice. In this assertion about all q,
@@ -125,7 +125,9 @@ factor by $B=R^{-1+\epsilon}n^{1/16}$.
   gains is $3/2^j$ with $j=1$ or 2. A nearest odd integer w to
   $G_{i,q}(x_i+z_i)/2^{j-1}$ gives equal labels at $2^{j-1}w$
   and $(3w+1)/2$, both within four of the two floors. This gives
-  the pair tests with bounded shifts. To compare with $P_i$ also
+  the pair tests with bounded shifts. Take the union over all
+  fixed shifts from $-4$ to 4 at each floor. This avoids requiring
+  the choice of w itself to have the specified period. To compare with $P_i$ also
   include the ideal average, at each count, of a change in its
   argument by $w'\in[-W,W]$. This is one more pair test averaged
   over $w'$ and that count, since the terminal displacement is
