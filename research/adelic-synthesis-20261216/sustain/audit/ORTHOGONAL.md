@@ -10,9 +10,10 @@ recent departure used at least two halvings.
 
 On a fixed positive escape this latter test must be large at an
 unbounded number of dates in **every** late proportional interval
-$[q,cq)$ for $c>\log_2 3$. The proof of that assertion uses the
-classical $p$-adic Subspace Theorem. We do not obtain a conflicting
-upper bound.
+$[q,cq)$ for $c>\log_2 3$. The trajectory restriction also follows from
+[Weaver 174, Theorem 5](https://rstation.ai/problems/collatz/papers/174).
+We include a short independent proof by the classical $p$-adic
+Subspace Theorem. We do not obtain a conflicting upper bound.
 
 ## 1. Two copies of the same trit space
 
@@ -210,7 +211,12 @@ $$
                   \#\{s\le i<t:a_i(u)\ge2\}\longrightarrow\infty.
                                                                     \tag{6}
 $$
-The windows need not begin at minima. Here we use the classical
+The windows need not begin at minima. To recover (6) from Weaver
+174, if the exceptional count were bounded, mark all rise groups
+and all falls in that theorem. With $H=\log_2(x_s+1)$ and $P$ the
+number of rises, its inequality reduces to $A\le H+o(H+P)$.
+
+For a direct proof we use the classical
 $p$-adic Subspace Theorem in the form of
 [Evertse, Theorem 9.2](https://pub.math.leidenuniv.nl/~evertsejh/dio17-9.pdf).
 The argument is related to [Compression](../bridge/COMPRESSION.md).
@@ -272,7 +278,12 @@ For the forward direction use $E_q\le M_{q+1}(2)$ and Mass.
 On escape even the number of dates exceeding a fixed positive
 threshold in each window must tend to infinity. In particular
 $\sum_{q<N} E_q/\log N\to\infty$ by summing over successive
-disjoint windows, for example with $c=2$.
+disjoint windows, for example with $c=2$. The stronger prior
+estimate in [Weaver 174, Theorem 1](https://rstation.ai/problems/collatz/papers/174)
+would give $\sum_{q<N} E_q\gg_u (\log N)\log\log N$ on escape
+because every pair of consecutive rise groups is separated by at
+least one exceptional departure. We have not independently checked
+that quantitative theorem.
 
 The exact zero in §3 is for old *orthogonal components*. The
 density at a moving positive representative still receives the
