@@ -167,3 +167,75 @@ there is no implication that a non-descent path itself realizes a
 small global height.
 
 [A]: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L158-L240
+
+## Refinement for every prime
+
+Here is an extra estimate even when r fails the digit condition. It uses
+a finite list of one-variable averages instead of the uniform average in
+(1). Reduce the unimodular matrix $U_0$ from the Smith decomposition
+modulo p, over $F=\overline{\mathbb F}_p$. Order the rows by nondecreasing
+$d_{p,j}$. One may first multiply on the right by any degree-$r-1$
+substitution from $\mathrm{SL}_2(F)$, by the covariance used above.
+Pivot in this row order, choosing any available nonzero column and using
+the pivot to clear later rows. Give the exponent j of each pivot column
+the cost $c(j)$ equal to the Smith order of its pivot row.
+
+On $\{0,\ldots,r-1\}$ use the partial order of **digitwise comparison**
+in base p. The available digits may now form only a truncated grid.
+Define
+$$
+             \alpha=\max_{I\ne\varnothing\text{ downset}}
+                        \frac1{|I|}\sum_{j\in I} c(j).
+$$
+Then for any such pivot choices
+$$
+         \boxed{P_\lambda(C)-P_\lambda(T)\le
+                            \lambda(\log p)\,\alpha.}           \tag{3}
+$$
+The full set is a downset, so this bound lies between the mean and maximum
+Smith costs. Its benefit is that the test is finite for every prime,
+including 2 and 3. Any valid pivot choice can be used independently at
+each prime.
+
+**Proof.** Keep the rows in the l-th power with order at most
+$l(\alpha+\epsilon)$ for fixed $\epsilon>0$. Call their span U over F.
+Every retained row of the tensor power of the echelonized matrix lies
+in U, since each row operation adds only earlier rows, of no greater
+cost in each factor. The echelonized matrix has nonzero diagonal
+and is triangular in pivot order.
+
+For an arbitrary annihilator W, degenerate **only W** to a coordinate
+downset J as in the spanning lemma, using only the primal substitution.
+The primal proof still works: lowering any nonzero digit by one always
+lands in the truncated grid. For a uniformly random string in J, the
+conditional law of any one coordinate given all others is uniform on
+a nonempty digit downset. Its conditional expected cost is at most
+$\alpha$, so the total expected cost is at most $l\alpha$. Markov's
+inequality leaves at least the fraction
+$\epsilon/(\alpha+\epsilon)$ of J with total cost at most
+$l(\alpha+\epsilon)$. On precisely those labels the corresponding
+echelon rows have an invertible triangular submatrix. Thus the rank
+of the pairing of U with this limit is at least that fraction of
+$\dim W$. By rank semicontinuity some translate attains at least as
+much on the original W.
+
+It now takes only $O_{\alpha,\epsilon}(1+\log D)$ translates to span
+the full dual. Lift them and reconstruct as before. Inverting the
+retained Smith scalings costs $\lambda\log p$ times at most
+$\lceil l(\alpha+\epsilon)\rceil$. This proves (3) after taking the
+two limits.
+
+**An orbit-specific improvement.** Suppose V has at least two consecutive
+rows of the actual height table. Consecutive odd heights are coprime by
+$2^{g_i}x_{i+1}-3x_i=1$. Thus the first column has a unit at every p.
+It follows that at least one of the order-zero Smith rows has a nonzero
+coefficient in column zero before any optional substitution. Start with
+that pivot. Every nonempty downset contains zero, so
+$$
+          \alpha\le \max_{1\le s\le r}
+                   \min\left\{\frac{\sum_j d_{p,j}}s,
+                         (1-1/s)\max_j d_{p,j}\right\}.
+$$
+In particular a positive maximum can never be the exact charge in (3)
+with this choice. This estimate does not resolve whether the mean cost
+alone always suffices at the excluded characteristics.
