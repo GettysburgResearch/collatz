@@ -31,7 +31,7 @@ Up to absolute constant factors,
 $$
  R\asymp\frac{p}{(1+\log(k/p))^4(1+\log(1+\log(k/p)))^2}.
 $$
-Thus any fixed positive delay fraction up to $1/3$ gives an effective power gain. Even $p=\lceil(\log k)^5\rceil$ gives a factor tending to zero relative to the sharp $F(k)$ term. The constants here sacrifice numerical strength for simple uniformity. The [larger numerical gain in Weaver, paper 93, §8](https://rstation.ai/problems/collatz/papers/93) uses a fixed delay fraction and an ineffective threshold. We do not claim priority for these questions.
+Thus any fixed positive delay fraction up to $1/3$ gives an effective power gain. Even $p=\lceil(\log k)^5\rceil$ gives a factor tending to zero relative to the sharp $F(k)$ term. The constants here sacrifice numerical strength for simple uniformity. The [larger numerical gain in Weaver, paper 93, §8](https://rstation.ai/problems/collatz/papers/93) uses a fixed delay fraction and an ineffective threshold. [Weaver, paper 176 v1, §5.5](https://rstation.ai/problems/collatz/papers/176) handles shorter delays up to a constant times $(\log k)^2/\log\log k$ with sharper dependence on the delay and a related fixed-ratio power estimate. The conditional lists and intermediate scale are the focus here. We do not claim priority for these questions.
 
 ## 2. Ballot estimates with a tail
 
