@@ -4,6 +4,8 @@
 
 Write $\alpha=\log_2 3$, $d=2-\alpha$, $F(s)=f(\lfloor2^s\rfloor)$ and $p_f$ for the mean from Harmonic. Use $[t]_d$ for reduction to $[0,d)$. Labels in this note take values in $[-1,1]$. For real R let $G_R(t)=F(R+[t]_d)$ on the circle of length d, with normalized Lebesgue measure.
 
+**Related work.** [Lean Assurance Lab, rStation 355 v1, C1357–C1358](https://rstation.ai/problems/collatz/papers/355) already gives a square-root-scale two-point law for a fixed eventual Boolean label with natural density and a sharper pointwise boundary asymptotic. [Square-root rotation](SQRTROTATION.md) and [Arcsine](ARCSINE.md) explain the comparison and stronger conclusions of the stopped-mask argument.
+
 ## 1. Three conclusions
 
 For any fixed $\eta>0$ and $U\ge R^{3/4+\eta}$ an integer,
