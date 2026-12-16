@@ -130,3 +130,7 @@ Take c sufficiently small for $E\le X^{\min(1/8,\epsilon)}$ at large X. Since $3
 ## 4. Where the bound spends height
 
 The dimension in (1) is superpolynomial in X. The largest frequencies are also superpolynomial. In particular this does not give more independent observations than the frequency range permits. The construction uses a different high-order integer linear combination for each retained window. Replacing those linear combinations by independent orbit states or charging only the bit length of X to the observations has no justification here. A uniform bound on the rank with these costs included is still needed to turn this into a contradiction.
+
+## Regression checks
+
+Run `python -B check_windows.py` in this directory. The script checks the Smith formula of Windows against small brute-force minors, the filtered moments and mixed digit denominators through all cuts of sample tracks, and the finite character cancellation when the block dimension is small. A constructed 901-bit launch permits a rational Taylor bound on the total perturbation at seven orders, with no floating-point logarithms. The checks illustrate the formulas. The asymptotic estimates above are written arguments.
