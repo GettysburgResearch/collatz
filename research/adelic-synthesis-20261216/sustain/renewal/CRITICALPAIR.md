@@ -90,7 +90,7 @@ These finite events can be extended to signed starts. On the positive shells in 
 $$
                   |\Delta_q(x)|\le2(E_{q,0}^v(x)+E_{q,1}^v(x)).                \tag{5}
 $$
-Indeed $G_{q+1}/G_q=3/2^b$ with $b=1$ or 2. Choose an odd integer w nearest $G_qx/2^{b-1}$. The label at $2^{b-1}w$ equals that at $(3w+1)/2$, and both these integers are within four of the respective test integers. A distinct label at either offset entails failure by every deadline. Use the primed versions of (5) as well.
+Indeed $G_{q+1}/G_q=3/2^j$ with $j=1$ or 2. Choose an odd integer w nearest $G_qx/2^{j-1}$. The label at $2^{j-1}w$ equals that at $(3w+1)/2$, and both these integers are within four of the respective test integers. A distinct label at either offset entails failure by every deadline. Use the primed versions of (5) as well.
 
 The event sum has period $2^{t_{q+i}+v}$. At fixed x modulo $2^{t_{q+i}}$, moving by multiples of $2^{t_{q+i}}$ changes m by successive multiples of $3^{q+i}$. Its conditional average through a full period is $O(v^{-1/2})$ by the pair estimate. In particular any nonnegative weight periodic with period $2^{t_q}$ can be retained inside this estimate. With $v=l=\lfloor R/4\rfloor$, the single sums in §2 therefore cost
 $$
