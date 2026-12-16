@@ -13,7 +13,7 @@ Fix $2\le l\le a+1$. Use the table $A_{ijk}=z_{i+j+k}$ on a cube of side n. Choo
 
 ## An error bound from multiple arrivals
 
-For a fixed p choose a list of arrivals satisfying $a\ge l-1$, each with $p\mid x_i$. Suppose $l\le n/4$ and all their starting sums s lie in $[n/4,n/2]$. Write M for the count. Every rank less than l fit modulo p must have at least
+For a fixed p choose a list of arrivals at distinct dates satisfying $a\ge l-1$, each with $p\mid x_i$. Suppose $l\le n/4$ and all their starting sums s lie in $[n/4,n/2]$. Write M for the count. Every rank less than l fit modulo p must have at least
 $$
                   \frac{M n^2}{32 l^3}
 $$
