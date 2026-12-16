@@ -2,6 +2,12 @@
 
 **Exploratory research. Collatz remains OPEN.** We use the shortcut map \(T(2x)=x,\ T(2x+1)=3x+2\) and the odd return map \(2^{a_i}x_{i+1}=3x_i+1\) with odd positive states. Results in these notes are proposed deductions. The external statements in [the MIT report](https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html) are treated as inputs, with their hypotheses identified in each argument. We have not rerun the external Lean projects.
 
+## The strongest square-class result
+
+For each fixed positive odd launch X, the [product of any one, two or three prefix offsets](offsets/TRIPLES.md) at distinct positive dates through a latest date N has squarefree part at least \(2^{\eta_X N}\) once N is large, for some \(\eta_X>0\). There is no growth restriction. The proposed proof combines the pair estimate below with truncated Vojta. On an exceptional curve it finds polynomials vanishing together at a rational parameter. At that parameter the triple product after normalization is negative, yet on the actual points it is positive. This rules out a constant times a polynomial square.
+
+For a related estimate on two sampled dates see [Regular](offsets/REGULAR.md). That argument uses the real limit of the normalized states of an escape. It controls repeated prime factors in a larger set of labels, with a condition on the sampled dates.
+
 ## A test on every pair of offsets
 
 Let \(2^{A_j}x_j=3^j X+C_j\), where \(X=x_0\) and \(A_j\) counts the halvings through j odd steps. Our [strongest pair estimate](offsets/DISTANCE.md) gives, with an absolute \(\delta>0\),
@@ -22,11 +28,17 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 
 [Power classes of actual states](states/INCIDENCES.md) uses uniform bounds on rational points. On any positive-density sample of a simple odd trajectory of length N and linear total clock, the number of square classes is at least a constant times \(N^{4/7}\). The estimate also holds on one primitive period. See [elliptic twists](states/TWISTS.md) for the product of three states and [prime coordinates](states/CODES.md) for elementary bounds. These are written proofs. None gives an incompatible upper bound on the number of classes.
 
+[Longer walks](states/HIGH_POWERS.md) use a [higher abc argument](states/HIGHER_ABC.md) to give almost linear growth in the number of classes for large exponents. [The floor argument](states/FLOORS.md) treats all exponents when the log heights of the sampled states are bounded by a fixed multiple of the log of N times the minimum of the segment.
+
 ## What transfers between launches
 
 [Matching finite prime records](sieve/TARGETS.md) combines a [large-prime argument](sieve/CLUSTERS.md) using truncated Vojta with earlier local mixing and first-arrival inputs. Even extensive agreement of prime data and initial parities can be arranged on paths to different prescribed targets. The conclusion is about existence of other launches. [Joint trajectory estimates](sieve/TRAJECTORIES.md) track divisibility at many dates.
 
 [Separated powers of three](bands/BANDS.md) uses the rational effective Subspace Theorem for a mean-square bound on terminal parity correlations under several translations. An average over translations leaves the statistic at one specified translation open.
+
+[Specified translations](bands/OFFSETS.md) gives a separate proposed proof for fixed numbers of affine images using a full binary period. A critical unresolved issue is replacing the uniform input over that period by a much shorter interval of ordinary starts.
+
+[Exact intercepts](inverse/CONTACTS.md) gives an elementary necessary condition for escape. In every sufficiently large octave there would have to be a target with many inverse words sharing exactly the same large dyadic intercept. A stronger quantitative version uses a prescribed-target merger estimate. The matching upper estimate that could exclude escape is open.
 
 ## Reproduction
 
@@ -37,6 +49,8 @@ sh offsets/check.sh
 lean -DwarningAsError=true bands/Bands.lean
 lean -DwarningAsError=true sieve/Replay.lean
 python -B bands/check_bands.py
+python -B bands/check_offsets.py
+python -B inverse/check_contacts.py --max-y 2000000 --forward-y 10000 --arms 20
 python -B sieve/examples.py
 ```
 
