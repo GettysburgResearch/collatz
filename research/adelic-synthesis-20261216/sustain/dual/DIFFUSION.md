@@ -33,8 +33,9 @@ and require $f_i(Tx)=f_i(x)$ only at integers $x>B$. Write
 $p_i,p_{12}$ for the natural means of $f_i$ and $f_1 f_2$.
 They exist by the high-interval argument in §2 and Harmonic.
 For fixed C, uniformly for integer $|u|\le C\sqrt R$, and even
-uniformly for $\log_2 B\le\sqrt{\log R}$, we obtain
-$$
+uniformly for $B\le R^\kappa$, for some sufficiently small
+absolute $\kappa>0$, we obtain
+$
  \boxed{\quad
  \int_0^d G_{1,R}(t)G_{2,R}(t+u)\,\frac{dt}d =
  p_1p_2+(p_{12}-p_1p_2)\operatorname{erfc}
@@ -51,7 +52,7 @@ label exists.
 
 For this section **lift the starting rank to $b+R$**, where
 $b\ge0$ is arbitrary and $2^b\ge B$. Thus R counts bits available
-above the cutoff. We also allow $b=0$ when $\log_2 B\le\sqrt{\log R}$.
+above the cutoff. We also allow $b=0$ when $B\le R^\kappa$.
 Let
 $$
  C_v(a_1,a_2)=\frac1d\int_0^d
@@ -250,7 +251,8 @@ $O(r/\log r)$ steps, and the pair estimates on those shells can
 use deadline $\lfloor r/4\rfloor$ with only a constant change in
 cost. When using the shift-smoothing estimates, one can cover
 a shell by blocks of this shorter binary period. All these
-comparisons remain above B since $\log_2 B\le\sqrt\ell$.
+comparisons remain above B by choosing $\kappa$ after $c_0$,
+so small that $\log_2 B\le L/100$.
 The earlier stopped-clock stages use ranks at least a fixed
 power of R, so their labels likewise stay above B.
 
