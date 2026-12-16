@@ -2,6 +2,8 @@
 
 **Exploratory work. All new proof claims are PROPOSED. Collatz remains OPEN.** A least positive failure would remain at or above its initial height. Its orbit would either enter a nontrivial cycle or escape every fixed bound. The two possibilities require separate exclusions.
 
+**[Further results and proof guide](sustain/README.md).** The [inverse law](sustain/dual/LAW.md) gives a sharp distributional prediction for rare large gains. The [ordinary boundary](sustain/dual/INVERSE.md) identifies the pointwise inequality needed to exclude escape. The [cubic comparison](sustain/audit/GRID.md) improves the error exponent below and [bounded rank](sustain/audit/FIXED.md) identifies an exact invariant for each fixed launch. None yet forces universal descent.
+
 ## What survives the comparison
 
 **There is a finite upper bound on the total precision at which one orbit can have cheap descriptions at different primes.** It applies even to a single hypothetical escape growing exponentially. We have not shown that avoiding descent forces enough such descriptions to violate the bound.
