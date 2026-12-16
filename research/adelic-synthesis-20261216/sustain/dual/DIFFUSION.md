@@ -35,7 +35,7 @@ They exist by the high-interval argument in §2 and Harmonic.
 For fixed C, uniformly for integer $|u|\le C\sqrt R$, and even
 uniformly for $B\le R^\kappa$, for some sufficiently small
 absolute $\kappa>0$, we obtain
-$
+$$
  \boxed{\quad
  \int_0^d G_{1,R}(t)G_{2,R}(t+u)\,\frac{dt}d =
  p_1p_2+(p_{12}-p_1p_2)\operatorname{erfc}
