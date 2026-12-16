@@ -70,6 +70,7 @@ The reference snapshot is [openai/math at d8a83e95](https://github.com/openai/ma
 Run each script with Python 3 from this directory. They exercise identities and bounded constructions, with no inference of all-depth verification.
 
 - [check_synthesis.py](check_synthesis.py) checks Vandermonde factors, endpoint jets, integral restrictions and the circular covering count.
+- [check_profile.py](check_profile.py) checks Smith layers, multilinear selection and positive cycle rectangles.
 - [check_exact.py](adelic/check_exact.py) and [check_windows.py](adelic/check_windows.py) check determinant extraction and Smith profiles.
 - [check_four_flags.py](powers/check_four_flags.py) checks finite constants for the conditional spectral application.
 - [check_branch.py](rank/check_branch.py) and [check_rigidity.py](rank/check_rigidity.py) check parity, prime powers, scalarization and triangular restrictions.
