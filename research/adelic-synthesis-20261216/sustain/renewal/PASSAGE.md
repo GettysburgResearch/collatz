@@ -1,6 +1,6 @@
 # Passage clocks for the critical trit sum
 
-**PROPOSED, with the inputs specified below.** This note supplies the clock and density facts used in [Trit](TRIT.md). The first part on a growing floor is elementary. For the fixed floor we use a uniform first-landing estimate, without assuming independence of post-landing paths. The exponent $3/4$ in the clock error is convenient and no claim of optimality is intended.
+**PROPOSED, with the inputs specified below.** This note supplies the clock and density facts used in [Trit](TRIT.md). For prior related passage and component arguments see [Lyapunov Weaver, paper 176 v1, §§1–5](https://rstation.ai/problems/collatz/papers/176), including the Valbuena inputs specified there. The first part on a growing floor is elementary. For the fixed floor we use a uniform first-landing estimate, without assuming independence of post-landing paths. The exponent $3/4$ in the clock error is convenient and no claim of optimality is intended.
 
 Use odd states
 $$
