@@ -52,11 +52,11 @@ Take a maximal collection of disjoint sets in this family. Its union meets every
 
 A successful fit as in §1 would, by Rigidity §§2–3, give a sequence y with invertible shift span of minimal dimension $d\le r$ over a field of characteristic p, with at most $O(c n/r^2)$ missed dates in I. We can cover all dimensions simultaneously by choosing one critical order.
 
-Let D be the **largest** order $1\\le D\\le r$ for which at least $n/3$ starts of the corresponding $J_D$ have a nonsingular integer Hankel block of size D. Here the subscript on J specifies the block size used in §2. Such an order exists since $x_t>0$ and order one suffices.
+Let D be the **largest** order $1\le D\le r$ for which at least $n/3$ starts of the corresponding $J_D$ have a nonsingular integer Hankel block of size D. Here the subscript on J specifies the block size used in §2. Such an order exists since $x_t>0$ and order one suffices.
  
-For $d\ge1$, at most $O(cdn/r^2)$ starts of J fail to have all $2d-1$ dates in agreement. On the other starts the reductions of $B_t$ are invertible with the form $U T^t V$ for fixed invertible d-square matrices U,T,V. Indeed the d successive shifts of y are a basis of its minimal shift space, and evaluation on d consecutive dates is an isomorphism by the two-sided minimal recurrence. These are the column and row maps, with T the shift. Formula (2) therefore vanishes in this field on each fully agreeing quadruple. There are at least $n/2$ fully agreeing starts, so $d\\le D$.
+For $d\ge1$, at most $O(cdn/r^2)$ starts of J fail to have all $2d-1$ dates in agreement. On the other starts the reductions of $B_t$ are invertible with the form $U T^t V$ for fixed invertible d-square matrices U,T,V. Indeed the d successive shifts of y are a basis of its minimal shift space, and evaluation on d consecutive dates is an isomorphism by the two-sided minimal recurrence. These are the column and row maps, with T the shift. Formula (2) therefore vanishes in this field on each fully agreeing quadruple. There are at least $n/2$ fully agreeing starts, so $d\le D$.
 
-If $0\\le d<D$, including the zero solution, every fully agreeing block of size D is singular modulo p by the shift dimension of y. At most $O(c D n/r^2)$ starts fail to agree on their entire block. Thus p divides at least half the nonzero integer determinants of size D among the consecutive blocks at starts in $J_D$. Include every such prime in E. Their total log is $O(nD)$ by multiplying those nonzero determinants, each of log magnitude $O(nD)$. No summation over lower dimensions is required.
+If $0\le d<D$, including the zero solution, every fully agreeing block of size D is singular modulo p by the shift dimension of y. At most $O(c D n/r^2)$ starts fail to agree on their entire block. Thus p divides at least half the nonzero integer determinants of size D among the consecutive blocks at starts in $J_D$. Include every such prime in E. Their total log is $O(nD)$ by multiplying those nonzero determinants, each of log magnitude $O(nD)$. No summation over lower dimensions is required.
 
 It remains to consider $d=D$. Since $d\le r$, choose c small enough so fewer than half the packed sets meet a failed start. A surviving set cannot be a singular singleton. Its nonzero witness must be divisible by p. Thus p divides at least half as many witnesses as the size of the packing. Include all such primes in E at this order D. Every witness has log magnitude $O(nd)$ by expansion of determinants, using $\log x_t=O(n)$ and $d\le n$. The product over the nonzero witnesses therefore gives total exceptional log $O(nd)$ at dimension d, **even if the same witness integer is used more than once**.
 
@@ -70,10 +70,10 @@ No independence of witnesses is assumed. The cost in (4) concerns the exceptiona
 
 For exact fits, or fits with few absolute errors, the same argument has much smaller cost. On an escaping orbit restrict to the initial subcube of side
 $$
-           k=\\left\\lceil\\max\\{Cr^2,16\\log_2 x_0,
-                                (E_0 r^6/c)^{1/3}\\}\\right\\rceil
+           k=\left\lceil\max\{Cr^2,16\log_2 x_0,
+                                (E_0 r^6/c)^{1/3}\}\right\rceil
 $$
-when $k\\le n$, where $E_0$ is an upper bound on the **number** of failed cells. The exceptional log mass is $O(kr)$. For a fixed launch and fixed r, even as n varies, the **same finite list** of primes covers all exact fits beyond this threshold. Its log mass is $O(r^3+r\\log x_0)$ with absolute constants. In fact for zero erasures one nonzero integer Hankel minor suffices, by [Continuation](powers/CONTINUATION.md) on a short prefix and the polynomial product argument in Rigidity §2. The erasure bound permits completely adversarial placement.
+when $k\le n$, where $E_0$ is an upper bound on the **number** of failed cells. The exceptional log mass is $O(kr)$. For a fixed launch and fixed r, even as n varies, the **same finite list** of primes covers all exact fits beyond this threshold. Its log mass is $O(r^3+r\log x_0)$ with absolute constants. In fact for zero erasures one nonzero integer Hankel minor suffices, by [Continuation](powers/CONTINUATION.md) on a short prefix and the polynomial product argument in Rigidity §2. The erasure bound permits completely adversarial placement.
 
 ## What remains open
 
