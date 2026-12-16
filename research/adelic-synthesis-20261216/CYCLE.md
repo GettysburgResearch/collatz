@@ -45,4 +45,4 @@ $$
 $$
 under the launch assumption of Rigidity, for large n. Indeed below a small constant times this minimum neither the error alternative nor the required period is possible. As before omit the second term for zero error. This improves the logarithmic alternative for arbitrary distinct segments. For an escape the square-root term in Rigidity is stronger.
 
-The same reasoning with $2r$ in place of r rules out the periodic alternative in Budget for these distinct segments if $r$ is below a sufficiently small multiple of $(\log n)^4/(\log\log n)^2$. No part excludes a single fixed nontrivial cycle of high spectral rank.
+The same reasoning with $2r$ in place of r rules out the recurrence-backed tail obtained in the proof of Budget when its weight bound fails, for these distinct segments if $r$ is below a sufficiently small multiple of $(\log n)^4/(\log\log n)^2$. No part excludes a single fixed nontrivial cycle of high spectral rank.
