@@ -5,6 +5,8 @@
 and its contact estimate, **without** the small-cutoff averaging
 at the end of that note. This requires the trit and clock estimate
 (J), the affine pair bound and the stopped mixed-clock estimate.
+Section 5 uses the additional logarithmic-form input of Diffusion
+to allow arbitrarily slowly growing cutoffs.
 No assumption on the number of orbit components, or the density
 of predecessors of a fixed target, is used.
 
@@ -28,6 +30,8 @@ $$
        \operatorname{erfc}\left(|2M-\nu|\sqrt{\frac d{8R}}\right)
                    + O_C((\log R)^{-1/2}).\quad}               \tag{1}
 $$
+For every $B\to\infty$ the same formula holds with an $o(1)$
+error by §5.
 The same formula holds for equality of the two first states
 at most B, requiring both states to exist. It holds also for any
 two fixed integer offsets of the launches, with the error constant
@@ -184,3 +188,69 @@ by $O_C(1/R)$. This gives (1) for the stated event.
 The proof follows actual labels with a moving absorbing set.
 It gives no control of a fixed launch as the height grows, and
 does not rule out an escape or a second cycle.
+
+## 5. All rates of growth of the lower height
+
+We use an observation from the local-means comparison in this
+packet. The single-coordinate distribution at a low absorbing
+level is diffuse. For an integer $D\to\infty$ write $p_y(D)$
+for the natural density of the label $L_D(x)=y$, with the extra
+symbol included. Under (J) the means exist and
+$$
+             \max_y p_y(D)\ll_A(\log D)^{-A}                    \tag{2}
+$$
+for every A. Here is the proof for clarity. Put $h=\log_2 D$
+and take a real unit log interval with starting rank
+$s=(1+1/100)h+O(1)$. Among its integer launches, the first
+$\lfloor h/4\rfloor$ shortcuts have uniform binary periods
+up to exponentially small error. The typical final deficit is
+$(d/8)h+O(1)$, larger than $h/100$. Binomial tails and the
+additive offset bound $(3/2)^{\lfloor h/4\rfloor}$ show that
+missing the level D by this time costs $O(e^{-c h})$.
+For a given y, at most one launch per parity word of each
+length through $\lfloor h/4\rfloor$ hits y at that date, by
+the affine formula. Thus its total proportion coming from
+those words is $O(2^{h/4-s})$. These estimates also apply to
+the boundedly shifted intervals in the signed flux of Harmonic.
+
+For each fixed D that flux tends to $(d/2)p_y(D)$.
+By the high-interval proof in Diffusion §2 the difference from
+its limit at s is $O_A(h^{-A})$ uniformly in D and y. Explicitly
+the integral of the harmonic error over each next unit interval
+at rank v costs $O_A((v-h)^{-A-2})$ since the distance above the
+cutoff is $v-h$ bits. Sum over the future unit intervals, using
+the flux identity. This proves (2) without needing the flux to
+have a sign.
+
+For $D\to\infty$, $D\le(\log_2 X)^\kappa$ with $\kappa$ from
+Diffusion, use the signs of §2 at cutoff D and apply Diffusion
+(1) with rank $N=\log_2 X$. On averaging over signs the
+diagonal value is one and the independent term is
+$\sum_y p_y(D)^2$, at most the right side of (2).
+The original rank is far above this cutoff. The chance of a
+nonarrival there is $o(1)$ by the length-one mean estimate of
+Diffusion §4 applied to that label and (2), using bounded
+density for the ordinary sampling. The log shift and integer
+rounding in §4 transfer the equality formula. For this use of
+Diffusion (1) with a **uniform** circle law, the product of
+the two sign profiles changes by $O(N^{-1/2})$ in $L^1$ under
+unit rotation. Average over its first $\lfloor N^{1/4}\rfloor$
+rotates, at cost $O(N^{-1/4})$. Equidistribution on the circle
+then gives the same limit with the fixed periodized sampling
+density of §4, since that density has bounded variation.
+The same comparisons are uniform for all the signs.
+
+To conclude, assume $b<R/(\log R)^4$, $B\to\infty$.
+Use $D=\lfloor\min(B,N^\kappa)\rfloor$ for an **upper** bound
+on $\Pr(\mathcal I_B)$, since a meeting above B implies equal
+$L_D$ symbols, even in the case of nonarrival. For the lower
+bound take $D'=2^{2N/(\log N)^4}$. This exceeds B eventually,
+and satisfies the large-cutoff hypothesis at its own rank.
+A meeting above $D'$ implies one above B. Both kernels use
+available bit lengths $N(1+o(1))=R(1+o(1))$, so the bounds
+agree up to $o(1)$. Equal first landings at B are squeezed by
+the same tests, up to nonarrival at B, which is bounded by
+nonarrival at D. For nonintegral cutoffs all first-landing
+definitions use their integer parts. Thus the limiting law
+requires only $R\to\infty$ and $B\to\infty$, with no comparison
+between their growth rates.
