@@ -1,6 +1,6 @@
 # One positive, decreasing scalar detects every escape
 
-**PROPOSED.** The limiting law in [Law](LAW.md) contains a second test. At each trit depth take its density relative to the uniform measure and integrate it against the reciprocal squares of the **positive odd integers**. The result decreases with depth. Its limit is exactly the total reciprocal-square mass of corrected heights of escaping odd launches. This turns the zero-frequency estimate into a precise assertion of uniform integrability. Whether the limit vanishes is OPEN.
+**PROPOSED full-sum variant of a prior criterion.** [Weaver 176 §5.1](https://rstation.ai/problems/collatz/papers/176) already gives the reciprocal-square limit using one representative per trit class. See [prior work](PRIOR.md). The limiting law in [Law](LAW.md) contains a second test. At each trit depth take its density relative to the uniform measure and integrate it against the reciprocal squares of the **positive odd integers**. The result decreases with depth. Its limit is exactly the total reciprocal-square mass of corrected heights of escaping odd launches. This turns the zero-frequency estimate into a precise assertion of uniform integrability. Whether the limit vanishes is OPEN.
 
 ## 1. A stationary measure independent of the launches
 
