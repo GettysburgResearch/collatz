@@ -2,6 +2,20 @@
 
 **Exploratory research. Collatz remains OPEN.** We use the shortcut map \(T(2x)=x,\ T(2x+1)=3x+2\) and the odd return map \(2^{a_i}x_{i+1}=3x_i+1\) with odd positive states. Results in these notes are proposed deductions. The external statements in [the MIT report](https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html) are treated as inputs, with their hypotheses identified in each argument. We have not rerun the external Lean projects.
 
+## A test that would decide convergence
+
+Use shortcut time, \(X\) uniform on the integers in \([N,4N)\), \(\nu=\log 2-\frac12\log 3\) in natural logs, and \(n=\lfloor\log N/\nu\rfloor\). The proposed [one-residue test](sieve/NINE.md), conditional on the earlier progression and arrival estimates specified there, is
+\[
+ \text{all positive integers reach one}
+ \ \Longleftrightarrow\
+ \liminf_{N\to\infty}\Pr(T^nX\equiv 8\bmod 9)\le 11/63.
+\]
+The right-hand estimate is open. Two adjacent odd departures force this residue. A least bad launch would supply extra mass through its incoming paths.
+
+## Arbitrary powers at three dates
+
+For any fixed odd launch, [the three-offset estimate](words/COEFFICIENTS.md) gives multiplicative independence modulo **every kth power** of any one, two or three distinct late offsets. The proof uses [the triple argument](offsets/TRIPLES.md), then excludes polynomial identities using root orders. [Lean](words/Roots.lean) checks this last exclusion for arbitrary lists and multiplicities. [Prime multiplicity](words/RANK.md) gives a separate abc-only bound for larger products with exponent one on every factor.
+
 ## The strongest square-class result
 
 For each fixed positive odd launch X, the [product of any one, two or three prefix offsets](offsets/TRIPLES.md) at distinct positive dates through a latest date N has squarefree part at least \(2^{\eta_X N}\) once N is large, for some \(\eta_X>0\). There is no growth restriction. The proposed proof combines the pair estimate below with truncated Vojta. On an exceptional curve it finds polynomials vanishing together at a rational parameter. At that parameter the triple product after normalization is negative, yet on the actual points it is positive. This rules out a constant times a polynomial square.
@@ -30,6 +44,8 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 
 [Longer walks](states/HIGH_POWERS.md) use a [higher abc argument](states/HIGHER_ABC.md) to give almost linear growth in the number of classes for large exponents. [The floor argument](states/FLOORS.md) treats all exponents when the log heights of the sampled states are bounded by a fixed multiple of the log of N times the minimum of the segment.
 
+[Grid.lean](states/Grid.lean) and [Count.lean](states/Count.lean) verify the finite common-neighbor and counting arguments under their displayed hypotheses. A [degree obstruction](states/LIFTS.md) limits direct encodings of Collatz by the expanding projective maps in the further statements.
+
 ## What transfers between launches
 
 [Matching finite prime records](sieve/TARGETS.md) combines a [large-prime argument](sieve/CLUSTERS.md) using truncated Vojta with earlier local mixing and first-arrival inputs. Even extensive agreement of prime data and initial parities can be arranged on paths to different prescribed targets. The conclusion is about existence of other launches. [Joint trajectory estimates](sieve/TRAJECTORIES.md) track divisibility at many dates.
@@ -42,16 +58,6 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 
 ## Reproduction
 
-Use Lean 4.26.0 and mathlib at `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. With that project's Lean environment active, run these commands in this directory.
+Use Lean 4.26.0 and mathlib at `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. From that project run `lake env sh /absolute/path/to/further-20261216/replay.sh`. The [runner](replay.sh) builds in temporary directories and runs the Python checks.
 
-```bash
-sh offsets/check.sh
-lean -DwarningAsError=true bands/Bands.lean
-lean -DwarningAsError=true sieve/Replay.lean
-python -B bands/check_bands.py
-python -B bands/check_offsets.py
-python -B inverse/check_contacts.py --max-y 2000000 --forward-y 10000 --arms 20
-python -B sieve/examples.py
-```
-
-The auxiliary Lean files check the indicated finite reductions. The Python scripts replay bounded examples and include floating-point comparisons where indicated. These checks do not verify the written asymptotic results or the external theorems.
+The Lean files check the deductions identified above. The Python scripts replay bounded examples and include floating-point comparisons where indicated. These checks do not verify the written asymptotic results or the external theorems.

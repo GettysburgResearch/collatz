@@ -1,0 +1,17 @@
+#!/bin/sh
+# Run from a Lean 4.26.0 environment with mathlib v4.26.0 on LEAN_PATH.
+set -eu
+cd "$(dirname "$0")"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+export LEAN_PATH="$tmp${LEAN_PATH:+:$LEAN_PATH}"
+sh offsets/check.sh
+for mod in words/Roots bands/Bands sieve/Replay states/Grid states/Count; do
+    echo "Checking $mod"
+    lean -DwarningAsError=true -o "$tmp/${mod##*/}.olean" "$mod.lean"
+done
+python -B words/check_coefficients.py
+python -B bands/check_bands.py
+python -B bands/check_offsets.py
+python -B sieve/examples.py
+python -B inverse/check_contacts.py --max-y 2000000 --forward-y 10000 --arms 20
