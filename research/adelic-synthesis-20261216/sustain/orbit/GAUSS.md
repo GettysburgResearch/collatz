@@ -41,7 +41,7 @@ $$
  \tau_n(a)=\sum_{x\in G_n}\chi_{n,a}(x)\mathrm e_n(x),
  \qquad \Gamma_n(a)=3^{-n/2}\tau_n(a).
 $$
-Then $|\Gamma_n(a)|=1$ for primitive indices and zero otherwise.
+For $n\ge2$ we have $|\Gamma_n(a)|=1$ for primitive indices and zero otherwise.
 Indeed in the absolute square of $\tau_n(a)$ substitute $x=uy$.
 The sum of $\mathrm e_n((u-1)y)$ over units is $m_n$ for $u=1$,
 $-3^{n-1}$ for $u\ne1$ congruent to 1 modulo $3^{n-1}$, and zero
@@ -227,7 +227,8 @@ sum for powers prime to three.
 
 After $y=2\cdot3^K t$, every term with $j>D$ vanishes modulo
 $3^n$ for sufficiently large n. Indeed its order is
-$v+jK-v_3(j)$, and $n-v=(D+1/2)K+O_D(1)$.
+at least $v+jK-\log_3 j$, increasing in $j>D$, and
+$n-v=(D+1/2)K+O_D(1)$.
 The phase on the progression is thus $\mathrm e(P(t))$ for a
 rational polynomial of degree D whose leading coefficient has
 reduced denominator $3^w$, with
