@@ -20,26 +20,26 @@ At $q=275$ the largest share changes dramatically. With cutoff $2^{24}$ all samp
 | $2^{31}$ | 1.19255389e-14 | 36791535 | 5.16% | 4,022 |
 | $2^{33}$ | 1.33883457e-14 | 36791535 | 4.60% | 33,956 |
 | $2^{35}$ | 1.40920939e-14 | 36791535 | 4.37% | 261,532 |
-| $2^{36}$ | 1.42828446e-14 | 36791535 | 4.31% | 707,633 |
+| $2^{37}$ | 1.44092602e-14 | 36791535 | 4.27% | 1,890,317 |
 
-## Selected depths for $Y=2^{36}$
+## Selected depths for $Y=2^{37}$
 
 | q | Truncated mass | Largest contributor | Share | Effective count | Still outside 1 |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 100 | 1.49201743e-07 | 13255 | 3.18% | 268.684 | 9,538,577,023 |
-| 150 | 6.56142246e-10 | 230631 | 2.49% | 418.193 | 984,838,402 |
-| 200 | 1.06547501e-11 | 1723519 | 2.95% | 348.831 | 59,608,642 |
-| 250 | 1.97392043e-13 | 8400511 | 6.24% | 88.2268 | 3,287,244 |
-| 275 | 1.42828446e-14 | 36791535 | 4.31% | 212.581 | 707,633 |
-| 300 | 2.87128856e-15 | 63728127 | 8.57% | 75.0072 | 154,639 |
-| 325 | 1.0761951e-15 | 63728127 | 22.85% | 13.5977 | 35,394 |
-| 350 | 7.67220527e-16 | 63728127 | 31.34% | 7.47419 | 9,928 |
-| 375 | 6.52948903e-18 | 1412987847 | 5.48% | 107.597 | 2,215 |
-| 400 | 7.10647842e-19 | 4578853915 | 6.56% | 53.2159 | 383 |
-| 425 | 1.65410276e-19 | 4890328815 | 19.06% | 19.3633 | 100 |
-| 450 | 2.52916942e-20 | 13371194527 | 22.06% | 11.1905 | 20 |
-| 475 | 2.27480677e-25 | 31694683323 | 18.64% | 8.17987 | 0 |
-| 500 | 1.28827234e-31 | 31694683323 | 18.64% | 8.17987 | 0 |
+| 100 | 1.4920294e-07 | 13255 | 3.18% | 268.688 | 20,915,181,165 |
+| 150 | 6.56285935e-10 | 230631 | 2.49% | 418.377 | 2,342,413,935 |
+| 200 | 1.06645164e-11 | 1723519 | 2.95% | 349.471 | 150,198,524 |
+| 250 | 1.97944743e-13 | 8400511 | 6.22% | 88.7215 | 8,590,357 |
+| 275 | 1.44092602e-14 | 36791535 | 4.27% | 216.361 | 1,890,317 |
+| 300 | 2.89925884e-15 | 63728127 | 8.49% | 76.4756 | 419,261 |
+| 325 | 1.08261415e-15 | 63728127 | 22.71% | 13.7603 | 95,529 |
+| 350 | 7.68863923e-16 | 63728127 | 31.27% | 7.50624 | 25,474 |
+| 375 | 6.95040166e-18 | 1412987847 | 5.15% | 121.903 | 6,079 |
+| 400 | 7.88165783e-19 | 4578853915 | 5.91% | 65.4017 | 1,067 |
+| 425 | 1.8309329e-19 | 4890328815 | 17.22% | 23.6909 | 264 |
+| 450 | 2.9753417e-20 | 13371194527 | 18.75% | 15.3549 | 55 |
+| 475 | 3.85389432e-25 | 31694683323 | 11.01% | 14.2262 | 0 |
+| 500 | 2.18254382e-31 | 31694683323 | 11.01% | 14.2262 | 0 |
 
 For example, the substantial concentration around $q=350$ is transient. Once an odd trajectory reaches 1, its subsequent weights decrease by the exact factor $9/16$ per step. Once every sampled trajectory has reached 1 the shares freeze, regardless of what happens above the cutoff.
 
@@ -62,6 +62,6 @@ g++ -std=c++17 -O3 -fopenmp mass_blocks.cpp -o /tmp/mass_blocks
 python3 -B check_blocks.py /tmp/mass-small.csv
 ```
 
-For the displayed cutoff use shells 0 through 35 instead. Disjoint consecutive shell runs can be supplied as separate CSV files to the checker. Runtime increases with the number of launches.
+For the displayed cutoff use shells 0 through 36 instead. Disjoint consecutive shell runs can be supplied as separate CSV files to the checker. Runtime increases with the number of launches.
 
 For long runs the optional environment variable `MASS_PREFIX` names a scratch path prefix. Each shell and depth has its own checkpoint, replaced by a rename after each group of eight batches. Use a private directory and the same executable and architecture to resume a trusted run. Restarting with the same arguments and prefix regenerates completed rows and resumes an interrupted shell. Recreate the output CSV instead of appending to it.
