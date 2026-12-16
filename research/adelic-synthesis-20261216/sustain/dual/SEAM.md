@@ -72,7 +72,7 @@ $$
 $$
 In fact the bounds are $E+O(1+\log(E+1))$ between the first and last agreements in $I_s$, which cover $J_s$. If there is a wrong bit in $J_s$, then $Z\ne b$. Otherwise Z would be 2-integral at every date and could not have the first split described by Return (1). A wrong bit while Y and Z differ also requires such a split after the first agreement.
 
-All the periodic references from these cubes coincide as globally indexed two-sided sequences. For adjacent offsets the $J_s$ overlap on an interval of length $\gg m$. Removing the two intervals in (4) leaves a run of $\gg m$ equal reference bits. If two rational references share h bits, the difference of their initial values has 2-order at least h by the affine identity and 2-integral endpoints. A nonzero such difference has numerator at most $2\cdot6^{2R}$ in absolute value when written over the product of the denominators. Thus the values coincide for $h\gg m$. The next branch on a 2-integral rational is unique if its output is to be 2-integral. This gives equality in the future and, by periodicity, also in the past. All integer s from 0 through $3(n-m)$ are available. Chaining gives one b and one v. There is no accumulation of approximate errors in this step.
+All the periodic references from these cubes coincide as globally indexed two-sided sequences. For adjacent offsets the $J_s$ overlap on an interval of length $\gg m$. Removing the two intervals in (4) leaves a run of $\gg m$ equal reference bits. If two rational references share h bits, the difference of their initial values has 2-order at least h by the affine identity and 2-integral endpoints. A nonzero such difference has numerator at most $2\cdot6^{2R}$ in absolute value when written over the product of the denominators. Here $h\asymp m$ and $h/R\to\infty$, so the values coincide. The next branch on a 2-integral rational is unique if its output is to be 2-integral. This gives equality in the future and, by periodicity, also in the past. All integer s from 0 through $3(n-m)$ are available. Chaining gives one b and one v. There is no accumulation of approximate errors in this step.
 
 ## 4. A short discrepancy creates an integer witness
 
@@ -84,7 +84,7 @@ $$
                |A_1|,|B_1|\le3^{D_0},\quad B_1\ \text{odd},
                                                                     \tag{5}
 $$
-with $A_1$ a difference of odd powers of three (allow exponent zero). In particular D is odd and nonzero. In the right buffer the difference from the continuation using v is precisely
+with $A_1$ a difference of two powers of three, both odd (allow exponent zero). In particular D is odd and nonzero. In the right buffer the difference from the continuation using v is precisely
 $$
                          2^{a-t}3^{q(b',t)}D                     \tag{6}
 $$
@@ -97,7 +97,7 @@ $$
                      f(t)=2^h x_{t+h}-\sum_{j=0}^{d-1} c_j x_{t+j}
                                                                     \tag{7}
 $$
-vanishes on any uninterrupted v-trajectory. In particular the coefficients are integral even at two. They need not have small real size. If $t,\ldots,t+d-1$ are in the left buffer and $t+h$ is in the right buffer then
+vanishes on any uninterrupted v-trajectory. Explicitly, $c_j$ is $2^j$ times the degree-j coefficient of the remainder. In particular the coefficients are integral even at two. They need not have small real size. If $t,\ldots,t+d-1$ are in the left buffer and $t+h$ is in the right buffer then
 $$
                         f(t)=2^{a-t}3^{q(b',t+h)}D.               \tag{8}
 $$
