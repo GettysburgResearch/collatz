@@ -1,6 +1,6 @@
 """Finite identities in MINIMA.md, independent of the Subspace Theorem."""
 from fractions import Fraction as F
-from math import prod
+from math import lcm, prod
 from random import Random
 
 
@@ -22,7 +22,7 @@ def prime_absolute(x, p):
 def check():
     rng = Random(72709)
     primes = (3, 5, 7, 13)
-    pairs = gaps = 0
+    pairs = gaps = reciprocal = 0
     for _ in range(250):
         n = rng.randrange(10, 51)
         x = [rng.randrange(1, 1 << 45)]
@@ -36,12 +36,22 @@ def check():
             assert x[t+1]/g[t+1]-x[t]/g[t] == F(bit, 3)/g[t]
 
         dates = sorted({0, n} | set(rng.sample(range(1, n), 5)))
+        odd = [t for t in dates if x[t] % 2]
+        common = lcm(*(x[t] for t in odd))
+        for first, last in zip(odd, odd[1:]):
+            v = g[first] * (common // x[first])
+            v2 = g[last] * (common // x[last])
+            assert 0 <= v - v2 <= v*n/(3*min(x[first:last+1]))
+            assert prod(prime_absolute(v, p) for p in (2, *primes)) == (
+                1/g[first]/prod(p**valuation(common//x[first],p) for p in primes))
+            reciprocal += 1
+        common = rng.choice([1, 11, 17, 19*23, 29**2])
         shifted = {}
         for p in primes:
             for t in dates:
-                a = 2*rng.randint(-50, 50)+1-x[t]%2
+                a = (x[t] - common) % (2*common) + 2*common*rng.randint(-10,10)
                 shifted[t,p] = a
-                w = (x[t]-a)/g[t]
+                w = (x[t]-a)/g[t]/common
                 assert valuation(w.numerator, 2)-valuation(w.denominator, 2) == t
                 assert prime_absolute(w, 2)*prime_absolute(w, 3) == (
                     g[t]/3**valuation(x[t]-a, 3))
@@ -64,11 +74,11 @@ def check():
                 for p in primes:
                     a, b = shifted[s,p], shifted[t,p]
                     value = 3**d*a+intercept-2**h*b
-                    assert value % 2 == 1
+                    assert value % 2 == 1 and value % common == 0
                     assert valuation(value,p) >= min(valuation(x[s]-a,p),
                                                     valuation(x[t]-b,p))
                     pairs += 1
-    print(f"Verified {gaps} gap comparisons and {pairs} shifted prime pairs.")
+    print(f"Verified {gaps} gap comparisons, {reciprocal} reciprocal pairs and {pairs} shifted prime pairs.")
 
 
 if __name__ == "__main__":
