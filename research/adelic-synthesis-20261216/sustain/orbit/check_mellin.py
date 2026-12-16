@@ -1,5 +1,6 @@
 """Direct finite controls for MELLIN using the exact excess counts."""
 from argparse import ArgumentParser
+from math import comb
 from pathlib import Path
 from sys import path
 
@@ -14,7 +15,10 @@ def check_level(q):
     ordinary = [0]*depth
     alternating = [0]*depth
     previous = None
-    for k, (_, centered) in enumerate(stream(q, m+1, False)):
+    for k, (count, centered) in enumerate(stream(q, m+1, False)):
+        high = 2**(q-2) * comb(k//6+q-1, q-1)
+        low = 2**(q-2) * comb((k-5*(q-1))//6+q-1, q-1)
+        assert all(low <= x <= high for z, x in enumerate(count) if z % 3)
         if k == 0:
             first = centered
         elif k == m:
