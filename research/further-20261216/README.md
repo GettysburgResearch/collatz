@@ -14,7 +14,7 @@ The right-hand estimate is open. Two adjacent odd departures force this residue.
 
 A [nested variant](sieve/TRIT_TAIL.md) tests the same endpoint against sets of residues modulo increasing powers of three. The proportion of allowed residues decays exponentially. A single failure would put a positive proportion of endpoints inside all the tested sets simultaneously. The missing estimate would show that this proportion tends to zero along a subsequence.
 
-[Phase](sieve/PHASE.md) analyzes the law on an ordinary interval at the critical date. [Lag](sieve/LAG.md) gives a test for escape alone using total variation between successive dates. Its predicted threshold at the center of the transition on ([N,3N)) is (1/8). Nonstandard cycles would be invisible to this lag test.
+[Phase](sieve/PHASE.md) analyzes the law on an ordinary interval at the critical date. [Lag](sieve/LAG.md) gives a test for escape alone using total variation between successive dates. Its predicted threshold at the center of the transition on $[N,3N)$ is $1/8$. Nonstandard cycles would be invisible to this lag test.
 
 ## Arbitrary powers at three dates
 
@@ -54,7 +54,7 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 
 The [Lean incidence proof](states/FINITE.md) checks the finite calculation from the affine relations, multiplier cutoffs and an explicit rational point bound to the edge inequality. A [degree obstruction](states/LIFTS.md) limits direct encodings of Collatz by the expanding projective maps in the further statements.
 
-[Weighted windows](states/WINDOWS.md) and [products of three or more states](states/CURVES.md) use a [moving-parameter argument](states/MOVING.md) for local products on a path. [Entropy](states/ENTROPY.md) treats individual states on high segments. If the minimum m has (log mge N^alpha) for fixed (alpha>0), one may discard (o(N)) dates and separate all remaining reduced state ratios by a positive multiple of (log m) in log height. With abc and heights at most a fixed power of m, this gives (N-o(N)) distinct square classes.
+[Weighted windows](states/WINDOWS.md) and [products of three or more states](states/CURVES.md) use a [moving-parameter argument](states/MOVING.md) for local products on a path. [Entropy](states/ENTROPY.md) treats individual states on high segments. If the minimum $m$ has $\log m\ge N^\alpha$ for fixed $\alpha>0$, one may discard $o(N)$ dates and separate all remaining reduced state ratios by a positive multiple of $\log m$ in log height. With abc and heights at most a fixed power of $m$, this gives $N-o(N)$ distinct square classes.
 
 ## Choosing a predecessor
 
@@ -73,6 +73,8 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 [Exact intercepts](inverse/CONTACTS.md) gives an elementary necessary condition for escape. In every sufficiently large octave there would have to be a target with many inverse words sharing exactly the same large dyadic intercept. A stronger quantitative version uses a prescribed-target merger estimate. The matching upper estimate that could exclude escape is open.
 
 [Fractional starts](bands/FRACTIONAL.md) and [Clock](bands/CLOCK.md) recover component information from residues along an inverse path. [Scale](bands/SCALE.md) expresses the first hitting time as a weighted correlation on a finite rational grid. [Lean](bands/Scale.lean) checks the common-target and clock identities. A proof of the required positive correlation would give convergence.
+
+[Affine lines](bands/AFFINE.md) gives a proposed independence theorem for integer landings. For example, draw a uniform unit u modulo $3^m$. The integer labels at u, $-u$ and $5u+3$ converge jointly to three independent draws from the same distribution. The proof compares two copies over the same low trits. Multiplication by powers of two or three alone falls outside its hypotheses.
 
 ## Critical incoming paths
 
