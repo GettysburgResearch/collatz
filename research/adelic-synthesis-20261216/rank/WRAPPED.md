@@ -171,7 +171,7 @@ with initial offsets in $[0,n/64]$. Choose them so the total cost of
 all l-squares over the third register is at most $C_0l^2\mu n$.
 Discard third coordinates on which the square costs more than
 $B l^3\mu$, losing at most $(C_0/B)n/l$ dates, none when $\mu=0$.
-Rank l on the remaining columns would give l independent columns
+Rank at least l on the remaining columns would give l independent columns
 of total box cost $\le B l^4\mu$, a contradiction for $K\ge B$.
 Thus a dependence on the first l rows gives an order
 $1\le d\le R$ recurrence with nonzero end coefficients as in
