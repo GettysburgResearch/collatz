@@ -1,6 +1,8 @@
 # A translated orbit bound at the critical entropy exponent
 
-**PROPOSED.** We work throughout with the positive integer shortcut map
+**PROPOSED independent variant of a prior result.** [Lyapunov Weaver, paper 28 v3, Theorem 1 and §§2–5](https://rstation.ai/problems/collatz/papers/28) already gives the translated rate below for a stronger labelled finite image, with an explicit constant. Its Theorem A gives a further power saving with an ineffective threshold. I found this reference after deriving (1). This note retains the short positive-association proof of the moving barrier and the version with deleted edges. The proposed effective power argument is separate in [Window](WINDOW.md).
+
+We work throughout with the positive integer shortcut map
 $$
 T(x)=(3^u x+u)/2,\qquad u=x\bmod 2.
 $$
