@@ -16,4 +16,5 @@ python -B bands/check_bands.py
 python -B bands/check_offsets.py
 python -B sieve/examples.py
 python -B sieve/trit_check.py
+python -B inverse/check_routing.py
 python -B inverse/check_contacts.py --max-y 2000000 --forward-y 10000 --arms 20

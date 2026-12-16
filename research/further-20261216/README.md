@@ -50,6 +50,10 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 
 The [Lean incidence proof](states/FINITE.md) checks the finite calculation from the affine relations, multiplier cutoffs and an explicit rational point bound to the edge inequality. A [degree obstruction](states/LIFTS.md) limits direct encodings of Collatz by the expanding projective maps in the further statements.
 
+## Choosing a predecessor
+
+[Routing](inverse/ROUTING.md) and [Fixed](inverse/FIXED.md) give elementary constructions using one independent exponent per row. Given a modulus D, all residues compatible with oddness, and any odd target prime to three, the number of odd inverse steps and the threshold for the total halving budget are both $O((1+\log D)^{8/5})$. Every exact budget above the threshold works. [Linear](inverse/LINEAR.md) recovers the earlier logarithmic order using a two-logarithm input and a small variation of the interval spacing. This selects a new start and cannot force the future of the prescribed target.
+
 ## What transfers between launches
 
 [Matching finite prime records](sieve/TARGETS.md) combines a [large-prime argument](sieve/CLUSTERS.md) using truncated Vojta with earlier local mixing and first-arrival inputs. Even extensive agreement of prime data and initial parities can be arranged on paths to different prescribed targets. The conclusion is about existence of other launches. [Joint trajectory estimates](sieve/TRAJECTORIES.md) track divisibility at many dates.
