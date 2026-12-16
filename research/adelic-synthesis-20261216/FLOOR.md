@@ -48,6 +48,8 @@ $$
 $$
 Thus a vanishing fraction of the precision, in log weight, permits a fixed proportional rank saving at sufficiently small error. Equivalently the mean loss from the tested threshold l stays bounded in **absolute rank units** while $l\to\infty$. This is a lower bound relative to that threshold, not a statement that l is maximal rank on the n-cube. The use of future minima on a fixed escape does not quantify over a different orbit at every scale.
 
+**Larger error at lower rank.** Shrink $\alpha$ if necessary. By [Wrapped §7](rank/WRAPPED.md), layers admitting fits with rank at most $\lfloor l/10^6\rfloor$ and failed fraction at most $c l^{-4}$ have total log weight $O(B)$ for a sufficiently small absolute c. Indeed each such layer contributes at least $(\log p)/2$ in that estimate. The stronger near-l conclusion in (1) uses the fifth-power threshold.
+
 **Conditional single-digit version.** Under the moving-forms hypothesis and its application in Anchor §3, the same proof works using only the first digit at the distinct primes dividing $\prod_{i=1}^m x_i$. The elementary result above counts all layers and needs no such external input.
 
 ## 3. Direction of the inequality
