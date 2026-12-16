@@ -198,3 +198,21 @@ The elementary factors may require high arithmetic precision.
 No claim of numerical stability, a uniform upper bound giving
 (2), or exclusion of a positive cycle follows here. See
 `check_depth.py` for finite checks of the periodized kernel and filter.
+
+## 5. Combining the samples on one finer trit grid
+
+The phases come from one measure. For any $Q\ge q+D_q$,
+$\phi_j(k)=\phi_Q(3^{Q-j}k)$ for $q\le j\le q+D_q$. In particular
+$$
+ G_q(z,A)=\frac1{Az}
+  \sum_{|k|\le 2A L_Q/z} c_Q(k)\,
+       \widehat W\left(\frac{k z}{A L_Q}\right)
+       e(-kz/L_Q)\phi_Q(k),
+ \qquad
+ c_Q(k)=\sum_{\substack{0\le i\le D_q\\3^{Q-q-i}\mid k}}p_i .
+$$
+This is one frequency band at the finer depth. Its coefficients
+are allowed to have either sign even before the centering phase.
+Equivalently one may take $q=\lfloor Q^{1/4}\rfloor$ for every
+sufficiently large $Q$ in (2). The detected atom is at the earlier
+depth $q$ and the range there is still $z\le 3^q/4$.
