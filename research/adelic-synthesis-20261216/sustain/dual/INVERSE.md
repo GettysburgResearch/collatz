@@ -1,6 +1,6 @@
 # Maximum incoming gain and the positive integer boundary
 
-**PROPOSED.** An inverse statistic has a sharp weak-$L^2$ law for ternary Haar measure. Its extreme values along the positive integers encode the minimum corrected heights of all escaping components. No statistical model for ordinary integers is assumed. The remaining pointwise estimate is OPEN. Positive cycles require a separate argument.
+**PROPOSED.** See the [prior work comparison](PRIOR.md) for closely related stopping arguments and the distinction between the maximum and a density. An inverse statistic has a sharp weak-$L^2$ law for ternary Haar measure. Its extreme values along the positive integers encode the minimum corrected heights of all escaping components. No statistical model for ordinary integers is assumed. The remaining pointwise estimate is OPEN. Positive cycles require a separate argument.
 
 ## 1. Exact inverse domain
 
