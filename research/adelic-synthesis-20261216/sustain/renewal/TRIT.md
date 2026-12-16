@@ -1,6 +1,6 @@
 # The critical trit sum reads the actual escaping rays
 
-**PROPOSED.** This gives the first-order behavior at the nonsummable exponent one of the inverse measures in [Mass](../dual/MASS.md). It uses [Passage](PASSAGE.md), where the imported estimates on ordinary first landings, their limiting law and positive predecessor density are stated. The lower bound from the upper range of ordinary launches is elementary and independent of those inputs. The remaining pointwise problem is open.
+**PROPOSED joint version of prior results.** [Lyapunov Weaver, paper 176 v1, Theorems 1 and 3](https://rstation.ai/problems/collatz/papers/176) already proves (2), (3) for real t, occupation at every fixed exponential cutoff and the positive-exponent criterion of [Mass](../dual/MASS.md). The fixed-center precedent at two is recorded in that paper after (25). I found this source after deriving the argument below. No priority is claimed. The version retained here pairs a moving physical test with a complex tilt in (4), gives the regular part of the pole in (7) and separates an elementary lower bound. It uses [Passage](PASSAGE.md), where the imported estimates on ordinary first landings, their limiting law and positive predecessor density are stated. The lower bound from the upper range of ordinary launches is elementary and independent of those inputs. The remaining pointwise problem is open.
 
 ## 1. Finite trit sum
 
@@ -146,3 +146,7 @@ $$
 The bounded remainder is holomorphic in t on each fixed compact disk for large n. Since $2^{-1-t/n}(2^{1+t/n}-1)^{-n}\to\tfrac12e^{-2t\ln2}$ locally uniformly with exact value $1/2$ at zero, subtracting the principal part and combining with (3) proves (7).
 
 **Open issue.** The known stationary law alone supplies no estimate making the second term in (4) vanish. An escaping component has a positive weight at each of its late physical positions. Even arbitrarily slow escapes can appear as mass at the lower endpoint of the scaled variable. None of these asymptotics supplies a one-sided upper bound on the excess in (2).
+
+## Finite checks
+
+Run [check_trit.py](check_trit.py) with Python 3. It checks (5) and the affine update in 1,441,792 source-depth cases. It also compares 726 exact trit values through depth five under forward and inverse evaluation, for exponents one and two, including the total-mass identity (1) and partial positive source lower bounds. These tests give no numerical evidence at the asymptotic scales required for (2).
