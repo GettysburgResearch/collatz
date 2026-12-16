@@ -97,7 +97,7 @@ For any fixed finite list of shifts of $X$, the probability that it still has mo
 $$
                               o(k^{-1/2}).                     \tag{7}
 $$
-Here the class at date $k$ is determined by the pair consisting of the actual state and the grade. It suffices to treat three arms with no pair yet merged. The following elementary argument only needs (P).
+This fixed-triple tail is prior work of [Leen, Late synchronization and the geometry of Collatz families](https://doi.org/10.5281/zenodo.23268753), also noted in [the synchronization discussion](https://rstation.ai/r/collatz/posts/20). Here the class at date $k$ is determined by the pair consisting of the actual state and the grade. It suffices to treat three arms with no pair yet merged. The following elementary argument only needs (P).
 
 First let $m_k$ be the minimum absolute pairwise grade gap among three arms. We claim $\mathbb E m_k\to0$. Fix $l<k$. For a pair at shift $h$ which has a grade tie at some date in $[l,k]$, the expected absolute gap at $k$ restricted to this event is at most $A(h)-A_l(h)$, by stopping at the first such tie and summing the later expected departures from zero. Sum these costs over the three pairs.
 
