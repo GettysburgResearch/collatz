@@ -27,15 +27,25 @@ q and threshold \(H_0\) can be chosen before learning u or y.
 One may take \(K=16/5\), with \(q\ll (1+\log D)^{8/5}\).
 The implicit constants are not optimized for computation.
 
-This strengthens the cost bound in
+**Comparison.** Logarithmic routing cost is already available
+with other inputs. [PR 215, Progression floor](https://github.com/GettysburgResearch/collatz/blob/4f33ecc2de6f0ccf605a68c28da5abea0348e47b/research/astra-nine-hour-20261128/machinery/ARITHMETIC_PROGRESSION_FLOOR.md)
+gives that cost, an exact mean gap of two for odd moduli, and
+a strong counting lower bound using mixed-modulus estimates.
+[PR 231, Logarithmic](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/trit/LOGARITHMIC.md)
+and [Masks](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/trit/MASKS.md)
+obtain common clocks, including an absolute gap cap for an odd
+modulus. Their proof uses variable block clocks and a bound for
+two logarithms. Such a clock can also be padded as in
+[Arrivals](ARRIVALS.md).
+
+Here we give a separate elementary calculation with independent
+exponents in **arbitrarily translated** intervals. It avoids
+logarithm estimates and supplies a polynomial-in-precision
+replacement for the exponential corrections in
 [PR 231, Steering](https://github.com/GettysburgResearch/collatz/blob/a73ba2968d8a53010349ba275ee7034a74fad55d/research/ordinary-descent-20261212/trit/STEERING.md)
-and the two-gap correction in
-[PR 230, Supplied §3](https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/ramanujan/SUPPLIED.md).
-For example, to prescribe c trits the latter correction uses a
-clock allowance of order \(3^c\) and only two odd steps. We allow
-polynomially many odd steps and need only a polynomial clock in c.
-The construction preserves compatibility with an *exact* available
-clock. Linear cost in c remains open in this proof.
+and [PR 230, Supplied §3](https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/ramanujan/SUPPLIED.md).
+For a fixed spacing between intervals [Fixed](FIXED.md)
+further improves the elementary exponent.
 
 ## 1. Random exponents in disjoint intervals
 

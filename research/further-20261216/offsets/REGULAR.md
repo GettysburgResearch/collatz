@@ -263,5 +263,5 @@ $j$ and can be weak for an individual label of logarithmic size $o(j)$.
 
 [V]: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/VojtaConjecture.lean
 [S]: https://math.mit.edu/~drew/alpoge-anon-claude/index.html
-[F]: https://github.com/GettysburgResearch/collatz/blob/adelic-synthesis-20261216/sustain/orbit/FOREST.md
-[G]: https://github.com/GettysburgResearch/collatz/blob/critical-20261213/cycle/GIANT.md
+[F]: https://github.com/GettysburgResearch/collatz/blob/acbe78c7c8753de832e02fcc4cdd663272e34bc8/research/adelic-synthesis-20261216/sustain/orbit/FOREST.md
+[G]: https://github.com/GettysburgResearch/collatz/blob/85dd712f8fe7bffcc672b74e1c7ffa0f9420df90/research/critical-20261213/cycle/GIANT.md

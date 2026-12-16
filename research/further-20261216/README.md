@@ -14,6 +14,8 @@ The right-hand estimate is open. Two adjacent odd departures force this residue.
 
 A [nested variant](sieve/TRIT_TAIL.md) tests the same endpoint against sets of residues modulo increasing powers of three. The proportion of allowed residues decays exponentially. A single failure would put a positive proportion of endpoints inside all the tested sets simultaneously. The missing estimate would show that this proportion tends to zero along a subsequence.
 
+[Phase](sieve/PHASE.md) analyzes the law on an ordinary interval at the critical date. [Lag](sieve/LAG.md) gives a test for escape alone using total variation between successive dates. Its predicted threshold at the center of the transition on ([N,3N)) is (1/8). Nonstandard cycles would be invisible to this lag test.
+
 ## Arbitrary powers at three dates
 
 For any fixed odd launch, [the three-offset estimate](words/COEFFICIENTS.md) gives multiplicative independence modulo **every kth power** of any one, two or three distinct late offsets. The proof uses [the triple argument](offsets/TRIPLES.md), then excludes polynomial identities using root orders. [Lean](words/Roots.lean) checks this last exclusion for arbitrary lists and multiplicities. [Prime multiplicity](words/RANK.md) gives a separate abc-only bound for larger products with exponent one on every factor.
@@ -38,6 +40,8 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 
 [Power classes of the offset](offsets/CLASSES.md) uses rational abc twice, once on an individual prefix and again on the interval between two matching classes. At all sufficiently late dates from each fixed launch a square class occurs at most twice. For every higher power a class occurs at most once. The proof permits unbounded individual valuations. [The Lean proof](offsets/Conclusion.lean) takes the classical abc statement as a hypothesis and proves the eventual multiplicity bounds from the path equations. No step yet forces a repeated class on a hypothetical escaping trajectory or nontrivial cycle.
 
+[Mixed](offsets/MIXED.md) reduces the four-date squarefree problem to a single curve containing all four coordinates. In this case [Curve4](words/CURVE4.md) excludes parameter degrees up to 17 by a [finite search](words/check_curve4.py) and a polynomial divisibility argument. [Gaps](words/GAPS.md) constrains larger degrees, which remain open.
+
 ## Other tests on an individual orbit
 
 [Parity word complexity](words/SIMPLEX.md) uses EffectiveSubspace from the [parent project](https://math.mit.edu/~drew/alpoge-anon-claude/index.html). An ordinary escape would require at least a constant times \(n\log\log\log n\) different binary blocks of length \(n\) for every sufficiently large \(n\). The argument uses a finite prefix, with an explicit though impractical threshold. High complexity is compatible with a bias toward odd steps. The proof is written mathematics.
@@ -50,9 +54,13 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 
 The [Lean incidence proof](states/FINITE.md) checks the finite calculation from the affine relations, multiplier cutoffs and an explicit rational point bound to the edge inequality. A [degree obstruction](states/LIFTS.md) limits direct encodings of Collatz by the expanding projective maps in the further statements.
 
+[Weighted windows](states/WINDOWS.md) and [products of three or more states](states/CURVES.md) use a [moving-parameter argument](states/MOVING.md) for local products on a path. [Entropy](states/ENTROPY.md) treats individual states on high segments. If the minimum m has (log mge N^alpha) for fixed (alpha>0), one may discard (o(N)) dates and separate all remaining reduced state ratios by a positive multiple of (log m) in log height. With abc and heights at most a fixed power of m, this gives (N-o(N)) distinct square classes.
+
 ## Choosing a predecessor
 
 [Routing](inverse/ROUTING.md) and [Fixed](inverse/FIXED.md) give elementary constructions using one independent exponent per row. Given a modulus D, all residues compatible with oddness, and any odd target prime to three, the number of odd inverse steps and the threshold for the total halving budget are both $O((1+\log D)^{8/5})$. Every exact budget above the threshold works. [Linear](inverse/LINEAR.md) recovers the earlier logarithmic order using a two-logarithm input and a small variation of the interval spacing. This selects a new start and cannot force the future of the prescribed target.
+
+[First arrivals](inverse/ARRIVALS.md) counts launches with a prescribed arrival time, number of odd steps, congruence and a small affine intercept. At the central clock a single chosen target can collect a positive fraction of all possible launches in the interval. The target can vary with the clock.
 
 ## What transfers between launches
 
@@ -63,6 +71,8 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 [Specified translations](bands/OFFSETS.md) gives a separate proposed proof for fixed numbers of affine images using a full binary period. A critical unresolved issue is replacing the uniform input over that period by a much shorter interval of ordinary starts.
 
 [Exact intercepts](inverse/CONTACTS.md) gives an elementary necessary condition for escape. In every sufficiently large octave there would have to be a target with many inverse words sharing exactly the same large dyadic intercept. A stronger quantitative version uses a prescribed-target merger estimate. The matching upper estimate that could exclude escape is open.
+
+[Fractional starts](bands/FRACTIONAL.md) and [Clock](bands/CLOCK.md) recover component information from residues along an inverse path. [Scale](bands/SCALE.md) expresses the first hitting time as a weighted correlation on a finite rational grid. [Lean](bands/Scale.lean) checks the common-target and clock identities. A proof of the required positive correlation would give convergence.
 
 ## Critical incoming paths
 
