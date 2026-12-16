@@ -10,17 +10,20 @@ $$
              |e_q(z,k)|\le C^q q!\,3^{q(q-1)/4}.                 \tag{1}
 $$
 As a consequence, for every fixed $P\ge1$ we obtain a uniform
-expansion for the uncentered counts on units. For
-$q>P$ and $k\ge C_P q^2 3^{q/4}$ it reads
+expansion for the uncentered counts on units. For any $\eta>0$, $q>P$ and
+$$
+        k\ge q\exp\left((\sqrt{\log3}+\eta)\sqrt{\log q}\right)
+$$
+it reads
 $$
  \boxed{\quad
  m_q a_{q,k}(z)=\sum_{j=0}^{P-1}c_j(z)\binom{k+q-j-1}{q-j-1}
-           +O_P\!\left(\binom{k+q-P-1}{q-P-1}\right),
+           +O_{P,\eta}\!\left(\binom{k+q-P-1}{q-P-1}\right),
  \qquad c_0=1 .\quad}                                          \tag{2}
 $$
 Here $m_q=2\cdot3^{q-1}$ and $c_j$ reads only $z\bmod3^{j+1}$.
 In particular the relative error from the uniform count on units
-is $O(q/k)$ in the stated range with $P=1$. This range is far above
+is $O(q/k)$ in the stated range with $P=1$. This range is above
 the linear excess relevant to a single putative escaping launch.
 
 ## 1. The recurrence and the two exceptional modes
@@ -101,7 +104,7 @@ with the two full families of new frequencies in
 
 [check_mellin.py](check_mellin.py) with `--depth 7` verifies (4)
 by summing all $m_q$ centered count columns for each endpoint at
-depths two through seven, and checks the period wrap and the first
+depths two through seven, and checks the period wrap, the bounds (6), and the first
 correction in §3.
 
 ## 2. Real size through the primitive spatial characters
@@ -154,20 +157,46 @@ $$
 $$
 Induction proves (1), including depth one after enlarging C.
 
-## 3. A fixed number of terms, uniformly over all larger depths
+## 3. Near-linear total excess
 
-Let $A_q(z,t)=\sum_{k\ge0}a_{q,k}(z)t^k$ and
-$C_q(z,t)=E_q(z,t)/(1-t^{m_q})$. On units define
+### 3.1. A direct count using the last two steps
+
+Write $M_Q(k)=\binom{k+Q-1}{Q-1}$ for $Q\ge1$ and $k\ge0$, zero
+for $k<0$. For every unit z and $q\ge2$ we have
 $$
-        K_q=m_q(1-t)^q A_q,\qquad
-        K_r-K_{r-1}=\frac{m_r}{3}(1-t)^r C_r\quad (r\ge2).
+ 2^{q-2} M_q\!\left(\left\lfloor\frac{k-5(q-1)}6\right\rfloor\right)
+ \ \le\ a_{q,k}(z)\ \le\
+ 2^{q-2} M_q\!\left(\left\lfloor\frac{k}6\right\rfloor\right).
                                                                     \tag{6}
 $$
-The second identity follows from centering. Since $K_1$ equals
-$2t/(1+t)$ or $2/(1+t)$ and $C_r$ has at most simple poles at
-roots of unity, $K_q$ is regular at 1, with value 1. For $j<q$
+Indeed at each step except the last, the new point must be a unit.
+Prescribing its residue 1 or 2 modulo three fixes the excess of that
+step modulo six, since 2 generates the units modulo nine. Write
+these excesses as $6b_j+r_j$ with $b_j\ge0$ and $0\le r_j\le5$.
+Choose all $q-1$ quotients and the first $q-2$ unit residues freely.
+The penultimate excess has parity fixed by the input to that step,
+independently of the penultimate output residue. Hence the latter
+can be chosen uniquely to make the required final excess have the
+correct parity. Only its nonnegativity remains to be checked. It
+is automatic if $6\sum b_j\le k-5(q-1)$ and impossible if
+$6\sum b_j>k$. Counting the tuples proves (6).
+For $k\ge q^2$ this alone gives $m_q a_{q,k}/M_q(k)=1+O(q^2/k)$,
+by multiplying the $q-1$ binomial factors and enlarging the constant
+for bounded q.
+
+### 3.2. The stable coefficients
+
+Let $A_q(z,t)=\sum_{k\ge0}a_{q,k}(z)t^k$ and
+$C_q(z,t)=E_q(z,t)/(1-t^{m_q})$. Put
+$$
+ K_q=m_q(1-t)^q A_q,\qquad
+ K_r-K_{r-1}=\frac{m_r}{3}(1-t)^r C_r\quad(r\ge2).                \tag{7}
+$$
+The second identity follows from centering. On units $K_1$ equals
+$2t/(1+t)$ or $2/(1+t)$. Since $C_r$ has at most simple poles at
+roots of unity, $K_q$ is regular at 1, with value 1 on units. For $j<q$
 its coefficient $c_j(z)$ of $(1-t)^j$ is already fixed at depth
-$j+1$. In particular (4) and (6) give
+$j+1$. In particular (4) and (7) give
 $$
        (c_1(1),c_1(2),c_1(4),c_1(5),c_1(7),c_1(8))
                       =\tfrac12(1,3,-1,-1,-3,1).
@@ -178,24 +207,84 @@ The remainder divided by $(1-t)^{P+1}$ has only simple poles,
 all roots of unity. Its coefficients are bounded by a constant
 depending only on P, since there are finitely many endpoint classes.
 After another division by $(1-t)^{q-P-1}$ its coefficient of $t^k$
-is $O_P(\binom{k+q-P-1}{q-P-1})$ for $q>P$.
+is $O_P(M_{q-P}(k))$ for $q>P$.
 
-Now telescope (6) from depth P to depth q and divide by $(1-t)^q$.
-By (1), depth $r>P$ contributes at most
+### 3.3. Propagating a single difference with positive weights
+
+To reach the range of (2) we only need (1) through
+$O(\sqrt{\log q})$ trits. For higher levels use
 $$
-         \frac{m_r}{3}\,C^r r!\,3^{r(r-1)/4}
-                             \binom{k+q-r}{q-r}
+         \mathcal B=3\sum_{i\ge0} t^i U^i J,\qquad
+         K_{r+1}=(1-t)\mathcal B K_r\quad(r\ge1).
 $$
-in absolute value to the coefficient of $t^k$. For $k>0$ the
-binomial divided by the error binomial of (2) is at most
-$(q/k)^{r-P-1}$. For $k\ge C_P q^2 3^{q/4}$ the resulting ratio
-of the whole bound to the error binomial is at most
+This recurrence is the first inverse step. The operator
+$\mathcal B$ preserves coefficientwise nonnegativity, and
+$\mathcal B^j 1=3^j A_j$ for $j\ge0$.
+
+For $r\ge2$ let $H_r=(m_r/3)C^r r!3^{r(r-1)/4}$, the absolute
+coefficient bound from (1) for $(m_r/3)C_r$. For every $Q\le q$,
+$k>0$ and $2\le r\le Q$, (7) gives
 $$
-     (3C)^r r^{P+1} C_P^{-(r-P-1)}\,3^{rP/4}.
+ \left|[t^k]\frac{K_r-K_{r-1}}{(1-t)^Q}\right|
+       \le H_r M_{Q-r+1}(k)
+       \le H_r (q/k)^{r-1} M_Q(k).                               \tag{8}
 $$
-Here we used $r\le q$, $r!\le r^r$ and
-$r(r-1)-q(r-P-1)\le rP$. This bound is summable over $r>P$
-after choosing $C_P$ sufficiently large. This proves (2).
+Now fix an integer $d\ge2$ and $d<s\le Q\le q$. Instead of
+summing the separate bounds (8) up to s, write
+$$
+     K_s-K_d=\sum_{j=0}^{s-d-1}(1-t)^j\mathcal B^j(K_{d+1}-K_d).
+$$
+Use (7) for that one difference. As $Q-d-1-j\ge0$, the absolute
+coefficient of $t^k$ after division by $(1-t)^Q$ is at most
+$$
+       H_{d+1}\sum_{j=0}^{s-d-1}
+               [t^k]\frac{3^j A_j}{(1-t)^{Q-d-j}} .              \tag{9}
+$$
+Here each coefficient of $(m_{d+1}/3)C_{d+1}$ is majorized by
+the corresponding coefficient of $H_{d+1}/(1-t)$. All subsequent
+operations have nonnegative coefficients.
+
+For $1\le Q\le q$ put
+$$
+   B(Q)=\max_{0\le s\le Q,\ z}
+             \frac{[t^k]3^s A_s(z,t)/(1-t)^{Q-s}}{M_Q(k)} .
+$$
+The $s=0$ ratio is 1. For $s\ge1$ use $3^s A_s=(3/2)K_s/(1-t)^s$.
+The absolute normalized contribution of $K_1$ is at most 2,
+since $K_1/(1-t)$ has coefficients bounded by 2. By (8) through d
+and (9) thereafter, writing $x=q/k$ gives
+$$
+      B(Q)\le \frac32\left(2+\sum_{r=2}^d H_r x^{r-1}
+                        +q H_{d+1} x^d B(Q-d)\right),            \tag{10}
+$$
+where the last term is omitted if $Q\le d$. For the final term
+we used $M_{Q-d}(k)/M_Q(k)\le x^d$.
+
+### 3.4. Choice of the cutoff
+
+Let $b=\log3$ and $R=(\sqrt b+\eta)\sqrt{\log q}$. Take
+$d=\lfloor 2R/b\rfloor$, assuming q sufficiently large in terms
+of $P,\eta$ that $P<d<q$. For $x\le e^{-R}$ we have
+$$
+       q H_{d+1} x^{d-P}\le
+          \exp\big(\log q-R^2/b+O_P(R\log(2R))\big)=o(1).
+$$
+Also $\sum_{r=P+1}^d H_r x^{r-1}\ll_P x^P$. Indeed
+$\log H_r\le br^2/4+O(r\log(2r))\le Rr/2+O(r\log(2r))$
+for $r\le d$. After extracting $x^P$, the terms with
+$r\ge4(P+1)$ are bounded by $\exp(-Rr/8)$ for large q, and the
+finitely many earlier terms are bounded in terms of P only.
+
+Use this last sum bound first with $P=1$ in (10). Induction on Q
+gives $B(Q)\ll1$ throughout. Now (8) from $P+1$ to d and (9) with
+$Q=s=q$ show
+$$
+            \left|[t^k]\frac{K_q-K_P}{(1-t)^q}\right|
+                         \ll_{P,\eta} x^P M_q(k).
+$$
+Since $x^P M_q(k)\ll_P M_{q-P}(k)$ for $q>P$ and $k\ge q$,
+§3.2 proves (2). For bounded $q>P$ the same conclusion follows
+directly from (8), with constants depending on $P,\eta$.
 
 ## 4. All old denominators in a single column
 
@@ -207,7 +296,7 @@ The argument t now denotes an integer time. Take any square
 matrix of size d with entries $D_q(z_i,t_j)$, allowing arbitrary
 row endpoints and column times. Its determinant satisfies
 $$
-              (4^{m_q}-1)\det D\ \in\ 4^d\mathbb Z .             \tag{7}
+              (4^{m_q}-1)\det D\ \in\ 4^d\mathbb Z .             \tag{11}
 $$
 If $q\ge2$ and every row avoids the six residues of (4), replace
 the factor $4^{m_q}-1$ by $(4^{m_q}-1)/15$.
@@ -217,7 +306,7 @@ the earliest column from all others. The remaining columns are
 integral multiples of four. Periodicity gives
 $(4^{m_q}-1)D_q(z,t)\in4\mathbb Z$, and the extra cancellation
 of 15 follows from the two zeros at $1,-1$ for every shift.
-This proves (7). The argument with the full factor also allows
+This proves (11). The argument with the full factor also allows
 rows from earlier depths, since all their periods divide $m_q$.
 
 For the full mixed square matrix X at the end of
