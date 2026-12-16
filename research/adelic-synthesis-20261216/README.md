@@ -6,6 +6,14 @@
 
 **There is a finite upper bound on the total precision at which one orbit can have cheap descriptions at different primes.** It applies even to a single hypothetical escape growing exponentially. We have not shown that avoiding descent forces enough such descriptions to violate the bound.
 
+Start with [Profile §3](PROFILE.md). For every prime p and depth a one can choose a different rank $r_{p,a}$ and failed fraction $\epsilon_{p,a}$. The proposed inequality on an escape, for $2\le l\ll\sqrt n$ with a small absolute implied constant, is
+$$
+  \sum_p\log p\sum_{a\ge1}
+   (1-r_{p,a}/l-K l^5\epsilon_{p,a})_+
+       \ \le\ \log\max_{t<3n}x_t+\tfrac12\log l .
+$$
+The constant K is absolute. The left side counts how many independent coordinates can be saved at each precision. The proof uses a single integer determinant for all the selected tests.
+
 Use shortcut time in the main result. Thus
 $$
    2x_{t+1}=3^{u_t}x_t+u_t,\qquad u_t=x_t\bmod2,\qquad
@@ -15,7 +23,7 @@ In the following table take a fixed escaping launch and sufficiently long prefix
 
 | Question | Proposed answer |
 | --- | --- |
-| How well can separated terms fit this table? | [Rigidity](RIGIDITY.md) gives slice rank $\gg\min(\sqrt n,\epsilon^{-1/6})$ over characteristic zero, where $0\le\epsilon<1$ is the fraction of wrong cells. For exact fits the lower bound is $\gg\sqrt n$. |
+| How well can separated terms fit this table? | [Profile §4](PROFILE.md) strengthens [Rigidity](RIGIDITY.md) to slice rank $\gg\min(\sqrt n,\epsilon^{-1/5})$ over characteristic zero, where $0\le\epsilon<1$ is the fraction of wrong cells. For exact fits the lower bound is $\gg\sqrt n$. |
 | How many independent prime-power descriptions are possible? | [Budget](BUDGET.md) allows different fits and errors at every prime. At rank at most r, $n\ge Cr^2$, and weighted mean error at most $cr^{-6}$, the log of their combined modulus is at most $12(\log\max_{t<3n} x_t+\tfrac12\log(2r+1))$. |
 | Can we use only the initial height? | For **exact** fits at rank at most r, restrict to a short initial cube. At every longer length one common list contains all possible prime powers. The log of its lcm is $O(r^2+\log x_0)$. See [Budget §4](BUDGET.md). The same conclusion for an arbitrary global error fraction would need a local error estimate. |
 | What if the orbit is periodic? | [Cycle](CYCLE.md) shows every pair of full prime-power factors of a primitive period must occur together in a Fourier frequency order. This improves the finite-segment alternative, while leaving individual cycles open. |
@@ -26,7 +34,8 @@ In the following table take a fixed escaping launch and sufficiently long prefix
 1. [Continuation](powers/CONTINUATION.md) extends a short rational recurrence using the quadratic branch equation. The periodic and expanding components separate. Divisibility propagates backwards in the expanding component.
 2. [Rigidity §§2–3](RIGIDITY.md) reconstructs a common recurrence in the presence of arbitrary failed cells. The key is a one-sided triangular minor test on shifts of the normalized recurrence state. The following section returns to ordinary integers.
 3. [Budget §§2–3](BUDGET.md) samples primes by log precision. If the proposed upper bound fails, a nonzero integer minor would be too divisible for its size. This recovers just the rational matrix tests needed in the preceding proof. It never assumes a simultaneous rational approximation.
-4. [Cycle](CYCLE.md) uses positivity, parity and the rational Fourier spectrum to restrict the periodic alternative. Its asymptotic simplification also uses the classical elementary prime-counting upper bound.
+4. [Profile](PROFILE.md) selects a single minor by weighting the cells. Its Smith orders account for every local precision layer without double counting.
+5. [Cycle](CYCLE.md) uses positivity, parity and the rational Fourier spectrum to restrict the periodic alternative. Its asymptotic simplification also uses the classical elementary prime-counting upper bound.
 
 [Escape](ESCAPE.md) and [Primes](PRIMES.md) are independent or intermediate proofs of related obstructions. The latter has a smaller periodic cutoff than Budget and a weaker precision estimate. [Sparse](rotation/SPARSE.md) handles more general aspect ratios and larger starting integers at fixed rank. [Alignment](rank/ALIGN.md) treats matrices. [Branch](rank/BRANCH.md) and [Binary](BINARY.md) explain how to recover global parity information from approximate representations, including at unrelated growing moduli.
 
