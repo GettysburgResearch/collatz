@@ -54,11 +54,32 @@ by the product formula and Hadamard. Divide by l and take the supremum over the 
 
 For instance on an escape choose $l=2r+1$. All prime powers admitting rank at most r and error at most $c r^{-5}$, for a small absolute c, have log lcm at most $4(H+\tfrac12\log l)$. For exact fits of rank $o(l)$ the leading coefficient of H approaches one. On a fixed launch one may again restrict exact fits to an initial cube of side $O(l^2+\log x_0)$.
 
-## 3. Characteristic zero
+## 3. Sharper form with independent fits at every precision layer
+
+In fact the profile can be integrated over **all depths at each prime**. For each pair $(p,a)$, $a\ge1$, take an independent fit at precision $p^a$, with its own rank $r_{p,a}$ and error fraction $\epsilon_{p,a}$ in the models of Budget. Then
+$$
+ \boxed{\quad\sum_p(\log p)\sum_{a\ge1}
+       \left(1-\frac{r_{p,a}}l-K l^5\epsilon_{p,a}\right)_+
+                    \ \le\ H+\tfrac12\log l .\quad}                \tag{3}
+$$
+Each depth contributes **one** $\log p$, not $a\log p$. Missing depths can be omitted. This recovers (2) by reusing each chosen fit at every lower depth where it is valid. The deeper model need not agree with any shallower fitted tensor.
+
+To prove (3), choose a finite set of pairs with positive parentheses and give each failed cell cost $\log p$ for each such pair where it fails. Select a single minor as above. Write its l Smith orders at p as $s_1,\ldots,s_l$. At every selected depth the matrix factors modulo $p^a$ through $r_{p,a}+b_{p,a}$ coordinates, where b counts contaminated columns. Hence
+$$
+           \#\{j:s_j<a\}\le r_{p,a}+b_{p,a}.
+$$
+Indeed the column module modulo $p^a$ is contained in the span of that many columns of a lifting factor. The dimension of the subgroup killed by p in a direct sum of cyclic p-groups counts its nontrivial summands. This dimension is monotone for subgroups, and for a span of m generators it is at most m by the finite abelian group structure theorem. Smith form gives the indicated count for the original column module. Therefore
+$$
+              v_p(D)=\sum_{a\ge1}\#\{j:s_j\ge a\}
+                 \ge\sum_{a\ {\rm selected}}(l-r_{p,a}-b_{p,a}).
+$$
+Use the cost bound of §1, then Hadamard as in §2. The same proof works for an arbitrary finite selection, yielding (3) by monotonicity. This also explains why the full-depth weights $a\log p$ cannot be added repeatedly at one prime.
+
+## 4. Characteristic zero
 
 For a characteristic-zero fit of rank r take the cost to be the indicator of a failed cell. After removing the at most $K l^6\epsilon$ contaminated columns of the witness box, the remaining columns have rank at most r by the same polynomial product argument. They are independent over every characteristic-zero field by the integer minor. Thus
 $$
-                         1\le r/l+K l^5\epsilon .                 \tag{3}
+                         1\le r/l+K l^5\epsilon .                 \tag{4}
 $$
 Taking $l=2r+1$ whenever $n\ge C(2r+1)^2$ gives, on a fixed escape for $0\le\epsilon<1$,
 $$
