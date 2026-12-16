@@ -177,9 +177,9 @@ equality. Other roots of G at auxiliary places need not be the
 chosen specialization.
 
 [check_time.py](check_time.py) with arguments
-`--depth 6 --det 5` checks (1) and both new frequency
-orders at every unit through depth six. It also computes the
-integer determinants and ranks modulo three through depth five,
+`--depth 7 --det 6` checks (1) and both new frequency
+orders at every unit through depth seven. It also computes the
+integer determinants, resultants and ranks modulo three through depth six,
 using SymPy. These are checks of the algebra at finite depths.
 
 The cost parameter has now been kept variable until specialization.
