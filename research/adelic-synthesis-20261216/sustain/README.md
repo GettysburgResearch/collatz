@@ -12,6 +12,63 @@ The two possible failures need different conclusions. For escape, [Mass](dual/MA
 * **Arithmetic restrictions on an individual escape.** [Minima](rigid/MINIMA.md) bounds the product of heights between large prime-power contacts. [Overlap](rigid/OVERLAP.md) treats common factors across selected dates on a symmetric tensor with stated exceptions. [Calendar](orbit/CALENDAR.md) restricts low-height affine comparisons on dyadic scales. [Pinch](audit/PINCH.md) describes complex zeros forced near an interval of real cost parameters.
 * **Numerical limits.** [Blocks](dual/BLOCKS.md) records the sensitivity of concentration to truncation. The computations are finite diagnostics.
 
+## What the joint clocks now predict
+
+For starts of order X, put $R=\log_2(X/B)$ and $d=2-\log_2 3$.
+Pick one ordinary integer x uniformly on $[X,2X)$. Compare x with
+$\lfloor 3^M2^{-\nu}x\rfloor$, where the ratio stays between two
+fixed positive constants and $|M|=O(\sqrt R)$. [Meeting](dual/MEETING.md)
+proposes that the probability of a common state **before either
+path first reaches B** is
+$
+      \operatorname{erfc}(|2M-\nu|\sqrt{d/(8R)})+o(1)
+        \qquad (R\to\infty,\ B\to\infty).
+$
+Both times are free to differ. A moving absorbing set lets us test
+actual intersections by random signs on the first landing points.
+The argument treats the remaining time until the cutoff as the
+available number of bits. It does not address one fixed integer.
+
+* [Weighted](dual/WEIGHTED.md) retains the early binary observations
+  when comparing two pairs. [High pass](dual/HIGHPASS.md) subtracts
+  the smooth part of each test before taking absolute errors. This
+  keeps the total error small through order $\sqrt R$ comparisons.
+  [Cross](dual/CROSS.md) treats the complementary scale where
+  close pairs can change partners.
+* [Diffusion](dual/DIFFUSION.md) tracks the two centered clocks to
+  first contact or a low intermediate rank. It gives a quantitative
+  covariance for two arbitrary bounded real labels invariant above
+  a small growing threshold. [Arcsine](renewal/ARCSINE.md) converts
+  this to a local variance on windows of length $X^{1-a}$, with
+  normalized limit $(2/\pi)\arcsin\sqrt a$. [Square-root rotation](renewal/SQRTROTATION.md)
+  supplies the low-rank averaging estimate. The outside assumptions
+  and the overlap with [paper 355](https://rstation.ai/problems/collatz/papers/355)
+  on fixed Boolean labels are detailed in these notes.
+* [Gradient](bridge/GRADIENT.md) studies the different limit seen
+  by adjacent starts. It proposes a singular continuous measure
+  supported on angles with arbitrarily good dyadic approximations.
+  Both fixed stopping marks and genuine orbit labels enter this
+  analysis. To resolve Collatz an argument must still use what
+  happens after reaching a small integer.
+
+## Individual arithmetic constraints
+
+* [Mellin](orbit/MELLIN.md) gives a near-linear excess range of
+  uniform counts and two sparse temporal modes.
+  [Inherit](orbit/INHERIT.md) forces at least eight ninths of the
+  temporal rank for every unit endpoint from depth four.
+  [Energy](bridge/ENERGY.md) identifies three finite quadratic
+  tests for the mass carried by escapes, with the stated inputs.
+* [Record](audit/RECORD.md) improves the multiplicity bound on
+  words reaching their largest deficit on the last date.
+  [Classes](audit/CLASSES.md) bounds synchronized minima on a
+  hypothetical escaping component. [Moments](rigid/MOMENTS.md)
+  bounds the prime valuation rank at a record Q from below by a
+  constant times $\log Q/\sqrt{\log\log Q}$, including for a
+  cycle of maximum Q. [Walsh](circle/WALSH.md) strengthens the
+  three-prime frequency condition for a cycle by an exact block
+  argument.
+
 ## The shared arithmetic object
 
 The most direct synthesis now uses the **tilted ternary density** $h_q(z)=3^q\sigma(z+3^q\mathbb Z_3)$. The gap probabilities of $\sigma$ are $3/4^a$ for $a=1,2,\ldots$. Read [prior work](dual/PRIOR.md) first. In particular, [Weaver 176](https://rstation.ai/problems/collatz/papers/176) already has the reciprocal-square escape criterion, and [Weaver 9](https://rstation.ai/problems/collatz/papers/9) has the tilted dimension and a related transition.
