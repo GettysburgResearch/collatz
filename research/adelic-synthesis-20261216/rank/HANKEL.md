@@ -15,10 +15,11 @@ $$
  \qquad \#\{t<N:x_t\le CX\}\ge\rho N                               \tag{1}
 $$
 with fixed $a,C,\rho>0$. There is no upper bound on the other
-states. For **any** $m\to\infty$ with $m=o(\log X)$ take
+states. For **any** $m\to\infty$ with $m=o(N)$ take
 $$
        A(i,j,t)=x_{t+i+j},\quad 0\le i,j<m,\quad 0\le t\le N-2m.
 $$
+On a cycle allow $m\le N$ with all $0\le t<N$ and cyclic indices instead.
 Use binary logs. Consider approximations
 $$
    A=Z+G+L,\qquad Z\in 2^{-b}\mathbb Z,\qquad G\in2^q\mathbb Z
@@ -124,13 +125,13 @@ $$
 ## 3. A clean smaller square even with arbitrary erasures
 
 Let $\tau$ be the erased fraction. Choose an integer $l\to\infty$
-so slowly that $l=o(m)$ and $l^2\tau=o(1)$. Partition both lag
+so slowly that $l=o(m)$, $l=o(\log X)$ and $l^2\tau=o(1)$. Partition both lag
 ranges into disjoint intervals of length l, discarding the last
 incomplete interval. For one such square with starts $i_0,j_0$
 write $s_0=i_0+j_0$ and $u=t+s_0$. Restrict its columns to dates
 with $x_u\le CX$. This is a choice of starting date *before*
 both residual lags. Excluding the at most $O(m)$ boundary dates,
-all u occur. In this square every entry is $\le 2^{2l} C X$
+all u occur. On a cycle with the full dates, every u occurs exactly once by cyclic translation without boundary loss. In this square every entry is $\le 2^{2l} C X$
 since an odd step increases a positive state by a factor at most
 two.
 
@@ -157,7 +158,7 @@ For any fixed small $\lambda>0$, divide each row with
 $n_s\ge\lambda l$ by $\sqrt{n_s}$. This gives a rank $O(d)$
 matrix fit to $x_{u+s}$ on these dates and lags, with total squared
 error $O_\lambda(l N)$. Extend the fit by zero to all other cells,
-including other dates, preserving the rank.
+including other dates, preserving the rank. On a cycle one may discard the last $2l$ dates when counting pairs below, at negligible cost.
 
 There are $\gg_\rho l N$ pairs $(s,u)$ on this part of the table
 with $x_{u+s}\le CX$ as well. Indeed split the original dates into
