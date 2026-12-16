@@ -144,7 +144,6 @@ $16/17,-1/17$ multiplying $f(y)/(y+1/3)^2$. At depth $j\ge1$ we
 have $h_j(0)=0$ and $\sup_{z>0}h_j(z)/z^2\le \pi^2/8$ by Mass on
 odd z and $h_j(2z)\le4h_j(z)$ on every z. Thus for $1\le a<q$,
 $$
- 0\le h_q,\qquad
  \sup_{z>0}\frac1{z^2}
  \left|h_q(z)-\sum_{i=0}^{a-1}(K^i G_{q-i})(z)\right|
                \le \frac{\pi^2}8(16/17)^a .                      \tag{3}
@@ -176,7 +175,7 @@ Define
 $$
        E_q=\sum_{z>0\ {\rm odd}}\frac{h_{q+1}(2z)}{(2z)^2}.
 $$
-The following are three evaluations of one positive scalar:
+This scalar has three equivalent evaluations.
 $$
  \begin{split}
  E_q
@@ -280,3 +279,7 @@ density at a moving positive representative still receives the
 fresh off-diagonal sum in (4). We have no proof of the right side
 of (8), and this criterion makes no exclusion of positive cycles.
 
+[check_orthogonal.py](check_orthogonal.py) checks the orthogonal
+lifts, determinant and Smith orders through depth five, uses a
+complete finite period for (4) and tests the presentation in (5)
+and the sparse identity (7) on 300,000 ordinary departures.
