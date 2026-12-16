@@ -9,9 +9,9 @@ $$
      2x_{t+1}=3^{u_t}x_t+u_t,\qquad u_t=x_t\bmod2,\qquad
      \log_2 x_0\le n/16.
 $$
-For $0\le i,j,k<n$ put $A_{ijk}=x_{i+j+k}$. There are absolute constants $C,c>0$ with the following property. Suppose $r\ge1$, $n\ge C r^2$, and a tensor of slice rank at most r over any field of characteristic zero differs from A in at most $c r^{-6} n^3$ arbitrary cells. Then **the actual forward orbit becomes periodic** within the displayed segment, with primitive period at most $2^r$. In particular this is impossible if $2^r\le n$ or if the orbit escapes.
+For $0\le i,j,k<n$ put $A_{ijk}=x_{i+j+k}$. There are absolute constants $C,c>0$ with the following property. Suppose r is an integer with $r\ge1$, $n\ge C r^2$, and a tensor of slice rank at most r over any field of characteristic zero differs from A in at most $c r^{-6} n^3$ arbitrary cells. Then **a periodic tail of the actual orbit starts by time $n/6+r$**, with primitive period at most $2^r$. The first repetition may be later than the displayed segment. In particular this is impossible if $2^r\le n$ or if the orbit escapes.
 
-Consequently on every hypothetical fixed escape, a fit with error fraction $\epsilon$ requires
+Consequently on every hypothetical fixed escape, a fit with error fraction $0\le\epsilon<1$ requires
 $$
        \operatorname{slice\,rank}\ \gg\
                    \min\{\sqrt n,\epsilon^{-1/6}\}.                 \tag{1}
