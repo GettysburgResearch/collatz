@@ -2,6 +2,8 @@
 
 **Draft research. Collatz remains OPEN.** The proposed arguments below are grouped by the inference they would need for closure. A hypothesis about an escaping positive integer means one fixed trajectory. An estimate on a full residue system is a separate kind of statement. All documents use the shortcut map $T(x)=(3^{x\bmod 2}x+(x\bmod 2))/2$ unless odd departure dates are specified. See the [parent packet](../README.md) for the comparison papers and the initial joint tensor.
 
+**[Read the review first](REVIEW.md)** for the final 27 commits of the original pass, four recovered drafts and the added arguments. The [experiment record](dual/SAMPLES.md) separates completed batches from the partial shift sample. The [exact launch minimum](dual/MIN_HEIGHT.md) gives a finite test without a chosen launch cutoff.
+
 ## What one label costs at every modulus
 
 Assume the stated joint trit, pair, clock and density inputs. If
@@ -20,7 +22,10 @@ slices modulo any $m\ge2$, the cost $r\log m$ is at least
 $c_f R$ with a positive label-dependent constant. The modular statement allows a separate fit and
 separate error set at each modulus. It would take an **upper**
 construction using invariance at the bottom of the orbit to
-derive a contradiction.
+derive a contradiction. For error tending to zero, with the hypotheses
+in [Superlinear](renewal/SUPERLINEAR.md), the cost divided by R
+must itself diverge. [Separation](bridge/SEPARATION.md) quantifies
+the error threshold for each fixed budget.
 
 * [Dissociated](dual/DISSOCIATED.md) transports one frequency
   through a stopped walk. The new frequencies have distinct
@@ -94,6 +99,8 @@ steps. [Tower](audit/TOWER.md) changes to least representatives,
 cancellations and [Rectangle](audit/RECTANGLE.md) gives the
 local Smith orders. Limiting rates over trit classes still
 allow a moving positive endpoint to be exceptional.
+
+The later [uniform endpoint count](audit/EVERY_ROW.md) matches the record upper exponent at every unit in its range. [First entrance](audit/FIRST_ENTRY.md) applies the construction to first arrivals from prescribed ordinary intervals. [Envelope](audit/ENVELOPE.md) handles moving endpoints and accounts for a high-gain suffix after the minimum. [Radii](audit/RADII.md) identifies the associated growth exponents on a hypothetical escaping component.
 
 ## Sharper integer and inverse restrictions
 
@@ -222,3 +229,10 @@ The central direction still missing is **an upper bound** on the cost of describ
 * [Translates](circle/TRANSLATES.md) strengthens the [pair constraint](../CYCLE.md) for squarefree periods with three prime factors and gives rational controls. [Spectrum](circle/SPECTRUM.md) obtains a polynomial rank constraint by exploiting the real rotation. [Joint](circle/JOINT.md) treats any fixed number of reduced prime powers together. [Matches](circle/MATCHES.md) and [Moving](circle/MOVING.md) use the Subspace Theorem to limit long matching runs on distinct trajectories.
 
 No positive cycle of unknown period is excluded by the escape criterion. No formal proof or all-depth computation is claimed. Scripts with names beginning with check_ are finite tests of the accompanying statements.
+
+## Other arguments by question
+
+* **Which conclusions depend on the choice of rank?** [Arithmetic checks](audit/CHAIN.md) record the original comparison. [Two errors](../MODULAR.md), [periodic law](../PERIODIC.md), [ordinary products](../rank/ORDINARY.md), [shift columns](../rotation/FULL_COLUMNS.md) and [short descriptions](audit/INTERVALS.md) use different hypotheses.
+* **Which primes and dates can be used together?** [Two flags](../powers/AXES.md), [private witnesses](../powers/PRIVATE.md), [square factors](orbit/VALUES.md), [moment curve](rigid/LATTICE.md), [moving modulus](rigid/MODULI.md) and [nearby comparisons](circle/COMPARISONS.md) treat partial tests.
+* **Which time and displacement estimates survive conditioning?** See [cumulative gaps](orbit/CLOCKS.md), [rare offsets](dual/RARE.md), [excursions](renewal/LEVELS.md), [moving octaves](renewal/OCTAVES.md), [variable delays](renewal/SHORTCLOCK.md) and [a single dyadic character](rigid/BALANCE.md).
+* **How much binary precision remains?** [Ramps](circle/RAMPS.md) bounds near-zero phases for the [parity-clock Fourier estimate](circle/DYADIC.md). [Smooth shells](circle/SHELLS.md) gives a separate conditional result.

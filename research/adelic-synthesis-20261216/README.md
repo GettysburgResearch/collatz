@@ -2,6 +2,8 @@
 
 **Exploratory work. All new proof claims are PROPOSED. Collatz remains OPEN.** A least positive failure would remain at or above its initial height. Its orbit would either enter a nontrivial cycle or escape every fixed bound. The two possibilities require separate exclusions.
 
+**[Start with the review and next problems](sustain/REVIEW.md).** It covers the late inverse-count results, the recovered proofs and experiments, and the limits of the proposed arguments below.
+
 **[Further results and proof guide](sustain/README.md).** The [inverse law](sustain/dual/LAW.md) gives a sharp distributional prediction for rare large gains. The [ordinary boundary](sustain/dual/INVERSE.md) identifies the pointwise inequality needed to exclude escape. The [cubic comparison](sustain/audit/GRID.md) improves the error exponent below and [bounded rank](sustain/audit/FIXED.md) identifies an exact invariant for each fixed launch. None yet forces universal descent.
 
 ## What survives the comparison
@@ -67,7 +69,7 @@ The reference snapshot is [openai/math at d8a83e95](https://github.com/openai/ma
 
 * For an escaping launch, produce actual low-rank congruences on the **same** time-sum cube with high weighted coverage. The immediate target is to deduce a violation of [Budget (2)](BUDGET.md) from non-descent. Any deduction from simple factors of individual states must explain how the other time rows are covered. An exact fit on isolated dates is insufficient.
 * Seek a stricter determinant upper bound from the real rotation errors on the **very same progression minors** used in Budget. It must account for the cost of scaling away nearly proportional rows and preserve their modular divisibility. The determinant of a freely transformed diagonal cannot close this gap.
-* On a primitive cycle, test whether the two branch identities force a frequency of full order when the period has three or more distinct prime factors. Pairwise coverage alone does not imply this. Even a full-order mode would require an independent upper restriction.
+* On a primitive cycle, test whether the two branch identities force a frequency of full order when the period has three or more distinct prime factors. See [Walsh](sustain/circle/WALSH.md) for the balanced blocks forced by a missing triple and [Reversals](sustain/circle/REVERSAL.md) for additional integer constraints. Pairwise coverage alone does not imply this. Even a full-order mode would require an independent upper restriction.
 * Negative controls include the orbit of 1 for an expanding clock tensor, long prescribed binary words from changing launches, and nearly rank-one phase approximations. None supplies an escaping ordinary integer.
 
 ## Finite checks
