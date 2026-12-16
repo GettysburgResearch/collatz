@@ -22,4 +22,6 @@ python -B bands/check_affine.py
 python -B sieve/examples.py
 python -B sieve/trit_check.py
 python -B inverse/check_routing.py
+python -B inverse/check_arrivals.py
+python -B states/check_windows.py
 python -B inverse/check_contacts.py --max-y 2000000 --forward-y 10000 --arms 20

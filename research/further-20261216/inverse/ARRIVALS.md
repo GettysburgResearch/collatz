@@ -377,6 +377,16 @@ and the two-sided intercept bound. In particular the interval
 upper bound is sharp up to absolute constants for
 \(H,|\Delta|\le\sqrt N\), including odd D up to \(\exp(c'N)\).
 
+[PR 243, Saturation (2)](https://github.com/GettysburgResearch/collatz/blob/6c6e77bf4f6684c68522f4e0663f68bf7951c79e/research/closure-20261214/global/SATURATION.md)
+already obtains the full fraction for a single source at fixed
+central clocks. That work allows growing offset windows and
+has an additional dimension result. Here we use its common
+dyadic point and all-odd recovery in a single finite round,
+incorporating simultaneous arms, a prescribed class, strict
+first arrival from above and an arbitrarily shrinking intercept
+window. We give the details to keep the prefix slopes, the
+final gap and the target size explicit.
+
 The idea is to merge the *shifted* arms \(3^j X-1\).
 At the level of affine maps this gives many words with one common
 value at the fixed point \(-1\) of the odd branch. A single lift
@@ -504,3 +514,10 @@ target a, doubled shortcut time, width parameter zero,
 interval upper endpoint gives the stated height cost. Thus
 even restricting the varying target to the tree of 1 does
 not remove this concentration.
+
+**Finite check.** Running `python -B check_arrivals.py` replays
+320 inverse words at eight supplied mergers through \(K=24\)
+and four values of \(\lfloor L\rfloor\). It checks the common
+class, every prescribed parity bit, the first-arrival inequality
+and the intercept formula. This does not test the counting inputs
+or any asymptotic threshold.

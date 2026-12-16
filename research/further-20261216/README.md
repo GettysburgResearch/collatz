@@ -56,6 +56,8 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 
 [Weighted windows](states/WINDOWS.md) and [products of three or more states](states/CURVES.md) use a [moving-parameter argument](states/MOVING.md) for local products on a path. [Entropy](states/ENTROPY.md) treats individual states on high segments. If the minimum $m$ has $\log m\ge N^\alpha$ for fixed $\alpha>0$, one may discard $o(N)$ dates and separate all remaining reduced state ratios by a positive multiple of $\log m$ in log height. With abc and heights at most a fixed power of $m$, this gives $N-o(N)$ distinct square classes.
 
+[Local estimates](states/LOCAL.md) allow deep excursions outside the two sampled dates. [Windows with growing gaps](states/CLOCK_WINDOWS.md) gives a corresponding product test for bounded numbers of dates. [Matrix scaling](states/SCALING.md) retains the full exponents in the prime factorizations. Under rational abc the vectors of prefix offsets at any positive density of dates through N have rational rank at least a constant times $N^{2/3}$, even after removing primes of sufficiently small total log weight.
+
 ## Choosing a predecessor
 
 [Routing](inverse/ROUTING.md) and [Fixed](inverse/FIXED.md) give elementary constructions using one independent exponent per row. Given a modulus D, all residues compatible with oddness, and any odd target prime to three, the number of odd inverse steps and the threshold for the total halving budget are both $O((1+\log D)^{8/5})$. Every exact budget above the threshold works. [Linear](inverse/LINEAR.md) recovers the earlier logarithmic order using a two-logarithm input and a small variation of the interval spacing. This selects a new start and cannot force the future of the prescribed target.
