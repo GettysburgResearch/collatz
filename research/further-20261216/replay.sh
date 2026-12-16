@@ -6,12 +6,14 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export LEAN_PATH="$tmp${LEAN_PATH:+:$LEAN_PATH}"
 sh offsets/check.sh
-for mod in words/Roots bands/Bands sieve/Replay states/Grid states/Count; do
+for mod in words/Roots bands/Bands sieve/Replay states/Grid states/Count states/PowerCount; do
     echo "Checking $mod"
     lean -DwarningAsError=true -o "$tmp/${mod##*/}.olean" "$mod.lean"
 done
+python -B offsets/check_quartic.py
 python -B words/check_coefficients.py
 python -B bands/check_bands.py
 python -B bands/check_offsets.py
 python -B sieve/examples.py
+python -B sieve/trit_check.py
 python -B inverse/check_contacts.py --max-y 2000000 --forward-y 10000 --arms 20

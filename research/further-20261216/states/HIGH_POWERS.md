@@ -1,6 +1,6 @@
 # More classes from longer walks
 
-**PC6, PROPOSED, source-qualified.** Assume the rational abc and truncated Vojta statements specified in [PC1](INCIDENCES.md) and [the higher abc lemma](HIGHER_ABC.md). Use PC1's distinct odd states, total clock $\le CN$, and arbitrary marked set $I$ of at least $\delta N$ dates. For every integer $r\ge2$,
+**PC6, PROPOSED, source-qualified.** Assume the rational abc and many-term abc statements specified in [PC1](INCIDENCES.md) and [the higher abc lemma](HIGHER_ABC.md). Use PC1's distinct odd states, total clock $\le CN$, and arbitrary marked set $I$ of at least $\delta N$ dates. For every integer $r\ge2$,
 $$
  \boxed{\quad
       k>r(2r-1)(2r-2)

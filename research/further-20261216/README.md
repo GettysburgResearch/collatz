@@ -12,6 +12,8 @@ Use shortcut time, \(X\) uniform on the integers in \([N,4N)\), \(\nu=\log 2-\fr
 \]
 The right-hand estimate is open. Two adjacent odd departures force this residue. A least bad launch would supply extra mass through its incoming paths.
 
+A [nested variant](sieve/TRIT_TAIL.md) tests the same endpoint against sets of residues modulo increasing powers of three. The proportion of allowed residues decays exponentially. A single failure would put a positive proportion of endpoints inside all the tested sets simultaneously. The missing estimate would show that this proportion tends to zero along a subsequence.
+
 ## Arbitrary powers at three dates
 
 For any fixed odd launch, [the three-offset estimate](words/COEFFICIENTS.md) gives multiplicative independence modulo **every kth power** of any one, two or three distinct late offsets. The proof uses [the triple argument](offsets/TRIPLES.md), then excludes polynomial identities using root orders. [Lean](words/Roots.lean) checks this last exclusion for arbitrary lists and multiplicities. [Prime multiplicity](words/RANK.md) gives a separate abc-only bound for larger products with exponent one on every factor.
@@ -19,6 +21,8 @@ For any fixed odd launch, [the three-offset estimate](words/COEFFICIENTS.md) giv
 ## The strongest square-class result
 
 For each fixed positive odd launch X, the [product of any one, two or three prefix offsets](offsets/TRIPLES.md) at distinct positive dates through a latest date N has squarefree part at least \(2^{\eta_X N}\) once N is large, for some \(\eta_X>0\). There is no growth restriction. The proposed proof combines the pair estimate below with truncated Vojta. On an exceptional curve it finds polynomials vanishing together at a rational parameter. At that parameter the triple product after normalization is negative, yet on the actual points it is positive. This rules out a constant times a polynomial square.
+
+For [four dates](offsets/QUARTIC.md) there is a proposed extension for an escaping orbit when each earlier date paired with the last eventually avoids every fixed algebraic curve. Dependencies among the three earlier dates are allowed. A [rational certificate](offsets/check_quartic.py) verifies the 240 finite inequalities.
 
 For a related estimate on two sampled dates see [Regular](offsets/REGULAR.md). That argument uses the real limit of the normalized states of an escape. It controls repeated prime factors in a larger set of labels, with a condition on the sampled dates.
 
@@ -44,7 +48,7 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 
 [Longer walks](states/HIGH_POWERS.md) use a [higher abc argument](states/HIGHER_ABC.md) to give almost linear growth in the number of classes for large exponents. [The floor argument](states/FLOORS.md) treats all exponents when the log heights of the sampled states are bounded by a fixed multiple of the log of N times the minimum of the segment.
 
-[Grid.lean](states/Grid.lean) and [Count.lean](states/Count.lean) verify the finite common-neighbor and counting arguments under their displayed hypotheses. A [degree obstruction](states/LIFTS.md) limits direct encodings of Collatz by the expanding projective maps in the further statements.
+The [Lean incidence proof](states/FINITE.md) checks the finite calculation from the affine relations, multiplier cutoffs and an explicit rational point bound to the edge inequality. A [degree obstruction](states/LIFTS.md) limits direct encodings of Collatz by the expanding projective maps in the further statements.
 
 ## What transfers between launches
 
