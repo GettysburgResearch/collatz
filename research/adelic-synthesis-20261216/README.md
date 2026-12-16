@@ -6,7 +6,7 @@
 
 **There is a finite upper bound on the total precision at which one orbit can have cheap descriptions at different primes.** It applies even to a single hypothetical escape growing exponentially. We have not shown that avoiding descent forces enough such descriptions to violate the bound.
 
-Start with [Floor](FLOOR.md) for the application to a single orbit. At successive future minima X on an escape, the first order-$\sqrt{\log X}$ odd steps detect total log prime-power weight of order $(\log X)^{3/2}$. Almost all this weight must resist cheap descriptions of the full shortcut cube.
+Start with [Floor](FLOOR.md) for the application to a single orbit. At successive future minima X on an escape, the first order-$\sqrt{\log X}$ odd steps detect total log prime-power weight of order $(\log X)^{3/2}$. Almost all this weight must resist cheap descriptions of the full shortcut cube. [Arrival](ARRIVAL.md) gives a direct local test. A prime dividing an odd state forces a full-rank subcube whose side is one more than the incoming halving count, wherever that box fits.
 
 [Profile §3](PROFILE.md) gives the general comparison. For every prime p and depth a one can choose a different rank $r_{p,a}$ and failed fraction $\epsilon_{p,a}$. The proposed inequality on an escape, for $2\le l\ll\sqrt n$ with a small absolute implied constant, is
 $$
@@ -77,6 +77,7 @@ Run each script with Python 3 from this directory. They exercise identities and 
 - [check_exact.py](adelic/check_exact.py) and [check_windows.py](adelic/check_windows.py) check determinant extraction and Smith profiles.
 - [check_four_flags.py](powers/check_four_flags.py) checks finite constants for the conditional spectral application.
 - [check_branch.py](rank/check_branch.py) and [check_rigidity.py](rank/check_rigidity.py) check parity, prime powers, scalarization and triangular restrictions.
+- [check_wrapped.py](rank/check_wrapped.py) counts all integer sum classes for three wrapped progressions of length one million and verifies the arrival planes.
 - [check_rotation.py](rotation/check_rotation.py) checks shortcut identities, substitutions and volume calculations.
 
 ## Starting points
