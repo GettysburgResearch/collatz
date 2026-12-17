@@ -41,7 +41,7 @@ The initial phase and past are **not** supplied in S. We claim
 that for all sufficiently large fixed b
 $$
  \boxed{\qquad
- S\le 6.55 K+7.1 W+C_b\log(n+2).\qquad}                         \tag{1}
+ S\le 6.55 K+6.2 W+C_b\log(n+2).\qquad}                         \tag{1}
 $$
 The constants are independent of n and of the path law. We can
 suppose $W<\infty$.
@@ -54,7 +54,7 @@ conditionally on them, and drop conditioning on the other clocks
 in the entropy upper bound for each string. Thus the entropy of
 **all** the prescribed strings given the clocks is at most
 $$
-             6.55 K_{\rm list}+7.1 W_{\rm list}+o(B).           \tag{2}
+             6.55 K_{\rm list}+6.2 W_{\rm list}+o(B).           \tag{2}
 $$
 Use the enlarged history, with only the extra list data supplied,
 for the causal clock divergences throughout the argument using (2).

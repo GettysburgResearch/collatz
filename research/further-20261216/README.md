@@ -148,6 +148,8 @@ The proof combines a [finite mask calculation](bands/certify_masks.cpp), [intege
 
 [Entropy of trit labels](bands/RAW.md) bounds the amount of information in the labels of a Fourier path given all its clock values. The estimate applies to selected intervals, including ones where the incoming phase is unknown, and uses EffectiveSubspace for the smallest phases.
 
+[A polynomial bound suffices](bands/POLYNOMIAL.md) for the negative-tree problem at bias one third. With the listed inputs, a bound of any fixed polynomial order on the strict record masses would already give a uniform bound and convergence faster than each inverse power for the increments. The argument above gives a subexponential upper bound. The gap between those two rates is open.
+
 [Interval calculation](bands/INTERVAL.md) gives, for each $p\in[.19,1/3]$, a finite even d for which both dyadic summability and $d H_2(p)>2(d-1)p\log_2 3$ hold. The [integer check](bands/check_interval.py) reuses the same finite mask bounds at bias one third.
 
 [Low orders](bands/SMALL.md) with a [second integer certificate](bands/check_small.py) gives the quantitative bound $\sum_{\xi\ne0}|\widehat\eta_{1/3}(\xi)|^6<1/250$. At every precision the probability of every residue for a sum of six independent binary starts with arbitrary odd coefficients lies within $0.4\%$ of uniform.
