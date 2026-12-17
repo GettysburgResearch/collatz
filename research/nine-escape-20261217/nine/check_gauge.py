@@ -4,6 +4,7 @@ Run with python3 -B check_gauge.py. No probability estimates are tested.
 """
 from fractions import Fraction
 from functools import lru_cache
+from math import comb
 
 from check_transfer import require, shortcut
 
@@ -123,8 +124,25 @@ def check_arms():
     return checked, agreed
 
 
+def check_likelihood():
+    cells = 0
+    for t in range(1, 49):
+        for tilt in [Fraction(1, 128), Fraction(3, 211)]:
+            weights = [(1 + tilt)**q * (1 - tilt)**(t - q) for q in range(t + 1)]
+            fair = [Fraction(comb(t, q), 1 << t) for q in range(t + 1)]
+            second = (1 + tilt**2)**t
+            require(sum(p * w for p, w in zip(fair, weights)) == 1)
+            require(sum(p * w**2 for p, w in zip(fair, weights)) == second)
+            for threshold in (1, 2, 4):
+                kept = sum(p * min(threshold, w) for p, w in zip(fair, weights))
+                require(1 - second / threshold <= kept <= 1)
+                cells += t + 1
+    return cells
+
+
 if __name__ == "__main__":
     print(f"Oriented one-step updates including holding checks: {check_steps()}")
     print(f"Max explicit fusion time for offsets 1 to 2000: {check_fusion(2000)}")
     a, b = check_arms()
     print(f"Affine arms: {a}, agreeing pairs with angle identity: {b}")
+    print(f"Tilted grade cells checking thinning: {check_likelihood()}")
