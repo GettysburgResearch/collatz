@@ -92,6 +92,8 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 
 [Curved phases](sieve/CURVATURE.md) treats the measures in Phase. With the estimates cited there, any smooth change of angle with second derivative bounded away from zero gives Fourier decay faster than every inverse power of the log frequency.
 
+[Regeneration](sieve/REGEN.md) analyzes the distribution of a ternary intercept on fair paths that stay below a fixed linear boundary for their odd counts. Under the cited inputs, the Fourier coefficients have summable p-th powers for some $p<2$. [Pressure](sieve/PRESSURE.md) and [Gaps](sieve/GAPS.md) handle the random lengths of the blocks. A [finite check](sieve/regeneration_check.py) compares the lifts with direct sums.
+
 ## A Fourier estimate at small bias
 
 [Near the fair source](pressure/FAIR.md) gives a proposed sharp decay bound for the dyadic Fourier moments of a random starting value with independent Bernoulli-p parities. For each fixed $d>3$, sufficiently close to the fair source, the d-th power sum at exact denominator $2^n$ is at most $C_d |1-2p|^d n^{-(d-1)/2}$. Together with the packet lower bound this puts the limiting critical summability exponent at three. The proof uses a two-step variance estimate and the earlier conditional mask bound. It does not establish the sixth-moment bound at $p=1/3$.

@@ -23,6 +23,7 @@ python -B bands/check_affine.py
 python -B bands/check_shifts.py
 python -B sieve/examples.py
 python -B sieve/trit_check.py
+python -B sieve/regeneration_check.py
 python -B inverse/check_routing.py
 python -B inverse/check_arrivals.py
 python -B states/check_windows.py
