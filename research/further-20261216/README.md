@@ -48,6 +48,8 @@ Write $2^{A_n}x_n=3^nX+C_n$, where $A_n$ counts the halvings through n odd steps
 
 [Six offsets](words/SIXRANK.md) treats sequences on which all pairs of normalized states are generic and the algebraic locus contains the diagonal. Subject to the stated Vojta and abc inputs, if the primes of order one have negligible total log weight, the locus must be a surface or the last five coordinates must lie on a surface with the first free. The [integer calculation](words/check_six.py) verifies the exclusion of fourteen configurations in dimension three.
 
+[The index bound](offsets/FRAME.md) uses the five-date theorem and rational abc. It gives the six-date power test whenever the modulus after cancelling all common factors with the coefficients exceeds an absolute constant. In particular any six offsets are multiplicatively independent over the rationals once the earliest date is sufficiently late, outside finitely many launches. [Small parameters](words/MOVINGSIX.md) confines one remaining polynomial case to $\kappa>0.94$.
+
 ## Information about possible exceptions
 
 For each fixed positive odd launch X, the [product of any one, two or three prefix offsets](offsets/TRIPLES.md) at distinct positive dates through a latest date N has squarefree part at least \(2^{\eta_X N}\) once N is large, for some \(\eta_X>0\). There is no growth restriction. The proposed proof combines the pair estimate below with truncated Vojta. On an exceptional curve it finds polynomials vanishing together at a rational parameter. At that parameter the triple product after normalization is negative, yet on the actual points it is positive. This rules out a constant times a polynomial square.
