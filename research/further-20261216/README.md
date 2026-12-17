@@ -56,7 +56,7 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 
 [The first 2-adic radius](states/GAUSS.md) gives a restriction from the polynomial square itself. A proposed calculation in characteristic two rules out every odd denominator for its valuation.
 
-[Five labels on a curve](offsets/FIVECURVES.md) treats arbitrary exponents for nonzero coefficients modulo a prime, leaving only finitely many possible starting values in this case. The argument does not exclude rank-two surfaces.
+[Five labels on a curve](offsets/FIVECURVES.md) and [parameters of small height](offsets/MOVINGFIVE.md) give simple-prime estimates. In the remaining rank-two case with all pairs generic, even the second smallest of the five state log heights must be of order N on any sequence of violations. [Logarithmic Kodaira dimension](words/KODAIRA.md) gives a more general restriction on algebraic dependence over units, using Vojta and the indicated results on quasi-Albanese maps.
 
 ## Other tests on an individual orbit
 
@@ -115,6 +115,8 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 [Exact odd counts](pressure/GRADES.md) and [integer coincidences](pressure/LANDINGS.md) give a local limit for the intercepts $D_w$ in $2^n T^n X=3^k X+D_w$. If $k/n$ is sufficiently close to $1/2$, each integer $|h|\le\delta 2^n$ has at least $c\,2^{-n}\binom nk^4$ ordered representations $D_1+D_2-D_3-D_4=h$ by length-n words with exactly k odd steps. The constants are positive and ineffective. The argument separately handles the binary, ternary and real restrictions on h. It does not require h to be typical. The four starting residues are free.
 
 [Three central counts](pressure/CENTRAL.md) handles any three prescribed odd counts within a fixed multiple of $\sqrt n$ of $n/2$. Under the stated inputs it gives a local limit with power error for the signed sum of three numerator integers and a positive lower bound at every residue modulo $2^n$. [Three integer numerators](pressure/TRIADS.md) then proves strict positivity throughout the interior of the support on the real and ternary product. In particular with any three such counts, every $|h|\le R2^n$ at fixed R has order $4^n/n^{3/2}$ exact representations $D_1+D_2-D_3=h$ for n sufficiently large. [Lean](pressure/TripleDigits.lean) certifies the four finite digit sets used for this extension.
+
+[A cubed energy bound](pressure/HEAT.md) gives an explicit sixth-moment estimate for a binomial recursion with prescribed boundary terms. [Lean](pressure/Heat.lean) verifies the estimate on every finite horizon, including its constant $3/2$.
 
 ## Critical incoming paths
 
