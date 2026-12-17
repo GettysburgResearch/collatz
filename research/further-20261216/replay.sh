@@ -17,6 +17,7 @@ python -B offsets/check_moments.py
 python -B words/check_tiny.py
 python -B words/check_five.py
 python -B words/check_cubic.py
+python -B words/check_six.py
 python -B bands/check_pure.py
 python -B states/check_odd.py
 python -B states/check_cube.py
