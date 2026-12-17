@@ -42,6 +42,10 @@ Write $2^{A_n}x_n=3^nX+C_n$, where $A_n$ counts the halvings through n odd steps
 
 ## Six dates
 
+[The six-date alternative](words/SIXSQUARE.md) uses rational abc and rational-point truncated Vojta. Outside a finite set of launches, take any six distinct positive dates ending at sufficiently large N for the chosen launch. Either the product of offsets has odd-order primes outside $6X$ of total binary log weight at least $cN$ for some absolute $c>0$, or **the product is an exact square**. The exception requires the sum of the dates and the sum of their preceding clocks to be even, and the six normalized states must lie on a fixed finite list of surfaces. The list is ineffective. [Lean](offsets/ExactSquare.lean) checks the last arithmetic step from a cleared square identity. The proof leaves the exact squares open.
+
+[The determinant argument](offsets/SURFACE.md) uses derivatives on a fixed surface to handle extra independent coordinates. It also gives a second proof of the five-date result above without EffectiveSubspace. It relies on the local differential estimates and the Wronskian argument in §§2–6, all on paper.
+
 [Six offsets](words/SIXRANK.md) treats sequences on which all pairs of normalized states are generic and the algebraic locus contains the diagonal. Subject to the stated Vojta and abc inputs, if the primes of order one have negligible total log weight, the locus must be a surface or the last five coordinates must lie on a surface with the first free. The [integer calculation](words/check_six.py) verifies the exclusion of fourteen configurations in dimension three.
 
 ## Information about possible exceptions
