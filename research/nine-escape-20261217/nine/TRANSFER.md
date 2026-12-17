@@ -3,8 +3,10 @@
 **PROPOSED written proof.** The shortcut is $T(2u)=u$, $T(2u+1)=3u+2$.
 Write $Q_t$ for its count of odd departures in the first $t$ steps. This
 note supplies the two estimates needed for the main test of
-[Nine][nine] from [Tao v7, Proposition 7.3][tao] and elementary
-estimates. It does not establish the sharp upper bound at the test date.
+[Nine][nine] by elementary estimates and a weighted character bound.
+The latter follows either from [Tao v7, Proposition 7.3][tao] as
+explained below, or independently by the compactness argument in
+[Towers](TOWERS.md). This does not establish the sharp upper bound at the test date.
 The companion [Center](CENTER.md) explains exactly what remains.
 
 Only the $3$-class comparison of [Local progression laws][prog] and
@@ -72,8 +74,9 @@ $$
 $$
 for sufficiently small $\epsilon$, using the two-term cosine.
 The expectation of this very majorant is the estimate (7.10)
-in [Tao][tao]. Neither an individual central-slice theorem nor
-an extension beyond the conductor is required here.
+in [Tao][tao]. Alternatively [Towers (2)](TOWERS.md) gives the
+weighted character bound directly. Neither an individual central-slice
+theorem nor an extension beyond the conductor is required here.
 
 For $D_n P_{n,n}$ cut at $d=\lfloor9n/10\rfloor$. Fix large $K$.
 Discard $S_n>8n$, $S_d<17n/10$, and $Z_d>n^K$.
