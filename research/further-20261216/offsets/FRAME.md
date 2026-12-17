@@ -20,9 +20,9 @@ If \(k'>D\), then
 \]
 Thus even prime powers with unbounded **reduced** modulus are covered.
 We give a more precise finite-index statement for six comparable dates
-in §2. In particular every set of at most six offset valuation
-vectors whose **earliest** date is sufficiently late is linearly independent over the rationals, uniformly
-outside those launches. The constants here are ineffective.
+in §2. In particular, if every date is beyond the launch-dependent
+onset, every set of at most six offset valuation vectors is linearly
+independent over the rationals. The constants here are ineffective.
 
 ## 1. Two elementary bounds
 
@@ -107,7 +107,7 @@ adjugate of A gives \(k\mid (\det A) B_i\) for each i, hence
 \(k'\mid\det A\). This proves (1) with \(c_6=b\).
 More generally any such small-support relation has every reduced
 coefficient coprime to \(k'\), by the preceding five-column conclusion.
-The independence over the rationals follows by dropping zero coefficients from any purported
+The independence over the rationals follows by taking any purported
 nonzero integer relation and a prime larger than D not dividing its
 last nonzero coefficient. This proof does not exclude cyclic index
 strictly between one and D.

@@ -97,7 +97,9 @@ over them.
 ## 2. Excluding dimension three
 
 Fix a prime \(p\mid m\). The p-support has negligible weight,
-since a violation modulo p violates the reduced test. In dimension
+since a violation modulo p violates the reduced test. For comparison
+modulo p we may replace each \(b_i\) by its least nonnegative residue
+modulo p, which leaves the pth-power class unchanged. In dimension
 three the product \(P=\prod M_i^{b_i}\) is not a pth power in the
 rational function field. Its order in the free variable at
 \(M_0=0\) is \(b_0\), coprime to p. For \(p\ge5\) this contradicts

@@ -52,7 +52,7 @@ Write $2^{A_n}x_n=3^nX+C_n$, where $A_n$ counts the halvings through n odd steps
 
 [Six offsets](words/SIXRANK.md) treats sequences on which all pairs of normalized states are generic and the algebraic locus contains the diagonal. Subject to the stated Vojta and abc inputs, if the primes of order one have negligible total log weight, the locus must be a surface or the last five coordinates must lie on a surface with the first free. The [integer calculation](words/check_six.py) verifies the exclusion of fourteen configurations in dimension three.
 
-[The index bound](offsets/FRAME.md) uses the five-date theorem and rational abc. It gives the six-date power test whenever the modulus after cancelling all common factors with the coefficients exceeds an absolute constant. In particular any six offsets are multiplicatively independent over the rationals once the earliest date is sufficiently late, outside finitely many launches. [Small parameters](words/MOVINGSIX.md) confines one remaining polynomial case to $\kappa>0.94$.
+[The index bound](offsets/FRAME.md) uses the five-date theorem and rational abc. It gives the six-date power test whenever the modulus after cancelling all common factors with the coefficients exceeds an absolute constant. In particular any six offsets are multiplicatively independent over the rationals once the earliest date is sufficiently late, outside finitely many launches. [Small parameters](words/MOVINGSIX.md) confines one remaining polynomial case to $\kappa>0.94$. [A Taylor estimate](words/TAYLOR.md) strengthens this to $\kappa>0.96$.
 
 ## Information about possible exceptions
 
@@ -77,6 +77,8 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 [Mixed](offsets/MIXED.md) reduces the four-date squarefree problem to a single curve containing all four coordinates. In this case [Curve4](words/CURVE4.md) excludes parameter degrees up to 17 by a [finite search](words/check_curve4.py) and a polynomial divisibility argument. [Gaps](words/GAPS.md) and [interpolation at zero](offsets/MOMENTS.md) extend the exclusion through 25. For arbitrary degree the [Wronskian argument](words/WRONSKIAN.md) and [weighted lattice estimate](words/TINY.md) exclude a sequence of such polynomial models whose first degree is negligible compared with the last. The finiteness proof uses none of these finite searches. It gives no explicit upper bound to compare with 25.
 
 [A four-date estimate at every fixed launch](states/BAND.md) gives an exponential lower bound on the squarefree part of $C_{n_0}C_{n_1}C_{n_2}C_N$ if $n_0\ge N/4$, $n_1\notin(N/12,N/2)$, $n_2\notin(N/8,2N/3)$, or $x_N\le3^{N/8}$. The constant may depend on the launch. The [integer verifier](states/check_band.py) checks 26 cases with 379 terminal inequalities.
+
+[A binary linear system](states/BINARY.md) now forces degree at least 101 in the remaining four-date case on a curve. The [C++ check](states/check_binary.cpp) enumerates the candidates through degree 100 using the earlier inequalities and a test in the ramified 2-adic ring.
 
 [The first 2-adic radius](states/GAUSS.md) gives a restriction from the polynomial square itself. A proposed calculation in characteristic two rules out every odd denominator for its valuation.
 
@@ -154,7 +156,7 @@ The proof combines a [finite mask calculation](bands/certify_masks.cpp), [intege
 
 [Entropy of trit labels](bands/RAW.md) bounds the amount of information in the labels of a Fourier path given all its clock values. The estimate applies to selected intervals, including ones where the incoming phase is unknown, and uses a direct recurrence for the smallest phases.
 
-[A polynomial bound suffices](bands/POLYNOMIAL.md) for the negative-tree problem at bias one third. With the listed inputs, a bound of any fixed polynomial order on the strict record masses would already give a uniform bound and convergence faster than each inverse power for the increments. [A weaker sufficient condition](sieve/FLOOD.md) only requires $\log(1+L(g))\ll_\epsilon (g+2)^\epsilon$ for every $\epsilon>0$. It uses [prediction on sparse intervals](sieve/SHADOW.md). The available subexponential bound falls short of this. [Real frequencies](inverse/REAL_PACKET.md) and [all prefixes at once](inverse/CHRONOLOGY.md) give restrictions on a failure of rapid decay.
+[A polynomial bound suffices](bands/POLYNOMIAL.md) for the negative-tree problem at bias one third. With the listed inputs, a bound of any fixed polynomial order on the strict record masses would already give a uniform bound and convergence faster than each inverse power for the increments. [A weaker sufficient condition](sieve/FLOOD.md) only requires $\log(1+L(g))\ll_\epsilon (g+2)^\epsilon$ for every $\epsilon>0$. It uses [prediction on sparse intervals](sieve/SHADOW.md). The available subexponential bound falls short of this. [Real frequencies](inverse/REAL_PACKET.md) and [all prefixes at once](inverse/CHRONOLOGY.md) give restrictions on a failure of rapid decay. [Repeated recovery](inverse/GROWTH.md) gives a quantitative lower bound on the jump count.
 
 [Interval calculation](bands/INTERVAL.md) gives, for each $p\in[.19,1/3]$, a finite even d for which both dyadic summability and $d H_2(p)>2(d-1)p\log_2 3$ hold. The [integer check](bands/check_interval.py) reuses the same finite mask bounds at bias one third.
 
@@ -178,6 +180,6 @@ The proof combines a [finite mask calculation](bands/certify_masks.cpp), [intege
 
 ## Reproduction
 
-Use Lean 4.26.0 and mathlib at `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. From that project run `lake env sh /absolute/path/to/further-20261216/replay.sh`. The [runner](replay.sh) builds in temporary directories and runs the Python checks. The fourth- and sixth-moment certificates need Python 3.10 or higher and g++ with C++17 and signed 128-bit integers.
+Use Lean 4.26.0 and mathlib at `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. From that project run `lake env sh /absolute/path/to/further-20261216/replay.sh`. The [runner](replay.sh) builds in temporary directories and runs the Python checks. The fourth- and sixth-moment certificates need Python 3.10 or higher and g++ with C++17 and signed 128-bit integers. The polynomial degree check needs C++20.
 
 The Lean files check the deductions identified above. The Python scripts replay bounded examples and include floating-point comparisons where indicated. These checks do not verify the written asymptotic results or the external theorems.

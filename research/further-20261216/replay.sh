@@ -5,6 +5,9 @@ cd "$(dirname "$0")"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export LEAN_PATH="$tmp${LEAN_PATH:+:$LEAN_PATH}"
+g++ -std=c++20 -Wall -Wextra -O3 states/check_binary.cpp -o "$tmp/check_binary"
+"$tmp/check_binary" > "$tmp/degree.log" 2>&1 &
+degree_pid=$!
 sh offsets/check.sh
 for mod in pressure/Heat pressure/TripleDigits pressure/PairDigits words/Roots words/Orders words/Torus words/Five words/Cubic bands/Bands bands/Scale sieve/Replay states/Grid states/Count states/PowerCount; do
     echo "Checking $mod"
@@ -20,6 +23,7 @@ python -B words/check_five.py
 python -B words/check_cubic.py
 python -B words/check_six.py
 python -B words/check_movingsix.py
+python -B words/check_taylor.py
 python -B bands/check_pure.py
 python -B states/check_odd.py
 python -B states/check_cube.py
@@ -49,3 +53,7 @@ python -B inverse/check_arrivals.py
 python -B inverse/check_gain.py
 python -B states/check_windows.py
 python -B inverse/check_contacts.py --max-y 2000000 --forward-y 10000 --arms 20
+result=0
+wait "$degree_pid" || result=$?
+cat "$tmp/degree.log"
+exit "$result"
