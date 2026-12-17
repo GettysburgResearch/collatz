@@ -70,6 +70,8 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 
 [Mixed](offsets/MIXED.md) reduces the four-date squarefree problem to a single curve containing all four coordinates. In this case [Curve4](words/CURVE4.md) excludes parameter degrees up to 17 by a [finite search](words/check_curve4.py) and a polynomial divisibility argument. [Gaps](words/GAPS.md) and [interpolation at zero](offsets/MOMENTS.md) extend the exclusion through 25. For arbitrary degree the [Wronskian argument](words/WRONSKIAN.md) and [weighted lattice estimate](words/TINY.md) exclude a sequence of such polynomial models whose first degree is negligible compared with the last. The finiteness proof uses none of these finite searches. It gives no explicit upper bound to compare with 25.
 
+[A four-date estimate at every fixed launch](states/BAND.md) gives an exponential lower bound on the squarefree part of $C_{n_0}C_{n_1}C_{n_2}C_N$ if $n_0\ge N/4$, $n_1\notin(N/12,N/2)$, $n_2\notin(N/8,2N/3)$, or $x_N\le3^{N/8}$. The constant may depend on the launch. The [integer verifier](states/check_band.py) checks 26 cases with 379 terminal inequalities.
+
 [The first 2-adic radius](states/GAUSS.md) gives a restriction from the polynomial square itself. A proposed calculation in characteristic two rules out every odd denominator for its valuation.
 
 [Five labels on a curve](offsets/FIVECURVES.md) and [parameters of small height](offsets/MOVINGFIVE.md) give simple-prime estimates. In the remaining rank-two case with all pairs generic, even the second smallest of the five state log heights must be of order N on any sequence of violations. [Logarithmic Kodaira dimension](words/KODAIRA.md) gives a more general restriction on algebraic dependence over units, using Vojta and the indicated results on quasi-Albanese maps.
@@ -143,6 +145,8 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 The proof combines a [finite mask calculation](bands/certify_masks.cpp), [integer bounds](bands/check_six.py) and a one-dimensional heat estimate. After taking sixth powers the resulting upper bound for the normalized sum is $0.271368$, apart from finitely many starting levels. This forces convergence. The finite calculation and written proof use no external Diophantine input.
 
 [Uniform real frequencies](bands/INTERIOR.md) bounds the transform of a parity digit with prescribed count at every real phase. If either the depth at zero or the depth after multiplication by $3^k$ lies T bits inside its indicated range, the bound is $O(T^{-1/2})$. Near bias one third the proof uses just the summable pure-phase estimates and conditioning at a deterministic date.
+
+[Entropy of trit labels](bands/RAW.md) bounds the amount of information in the labels of a Fourier path given all its clock values. The estimate applies to selected intervals, including ones where the incoming phase is unknown, and uses EffectiveSubspace for the smallest phases.
 
 [Interval calculation](bands/INTERVAL.md) gives, for each $p\in[.19,1/3]$, a finite even d for which both dyadic summability and $d H_2(p)>2(d-1)p\log_2 3$ hold. The [integer check](bands/check_interval.py) reuses the same finite mask bounds at bias one third.
 
