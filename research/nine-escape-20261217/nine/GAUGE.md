@@ -1,14 +1,12 @@
 # The logarithms in the size of the correction measure
 
-**PROPOSED written theorem with one additional source input.**
-We use [Center](CENTER.md), [Transfer](TRANSFER.md), the elementary
-[affine merger estimate](ARM.md), and the pure trit-power case of
-[local progression comparison (1)][lp]. The latter uses
-[`lyapunov_weaver` and `fourier_wren`, Theorem 6][mix]. The extra trits matter here
-because we retain a fixed positive fraction of the initial bits
-at each transition. We give the precise application in §3.
-No Diophantine conjecture is used. The critical upper bound is
-still open.
+**PROPOSED written theorem.** We use [Center](CENTER.md),
+[Transfer](TRANSFER.md) and the [affine merger estimate](ARM.md).
+Only the class modulo three is used for progression removal.
+We preserve a sufficiently accurate initial grade and then use
+a tilt depending on that grade alone. No quantitative result
+on growing trit moduli or Diophantine conjecture is required.
+The critical upper bound is still open.
 
 This refines the small-arc mechanism of [Lag §2][lag]. The phase
 below keeps the odd count. Even on the basin of 1 its distribution
@@ -90,7 +88,7 @@ summation. The same argument permits real cutoffs.
 
 ## 2. What is needed from nearby scales
 
-Write $B_i=2^i$. Fix a small $\eta>0$ as in §3, and use a
+Write $B_i=2^i$. Fix $\eta=1/100$, and use a
 sufficiently small positive $\epsilon$ allowed by [Arm](ARM.md).
 Define
 $$
@@ -116,8 +114,8 @@ The coupling will give $x_i\sim Z(w_i)$ conditional on the tapes
 at levels **strictly above** $i$. At transition $i$ the following
 statements hold except on an event of probability $O(B_i^{-2})$.
 
-1. The first $t_i$ genuine parities of $x_i$ equal the first
-   $t_i$ tape bits.
+1. $Q_{t_i}(x_i)$ differs from the number of ones in the
+   first $t_i$ tape bits by at most $h_i=\lfloor t_i^{1/3}\rfloor$.
 2. Membership in $C$ agrees between $x_i$ and $x_{i-1}$. When
    both belong, $\Gamma(x_i)=\Gamma(x_{i-1})+a l_i-bq_i$.
 3. The log positions $\log x_j-w_j$ for $j=i,i-1$ differ by at
@@ -130,24 +128,6 @@ that the sampled integers are on one actual trajectory.
 
 ## 3. Proof of the coupling
 
-Here is the additional analytic input, stated with only the power
-required. For $l$ large, on $2^{4l}$ consecutive positive integers,
-a restriction to any one class modulo $3^g$, $0\le g\le c_0 l$,
-changes the joint law of grade and endpoint at date $l$ by
-$O(l^{-4})$ in sum norm, for some absolute $c_0>0$.
-This is [local progression laws (1)][lp]. To isolate the source,
-[Theorem 6, (65)–(66)][mix] says the joint law of the first $n$
-reverse gaps' total and offset modulo $3^{n+g}$ differs from
-its uniform extension above the first $n$ trits by
-$O(n^{-4})$ in sum norm for $0\le g\le\delta n$.
-In [Transfer §6](TRANSFER.md) take $n=\lfloor l/8\rfloor$ and
-replace the single extra trit by $g$. In the signed mass formula
-the prefactor becomes $2\cdot3^g2^s/D$ and the number of
-occurrences per residue is $O(1+D/(3^g2^s))$. Their product
-is bounded for $g\le c_0l$ with $c_0$ small. The class-count
-and truncation errors remain exponentially small. Thus this
-application needs only the pure trit-power extension.
-
 For one transition fix $w=w_i$. Partition $[0,1)$ into
 $K_i=\lceil r_{i-1}^{-1}\rceil$ equal cells. Conditioning on
 the cell of the log position, a log-uniform sample gives integer
@@ -158,58 +138,65 @@ Every cell has physical log length, meaning the log of its
 ordinary interval length, at least
 $(1-c)B_{i-1}-O(1)$ at those scales.
 
-Record the first $t_i$ parities, and the mark consisting of
-membership and, if applicable, the exact $\Gamma$ value at the
-initial integer. On each initial cell, the parity word is uniform
-up to exponentially small error by the binary parity bijection.
-Fix its bits and their grade $g$. Their actual output is uniform
-up to the same kind of error in one class modulo $3^g$ on
-the interval scaled by $3^g2^{-t_i}$ and shifted by at most
-$(3/2)^{t_i}$. This uses the affine formula and the fact that
-the input cylinder has step $2^{t_i}$. All visited states
-exceed $R$ and the prefix cannot cross $B_{i-1}$.
+The mark consists of membership in $C$ and, if applicable,
+the exact $\Gamma$ value at the initial integer. In addition
+record the grade at $t_i$. On each cell consider substituting
+one fair step, with a fresh uniform integer in the same
+log-position cell at the new scale, for a step from the current
+uniform integer. This is the comparison of Center §2 with a
+shorter interval. If the physical log length is $u$, the
+rounding and odd-branch shift errors are $O(e^{-u})$. For $h$
+steps of continuation use [Transfer (9)](TRANSFER.md) on blocks
+of $2^{4h}$ consecutive integers, with a remainder. The cost is
+$O_A(h^{-A}+2^{4h}e^{-u}+2^{-4h})$ for each $A$. This controls
+any test determined by the grade and endpoint after those $h$
+further steps, together with the current fair bit. It controls
+the mark via (1) since all states on the genuine comparison
+segment exceed $R$ whenever $h\le u/100$ and $i$ is large. Use
+$T^j z\ge 2^{-j}z$ and the location of the cell.
 
-Use $l=\lfloor B_i/1000\rfloor$ additional steps for the
-comparison of this class with the whole interval, on consecutive
-blocks of $2^{4l}$ integers and a remainder. Indeed the scaled
-cell has log length at least $B_i-cB_{i-1}-a t_i-O(1)>0.4 B_i$
-for large $i$ and small $\eta$. Choose $\eta$ so small that
-$t_i\le c_0 l$ and $3^{t_i}\ll2^{2l}$. The cost is
-$O(B_i^{-4})$ by the displayed input and ordinary block counts.
-The shift can then be deleted at exponentially small cost.
-The mark is determined by the grade and state at the comparison
-date because every intervening state is above $R$, by the
-height lower bound. Thus the class erasure transmits the mark
-*jointly* with the fixed prefix.
+First substitute $t_i-h_i$ fair steps using $h=h_i$. This
+preserves the joint law of mark and grade at $t_i$ up to the
+sum of the stated errors, because at least $h_i$ further steps
+remain until that grade is read. Throughout this stage
+$u\ge B_i-a t_i-cB_{i-1}-O(1)>0.4B_i$, and no crossing of
+$B_{i-1}$ is possible. The errors sum to $O(B_i^{-3})$ with
+$A$ large enough. We now have a fair prefix, a fresh integer
+in the cell, and the grade at $t_i$ given by the prefix grade
+plus a number between zero and $h_i$ from genuine continuation.
 
-Continue replacing a single step at a time by a fair one until
-first crossing $B_{i-1}$ in the log scale of the band, keeping
-the same cell index. The scaled cell's physical log length $u$
-is at least $(1-c)B_{i-1}-O(1)$. Use the one-step class removal
-in Center §2 with $\lfloor u/1000\rfloor$ further steps. This
-still determines the exact mark by (1) and the same height lower
-bound. Each error is $O(u^{-4})$, and the expected total number
-of steps is $O(B_i)$ by negative drift and the bounded overshoot.
-For instance truncate the crossing time and sum the expected
-increments up to the truncation. Thus the accumulated error
-is $O(B_i^{-3})$. The comparison here is of the mark at the
-initial point. It needs no reconstruction of a genuine stopping
-date from the replaced process.
+Keeping the prefix fixed, compare the **mark alone** for the
+fresh integer with one obtained by continuing fair steps until
+first crossing $B_{i-1}$, drawing a new uniform integer in the
+same cell and reconstructing by item 2 of §2. Use
+$h=\lfloor u/1000\rfloor$ at each step, so the cost per step
+is $O(u^{-4})$ even at the smaller scales. Here
+$u\ge(1-c)B_{i-1}-O(1)$ and the expected number of steps is
+$O(B_i)$ by negative drift and bounded overshoot. For example
+truncate the crossing time and sum the expected increments up
+to the truncation. This gives $O(B_i^{-3})$ accumulated cost.
+This comparison needs no reconstruction of a genuine stopping
+date. On the full fair tape the grade at $t_i$ is again the
+same prefix grade plus a number from zero through $h_i$.
+Whatever the coupling of the continuations, this gives the
+tolerance in item 1.
 
-It follows that the joint law of cell, prefix and mark differs
-by $O(B_i^{-2})$ in sum norm from this experiment. Take the
-fair tape until crossing, draw $x_{i-1}\sim Z(w_{i-1})$,
-use its log-position cell, and reconstruct the upper mark by
-item 2 of §2. The cell probabilities differ negligibly from
-uniform at both ends. The estimate follows by averaging the
-conditional comparison. Couple the two triples maximally and
-sample the rest of each side conditional on its triple. This
-gives the claimed transition. In particular, with $w_i$ fixed
-and $x_i$ having its required marginal, the **new tape** has
-independent fair bits and $x_{i-1}$ given that tape has the
-required fresh law. Iterating the conditional kernel downwards
-proves the assertion about the joint tapes. This argument does
-not require a fresh law conditional on the larger integers too.
+For clarity, the two comparisons can be realized first by a
+maximal coupling of the initial mark and grade with the pair
+computed after the first substitutions, then, conditional on
+that prefix, by a maximal coupling of the fresh mark with its
+reconstruction at the crossing. In each case sample the rest of
+each side from its conditional law. Keep the cell throughout,
+initially taking it uniform. At both ends we can couple back
+to the prescribed log-uniform sampling, at the exponentially
+small costs given above. At the bottom do this given the tape,
+since conditional on the full tape the cell was uniform and
+the integer in it fresh. We obtain a joint law with $x_i$
+having the required marginal, the new tape having fair independent
+bits, and $x_{i-1}$ given that tape having the required fresh
+law. Iterating its conditional kernel from $x_i$ downwards gives
+the assertion about all tapes. It requires no fresh law conditional
+on the larger integers too.
 
 ## 4. An upper estimate outside small discarded mass
 
@@ -318,29 +305,62 @@ $$
 
 ## 6. Infinitely many successes and the gauge
 
-For all sufficiently large $i$, the test in §5 on the first
-$t_i$ bits of the independent tape has probability at least
-$c_5\exp(-C_5 D_i^2/t_i)\ge c_5 i^{-1/2}$ by (1) of Arm after
-choosing $\kappa$ small. It is a test of the parity prefix alone
-by the parity bijection and cancellation of the common slope.
-The tape events are independent. On every successful comparison
-the genuine test at $x_i$ has this same outcome.
+Although we kept only approximate grades, the likelihood ratio
+in [Arm (1a)](ARM.md) depends on the grade alone. Write
+$K_*$ for its tilt constant, $\lambda_i=K_* D_i/t_i$ and
+$$
+     L_i(q)=(1+\lambda_i)^q(1-\lambda_i)^{t_i-q}.
+$$
+Take $\kappa$ so small that $K_*^2\kappa^2<1/4$. Then under
+fair bits $\mathbb E L_i=1$, $\mathbb E L_i^2\le i^{1/4}$.
+Accept the tape at level $i$ with probability
+$$
+      \min(1,L_i(q)/\sqrt i)
+$$
+using its grade $q$ at $t_i$ and auxiliary randomness independent
+of the whole coupling. The acceptances are independent, each of
+probability between $(1-i^{-1/4})/\sqrt i$ and $1/\sqrt i$ by
+the second moment.
+
+On successful comparison the acceptance probability is at most
+$$
+       (1+o(1)) L_i(Q_{t_i}(x_i))/\sqrt i,
+$$
+since $h_i\lambda_i\to0$. The probability of acceptance,
+successful comparison and failure of the **genuine** §5 test
+on $x_i$ is $o(i^{-1/2})$. Indeed the unrestricted law $Z(w_i)$
+of $x_i$ given the tapes strictly above $i$ makes its first
+$t_i$ parities fair up to $O(2^{t_i}e^{-B_i})$ in sum norm
+by interval counts and partial summation. Both the grade and
+the test are functions of these parities by cancellation of
+the common slope in Arm. The maximum likelihood ratio is
+$\exp(O(D_i))$, so this sampling error weighted by $L_i$ is
+negligible. Under the exact tilted law the failure probability
+tends to zero by (1a), since $D_i/\sqrt{t_i}\to\infty$.
+This proves the claim without any independence among the
+genuine tests.
+
+For fixed large $J<m\le K$, with probability $1-o_{m\to\infty}(1)$
+there are at least $\sqrt m$ acceptances in $J<i\le m$, by
+the variance bound for independent indicators. The expected
+number of accepted failures with successful comparison is
+$o(\sqrt m)$, uniformly in $K$. Thus outside probability
+$$
+         O\left(\sum_{i>J}B_i^{-2}\right)+o_{m\to\infty}(1)
+$$
+all comparisons are successful and some $J<i\le m$ passes
+the genuine test. This uses Markov's inequality and §2.
 
 Let $F_i$ be the set of centers at which (6) holds with $C_4+2$
 in place of $C_4$ and the same lower bound $c_4D_i r_i$.
 This is a closed set by upper semicontinuity of closed-ball
-mass. For fixed large $J<m\le K$, any tape success in $J<i\le m$
-puts the top angle in $\bigcup_{J<i\le m} F_i$ on the event of
-all successful comparisons and top membership in $C$.
-Indeed membership then propagates to $x_i$ and the summed angular
-displacements are at most $2r_i$. The probability lost is at most
-$$
-       O\left(\sum_{i>J}B_i^{-2}\right)
-         +\prod_{J<i\le m}(1-c_5 i^{-1/2}).
-$$
-Take $K\to\infty$ using the closed-set bound for weak convergence,
-then $m\to\infty$ and $J\to\infty$. Thus $\mu$ is carried by
-$E=\limsup_i F_i$, giving the positive lower bound in (2).
+mass. For a top sample in $C$ outside the preceding exceptions,
+the top angle belongs to $\bigcup_{J<i\le m}F_i$ since membership
+propagates and the summed displacements from $x_i$ up are at most
+$2r_i$. Take $K\to\infty$ using the closed-set bound for weak
+convergence, then $m\to\infty$ and $J\to\infty$. Thus $\mu$ is
+carried by $E=\limsup_i F_i$, giving the positive lower bound
+in (2).
 
 Since $h(5r)\ll h(r)$, the five-times covering lemma gives
 $\mathcal H^h(A)\ll\mu(A)$ on Borel subsets $A\subseteq E$.
@@ -374,7 +394,5 @@ bounds and Hausdorff assertions are written arguments. In
 particular (2) fixes a local size scale. The total mass for the
 basin of 1 remains the unknown $d_1$.
 
-[lp]: https://github.com/GettysburgResearch/collatz/blob/bdcaaa01525a00fa1b07e5758eb42dbe7867e597/research/astra-open-range-20261130/explorer_a/LOCAL_TERNARY_PROGRESSION_LAWS.md
-[mix]: https://rstation.ai/problems/collatz/papers/48
 [lag]: https://github.com/GettysburgResearch/collatz/blob/46fa0faa7dc8d511c39927ab49903d7c375a6a92/research/further-20261216/sieve/LAG.md
 [phase]: https://github.com/GettysburgResearch/collatz/blob/46fa0faa7dc8d511c39927ab49903d7c375a6a92/research/further-20261216/sieve/PHASE.md
