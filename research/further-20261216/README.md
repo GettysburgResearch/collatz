@@ -120,6 +120,8 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 
 [Physical scales](inverse/FISHER.md) and [weighted records](inverse/LADDERS.md) extend this restriction estimate with errors depending on the lengths of the intervals. A polynomial bound on the record sums would improve the errors and is open.
 
+[Weighted energy](inverse/WEIGHTED.md) gives a sixth-power estimate at arbitrary grades, using the dyadic result below and earlier entropy arguments. [The critical atom test](inverse/THERMAL.md) uses [the location of long zero runs](inverse/JITTER.md) and [a second trit path](bands/DUAL.md). Subject to the earlier inputs, a uniform bound $L(g)\ll_\epsilon (2+g)^\epsilon$ for every $\epsilon>0$ would force divergence of the critical weighted series for the tree of $-1$. This concerns the negative tree. The uniform bound is open.
+
 [Pure masks](bands/PURE.md) uses EffectiveSubspace to bound certain grade sums of complex phases. [Binary orders](inverse/BINARY.md) applies the theorem to the rational tables from PR 244, giving a growing improvement over the square-root lower bound on their binary divisibility at every positive endpoint.
 
 ## Dyadic summability at bias one third
@@ -131,6 +133,8 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 [Sixth moment](bands/SIX.md) gives a proposed computer-assisted proof that $\sum_\xi|\widehat\eta_{1/3}(\xi)|^6<\infty$, over **all** dyadic characters, when the successive shortcut parities of the starting value are iid Bernoulli of parameter $1/3$. This settles the sixth-moment estimate asked for in [Loops](https://github.com/GettysburgResearch/collatz/blob/6c6e77bf4f6684c68522f4e0663f68bf7951c79e/research/closure-20261214/weights/LOOPS.md) subject to review. In particular the sum of three independent such starts has a square-integrable density on the binary integers. This is an ensemble statement.
 
 The proof combines a [finite mask calculation](bands/certify_masks.cpp), [integer bounds](bands/check_six.py) and a one-dimensional heat estimate. After taking sixth powers the resulting upper bound for the normalized sum is $0.271368$, apart from finitely many starting levels. This forces convergence. The finite calculation and written proof use no external Diophantine input.
+
+[Interval calculation](bands/INTERVAL.md) gives, for each $p\in[.19,1/3]$, a finite even d for which both dyadic summability and $d H_2(p)>2(d-1)p\log_2 3$ hold. The [integer check](bands/check_interval.py) reuses the same finite mask bounds at bias one third.
 
 [Low orders](bands/SMALL.md) with a [second integer certificate](bands/check_small.py) gives the quantitative bound $\sum_{\xi\ne0}|\widehat\eta_{1/3}(\xi)|^6<1/250$. At every precision the probability of every residue for a sum of six independent binary starts with arbitrary odd coefficients lies within $0.4\%$ of uniform.
 

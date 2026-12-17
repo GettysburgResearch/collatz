@@ -25,7 +25,9 @@ python -B inverse/check_restrict.py
 python -B pressure/check_fair.py
 python -B pressure/check_landings.py
 python -B pressure/check_central.py
+python -B bands/check_dual.py
 python -B bands/check_six.py
+python -B bands/check_interval.py
 python -B bands/check_small.py
 python -B sieve/check_quartic.py
 python -B bands/check_bands.py
