@@ -5,8 +5,8 @@ inputs. The count k can vary with n. We obtain an asymptotic on
 every shifted grid at every real power $d\ge4$ when $k/n$ stays
 sufficiently close to $1/2$. In particular we obtain the main
 term for the number of quadruples with a prescribed integer
-difference. The interval is ineffective and we cannot take
-$k/n\to1/3$ here at four. [Signed](SIGNED.md) gives the six-word version near one third by a different argument.
+difference. The interval is ineffective and this argument does not reach
+$k/n\to1/3$ at four. [Four](FOUR.md) reaches one third by a different argument and permits independent counts.
 
 ## 1. The two limiting measures
 
