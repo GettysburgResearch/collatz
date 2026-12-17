@@ -17,6 +17,7 @@ python -B offsets/check_moments.py
 python -B words/check_tiny.py
 python -B pressure/check_fair.py
 python -B pressure/check_landings.py
+python -B pressure/check_central.py
 python -B bands/check_bands.py
 python -B bands/check_offsets.py
 python -B bands/check_fractional.py

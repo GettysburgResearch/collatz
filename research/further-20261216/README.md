@@ -30,6 +30,8 @@ Write $2^{A_n}x_n=3^nX+C_n$, where $A_n$ counts the halvings through n odd steps
 
 [A short interval of dates](offsets/CLUSTERS.md) and [small states](words/SMALLCLUSTER.md) allow any fixed number of earlier dates provided the number of halvings between the first and last of them is $o(N)$. The last offset at N can be arbitrarily far from this interval. The proposed independence estimate allows varying launches with $\log X=o(N)$ and assumes distinct states.
 
+[Small earlier states](words/SLOWDATES.md) and [unit monomials](words/UNITCLOSURE.md) give a different result for each fixed start. All earlier selected states may have subexponential height in N with no spacing requirement. The terminal state is unrestricted.
+
 ## Information about possible exceptions
 
 For each fixed positive odd launch X, the [product of any one, two or three prefix offsets](offsets/TRIPLES.md) at distinct positive dates through a latest date N has squarefree part at least \(2^{\eta_X N}\) once N is large, for some \(\eta_X>0\). There is no growth restriction. The proposed proof combines the pair estimate below with truncated Vojta. On an exceptional curve it finds polynomials vanishing together at a rational parameter. At that parameter the triple product after normalization is negative, yet on the actual points it is positive. This rules out a constant times a polynomial square.
@@ -51,6 +53,10 @@ This uses rational abc and the effective Subspace Theorem in degree at most two.
 [Power classes of the offset](offsets/CLASSES.md) uses rational abc twice, once on an individual prefix and again on the interval between two matching classes. At all sufficiently late dates from each fixed launch a square class occurs at most twice. For every higher power a class occurs at most once. The proof permits unbounded individual valuations. [The Lean proof](offsets/Conclusion.lean) takes the classical abc statement as a hypothesis and proves the eventual multiplicity bounds from the path equations. No step yet forces a repeated class on a hypothetical escaping trajectory or nontrivial cycle.
 
 [Mixed](offsets/MIXED.md) reduces the four-date squarefree problem to a single curve containing all four coordinates. In this case [Curve4](words/CURVE4.md) excludes parameter degrees up to 17 by a [finite search](words/check_curve4.py) and a polynomial divisibility argument. [Gaps](words/GAPS.md) and [interpolation at zero](offsets/MOMENTS.md) extend the exclusion through 25. For arbitrary degree the [Wronskian argument](words/WRONSKIAN.md) and [weighted lattice estimate](words/TINY.md) exclude a sequence of such polynomial models whose first degree is negligible compared with the last. The finiteness proof uses none of these finite searches. It gives no explicit upper bound to compare with 25.
+
+[The first 2-adic radius](states/GAUSS.md) gives a restriction from the polynomial square itself. A proposed calculation in characteristic two rules out every odd denominator for its valuation.
+
+[Five labels on a curve](offsets/FIVECURVES.md) treats arbitrary exponents for nonzero coefficients modulo a prime, leaving only finitely many possible starting values in this case. The argument does not exclude rank-two surfaces.
 
 ## Other tests on an individual orbit
 
@@ -107,6 +113,8 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 [Near the fair source](pressure/FAIR.md) gives a proposed sharp decay bound for the dyadic Fourier moments of a random starting value with independent Bernoulli-p parities. For each fixed $d>3$, sufficiently close to the fair source, the d-th power sum at exact denominator $2^n$ is at most $C_d |1-2p|^d n^{-(d-1)/2}$. Together with the packet lower bound this puts the limiting critical summability exponent at three. The proof uses a two-step variance estimate and the earlier conditional mask bound. It does not establish the sixth-moment bound at $p=1/3$.
 
 [Exact odd counts](pressure/GRADES.md) and [integer coincidences](pressure/LANDINGS.md) give a local limit for the intercepts $D_w$ in $2^n T^n X=3^k X+D_w$. If $k/n$ is sufficiently close to $1/2$, each integer $|h|\le\delta 2^n$ has at least $c\,2^{-n}\binom nk^4$ ordered representations $D_1+D_2-D_3-D_4=h$ by length-n words with exactly k odd steps. The constants are positive and ineffective. The argument separately handles the binary, ternary and real restrictions on h. It does not require h to be typical. The four starting residues are free.
+
+[Three central counts](pressure/CENTRAL.md) handles any three prescribed odd counts within a fixed multiple of $\sqrt n$ of $n/2$. Under the stated inputs it gives a local limit with power error for the signed sum of three numerator integers and a positive lower bound at every residue modulo $2^n$. Unlike (9) of Landings, the positivity assertion is on the residue group.
 
 ## Critical incoming paths
 
