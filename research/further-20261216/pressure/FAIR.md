@@ -5,7 +5,7 @@ with its rational Subspace Theorem input.** We examine the small
 moment pressure question of [Loops][loops] and [Bootstrap][boot].
 There is a neighborhood of the fair source on which the **fourth**
 and **sixth** moment pressures vanish. The neighborhood below is
-ineffective, and we do not show it includes the bias $1/3$.
+ineffective, and we do not show it includes the bias $1/3$. See [Six](../bands/SIX.md) for a separate proof at $1/3$ and exponent six.
 
 ## 1. Statement
 

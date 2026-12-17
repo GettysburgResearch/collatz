@@ -108,9 +108,13 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 
 [Parity sums](inverse/GAIN.md) uses the rational Subspace Theorem to gain an exponential factor in a Fourier first moment at odd-count proportions away from $1/2$. [Ternary consequences](inverse/TRIT_GAIN.md) uses the proposed entropy arguments cited there to enlarge the range of fixed-count lower bounds at every unit target.
 
-## A Fourier estimate at small bias
+## Dyadic summability at bias one third
 
-[Near the fair source](pressure/FAIR.md) gives a proposed sharp decay bound for the dyadic Fourier moments of a random starting value with independent Bernoulli-p parities. For each fixed $d>3$, sufficiently close to the fair source, the d-th power sum at exact denominator $2^n$ is at most $C_d |1-2p|^d n^{-(d-1)/2}$. Together with the packet lower bound this puts the limiting critical summability exponent at three. The proof uses a two-step variance estimate and the earlier conditional mask bound. It does not establish the sixth-moment bound at $p=1/3$.
+[Sixth moment](bands/SIX.md) gives a proposed computer-assisted proof that $\sum_\xi|\widehat\eta_{1/3}(\xi)|^6<\infty$, over **all** dyadic characters, when the successive shortcut parities of the starting value are iid Bernoulli of parameter $1/3$. This settles the sixth-moment estimate asked for in [Loops](https://github.com/GettysburgResearch/collatz/blob/6c6e77bf4f6684c68522f4e0663f68bf7951c79e/research/closure-20261214/weights/LOOPS.md) subject to review. In particular the sum of three independent such starts has a square-integrable density on the binary integers. This is an ensemble statement.
+
+The proof combines a [finite mask calculation](bands/certify_masks.cpp), [integer bounds](bands/check_six.py) and a one-dimensional heat estimate. After taking sixth powers the resulting upper bound for the normalized sum is $0.271368$, apart from finitely many starting levels. This forces convergence. The finite calculation and written proof use no external Diophantine input.
+
+[Near the fair source](pressure/FAIR.md) gives a proposed sharp decay bound for the dyadic Fourier moments of a random starting value with independent Bernoulli-p parities. For each fixed $d>3$, sufficiently close to the fair source, the d-th power sum at exact denominator $2^n$ is at most $C_d |1-2p|^d n^{-(d-1)/2}$. Together with the packet lower bound this puts the limiting critical summability exponent at three. The proof uses a two-step variance estimate and the earlier conditional mask bound. The separate calculation above reaches $p=1/3$.
 
 [Exact odd counts](pressure/GRADES.md) and [integer coincidences](pressure/LANDINGS.md) give a local limit for the intercepts $D_w$ in $2^n T^n X=3^k X+D_w$. If $k/n$ is sufficiently close to $1/2$, each integer $|h|\le\delta 2^n$ has at least $c\,2^{-n}\binom nk^4$ ordered representations $D_1+D_2-D_3-D_4=h$ by length-n words with exactly k odd steps. The constants are positive and ineffective. The argument separately handles the binary, ternary and real restrictions on h. It does not require h to be typical. The four starting residues are free.
 
@@ -124,6 +128,6 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 
 ## Reproduction
 
-Use Lean 4.26.0 and mathlib at `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. From that project run `lake env sh /absolute/path/to/further-20261216/replay.sh`. The [runner](replay.sh) builds in temporary directories and runs the Python checks.
+Use Lean 4.26.0 and mathlib at `2df2f0150c275ad53cb3c90f7c98ec15a56a1a67`. From that project run `lake env sh /absolute/path/to/further-20261216/replay.sh`. The [runner](replay.sh) builds in temporary directories and runs the Python checks. The sixth-moment certificate needs Python 3.10 or higher and g++ with C++17 and signed 128-bit integers.
 
 The Lean files check the deductions identified above. The Python scripts replay bounded examples and include floating-point comparisons where indicated. These checks do not verify the written asymptotic results or the external theorems.
