@@ -1,6 +1,6 @@
 # A uniform cutoff for repeated square classes of prefix offsets
 
-**Proposed written theorem.** Use the same notation and rational abc input as [Classes](../offsets/CLASSES.md), with abc constant \(K\ge1\) at exponent \(1+10^{-4}\). Assume also the rational special case of [EffectiveSubspace](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/EffectiveSubspace.lean). Write all logs in base two. For each positive odd launch \(X\), the offset classes \(D_k(C_j)\) are pairwise distinct in j, simultaneously for all \(k\ge2\), throughout
+**Proposed written theorem.** Use the same notation and rational abc input as [Classes](../offsets/CLASSES.md), with abc constant \(K\ge1\) at exponent \(1+10^{-4}\). Assume also the rational special case of [EffectiveSubspace](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/EffectiveSubspace.lean). Write all logs in base two. For each positive odd launch \(X\), the offset classes \(D_k(C_j)\) are pairwise distinct in j, simultaneously for all \(k\ge2\), throughout
 \[
       j\ge 2^{2^{120080}}(1+\log X)                              \tag{1}
 \]

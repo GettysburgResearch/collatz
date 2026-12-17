@@ -187,8 +187,8 @@ and absorbing clipped ends. This only uses fixed dimensions and fixed
 divisors. It gives no conclusion about the correlations of the
 actual states along one prescribed infinite forward trajectory.
 
-[boxes]: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/further/statements/PowerFreeValuesBoxes.lean
-[short]: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/further/statements/PowerFreeValuesShortIntervals.lean
-[vojta]: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/VojtaConjecture.lean
+[boxes]: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/further/statements/PowerFreeValuesBoxes.lean
+[short]: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/further/statements/PowerFreeValuesShortIntervals.lean
+[vojta]: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/VojtaConjecture.lean
 [checks]: https://math.mit.edu/~drew/alpoge-anon-claude/index.html
 [snc]: https://arxiv.org/abs/1206.5316

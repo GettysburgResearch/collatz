@@ -125,3 +125,78 @@ The prefix inequality above yields
 prefix. The initial phase is given by the sign, and
 the incoming phases are nonzero by the ternary
 denominator argument of Thermal. This proves (1).
+
+## 3. A stronger logarithmic tail
+
+In fact for **any** fixed positive A and C, one has
+\[
+                 \Pr\{J_s\le s^{1-\rho}\}
+                             \le 2^{-A\log^2(s+2)}                \tag{2}
+\]
+for all sufficiently large s with
+\(\log(N+2)\le C\log^2(s+2)\). This follows by using the
+multi-interval prediction of Islands §2 once more,
+this time against the identically zero path. We give
+the strengthened initial jump estimate needed to
+justify the change of constants.
+
+Suppose (2) fails on a sequence. Under the conditioning of
+§2 the error in the prefix inequalities is now
+\(O_{A,C}(\log^2(s+2))\). We claim that for
+\(s/3\le j\le2s/3\), uniformly,
+\[
+                           b_j/\log^2(s+2)\to\infty .             \tag{3}
+\]
+If false, pass to a subsequence and choices of j for which
+the quotient stays bounded. The causal entropy and gap
+estimates used before the telescoping step of Thermal §4
+give
+\[
+       K_j+V_j+\mathbb E\sum_{\text{items to }j}\log(2+h)
+                                             =O(\log^2(s+2)).
+                                                                    \tag{4}
+\]
+Fix constants \(\delta,\kappa>0\) as in Islands (2).
+Choose a fixed integer \(R>4/\kappa\) and an arbitrarily
+large fixed integer q divisible by R and \(1/\delta\).
+At the front insert a dummy date with incoming phase zero,
+clock with \(Q=3\), and label \(a_{-1}=\pm1\), so its
+outgoing phase is \(\pm1/3\). Measure lengths including
+this date. For every length \(l=q R^k\) between
+\(\sqrt{s}\) and \(s/4\) use the prefix of length l.
+With conditional probability tending to one, all these
+prefixes satisfy the regularity condition of Islands §2,
+say with \(\sigma=1/8\). Indeed under independent ordinary
+clocks the union of failures has probability
+\(O(\exp(-c s^{3/8}))\) by the bounded-increment estimate
+on all subintervals, absorbing the single extra grade
+and the polynomial count. The two-event divergence
+inequality and (4) bound the conditional failure
+probability by \(O((1+\log^2(s+2))/s^{3/8})\).
+
+On each regular prefix more than \(\kappa q\) of its q
+equal children contain jumps. Otherwise supply the
+jump-free children of the prefix in Islands §2 and
+compare with the path with all labels and phases zero
+using the same clocks. Their supplied data agree, since
+there are no jumps there. The two paths have the same
+incoming phase and first clock and disagree on the
+first label, contradicting the prediction. The proof
+there uses just the stated regularity and phase equations,
+so the one extra initial clock is allowed.
+
+At least \(\kappa q/2\) occupied children therefore lie
+in the annulus of dates \([l/R,l)\). Select one jump in
+each of at least \(\kappa q/4\) of them so that successive
+selected children have another child between. Between
+each consecutive pair of selected jumps the full item
+lengths sum to at least \(l/q\). Thus the sum of
+\(\log(2+h)\) over those items is at least \(\log(l/q)\),
+by multiplying the factors \(1+(1+h)\).
+The annuli use disjoint items. Summing over k gives
+at least \(c_{\kappa,R}q\log^2(s+2)\) on the regular
+event for sufficiently large s depending on q.
+The positive constant is independent of q. Since q was
+arbitrary, this contradicts (4) and proves (3).
+The rest of §2 now applies unchanged since its error is
+again \(o(b_j)\). This proves (2).

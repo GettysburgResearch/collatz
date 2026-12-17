@@ -1,6 +1,6 @@
 # A finite dictionary bound from EffectiveSubspace
 
-**Proposed written theorem.** Assume the rational special case ES below of the published [EffectiveSubspace statement](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/EffectiveSubspace.lean). [Sutherland's verification](https://math.mit.edu/~drew/alpoge-anon-claude/index.html) reports independent checks of the published statement. This note uses the precise mathematical assertion. It does not verify the imported project or formalize the deduction.
+**Proposed written theorem.** Assume the rational special case ES below of the published [EffectiveSubspace statement](https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/EffectiveSubspace.lean). [Sutherland's verification](https://math.mit.edu/~drew/alpoge-anon-claude/index.html) reports independent checks of the published statement. This note uses the precise mathematical assertion. It does not verify the imported project or formalize the deduction.
 
 Use the shortcut map and binary logarithms. Write \(p_N(n)\) for the number of distinct length-\(n\) factors among the first \(N\) departure parities. Given an integer \(C\ge1\), set
 \[

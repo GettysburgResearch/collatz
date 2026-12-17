@@ -252,6 +252,6 @@ The two maximizing suffix arguments for \(q,q'\) differ by a factor of \(3^d\) i
 [separation]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trace/SEPARATION.md
 [energy]: https://github.com/GettysburgResearch/collatz/blob/6c6e77bf4f6684c68522f4e0663f68bf7951c79e/research/closure-20261214/weights/ENERGY.md
 [dyadic]: https://github.com/GettysburgResearch/collatz/blob/6c6e77bf4f6684c68522f4e0663f68bf7951c79e/research/closure-20261214/weights/DYADIC.md
-[es]: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/EffectiveSubspace.lean
+[es]: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/EffectiveSubspace.lean
 [mit]: https://math.mit.edu/~drew/alpoge-anon-claude/index.html
 [yu]: https://www.birs.ca/workshops/2012/12ss131/files/bugeaud_LFL.pdf#page=6

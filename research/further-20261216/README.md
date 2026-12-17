@@ -2,6 +2,8 @@
 
 **Exploratory research. Collatz remains OPEN.** We use the shortcut map \(T(2x)=x,\ T(2x+1)=3x+2\) and the odd return map \(2^{a_i}x_{i+1}=3x_i+1\) with odd positive states. Results in these notes are proposed deductions. The external statements in [the MIT report](https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html) are treated as inputs, with their hypotheses identified in each argument. We have not rerun the external Lean projects.
 
+**[Start with the short guide](GUIDE.md)** for the deduction from rational abc, a comparison of the four- and six-date results, and the missing step for convergence. The [unrestricted-length test](words/WINDOWSET.md) uses only rational abc. The [future drop](states/GROWTH.md) uses additional arithmetic and geometric inputs.
+
 ## A test that would decide convergence
 
 Use shortcut time, \(X\) uniform on the integers in \([N,4N)\), \(\nu=\log 2-\frac12\log 3\) in natural logs, and \(n=\lfloor\log N/\nu\rfloor\). The proposed [one-residue test](sieve/NINE.md), conditional on the earlier progression and arrival estimates specified there, is
@@ -53,6 +55,8 @@ Write $2^{A_n}x_n=3^nX+C_n$, where $A_n$ counts the halvings through n odd steps
 [Arbitrary powers](offsets/SIXPOWER.md), using the [fixed-locus comparison](offsets/ABSOLUTE.md) with EffectiveSubspace in bounded degree, gives the same sparsity for general power tests. For any modulus and coefficients active at N, either primes outside $6X$ detecting the relation have log weight at least $cN$, or the normalized product is an exact rational power after reducing the coefficients and modulus. The [integer certificate](offsets/check_sixpower.py) checks the dimension-three cubic step.
 
 [The six-date alternative](words/SIXSQUARE.md) uses rational abc and rational-point truncated Vojta. Outside a finite set of launches, take any six distinct positive dates ending at sufficiently large N for the chosen launch. Either the product of offsets has odd-order primes outside $6X$ of total binary log weight at least $cN$ for some absolute $c>0$, or **the product is an exact square**. The exception requires the sum of the dates and the sum of their preceding clocks to be even, and the six normalized states must lie on a fixed finite list of surfaces. The list is ineffective. [Lean](offsets/ExactSquare.lean) checks the last arithmetic step from a cleared square identity. The proof leaves the exact squares open.
+
+[The Laurent polynomial test](offsets/LAURENT.md) restricts the exceptional square surfaces admitting a parametrization by units outside two and three.
 
 [The determinant argument](offsets/SURFACE.md) uses derivatives on a fixed surface to handle extra independent coordinates. It also gives a second proof of the five-date result above without EffectiveSubspace. It relies on the local differential estimates and the Wronskian argument in §§2–6, all on paper.
 

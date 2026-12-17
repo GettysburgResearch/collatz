@@ -15,6 +15,7 @@ for mod in pressure/Heat pressure/TripleDigits pressure/PairDigits words/Roots w
 done
 python -B offsets/check_quartic.py
 python -B offsets/check_sixpower.py
+python -B offsets/check_laurent.py
 python -B words/check_coefficients.py
 python -B words/check_curve4.py
 python -B offsets/check_moments.py
@@ -55,6 +56,7 @@ python -B inverse/check_gain.py
 python -B states/check_windows.py
 python -B states/check_simple.py
 python -B states/check_fourth.py
+python -B states/check_growth.py
 python -B inverse/check_contacts.py --max-y 2000000 --forward-y 10000 --arms 20
 result=0
 wait "$degree_pid" || result=$?

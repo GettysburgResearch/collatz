@@ -196,7 +196,7 @@ with a fixed positive gap, taking \(\eta'\) small and H large. The bounded-incre
 For example the failure probabilities are at most
 \(\exp(-c_1(c_2j+A)^2/j)\) with \(c_1,c_2>0\), summable over j and tending to zero in sum with A. By averaging, outside y-measure at most \(\eta T\), the conditional probability of successful paths is at least \(1/2\). For each such y restrict the conditional point law to successful paths and normalize. Every cylinder at depth j now has mass at most \(2H^{A-\alpha j}\). Distinct cylinders at this depth have horizontal separation at least \(8PT/H^j\). For an interval of length at least \(T_0\), take the last depth with \(T/H^j\) at least its length, using the trivial bound when the interval exceeds T. For smaller intervals use the final depth and enlarge the bound by a constant depending on \(H,T_0\). This gives (3), with bounded T covered by the moving point alone. Transport of the finite atomic measure along the curves proves the last assertion of §1.
 
-[es]: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/main/statements/EffectiveSubspace.lean
+[es]: https://github.com/AndrewVSutherland/alpoge-anon-claude/blob/91ea0fd91b5fa65ae27c3b5a743ea0b3a856fb14/statements/EffectiveSubspace.lean
 [mit]: https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html
 [diag]: https://github.com/GettysburgResearch/collatz/blob/acbe78c7c8753de832e02fcc4cdd663272e34bc8/research/adelic-synthesis-20261216/sustain/dual/DIAGONAL_FREQUENCIES.md
 [rec]: https://itsdavis.com/solved-conjectures/results/erdos-1146-expansion/reciprocals/
