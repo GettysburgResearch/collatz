@@ -36,7 +36,9 @@ Write $2^{A_n}x_n=3^nX+C_n$, where $A_n$ counts the halvings through n odd steps
 
 [Five offsets](words/FIVE.md) and [Cubic](words/CUBIC.md) extend the statement on power relations to five dates for every odd exponent $k\ge3$. Under rational abc and truncated Vojta on the stated surfaces, for all but finitely many launches, take sufficiently late N and any five distinct positive dates ending at N. If $k\nmid B_N$, the product of primes outside $6X$ where $\sum_i B_i v_q(C_i)$ fails to be divisible by k is at least $2^{10^{-9}N}$. The threshold for N may depend on X. [Lean](words/Five.lean) checks the finite separation argument, including the allowed error, for all eleven cases in the first reduction. A [second Lean certificate](words/Cubic.lean) checks twenty cases covering all odd primes.
 
-[Orders on a four-date curve](states/ODD.md) excludes prime exponents at least five in the polynomial case even at a fixed launch. [Ratios on a surface](words/CONE.md) treats a different degeneracy. [Two units](offsets/UNITSPAN.md) restricts the function field if the weight of primes occurring once in a five-date product is negligible.
+[Every modulus at five dates](words/PATH.md) reaches **all** $k\ge2$ with an ineffective absolute constant in place of $10^{-9}$. For the missing square case, [the dimension comparison](offsets/HILBERT.md) uses EffectiveSubspace over fields of degree at most two. Comparing jets at the origin with separate bases at three and infinity forces consecutive date ratios below $.587$ on any remaining surface. [Lean](offsets/JetBounds.lean) checks the resulting incompatibility with the prime weights, starting at the squared dimension inequality. No argument here forces a power relation from escape.
+
+[Orders on a four-date curve](states/ODD.md) and [the cubic case](states/CUBE.md) exclude every odd prime exponent in the polynomial case even at a fixed launch. [Ratios on a surface](words/CONE.md) treats a different degeneracy. [Two units](offsets/UNITSPAN.md) restricts the function field if the weight of primes occurring once in a five-date product is negligible.
 
 ## Information about possible exceptions
 

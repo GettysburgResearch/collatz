@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 export LEAN_PATH="$out${LEAN_PATH:+:$LEAN_PATH}"
-for mod in Bounds Clock Orbit Power Squares Conclusion Frames Visits Launch Heights; do
+for mod in Bounds Clock Orbit Power Squares Conclusion Frames Visits Launch Heights JetBounds; do
     echo "Checking $mod"
     lean -DwarningAsError=true -o "$out/$mod.olean" "$mod.lean"
 done

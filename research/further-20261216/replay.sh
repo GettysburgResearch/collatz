@@ -19,6 +19,7 @@ python -B words/check_five.py
 python -B words/check_cubic.py
 python -B bands/check_pure.py
 python -B states/check_odd.py
+python -B states/check_cube.py
 python -B offsets/check_unitspan.py
 python -B inverse/check_restrict.py
 python -B pressure/check_fair.py
