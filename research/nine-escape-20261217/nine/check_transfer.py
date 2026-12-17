@@ -1,4 +1,4 @@
-"""Exact finite controls for TRANSFER.md and CENTER.md.
+"""Exact finite controls for TRANSFER.md.
 
 Run with python3 -B check_transfer.py. No asymptotic claim is tested.
 """
