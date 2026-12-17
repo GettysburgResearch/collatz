@@ -81,6 +81,7 @@ If \(r>0,\ h>\lceil\gamma r\rceil\), then \(|x|<1/4\) and its numerator is divis
            f_{h,r}\le \tfrac23 f_{h-1,r}+\tfrac13 f_{h-1,r-1}.   \tag{6}
 \]
 The required input values are at the following two boundaries.
+
 * At \(r=0\), x is a trit unit and \(2^{-h-2}\le |x|<2^{-h-1}\).
 * At \(r\ge1\), both \(h=\lfloor\gamma r\rfloor\) and \(h=\lceil\gamma r\rceil\) have \(1/8<|x|<1/2\). We give the same upper bound for each of these two rows.
 
@@ -190,7 +191,7 @@ Summing differences of squares to a maximum from both directions gives
  \sum_r v_{h,r}^6\le E_h^2 A_h(1-A_h/(4E_h))
                      \le\tfrac32(Z_h^3-Z_{h+1}^3) .
 \]
-For the last inequality, with \(t=2A_h/(9Z_h)\in[0,1]\), the middle expression is bounded by \(Z_h^2 A_h(1-t)\); use \(3t(1-t)\le1-(1-t)^3\). Zero rows have zero contribution. Thus the heat tail from H is at most
+For the last inequality, with \(t=2A_h/(9Z_h)\in[0,1]\), the middle expression is bounded by \(Z_h^2 A_h(1-t)\). Use \(3t(1-t)\le1-(1-t)^3\). Zero rows have zero contribution. Thus the heat tail from H is at most
 \[
                 \tfrac32(E_H+121/H+100/r_*)^3 .
 \]

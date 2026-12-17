@@ -1,0 +1,7 @@
+RESTRICT finite checks
+paths 11,208
+clocks 142
+cylinders 34,722
+boxes 5,664
+sumsets 1,546
+same-label pairs 864,897

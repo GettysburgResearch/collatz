@@ -240,10 +240,8 @@ Now set $w=g e(R\psi)$ and $H=(1+1/2000)\log R$. Fix
 $\epsilon$ sufficiently small in terms of $\beta$. Whenever
 $|h-H|\le1$ and $|q-t/2|\le\epsilon t$, apply (1) at $X=Y$.
 Indeed the cell is readable at $m=\lfloor(\log_2 Y)/3\rfloor$
-since $eta m<eta t-q$ for the stated range of $eta$.
-Here $h/t=
-u+O(epsilon)$ and $
-u/(3a)<0.07$.
+since $\beta m<\beta t-q$ for the stated range of $\beta$.
+Here $h/t=\nu+O(\epsilon)$ and $\nu/(3a)<0.07$.
 For $\omega(x)=R\psi(z-x/Y)$ we have
 $R^{1-1/2000}/Y^2\le|\omega''|\le CR/Y^2$, within the bounds of
 (1) when $|h-H|\le1$ and $R$ is large. Thus
