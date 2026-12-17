@@ -153,6 +153,11 @@ stronger condition than just $\lambda=\ell$.
 
 ## 3. A restricted integer recurrence
 
+The correspondence in this section is already in [El Jaouhari,
+Proposition 5][Z]. There it is also connected to the nearest-integer
+window $1/9$ at powers of $9/8$. We include the integer calculation
+to identify the equality case of the companion bound.
+
 Restart at a pair boundary. Write $z_j=(x_{2j}+5)/2$.
 The two possible two-step maps give
 $$
@@ -172,3 +177,4 @@ recurrence or furnish a product relation among its prefix offsets.
 Run `python3 -B check_reward.py` for finite tests.
 
 [C]: https://github.com/GettysburgResearch/collatz/blob/acbe78c7c8753de832e02fcc4cdd663272e34bc8/research/adelic-synthesis-20261216/sustain/rigid/COMPANION.md
+[Z]: https://rstation.ai/problems/collatz/papers/368/v2
