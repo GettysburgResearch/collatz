@@ -1,0 +1,6 @@
+Exact identities for CHRONOLOGY, GROWTH, THERMAL and TILT
+Adjoint character identities 4560
+Primitive paths 33998
+Causal recovery comparisons 38876
+Extensions with the three-even insertion 4371
+Record scale crossings 35700

@@ -9,7 +9,7 @@ g++ -std=c++20 -Wall -Wextra -O3 states/check_binary.cpp -o "$tmp/check_binary"
 "$tmp/check_binary" > "$tmp/degree.log" 2>&1 &
 degree_pid=$!
 sh offsets/check.sh
-for mod in pressure/Heat pressure/TripleDigits pressure/PairDigits words/Roots words/Orders words/Torus words/Five words/Cubic bands/Bands bands/Scale sieve/Replay states/Grid states/Count states/PowerCount; do
+for mod in pressure/Heat pressure/TripleDigits pressure/PairDigits words/Roots words/Orders words/Torus words/Five words/Cubic words/Lacunary bands/Bands bands/Scale sieve/Replay states/Grid states/Count states/PowerCount; do
     echo "Checking $mod"
     lean -DwarningAsError=true -o "$tmp/${mod##*/}.olean" "$mod.lean"
 done
@@ -50,8 +50,11 @@ python -B sieve/trit_check.py
 python -B sieve/regeneration_check.py
 python -B inverse/check_routing.py
 python -B inverse/check_arrivals.py
+python -B inverse/check_chronology.py
 python -B inverse/check_gain.py
 python -B states/check_windows.py
+python -B states/check_simple.py
+python -B states/check_fourth.py
 python -B inverse/check_contacts.py --max-y 2000000 --forward-y 10000 --arms 20
 result=0
 wait "$degree_pid" || result=$?

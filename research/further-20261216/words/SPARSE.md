@@ -229,7 +229,8 @@ Consequently the zero of $E_i$ maps to $Y_i=0$. If (6) fails,
 at the real place $E_i$ tends exponentially to zero while
 $Y_i>1$ and $\log Y_i=o(R)$, impossible at that same zero.
 For an algebraic formulation, take the irreducible equation
-in $E_i,Y_i$. Its specialization at $E_i=0$ is nonzero and
+in $E_i,Y_i$ after projecting away the inverse coordinate. Its
+projective image is attained by the proper curve. Its specialization at $E_i=0$ is nonzero and
 has zero constant term by the two-adic orders. It has no
 nonzero finite root since the unique point above zero maps
 to zero. It is therefore a monomial. At the real place this
@@ -322,9 +323,9 @@ $$
 Indeed the ratio is a pth power over $\bar K G$. To descend
 up to a constant, expand a root in a finite Galois extension
 of constants. All its conjugates are scalar multiples of it,
-as the ratio is defined over K. Expand in a K-basis of G
-over the extended constants, and divide by any nonzero
-coefficient. The normalized element is Galois invariant and
+as the ratio is defined over K. Choose a K-basis of G and extend scalars to the finite
+Galois field, which is linearly disjoint from G by regularity.
+In this basis divide the root by any nonzero coefficient. The normalized element is Galois invariant and
 belongs to G. The remaining scalar to the pth power lies in K.
 
 Equation (7) forces a power relation of negligible support

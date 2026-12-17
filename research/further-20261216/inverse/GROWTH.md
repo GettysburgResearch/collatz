@@ -17,8 +17,8 @@ both Raw bounds, taking parameter one in Raw (16).
 Put
 \[
        r=(\log 3)/3,\qquad u=1-r,\qquad
-       \xi=\frac{\log(7.55/6.55)}{\log(1/u)}
-                                    =0.18907\ldots .
+       \xi=\frac{\log(7.05/6.05)}{\log(1/u)}
+                                    =0.20356\ldots .
 \]
 For all sequences of maximal increments as in Chronology
 and all sequences of prefix lengths \(s\le n\) with
@@ -134,19 +134,29 @@ Indeed expand \(H(F)-H(F\mid P_j)\), subtracting the
 same expected negative reference log probability from
 both terms. Inserting (4) cancels \(R_j\) and yields
 \[
-           R_t\le S+(K_t-K_j)+O_c(\log(N+2)).
+           R_t\le S-D'+(K_t-K_j)+O_c(\log(N+2)).
 \]
-Apply Raw (1) to the second interval only, with its
-past including \(P_j\). The initial phase of that
-interval is known in the past and is nonzero. The
-entropy S does not give this past. Thus
+Apply the proof of Raw (1) to the second interval
+only, with its past including \(P_j\). The initial
+phase of that interval is known in the past and is
+nonzero. The entropy S does not give this past.
+There is one saving in the coefficient of K. In Raw
+§3 the cost of supplying the endpoint precision is
+bounded by \(O(b)+K/2\). The random excess precision
+is a function of **just the clocks of this interval**,
+with reference second exponential moment at most 12.
+The same argument bounds this cost by \(O(b)+D'/2\).
+This changes \((4.5+\epsilon)K\) in Raw (8) to
+\((4+\epsilon)K+D'/2\). Leave the other arguments,
+including the absorption using Raw (16), unchanged.
+We conclude
 \[
-                S\le 6.55(K_t-K_j)+6.2(V_t-V_j)
-                                      +O(\log(N+2)).
+  S\le 6.05(K_t-K_j)+D'/2+6.2(V_t-V_j)+O(\log(N+2)).
 \]
-By (2),
+The negative \(-D'\) from the information identity
+pays this extra term. Hence by (2),
 \[
-                 T_t\le 7.55(T_t-T_j)+O_c(\log(N+2)).            \tag{6}
+                 T_t\le 7.05(T_t-T_j)+O_c(\log(N+2)).            \tag{6}
 \]
 All these quantities are evaluated under the original
 single law, so (6) can be iterated.
@@ -167,12 +177,21 @@ Apply (6) successively with dates \(j\mapsto\lceil c j\rceil\)
 as long as they stay at most s. For a sufficiently large
 fixed \(C_c\), the quantity
 \(T_j-C_c\log(N+2)\) increases at least by the factor
-\(7.55/6.55\) at each step. There are
+\(7.05/6.05\) at each step. There are
 \((1-o(1))\log s/\log c\) steps, by summing the bounded
 rounding errors in the geometric progression. Since
 \(T_j\) is nondecreasing and (3) holds, we obtain
 \[
           \liminf\frac{\log B_s}{\log s}
-                   \ge \frac{\log(7.55/6.55)}{\log c}.
+                   \ge \frac{\log(7.05/6.05)}{\log c}.
 \]
 Decrease c to \(1/u\) to prove (1).
+
+
+**Finite checks.** [check_chronology.py](check_chronology.py)
+checks the causal recovery rule, the character identity
+of Chronology, the three-even extension in Tilt and the
+strict crossings in Real Packet. See
+[chronology_checks.txt](chronology_checks.txt) for the
+counts. These checks use exact integers and do not test
+the limiting entropy argument.
