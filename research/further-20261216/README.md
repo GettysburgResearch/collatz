@@ -34,7 +34,7 @@ Write $2^{A_n}x_n=3^nX+C_n$, where $A_n$ counts the halvings through n odd steps
 
 ## Five dates
 
-[Five offsets](words/FIVE.md) extends the statement on power relations to five dates for every exponent $k\ge2$ coprime to six. Under rational abc and truncated Vojta on the stated surfaces, for all but finitely many launches, take sufficiently late N and any five distinct positive dates ending at N. If $k\nmid B_N$, the product of primes outside $6X$ where $\sum_i B_i v_q(C_i)$ fails to be divisible by k is at least $2^{10^{-9}N}$. The threshold for N may depend on X. [Lean](words/Five.lean) checks the finite separation argument, including the allowed error, for all eleven cases after the written reduction.
+[Five offsets](words/FIVE.md) and [Cubic](words/CUBIC.md) extend the statement on power relations to five dates for every odd exponent $k\ge3$. Under rational abc and truncated Vojta on the stated surfaces, for all but finitely many launches, take sufficiently late N and any five distinct positive dates ending at N. If $k\nmid B_N$, the product of primes outside $6X$ where $\sum_i B_i v_q(C_i)$ fails to be divisible by k is at least $2^{10^{-9}N}$. The threshold for N may depend on X. [Lean](words/Five.lean) checks the finite separation argument, including the allowed error, for all eleven cases in the first reduction. A [second Lean certificate](words/Cubic.lean) checks twenty cases covering all odd primes.
 
 [Orders on a four-date curve](states/ODD.md) excludes prime exponents at least five in the polynomial case even at a fixed launch. [Ratios on a surface](words/CONE.md) treats a different degeneracy. [Two units](offsets/UNITSPAN.md) restricts the function field if the weight of primes occurring once in a five-date product is negligible.
 
@@ -115,6 +115,10 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 [Parity sums](inverse/GAIN.md) uses the rational Subspace Theorem to gain an exponential factor in a Fourier first moment at odd-count proportions away from $1/2$. [Ternary consequences](inverse/TRIT_GAIN.md) uses the proposed entropy arguments cited there to enlarge the range of fixed-count lower bounds at every unit target.
 
 [Mixed frequencies](sieve/MIXED.md) keeps real frequencies arbitrary in a Fourier estimate over ternary characters. [Restricted lifts](inverse/RESTRICT.md) bounds the Fourier energy of ordinary origins of a common endpoint on a prescribed set of trit frequencies, assuming typicality of the parity tapes.
+
+[Physical scales](inverse/FISHER.md) and [weighted records](inverse/LADDERS.md) extend this restriction estimate with errors depending on the lengths of the intervals. A polynomial bound on the record sums would improve the errors and is open.
+
+[Pure masks](bands/PURE.md) uses EffectiveSubspace to bound certain grade sums of complex phases. [Binary orders](inverse/BINARY.md) applies the theorem to the rational tables from PR 244, giving a growing improvement over the square-root lower bound on their binary divisibility at every positive endpoint.
 
 ## Dyadic summability at bias one third
 

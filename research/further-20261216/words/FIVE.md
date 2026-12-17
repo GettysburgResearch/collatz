@@ -21,7 +21,7 @@ the bound improves to \(10^{-7}N\).
 The hypotheses concern fixed test surfaces. The finite check below
 uses integers only. It does not verify the geometric deductions.
 The conclusion for five labels leaves the powers of two and three
-open. The result of Diagonal for at most four labels covers all k.
+open within this first calculation. [Cubic](CUBIC.md) covers the odd moduli, including powers of three. The result of Diagonal for at most four labels covers all k.
 
 ## 1. Reduction to five nonzero coefficients in a prime field
 

@@ -6,7 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export LEAN_PATH="$tmp${LEAN_PATH:+:$LEAN_PATH}"
 sh offsets/check.sh
-for mod in pressure/Heat pressure/TripleDigits words/Roots words/Orders words/Torus words/Five bands/Bands bands/Scale sieve/Replay states/Grid states/Count states/PowerCount; do
+for mod in pressure/Heat pressure/TripleDigits words/Roots words/Orders words/Torus words/Five words/Cubic bands/Bands bands/Scale sieve/Replay states/Grid states/Count states/PowerCount; do
     echo "Checking $mod"
     lean -DwarningAsError=true -o "$tmp/${mod##*/}.olean" "$mod.lean"
 done
@@ -16,6 +16,8 @@ python -B words/check_curve4.py
 python -B offsets/check_moments.py
 python -B words/check_tiny.py
 python -B words/check_five.py
+python -B words/check_cubic.py
+python -B bands/check_pure.py
 python -B states/check_odd.py
 python -B offsets/check_unitspan.py
 python -B inverse/check_restrict.py
