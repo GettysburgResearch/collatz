@@ -6,10 +6,10 @@ $\Phi x=(3x+1)/2^{v_2(3x+1)}$, with $A_j(x)$ the total number of
 halvings through $j$ returns. Write
 $$
  \tau=\log_2 3,\qquad \rho=1/\tau,\qquad
- \omega=h_2(\rho)-10^{-9}
+ \omega=0.9408
 $$
-where $h_2$ denotes binary entropy. The exponent uses
-[Power](../coordinator/POWER.md), including its Subspace Theorem
+The exponent uses [Four parity blocks](../bridge/FOURTH.md),
+including its Subspace Theorem
 input. The other inputs are [Transfer](TRANSFER.md),
 [Slices](SLICES.md), [Flux](FLUX.md) and
 [Sparse](../coordinator/SPARSE.md).
@@ -75,24 +75,14 @@ The same bound holds over all starts satisfying the record condition
 at every positive length, with no prescribed target.
 
 Here are details of the exponent. In an octave $[X,2X)$ take
-$m=\lceil\log_2 X/(1-10^{-7})\rceil$ at large $X$.
-If $d\ge m$, the first $m$ shortcut bits contain at least
-$\lfloor m/\sigma\rfloor\ge(\rho-10^{-10})m-1$ ones.
-The proof of Power (3) still bounds this count by $O(X^\omega)$.
-Indeed the individual probability under Bernoulli parameter
-$\rho$ is at least
-$$
-     2^{-h_2(\rho)m}\left(\frac{\rho}{1-\rho}\right)^{-10^{-10}m-1}
-                \gg 2^{-(h_2(\rho)+10^{-10})m},
-$$
-using $\rho/(1-\rho)<2$. By Frequencies (2) in the proof there,
-the resulting exponent before rounding is at most
-$$
-     \frac{h_2(\rho)+10^{-10}-0.98\cdot10^{-7}}{1-10^{-7}}
-                     <\omega ,
-$$
-since $h_2(\rho)<0.95$. This also proves the infinite-record
-assertion by summing octaves.
+$L=\lceil(\log_2 X)/3\rceil$ and $m=4L$ at large $X$.
+If $d\ge m$, the first $i$ shortcut bits contain at least
+$\lfloor i/\sigma\rfloor\ge(\rho-10^{-10})i-1$ ones for
+both $i=L$ and $i=m$. This is at least $(\rho-10^{-7})i$
+for large $X$. The octave contains at most $2^{3L}$ integers,
+so [Four parity blocks (1)](../bridge/FOURTH.md) bounds this
+count by $O(2^{3\omega L})=O(X^\omega)$. This also proves the
+infinite-record assertion by summing octaves.
 
 For $d<m$ all odd states through date $d$ are at least
 $X\,2^{-(\sigma-\tau)m}$, by the forward record inequalities.
