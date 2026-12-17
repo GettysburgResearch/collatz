@@ -55,3 +55,9 @@ Run the Python checks from this directory with assertions enabled. [The nesting 
 [Window counts](diophantine/LAGS.md) gives lower bounds on the deviation of every nontrivial lag from its mean, without a spread restriction. Its [sparse congruence lemma](diophantine/RATIOS.md) uses a determinant and a direct bound for unit equations in a box.
 
 [Separations and mergers](sieve/MERGERS.md) uses the effective Subspace input from the MIT collection, with the earlier geometric and transfer results cited there. [Permanent colors](sieve/COLORS.md) derives joint laws for actual integer starts. For example, after a short average in k the indicators of reaching one at distinct fixed translates by multiples of $3^k$ near that scale would be asymptotically independent. The unknown one-point probability still matters.
+
+[All counts](diophantine/ALLWINDOWS.md) includes exactly resonant lags when bounding the fraction of mismatches. If a positive fraction of a cycle stays within a fixed multiple of the minimum then no single count on a nontrivial window can occur at almost all dates, on either clock.
+
+[Variable primes](radicals/ALLPAST.md) allows extra rational coefficients generated using a bounded number of multipliers of subpower radical. Their supports can vary with the test, under the same Vojta assumption.
+
+[Rank of the actual states](dynamics/STATE_RANK.md) gives linear Hankel rank in the bit length near any high record or high future minimum, on the shortcut and odd clocks. The proof compares integer and dyadic determinants of two sequences with identical recurrences. [Clocks](dynamics/CLOCKS.md) and [Stability](dynamics/STABILITY.md) give nearly square tests and precision estimates for the clock itself under local slope hypotheses. [The finite controls](dynamics/check_clocks.py) test the clock estimates on examples.
