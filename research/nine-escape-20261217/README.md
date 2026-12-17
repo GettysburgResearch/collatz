@@ -26,6 +26,12 @@ Take the shortcut map $T(2m)=m,\ T(2m+1)=3m+2$, uniformly sampled $X\in[N,4N)$ a
 
 [Increments](nine/INCREMENTS.md) gives another test, the maximum of the weighted change in one more trit. [Slices](nine/SLICES.md) describes the positive weights at each integer lag on an escaping component. [Minima](nine/MINIMA.md) bounds the part with no strict inverse expansion by $O(y^{0.9408})$. The remaining mass satisfies an exact recursion over smaller integers. Successive strict expansions still permit a positive density to travel along an escaping path.
 
+### Collision energy and atomic measures
+
+Let $E_n=3^{-n}\sum_{y\bmod 3^n}h_n(y)^2$. [Interaction](coordinator/INTERACTION.md) proposes $E_n=\Lambda n+c+O_B(n^{-B})$ for every fixed $B>0$. At each depth the products between distinct first inverse gaps converge in sum norm over Haar measure with the same rate. The proof aligns two parity tapes and charges their disagreements on a biased tape. It uses Transfer and the p-adic Subspace Theorem. One incoming path can still account for nearly the entire mass at an exceptional integer.
+
+[Crossing spectrum](nine/CROSSING_SPECTRUM.md) computes the exact spectral radius of the first strict expansion operator. For the usual weight it is below one for Haar $L^p$, $1\le p<2$, and equals one at $p=2$. A nonzero finite positive eigenmeasure on ordinary odd integers at one exists exactly when an orbit escapes. The Haar bound does not control atoms.
+
 ## Which arithmetic relations would escape force?
 
 On odd returns $2^{a_i}x_{i+1}=3x_i+1$ write $A_i=\sum_{j<i}a_j$, $C_i=2^{A_i}x_i-3^ix_0$. Keep two types of dependence separate.
@@ -35,6 +41,7 @@ On odd returns $2^{a_i}x_{i+1}=3x_i+1$ write $A_i=\sum_{j<i}a_j$, $C_i=2^{A_i}x_
 * [Entropy](dependence/ENTROPY.md) gives $O_C(Y^{0.223})$ consecutive distinct odd states for $C<3$ and $O_C(Y^{0.084})$ for $C<8/3$. The counts do not by themselves control the number of excursions.
 * [Shortcut](bridge/SHORTCUT.md) gives a stronger clock obstruction for escapes and covers wider intervals. [Hankel](dependence/HANKEL.md) gives a linear lower bound in the bit length for local matrix rank. [Pair rank](dependence/PAIRRANK.md) treats exponential clocks.
 * [Interruptions](bridge/INTERRUPTIONS.md), [Reward](dependence/REWARD.md) and [Defects](dependence/DEFECTS.md) treat moving companions. The paired halving sequence case reduces to the earlier restricted $9/8$ recurrence cited in Reward.
+* **Across launches.** [Shells](dependence/SHELLS.md) and [Lag tails](dependence/LAGTAILS.md) address an arbitrary escape starting at X. For every sufficiently large m there would be $\gg(4/3)^m/\sqrt m$ distinct odd starts x whose offsets satisfy $C_j(x)=2^m C_j(X)+3^j(2^m X-x)$ for all sufficiently large j. Along a subsequence the count rises to $2^{m-o(m)}$ if the growth has a subexponential subsequence.
 * **Multiplicative.** [Padé](coordinator/PADE.md) gives rank $\gg_\delta\sqrt N$ modulo every prime on $\delta N$ marked offsets through date $N$. [Moment rank](dependence/MOMENTRANK.md) gives $\gg_\delta N/\sqrt{\log N}$ in characteristic zero for a fixed launch. They are lower bounds. An upper bound or a forced short relation on every escape is missing.
 * [Digits](dependence/DIGITS.md) gives injectivity for a box of exponents. [Digits.lean](coordinator/Digits.lean) checks its binary core given odd states and transport identities. It proves separation after normalization and for raw products at fixed size and date sum. [Raw](dependence/RAW.md), [Modular](dependence/MODULAR.md), [Minrank](dependence/MINRANK.md), [Slope rank](dependence/SLOPERANK.md) and [Shadows](dependence/SHADOWS.md) develop variants with their own inputs.
 * [Drop](coordinator/DROP.md) uses the cited later PR 245 argument conditionally. A four-offset square with a large final date would force a subsequent drop below the cube root of the current state.
