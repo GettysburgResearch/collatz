@@ -26,6 +26,7 @@ python -B pressure/check_landings.py
 python -B pressure/check_central.py
 python -B bands/check_six.py
 python -B bands/check_small.py
+python -B sieve/check_quartic.py
 python -B bands/check_bands.py
 python -B bands/check_offsets.py
 python -B bands/check_fractional.py
