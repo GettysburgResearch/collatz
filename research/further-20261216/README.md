@@ -28,6 +28,8 @@ Write $2^{A_n}x_n=3^nX+C_n$, where $A_n$ counts the halvings through n odd steps
 
 [Larger sets of dates](offsets/FOLD.md) allow up to two algebraic dependencies among the normalized states when all terminal pairs are generic. [Common divisors](words/DIVISORS.md) treats arbitrary numbers of dependencies under a separate condition on the sets where pairs of coordinates take the value one. These two criteria use higher-dimensional truncated Vojta.
 
+[A short interval of dates](offsets/CLUSTERS.md) and [small states](words/SMALLCLUSTER.md) allow any fixed number of earlier dates provided the number of halvings between the first and last of them is $o(N)$. The last offset at N can be arbitrarily far from this interval. The proposed independence estimate allows varying launches with $\log X=o(N)$ and assumes distinct states.
+
 ## Information about possible exceptions
 
 For each fixed positive odd launch X, the [product of any one, two or three prefix offsets](offsets/TRIPLES.md) at distinct positive dates through a latest date N has squarefree part at least \(2^{\eta_X N}\) once N is large, for some \(\eta_X>0\). There is no growth restriction. The proposed proof combines the pair estimate below with truncated Vojta. On an exceptional curve it finds polynomials vanishing together at a rational parameter. At that parameter the triple product after normalization is negative, yet on the actual points it is positive. This rules out a constant times a polynomial square.
@@ -93,6 +95,12 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 [Curved phases](sieve/CURVATURE.md) treats the measures in Phase. With the estimates cited there, any smooth change of angle with second derivative bounded away from zero gives Fourier decay faster than every inverse power of the log frequency.
 
 [Regeneration](sieve/REGEN.md) analyzes the distribution of a ternary intercept on fair paths that stay below a fixed linear boundary for their odd counts. Under the cited inputs, the Fourier coefficients have summable p-th powers for some $p<2$. [Pressure](sieve/PRESSURE.md) and [Gaps](sieve/GAPS.md) handle the random lengths of the blocks. A [finite check](sieve/regeneration_check.py) compares the lifts with direct sums.
+
+[Uniformity in the initial frequency](sieve/UNIFORM.md) and [Gaussian tails](sieve/GAUSSIAN.md) give additional estimates. [Curvature on individual ternary fibres](sieve/POWER.md) gives power decay for almost every target under trit Haar probability. A fixed positive integer is outside this guarantee.
+
+[Separating two shifted paths](bands/RELEASE.md) uses EffectiveSubspace to strengthen the quarter-power lower bound on ordinary integer displacements. [Powers](bands/POWERS.md) gives a sharp asymptotic for the expected absolute difference of odd counts at displacement $(4/3)^j$.
+
+[Parity sums](inverse/GAIN.md) uses the rational Subspace Theorem to gain an exponential factor in a Fourier first moment at odd-count proportions away from $1/2$. [Ternary consequences](inverse/TRIT_GAIN.md) uses the proposed entropy arguments cited there to enlarge the range of fixed-count lower bounds at every unit target.
 
 ## A Fourier estimate at small bias
 
