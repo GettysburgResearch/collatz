@@ -521,3 +521,101 @@ and four values of \(\lfloor L\rfloor\). It checks the common
 class, every prescribed parity bit, the first-arrival inequality
 and the intercept formula. This does not test the counting inputs
 or any asymptotic threshold.
+
+## 6. Sharp maxima down to the spacing threshold
+
+The preceding construction can be used even when the effective
+width
+\[
+               W=2^{s-L}3^{-N}
+\]
+grows arbitrarily slowly. More precisely choose integers
+\(m,J\) with \(N=m+J+1\), \(J\ge0\), and put
+\[
+      E_m=s-\lfloor L\rfloor-\gamma N-(2-\gamma)m.
+\]
+Under the inputs of (7), for sufficiently large m and
+\(H+|E_m|+\log D\le c m\) one has
+\[
+ \boxed{\qquad
+      A(y)\ge c_2\frac{W}{D}
+                     \exp(-C(H^2+E_m^2)/m)
+          \quad\text{for some } y\le\exp(C(J+\sqrt m)).
+       \qquad}                                                   \tag{11}
+\]
+The same y works for all \(s,r,D,R\) in this range at fixed
+\(N,m,L\), with common final gap \(\lfloor L\rfloor+4\).
+One can also insist on y in the inverse tree of 1 at the same
+height cost.
+
+In particular if \(s-L\le2N\) and \(W\to\infty\), choose
+\[
+      m=\min\left(N-1,
+                \left\lfloor\frac{\log_2 W}{2-\gamma}\right\rfloor
+           \right).
+\]
+Then \(m\asymp\log W\) and \(E_m=O(1)\). For
+\(H\le\sqrt{\log W}\) and \(D\le W^{c'}\), with \(c'>0\)
+sufficiently small, this yields
+\[
+                          \max_y A(y)\asymp W/D .
+\]
+The upper bound is just spacing in the interval for the center.
+
+### Proof
+
+Put \(e=\lfloor L\rfloor+4\) and \(z=(2^e y-1)/3\).
+To absorb J odd steps from z in reverse, for \(J>0\) use
+cumulative clocks
+\[
+       S_J=\lceil\gamma J\rceil+4,\qquad
+       S_i=S_J-J+i\quad(1\le i\le J).
+\]
+Thus only the first gap can exceed one. Writing
+\(g_i=3^i2^{-S_i}\) and \(B_i=\sum_{h=1}^i g_h/3\), we have
+\[
+        1/32< g_J\le1/16,\qquad
+        g_i=(2/3)^{J-i}g_J,\qquad B_i<g_i.
+\]
+When \(J=0\) take \(S_J=B_J=0\), \(g_J=1\).
+In either case we wish to use (7) with grade m, width parameter
+zero, shortcut time \(s'=s-e-S_J\) and target
+\[
+                         v=(z-B_J)/g_J .
+\]
+Indeed \(s'-2m=E_m+O(1)\), so a suitable decrease of c
+suffices.
+
+By §5 there is a unit class \(v_0\bmod 3^a\) with
+\(a\ll\sqrt m\) supplying (7) for all these parameters,
+provided v is positive odd. Prescribe
+\[
+            2^e y\equiv1+3(B_J+g_Jv_0)\pmod{3^{a+J+1}} .
+\]
+This specifies a unit class of y. Take any positive odd lift,
+for instance the smallest. Then z and all the inverse odd
+states \((z-B_i)/g_i\) are integral by reduction modulo
+successive powers of three. They are odd by the positive
+gap convention, and v has the required class. For \(J>0\)
+the states at all \(i\ge1\) exceed z by the displayed slope
+bounds. Intermediate even states exceed z as well. Finally
+\(z>y\) with first arrival at y after e shortcuts.
+
+Append these common final segments to all the incoming
+families at v. Their total intercepts are
+\[
+              2^{-e}\left[1+3(B_J+g_J\beta)\right],
+                             \quad 0<\beta\le1,
+\]
+so (2) holds. Also
+\[
+                2^{s'}3^{-m}=3\cdot 2^{-e}g_J Z\asymp W .
+\]
+This proves (11). The final assertion about the tree of 1
+follows as in §5 by applying (5) with that target and
+grade a sufficiently large constant times \(J+\sqrt m\), rounded
+up, to the odd class just prescribed.
+
+The same finite checker additionally replays 384 of the
+above adjustments through \(J=1000\), verifying the congruence,
+first arrival, all-odd run and intercept allowance.

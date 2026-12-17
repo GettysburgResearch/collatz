@@ -26,6 +26,8 @@ Write $2^{A_n}x_n=3^nX+C_n$, where $A_n$ counts the halvings through n odd steps
 
 [Two monomial ratios](words/TORUS.md) and an additional pair of coordinates give three inequalities on prime weights. [Lean](words/Torus.lean) checks the final contradictions with a loss of 1/1000 in the normalized weights. The prime counts and geometric inequalities are written proofs. The [pair bound](offsets/PAIRBUDGET.md) gives private primes at the last date against any two earlier dates.
 
+[Larger sets of dates](offsets/FOLD.md) allow up to two algebraic dependencies among the normalized states when all terminal pairs are generic. [Common divisors](words/DIVISORS.md) treats arbitrary numbers of dependencies under a separate condition on the sets where pairs of coordinates take the value one. These two criteria use higher-dimensional truncated Vojta.
+
 ## Information about possible exceptions
 
 For each fixed positive odd launch X, the [product of any one, two or three prefix offsets](offsets/TRIPLES.md) at distinct positive dates through a latest date N has squarefree part at least \(2^{\eta_X N}\) once N is large, for some \(\eta_X>0\). There is no growth restriction. The proposed proof combines the pair estimate below with truncated Vojta. On an exceptional curve it finds polynomials vanishing together at a rational parameter. At that parameter the triple product after normalization is negative, yet on the actual points it is positive. This rules out a constant times a polynomial square.
@@ -85,6 +87,10 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 [Fractional starts](bands/FRACTIONAL.md) and [Clock](bands/CLOCK.md) recover component information from residues along an inverse path. [Scale](bands/SCALE.md) expresses the first hitting time as a weighted correlation on a finite rational grid. [Lean](bands/Scale.lean) checks the common-target and clock identities. A proof of the required positive correlation would give convergence.
 
 [Affine lines](bands/AFFINE.md) gives a proposed independence theorem for integer landings. For example, draw a uniform unit u modulo $3^m$. The integer labels at u, $-u$ and $5u+3$ converge jointly to three independent draws from the same distribution. The proof compares two copies over the same low trits. Multiplication by powers of two or three alone falls outside its hypotheses.
+
+[Fixed differences](bands/SHIFTS.md) and [Triangles](bands/TRIANGLES.md) extend this to the case of equal slopes on averaging over depths, including the pair u and $u+2$ on an allowed class. [Uniform](bands/UNIFORM.md) gives a relative asymptotic at a specified integer landing, with a Gaussian transition for exponentially large landings.
+
+[Curved phases](sieve/CURVATURE.md) treats the measures in Phase. With the estimates cited there, any smooth change of angle with second derivative bounded away from zero gives Fourier decay faster than every inverse power of the log frequency.
 
 ## A Fourier estimate at small bias
 

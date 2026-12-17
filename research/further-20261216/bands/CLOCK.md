@@ -200,3 +200,35 @@ For the lower bound use the events of visits at depths \(j\le k\le h/4\). The la
 The terms \(k>h/4\) have total probability \(O(3^{-h/4}P/p(1))\) and the probabilities of the retained terms have first moment at most \(C P/p(1)\). Summing gives the lower bound as asserted. When \(J_y=\infty\), §3 already gives (8) with the stated dependence.
 
 The prediction of W explains why a general argument that coarsened observations forget all integer information would be too strong. For two roots with no forward visit from one to the other the possible W sets are disjoint, even if those roots eventually reach the same cycle.
+
+## 6. A truncated multiplicative Fourier test
+
+Here is a direct spectral consequence of (5) and (8). Take \(h=\lfloor\sqrt\ell\rfloor,\ g=\lfloor h/2\rfloor,\ b=h-g\). The group \(G_Q\) of order \(d=2\cdot3^{\ell-1}\) is cyclic with generator 2 by \(v_3(4^{3^j}-1)=j+1\). For \(k\bmod d\) let \(\chi_k(2)=e(k/d)\) with \(e(x)=\exp(2\pi\mathrm i x)\). For a given y put
+\[
+       a_y(k)=\sum_{r\in G_Q}B^y_{\ell+g,\ell}(r)
+                                      \overline{\chi_k(r)},\qquad
+       \rho(k)=\frac{e(-k/d)}{2-e(-k/d)} .
+\]
+For the following finite real function use the symmetric frequency set specified by distance to the nearest integer:
+\[
+ C_y(r)=\frac1d
+  \sum_{\|k/d\|\le(\ln \ell)/\sqrt b}
+                            \rho(k)^b a_y(k)\chi_k(r).
+\]
+The full sum gives \(K_b B^y_{\ell+g,\ell}\) since \(\rho(k)\) is the positive-geometric transform. Moreover
+\[
+                   \sum_{r\in G_Q}|C_y(r)-B^y_{\ell+h,\ell}(r)|
+                   \ll_{y,\epsilon}\ell^{-1/4+\epsilon}.
+\]
+Indeed \(|\rho(k)|^2=(5-4\cos(2\pi k/d))^{-1}\), giving arbitrary inverse powers of \(\ell\) on the omitted modes after raising to b. Also \(\sum_k|a_y(k)|^2=O_y(1)\). To check this last assertion use the grid law at \(m'=\ell+g\). A specified primitive residue r comes from integers \(n=3^a u\) with odd \(u\equiv r\bmod Q\). For \(a\le g\) sum the envelope \(p(u/3^{m'-a})\) along this progression, giving mass \(O_y(3^{-a}/Q)\) after normalization. The remaining \(a>g\) have total mass \(O_y(3^{-g})\) by (4), which alone would be too large for a uniform atom bound. More precisely the progression for each such a contributes at most
+\[
+             C(y)\,3^{-m'}\left(1+3^{m'-a}/Q\right)
+                \quad(g<a\le m')
+\]
+by the same envelope, and for \(a>m'\) the sharper estimate \(O_y(3^{-m'}3^{-2(a-m')})\) follows by summing \(u^{-2}\). Since \(m'3^{-g}\) is bounded, the total atom is \(O_y(1/Q)\). Parseval proves the stated energy bound, and Cauchy–Schwarz from the omitted Fourier energy to sum norm, followed by (5), proves the approximation.
+
+Consequently in (8) one may replace the overlap by
+\[
+                       1-\tfrac12\sum_{r\in G_Q}|C_y(r)-C_1(r)|
+\]
+with error \(O_{y,\epsilon}(\ell^{-1/4+\epsilon})\). This uses only a vanishing fraction of the multiplicative Fourier modes. The number retained is still exponential in the grid depth.

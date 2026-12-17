@@ -20,6 +20,7 @@ python -B bands/check_bands.py
 python -B bands/check_offsets.py
 python -B bands/check_fractional.py
 python -B bands/check_affine.py
+python -B bands/check_shifts.py
 python -B sieve/examples.py
 python -B sieve/trit_check.py
 python -B inverse/check_routing.py

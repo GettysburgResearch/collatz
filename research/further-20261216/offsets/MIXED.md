@@ -1,7 +1,7 @@
 # When a terminal pair of four offsets lies on a curve
 
 **Proposed written reduction.** Assume the inputs of
-[Quartic](QUARTIC.md), the curve parametrization in
+[Torus](../words/TORUS.md), the curve parametrization in
 [Triples §3](TRIPLES.md), and the estimates in
 [Distance](DISTANCE.md) and [Private](PRIVATE.md).
 We use the order and degree idea of
@@ -23,7 +23,8 @@ This is an equivalence relation, by transitivity of algebraicity over
 one nonconstant coordinate in the function field. Different groups
 have every cross pair generic in the plane.
 
-If the terminal group is a singleton, Quartic applies. If it has
+If the terminal group is a singleton, Torus applies since every prime
+occurring once in the entire product belongs to its squarefree part. If it has
 size four we have reached the residual case. We treat all other
 possibilities below.
 
@@ -72,7 +73,7 @@ $$
 $$
 The growth bound $x_{u+1}+1\le(3/2)(x_u+1)$, applied to every
 departure in $[i,n)$, gives a lower bound
-$b-km_n-d(b-a)+o(1)$ on the left, as in Quartic (1). This proves
+$b-km_n-d(b-a)+o(1)$ on the left, as in Torus (2). This proves
 (2).
 
 ## 2. Passing a group to its polynomial factors
@@ -131,7 +132,7 @@ $$
                  y+\rho z\ \le\ f\ \le\ y-\rho z+2r .           \tag{4}
 $$
 In fact the pair $(z_j,z_l)$ is generic, so the two-date estimate
-of Quartic §2 gives at least $y+z-2dz=y+\rho z$ for the limiting
+of Triples §2 gives at least $y+z-2dz=y+\rho z$ for the limiting
 lower weight of primes occurring exactly once across their two
 offsets. Such primes must be paid by $F(t)$ up to $o(N)$ in
 unscaled logs. For the other inequality, use (3) with the curve

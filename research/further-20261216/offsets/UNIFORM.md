@@ -17,7 +17,7 @@ The key is to evaluate the hypothetical parametrizations at powers of two. These
 
 ## 1. Input on a single curve
 
-Call a launch exceptional if (1) fails. By [Private](PRIVATE.md), [Triples](TRIPLES.md), [Quartic](QUARTIC.md) and [Mixed](MIXED.md) an exceptional launch has distinct odd states and admits a four-coordinate model on a single curve. We use the notation of Curve4 and normalize by the launch:
+Call a launch exceptional if (1) fails. By [Private](PRIVATE.md), [Triples](TRIPLES.md), [Torus](../words/TORUS.md) and [Mixed](MIXED.md) an exceptional launch has distinct odd states and admits a four-coordinate model on a single curve. We use the notation of Curve4 and normalize by the launch:
 \[
        z_n=2^{A_n}x_n/3^n,\qquad
        \xi_X=\lim_n z_n,\qquad

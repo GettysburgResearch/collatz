@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite exact checks of the signed construction in ARRIVALS §5.
+"""Finite exact checks of the signed construction in ARRIVALS §§5–6.
 
 No distributional assumptions or asymptotic estimates are tested here.
 """
@@ -70,6 +70,30 @@ def check_packet(k, t, source, l):
     return m, y.bit_length(), len(packets)
 
 
+def check_excess(j, l, a, v0):
+    sj = (3**j).bit_length() + 4 if j else 0
+    e = l + 4
+    den = 2**sj
+    power = 3**j
+    g = Fraction(power, den)
+    b = g * (1 - Fraction(2, 3)**j)
+    modulus = 3**(a + j + 1)
+    rhs = 1 + 3*(b + g*v0)
+    y = rhs.numerator * pow(rhs.denominator << e, -1, modulus) % modulus
+    if not y % 2:
+        y += modulus
+    require(y % 3, "nonunit excess class")
+    z = ((y << e) - 1) // 3
+    v = (z-b)/g
+    require(v.denominator == 1, "nonintegral high excess lift")
+    v = v.numerator
+    require(v % 2 and (v - v0) % 3**a == 0, "incorrect high excess class")
+    require(word(v, sj, z) == (z, j, 2**j - 1), "excess run")
+    require(word(z, e, y) == (y, 1, 1), "excess final gap")
+    require(1 + 3*(b+g) <= 4, "excess allowance")
+    require(Fraction(1, 32) < g <= 1, "excess slope")
+
+
 def main():
     # Short mergers found by searching for an odd centre with common grade.
     examples = [
@@ -91,6 +115,16 @@ def main():
         total += sum(test[2] for test in tests)
         print(f"K={k:2d}, t={t:3d}, M={m:4d}, largest root bit count={bits:4d}")
     print(f"Replayed {total} signed inverse words at the specified widths {widths}.")
+
+
+    count = 0
+    for j in [0, 1, 2, 7, 51, 100, 500, 1000]:
+        for l in widths:
+            for a in [1, 7, 32]:
+                for v0 in [1, 2, -100, 3**a - 1]:
+                    check_excess(j, l, a, v0)
+                    count += 1
+    print(f"Replayed {count} slope adjustments at J up to 1000.")
 
 
 if __name__ == "__main__":
