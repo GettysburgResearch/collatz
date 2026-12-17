@@ -20,7 +20,13 @@ A [nested variant](sieve/TRIT_TAIL.md) tests the same endpoint against sets of r
 
 For any fixed odd launch, [the three-offset estimate](words/COEFFICIENTS.md) gives multiplicative independence modulo **every kth power** of any one, two or three distinct late offsets. The proof uses [the triple argument](offsets/TRIPLES.md), then excludes polynomial identities using root orders. [Lean](words/Roots.lean) checks this last exclusion for arbitrary lists and multiplicities. [Prime multiplicity](words/RANK.md) gives a separate abc-only bound for larger products with exponent one on every factor.
 
-## From four offsets to finitely many exceptional starts
+## A prime occurring once across four offsets
+
+Write $2^{A_n}x_n=3^nX+C_n$, where $A_n$ counts the halvings through n odd steps. The [shortest proof](offsets/DIAGONAL.md), assuming rational abc and rational-point truncated Vojta on fixed surfaces, gives a uniform estimate. Outside finitely many positive odd launches, choose any one to four positive dates ending at a sufficiently large N. The product of the primes occurring **exactly once in the full product of offsets** is at least $2^{N/1000}$, even after excluding the divisors of $6X$. The threshold for N depends on X. A separate estimate gives independence for arbitrary exponents modulo every kth power.
+
+[Two monomial ratios](words/TORUS.md) and an additional pair of coordinates give three inequalities on prime weights. [Lean](words/Torus.lean) checks the final contradictions with a loss of 1/1000 in the normalized weights. The prime counts and geometric inequalities are written proofs. The [pair bound](offsets/PAIRBUDGET.md) gives private primes at the last date against any two earlier dates.
+
+## Information about possible exceptions
 
 For each fixed positive odd launch X, the [product of any one, two or three prefix offsets](offsets/TRIPLES.md) at distinct positive dates through a latest date N has squarefree part at least \(2^{\eta_X N}\) once N is large, for some \(\eta_X>0\). There is no growth restriction. The proposed proof combines the pair estimate below with truncated Vojta. On an exceptional curve it finds polynomials vanishing together at a rational parameter. At that parameter the triple product after normalization is negative, yet on the actual points it is positive. This rules out a constant times a polynomial square.
 

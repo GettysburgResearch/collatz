@@ -82,7 +82,7 @@ Thus we can restrict successively to fixed relations on both pairs. The triple o
 
 ## 3. Adjoining the first label
 
-By Lüroth's theorem the fixed triple curve has a rational parameter. As explained in [Tiny §2](TINY.md), its three coordinate functions are fixed polynomials \(A_i\) in a parameter with unique pole at infinity. Here one works over \(\mathbb Q\), since the given maps are rational polynomial maps. Each model on the triple curve has
+By Lüroth's theorem the fixed triple curve has a rational parameter. As explained in [Uniform §3](../offsets/UNIFORM.md), its three coordinate functions are fixed polynomials \(A_i\) in a parameter with unique pole at infinity. Here one works over \(\mathbb Q\), since the given maps are rational polynomial maps. Each model on the triple curve has
 \[
                  f_i=A_i(H(T)),\qquad i=1,2,3,
 \]
