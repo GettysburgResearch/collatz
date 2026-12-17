@@ -53,17 +53,17 @@ This uses fixed k, the quotient of the polynomial weights tending to one, and a 
 
 If \(a_n\) is bounded with positive limsup, use (3) to choose \(m\to\infty\) in E with \(a_m\) tending to a positive number. The same coefficient limit after normalization is a constant multiple of a two-sided right limit of \(a_n\). Were the radial integrals uniformly bounded on I, [Breuer and Simon, Theorem 1.4](https://web.ma.utexas.edu/mp_arc/c/10/10-29.pdf) would make every such right limit reflectionless there, meaning that the nonnegative series and the negative of the negative-index series are analytic continuations of one another across I. This gives the same distributional gap by taking radial limits from the two sides on compact subarcs. The preceding contradiction proves the strong-boundary claim.
 
-## 2. Every nontrivial positive cycle has a pole in the short arc
+## 2. Every nontrivial positive cycle has a pole strictly inside the short arc
 
-Return to \(c=1\). A cycle of least period M gives a rational series whose poles are the reciprocals of the characters occurring in its Fourier expansion, read as roots of unity. A finite initial segment before the cycle does not alter this pole set. Since the heights are rational, one mode of order D implies all primitive D-th roots are poles. Suppose there is no pole in \(I_*\).
+Return to \(c=1\). A cycle of least period M gives a rational series whose poles are the reciprocals of the characters occurring in its Fourier expansion, read as roots of unity. A finite initial segment before the cycle does not alter this pole set. Since the heights are rational, one mode of order D implies all primitive D-th roots are poles. Suppose there is no pole in the interior of \(I_*\).
 
-Every \(D\ge4000\) has a primitive numerator within 2 of \(D/4\), hence a primitive root in the specified arc. For odd D use \((D\pm1)/4\) choosing the integral one. For \(D\equiv2\bmod4\) choose the odd member of \((D\pm2)/4\). For \(D=4l\) take \(l+1\) if l is even and \(l+2\) otherwise. The indicated numerators are coprime to D. For \(D<4000\) it suffices to test the five integers centered at \(\lfloor D/4\rfloor\), since a qualifying numerator is at distance at most \(D/2000<2\) from \(D/4\). This leaves 1,248 possible orders.
+Every \(D>4000\) has a primitive numerator within 2 of \(D/4\), hence a primitive root strictly inside the specified arc. For \(D=4000\) take numerator 1001. For odd D use \((D\pm1)/4\) choosing the integral one. For \(D\equiv2\bmod4\) choose the odd member of \((D\pm2)/4\). For \(D=4l\) take \(l+1\) if l is even and \(l+2\) otherwise. The indicated numerators are coprime to D. For \(D<4000\) it suffices to test the five integers centered at \(\lfloor D/4\rfloor\), since a qualifying numerator is at distance strictly below \(D/2000<2\) from \(D/4\). This leaves 1,249 possible orders.
 
 Use the [pair bound](https://github.com/GettysburgResearch/collatz/blob/acbe78c7c8753de832e02fcc4cdd663272e34bc8/research/adelic-synthesis-20261216/CYCLE.md) and Triple (1) as follows.
 
-1. List the full powers in the factorizations of the remaining orders. Every full power in M must occur on that list by primitivity. Form all choices of at most one power per prime for which **each pair** occurs as full powers of the same remaining order. This leaves 35,907 candidate values of M, including one.
+1. List the full powers in the factorizations of the remaining orders. Every full power in M must occur on that list by primitivity. Form all choices of at most one power per prime for which **each pair** occurs as full powers of the same remaining order. This leaves 35,911 candidate values of M, including one.
 2. For each candidate, whenever a triple of its chosen powers never occurs jointly as full powers in that list of orders, mark all three primes. Their product divides H, the number of odd departures. Taking the union of the marked primes gives a product B dividing both H and M.
-3. There are only 1,631 distinct values of \(q=M/B\), all at most 65,520. Write \(k=H/B\). If s is now the cycle minimum, the cycle product gives
+3. There are only 1,632 distinct values of \(q=M/B\), all at most 65,520. Write \(k=H/B\). If s is now the cycle minimum, the cycle product gives
    \[
       0<q\ln2-k\ln3\le k/(3s),\quad
       s\le\frac{k\,2^q}{3(2^q-3^k)}

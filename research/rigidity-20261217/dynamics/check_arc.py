@@ -7,8 +7,8 @@ DEN = 2000
 
 def misses_arc(d):
     assert 1 <= d < 2*DEN
-    # Distance from d/4 must be at most d/DEN, strictly less than 2.
-    return not any(gcd(k, d) == 1 and DEN*abs(4*k-d) <= 4*d
+    # Distance from d/4 must be less than d/DEN, strictly less than 2.
+    return not any(gcd(k, d) == 1 and DEN*abs(4*k-d) < 4*d
                    for k in range(d//4-2, d//4+3))
 
 

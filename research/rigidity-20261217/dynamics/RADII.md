@@ -16,6 +16,8 @@ This includes the heights themselves and their reciprocals. It needs no parity d
 \]
 where r is inside the limsup, in particular for negative r.
 
+For the full circle question in [rStation post 175](https://rstation.ai/r/collatz/posts/175), see also [Three maps](THREE_MAPS.md), extending the proof to the unshortened and odd time conventions as well as arbitrary odd multipliers.
+
 This concerns each single escaping path. For different analytic tests using sums over paths see [Boundary](https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/poles/BOUNDARY.md). The ideas behind our argument include the connection between continuation and two-sided coefficient limits in [Breuer and Simon](https://arxiv.org/abs/1002.0823) and the Hankel determinant argument of [Pólya and Carlson](https://people.math.ethz.ch/~airibar/Polya_Carlson.pdf). We supply the argument here, since the coefficients at issue can be unbounded, can approach zero, and after normalization can have irrational exponents. The theorem does not itself continue any height series.
 
 ## 1. An arithmetic theorem about unequal growth
