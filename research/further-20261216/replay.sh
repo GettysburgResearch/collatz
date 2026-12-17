@@ -6,7 +6,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 export LEAN_PATH="$tmp${LEAN_PATH:+:$LEAN_PATH}"
 sh offsets/check.sh
-for mod in words/Roots words/Orders words/Torus bands/Bands bands/Scale sieve/Replay states/Grid states/Count states/PowerCount; do
+for mod in pressure/TripleDigits words/Roots words/Orders words/Torus bands/Bands bands/Scale sieve/Replay states/Grid states/Count states/PowerCount; do
     echo "Checking $mod"
     lean -DwarningAsError=true -o "$tmp/${mod##*/}.olean" "$mod.lean"
 done

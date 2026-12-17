@@ -62,8 +62,8 @@ $$
 The density is continuous and vanishes at real infinity.
 There is a corresponding congruence result with the strictly
 positive minimum of [Three Numerators (6)][T]. The lower
-bound there is on the compact quotient. We do not infer
-positivity everywhere on the product in (2).
+bound there is on the compact quotient. [Triads](TRIADS.md) proves positivity throughout the interior of
+the support on the product in (2) by a separate argument.
 
 ## 2. A square recursion for one count on a shifted grid
 

@@ -114,7 +114,7 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 
 [Exact odd counts](pressure/GRADES.md) and [integer coincidences](pressure/LANDINGS.md) give a local limit for the intercepts $D_w$ in $2^n T^n X=3^k X+D_w$. If $k/n$ is sufficiently close to $1/2$, each integer $|h|\le\delta 2^n$ has at least $c\,2^{-n}\binom nk^4$ ordered representations $D_1+D_2-D_3-D_4=h$ by length-n words with exactly k odd steps. The constants are positive and ineffective. The argument separately handles the binary, ternary and real restrictions on h. It does not require h to be typical. The four starting residues are free.
 
-[Three central counts](pressure/CENTRAL.md) handles any three prescribed odd counts within a fixed multiple of $\sqrt n$ of $n/2$. Under the stated inputs it gives a local limit with power error for the signed sum of three numerator integers and a positive lower bound at every residue modulo $2^n$. Unlike (9) of Landings, the positivity assertion is on the residue group.
+[Three central counts](pressure/CENTRAL.md) handles any three prescribed odd counts within a fixed multiple of $\sqrt n$ of $n/2$. Under the stated inputs it gives a local limit with power error for the signed sum of three numerator integers and a positive lower bound at every residue modulo $2^n$. [Three integer numerators](pressure/TRIADS.md) then proves strict positivity throughout the interior of the support on the real and ternary product. In particular with any three such counts, every $|h|\le R2^n$ at fixed R has order $4^n/n^{3/2}$ exact representations $D_1+D_2-D_3=h$ for n sufficiently large. [Lean](pressure/TripleDigits.lean) certifies the four finite digit sets used for this extension.
 
 ## Critical incoming paths
 
