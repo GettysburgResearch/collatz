@@ -98,6 +98,8 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 
 [Near the fair source](pressure/FAIR.md) gives a proposed sharp decay bound for the dyadic Fourier moments of a random starting value with independent Bernoulli-p parities. For each fixed $d>3$, sufficiently close to the fair source, the d-th power sum at exact denominator $2^n$ is at most $C_d |1-2p|^d n^{-(d-1)/2}$. Together with the packet lower bound this puts the limiting critical summability exponent at three. The proof uses a two-step variance estimate and the earlier conditional mask bound. It does not establish the sixth-moment bound at $p=1/3$.
 
+[Exact odd counts](pressure/GRADES.md) and [integer coincidences](pressure/LANDINGS.md) give a local limit for the intercepts $D_w$ in $2^n T^n X=3^k X+D_w$. If $k/n$ is sufficiently close to $1/2$, each integer $|h|\le\delta 2^n$ has at least $c\,2^{-n}\binom nk^4$ ordered representations $D_1+D_2-D_3-D_4=h$ by length-n words with exactly k odd steps. The constants are positive and ineffective. The argument separately handles the binary, ternary and real restrictions on h. It does not require h to be typical. The four starting residues are free.
+
 ## Critical incoming paths
 
 [Logarithmic limit](ladder/LOGARITHMIC.md) gives a pointwise weighted Green sum limit for Haar-almost every ternary target at critical bias. The formula applies in both cases of the stopped-block dichotomy. [Collisions](ladder/COLLISIONS.md) tests the square-integrability criterion to 1,536 trits and bounds the identical-word contribution. Boundedness remains open. Neither an almost-everywhere assertion nor the empirical results settle any particular positive orbit.
