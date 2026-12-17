@@ -1,11 +1,11 @@
 # Applying symbolic clock recurrences to escape
 
-**Proposed written proof with the external relative height input in
-[Symbolic](SYMBOLIC.md).** This note concerns uninterrupted intervals
-of distinct states on a positive shortcut trajectory. The new estimates use
-the separated collision observation in
-[Separation](../dependence/SEPARATION.md). The earlier
-[elementary estimates](SHORTCUT.md) require no such height theorem.
+**Proposed written proof, elementary in §§1–2.** The short
+collision argument uses [Separation](../dependence/SEPARATION.md)
+and the [Wronskian theorem](../dependence/WRONSKIAN.md) with the
+column-replacement estimate of [Symbolic §1](SYMBOLIC.md).
+The external height theorem in the later sections of Symbolic is
+needed only in the separate rank test in §3 below.
 
 For $T(x)=(3^e x+e)/2$, $e=x\bmod2$, suppose that the states $x_i=T^i x_0$
 are distinct and lie in $[Y,DY]$ for $0\le i\le N$.
@@ -14,10 +14,10 @@ with constants depending on D.
 
 | Shortcut factor D | Corresponding odd-state factor C | Bound for N |
 |---|---|---|
-| $D<6$ | $C<4$ | $O_D(Y^{1/2}\log^5(2Y))$ |
-| $D<9/2$ | $C<3$ | $O_D(Y^{1/3}\log^5(2Y))$ |
-| $D<4$ | $C<8/3$ | $O_D(Y^{1/8}\log^5(2Y))$ |
-| $D<27/8$ | $C<9/4$ | $O_D(Y^{1/255}\log^5(2Y))$ |
+| $D<6$ | $C<4$ | $O_D(Y^{1/2})$ |
+| $D<9/2$ | $C<3$ | $O_D(Y^{1/3})$ |
+| $D<4$ | $C<8/3$ | $O_D(Y^{1/8})$ |
+| $D<27/8$ | $C<9/4$ | $O_D(Y^{1/255})$ |
 
 The middle column uses the same conversion as [Shortcut](SHORTCUT.md).
 Between distinct successive odd states the intermediate shortcut
@@ -79,13 +79,20 @@ $$
      a=\lfloor1-v+(h+1)\rho\rfloor,\qquad
      2\le k<\max(2^{h+1},3^a).
 $$
-The claim is $N\ll Y^{1/k}\log^5(2Y)$ at fixed parameters.
+The claim is $N\ll Y^{1/k}$ at fixed parameters.
 The four table rows take $(h,k)=(0,2),(1,3),(1,8),(7,255)$,
-respectively, with v chosen as in [Shortcut §4](SHORTCUT.md).
+respectively. To check the strict endpoints, take v just below
+$\rho$, $1-\rho$, $2\rho-1$ and $2-3\rho$ in those four cases.
+The first and third choices give $a=1,2$ and use backward
+propagation. The second and fourth use forward propagation with
+$h=1,7$, for which $\tau_1=1-\rho$ and $\tau_7=2-3\rho$.
+The four limiting values of $3^{1+v}$ are exactly
+$6,9/2,4,27/8$. Strict inequalities leave room to choose the
+intermediate $\sigma$, truncate, and place separated shifts.
 
 Take $m=\lceil K_0Y^{1/k}\rceil$ for a sufficiently large
-constant $K_0$. We can assume $N$ exceeds a large multiple of
-$m\log^5(2m)$, aiming for a contradiction. In particular
+constant $K_0$. We can assume $N$ exceeds a large multiple of m,
+aiming for a contradiction. In particular
 $m<N/3$. Choose k **fixed separated open subintervals** of
 $(1-v,1-\sigma)$. From each one take a shift $1\le l\le m$
 with $\eta_l$ in that subinterval. Bounded gaps of rotation
@@ -108,46 +115,48 @@ $$
 $$
 All shifts lie in an arc of length $v-\sigma<2-S$, so (2) applies.
 
-Put $l_0=\min\{l:c_l\ne0\}$ and
-$$
-              P(T,z)=\sum_{c_l\ne0}c_l z^{-q_l}T^{l-l_0}.
-$$
-On the subsegment of symbolic entries used by (3), starting at
-$h+1+l_0$ and ending at $N-m-h-2+\max\{l:c_l\ne0\}$, this is
-a reversible recurrence. Write L for its number of entries,
-$L\ge N-m-2h-2$. Let f be the minimal reversible recurrence
-from [Symbolic](SYMBOLIC.md) on this subsegment, of degree
-$r\le\deg P\le m$. It divides P. Indeed the residual after
-applying P to the two-sided extension by f is annihilated by f
-and vanishes on at least r consecutive dates. Thus it vanishes
-identically, and division by f gives the assertion.
+### Checking the endpoints and the linear threshold
 
-By [Symbolic](SYMBOLIC.md), each root has the form $\omega z^\lambda$
-with $\omega$ a root of unity and $|\lambda-\rho|\ll1/N$.
-We recall the separation argument for these particular coefficients.
-Substitution in P groups the signed terms according to equal
-exponents $\lambda l-q_l$, up to the same translation. Each
-exponent differs from $\eta_l$ by $O(m/N)$. For large enough
-$N/m$ a group therefore lies within one of the fixed separated
-subintervals. It must have at least two terms to cancel, hence
-exactly two, one from each tuple. The matching is independent
-of the root, being by subinterval.
+Use the Q list starting at $i_0=h+1$ and ending at
+$i_1=N-h-2$. Its length is $L=N-2h-2$. All rows
+$0\le i<L-m$ in this list satisfy (3) after reindexing.
+In particular the **last** required row begins at
+$i_0+L-m-1=N-m-h-2$. Its last possible shifted entry is
+at $i_1$. The following K row used to infer its mark equality
+lies within the propagated comparison. This handles both
+directions of propagation, including the backward one.
 
-For every matched pair $(l,l')$ we obtain
+The hypotheses of the [Wronskian theorem](../dependence/WRONSKIAN.md)
+now hold. Use $u=1/3$ in its numerical identity. The two
+different k-element sets are in $[1,m]$. Their union has phases
+in an interval shorter than $2-S$, where S bounds the range of
+the Q list minus its linear part. Each set separately has
+phase separation at least the fixed distance $0<c\le1$ between
+the chosen subintervals. Subtracting $Q_{i_0}$ from the whole
+list only multiplies both sides of the equality by the same
+nonzero scalar.
+
+If $L\ge100(1+S)k^2m/c$, the theorem gives $1\le d\le m$
+and an integer a with $Q_{i+d}-Q_i=a$ whenever both indices
+belong to a trimmed sublist of length $L'\ge L-m$. Thus the
+shortcut parity words at the first date of that sublist and
+d dates later agree for $L'-1-d$ steps. The two initial states
+are congruent modulo $2^{L'-1-d}$ by the parity bijection.
+They are distinct positive integers at most $DY$, so
+$L'-1-d\le\log_2(DY)$. In both cases this yields the explicit
+upper bound
 $$
-           \lambda=(q_l-q_{l'})/(l-l'),\qquad
-                             \omega^{l-l'}=1.
+       N\le 2h+2+\max\{100(1+S)k^2m/c,\ 2m+1+\log_2(DY)\}.
 $$
-All roots have the same slope. They are simple in P since
-$T\partial_T P$ leaves a nonzero coefficient in each of the
-same disjoint exponent groups. If g is the gcd of the positive
-absolute gaps, then $1\le g\le m$ and f divides $T^g-z^{g\lambda}$
-with $g\lambda$ integral. Consequently the true $Q_i$ on the
-subsegment satisfy $Q_{i+g}-Q_i=g\lambda$ on all contained
-pairs. The shortcut parity words at the first date and g steps
-later agree for $L-g-1$ steps. Their starts are congruent modulo
-$2^{L-g-1}$ by the parity bijection. This exceeds $DY$, forcing
-a repetition contrary to the hypothesis. This proves the estimates.
+This proves $N\ll_{D,h,\sigma,v,k}Y^{1/k}$ after (4) of
+[Shortcut](SHORTCUT.md) is enforced by truncation as above.
+Only the width condition, the separated choices and the
+integral lift identities enter this use of the Wronskian theorem.
+
+If instead one uses the classification of all roots from
+[Symbolic](SYMBOLIC.md) and [Separation §3](../dependence/SEPARATION.md),
+the length threshold is $L\gg m\log^5(2m)$. That route gave
+an extra logarithmic factor before the Wronskian argument.
 
 ## 3. A separate test without sparse coefficients
 
