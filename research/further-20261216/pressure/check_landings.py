@@ -46,11 +46,11 @@ def phase_test():
     print(cases, "dyadic and trit phase decompositions")
 
 
-def fourth(n, k, z):
+def moment(n, k, z, power=4):
     a = list(numerators(n, k))
     m = 1 << n
     return sum(abs(sum(exp(-2j*pi*((d*(v+z)/m) % 1)) for d in a)
-                   /len(a))**4 for v in range(m))
+                   /len(a))**power for v in range(m))
 
 
 def finite_test():
@@ -66,17 +66,42 @@ def finite_test():
                 folded[x % m] += c
             exact = m*sum(x*x for x in sums.values()) / len(a)**4
             mod = m*sum(x*x for x in folded.values()) / len(a)**4
-            assert abs(fourth(n, k, 0)-mod) < 1e-9
+            assert abs(moment(n, k, 0)-mod) < 1e-9
             # More points than the largest possible nonzero carry, so
             # this average selects exact equality by orthogonality.
             size = 1 + 2*max(a)//m
-            values = [fourth(n, k, l/size) for l in range(size)]
+            values = [moment(n, k, l/size) for l in range(size)]
             assert abs(sum(values)/size-exact) < 1e-9
             assert max(values) <= mod + 1e-9
             cases += len(values)
     print(cases, "shifted fourth moments and ordinary equal-sum checks")
 
 
+def sixth_test():
+    cases = 0
+    for n in range(2, 11):
+        m = 1 << n
+        k = (n+1)//3
+        a = list(numerators(n, k))
+        pairs = Counter(x+y for x in a for y in a)
+        triples = Counter()
+        for s, c in pairs.items():
+            for z in a:
+                triples[s+z] += c
+        # Test (2) before taking the limit, with six words and nonzero h.
+        size = 2 + 3*max(a)//m
+        for h in (0, 1, -7, m//3, m-1):
+            exact = m*sum(c*triples[s-h] for s, c in triples.items())/len(a)**6
+            estimate = 0j
+            for i in range(size*m):
+                w = sum(exp(-2j*pi*((i*d) % (size*m))/(size*m)) for d in a)
+                estimate += abs(w/len(a))**6*exp(2j*pi*i*h/(size*m))
+            assert abs(estimate/size - exact) < 1e-8
+            cases += 1
+    print(cases, "signed six-word counts and Fourier inversion checks")
+
+
 if __name__ == "__main__":
     phase_test()
     finite_test()
+    sixth_test()

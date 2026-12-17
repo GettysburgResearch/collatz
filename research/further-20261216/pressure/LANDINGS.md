@@ -6,7 +6,7 @@ every shifted grid at every real power $d\ge4$ when $k/n$ stays
 sufficiently close to $1/2$. In particular we obtain the main
 term for the number of quadruples with a prescribed integer
 difference. The interval is ineffective and we cannot take
-$k/n\to1/3$ here.
+$k/n\to1/3$ here at four. [Signed](SIGNED.md) gives the six-word version near one third by a different argument.
 
 ## 1. The two limiting measures
 
