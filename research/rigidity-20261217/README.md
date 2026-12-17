@@ -69,3 +69,9 @@ Run the Python checks from this directory with assertions enabled. [The nesting 
 [Determinants](orbits/VOLUME.md) gives the real size of Hankel determinants at macroscopic times, including those for which the matrix of pure multipliers is singular. [Aligned paths](orbits/ALIGNED.md) controls prime powers in any nonzero polynomial value on a fixed number of flat segments at arbitrary shifts. This uses no initial real separation and no Vojta for the local bounds.
 
 [Clusters](sieve/CLUSTERS.md) and [Prescribed low words](sieve/LIFTS.md) give a zero-one test on individual integers m under the stated transfer inputs. Choose one U uniformly near $2^{8h}$ and compare the first visits below a growing cutoff of $m+2^h U$ and $1+2^h U$. With the scale convention there, their probability of disagreement tends to zero if m reaches one and to one otherwise. Proving agreement uniformly for fixed positive m remains open.
+
+[Synchrony](diophantine/SYNCHRONY.md) and [Dilations](diophantine/DILATIONS.md) give a uniform positive fraction of mismatched parities or valuations at **every** nonzero shift for sufficiently large primitive cycles of any fixed spread. More generally, when comparing a bounded number of paths with many simultaneous visits near the common lower bound, short prefixes of the translation terms span the vector of starting values at almost all such visits.
+
+[Windows](sieve/WINDOWS.md) derives a mixture law for the negative tail of the number of odd steps at a critical time. It determines the escape density without assuming that any escaping orbit has an odd frequency. This uses the record cone results cited there.
+
+[Mahler measure](dynamics/MAHLER.md) bounds the cost of noncyclotomic factors of rational recurrences for slow escape. [Intersections](binary/INTERSECTIONS.md) gives a sufficient statistic for a stronger launch bound, achieved in a random model. Controlling that statistic for the required orbit alphabets remains open.
