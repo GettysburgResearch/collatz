@@ -41,12 +41,20 @@ A uniform ordinary interval incurs at most $2^t$ divided by
 its length as an additive sampling error. No conclusion holds
 here about a specified individual anchor.
 
+We prove the following stronger tilted estimate. Use absolute
+constants $K,\epsilon>0$ and assume also $D/\sqrt t\to\infty$.
+If **all** $t$ parities of $X$ are independently odd with
+probability $p=(1+\lambda)/2$, $\lambda=K D/t$, then
+$$
+             \Pr_{\rm tilt}\{A(X)\ge D/8\}\to1.             \tag{1a}
+$$
+In particular the change of law depends only on the final
+count $Q_t(X)$.
+
 ## 2. A biased tape for the anchor
 
-Prescribe the first $m=\lfloor t/16\rfloor$ parities of $X$ to
-be independent and fair, then use independent bits of probability
-$p=(1+\lambda)/2$ of being odd, where
-$\lambda=K D/t$ with large fixed $K$. For large $t$ we have
+Fix $K\ge1$ large enough in §3.
+Use the tilted law of (1a). For large $t$ we have
 $0<\lambda<1/100$. We may extend this tape indefinitely.
 It defines a law on $X$ by the parity bijection. For any one
 input $Y$ the parity of $T^rY$ at date $r$ is a predictable
@@ -70,14 +78,17 @@ at positive gap with an absolute $\chi<1$, since
 $((1-p)+p\sqrt3)/\sqrt2<1$ uniformly in the range used here.
 The choice of $b$ is fresh at every step.
 
-On the first $m$ steps the signed gap is a martingale with
-increments bounded by one. Thus with probability $1-O(e^{-cD^2/t})$
-it stays positive and ends with $1\le k\le2D$ by the maximal
-bounded-increment inequality. Also the expected $J_m$ restricted
+On the first $m=\lfloor t/(16K)\rfloor$ steps the signed gap
+has drift of absolute value at most $\lambda$ at each step.
+Subtract the predictable drift to get a martingale with increments
+bounded by two. Total drift has magnitude at most $D/16$.
+By the maximal bounded-increment inequality the martingale
+displacement stays within $D/4$ with probability
+$1-O(e^{-cD^2/t})$. Then the gap stays positive and ends with
+$1\le k\le2D$. Also the expected $J_m$ restricted
 to this event is bounded by $\chi^m\sqrt M+1/(1-\chi)=O(1)$,
 on choosing $\epsilon$ small enough. Indeed (3) can be iterated
-with killing at the first zero. Enlarge $C_0$ so the probability
-lost is at most $1/100$.
+with killing at the first zero. The probability lost is $o(1)$.
 
 ## 3. Reaching zero count gap
 
@@ -95,29 +106,49 @@ is at least $1/3$. Thus the claimed bound follows by a geometric
 waiting time. The choice of the mismatch bit remains independent
 of this wait.
 
-From $k_0\le2D$, expected visits at $k\ge1$ before hitting zero
-are at most
+Let $J_0=\lceil 4t/K\rceil$. From $k_0\le2D$ the embedded
+walk hits zero by $J_0$ jumps with probability $1-o(1)$.
+Indeed continue it independently after hitting, and apply the
+bounded-increment inequality at time $J_0$, since the drift has
+size at least $4D\gg\sqrt t$ with ratio tending to infinity.
+
+Here are details showing that the waiting through those jumps
+takes at most $t/2$ physical steps with probability $1-o(1)$,
+for one **fixed** large $K$. Write $Y_j$ for the extended walk
+at jump date $j$ and put $v(k)=v_2(k)$ for $k\ne0$, $v(0)=0$.
+Uniformly over the allowed starts and biases,
 $$
-             \lambda^{-1}
-             \left(\frac{1-\lambda}{1+\lambda}\right)^{(k-k_0)_+}.
+           \Pr\left(\sum_{j<J_0}v(Y_j)>2J_0\right)=o(1).        \tag{4}
 $$
-For the unrestricted walk the probability of returning to its
-current site is $1-\lambda$ and that of ever moving $l$ sites
-up is $((1-\lambda)/(1+\lambda))^l$ by gambler's ruin, or
-by first putting a finite lower barrier and sending it to
-minus infinity. Killing at zero can only reduce visits.
-Since $\sum_{k\le R}(1+v_2(k))\le2R$, the expected physical
-time after $m$ to the first tie is at most
-$$
-              C (D/\lambda+1/\lambda^2)\ll t/K .
-$$
-For example sum to $2D$ and then on intervals ending at
-$2D+\lceil j/\lambda\rceil$ with exponentially decreasing
-weights. Choose $K$ so the probability of needing more than
-$t/2$ steps is at most $1/100$.
+For fixed $R$ the sum through divisibility by $2^R$, including
+zero, is a sum of a bounded periodic function of the walk. Its
+average converges in probability to the uniform mean
+$\sum_{r=1}^R2^{-r}$. To see this expand in characters modulo
+$2^R$. The parity character alternates deterministically.
+Every other nonconstant character has increment expectation of
+modulus bounded by some $\beta_R<1$, since both jump probabilities
+are at least $1/3$. Therefore its average has second moment
+$O_R(1/J_0)$ by summing over lags. For $j\ge1$ the law of $Y_j$
+on its parity progression is unimodal with maximum $O(j^{-1/2})$
+by the binomial formula. Its probability on any one residue
+modulo $2^r$ is at most $2^{1-r}+O(j^{-1/2})$, by comparison
+with the average over consecutive blocks in that progression.
+For nonzero positions only $O(\log t)$ values of $r$ can occur.
+The expected average from $r>R$ is thus
+$O(2^{-R}+\log(t)/\sqrt t)$, including the initial position.
+Markov's inequality and then $R\to\infty$ give (4).
+
+Each waiting time through a jump, set to zero after the tie,
+has conditional mean at most $C(1+v(Y_j))$ and conditional
+second moment $O((1+\log t)^2)$ given the history up to it,
+by the geometric bound above. The sum of the differences from
+these conditional means is $o(t)$ in probability by the
+martingale second moment. Thus the total waiting through the
+earlier of $J_0$ jumps and the tie is at most $3C J_0+o(t)$
+in probability. Choose $K$ large enough for the assertion.
 
 The residual at that tie is tight. Here are details, adapting
-[Pair §1][pair]. Expected visits to $k$ are also at most $2k$
+[Pair §1][pair]. Expected visits to $k$ are at most $2k$
 since each visit has probability at least $1/(2k)$ to step
 down and hit zero before returning, by comparison with the fair
 walk. Choose $\chi<r<1$. By (3), the conditional expectation of
@@ -130,9 +161,9 @@ retained initial event is bounded, by §2.
 
 ## 4. Agreement after a tie
 
-Once the gap is zero and the integer offset bounded, a fixed
-number of **fair** steps suffices for agreement with probability
-at least $99/100$, uniformly in that bounded set. We recall the
+For any fixed $\delta>0$, once the gap is zero and the integer
+offset bounded, a fixed number of **fair** steps suffices for agreement with probability
+at least $1-\delta$, uniformly in that bounded set. We recall the
 elementary argument to avoid assuming a quantitative merger
 theorem. Order states by their effective counts and orient the
 offset accordingly. On a fair tape after reordering, the current
@@ -161,22 +192,28 @@ almost surely. This proves almost sure fusion, hence the asserted
 fixed-time statement by finiteness of the set.
 
 Apply this to the tie of §3, discarding probability at most
-$1/100$ to make its offset bounded. For any fixed tape length
+$\delta$ to make its offset bounded. For any fixed tape length
 the biased and fair continuations have total variation distance
 $o(1)$ since $\lambda\to0$. There is ample remaining time after
 $m+t/2$. Thus each input agrees by $t$ with probability at least
-$9/10$ on the biased tape. The estimates are uniform in $i,j$
-in the stated ranges.
+$1-2\delta-o(1)$ on the biased tape. Let $\delta\to0$.
+The estimates are uniform in $i,j$ in the stated ranges.
 
 ## 5. Returning to the fair law
 
 For every $i$ exactly two thirds of the offsets satisfy $3\nmid j$.
-The biased expectation of $A$ is at least $3D/10$. Since
-$A\le D$, the biased probability of $A\ge D/8$ is bounded
-below by a positive absolute constant. No independence between
-the inputs was used. If $L$ is the likelihood ratio of the
-biased to the fair law on the first $t$ anchor bits, then
-$\mathbb E_{\rm fair} L^2=(1+\lambda^2)^{t-m}\le\exp(K^2D^2/t)$.
+The maximum possible
+$A_{\max}=\frac23(\lfloor D/2\rfloor+1)$ is at least $D/3$.
+The tilted expectation of $A_{\max}-A$ is at most
+$o(A_{\max})$. Since $A<D/8$ forces a deficit of at least
+$5A_{\max}/8$, Markov's inequality proves (1a).
+No independence between
+the inputs was used. Consequently for some absolute $C_0$ and
+all large $t$ the tilted probability is at least $1/2$ whenever
+$C_0\sqrt t\le D\le t^{3/5}$, since otherwise we could take
+a violating sequence with $D/\sqrt t\to\infty$.
+If $L$ is the likelihood ratio of the biased to the fair law on the first $t$ anchor bits, then
+$\mathbb E_{\rm fair} L^2=(1+\lambda^2)^t\le\exp(K^2D^2/t)$.
 Cauchy–Schwarz now proves (1).
 
 The finite checks in [check_gauge.py](check_gauge.py) include
