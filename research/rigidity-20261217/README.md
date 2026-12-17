@@ -39,3 +39,5 @@ Run the Python checks from this directory with assertions enabled. [The nesting 
 [All three time conventions](dynamics/THREE_MAPS.md) extends the proposed natural boundary theorem to shortcut, ordinary and next-odd trajectories of a larger class of maps, including exponential upper growth and unbounded halving counts.
 
 [Finite trajectories](orbits/FINITE.md) gives a uniform lower bound on the fraction of Fourier energy inside the same arc when taking the two-step differences of a finite trajectory. The estimate works even on the exact length-N discrete frequency grid for large N, with no padding. It distinguishes bounded total energy after reaching one, linear energy for additional cycles and at least cubic energy on escapes. The strengthened check in Angular uses the interior of the arc.
+
+[Mellin asymptotics](dynamics/MELLIN.md) excludes finite leading sums of complex powers with possible zeros on hypothetical escapes. [The binary check](binary/check_erasure.py) tests the information identities of Binary reconstruction on 13 cycles of several offset maps.
