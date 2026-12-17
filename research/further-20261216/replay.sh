@@ -15,6 +15,7 @@ python -B words/check_coefficients.py
 python -B words/check_curve4.py
 python -B offsets/check_moments.py
 python -B words/check_tiny.py
+python -B pressure/check_fair.py
 python -B bands/check_bands.py
 python -B bands/check_offsets.py
 python -B bands/check_fractional.py

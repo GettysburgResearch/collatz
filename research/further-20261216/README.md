@@ -86,6 +86,10 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 
 [Affine lines](bands/AFFINE.md) gives a proposed independence theorem for integer landings. For example, draw a uniform unit u modulo $3^m$. The integer labels at u, $-u$ and $5u+3$ converge jointly to three independent draws from the same distribution. The proof compares two copies over the same low trits. Multiplication by powers of two or three alone falls outside its hypotheses.
 
+## A Fourier estimate at small bias
+
+[Near the fair source](pressure/FAIR.md) gives a proposed sharp decay bound for the dyadic Fourier moments of a random starting value with independent Bernoulli-p parities. For each fixed $d>3$, sufficiently close to the fair source, the d-th power sum at exact denominator $2^n$ is at most $C_d |1-2p|^d n^{-(d-1)/2}$. Together with the packet lower bound this puts the limiting critical summability exponent at three. The proof uses a two-step variance estimate and the earlier conditional mask bound. It does not establish the sixth-moment bound at $p=1/3$.
+
 ## Critical incoming paths
 
 [Logarithmic limit](ladder/LOGARITHMIC.md) gives a pointwise weighted Green sum limit for Haar-almost every ternary target at critical bias. The formula applies in both cases of the stopped-block dichotomy. [Collisions](ladder/COLLISIONS.md) tests the square-integrability criterion to 1,536 trits and bounds the identical-word contribution. Boundedness remains open. Neither an almost-everywhere assertion nor the empirical results settle any particular positive orbit.
