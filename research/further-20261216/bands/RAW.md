@@ -2,10 +2,8 @@
 
 **Proposed written theorem.** This estimate uses [Four §1](../pressure/FOUR.md)
 with [Renewal](../pressure/RENEWAL.md), [Interior](INTERIOR.md) and
-[Pure §1](PURE.md). The last input uses EffectiveSubspace. It is
-only needed in §6, for a jump from very close to zero. The other
-arguments below, including the comparisons of two possible exit
-dates, do not use it. The ideas of [Gaps][gaps] and [Cuts][cuts]
+the pure-mask bounds [Edge §2](../pressure/EDGE.md).
+No Subspace Theorem is needed for this estimate. The ideas of [Gaps][gaps] and [Cuts][cuts]
 are important here. Logs, entropies and divergences use base two.
 
 ## 1. The bound
@@ -490,7 +488,8 @@ $$
 The nonzero jump gives $0<|a_i|<Q_{t_i}$. Write $3^r$
 for the reduced denominator of u, so $r\ge1$. Set
 $N=\min(\lfloor E\rfloor,b)$. We give the details of
-the application of [Pure (1)](PURE.md) to these two masks.
+the needed pure-mask estimates, including a real center with
+a growing trit denominator.
 
 For a clock of length b and total grade k, the phase for the
 digit at argument y has solenoid coordinates
@@ -509,7 +508,7 @@ a constant times the iid probabilities by the binomial correction
 in Interior §1. This proves the stated bound, since the total
 grade k is fixed.
 
-If $r\ge N^{1/3}$, first evaluate clock i at u.
+If $r\ge\sqrt N$, first evaluate clock i at u.
 Here $z=0$ and $v=-a_i$ has trit order $k_i-r$. This
 order may be large. To extract a pure unit phase, expose
 initial letters until their grade first reaches $k_i-r$.
@@ -517,8 +516,9 @@ At every earlier step the real coordinate stays zero and
 the trit coordinate remains integral without reduction.
 At that date it is a unit. The remaining fraction of ones
 on the unpaired letters is in a fixed compact subinterval
-of $(0,1/\gamma)$, and the remaining length is comparable
-to r, apart from probability $O(2^{-c r})$. To verify this,
+about one third where [Edge (7)](../pressure/EDGE.md) holds,
+and the remaining length is comparable to r, apart from
+probability $O(2^{-c r})$. To verify this,
 read the unpaired bits backwards and count the positions up
 to the prescribed last $r-h$ ones, where h is the grade
 of the final pair. Equivalently apply the hypergeometric
@@ -528,7 +528,7 @@ The same argument covers $k_i=r$. Conditional on each
 exposed prefix the remaining order is uniform at its
 remaining count. Apply the preceding prefix estimate on
 a fixed small multiple of r and use the pure unit bound
-of Pure. Thus the mask at u is $O_A(r^{-A})$ for every A.
+of Edge. Thus the mask at u is $O(r^{-5/4})=O(N^{-5/8})$.
 The change to $x_{i+1}$ costs $O(2^{-E})$ by
 $\mathbb E(D(w)/M\mid t_i)\ll1$ for a typical clock.
 For this last estimate the contribution at distance l
@@ -539,17 +539,51 @@ that any specified s unpaired positions are all one with
 probability at most $(p')^s$. The final pair costs a
 bounded factor. Summing the geometric bound suffices.
 
-If $1\le r<N^{1/3}$ use the mask at $i+1$.
+If $1\le r<\sqrt N$ use the mask at $i+1$.
 Its real coordinate is $M x_{i+1}$ reduced modulo one,
 by the phase relation. Thus it is within $2^{-E}$ of
 a nonintegral trit rational with reduced denominator $3^r$.
-Apply the first case of Pure (1) with length
-$\lfloor N/4\rfloor$, exponent $\theta=1/2$ and the prefix
-comparison above. The mismatch condition is automatic
-since the trit coordinate is integral and the numerator
-of that rational is prime to three. We get $O_A(N^{-A})$
-for every A. These estimates prove (15), and the disjoint
-triples give (14).
+Take a prefix of length $t=\lfloor N/4\rfloor$ as above.
+Change the initial real coordinate to that exact rational,
+leaving the trit coordinate fixed. This changes the
+grade-summed amplitude by $O(2^{t-E})$, since every
+$t$-bit digit divided by three to the power of its grade
+is bounded by $2^t$.
+
+Here is an elementary uniform bound for the exact centers.
+For iid bias p in a sufficiently small neighborhood of
+one third let $W_{l,r}$ be the supremum of the grade-summed
+amplitude of [Six §2](SIX.md) over real centers of reduced
+denominator $3^r$ and arbitrary integral trit coordinates.
+For $l\ge C_0(r+1)$, with a sufficiently large absolute
+constant $C_0$, one has
+$$
+             W_{l,r}\le .37 W_{\lceil .46 l\rceil,r}
+                                           +O(2^{-c l}).          \tag{15a}
+$$
+Indeed with prefix grade $q_s$ at date s and reduced real
+phase $z_s$, the quantity $3^{r+q_s}z_s$ is an integer
+prime to three. This follows from the reduction rule
+$3^{e_s}z_{s+1}=2z_s+a_s$ with integer $a_s$ for an
+individual bit $e_s$. Put $v=\lceil .46 l\rceil$ and
+$j=l-12$. In the absence of activity at dates v through
+j as in [Six §5](SIX.md), the integer at j equals the
+integer at v times $2^{j-v}$. Since $|z_j|<1/8$, this
+forces $q_j\ge(j-v+3)/\gamma-r$. The right side exceeds
+$pj$ by a fixed positive multiple of l when $C_0$ is
+large and p close to one third. Its binomial probability
+is exponentially small. At the first activity in this
+range use the twelve-bit bound $.37$ from Six, valid
+on this same neighborhood by Edge. As in Six (9), one
+first sums grades on the length-v prefix, then exposes
+single bits up to the activity test, and may majorize
+the prefix amplitudes by their binomial probabilities
+in the exceptional term. This proves (15a).
+
+Since $.37<.46^{5/4}$, induction from the trivial bound
+one gives $W_{l,r}\ll((r+1)/l)^{5/4}$. At $l=t$ this is
+$O(N^{-5/8})$. Both cases now give (15), since
+$R_i\le2+N$, and the disjoint triples give (14).
 
 ## 7. Large block lengths absorb bounded costs per jump
 

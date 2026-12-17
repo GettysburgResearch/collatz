@@ -302,16 +302,32 @@ and Gaps (11), \(K=O(B+\log(n+2))\). The explicit
 first label has bounded choices and starts the ordinary
 clocks at \(\pm1/3\), so the argument of Gaps starts
 at this first nonzero phase with no change except
-bounded constants. If B were \(O(\log(n+2))\) on a
-subsequence, the clock divergence \(D_n\le K\) would
-be at most logarithmic there. The exception of probability
-\(O(\exp(-c\sqrt n))\) in [Pressure §6][pressure]
-would thus have vanishing probability in the sampled
-law. On the complement the primitive jump count divided
-by \(\log(n+2)\) tends uniformly to infinity by that
-section, a contradiction. Its integer carry argument
-starts here at \(3x_0=\pm1\) with an extra fixed factor
-three in the partial products. This proves (8).
+bounded constants. In fact there is the stronger estimate
+\[
+                          B\gg (\log(n+2))^2.                    \tag{8a}
+\]
+At a regular gap with h zeros after a jump at date j,
+\[
+                  \sum_{\rm gap}\log(M/Q_{t_i})\ge c h
+\]
+for a fixed \(c>0\). The phase after the jump has
+absolute value at least \(3^{-1-b(j+1)}\), taking the
+extra first date to be \(j=-1\). Indeed it is nonzero
+by the initial nonzero label and coprimality, and its
+trit denominator divides the product so far. During
+the zeros this absolute value grows by at least
+\(2^{ch}\), so \(h\le C(j+2)\). Consequently the
+increase in \(\log^2(t+3)\) across this item from
+\(t=j\) to \(t=j+h+1\) is \(O(\log(h+2))\). This
+follows from the derivative bound
+\(O(\log(j+3)/(j+3))\) and monotonicity of
+\(\log u/u\) for \(u\ge3\). On an irregular gap use
+the trivial bound \(O(1+h)\). By Gaps (6) the expected
+total irregular length is \(O(B+K)\). Thus telescoping
+and Gaps (3) give \(\log^2(n+2)\ll B+K+\log(n+2)\),
+proving (8a) and (8). This step uses no minimum-jump
+Subspace Theorem estimate. The cuts used later have
+their own analytical inputs.
 
 Independently of the lift given the clocks, sample one
 actual inverse word from A, including its branch choice

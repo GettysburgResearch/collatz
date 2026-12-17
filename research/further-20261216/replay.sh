@@ -11,6 +11,7 @@ for mod in pressure/Heat pressure/TripleDigits pressure/PairDigits words/Roots w
     lean -DwarningAsError=true -o "$tmp/${mod##*/}.olean" "$mod.lean"
 done
 python -B offsets/check_quartic.py
+python -B offsets/check_sixpower.py
 python -B words/check_coefficients.py
 python -B words/check_curve4.py
 python -B offsets/check_moments.py
@@ -39,6 +40,7 @@ python -B bands/check_fractional.py
 python -B bands/check_affine.py
 python -B bands/check_shifts.py
 python -B bands/check_release.py
+python -B sieve/check_flood.py
 python -B sieve/examples.py
 python -B sieve/trit_check.py
 python -B sieve/regeneration_check.py
