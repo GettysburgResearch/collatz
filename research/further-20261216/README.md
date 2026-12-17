@@ -142,6 +142,8 @@ The [Lean incidence proof](states/FINITE.md) checks the finite calculation from 
 
 The proof combines a [finite mask calculation](bands/certify_masks.cpp), [integer bounds](bands/check_six.py) and a one-dimensional heat estimate. After taking sixth powers the resulting upper bound for the normalized sum is $0.271368$, apart from finitely many starting levels. This forces convergence. The finite calculation and written proof use no external Diophantine input.
 
+[Uniform real frequencies](bands/INTERIOR.md) bounds the transform of a parity digit with prescribed count at every real phase. If either the depth at zero or the depth after multiplication by $3^k$ lies T bits inside its indicated range, the bound is $O(T^{-1/2})$. Near bias one third the proof uses just the summable pure-phase estimates and conditioning at a deterministic date.
+
 [Interval calculation](bands/INTERVAL.md) gives, for each $p\in[.19,1/3]$, a finite even d for which both dyadic summability and $d H_2(p)>2(d-1)p\log_2 3$ hold. The [integer check](bands/check_interval.py) reuses the same finite mask bounds at bias one third.
 
 [Low orders](bands/SMALL.md) with a [second integer certificate](bands/check_small.py) gives the quantitative bound $\sum_{\xi\ne0}|\widehat\eta_{1/3}(\xi)|^6<1/250$. At every precision the probability of every residue for a sum of six independent binary starts with arbitrary odd coefficients lies within $0.4\%$ of uniform.
