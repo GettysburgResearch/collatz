@@ -50,3 +50,7 @@ Thus the least launch m attaining $h_i$ wins at **shortest clock, then smallest 
 [cl]: https://github.com/GettysburgResearch/collatz/blob/c47976b92804bc5cba8504d6ce9405892adf6564/research/circuit-memory-20261220/CLOCKS.md
 [in]: https://github.com/GettysburgResearch/collatz/blob/53e2364c888d9e88967a981e0a744b37adb21180/research/complexity-20261220/incoming/README.md
 [signed]: https://github.com/GettysburgResearch/collatz/blob/53e2364c888d9e88967a981e0a744b37adb21180/research/complexity-20261220/incoming/SIGNED.md
+
+## 3. Formal scope
+
+[Align.lean](Align.lean) proves **IncomingClock.aligned** over the natural numbers. Its E and Q are the shortcut iterate and odd count. It uses B and z as existential variables, with odd unit z and the strict comparison cross-multiplied over the naturals. It proves both directions of (1) for every A with positive odd count, even allowing an arbitrary endpoint. At an odd endpoint of an odd start this is exactly the test above, by grouping each odd step with the following halvings. The formal proof of the strict shift uses an inequality on nonnegative integers in place of the negative extension. The auxiliary theorem **prepend** checks the bound of four shortcuts per prepended odd departure. The slope argument and the existence of permanent phase winners are separate written inputs. Use Lean 4.24.0 and the mathlib revision specified in [Checks](../adjacent/CHECKS.md).
