@@ -53,3 +53,24 @@ minimality.
 [Existence.lean](Existence.lean) proves *existsPermanent*, with uniqueness
 from *uniqueWin*. Both proofs use only finite orbits for comparisons.
 In particular one never subtracts two divergent infinite gains on a cycle.
+
+## The two phases of the trivial cycle
+
+[Basin.lean](Basin.lean) proves *reduction*. **All positive integers reach 1
+if and only if 1 and 2 are the only permanent starts.**
+
+Here is a useful quantitative comparison, also checked there. At the
+same time and endpoint a different positive start has score at least
+$4/3$ times that of 1, or $6/5$ times that of 2, respectively. For
+$x>2$ we have $L_{t+1}(x)\ge(9/5)L_t(Tx)$, while the one-step
+multipliers at 1 and 2 are $3/2$ and 2. For the first comparison,
+$Tx=2$ forces $x=4$ among the alternatives and gives exactly $4/3$.
+Otherwise the previous margin gives $(9/5)(6/5)/(3/2)\ge4/3$.
+For the second, only $x=2$ maps to 1 and $(9/5)(4/3)/2=6/5$.
+This proves both margins inductively starting with time zero.
+
+Thus 1 and 2 are permanent. Any start reaching 1 meets one of the two
+at a common date, so a permanent such start equals 1 or 2. Conversely
+every positive start eventually enters the units, as its first odd
+step suffices. If the only permanent starts are 1 and 2, class existence
+then gives convergence.
