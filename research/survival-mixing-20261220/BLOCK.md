@@ -81,3 +81,17 @@ $$
 for any chosen $v\in\{1,4,5,7\}$ in place of its residue 5. The same $1/9+o(1)$ calculation and bounded multiplicity give (1). This proof uses the trajectory and estimate of Share, not a distribution hypothesis on the permanent optimizers.
 
 For comparison, [PR 251, Fourier](https://github.com/GettysburgResearch/collatz/blob/d78dda3d0145b3c4ed37572f47dfcb0df11d27d3/research/inverse-circuits-20261220/mixing/FOURIER.md) gives another route to the relative mixing estimate, using a two-directional encoding with loop removal and allowing general biases. [Its ancestor estimate](https://github.com/GettysburgResearch/collatz/blob/d78dda3d0145b3c4ed37572f47dfcb0df11d27d3/research/inverse-circuits-20261220/mixing/ANCESTORS.md) also gives the leading-cell rate. The gap argument here uses the critical bias. [Ancestors](ANCESTORS.md) also keeps a specified rare future word in relative error, and the present application uses the clock table of [Profile](PROFILE.md). The two analytic proofs have overlapping conclusions and neither depends on the other.
+
+## 5. Exhaustive finite diagnostic
+
+Run **python3 -B check_block.py**. For each growth survivor in the entire stated range the script enumerates the inverse tree of its endpoint through $m+4$. It includes non-units in the deadline and height tests, minimizes the synchronous score directly over units, and checks every optimizer also by the separate update rule of PR 250. The height column counts (2) in [Floor](FLOOR.md) at $r=0,P=2,D=256$, separately from the deadline. The block column counts all properties in §1, including the deadline.
+
+| Bits $n$ | Steps $m$ | Growth | Height | Deadline | Block | 1 | 4 | 5 | 7 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 10 | 64 | 64 | 46 | 20 | 6 | 6 | 5 | 3 |
+| 14 | 14 | 734 | 734 | 436 | 194 | 51 | 51 | 49 | 43 |
+| 14 | 17 | 528 | 528 | 321 | 133 | 29 | 38 | 38 | 28 |
+| 16 | 16 | 2114 | 2114 | 1363 | 600 | 138 | 160 | 151 | 151 |
+| 16 | 20 | 1676 | 1668 | 986 | 437 | 100 | 116 | 108 | 113 |
+
+The last four columns split the block by $y\bmod9$. The first examples in the last row are $91,31,671,871$ in that order. This checks definitions and the finite optimizer. These ratios are not estimates of an asymptotic constant.
