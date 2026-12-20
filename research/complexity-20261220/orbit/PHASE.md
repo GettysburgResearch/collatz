@@ -144,7 +144,7 @@ Iterate the unit shifts. For $r=3^v2^{-u}$ with $|\log_2 r|\le1$,
 apply (2) to $J$ and $rJ$. Reindex the latter by $(k+u,q+v)$,
 so the two remaining intervals agree exactly. This gives
 $$
- \|F(rJ)-\tau_d F(J)\|_1\ll
+ \|F(rJ)-\tau_{-d} F(J)\|_1\ll
              (|u|+|v|)/\sqrt w+O_A(w^{-A}).
 $$
 On the other hand the two initial uniform laws differ by
