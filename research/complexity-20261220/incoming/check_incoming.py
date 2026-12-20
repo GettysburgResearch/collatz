@@ -54,14 +54,33 @@ def fixed(num):
     return f"{num//SCALE}.{num%SCALE:012d}"
 
 
+def log_extra(num, den):
+    """Enclose SCALE*log(1+num/den) by twice the atanh series."""
+    require(0 < 3*num <= den, "increment outside log range")
+    # w = num/(2*den+num) <= 1/7, so successive terms shrink by >= 49.
+    p, q = num, 2*den+num
+    r, s = 2*SCALE*p, q
+    total = k = 0
+    while True:
+        term = r // ((2*k+1)*s)
+        if term == 0:
+            return total, total+k+2
+        total += term
+        k += 1
+        r *= p*p
+        s *= q*q
+
+
 def run(depth):
     prev = {1: (0, 0), 2: (0, 0)}
     modulus = 3
-    print("n unit_rows switches distinct_jump_types lower_sum upper_sum")
+    print("n unit_rows switches distinct_jump_types lower_sum upper_sum "
+          "lower_log_product upper_log_product")
     for n in range(1, depth+1):
         table = {}
         jumps = Counter()
         lower = 0
+        log_low = log_high = 0
         launches = set()
         for y in range(1, 6*modulus, 2):
             if y % 3 == 0:
@@ -87,16 +106,24 @@ def run(depth):
             require((16*diff) >= (3**(n-1) << a), "lower increment bound")
             require(diff <= (3**(n-1) << b), "upper increment bound")
             lower += (SCALE * diff) // (y << (a+b))
+            den = ((y << a)-u) << b
+            if y == 1:
+                require(3*diff == den, "trivial cycle factor")
+            lo, hi = log_extra(diff, den)
+            log_low += lo
+            log_high += hi
             if a > b:
                 require(a-b <= 4 and forward(x, 1) == (old, a-b), "real step")
+                require(3*x*diff == den, "real step pressure")
             else:
                 r = b-a
                 c = old - ((3*x) << r)
                 require(0 < c < (1 << r) and c % 2 and c % 3, "bad switch")
+                require((3*x << r)*diff == den*c, "switch pressure")
                 jumps[(r, c)] += 1
         require(len(table) == 2 * modulus, "unit coverage")
         print(n, len(table), sum(jumps.values()), len(jumps), fixed(lower),
-              fixed(lower+len(table)))
+              fixed(lower+len(table)), fixed(log_low), fixed(log_high))
         if n == depth:
             print("switch counts", sorted(jumps.items()))
         prev = table

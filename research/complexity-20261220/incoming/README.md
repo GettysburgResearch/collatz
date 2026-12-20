@@ -5,6 +5,10 @@ optimization on the trit table. It counts escape components with explicit
 weights that require no density theorem. Its vanishing is open. Extra
 positive cycles are invisible to this particular limit.
 
+**Stronger form.** [The product test](PRODUCT.md) uses the same finite
+tables to detect **both** obstructions. The target limit is exactly
+$4/3$ if and only if every positive orbit reaches 1.
+
 The starting point is [Banthia's use of competing short incoming
 histories](../sources/cycles/README.md). We let the depth go to infinity,
 compare at the real multiplier $3$ and optimize over arrivals with exactly
