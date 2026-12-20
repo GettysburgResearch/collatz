@@ -30,9 +30,25 @@ The statement uses *Block* for the actual joint minima at the listed
 times. The odd gap is forced by the intermediate minima since a
 direct odd predecessor beats a doubling.
 
+## Exponentially many distinct starts
+
+The Lean statement allows **every** $u=24c+1$ with $c\ge0$ in place
+of $u=1$. Set $y=2^k u-1$ and use $A_i=3^i u-1$.
+The same three conclusions hold at $t=k+m$. The bit length now
+includes the bits needed for $u$.
+
+Take $m=2a$ with $a\ge2$, and $1\le u<2^a$ in this progression.
+This gives $\lceil(2^a-1)/24\rceil$ distinct starts below $2^{9a}$.
+Indeed $u$ is recovered as the odd part of $y+1$. Each start has
+bit length $n\le k+a$, so $9t=9(k+2a)\ge10(k+a)\ge10n$.
+Thus at least this many starts pass all three tests for at least
+$10/9$ times **their own** bit length. This is an exponential lower
+bound in the bit budget. It asserts neither a positive fraction nor
+a count at each exact length. See *manyBlocks* and *recover*.
+
 ## Selection
 
-Write $A_i=3^i-1$, $V=E_m(A_{4m})$. Choose the least $k\le4m$ with
+Write $A_i=3^i u-1$, $V=E_m(A_{4m})$. Choose the least $k\le4m$ with
 
 $$
           E_m(A_k)=V,\qquad k+Q_m(A_k)=4m+Q_m(A_{4m}).            \tag{1}
@@ -44,10 +60,10 @@ $O(m)$ working bits. The choice is a specialization of the successful
 deletion rule of [#252][pairs].
 
 **Every positive even exponent can be shortened here.**
-For $k=2i+2$, write $3^{2i+1}=8v+3$. The two starts
+For $k=2i+2$, write $3^{2i+1}u=8v+3$ using $u\equiv1\bmod8$. The two starts
 $A_k=24v+8$ and $A_{k-1}=8v+2$ meet at $6v+2$ after two
 steps, with counts 0 and 1. Thus (1) would persist at $k-1$.
-The selected $k$ is odd, giving $y\equiv1\bmod3$.
+The selected $k$ is odd, giving $y\equiv1\bmod3$ since $u\equiv1\bmod3$.
 
 ## The suffix estimate
 
@@ -76,7 +92,7 @@ comparison and $2^t V/3^{k+q}<y+2$ hold.
 Every $z$ with $E_j z=V$ and $j\le m$ satisfies
 
 $$
-            3^k-1\le 2^m V<3^m(z+1).
+            3^k u-1\le 2^m V<3^m(z+1).
 $$
 
 But $3^m2^k<3^k$ since $k\ge3m$ and $3\cdot2^3<3^3$. Thus
@@ -87,7 +103,7 @@ first $k$ steps are odd. It also supplies the floor hypothesis of
 ## The last residue case
 
 At time $t$ the largest count is $k+q$. Equality is possible only
-at $y$, since the other candidate $y+1$ reaches 1 after $k$ steps,
+at $y$, since the other candidate $y+1$ reaches $u\le y$ after $k$ steps,
 contradicting the suffix floor. At $t+1$ the count bound still
 holds, since $y\equiv1\bmod3$ has no direct odd predecessor.
 Therefore the first update gives $2y$. For $y\bmod9=1,4$ the
@@ -103,7 +119,7 @@ This proves claim 3 by [the update calculation](CLOCK.md).
 ## Concrete checks
 
 [The selector](mersenne.py) replays the optimizer for $3\le m\le64$,
-with full inverse checks for $3\le m\le6$. The last row here was
+with full inverse checks for $3\le m\le6$. It also checks every one of the 43 odd factors in the progression for $a=10$. The table uses $u=1$. The last row here was
 checked by selection and forward iteration, without inverse enumeration.
 
 | $m$ | $k$ | $y\bmod9$ | $t$ | $b$ |

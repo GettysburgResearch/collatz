@@ -142,26 +142,58 @@ theorem finiteBlock {y n : ℕ} (hy : 2 < y) (trit : y%3 = 1) (c : AllCapped n y
   · norm_num; exact p4
   · norm_num; exact p8
 
-theorem longBlocks (m : ℕ) (hm : 3 ≤ m) :
+theorem longBlocks (c m : ℕ) (hm : 3 ≤ m) :
     ∃ k, 3*m ≤ k ∧ k ≤ 4*m ∧ k%2 = 1 ∧
-      (∀ i, 0 < i → i ≤ k+m → X k < E i (X k)) ∧
-      (∀ j ≤ k+m, ∀ z, E j z = E (k+m) (X k) → X k ≤ z) ∧
-      Block (k+m) (X k) := by
-  obtain ⟨k,sel,hk,lb,nd⟩ := select m hm
-  have p := tight hm sel
-  have cap := (cappedIff (xEq k) (mEq k) p).mpr nd
-  have cl := closed (xEq k) (mEq k) p
-  obtain ⟨odd,trit⟩ := modX hk
-  have h := early (m:=m) (by omega) lb
-  have e := (joined (xEq k) (mEq k) m).1
-  have f : FloorAt k m (X k) := fun z he => h m le_rfl z (he.trans e)
-  have diff : E (k+m) (X k+1) ≠ E (k+m) (X k) := by
-    simpa using floorPad (xEq k) f (k:=1)
-      (show 1 < 2^k from Nat.one_lt_two_pow (by omega)) (by decide)
-  exact ⟨k,lb,sel.1,hk,strictGrowth (by omega) lb,
-    byDeadline (by omega) (by decide) (xEq k) odd f cap cl
+      (∀ i, 0 < i → i ≤ k+m → X c k < E i (X c k)) ∧
+      (∀ j ≤ k+m, ∀ z, E j z = E (k+m) (X c k) → X c k ≤ z) ∧
+      Block (k+m) (X c k) := by
+  obtain ⟨k,sel,hk,lb,nd⟩ := select c m hm
+  have p := tight c hm sel
+  have cap := (cappedIff (xEq c k) (mEq c k) p).mpr nd
+  have cl := closed (xEq c k) (mEq c k) p
+  obtain ⟨odd,trit⟩ := modX c hk
+  have h := early c (m:=m) (by omega) lb
+  have e := (joined (xEq c k) (mEq c k) m).1
+  have f : FloorAt k m (X c k) := fun z he => h m le_rfl z (he.trans e)
+  have diff : E (k+m) (X c k+1) ≠ E (k+m) (X c k) := by
+    simpa using floorPad (xEq c k) f (k:=1)
+      (show 1 < 2^k from Nat.one_lt_two_pow (by omega)) (uPos c)
+  exact ⟨k,lb,sel.1,hk,strictGrowth c (by omega) lb,
+    byDeadline (by omega) (uPos c) (xEq c k) odd f cap cl
       (fun j hj z he => (h j hj.le z (he.trans e)).le),
-    finiteBlock (largeInput (by omega)) trit cap cl odd diff⟩
+    finiteBlock (largeInput c (by omega)) trit cap cl odd diff⟩
+
+theorem recover {c d i j : ℕ} (e : X c i = X d j) : c = d := by
+  have h : 2^i*U c = 2^j*U d := by rw [← xEq,← xEq,e]
+  have a (p q k l : ℕ) (hl : k ≤ l) (eq : 2^k*U p = 2^l*U q) : p = q := by
+    obtain ⟨r,rfl⟩ := Nat.exists_eq_add_of_le hl
+    rw [pow_add,Nat.mul_assoc] at eq
+    have b := Nat.eq_of_mul_eq_mul_left (by positivity) eq
+    unfold U at b
+    cases r with
+    | zero => rw [pow_zero,one_mul] at b; omega
+    | succ r => rw [pow_succ',Nat.mul_assoc] at b; omega
+  rcases le_total i j with lt|gt
+  · exact a _ _ _ _ lt h
+  · exact (a _ _ _ _ gt h.symm).symm
+
+theorem manyBlocks (a : ℕ) (ha : 2 ≤ a) :
+    ∃ f : ℕ → ℕ, Function.Injective f ∧
+    ∀ c, 24*c+1 < 2^a → f c < 2^(9*a) ∧
+      ∃ n t, f c < 2^n ∧ 10*n ≤ 9*t ∧
+        (∀ i, 0 < i → i ≤ t → f c < E i (f c)) ∧
+        (∀ j ≤ t, ∀ z, E j z = E t (f c) → f c ≤ z) ∧ Block t (f c) := by
+  choose k hk using (fun c => longBlocks c (2*a) (by omega))
+  refine ⟨fun c => X c (k c),fun _ _ h => recover h,?_⟩
+  intro c hu
+  obtain ⟨h1,h2,_,g,b,p⟩ := hk c
+  have l : X c (k c) < 2^(k c+a) := by
+    rw [pow_add]
+    exact (show X c (k c) < 2^(k c)*U c by have := xEq c (k c); omega).trans_le
+      (Nat.mul_le_mul_left _ hu.le)
+  exact ⟨l.trans_le (Nat.pow_le_pow_right (by decide) (by omega)),k c+a,k c+2*a,
+    l, by omega,g,b,p⟩
 
 #print axioms longBlocks
+#print axioms manyBlocks
 end Synchronous

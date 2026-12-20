@@ -24,16 +24,23 @@ theorem remainderBound (m z : ℕ) : 2^m*E m z + 2^m ≤ L m z + 3^m := by
     rw [E,pow_succ',pow_succ',Nat.mul_assoc]
     omega
 
-def M (k : ℕ) := 3^k - 1
-def X (k : ℕ) := 2^k - 1
+def U (a : ℕ) := 24*a+1
+theorem uPos (a : ℕ) : 0 < U a := by unfold U; omega
 
-theorem mEq (k : ℕ) : M k + 1 = 3^k*1 := by
-  have h : 0 < 3^k := by positivity
+variable (c : ℕ)
+
+def M (k : ℕ) := 3^k * U c - 1
+def X (k : ℕ) := 2^k * U c - 1
+
+theorem mEq (k : ℕ) : M c k + 1 = 3^k*U c := by
+  have := uPos c
+  have h : 0 < 3^k*U c := by positivity
   unfold M
   omega
 
-theorem xEq (k : ℕ) : X k + 1 = 2^k*1 := by
-  have h : 0 < 2^k := by positivity
+theorem xEq (k : ℕ) : X c k + 1 = 2^k*U c := by
+  have := uPos c
+  have h : 0 < 2^k*U c := by positivity
   unfold X
   omega
 
@@ -46,14 +53,15 @@ theorem mMod (i : ℕ) : 3^(2*i+1)%8 = 3 := by
     omega
 
 theorem fuse (i m : ℕ) (hm : 3 ≤ m) :
-    E m (M (2*i+2)) = E m (M (2*i+1)) ∧
-    Q m (M (2*i+2))+1 = Q m (M (2*i+1)) := by
-  have h := mMod i
-  let v := 3^(2*i+1)/8
-  have e : M (2*i+1) = 8*v+2 := by unfold M v; omega
-  have f : M (2*i+2) = 24*v+8 := by
+    E m (M c (2*i+2)) = E m (M c (2*i+1)) ∧
+    Q m (M c (2*i+2))+1 = Q m (M c (2*i+1)) := by
+  have h : (3^(2*i+1)*U c)%8 = 3 := by
+    rw [Nat.mul_mod,mMod, show U c%8 = 1 by unfold U;omega]
+  let v := 3^(2*i+1)*U c/8
+  have e : M c (2*i+1) = 8*v+2 := by unfold M v; omega
+  have f : M c (2*i+2) = 24*v+8 := by
     unfold M v
-    rw [pow_succ]
+    rw [pow_succ',Nat.mul_assoc]
     omega
   have a : T (8*v+2) = 4*v+1 := by unfold T; split <;> omega
   have b : T (4*v+1) = 6*v+2 := by unfold T; split <;> omega
@@ -65,31 +73,31 @@ theorem fuse (i m : ℕ) (hm : 3 ≤ m) :
   exact ⟨True.intro,by omega⟩
 
 def Selected (m k : ℕ) :=
-    k ≤ 4*m ∧ E m (M k) = E m (M (4*m)) ∧
-    k+Q m (M k) = 4*m+Q m (M (4*m))
+    k ≤ 4*m ∧ E m (M c k) = E m (M c (4*m)) ∧
+    k+Q m (M c k) = 4*m+Q m (M c (4*m))
 
 theorem select (m : ℕ) (hm : 3 ≤ m) :
-    ∃ k, Selected m k ∧ k%2 = 1 ∧ 3*m ≤ k ∧ ¬Deletion k m 1 (M k) := by
+    ∃ k, Selected c m k ∧ k%2 = 1 ∧ 3*m ≤ k ∧ ¬Deletion k m (U c) (M c k) := by
   classical
-  have hex : ∃ k, Selected m k := ⟨4*m,le_rfl,rfl,rfl⟩
+  have hex : ∃ k, Selected c m k := ⟨4*m,le_rfl,rfl,rfl⟩
   let k := Nat.find hex
-  obtain ⟨le,e,q⟩ := show Selected m k from Nat.find_spec hex
-  have nodel : ¬Deletion k m 1 (M k) := by
+  obtain ⟨le,e,q⟩ := show Selected c m k from Nat.find_spec hex
+  have nodel : ¬Deletion k m (U c) (M c k) := by
     rintro ⟨i,B,hi,hB,he,hq⟩
-    have a := mEq i
-    have b : B = M i := by omega
+    have a := mEq c i
+    have b : B = M c i := by omega
     subst B
-    have min : k ≤ i := Nat.find_min' hex (show Selected m i from
+    have min : k ≤ i := Nat.find_min' hex (show Selected c m i from
       ⟨hi.le.trans le,he.trans e,hq.trans q⟩)
     omega
-  have a := countBound m (M k)
+  have a := countBound m (M c k)
   have hk : 3*m ≤ k := by omega
   refine ⟨k,⟨le,e,q⟩,?_,hk,nodel⟩
   by_contra! he
   obtain ⟨i,hi⟩ : ∃ i, k = 2*i+2 := ⟨k/2-1,by omega⟩
-  obtain ⟨f,g⟩ := fuse i m hm
+  obtain ⟨f,g⟩ := fuse c i m hm
   apply nodel
-  refine ⟨2*i+1,M (2*i+1),by omega,mEq _,?_,?_⟩
+  refine ⟨2*i+1,M c (2*i+1),by omega,mEq c _,?_,?_⟩
   · rw [hi,f]
   · rw [hi]
     omega
@@ -115,29 +123,29 @@ theorem increase {a b k : ℕ} (h : 3^a*b < 4^a) (hk : a ≤ k) :
   exact (Nat.mul_lt_mul_of_pos_right h (by positivity)).trans_le
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by decide) _))
 
-theorem tight {m k : ℕ} (hm : 3 ≤ m) (sel : Selected m k) :
-    Narrow k m (M k) := by
+theorem tight {m k : ℕ} (hm : 3 ≤ m) (sel : Selected c m k) :
+    Narrow k m (M c k) := by
   obtain ⟨le,_,q⟩ := sel
-  obtain ⟨a,ha⟩ := Nat.exists_eq_add_of_le (countBound m (M k))
+  obtain ⟨a,ha⟩ := Nat.exists_eq_add_of_le (countBound m (M c k))
   have sl : 3^k*(3^a+1) < 4^k := by
     by_cases h : 3 ≤ a
     · exact increase (geometric a h) (by omega)
     · have e := increase (k:=k) (a:=9) (b:=10) (by decide) (by omega)
       have b : 3^a ≤ 9 := show 3^a ≤ 3^2 from Nat.pow_le_pow_right (by decide) (by omega)
       exact (Nat.mul_le_mul_left _ (show 3^a+1 ≤ 10 by omega)).trans_lt e
-  have aux : 3^k * (3^m + 3^Q m (M k)) < 4^k * 3^Q m (M k) := by
-    have b := Nat.mul_lt_mul_of_pos_right sl (show 0 < 3^Q m (M k) by positivity)
-    rw [show 3^m = 3^Q m (M k)*3^a by rw [← pow_add,← ha]]
+  have aux : 3^k * (3^m + 3^Q m (M c k)) < 4^k * 3^Q m (M c k) := by
+    have b := Nat.mul_lt_mul_of_pos_right sl (show 0 < 3^Q m (M c k) by positivity)
+    rw [show 3^m = 3^Q m (M c k)*3^a by rw [← pow_add,← ha]]
     convert b using 1
     ring
   intro W e
   have b := remainderBound m W
   have two : 0 < 2^m := by positivity
   rw [e] at b
-  have c := Nat.mul_le_mul_left (3^k)
-    (show 2^m*E m (M k)+3^Q m (M k) ≤ L m W + (3^m+3^Q m (M k)) by omega)
-  rw [Nat.mul_add (3^k) (L m W)] at c
-  exact c.trans_lt (Nat.add_lt_add_left aux _)
+  have ct := Nat.mul_le_mul_left (3^k)
+    (show 2^m*E m (M c k)+3^Q m (M c k) ≤ L m W + (3^m+3^Q m (M c k)) by omega)
+  rw [Nat.mul_add (3^k) (L m W)] at ct
+  exact ct.trans_lt (Nat.add_lt_add_left aux _)
 
 theorem expFloor {m k : ℕ} (hm : 0 < m) (hk : 3*m ≤ k) :
     3^m*2^k < 3^k := by
@@ -149,10 +157,10 @@ theorem expFloor {m k : ℕ} (hm : 0 < m) (hk : 3*m ≤ k) :
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by decide) _))
 
 theorem early {m k : ℕ} (hm : 0 < m) (hk : 3*m ≤ k) :
-    ∀ j ≤ m, ∀ z, E j z = E m (M k) → X k < z := by
+    ∀ j ≤ m, ∀ z, E j z = E m (M c k) → X c k < z := by
   intro j hj z e
-  have a := linear m (M k)
-  have lo : M k ≤ 2^m*E m (M k) :=
+  have a := linear m (M c k)
+  have lo : M c k ≤ 2^m*E m (M c k) :=
     (Nat.le_mul_of_pos_left _ (by positivity)).trans a
   have high : 2^j*E j z < 3^j*(z+1) := by
     have b := remainderBound j z
@@ -163,19 +171,20 @@ theorem early {m k : ℕ} (hm : 0 < m) (hk : 3*m ≤ k) :
     omega
   rw [e] at high
   obtain ⟨d,hd⟩ := Nat.exists_eq_add_of_le hj
-  have up : 2^m*E m (M k) < 3^m*(z+1) := by
+  have up : 2^m*E m (M c k) < 3^m*(z+1) := by
     rw [show 2^m = 2^d*2^j by rw [← pow_add, Nat.add_comm,← hd],
         show 3^m = 3^d*3^j by rw [← pow_add, Nat.add_comm,← hd],
         Nat.mul_assoc,Nat.mul_assoc]
     exact (Nat.mul_lt_mul_of_pos_left high (by positivity)).trans_le
         (Nat.mul_le_mul_right _ (Nat.pow_le_pow_left (by decide) _))
   by_contra! hz
-  have l := (Nat.mul_le_mul_left (3^m) (show z+1 ≤ 2^k by have := xEq k;omega)).trans_lt
-    (expFloor hm hk)
-  have := mEq k
+  have d' := Nat.mul_lt_mul_of_pos_right (expFloor hm hk) (uPos c)
+  rw [Nat.mul_assoc] at d'
+  have l := (Nat.mul_le_mul_left (3^m) (show z+1 ≤ 2^k*U c by have := xEq c k;omega)).trans_lt d'
+  have := mEq c k
   omega
 
-theorem modX {k : ℕ} (odd : k%2 = 1) : X k%2 = 1 ∧ X k%3 = 1 := by
+theorem modX {k : ℕ} (odd : k%2 = 1) : X c k%2 = 1 ∧ X c k%3 = 1 := by
   obtain ⟨i,hi⟩ : ∃ i, k = 2*i+1 := ⟨k/2,by omega⟩
   have a : 2^(2*i+1)%3 = 2 := by
     clear hi odd
@@ -186,29 +195,33 @@ theorem modX {k : ℕ} (odd : k%2 = 1) : X k%2 = 1 ∧ X k%3 = 1 := by
       rw [show 2*(i+1)+1 = (2*i+1)+2 by omega,pow_add]
       norm_num
       omega
-  have b := xEq k
+  have b := xEq c k
   rw [← hi] at a
   have d : 2^k%2 = 0 := by rw [hi,pow_succ];omega
+  have f : (2^k*U c)%3 = 2 := by
+    rw [Nat.mul_mod,a,show U c%3 = 1 by unfold U; omega]
+  have g : (2^k*U c)%2 = 0 := by rw [Nat.mul_mod,d];simp
   omega
 
 theorem strictGrowth {m k : ℕ} (hm : 0 < m) (hk : 3*m ≤ k)
-    (i : ℕ) (hi : 0 < i) (le : i ≤ k+m) : X k < E i (X k) := by
+    (i : ℕ) (hi : 0 < i) (le : i ≤ k+m) : X c k < E i (X c k) := by
   by_cases a : i ≤ k
   · obtain ⟨d,hd⟩ := Nat.exists_eq_add_of_le a
-    have init : X k+1 = 2^i*2^d := by rw [xEq,← pow_add,← hd,mul_one]
+    have init : X c k+1 = 2^i*(2^d*U c) := by rw [xEq,← Nat.mul_assoc,← pow_add,← hd]
     have h := (initialRun init).1
     have g := Nat.mul_lt_mul_of_pos_right (Nat.pow_lt_pow_left
-      (by decide : 2 < 3) hi.ne') (show 0 < 2^d by positivity)
+      (by decide : 2 < 3) hi.ne') (show 0 < 2^d*U c by have := uPos c; positivity)
     omega
   · obtain ⟨l,hl⟩ := Nat.exists_eq_add_of_le le
-    apply early hm hk l (by omega)
-    have b := (joined (xEq k) (mEq k) m).1
+    apply early c hm hk l (by omega)
+    have b := (joined (xEq c k) (mEq c k) m).1
     rw [hl,(splitClock i l _).1] at b
     exact b
 
-theorem largeInput {k : ℕ} (h : 2 ≤ k) : 2 < X k := by
+theorem largeInput {k : ℕ} (h : 2 ≤ k) : 2 < X c k := by
   have a : 4 ≤ 2^k := show 2^2 ≤ 2^k from Nat.pow_le_pow_right (by decide) h
-  have := xEq k
+  have := xEq c k
+  have b := Nat.le_mul_of_pos_right (2^k) (uPos c)
   omega
 
 #print axioms tight

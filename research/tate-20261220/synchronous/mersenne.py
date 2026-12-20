@@ -2,22 +2,22 @@
 from clock import history, run, tree
 
 
-def choose(m):
+def choose(m, u=1):
     """Least matching exponent. Scanning below 3*m is unnecessary by the count."""
-    assert m >= 3
+    assert m >= 3 and u > 0 and u % 24 == 1
     r = 4*m
-    v, q = run(3**r-1, m)
+    v, q = run(u*3**r-1, m)
     for k in range(3*m, r+1):
-        if run(3**k-1, m) == (v, q+r-k):
+        if run(u*3**k-1, m) == (v, q+r-k):
             assert k % 2
             return k, v, q+r
     raise AssertionError("initial exponent always matches")
 
 
-def example(m, inverse=False, optimize=True):
-    k, v, q = choose(m)
+def example(m, inverse=False, optimize=True, u=1):
+    k, v, q = choose(m, u)
     t = k+m
-    y = 2**k-1
+    y = u*2**k-1
     b = 4 if y % 9 == 7 else 2
     z = ((y << b)-1)//3
     assert y % 9 in (1, 4, 7) and z > y and z % 2 and z % 3
@@ -76,6 +76,14 @@ def three_horizons():
 
 if __name__ == "__main__":
     three_horizons()
+    a = 10
+    seen = set()
+    for u in range(1, 2**a, 24):
+        k, _, t, _, _ = example(2*a, u=u)
+        y = u*2**k-1
+        assert y not in seen and y < 2**(9*a) and 10*y.bit_length() <= 9*t
+        seen.add(y)
+    print("distinct generalized examples", len(seen))
     print("m k y%9 deadline gap endpoint_bits")
     for m in range(3, 65):
         data = example(m, inverse=m <= 6)
