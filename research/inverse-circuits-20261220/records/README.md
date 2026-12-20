@@ -14,6 +14,8 @@ $$
 $$
 There is no terminal condition. Every failure forces $p<1$. Splitting at $2^{m^3}/(m^3\,3^{(m^3+m^2)/2})$ separates the other-cycle density below from the escape density above, with the same factor. Each word below this threshold already witnesses a nontrivial cycle. At the other end of **the identical list**, the sum of $1/(2^{m^3}-x)$ tends to $\log(4/3)$ independently of the conjecture. Thus a method that only sees the magnitudes of the Fourier coefficients of the residue list cannot distinguish the two cases.
 
+The [frequency calculation](BAND.md) localizes the signed difference to a single band with $\log_2 a=(\log_2 3)t/2+O(h)$. After its normalization, this band has a strictly positive limiting contribution even if Collatz fails.
+
 The difference from [PR 248, Bridge][bridge] is the use of one first passage of the centered odd count to measure all failures, followed by a separation by ordinary size. A proof of decay of the positive reciprocal sum, even on one unbounded subsequence, is missing. The computations below give no numerical evidence for claiming that decay.
 
 ## Reading order
@@ -43,7 +45,7 @@ python -B check_ballot.py --long
 
 * Flux checks three scores, the exact last-block identity at 24 endpoints per score through time 20, and the terminal partition through 16,384. At score $11t-20Q_t$ the input 13,255 reaches 1 at time 174 and first gets a positive score at 282.
 * Octaves checks 8,162 exact path weights, interval coverings, and record time plus terminal time through the octave starting at 65,536. Tilt compares finite signed measures and the cut expansion with exact fractions at three biases.
-* Five compares every residue with direct parity enumeration up to $5m=20$, checks first arrival sums through time 12 and evaluates the size window for $N\le6$. Ballot compares both signs to direct trajectories at every compatible height through time 13. The trigonometric finite identity gets a floating point sanity check through time 7. The longer runs use reversed positive suffixes for complete word enumeration. For each printed integer lower sum add the number of words for an upper bound, then divide by $2^{64}$.
+* Five compares every residue with direct parity enumeration up to $5m=20$, checks first arrival sums through time 12 and evaluates the size window for $N\le6$. Ballot compares both signs to direct trajectories at every compatible height through time 13. The trigonometric finite identity gets a floating point sanity check through time 7. The band kernel gets a separate numerical check at modulus 257. The longer runs use reversed positive suffixes for complete word enumeration. For each printed integer lower sum add the number of words for an upper bound, then divide by $2^{64}$.
 
 | Length t | Height h | Ballot words | Sum from zero | Sum from the other end |
 |---:|---:|---:|---:|---:|

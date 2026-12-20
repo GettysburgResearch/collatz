@@ -71,6 +71,22 @@ def check(t, h):
             assert abs(rhs-1/tan(pi*x/n)) < 1e-9
 
 
+def check_band():
+    # Floating checks of the finite kernel only. Use arbitrary small bandwidths.
+    n, low, high = 257, 8, 96
+    def d(a, b):
+        return 2*max(0, 1-a/(2*b))-max(0, 1-a/b)
+    for x in range(1, n):
+        u = pi*x/n
+        def fejer(b):
+            return pi/n*(1/tan(u)-sin(2*b*u)/(2*b*sin(u)**2))
+        def plateau(b):
+            return 2*fejer(2*b)-fejer(b)
+        value = 2*pi/n*sum((d(a, high)-d(a, low))*sin(2*a*u)
+                           for a in range(low+1, 2*high))
+        assert abs(plateau(high)-plateau(low)-value) < 1e-10
+
+
 def factor(x, t, h):
     # Scan up to first hit of 1 so all records above 2 are known.
     y = z = x
@@ -94,6 +110,7 @@ def factor(x, t, h):
 
 
 if __name__ == "__main__":
+    check_band()
     for t in range(1, 14):
         for h in range(1+(1-t % 2), t+1, 2):
             check(t, h)
