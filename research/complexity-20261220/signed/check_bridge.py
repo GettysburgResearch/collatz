@@ -87,13 +87,42 @@ def forward(M):
     return table
 
 
+def census():
+    import csv
+    from pathlib import Path
+    with Path(__file__).with_name("bridge.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 80 and 4**80//3**80 == 9887783044
+    unit = 1 << 96
+    # atanh(1/7) = log(4/3)/2. Bound its tail by a geometric series.
+    lo = sum((F(1, (2*i+1)*7**(2*i+1)) for i in range(18)), F())
+    hi = lo + F(49, 48*37*7**37)
+    above = []
+    for m, row in enumerate(rows, 1):
+        assert int(row['m']) == m
+        k, a = int(row['starts']), int(row['floor_weights_96'])
+        f = F(4**m, comb(2*m, m)*unit)
+        if a*f > hi:
+            above.append(m)
+        else:
+            assert (a+k)*f < lo
+        assert abs(float(row['coefficient'])-float(a*f)) < 1e-9
+        assert abs(float(row['ratio_to_target'])-float(a*f/lo)) < 1e-9
+    print("Above the full target", above)
+    assert above == [78, 79, 80]
+    return rows
+
+
 def checks(M=35):
+    rows = census()
     starts = forward(M)
     seen = Counter()
     print("m, valid words, normalized coefficient, fraction of target")
     for m in range(1, M+1):
         values = inverse(m)
         assert values == starts[m]
+        assert len(values) == int(rows[m-1]['starts'])
+        assert sum((1 << 96)//x for x in values) == int(rows[m-1]['floor_weights_96'])
         if m <= 11:
             known, B = words(m)
             assert known == values

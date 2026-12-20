@@ -69,18 +69,18 @@ The [initial import](https://github.com/GettysburgResearch/collatz/commit/ce4dba
 
 ## Verification
 
-From this directory with Python 3.10 or later, the following command runs the 89 self-contained finite checks. It uses no network.
+From this directory with Python 3.10 or later, the following command runs the 112 self-contained finite checks. It uses no network.
 
 ~~~sh
 python3 -B verify.py
 ~~~
 
-With the [pinned Stérin table](sources/computation.md) downloaded locally, and Lean 4.24.0 with the [specified Mathlib environment](lean/README.md) on the search path, the extended command runs 96 checks.
+With the [pinned Stérin table](sources/computation.md) downloaded locally, and Lean 4.24.0 with the [specified Mathlib environment](lean/README.md) on the search path, the extended command runs 119 checks.
 
 ~~~sh
 python3 -B verify.py --table /path/to/a5-constants.csv --lean
 ~~~
 
-[Readout.lean](lean/Readout.lean) verifies the numerical gap from stated program hypotheses. [LastEntrance.lean](lean/LastEntrance.lean) verifies the finite injection compressing an unbounded incoming clock. [Signal.lean](lean/Signal.lean) proves the fixed-source encoding and its gap. [Dip.lean](critical/Dip.lean) verifies the finite exceptional dip and a forced smaller partner. [TwoCounts.lean](lean/TwoCounts.lean) proves three finite statements, including the unconditional later certificate and the exact deadline under the stated sharp correction bound. [Gate.lean](collective/Gate.lean) checks nonlinear readout on ordinary trajectories. The analytic comparisons and the earlier exact two-question descent reduction are outside those formal proofs. The scripts check finite identities, direct examples and specified numerical bounds. For example [check_after.py](space/check_after.py) uses the same low input word at 38,400 bits and observes actual first drops at 43,035 versus 48,475–48,996. The finite trajectory examples alone provide no asymptotic guarantee.
+[Readout.lean](lean/Readout.lean) verifies the numerical gap from stated program hypotheses. [LastEntrance.lean](lean/LastEntrance.lean) verifies the finite injection compressing an unbounded incoming clock. [Signal.lean](lean/Signal.lean) proves the fixed-source encoding and its gap. [Dip.lean](critical/Dip.lean) verifies the finite exceptional dip and a forced smaller partner. [TwoCounts.lean](lean/TwoCounts.lean) proves the unconditional later certificate, the exact deadline and single-bin period test under explicit correction bounds, and the unconditional correspondence between the word congruence and first arrival. [Gate.lean](collective/Gate.lean) checks nonlinear readout on ordinary trajectories. The analytic comparisons and the earlier exact two-question descent reduction are outside those formal proofs. The scripts check finite identities, direct examples and specified numerical bounds. For example [check_after.py](space/check_after.py) uses the same low input word at 38,400 bits and observes actual first drops at 43,035 versus 48,475–48,996. The finite trajectory examples alone provide no asymptotic guarantee.
 
 The recommended review order is [the signed-digit induction](feedback/INTERVALS.md), [conditional entropy](growth/XOR.md), [the backwards block choice](growth/TAIL.md) and [the combined promise](space/SURVIVORS.md). In particular check which bits and counts are exposed before a choice. These are the places where an unjustified independence assumption would change the conclusions.

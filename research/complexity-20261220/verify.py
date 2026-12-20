@@ -100,6 +100,29 @@ response/check_counts.py
 response/check_kernel.py
 response/check_ones.py
 response/check_translate.py
+signed/check_bridge.py
+signed/check_cycles.py
+signed/check_heat.py
+signed/check_law.py
+signed/check_local.py
+signed/check_rate.py
+continuity/check_barrier.py
+continuity/check_bridge.py
+continuity/check_late.py
+continuity/check_records.py
+continuity/check_window.py
+micro/check_micro.py
+micro/check_moving.py
+micro/check_redraw.py
+slope/check_fibres.py
+slope/check_plant.py
+slope/check_point.py
+reverse/check_ray.py
+reverse/check_valuation.py
+survive/check_survive.py
+logic/check_guard.py
+logic/check_machine.py
+logic/check_pairing.py
 """.split()
 
 

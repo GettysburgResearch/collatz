@@ -169,4 +169,3 @@ if __name__ == "__main__":
             n += check(limits, shift)
     assert n > 50
     print("ray regrouping and lap tests passed with", n, "active grouped terms")
-
