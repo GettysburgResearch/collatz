@@ -1,0 +1,22 @@
+Exact lifts checked 32764
+Explicit grade rows through k=60 agree.
+Merged row 11 388 47 5 with all 9 continuation grades
+The finite order reversal has adjusted size six.
+free high bits 256 trials 18000
+k    mean left    mean right    split     scaled split   prediction
+   1   0.93567       0.93644      0.02489      0.20674       0.03212
+  16   0.93567       0.93639      0.08883      0.73789       0.48058
+  48   0.93567       0.93922      0.11500      0.95524       0.94673
+ 128   0.93567       0.93367      0.12111      1.00600       1.00000
+free high bits 1024 trials 18000
+k    mean left    mean right    split     scaled split   prediction
+   1   0.93656       0.93617      0.01294      0.10892       0.01606
+  32   0.93656       0.93578      0.07389      0.62176       0.48058
+  96   0.93656       0.94033      0.11100      0.93404       0.94673
+ 512   0.93656       0.94039      0.11494      0.96723       1.00000
+free high bits 4096 trials 18000
+k    mean left    mean right    split     scaled split   prediction
+   1   0.93922       0.93994      0.00650      0.05693       0.00803
+  64   0.93922       0.93750      0.06450      0.56496       0.48058
+ 192   0.93922       0.94011      0.10956      0.95960       0.94673
+2048   0.93922       0.93539      0.11739      1.02821       1.00000
