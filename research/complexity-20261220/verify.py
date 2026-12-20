@@ -50,6 +50,7 @@ landing/check_bands.py
 landing/check_binary_law.py
 landing/check_clocks.py
 landing/check_landing.py
+landing/check_masks.py
 landing/check_native.py
 landing/check_summary.py
 oracle/check_deadline.py

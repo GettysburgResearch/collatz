@@ -51,7 +51,7 @@ For any positive $x$ and any $j_0$ there is an $n$-bit positive $X$ with a prefi
 $$
  T^r X=x+2^t J,\qquad J\equiv j_0\pmod {2^l}.
 $$
-Every nonempty multiplier within the prefix exceeds one. The lift $J$ may be signed. The state and all its forward images are positive.
+Each multiplier measured from the launch through date $j$, $1\le j\le r$, exceeds one. The lift $J$ may be signed. The state and all its forward images are positive.
 
 **A finite circular cover.** Let $m=3^{13}$. Use the 8,045 words $v$ of length 20 with 13 odd departures whose nonempty prefix multipliers all exceed one. For every integer $e\ge0$ the residues $2^{-e}C(v)\bmod m$ on the circle of circumference $m$ have largest gap at most $(m-1)/2$.
 

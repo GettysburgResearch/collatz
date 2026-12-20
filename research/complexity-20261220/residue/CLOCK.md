@@ -83,7 +83,7 @@ If a hit occurred earlier, the shorter clock already accepted. If no hit has occ
 
 An unsuccessful confirmation at a no-to-yes edge actually proves that the source lies in the basin of a **nontrivial cycle**, by §1. On a convergent source the clock array has just one change. On an escape there is none. This proves correctness of bisection and gives finite certificates for nontrivial cycles if any exist.
 
-All integers in both encoders have length $O(t+h)$ apart from optional arithmetic intermediates of polynomial length. The uniform circuit claims follow from the explicit prefix cover, parallel trials of bounded indices and iterated multiplication and division as in [Records §1](../oracle/RECORDS.md). The nonadaptive scheme just asks all the questions in (2). Bisection uses adaptivity. The source count $Q$ is never computed to choose the queries.
+All integers in both encoders have length $O(t+h)$ apart from optional arithmetic intermediates of polynomial length. The uniform circuit claims follow from the explicit prefix cover, parallel trials of bounded indices and iterated multiplication and division as in [Records §1](../oracle/RECORDS.md). We count question strings. A uniform encoder may pad the field and report the actual bit length, so the oracle always reads the represented integer without leading padding. A circuit model with different gates for every possible input length may need more physical gates. The nonadaptive scheme just asks all the questions in (2). Bisection uses adaptivity. The source count $Q$ is never computed to choose the queries.
 
 ## 4. A single question with a narrow uncertainty interval
 
@@ -103,3 +103,11 @@ In particular $U=1$ gives **one exact question** and the original shifted date. 
 ## 5. Finite checks and limits
 
 [check_clock.py](check_clock.py) uses the [finite prefix list](../oracle/check_deadline.py). It checks 3,005 shifted clocks, including launch lengths 162, 170, 452 and 777 at the exact first hits for sources 27, 993, 837799 and $2^{64}-1$. There are 1,506 direct bisection tests, 1,650 two-question tests for (2) and a separate confirmation test with both true and false endpoints. The replay does not exhibit an escaping source or a nontrivial cycle. The proof for those cases uses the uniform estimates above. The separate [Lean proof](../lean/Signal.lean) treats a wider gap with no reciprocal sum calculation. It does not certify this note.
+
+## 6. A separate one-question tradeoff
+
+Assume the **second** row of Balance, which needs the external delay bound through $D$. At a first hit on date $i$ one must have
+$$
+           1\le2^i/(x3^q)<1.294,\qquad q=Q_i(x).
+$$
+There is at most one candidate among $0\le q\le i$. Reject if absent. Otherwise ask just the initial $y=1$ query of [Records §2](../oracle/RECORDS.md). By its implication (2) and the true-pair construction it detects the pair $(q,1)$ exactly. At a later visit to 1 the product is at least $4/3$ because one lap from 1 already contributes that much. Thus acceptance implies a **first** hit. This is one specified-date query of quadratic length under the cited input. It is separate from the unconditional two linear-length questions above.

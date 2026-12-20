@@ -24,3 +24,11 @@ $$
                           |X|\le K|W| .
 $$
 The theorem `extend` covers a meeting at any earlier target date, `certificate` constructs a pair consisting of the last smaller value and a bounded distance from its first drop, and `unique` proves that such a pair determines its target. The general result `count` works for any map preserving positive integers and satisfying $F(w)\le2w$. The specialization `shortcut_count` discharges those properties for shortcut Collatz. The axioms printed by Lean are contained in the same three listed above. No Subspace Theorem, entropy bound or asymptotic count is formalized in this file.
+
+## The fixed source and the critical dip
+
+[Signal.lean](Signal.lean) checks the implications in [Signal §1](../oracle/SIGNAL.md). In namespace CollatzSignal, the theorem signal uses the stated code conditions, encode supplies an encoded launch, and certificate and fixed_source give the two bounds and the convergence criterion. The criterion uses an existential accepting encoding at each indicated size. The statement that every permitted high word works after the early cutoff follows directly from the pointwise theorem. This file uses elementary estimates instead of an external verification record. It leaves open whether every fixed source ever has an accepting encoding.
+
+[Dip.lean](../critical/Dip.lean) checks the row arithmetic, the one-date dip for lifts under stated incoming conditions and the forced smaller partner of the late label. See [Dip §7](../critical/DIP.md). Both files print their axiom dependencies. They use at most the same three standard axioms as above.
+
+The packet runner with the --lean option invokes all four files separately. It requires the environment described at the top of this note.
