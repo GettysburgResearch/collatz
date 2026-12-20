@@ -119,13 +119,16 @@ def suffix_coordinate(rows):
     return predecessor([r[:4] for r in rows], 0, 1)
 
 
-def example():
+def and_rows(x, y):
     # Word 1, 21122, 11, 21122 on x,y,x,y. Identity unless x=y=1.
-    # Its output label is x AND y. The following two positions both use this
-    # newly computed control, separated by a freely chosen third input.
+    # Its output label is x AND y.
     prefix_shape = [(1, 0), (2, 1), (1, 1), (1, 1), (2, 1), (2, 1),
                     (1, 0), (1, 0), (2, 1), (1, 1), (1, 1), (2, 1), (2, 1)]
+    return [f.ORIGINAL[a*(x, y)[i]][:4] for a, i in prefix_shape]
 
+
+def example():
+    # Both suffix positions use the computed AND with a fresh input between them.
     def suffix(z, b):
         return [f.ORIGINAL[z], f.ORIGINAL[2*b], f.ORIGINAL[z]]
 
@@ -136,7 +139,7 @@ def example():
     observed = {}
     for x, y, b in product(range(2), repeat=3):
         # Encoder has no AND gate. Only the checker below reads x*y.
-        prefix = [f.ORIGINAL[a*(x, y)[i]][:4] for a, i in prefix_shape]
+        prefix = and_rows(x, y)
         target, _ = suffix_coordinate(suffix(0, b))
         seed, n = predecessor(prefix + [wire], target, h)
         observed[x, y, b] = seed

@@ -44,7 +44,7 @@ Necessity is subtraction. Given $Bd-Me=C_1-C_0$, the first arm's prescribed inpu
 
 These are the finite inputs to (1), checked by [wire.py](wire.py). Entries of the last column are the sizes of the full successive reachable sets from 1.
 
-| $k,s$ | $|\mathcal C|$ | $|\mathcal C\bmod M|$ | $|\mathcal D\bmod M|$ | span $A=\max\mathcal D$ | reachable sizes |
+| $k,s$ | $\#\mathcal C$ | $\#(\mathcal C\bmod M)$ | $\#(\mathcal D\bmod M)$ | span $A=\max\mathcal D$ | reachable sizes |
 |---|---:|---:|---:|---:|---|
 | 14,9 | 2002 | 1215 | 19683 | 594301 | 24,105,185,277,388,514 |
 | 18,12 | 18564 | 11522 | 531441 | 33222735 | 66,407,1009 |
