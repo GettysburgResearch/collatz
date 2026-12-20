@@ -51,6 +51,25 @@ def arithmetic():
     print("Power, schedule and composition checks passed")
 
 
+def exact_deadlines():
+    total=0
+    for x in range(1,2049):
+        y=x
+        first=None
+        q=[0]
+        for j in range(17*80+1):
+            if y==1 and first is None:
+                first=j
+            q.append(q[-1]+(y&1))
+            y=(3*y+1 if y&1 else y)//2
+        for k in range(81):
+            actual=first is not None and first<=k+1
+            test=x*3**q[k] <= 2**(k+1) and q[17*k]==q[k]+8*k
+            assert test==actual, (x,k)
+            total+=1
+    print("Exact two-count deadlines",total)
+
+
 def terminal():
     # Huge exact powers of two reach 1 after n halvings.
     for n in (900000,1000000):
@@ -87,6 +106,7 @@ def numerical(n=300):
 
 if __name__=="__main__":
     small()
+    exact_deadlines()
     arithmetic()
     terminal()
     a=numerical(120)

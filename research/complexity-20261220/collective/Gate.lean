@@ -420,5 +420,6 @@ theorem twoProducts : ∀ x y z t : Bool,
   decide +kernel
 
 #print axioms andGate
-#print axioms fourEntry
+#print axioms positiveTargets
+#print axioms twoProducts
 end CollectiveGate

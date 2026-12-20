@@ -12,6 +12,7 @@ The first test takes SmallLoss as a bound on distinct segments.
 The elementary counting proof of that hypothesis, the final small
 table, and the population asymptotics are outside this Lean file.
 The second test later_certificate does not require those inputs.
+The last theorem exact_deadline assumes SharpLoss as stated below.
 -/
 
 namespace TwoCounts
@@ -435,4 +436,104 @@ theorem later_certificate (x n k s l R P : ℕ)
   omega
 
 #print axioms later_certificate
+
+/-- The strictly sharper bound in the earlier written mod-nine argument. -/
+def SharpLoss : Prop :=
+  ∀ x d, (∀ i < d, 2 < f x i) →
+    (∀ i j, i < j → j < d → f x i ≠ f x j) →
+    2^d * f x d < 2 * (x * 3^q x d)
+
+lemma reach_correction (x k : ℕ) : x * 3^q x k ≤ 2^k * f x k := by
+  induction k with
+  | zero => simp [q,f]
+  | succ k ih =>
+    have hs (y : ℕ) : y * 3^(y%2) ≤ 2*T y := by
+      unfold T; split
+      · rename_i h; rw [h, pow_zero]; omega
+      · have h : y%2=1 := by omega
+        rw [h,pow_one]; omega
+    rw [q, pow_add, f, pow_succ, ← Nat.mul_assoc]
+    calc
+      _ ≤ 2^k * f x k * 3^(f x k%2) := Nat.mul_le_mul_right _ ih
+      _ = 2^k * (f x k*3^(f x k%2)) := by ring
+      _ ≤ 2^k * (2 * T (f x k)) := Nat.mul_le_mul_left _ (hs _)
+      _ = _ := by ring
+
+lemma terminal_three (x k : ℕ) (h : 3 ∣ f x k) : x=2^k*f x k ∧ q x k=0 := by
+  induction k with
+  | zero => simp [f,q]
+  | succ k ih =>
+    rw [f] at h
+    unfold T at h
+    have he : f x k % 2 = 0 := by split at h <;> omega
+    have hm : 3 ∣ f x k := by split at h <;> omega
+    obtain ⟨hy,hq⟩ := ih hm
+    rw [q, he, hq, f]
+    unfold T
+    rw [if_pos he, pow_succ, Nat.mul_assoc, show 2*(f x k/2)=f x k by omega]
+    exact ⟨hy,rfl⟩
+
+lemma alternating (y k : ℕ) (h : y=1 ∨ y=2) :
+    f y (2*k)=y ∧ q y (2*k)=k := by
+  induction k with
+  | zero => simp [q,f]
+  | succ k ih =>
+    rw [Nat.mul_succ, add, addq, ih.1, ih.2]
+    rcases h with rfl|rfl <;> exact ⟨rfl,rfl⟩
+
+lemma remains (y k : ℕ) (h : y=1 ∨ y=2) : f y k=1 ∨ f y k=2 := by
+  induction k with
+  | zero => exact h
+  | succ k ih =>
+    rcases ih with h1|h2
+    · rw [f,h1]; exact Or.inr rfl
+    · rw [f,h2]; exact Or.inl rfl
+
+/-- Two counts on the unchanged launch decide the deadline k+1.
+Only the displayed distinct-segment estimate SharpLoss is assumed. -/
+theorem exact_deadline (hl : SharpLoss) (x k : ℕ) (hx : 0 < x) :
+    (∃ i ≤ k+1, f x i = 1) ↔
+     x * 3^q x k ≤ 2^(k+1) ∧ q x (17*k) = q x k + 8*k := by
+  constructor
+  · rintro ⟨i,hi,he⟩
+    have h : f x k=1 ∨ f x k=2 := by
+      by_cases hh : i ≤ k
+      · obtain ⟨d,hd⟩ := Nat.exists_eq_add_of_le hh
+        rw [hd, add, he]
+        exact remains 1 d (Or.inl rfl)
+      · rw [show i=k+1 by omega, f] at he
+        unfold T at he
+        split at he <;> omega
+    constructor
+    · rw [pow_succ]
+      exact (reach_correction x k).trans (Nat.mul_le_mul_left _ (by omega))
+    · rw [show 17*k=k+2*(8*k) by omega, addq, (alternating _ (8*k) h).2]
+  · rintro ⟨ha,hb⟩
+    by_contra! hm
+    have hh (i : ℕ) (hi : i ≤ k) : 2 < f x i := by
+      have h1 := hm i (by omega)
+      have h2 : f x i ≠ 2 := by
+        intro h
+        have h3 := hm (i+1) (by omega)
+        rw [f, h] at h3
+        exact h3 rfl
+      have := pos x i hx
+      omega
+    have hg : 100*q x (k+16*k) ≤ 100*q x k + 51*(16*k) := by
+      rw [show k+16*k=17*k by omega, hb]; omega
+    have hn := long_guard x k k hx (fun i hi => hh i (by omega)) hg
+    have hsmall := hl x k (fun i hi => hh i (by omega))
+      (fun i j hi hj => hn i j hi hj (by omega))
+    rw [pow_succ] at ha
+    have h4 : f x k < 4 := Nat.lt_of_mul_lt_mul_left (by
+      show 2^k * f x k < 2^k * 4
+      omega)
+    have h3 : f x k = 3 := by have := hh k le_rfl; omega
+    obtain ⟨hu,hq⟩ := terminal_three x k (by rw [h3])
+    rw [h3] at hu
+    rw [hq, pow_zero, mul_one] at ha
+    have hpos : 0 < 2^k := by positivity
+    omega
+
+#print axioms exact_deadline
 end TwoCounts
