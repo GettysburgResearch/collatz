@@ -45,6 +45,8 @@ Thus in the posterior one can replace F by $E_hF$ at vanishing cost. Conditional
 
 ## 2. Hiding a random, arbitrarily slowly growing number of coordinates
 
+See also [PR #248, Bands](https://github.com/GettysburgResearch/collatz/blob/ff59f446699f8b8036ef4574d1893789112a12a7/research/complexity-20261220/landing/BANDS.md) for the overlapping sparse-hole and sublinear-query conclusions, including arbitrary full-support bands. Here we record the positive fractional degree curve and use the finite resampling identity in the rank construction. [Optimal](OPTIMAL.md) uses Bands to compare arbitrary ordinary binary masks.
+
 Choose a uniform subset C of size $r\le n-1$ from the ordinary ternary positions $1,\ldots,n-1$, independently of the input. Write $D'=|B\setminus\{0\}|$. Reveal **every other coordinate**. Then the expected variance explained by those revealed values is exactly
 $$
            V_n\mathbb E\frac{\binom{n-1-D'}r}{\binom{n-1}r}
