@@ -4,6 +4,8 @@
 
 ## What to review first
 
+The [second pass](mixing/README.md) compares the native launch and its parity history on the same balanced last-step decision. [Skip](mixing/SKIP.md) proposes a parallel algorithm for the exact endpoint on almost all surviving inputs. [Native](mixing/NATIVE.md) uses an odd-count induction to exclude fixed-degree polynomial phase predictors on unconditioned binary inputs. The guide identifies overlapping work in PRs 248, 250 and 252, formalization limits and a small-parameter failure. Its replay instructions use only Python and Lean with Std.
+
 | Topic | Claim and evidence | Main dependency or limit |
 |---|---|---|
 | [Fixed bits and ordinary meetings](LOCAL_LAW.md) | Proposed exact leading constants for the disagreement of ordinary neighbors, fixed displacements and any one fixed bit. Includes the nonmeeting probability with two free clocks. | Source-qualified. Check §3 on full binary blocks and §5 on the angular normalization. Uses PR 248 Renewal, PR 250 Ties and PR 230 Arcsine. |
