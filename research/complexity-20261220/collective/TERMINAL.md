@@ -188,3 +188,20 @@ $$
 Choose $\eta$ with $h(\eta)+c\eta<\epsilon/2$ and substitute $H=2^{(c-\epsilon)w}$. This proves (2). The same proof bounds the probability of the *intersection* of successful prediction with correctness of (1) if some inputs are allowed to fail.
 
 **First missing step.** Large upward gains are possible on ordinary launches. We have no construction that combines this much joint information with the exact output-only interface (1) in polynomial time. A one-bit answer, a suffix leaking additional raw bits, or a seed with general joint preprocessing may avoid this interface entirely.
+
+## 5. Decoding with unrestricted side information in the residue
+
+The general rate in §2 still applies when the residue at the cut can depend on **all the raw bits** and is only decodable on average, provided the representation is close to the number of bits needed. Keep the separate seed shares, let $p=1/\sqrt2$ and $Z=x\wedge y$ so $Z$ is uniform. Define $Y=T^B(X)\bmod 2^R$, dropping (1) altogether. In this section $H(\cdot\mid\cdot)$ denotes conditional Shannon entropy in bits.
+
+For every fixed $\epsilon>0$ there is $a>0$ such that, under the subexponential budget of §1,
+
+$$
+ \Pr\{D\le2^{(1-\epsilon)w}\}
+ \le \frac{H(Y\mid Z)+H(Z\mid Y)}{aw}+2^{-\Omega_\epsilon(w)}. \tag{10}
+$$
+
+To see this, discard the joint outcomes $(y_0,z_0)$ where either conditional probability of one given the other is below $2^{-aw}$. The probability discarded is at most the entropy term by Markov applied to the two nonnegative conditional surprisals. In the retained set, each label occurs with at most $2^{aw}$ partners. Order the partners arbitrarily for each label and record the two ranks. For fixed ranks the relation is a partial matching, hence a partially defined injective code $F(z_0)=y_0$. Apply §2 to each matching, extending to a full injection when $R\ge w$. If $R<w$ use only its domain, inserting the domain indicator into $f_k$ in §2.2. The square sum can only decrease and $N$ still grows exponentially when $R\ge (1-\epsilon/2)w$. For smaller $R$ the right side of (10) already exceeds one for sufficiently small $a$ since $H(Z\mid Y)\ge w-R$. Take $2a$ smaller than the fixed positive rate in (4), using a smaller $\epsilon$ if needed. The union bound over all ranks, counts and predictors gives (10).
+
+In particular suppose $R\le w+o(w)$ and a decoder of the next $R$ parities gets all but $o(w)$ output bits right in expectation. These parities are equivalent to $Y$. The error vector relative to the decoder has entropy at most $w h(o(1))=o(w)$ by subadditivity and concavity, so $H(Z\mid Y)=o(w)$. Also $H(Y\mid Z)\le R-w+H(Z\mid Y)=o(w)$. Thus (3) with $c=1$ holds with probability tending to one, despite arbitrary leakage, errors and nonlinear decoding. If decoding is exact and $R\le w+o(w)$, the exceptional probability is exponentially small. Indeed at most $2^{R-aw}$ decoded labels can have more than $2^{aw}$ possible residues each, and the labels are uniform. Discard those labels and use the same rank argument.
+
+The length restriction matters here. A sufficiently redundant residue could simply reveal the two raw inputs to a decoder.
