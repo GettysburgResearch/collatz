@@ -421,4 +421,3 @@ the diagonal of the same column, using only the B trajectory.
 | 24 | 2753 | 798 | 9 | 930 | 1474 |
 
 These are witnesses, with no optimality claim on dimensions.
-

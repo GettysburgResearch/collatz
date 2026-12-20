@@ -15,6 +15,7 @@ sources/cycles/replay.py
 descent/check_collatz_descent.py
 feedback/check_feedback.py
 feedback/check_first_hit.py
+feedback/check_intervals.py
 growth/check_beyond.py
 growth/check_full.py
 growth/check_linear.py

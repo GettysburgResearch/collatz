@@ -10,6 +10,10 @@
 | Can many configurations return to a thin automatic set? | [RETURNS](RETURNS.md) gives a finite set of possible scales for full-exponent returns at a fixed clock. [WINDOW](WINDOW.md) treats clocks varying up to a positive power of the input integer. Even if intermediate values become small, all distinct return outputs together lose a fixed power of the input count. This uses a lower bound on linear forms in logarithms. |
 | Can a finite-state machine reading the two ends together recognize a closed escape set? | [FOLDED](FOLDED.md) gives a binary dichotomy, including folded languages such as palindromes. Thin closed sets enter a finite core within boundedly many odd departures. Dense folded sets contain arbitrarily large ancestors of each integer prime to three. This adapts geometry from Weaver's rStation 79 and uses the finite merger of Gettysburg PR 130. |
 
+## Uniform parity prediction
+
+[POWER](POWER.md) proves the reciprocal transition bound by splitting groups of signed binary digits. [INTERVALS](INTERVALS.md) sharpens its exponent to $3/10$. Together with [the carry bound](../programs/CARRIES.md), it gives polynomial query and circuit correlation estimates on genuine uniform inputs. Run `python3 -B check_intervals.py` for the rational scalar checks and 27,959 finite group splits.
+
 ## Finite replays
 
 From this directory, with Python 3.10 or later and no additional dependencies, run

@@ -144,4 +144,3 @@ access can eliminate the cost of repeatedly transporting
 information across one boundary. This argument gives no
 matching lower bound there, nor any conclusion about
 convergence, undecidability or intrinsic unpredictability.
-

@@ -114,4 +114,3 @@ if __name__ == "__main__":
     print(" h    tapes   maxima sum_saving")
     for height in range(2, args.height+1):
         check(height)
-

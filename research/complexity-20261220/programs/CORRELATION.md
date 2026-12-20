@@ -7,6 +7,8 @@ $$
 $$
 In particular their success probability is at most $1/2+\exp(-\Omega(\sqrt{\log N}))$. No threshold circuit, general time or arbitrary algorithm lower bound is claimed. The proof only needs the signed-digit split and the carry estimate in SENSITIVITY, plus Boppana's theorem cited there. It does not require a switch compiler, a prefix padding identity or a Collatz orbit conjecture.
 
+A stronger polynomial correlation estimate follows from [POWER](../feedback/POWER.md), replacing §1 below by an adaptive estimate of the mean reciprocal number of binary transitions. The proof here provides a separate route to vanishing correlation.
+
 ## 1. Few sparse dates
 
 Use the transition count $s(z)$ on $d$ bits from SENSITIVITY §1. For integers $H$ tending to infinity, $d\ge H$, put

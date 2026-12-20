@@ -247,4 +247,3 @@ gives infinitely many positive lifts.
 For $h=3$ the words $100$ and $101$ both end at $-1/4$.
 This recovers the first good exit and protects the other branch.
 At $h=9$ already four weights can share $B=125/256$.
-

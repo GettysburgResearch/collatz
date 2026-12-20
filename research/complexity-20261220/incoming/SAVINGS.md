@@ -153,4 +153,3 @@ equal to 2,644. The constants in the asymptotic bounds have
 not been fitted to those data. The replay checks constructions
 and finite identities. Unbounded-time exclusion uses the proof
 in [SIGNED.md](SIGNED.md).
-

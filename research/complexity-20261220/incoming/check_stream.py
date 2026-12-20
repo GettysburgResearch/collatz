@@ -124,4 +124,3 @@ if __name__ == "__main__":
         pool = list(entries.values())
         total = sum(separate(p, q) for p in pool for q in pool if p != q)
         print(m, j, len(pool), total, len(pool)*(len(pool)-1))
-

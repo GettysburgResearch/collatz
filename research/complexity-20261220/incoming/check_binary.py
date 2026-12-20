@@ -85,4 +85,3 @@ if __name__ == "__main__":
     print("m steps cut identity_size min_count_gap min_length_gap")
     for size in (12, 16, 20, 24):
         binary_check(size)
-
