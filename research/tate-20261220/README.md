@@ -2,6 +2,17 @@
 
 **Exploration, 20 December 2026. PROPOSED, pending independent review.** No solution of Collatz, proof of descent, or exclusion of a cycle or escape is claimed. The [starting note](Collatz-Tate-rank-test.md) was imported unchanged in [the first commit](https://github.com/GettysburgResearch/collatz/commit/2be9cca7e3833d663c7ccba9b3ed36ba7df2550a). It pins the December 19 Tate paper and the analytic inputs for the landing test. The other three investigations below use elementary models inspired by packing, amplification and local intersection. They do not import arithmetic geometry theorems.
 
+## Cycle lengths and escaping trajectories
+
+[The fourth pass](flux/README.md) proposes a subexponential
+[cycle period bound](flux/CYCLES.md) in the number of local minima.
+The [exceptional-scale count](flux/SCALES.md) is the main arithmetic
+argument. [Explicit constants](flux/EXPLICIT.md) and
+[enumeration](flux/SEARCH.md) give its consequences.
+[Conditional trit probabilities](flux/UNIFORM.md) and
+[the upper tail](flux/UPPER.md) isolate a remaining first moment
+for escape. Three Lean proofs cover finite steps of the arguments.
+
 ## Permanent minima and explicit finite obstructions
 
 [The third pass](synchronous/README.md) proves a Collatz equivalence and
