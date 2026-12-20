@@ -1,6 +1,6 @@
 # Boolean computation at the critical Collatz slope
 
-**PROPOSED.** 20 December 2026. The new ingredient is a five-state return with an arbitrarily long joint ascent. [Lean](Return.lean) checks its arithmetic for all lifts and lengths. The circuit argument below is on paper. [Exact replay and encoder](critical.py).
+**PROPOSED.** 20 December 2026. The new ingredient is a five-state return with an arbitrarily long joint ascent. [Lean](Return.lean) checks its arithmetic for all lifts and lengths. The combined 59-step instruction and return, the prefix tests, their meaning and their stability on lifts are also checked there. The circuit argument below is on paper. [Exact replay and encoder](critical.py).
 
 Use $T(2x)=x,\ T(2x+1)=3x+2$, $Q_j$ odd departures through $j$ steps, $\lambda=\log_2 3$, $n$ the binary length of an ordinary positive input $X$ without leading zeros. Write $\tau$ for first strict descent below $X$. The critical slope is $1/\lambda$.
 
@@ -57,7 +57,7 @@ For each of the 30 combinations of letter, length and incoming label, every pref
 $$
   2^{32}3^q>2^j,\qquad 3^q<2^{j+39}.
 $$
-The check starts each row independently at its specified anchor plus the corresponding offset. The lifting identity makes this valid within any program. In particular, the score range in the body has width below $72$.
+The check starts each row independently at its specified anchor plus the corresponding offset. The Lean declarations for these computations are `row_prefixes`, `compatible` and `return_prefixes`. Their connection to each prefix of each lifted row is given by `prefix_meaning` and `prefixes_lift`. The lifting identity makes this valid within any program. In particular, the score range in the body has width below $72$.
 
 ## 3. Encode without evaluating
 

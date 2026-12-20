@@ -117,3 +117,134 @@ theorem return_five (i : Fin 5) (l : ℕ) (u v : ℤ)
 
 #print axioms return_five
 end CriticalFive
+
+namespace CriticalFive
+
+-- Three 59-step rows of Stérin, represented by an input anchor,
+-- output anchor and permutation in image notation.
+def rowIn : Fin 3 → ℤ
+  | 0 => 481830689072578523
+  | 1 => 186625194282217882
+  | _ => 183098079513016552
+
+def rowOut : Fin 3 → ℤ
+  | 0 => 13939505713147609
+  | 1 => 5399122598275177
+  | _ => 5297082114779110
+
+def perm : Fin 3 → Fin 5 → Fin 5
+  | 0, i => i
+  | 1, 0 => 1
+  | 1, 1 => 2
+  | 1, 2 => 0
+  | 1, i => i
+  | _, i => i + 1
+
+theorem base_row (j : Fin 3) (i : Fin 5) :
+    run 59 (rowIn j + d i) = (rowOut j + d (perm j i),34) := by
+  match j with
+  | 0 | 1 | 2 =>
+    match i with
+    | 0 | 1 | 2 | 3 | 4 => decide +kernel
+
+-- A literal-controlled letter followed by a tunable ascent.
+theorem letter (j : Fin 3) (i : Fin 5) (l : ℕ) (z u v : ℤ)
+    (hc : 3^(66+l)*u = R+2^68*v)
+    (hj : rowOut j + 3^34*z = -90251439 + 2^(131+l)*u) :
+    run (258+l) (rowIn j + 2^59*z + d i) =
+      (V + 3^43*v + d (p (perm j i)),143+l) := by
+  have a := lift 59 (rowIn j + d i) z
+  rw [base_row] at a
+  change run 59 (rowIn j + d i + 2^59*z) = (rowOut j + d (perm j i) + 3^34*z,34) at a
+  rw [add_right_comm (rowOut j), hj] at a
+  have b := split_run _ _ _ _ _ _ _ a (return_five (perm j i) l u v hc)
+  rw [show 258+l = 59+(199+l) by omega, add_right_comm (rowIn j), b]
+  congr 1
+  omega
+
+#print axioms letter
+end CriticalFive
+
+namespace CriticalFive
+
+-- Exact prefix tests with a/b the multiplier at the current date.
+def inBand (a b : ℕ) : Bool :=
+  decide (b < 2^32 * a ∧ a < 2^39 * b)
+
+def prefixes : ℕ → ℤ → ℕ → ℕ → Bool
+  | 0, _, a, b => inBand a b
+  | n+1, x, a, b =>
+    inBand a b && prefixes n (T x) (if bit x = 0 then a else 3*a) (2*b)
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 2000000 in
+theorem row_prefixes (j : Fin 3) (i : Fin 5) :
+    prefixes 59 (rowIn j + d i) 1 1 = true := by
+  match j with
+  | 0 | 1 | 2 =>
+    match i with
+    | 0 | 1 | 2 | 3 | 4 => decide +kernel
+
+def shortU : ℤ := 98371706917689804521
+def longU : ℤ := 131173204032347543459
+
+theorem compatible :
+    (3^(66+53)*shortU - R) % 2^68 = 0 ∧
+    (3^(66+54)*longU - R) % 2^68 = 0 := by decide +kernel
+
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 2000000 in
+theorem return_prefixes (i : Fin 5) :
+    prefixes 252 (-90251439 + 2^(131+53)*shortU + d i) (3^34) (2^59) = true ∧
+    prefixes 253 (-90251439 + 2^(131+54)*longU + d i) (3^34) (2^59) = true := by
+  match i with
+  | 0 | 1 | 2 | 3 | 4 => decide +kernel
+
+#print axioms row_prefixes
+#print axioms compatible
+#print axioms return_prefixes
+end CriticalFive
+
+namespace CriticalFive
+
+theorem prefixes_lift (n : ℕ) (x z : ℤ) (a b : ℕ) :
+    prefixes n (x + 2^n*z) a b = prefixes n x a b := by
+  induction n generalizing x z a b with
+  | zero => rfl
+  | succ n ih =>
+    have e := lift 1 x (2^n*z)
+    rw [pow_succ', mul_assoc]
+    simp only [pow_one, run, Nat.zero_add, Prod.mk.injEq] at e
+    rw [prefixes, prefixes, e.1, e.2, show 3^(bit x)*(2^n*z) = 2^n*(3^(bit x)*z) by ring, ih]
+
+theorem prefix_meaning (n j : ℕ) (x : ℤ) (a b : ℕ)
+    (h : prefixes n x a b = true) (le : j ≤ n) :
+    inBand (a*3^(run j x).2) (b*2^j) = true := by
+  induction j generalizing n x a b with
+  | zero =>
+    cases n <;> simp [prefixes, run] at h ⊢
+    · exact h
+    · exact h.1
+  | succ j ih =>
+    cases n with
+    | zero => omega
+    | succ n =>
+      simp only [prefixes, Bool.and_eq_true] at h
+      have h1 : run 1 x = (T x,bit x) := by simp [run]
+      have h2 : run j (T x) = ((run j (T x)).1, (run j (T x)).2) := rfl
+      have eq := split_run _ _ _ _ _ _ _ h1 h2
+      rw [Nat.add_comm 1 j] at eq
+      have recH := ih n (T x) _ _ h.2 (by omega)
+      rw [eq, pow_add, pow_succ]
+      change inBand (a*(3^bit x*3^(run j (T x)).2)) (b*(2^j*2)) = true
+      rw [show b*(2^j*2) = 2*b*2^j by ring]
+      have e : a*3^bit x = if bit x = 0 then a else 3*a := by
+        unfold bit
+        split <;> simp
+        ring
+      rw [← mul_assoc, e]
+      exact recH
+
+#print axioms prefixes_lift
+#print axioms prefix_meaning
+end CriticalFive
