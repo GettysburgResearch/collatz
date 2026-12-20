@@ -70,6 +70,29 @@ def exact_deadlines():
     print("Exact two-count deadlines",total)
 
 
+def adaptive():
+    total=0
+    branches=set()
+    for x in range(1,257):
+        b=x.bit_length()
+        seen=(x==1)
+        for k in range(33):
+            q,y=walk(x,k)
+            seen |= (walk(y,1)[1]==1)
+            h=b+k+1
+            J=(-2*pow(3**q,-1,1<<h))%(1<<h)
+            X=x+(J<<k)
+            assert X.bit_length()<=b+2*k+2
+            assert walk(X,k)==(q,y+3**q*J)
+            d=walk(X,k+h)[0]-q
+            assert (d in (0,h))==seen
+            if seen:
+                branches.add(d==h)
+            total+=1
+    assert branches=={True,False}
+    print("Adaptive lifts",total)
+
+
 def terminal():
     # Huge exact powers of two reach 1 after n halvings.
     for n in (900000,1000000):
@@ -107,6 +130,7 @@ def numerical(n=300):
 if __name__=="__main__":
     small()
     exact_deadlines()
+    adaptive()
     arithmetic()
     terminal()
     a=numerical(120)

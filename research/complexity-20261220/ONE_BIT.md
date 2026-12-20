@@ -58,6 +58,8 @@ $$
 $$
 The second count rules out a repeated trajectory of high odd frequency. The first then forces a tiny endpoint. An endpoint of 3 would require every prior step to be even, which violates the first comparison. This reduction uses the [distinct-segment correction bound](residue/BALANCE.md), first row. The 1.692 factor there is stronger than the strict factor 2 needed. It has a written proof and an exact finite replay. There are 165,888 examples of the decision identity in [the check](response/check_counts.py). Oracle query counts say nothing about a faster way to compute $Q_t$.
 
+[Exact §3](response/EXACT.md#two-adaptive-counts-with-no-product-estimate) gives a second version **without the product bound**. It still takes two questions but the second changes the launch using the first answer. It moves the two possible successful endpoints to the residues zero and minus one, so the second count detects them by all even or all odd steps. This is a written elementary proof.
+
 [TwoCounts.lean](lean/TwoCounts.lean) checks three statements in Lean 4.24.
 
 | Theorem | Guarantee | Additional mathematical hypothesis |
