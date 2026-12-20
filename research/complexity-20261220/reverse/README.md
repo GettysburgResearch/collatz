@@ -4,6 +4,8 @@
 
 Use the shortcut $T(2u)=u,\ T(2u+1)=3u+2$, with $Q_j$ counting odd departures through $j$ steps. Put $\gamma=\log_2 3$ and $\eta=.08957$.
 
+[The companion paper](RAY.md) proves weighted summability on the displaced ray, a dyadic upper bound in the middle window and lower bounds at the scale of a specified cycle phase. It also identifies a harmonic coefficient on an interval whose endpoints differ by one lap multiplier. It uses the fixed-slope inverse input in Cycles and is independent of the numerical improvement below.
+
 ## 1. Results and scope
 
 For any interval $I$ of $2^L$ consecutive positive integers, the proposed translated estimate is
@@ -144,7 +146,7 @@ $$
 
 The middle inequality matters for paths with rising pieces. A smaller bias can improve the last comparison while failing the middle one.
 
-For clarity, use mesh $\delta L$ and cut each piece at its minimum of $\gamma Q_j-j$. The retained length in Gaps is $L+m\in[\rho L,(\rho+\delta)L]$. If $U$ is the total rise and $D_-$ is the sum of drops on the retained pieces, selection in Gaps (3) gives $D_-\le(\rho+\delta)(U+\epsilon L)/C_0$. The local collision inequality of Balance uses the displayed moment with this $p,k$ and price $B l_i-d s_i+\theta R_i$ on a piece of length $l_i$, net rise $s_i$ and rise from its minimum $R_i$. Thus the last bound of Gaps §3 on the base-two logarithm of the number in one class is
+For clarity, use mesh $\delta L$ and cut each piece at its minimum of $\gamma Q_j-j$. The retained length in Gaps is $L+m\in[\rho L,(\rho+\delta)L]$. If $U$ is the total rise and $D_-$ is the sum of drops on the retained pieces, selection in Gaps (3) gives $D_-\le(\rho+\delta)(U+\epsilon L)/C_0$. The local collision inequality of Balance uses the displayed moment with this $p,k$ and price $B l_i-d s_i+\theta R_i$ on a piece of length $l_i$, net rise $s_i$ and rise from its minimum $R_i$. Only the local norm inequality in Balance (3) is used here. Its proof for the price in (5) applies at every grade. On the given grade the intercept modulo $2^{l_i}$ is a fixed unit multiple of the launch residue. Reducing integer differences modulo $2^{l_i}$ can only increase their power sum. Dividing the resulting bound from (4) above by the common pair probability to the power $k$ gives the stated price, even at small grades. The separate balancing constraint of Balance (4) is replaced in Gaps by its prefix barrier and the selection of pieces. Thus the last bound of Gaps §3 on the base-two logarithm of the number in one class is
 
 $$
  -m+B(L+m)-(d-\theta)U+dD_-+\epsilon L+O_k(\delta L)+o(L).

@@ -1,6 +1,6 @@
 # A summable upper bound for the displaced count and the middle count
 
-**PROPOSED.** This applies to the actual positive shortcut $T(2u)=u$, $T(2u+1)=3u+2$. The inputs are the distinct-path correction in [Balance, first row](../residue/BALANCE.md), the small verification through 4096, [Renewal (14)](../flip_audit/RENEWAL.md) as used in [Averaging (1)](../signed/AVERAGE.md) and [Cycles (2)](../signed/CYCLES.md), and the strip argument in [Heat](../signed/HEAT.md) for the second conclusion. These are written inputs with the review status of those notes. This argument needs no estimate on an escaping trajectory's speed and no S-adic separation theorem.
+**PROPOSED.** This applies to the actual positive shortcut $T(2u)=u$, $T(2u+1)=3u+2$. For the ray the inputs are the distinct-path correction in [Balance, first row](../residue/BALANCE.md), the small verification through 4096 and [Renewal (14)](../flip_audit/RENEWAL.md) as used in [Averaging (1)](../signed/AVERAGE.md) and [Cycles (2)](../signed/CYCLES.md). The second bound also uses the strip argument in [Heat](../signed/HEAT.md) and [Uniform (1)](../response/UNIFORM.md). These are written inputs with the review status of those notes. This argument needs no estimate on an escaping trajectory's speed and no S-adic separation theorem.
 
 ## 1. The two bounds
 
@@ -11,7 +11,7 @@ $$
   a_{t,j}=R_{t,j}^{-1}\#\{x\in R_{t,j}D: Q_t(x)=j\}
 $$
 
-on integer starts, setting $a_{t,j}=0$ outside $0\le j\le t$. For every fixed $B\ge0$ we obtain
+on integer starts, setting $a_{t,j}=0$ outside $0\le j\le t$. Sections 7 and 8 also locate a phase's contribution on both scales and evaluate a harmonic sum over one lap. For every fixed $B\ge0$ we obtain
 
 $$
  \boxed{\displaystyle
@@ -161,8 +161,6 @@ For $i\le t/2$ use the unrestricted binomial bound, since the change required fr
 
 For $2^d\le t<2^{d+1}$ bound (9) by $O_B(2^{-d/2}\exp(-c'_B i^2/2^d))$. Summing this last quantity times $d$ over $d\ge1$ gives $O_B(\log(2i)/i)$ by splitting at $2^d=i^2$. Therefore (8) gives (2), with a convergent separate contribution from the errors and the initial row.
 
-[check_ray.py](check_ray.py) tests the change of summation in (6), including the moving count, the real interval endpoints and the binomial factors. No finite check here supplies a tail bound for the unweighted series.
-
 
 ## 7. Where a cycle phase contributes
 
@@ -223,3 +221,66 @@ For the middle count use $t'=2m-\ell_i$, $j'=m-a_i$. At $m\ge A_y^2$ the row is 
 
 In either calculation different $i$ at the same $m$ cannot use the same start. The earlier external vertex enters the cycle on its next step and no external vertex belongs to it. Hence the contributions sum, proving (10). The uniform threshold here depends on the constants in the incoming row estimate. No effective cutoff is inferred.
 
+
+## 8. The coefficient for one terminal vertex
+
+This section uses the harmonic averaging argument of [Bridge §§3–4](../signed/BRIDGE.md), including the two-sided visit estimate [Renewal §3.1](../flip_audit/RENEWAL.md). Fix one cycle $C$, now allowing the usual cycle too. Let $p_C$ be its natural basin density, $y\in C$, $\nu=\log(2/\sqrt3)$, $\theta=\theta_C$ and $J=[a,b)$ with $0<a<b<y/1.7$. For $w(u)=1$ or $w(u)=u$, set
+
+$$
+    g_{t,j}(w)=\sum_{\substack{T^tx=y,\ Q_t(x)=j\\x/R_{t,j}\in J}}
+                     \frac{w(x/R_{t,j})}{x},\qquad
+    L_y(J,w)=\lim_m \sqrt{\pi m}\ g_{2m,m}(w).
+$$
+
+Both limits exist and are finite. We claim
+
+$$
+ \begin{aligned}
+     L_y(J,1)&=\nu p_C && \text{if } b/a=e^\theta,\\
+     \left|L_y(J,u\mapsto u)-\nu p_C\frac{b-a}{\theta}\right|
+            &\le 2 b\,\nu p_C &&\text{for every such } J.          \tag{11}
+ \end{aligned}
+$$
+
+For $J=D$ and a nontrivial cycle, the second coefficient is exactly the limit of $\sqrt{\pi m}\,a_{2m,m}(y)$. Thus for a sequence of distinct nontrivial cycles its ratio to $\nu p_C/\theta_C$ tends to $|D|$. Indeed the minima tend to infinity and the distinct-path visit estimate [Gap (3)](../signed/GAP.md) summed on dyadic shells above the minimum gives $\theta_C\to0$. The limit in $m$ here is taken for each fixed vertex first.
+
+To prove (11), fix $x\in\mathcal B_C$ and let $\tau$ be its first visit to $y$. Its **linear** value $\lambda_0=x3^{Q_\tau(x)}2^{-\tau}$ is between $y/1.7$ and $y$ by distinctness of the inputs up to first arrival. The only possible earlier occurrence of 1 is for $y=2$ and $x=1$, when $\lambda_0=3/2$ satisfies the same bounds. Subsequent linear values on visits to $y$ are $\lambda_k=\lambda_0 e^{-k\theta}$. Thus all visits counted in $J$ occur within a bounded delay of $\tau$ depending only on $C,y,J$. Define $F(x)=\sum_{k:\lambda_k\in J}w(\lambda_k)$ on the basin and set it to zero outside. It is bounded for this fixed data.
+
+The harmonic rows satisfy the recurrence of Heat (5) on the central strip. For $w(u)=u$ this is the stated recurrence directly with terminal indicator of $y$. For $w(u)=1$ write the summand as $R_{t,j}^{-1}\phi(x/R_{t,j})$, with $\phi(u)=1_J(u)/u$ extended by zero. The half-unit displacement in the odd branch costs $O(1/R_{t,j})$ by the bounded variation of $\phi$ and summing differences on disjoint half-unit segments of the transformed input. The weighted class comparison follows by partial summation using Renewal (14) on intervals of lengths at least $\sqrt{R_{t,j}}$ and the trivial bound on shorter intervals. This gives the same rapidly decreasing absolute error as in Heat. The strip totals have bounded Cesàro mean since their sum through $T$ is at most $\sum_{x\le b2^T}F(x)/x=O(T+1)$. Thus the argument of Bridge §3 gives existence and equality of $L_y(J,w)$ to that Cesàro limit.
+
+By Renewal §3.1, as in Bridge §4, this Cesàro mean through $T$ is
+
+$$
+       \frac1T \sum_{x\le 2^{\mu T}} \frac{F(x)}x+o(1).
+$$
+
+Indeed the bounded extra delays after $\tau$ leave the visit estimate unchanged on the scale of an octave's bit length. They also leave the counts inside the strip outside the same vanishing exceptional fraction. Squeezing first with $\mu\pm\delta$ changes the harmonic average by $O(\delta)$ for fixed $C,y,J$.
+
+For $w=1$ and $b/a=e^\theta$ exactly one term of the progression lies in $J$, including at an endpoint tie by half-openness. For $w(u)=u$, the quantities $\log\lambda_k$ form a mesh of step $\theta$ through $[\log a,\log b)$. The Riemann sum of $e^z1_{[\log a,\log b)}(z)$ with this mesh differs from its integral by at most $\theta$ times its total variation $2b$. Equivalently $|F(x)-(b-a)/\theta|\le2b$ on the basin. Partial summation of the basin indicator now proves (11).
+
+For example, at $y=1$ one can use $J=[3/8,1/2)$ and $w=1$. The same constant as in Bridge is obtained with no prescription of the final two bits. The interval now selects exactly one visit per successful trajectory, which need not be the first. In Bridge's balanced-word notation keep the congruence $D(w)\equiv4^m\bmod 3^m$ and require $1/2<D(w)/4^m\le5/8$ in place of the terminal zeros. The resulting weighted expression has the same limit by Stirling and the first line of (11).
+
+### The derivative in Spectrum from one middle bin
+
+Fix $0<b<1/1.7$, let $R_m=(4/3)^m$ and $w>0$. This time omit the terminal condition entirely. The harmonic limit
+
+$$
+ L(w)=\lim_{m\to\infty}\sqrt{\pi m}
+            \sum_{\substack{b e^{-w}R_m\le x<bR_m\\Q_{2m}(x)=m}}\frac1x
+$$
+
+exists in $[0,\infty]$. Under the additional inputs of [Spectrum](../response/SPECTRUM.md), write $F(a)$ for its limiting upper tail at $a>0$ and $F(0)=\lim_{a\downarrow0}F(a)$. With $c_C=\theta_C/(\nu P_C)$ as in that note, we obtain
+
+$$
+ \lim_{w\to\infty}\frac{L(w)}w
+     =\sum_C\frac{p_C}{c_C}
+     =\sqrt{2\pi}\lim_{a\downarrow0}\frac{F(0)-F(a)}a .          \tag{12}
+$$
+
+The sum in (12) includes the usual cycle.
+
+Indeed each terminal vertex in the count belongs to a cycle. Otherwise the path has distinct inputs greater than one and the terminal value is at most $1.7b<1$, impossible. For each $y\in C$, apply the proof of (11) with weight one to $[b e^{-w},b)$. The number of eligible visits per basin launch is between $\lfloor w/\theta_C\rfloor$ and $\lceil w/\theta_C\rceil$. This sandwiches the corresponding harmonic limit between those multiples of $\nu p_C$. If there are finitely many cycles, sum and divide by $w$ to get the first equality of (12).
+
+For infinitely many cycles, $\theta_C\to0$ along distinct cycles and $p_C\gg\theta_C$ by the disjoint external entrances in [Cycles §5](../signed/CYCLES.md). Already for any fixed $w>0$ the lower bounds summed over arbitrary finite sets of phases force divergence to infinity. The middle sum of (12) is then infinite too. Finally the positive tail in Spectrum is $\sum_C p_C\Phi(-a/c_C)$ for the standard Gaussian distribution function $\Phi$. The difference quotients for each term increase as $a$ decreases to zero by monotonicity of the Gaussian density on the positive half-line. Monotone convergence gives the last equality, including the infinite case.
+
+Run `python3 -B check_ray.py` from this directory. [The finite checker](check_ray.py) tests the change of summation in (6), the centering calculation in §7 and the one-lap identity in §8. For nonempty test cases it also uses auxiliary intervals and synthetic suffix data. These checks supply no tail estimate for the unweighted series.

@@ -1,6 +1,7 @@
 """Exact finite checks of the changes of variables in RAY.md, Python 3.10+."""
 from collections import Counter
 from fractions import Fraction
+from itertools import combinations
 from math import ceil, comb, isqrt
 
 F = Fraction
@@ -75,8 +76,93 @@ def cycle_laps():
     assert seen > 100
 
 
+def selected_visit():
+    # Every converging x has one visit in the half-open annulus.
+    left, right = F(3, 8), F(1, 2)
+    for x in range(1, 129):
+        sel = []
+        v, lin = x, F(x)
+        for t in range(1024):
+            if v == 1:
+                if lin < left:
+                    break
+                if lin < right:
+                    sel.append(t)
+            if v & 1:
+                lin *= F(3, 2)
+                v = (3*v+1)//2
+            else:
+                lin /= 2
+                v //= 2
+        assert len(sel) == 1 and v == 1 and lin < left
+
+    # Every phase on the ordinary cycle contributes r terms to a window
+    # covering exactly r log-mesh spacings as in (12).
+    for x in range(1, 129):
+        v, lin = x, F(x)
+        selected = Counter()
+        for t in range(1024):
+            if v in (1, 2) and lin < right:
+                if lin >= right*F(3, 4)**7:
+                    selected[v] += 1
+                elif v == 2:
+                    # Only stop at two. The next value from one can rise.
+                    break
+            if v & 1:
+                lin *= F(3, 2)
+                v = (3*v+1)//2
+            else:
+                lin /= 2
+                v //= 2
+        assert selected == {1: 7, 2: 7}
+
+    hits = 0
+    for m in range(1, 11):
+        scale = F(4**m, 3**m)
+        brute = {x for x in range(ceil(scale*left), ceil(scale*right))
+                 if path(x, 2*m) == (m, 1)}
+        words = set()
+        for pos in combinations(range(2*m), m):
+            num = sum((1 << i)*3**(m-r-1) for r, i in enumerate(pos))
+            x, rem = divmod(4**m-num, 3**m)
+            if not rem and 4*4**m < 8*num <= 5*4**m:
+                assert x not in words
+                words.add(x)
+        assert brute == words
+        hits += len(words)
+    return hits
+
+
+def localized_prefix():
+    # Synthetic suffix data test only the arithmetic that centres the
+    # remaining length and count. They are not assumed to form a cycle.
+    length = 20_000
+    a = 0
+    pow3 = 1
+    while pow3*3*25_000 <= 2**length:
+        a += 1
+        pow3 *= 3
+    v = ceil(F(11*2**length, 5*pow3))
+    v += (4-v) % 6
+    scale = F(2**length, pow3)
+    b = v/scale
+    assert 12_000 < v < length**2 and F(215, 100) <= b <= F(225, 100)
+    mid = 2*a-length
+    assert F(21, 10) < b*(1-F(10, v)) <= b < F(23, 10)
+    for m in range(mid-isqrt(length), mid+isqrt(length)+1):
+        t, j = 5*m-length, 3*m-a
+        assert length <= 4*m and 3*m <= length
+        assert t > 0 and 0 <= j <= t and 2*j-t == m-mid
+    for m in [mid, mid+1]:
+        t, j = 5*m-length, 3*m-a
+        assert F(2**t, 3**j)/F(2**(5*m), 3**(3*m)) == b/v
+
+
 if __name__ == "__main__":
     cycle_laps()
+    localized_prefix()
+    assert selected_visit() > 0
+    print("one-lap and seven-lap windows passed on starts through 128")
     n = 0
     for limits in [(F(21, 10), F(23, 10)), (F(1, 16), F(2)), (F(2), F(8))]:
         for shift in [lambda m: 0, lambda m: -(isqrt(m)//2), lambda m: m % 3 - 1]:
