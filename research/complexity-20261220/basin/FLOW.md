@@ -86,7 +86,7 @@ $$
          -2\sum_{1<r<s} m_r m_s\right)=2c\,p(1-p).               \tag{7}
  \end{aligned}
 $$
-The same last limit applies to testing for a miss of one through $5n$ assuming the additional tightness input of [Binary §5](../landing/BINARY.md#5-fixed-visits-eventual-failure-and-queries).
+The same last limit applies to testing for a miss of one through $5n$ by [Finite (3)](FINITE.md#2-finite-minima-retain-all-the-entropy), or by the separate tightness input of [Binary §5](../landing/BINARY.md#5-fixed-visits-eventual-failure-and-queries).
 
 In the first line each $J_r$ is a finite-coordinate overlap, free of missing outcomes in its **definition**. The second line quantifies the remaining difference. The subtraction there concerns pairs whose minima differ but both fail. Its size is at most $p^2$, and one cannot use it to obtain a strict improvement over $2c\,p(1-p)$ from the displayed identities alone. In particular the estimate on the error in (5) does not yet exclude even a single missing merge at a fixed odd unit. Establishing the proposed strict disagreement deficit when $p(1-p)>0$ remains open.
 

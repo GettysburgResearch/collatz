@@ -79,13 +79,6 @@ def check(x, q, period, modulus, tau_z, mode, exhaustive):
           "minimum on guarded tail", low)
 
 
-if __name__ == "__main__":
-    for variant in ("one", "I"):
-        check(2873, 5, 8, 48, 102, variant, True)
-    check(1313273, 7, 11, 48, 103, "II", True)
-    check(169708025, 12, 19, 48, 175, "II", False)
-
-
 def three():
     a, b, c = 1915, 1819, 1787
     altered = {a: step(c), b: step(a), c: step(b)}
@@ -102,6 +95,9 @@ def three():
                 break
             v = altered.get(v, step(v))
         require(v == 1)
+    require(path(1818, 14).index(1) == 14)
+    require(not set(path(1818, 14)).intersection(altered))
+    require(path(1819, 103).index(1) == 103)
     changes = []
     for v in range(1, a + 1):
         before, after = drop(v, {}), drop(v, altered)
@@ -113,4 +109,8 @@ def three():
 
 
 if __name__ == "__main__":
+    for variant in ("one", "I"):
+        check(2873, 5, 8, 48, 102, variant, True)
+    check(1313273, 7, 11, 48, 103, "II", True)
+    check(169708025, 12, 19, 48, 175, "II", False)
     three()

@@ -38,7 +38,7 @@ $$
         (1-W)F & \beta(1-\beta)G+\beta^2 J .
  \end{array}                                                      \tag{3}
 $$
-For each fixed $c>0$ restrict to $z\ge c$ and $z+\gamma(1/2-h)\le 1-c$. Errors in (3), summed in absolute value over i and divided by n, tend to zero **uniformly in j**. Exact evaluation along a specified sequence $i/n\to z$ is not asserted away from $z=2h$. On the line $z=2h$ and for **any** sequence tending to it within these margins the disagreements tend to zero. In particular almost all of the interval between the two end positions may be different even though its endpoints have the same mark with high probability.
+For each fixed $c>0$ restrict to $z\ge c$ and $z+\gamma(1/2-h)\le 1-c$. Errors in (3), summed in absolute value over i and divided by n, tend to zero **uniformly in j**. Exact evaluation along a specified sequence $i/n\to z$ is not asserted away from $z=2h$. On the line $z=2h$ and for **any** sequence tending to it within these margins the disagreements tend to zero. This includes exponentially large numerator shifts. For a quantitative bound there using only the mixed-family input, see [RECODING](RECODING.md).
 
 For success or failure one may use the computable finite test [TRANSITION (7)](TRANSITION.md), or its complement, on both arms. The translated marginal differs in total variation from the first octave by at most $2^{-cn}$.
 
@@ -99,3 +99,7 @@ $$
          m_1(1-m_1)+m_2(1-m_2)+(m_1-m_2)^2,
 $$
 where $m_1,m_2$ are the two selected means. By simultaneous sign symmetry each marginal contributes half of $[p(1-p)+\beta(1-\beta)]G$, and the last term contributes $(p-\beta)^2J$. This proves (3), using means $(1,0)$, $(p,0)$ and $(0,\beta)$ for the other three cases.
+
+## 4. Finite check
+
+Run `python3 -B check_shifts.py --depth 7` in this directory. This checks the exact affine identities and both tie denominators, permanence of counted mergers, and equality of both odd landings in a merger before the crossing. It tabulates fractional and integer tie incidence after i, counted mergers and the four finite disagreement rates. At $d=7,i=6,j=3$ the observed counted merger frequency by date 14 is only about $0.196$. No fast convergence at the balanced point is implied.

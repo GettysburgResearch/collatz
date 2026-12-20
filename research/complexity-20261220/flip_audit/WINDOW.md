@@ -174,4 +174,3 @@ By (6) this computes the limit of the disagreement for the table on the right si
 The comparison strips away counts accumulated before $j$. It does not locate the first visit of any prescribed integer. The two postulated population effects are separated. On a typical successful path the centered count changes by little relative to $\sqrt h$ on this short interval. On any failing path which has already reached a fixed bounded site, the subsequent odd surplus is forced over a sufficiently long interval starting at that site. The new contribution of (3) is to preserve the entire $\sqrt n$-scale transition in the one-bit disagreement.
 
 For the special case of merely detecting failure after the window there is a shorter implementation using very few extra high digits, described in [Probes](PROBES.md). It does not resolve the finite-$\lambda$ profile. The [finite checks](check_probes.py) test (9) and the Boolean change-of-input identities only.
-

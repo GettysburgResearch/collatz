@@ -37,7 +37,7 @@ $\alpha=\liminf_{i\to\infty} f_i/i\in[0,\kappa]$.
 
 For $m\ge1$ and $D\in\mathbb Z_{\ge0}$ write
 $$
- N_m^{[D]}=\#\{x>0\text{ odd}: S^D x=S^D X,                          A_D(x)=A_D(X)+m\}.
+ N_m^{[D]}=\#\{x>0\text{ odd}: S^D x=S^D X,\quad A_D(x)=A_D(X)+m\}.
 $$
 These are the launches of phase zero with $H(x)=2^m H(X)$ that
 have merged by $D$ odd returns. Put $N_m=N_m^{[\infty]}=\sup_D

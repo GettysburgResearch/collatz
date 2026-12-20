@@ -20,7 +20,7 @@ Here $C$ is absolute and $C_\delta$ independent of $\theta$ and the location. A 
 
 Here is an example for the literal pointwise implication. Take an even integer $P$ large, $j=2^{P-2}$ and $u=P/(2\gamma),\ v=j-u$. By repeated squaring, $v_2(3^j-1)=P$. Thus the bits in positions $1,\ldots,P-1$ of $3^j$ are all zero, with changes at 1 and $P$, both far from $\gamma u$. On row $j-1$ the low $P$ bits equal $1/3\bmod2^P$, alternating away from the lowest few digits. For example $(1+2^{P+1})/3$ is the representative for even $P$. No open tile carried from that row includes the point on the next row, since an alternating neighborhood cannot carry a nonempty interval there. The new long run at row $j$ has only just been born. On a board extending past $j$ the point is uncovered by the **open** tiles.
 
-Use instead
+[check_renewal.py](check_renewal.py) verifies these congruences for 89 even choices of $P$. Use instead
 $$
                              j=\lceil u+v\rceil-1 .               \tag{2}
 $$

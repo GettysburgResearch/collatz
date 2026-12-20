@@ -124,7 +124,7 @@ For the orthogonal product decomposition $Y=\sum_{A\subseteq[M]}Y_A$, obtained b
 $$
              \sum_A |A|\|Y_A\|_2^2=O(\sqrt M).
 $$
-Indeed half the resampling cost in one coordinate is the energy of terms using it. Truncation at $|A|\le M^{3/4}$ has vanishing $L^2$ error in the actual marginal law. Each term of a product of such truncations, or of their squared moduli, involves subintervals of total duration $O_b(M^{-1/4})$. The expectations factor across the original pieces by small-total-length independence. In particular the $L^2$ norm of any subproduct of truncations is at most one. Telescope the substitutions using Cauchy–Schwarz and the pointwise bound on untranslated tests. This proves independence of the original vector maps across the entire partition.
+Indeed half the resampling cost in one coordinate is the energy of terms using it. Truncation at $|A|\le M^{3/4}$ has vanishing $L^2$ error in the actual marginal law. Each term of a product of such truncations, or of their squared moduli, involves subintervals of total duration $O_b(M^{-1/4})$. The expectations factor across the original pieces by small-total-length independence. In particular the $L^2$ norm of any subproduct of truncations is at most one. Telescope the substitutions using Cauchy–Schwarz and the pointwise bound on untruncated tests. This proves independence of the original vector maps across the entire partition.
 
 ## 5. From map vectors to the true paths
 

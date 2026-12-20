@@ -64,7 +64,7 @@ For a slope $\beta$ use the score $\beta i-Q_i$. Write $L_n^\beta(z)$ for the su
 
 Let $\mathcal R_j^\beta(s)$ consist of words of length $j$ with odd fraction at least $\beta$ in every nonempty **prefix** and with $a_u<s$ on every nonempty **suffix**. Include the empty word. Cutting at the first maximum of the score gives
 $$
- K_d(s,z)=\sum_{j=0}^d\ 
+ K_d(s,z)=\sum_{j=0}^d\,
      \sum_{w\in\mathcal R_j^\beta(s)\text{ legal at }z}
                      a_w L_{d-j}^\beta(I_w z).                    \tag{7}
 $$

@@ -251,7 +251,7 @@ For $y\ge3$ the retained starts are distinct over all $t$. Otherwise a nonempty 
 
 ## 8. What still needs review
 
-The arithmetic input particular to this route is the uniform rational-phase extension (3) and the layer comparison (4), especially the distinction between cutting a **prefix of the input interval** in (5) and conditioning on a departure word. The renewal estimate keeps no extra side information from earlier blocks other than the parameters specified there. The natural mean theorem does not supply the rotation-average estimate [Single (3)](SINGLE.md). It is possible for general bounded tables to have small ordinary disparity and large angular correlations.
+[check_renewal.py](check_renewal.py) replays the affine identities and finite inverse rows. The arithmetic input particular to this route is the uniform rational-phase extension (3) and the layer comparison (4), especially the distinction between cutting a **prefix of the input interval** in (5) and conditioning on a departure word. The renewal estimate keeps no extra side information from earlier blocks other than the parameters specified there. The natural mean theorem does not supply the rotation-average estimate [Single (3)](SINGLE.md). It is possible for general bounded tables to have small ordinary disparity and large angular correlations.
 
 [F]: https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/ramanujan/FLOW.md
 

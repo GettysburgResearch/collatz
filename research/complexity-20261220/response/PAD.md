@@ -43,7 +43,7 @@ The bound on $\mathbb E V_k$ uses no single-flip comparison. It is half the prob
 
 ## 1. Inputs
 
-All estimates concern asymptotic sequences, with no practical onset claimed.
+All estimates concern asymptotic sequences, with no practical onset claimed. For items 2 and 3 below this pass also provides a single alternative route through [Renewal §§3, 3.1, 6, 7](../flip_audit/RENEWAL.md). Its finite-floor and uniform arrival estimates permit the truncation used in §2. A stronger maximal bound including arbitrary translations is in [Uniform](UNIFORM.md).
 
 1. [Kernel (1)](KERNEL.md) for a pair of affine inputs with a common uniform binary variable. Its arithmetic and probability proof uses [Pair](../logspace_audit/PAIR.md) and the Fourier contraction of [PR 233, Wiener][wiener]. This is independent of the next inputs.
 2. Use natural density for fixed visits, finite unions of these visits and component labels, as in [PR 230, Independence §5][ind]. Assume the first visit to any fixed y, **on the event of a visit**, has date $t_*+O_{\Pr}(\sqrt n)$ and odd count $t_*/2+O_{\Pr}(\sqrt n)$ on the source octave, in the unconditional exceptional-probability sense of [PR 230, Coalescence §3 (7)][co]. Also use that the fraction of starts with no future visit to $[1,M]$ is $o_{M\to\infty}(1)$ uniformly in the octave in limsup, as in [PR 246, Floor (1)][floor]. This last bound is what permits approximation by finitely many components. It cannot be deduced from pointwise existence of a density for each component. For the case $k<t_*$ bounded away from $t_*$ on the n scale, or approaching from below, one may instead use first-record count control as explained in §3.
