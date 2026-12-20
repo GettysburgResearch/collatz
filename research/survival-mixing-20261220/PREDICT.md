@@ -69,3 +69,13 @@ $$
 For the second bound apply Jensen and Cauchy–Schwarz. For the tail, the event $\sum_i\Delta_i>\eta s/2$ costs at most $M^{1/3}\exp(-\eta^2s/12)$. Otherwise an excess of $\eta s$ mismatches requires a martingale deviation of at least $\eta s/2$, with probability at most $\exp(-\eta^2 s/8)$ by Azuma. This proves (2) and the two stated error guarantees using (3) and its logarithmic improvement.
 
 For example (4) allows $s=\lfloor\sqrt n\rfloor$, or $s=\lfloor n/\log n\rfloor$. The construction is a coupling of laws. It does not require the observer to compute the conditional probabilities efficiently. The fair tape may be compared to the actual tape by Hamming distance at these lengths. A small exact-word TV distance on that whole range would be stronger, and is open here. The upper bound on a rare prescribed word supplies no matching lower bound for that particular word, even when the best guess has the sharp exponent.
+
+## 4. Finite warning about conditioning
+
+The standalone [census](survivor.cpp) adds a diagnostic on standard error to the original note's standard output. At $n=25$ there are 155,250 least ancestors. The **marginal** six-bit TV distance is 0.006136. But the record $Z$ at this length hides only two pair orientations, so each possible record has at most four completions. The mean **conditional** six-bit TV distance is
+$$
+              9718072/9936000=0.9780668\ldots .
+$$
+Indeed sort the two pairs at positions 8 and 10 to identify records. For each of the 126,457 records count the distinct residues $d_z$ modulo 64 of the terminal state and the largest bin. Each occupied bin has conditional mass at least $1/4$, so TV is $1-d_z/64$. The sum of $d_z$ weighted by class sizes is 217,928. The largest bins sum to 126,457, giving an optimal whole-word guessing probability of about 81.45 percent. No extra leading or ternary bits were given here.
+
+The difference is large for a structural reason and underlines the order of limits. The full conditional conclusion cannot be inferred from these excellent marginal frequencies.

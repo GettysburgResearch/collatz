@@ -6,6 +6,8 @@
 #include <iostream>
 #include <unordered_set>
 #include <vector>
+#include <unordered_map>
+#include <algorithm>
 using namespace std;
 using U=uint64_t;
 U step(U x){
@@ -29,6 +31,7 @@ struct Row{
     void show(){cout<<" "<<tot<<" "<<odd<<" "<<double(odd)/tot<<" "<<tv(3)<<" "<<tv(6);}
 };
 int main(){
+    unordered_map<U,vector<U>> groups;
     constexpr int N=25;
     vector<bool> lo(1ULL<<(N+5));
     unordered_set<U> hi;
@@ -62,12 +65,38 @@ int main(){
             g[i].add(y);
             if(i<(int)path.size()){
                 a[i].add(y);
+                if(i==25){
+                    U z=x,word=0;
+                    for(int j=0;j<25;++j){word |= (z&1)<<j;z=step(z);}
+                    assert(z==y);
+                    // Sort each pair inside [floor(25/3),floor(25/2)).
+                    for(int j:{8,10})if(((word>>j)&3)==2)word-=1ULL<<j;
+                    groups[word].push_back(y&63);
+                }
                 if(i==25 && x<32)assert(x==27);
                 ++lead[i][i-h];
                 if(i==h)b[i].add(y);
             }
         }
     }
+    U count=0,hits=0,support=0,largest=0;
+    for(auto &p:groups){
+        auto &v=p.second;
+        assert(v.size()<=4);
+        sort(v.begin(),v.end());
+        U h=0,d=0;
+        for(U a:v){
+            h=max(h,U(std::count(v.begin(),v.end(),a)));
+        }
+        count+=v.size();
+        hits+=h;
+        largest=max(largest,U(v.size()));
+        d=unique(v.begin(),v.end())-v.begin();
+        support+=d*v.size();
+    }
+    cerr<<"launches records max_class best_guesses weighted_support TV_numer TV_denom\n"
+        <<count<<" "<<groups.size()<<" "<<largest<<" "<<hits<<" "<<support<<" "
+        <<64*count-support<<" "<<64*count<<endl;
     cout<<setprecision(6);
     for(int n=8;n<=N;++n){
         cout<<n;g[n].show();a[n].show();b[n].show();
