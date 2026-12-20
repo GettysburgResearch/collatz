@@ -2,6 +2,13 @@
 
 **Exploration, 20 December 2026. PROPOSED, pending independent review.** No solution of Collatz, proof of descent, or exclusion of a cycle or escape is claimed. The [starting note](Collatz-Tate-rank-test.md) was imported unchanged in [the first commit](https://github.com/GettysburgResearch/collatz/commit/2be9cca7e3833d663c7ccba9b3ed36ba7df2550a). It pins the December 19 Tate paper and the analytic inputs for the landing test. The other three investigations below use elementary models inspired by packing, amplification and local intersection. They do not import arithmetic geometry theorems.
 
+## Permanent minima and explicit finite obstructions
+
+[The third pass](synchronous/README.md) proves a Collatz equivalence and
+constructs [long simultaneous winners](synchronous/MERSENNE.md) in Lean.
+The separate [conditional density theorem](synchronous/DENSITY.md)
+combines the new comparison with the work on #248 and #252.
+
 ## Continuation
 
 [Fixed neighbors, clocks and inverse winners](CONTINUATION.md) gives the ordinary and rational rare-event calculations, a polynomial-size sampled rank test, and a finite criterion for strict loss to an incoming competitor. Two finite arguments have Lean proofs. The original investigation follows below.
