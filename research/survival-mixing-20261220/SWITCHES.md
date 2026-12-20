@@ -57,3 +57,31 @@ For the mark of reaching 1, **any** failure would therefore require unboundedly 
 [pair]: https://github.com/GettysburgResearch/collatz/blob/ff97b5a6888e7c93535ea3ec61b0b9b49fb048c5/research/complexity-20261220/logspace_audit/PAIR.md
 [sep]: SEPARATED.md
 [renew]: https://github.com/GettysburgResearch/collatz/blob/ff97b5a6888e7c93535ea3ec61b0b9b49fb048c5/research/complexity-20261220/flip_audit/RENEWAL.md
+
+## 3. Why random edits can give the opposite impression
+
+This variant only requires Slabs (2). Allow any $k=o(N)$, put $n=N-k$, and before seeing $W$ choose **any** probability law $\pi_N$ on the $k$-bit completions $r$. Set
+$$
+      B_N(W)=\mathbb E_{r\sim\pi_N} f(2^kW+r),\qquad
+      A=Q_k(r),\qquad A'=Q_k(r')
+$$
+where $r,r'$ are independent with the chosen law. Then uniformly over these laws
+$$
+   \mathbb E B_N=p+o(1),\qquad
+   \boxed{\displaystyle
+   \operatorname{Var} B_N
+       =V\,\mathbb E\operatorname{erfc}
+          \left(\sqrt{\rho/n}\,|A-A'|\right)+o(1).}                \tag{4}
+$$
+Indeed each completion is a lift with slope $3^A$ and bounded normalized offset. Apply Slabs (2) and its single means to every deterministic pair. The error tends uniformly to zero since any violating sequence has a subsequence with normalized grade difference converging in $[0,\infty]$. Average over the pair and use $\mathbb E[2B_N(1-B_N)]$ for the disagreement probability.
+
+* Uniform edits among **all** $2^k$ completions give $A$ binomial with variance $k/4$ by the parity bijection. Thus $B_N$ converges in law to a Bernoulli variable with mean $p$, even for $\sqrt N\ll k=o(N)$. Indeed $\mathbb E B_N(1-B_N)\to0$. With high probability one label occupies a fraction tending to one in the block. Two independent random edits agree with probability tending to one.
+* Uniform edits on **the displayed list** give $A$ uniform on $\{0,\ldots,k\}$. If $k/\sqrt N\to a<\infty$, the limiting variance is
+$$
+                   2V\int_0^1 (1-t)\operatorname{erfc}
+                                  (\sqrt\rho\,a t)\,dt .
+$$
+This includes $a=0$ by direct substitution. If $k/\sqrt N\to\infty$ it tends to zero by dominated convergence or (1). In this regime two independent choices from the short list disagree with limiting probability $2V$.
+* For $V>0$ the necessary and sufficient condition for $B_N\to p$ in mean square is $|A-A'|/\sqrt n\to\infty$ in probability, by strict positivity and decay of the kernel. Equivalently the largest mass of any interval of $\lceil\sqrt n\rceil$ consecutive grades tends to zero. An interval of fixed positive mass would catch both samples with at least its squared mass. Conversely cover any interval of radius $C\sqrt n$ by a bounded number of the indicated intervals, then condition on the first grade. In particular no predetermined distribution of edits can give mean-square concentration at a nontrivial $p$ with only $O(\sqrt N)$ editable bits.
+
+These assertions allow repeated samples from a list and all choices of a representative word per grade. They do not permit the sampling law in (4) to depend on the retained high bits.

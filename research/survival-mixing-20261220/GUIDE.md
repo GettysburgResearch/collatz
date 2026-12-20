@@ -11,7 +11,7 @@ Pick a uniform high word $W$ in $[2^{N-k},2^{N-k+1})$. You can edit the lowest $
 * With the additional simultaneous merging result of [PR 242, Linear][linear], each prescribed destination can be attained by a whole interval of $2^{\lfloor c k\rfloor}$ consecutive completions, with the exact same first visit date and grade within each interval. The constant $c>0$ is absolute for the unrestricted first-visit request. [Switches §1](SWITCHES.md) gives additional control over the date.
 * **If a single counterexample exists**, both a solid interval of successes and one of failures must then occur in almost every block. This includes $k=\lceil\sqrt N\log N\rceil$ once $N$ is large. An unconditional positive limsup proportion of all-success blocks on this scale would therefore resolve the conjecture. None of the estimates proves that limsup.
 
-The important distinction is between random completions and deliberately chosen rare completions. A random completion of a typical high word can be highly predictable while the extreme choices have different destinations. A proof treating only typical low words could entirely miss the switch.
+The important distinction is between random completions and deliberately chosen rare completions. For $\sqrt N\ll k=o(N)$, the conditional visit fraction on all $2^k$ completions approaches either zero or one, while on the $k+1$ selected completions it concentrates at the ordinary visit density. [Switches §3](SWITCHES.md) gives an exact asymptotic variance formula and a necessary and sufficient condition on any predetermined edit distribution. A proof treating only typical low words could entirely miss the switch.
 
 ## Proof routes
 
