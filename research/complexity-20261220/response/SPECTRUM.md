@@ -132,3 +132,12 @@ Use $\mathbb E w_i^2=1/2$ for the normalization. The density of distinct positio
 This gives a target on the primary one-bit question with **no external numerical constant**. Prove that the normalized sensitivity to the very same toggle does not increase from $k-\lfloor n^{2/3}\rfloor$ to k, even along a subsequence. The earlier observable has nonzero sensitivity even if Collatz is true. The later one has exactly the same limiting sensitivity in that case. The desired upper bound and (7) remain open.
 
 [Finite algebra checks](check_spectrum.py) test the scale mixture, both moment gaps and the flip identity with artificial component masses, and test the boundedness and count inequalities on literal trajectories.
+
+## 6. A finite monotonicity attempt
+
+For each of the ten complete octaves $6\le n\le15$ the difference in (8) is strictly **negative** at finite n. This would be the useful direction if it held on an unbounded sequence. The proof cannot simply telescope a nonincrease at each intervening date. On the octave $256\le X<512$ the middle third consists of bits $3,4,5$. With $V_t=(t-2Q_t)_+$, the exact normalized changes are
+$$
+ I_8(V_{38})-I_8(V_{34})=-4/339,\qquad
+ I_8(V_{38})-I_8(V_{37})=7/876 .
+$$
+The positive last change violates that stronger claim even on ordinary positive launches. These ten signs and two rational differences are exhaustively replayed in the script above. The scale factor $1/\sqrt k$ cancels in each normalized comparison. A proof would have to address accumulated changes or allow a vanishing error.

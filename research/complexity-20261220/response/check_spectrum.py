@@ -65,6 +65,34 @@ def ordinary():
     print("Finite count tests, boundedness acceptances",ntested,accepted)
 
 
+def octaves():
+    # Compare exactly to the tempting finite monotonicity, no Monte Carlo.
+    for n in (6,7,8,9,10,11,12,13,14,15):
+        k=int(n/(1-log2(3)/2))
+        assert 4**(k-n)<=3**k and 4**(k+1-n)>3**(k+1)
+        m=max(j for j in range(n+1) if j**3<=n*n)
+        j=k-m
+        I=range((n+2)//3,(2*n+2)//3)
+        def observable(t):
+            return [max(t-2*walk(x,t)[0],0) for x in range(1<<n,2<<n)]
+        def energy(f):
+            return F(sum((z-f[x^(1<<i)])**2 for x,z in enumerate(f) for i in I),
+                     2*len(I)*sum(z*z for z in f))
+        y,w=observable(k),observable(j)
+        gap=energy(y)-energy(w)
+        assert gap<0
+        if n==8:
+            assert gap==F(-4,339)
+            last=energy(y)-energy(observable(k-1))
+            assert last==F(7,876)
+            print("n=8 last step gap",last)
+            print("n=8 exact energy gap",gap)
+        if n==9:
+            assert gap<0
+            print("n=9 exact energy gap",gap)
+
+
 if __name__=="__main__":
     synthetic()
     ordinary()
+    octaves()

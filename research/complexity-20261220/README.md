@@ -1,8 +1,14 @@
 # Computation, first descent and the smallest ancestor
 
-**Exploratory research · 20 December 2026. Collatz remains open.** The claims below are proposed written proofs for review. The four Lean files listed under [verification](#verification) certify specific parts of the work. No change to the project's accepted results is requested.
+**Exploratory research · 20 December 2026. Collatz remains open.** The claims below are proposed written proofs for review. The six Lean files listed under [verification](#verification) certify specific parts of the work. No change to the project's accepted results is requested.
 
 The shortcut map is $T(2a)=a,\ T(2a+1)=3a+2$. Unless stated otherwise clocks count shortcuts, $n$ is a bit length and the first descent is the first positive time strictly below the launch. The ordinary clock counts an odd operation and its first halving separately. Prediction, first descent and first arrival at 1 ask different questions.
+
+## Current pass
+
+**[Guide to the one-bit question](ONE_BIT.md)** · [A single-count test for cycles and escape](response/SPECTRUM.md) · [Exact deadline from two counts](response/EXACT.md) · [Conditional and unconditional Lean certificates](lean/TwoCounts.lean) · [Single-toggle audit](flip_audit/AUDIT.md) · [Nonlinear gates](collective/README.md)
+
+The proposed leading target compares the normalized effect of the same middle-bit change at two dates on ordinary launches. A proof that the later effect does not exceed the earlier one asymptotically would settle convergence under the stated analytic inputs. The finite two-count certificate and the asymptotic claim have different dependencies.
 
 ## Continuation
 
@@ -63,18 +69,18 @@ The [initial import](https://github.com/GettysburgResearch/collatz/commit/ce4dba
 
 ## Verification
 
-From this directory with Python 3.10 or later, the following command runs the 63 self-contained finite checks. It uses no network.
+From this directory with Python 3.10 or later, the following command runs the 89 self-contained finite checks. It uses no network.
 
 ~~~sh
 python3 -B verify.py
 ~~~
 
-With the [pinned Stérin table](sources/computation.md) downloaded locally, and Lean 4.24.0 with the [specified Mathlib environment](lean/README.md) on the search path, the extended command runs 68 checks.
+With the [pinned Stérin table](sources/computation.md) downloaded locally, and Lean 4.24.0 with the [specified Mathlib environment](lean/README.md) on the search path, the extended command runs 96 checks.
 
 ~~~sh
 python3 -B verify.py --table /path/to/a5-constants.csv --lean
 ~~~
 
-[Readout.lean](lean/Readout.lean) verifies the numerical gap from stated program hypotheses. [LastEntrance.lean](lean/LastEntrance.lean) verifies the finite injection compressing an unbounded incoming clock. [Signal.lean](lean/Signal.lean) proves the fixed-source encoding and its gap. [Dip.lean](critical/Dip.lean) verifies the finite exceptional dip and a forced smaller partner. The analytic comparisons and the exact two-question test are outside those formal proofs. The scripts check finite identities, direct examples and specified numerical bounds. For example [check_after.py](space/check_after.py) uses the same low input word at 38,400 bits and observes actual first drops at 43,035 versus 48,475–48,996. The finite trajectory examples alone provide no asymptotic guarantee.
+[Readout.lean](lean/Readout.lean) verifies the numerical gap from stated program hypotheses. [LastEntrance.lean](lean/LastEntrance.lean) verifies the finite injection compressing an unbounded incoming clock. [Signal.lean](lean/Signal.lean) proves the fixed-source encoding and its gap. [Dip.lean](critical/Dip.lean) verifies the finite exceptional dip and a forced smaller partner. [TwoCounts.lean](lean/TwoCounts.lean) proves three finite statements, including the unconditional later certificate and the exact deadline under the stated sharp correction bound. [Gate.lean](collective/Gate.lean) checks nonlinear readout on ordinary trajectories. The analytic comparisons and the earlier exact two-question descent reduction are outside those formal proofs. The scripts check finite identities, direct examples and specified numerical bounds. For example [check_after.py](space/check_after.py) uses the same low input word at 38,400 bits and observes actual first drops at 43,035 versus 48,475–48,996. The finite trajectory examples alone provide no asymptotic guarantee.
 
 The recommended review order is [the signed-digit induction](feedback/INTERVALS.md), [conditional entropy](growth/XOR.md), [the backwards block choice](growth/TAIL.md) and [the combined promise](space/SURVIVORS.md). In particular check which bits and counts are exposed before a choice. These are the places where an unjustified independence assumption would change the conclusions.

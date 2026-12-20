@@ -32,3 +32,13 @@ The theorem `extend` covers a meeting at any earlier target date, `certificate` 
 [Dip.lean](../critical/Dip.lean) checks the row arithmetic, the one-date dip for lifts under stated incoming conditions and the forced smaller partner of the late label. See [Dip §7](../critical/DIP.md). Both files print their axiom dependencies. They use at most the same three standard axioms as above.
 
 The packet runner with the --lean option invokes all four files separately. It requires the environment described at the top of this note.
+
+## Two ordinary counts and a nonlinear gate
+
+[TwoCounts.lean](TwoCounts.lean) contains three independent interfaces. Run it in the same Lean environment as above. The results are in namespace TwoCounts.
+
+* reaches_small uses SmallLoss on segments with distinct inputs above 4096. See [Two counts §§1–2](../response/TWO_COUNTS.md) and the [integer product proof](../flip_audit/GUARD.md) for the written justification. The exhaustive table giving the further time bound 150 is in [check_counts.py](../response/check_counts.py).
+* later_certificate checks the later [guard](../flip_audit/GUARD.md) with no loss bound assumed. The budget parameters are inputs satisfying explicit integer inequalities. The proof includes the product estimate over distinct positive integers, partition into blocks, exclusion of a short repeat, and the contradiction. The theorem concludes a visit to 1 by the earlier date.
+* exact_deadline uses the stronger SharpLoss on distinct segments above 2. The [exact decision argument](../response/EXACT.md) uses the first row in [Balance](../residue/BALANCE.md) for this hypothesis. No empirical claim or conjecture about convergence is a Lean premise.
+
+[Gate.lean](../collective/Gate.lean) verifies a construction for four target residues and one small example with two AND outputs. See the [register guide](../collective/README.md) for the scope of the formal results and the separate proposed circuit bounds.
