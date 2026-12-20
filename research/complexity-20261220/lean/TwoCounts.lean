@@ -12,7 +12,8 @@ The first test takes SmallLoss as a bound on distinct segments.
 The elementary counting proof of that hypothesis, the final small
 table, and the population asymptotics are outside this Lean file.
 The second test later_certificate does not require those inputs.
-The last theorem exact_deadline assumes SharpLoss as stated below.
+Theorem exact_deadline assumes SharpLoss as stated below. The single
+count theorem middle_period uses the tighter Loss17 hypothesis.
 -/
 
 namespace TwoCounts
@@ -536,4 +537,66 @@ theorem exact_deadline (hl : SharpLoss) (x k : ℕ) (hx : 0 < x) :
     omega
 
 #print axioms exact_deadline
+end TwoCounts
+
+namespace TwoCounts
+
+/-- This uses the first row of residue/BALANCE.md. The enclosure is
+a written argument with a separate replay, not proved in this file. -/
+def Loss17 : Prop :=
+  ∀ x d, (∀ i < d, 2 < f x i) →
+    (∀ i j, i < j → j < d → f x i ≠ f x j) →
+    10 * (2^d * f x d) ≤ 17 * (x * 3^q x d)
+
+/-- The linear part lies strictly above 2 and at most 2.3.
+The actual terminal integer is periodic outside the known cycle. -/
+theorem window_period (hl : Loss17) (x k : ℕ) (hx : 0 < x)
+    (hlo : 2 * 2^k < x * 3^q x k)
+    (hhi : 10 * (x * 3^q x k) ≤ 23 * 2^k) :
+    2 < f x k ∧ ∃ d, 0 < d ∧ d < k ∧ f (f x k) d = f x k := by
+  have ht : 2 < f x k := by
+    apply Nat.lt_of_mul_lt_mul_left (a := 2^k)
+    rw [Nat.mul_comm _ 2]
+    exact hlo.trans_le (reach_correction x k)
+  have hh (i : ℕ) (hi : i < k) : 2 < f x i := by
+    by_contra! h
+    have hp := pos x i hx
+    have hu : f x i = 1 ∨ f x i = 2 := by omega
+    obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hi.le
+    rw [hd, add] at ht
+    have := remains _ d hu
+    omega
+  refine ⟨ht, ?_⟩
+  by_contra! hn
+  have hdist (i j : ℕ) (hij : i < j) (hj : j < k) : f x i ≠ f x j := by
+    intro he
+    let d := j-i
+    have hd : i+d=j := by unfold d; omega
+    have hp : f x (i+d) = f x i := by rw [hd]; exact he.symm
+    apply hn d (by unfold d; omega) (by unfold d; omega)
+    rw [← add]
+    exact later x i d k hp (by omega)
+  have hu := hl x k hh hdist
+  have hfour : f x k < 4 := by
+    apply Nat.lt_of_mul_lt_mul_left (a := 2^k)
+    have : 0 < 2^k := by positivity
+    omega
+  have hthree : f x k = 3 := by omega
+  obtain ⟨hx3,hq⟩ := terminal_three x k (by rw [hthree])
+  rw [hthree] at hx3
+  rw [hq, pow_zero, mul_one] at hhi
+  have : 0 < 2^k := by positivity
+  omega
+
+/-- A single middle count in the rational launch interval. -/
+theorem middle_period (hl : Loss17) (x m : ℕ) (hx : 0 < x)
+    (hlo : 21 * 4^m ≤ 10 * (x * 3^m))
+    (hhi : 10 * (x * 3^m) < 23 * 4^m)
+    (hq : q x (2*m) = m) :
+    2 < f x (2*m) ∧ ∃ d, 0 < d ∧ d < 2*m ∧ f (f x (2*m)) d = f x (2*m) := by
+  have h : 2^(2*m) = 4^m := by rw [pow_mul, show (2:ℕ)^2 = 4 by decide]
+  have : 0 < 4^m := by positivity
+  apply window_period hl x (2*m) hx <;> rw [hq,h] <;> omega
+
+#print axioms middle_period
 end TwoCounts
