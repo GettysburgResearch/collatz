@@ -13,7 +13,7 @@ $$
 $$
 The latter is the multiplicative rank of the denominators. Equivalently any description $D_t=\prod_{j=1}^r b_j^{a_{tj}}$ by common positive rational bases and integer exponents needs $r\ge r_N$, even with arbitrary exponents and bases chosen separately for each $N$. The bit length of an integer simultaneously clearing all these rational points is at least $B_N$.
 
-**Theorem.** For all sufficiently large $N$ depending only on $x$:
+**Theorem.** Both implications hold for all sufficiently large $N$ depending only on $x$.
 
 * If $X\in\{1,2\}$ then $B_N=r_N=0$.
 * Otherwise, simultaneously for every real $\alpha$, put

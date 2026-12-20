@@ -21,7 +21,7 @@ $$
 $$
 Thus $1\le W\le2N+1$. The second block is measured against the first block's slope. The intervening gap contributes no term to $W$.
 
-**Theorem.** For all sufficiently large $N$ depending only on $x$:
+**Theorem.** Both implications hold for all sufficiently large $N$ depending only on $x$.
 
 * If $x_{2N}\in\{1,2\}$, then $B=r=0$.
 * If $x_{4N}\notin\{1,2\}$, then with absolute constants

@@ -3,7 +3,7 @@
 No claim about asymptotic error terms. Fourier values use double precision.
 """
 from cmath import exp, pi
-from math import comb, cos, sqrt
+from math import comb, cos
 from fractions import Fraction
 
 
