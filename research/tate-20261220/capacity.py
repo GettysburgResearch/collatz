@@ -58,6 +58,15 @@ def main():
     assert 1000 * numerator > limit * den
     J = 512
     assert limit**J > (620*J + 1) * 1000**J
+    if k == 12:
+        weights = [u * r**e * d**(620-e) for (e, _), u in zip(data, c)]
+        assert sum((e-523)*v for (e, _), v in zip(data, weights)) <= 0
+        assert sum((e-530)**2*v for (e, _), v in zip(data, weights)) < 1300*numerator
+        assert 2*1300 < 9*J
+        assert limit**J > 2*(620*J + 1)*1000**J
+        assert 3**250 > 2**396  # log2(3) > 1.584
+        assert 575 * 526000 > 780 * (526000 - 584 * 240)
+        print("weighted mean <= 523, variance < 1300, width exponent > 0.78")
     print("K =", k, "P(r/d) rounded down to millionths =", 10**6*numerator//den,
           "exponent =", (a, b), "J =", J, "OK")
 
