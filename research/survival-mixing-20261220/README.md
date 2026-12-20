@@ -1,6 +1,6 @@
 # Mixing after survival in the shortcut Collatz map
 
-**20 December 2026 · PROPOSED research for review. Collatz remains open.** The main statements are written proofs with ineffective thresholds. Five Lean files cover finite steps only. For the most recent conclusions start with [Late](LATE.md), [Residues](RESIDUES.md), [Packing](PACKING.md) or [Contact](CONTACT.md). No priority or independent certification is claimed.
+**20 December 2026 · PROPOSED research for review. Collatz remains open.** The main statements are written proofs with ineffective thresholds. Six Lean files cover finite steps only. For the most recent conclusions start with [Late](LATE.md), [Residues](RESIDUES.md), [Packing](PACKING.md) or [Contact](CONTACT.md). No priority or independent certification is claimed.
 
 ## What becomes random?
 
@@ -39,6 +39,12 @@ Write $H=h_2(\log_3 2)=0.94995552\ldots$, $M_n=2^{Hn}(1+n)^{-3/2}$ and $E(t;n)$ 
 5. Packing §1 needs only the tilted binary estimate from Relative. Packing §2 states separately the extra record-cone hypothesis for ordinary basin counts. [Escape](ESCAPE.md) and Contact concern a single hypothetical escape. Contact can use the elementary summability in Escape, without the new power saving.
 6. Other proofs of overlapping survival and mixing results are in [PR 248, Survive](https://github.com/GettysburgResearch/collatz/blob/a6fca0b2df6d709db8c99ffba6b8390f9540dd6c/research/complexity-20261220/survive/README.md) and [PR 251, Mixing](https://github.com/GettysburgResearch/collatz/blob/d78dda3d0145b3c4ed37572f47dfcb0df11d27d3/research/inverse-circuits-20261220/mixing/FOURIER.md). Their carry arguments cover other biases. The one here uses a centered walk. The notes pin the other sources at the relevant steps.
 
+## Parallel results to compare
+
+* [PR 248, Profile](https://github.com/GettysburgResearch/collatz/blob/b480e550aae8f0301d3641f968486f62ffb1a593/research/complexity-20261220/survive/PROFILE.md) proposes a more precise prefactor depending on the fractional part of $pt$ at the full horizon. Its proof is separate from this packet's rate. The similarly named Profile here concerns the table of incoming clocks.
+* [PR 250, Bridge](https://github.com/GettysburgResearch/collatz/blob/d3de8de318deb9a23e81f8e14fc2d0fac2b5b83c/research/tate-20261220/synchronous/BRIDGE.md) uses an integer version of the signed criterion and [Mersenne](https://github.com/GettysburgResearch/collatz/blob/d3de8de318deb9a23e81f8e14fc2d0fac2b5b83c/research/tate-20261220/synchronous/MERSENNE.md) gives explicit finite witnesses. That branch reports Lean checks which are outside the local replays below.
+* [PR 251, Skip](https://github.com/GettysburgResearch/collatz/blob/6f43f316b35cda245a57ebc2cb1d2d70dd3accc9/research/inverse-circuits-20261220/mixing/SKIP.md) studies endpoint recovery from the full ordinary input. The information supplied to that decoder is stronger than the record used here.
+
 ## What remains open
 
 * Proving the leading-cell upper bound far beyond the short proportional range could exclude a least counterexample. The ideal uniform count falls below one at a horizon about $19.98$ times the available bit length. The proof here gives no useful value of the small fraction, much less that extrapolation. Conditioning repeatedly on earlier rare records is unsupported.
@@ -55,6 +61,7 @@ lean Incoming.lean
 lean Signed.lean
 lean Carry.lean
 lean Block.lean
+lean TritList.lean
 python3 -B check_scales.py
 python3 -B check_long.py
 python3 -B check_pairs.py
@@ -76,6 +83,7 @@ cmp census.txt /tmp/survival-census.txt
 | [Signed.lean](Signed.lean) | Signed alignment and the forced visit to magnitude one given the cross-multiplied bound in Pairs and Escape |
 | [Carry.lean](Carry.lean) | Start classification, count recovery modulo powers of two and the window collision witness |
 | [Block.lean](Block.lean) | Signed expansion at either sign, backward bound and the last four residue exclusions under the finite hypotheses |
+| [TritList.lean](TritList.lean) | Quotient bound and unique launch residue in a bin of the first late arrival |
 | [check_gaps.py](check_gaps.py) | 177,147 reverse scan strings, 29,791 window triples and 12,780 reverse histories |
 | [check_block.py](check_block.py) | Exhaustive growth, deadlines and synchronous optimizers at five input and horizon pairs |
 | [check_residues.py](check_residues.py) | Two exact mass certificates for the bounded late-arrival sieve |

@@ -31,7 +31,7 @@ $$
  \frac{|E(n+k;n)|}{|E_n|}\asymp
        (1+k/(1+n))^{-3/2}\,2^{-(1-H)k}.
 $$
-The extra cost per step tends to $1-H=0.05004447\ldots$ bits whenever $k\to\infty$ in the range, including small fixed positive $k/n$. This leaves open the oscillatory prefactor in the bit-horizon counts. A weak test $T^i X\ge X$ excluding 1 has the same conclusions, by the exponentially small discrepancy in [the initial note §2](Collatz-Mixing-After-Survival.md).
+The extra cost per step tends to $1-H=0.05004447\ldots$ bits whenever $k\to\infty$ in the range, including small fixed positive $k/n$. For a proposed oscillatory prefactor beyond this argument see [PR 248, Profile](https://github.com/GettysburgResearch/collatz/blob/b480e550aae8f0301d3641f968486f62ffb1a593/research/complexity-20261220/survive/PROFILE.md). A weak test $T^i X\ge X$ excluding 1 has the same conclusions, by the exponentially small discrepancy in [the initial note §2](Collatz-Mixing-After-Survival.md).
 
 ## 2. Rules for exceptional sets
 
