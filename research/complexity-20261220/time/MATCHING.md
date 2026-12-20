@@ -85,7 +85,7 @@ $$
               \sum_i U_i-\sum_j V_j+R=0,\qquad
  R=2^t\left(\Delta e-\Delta(Y\bmod 2^a)\right).                  \tag{4}
 $$
-In particular $R$ is integral. If $k<t+E$, then $a=E$ and $|R|\le 2^{t+E+1}$. If $k\ge t+E$, the two inputs agree modulo $2^t$, so all their first $t$ branches coincide and $\Delta e=0$. Their outputs agree modulo $2^{k-t}$ by the affine formula. Thus $R=0$ in this case. Omit $R$ whenever zero.
+In particular $R$ is integral, and $|R|\le 2^{t+a+1}$ because $a\ge E$. Omit $R$ whenever zero. For physical trajectories with $k\ge t+E$ it vanishes by equality of the first $t$ branches, but the bound alone suffices.
 
 Freeze the number and order of the nonzero terms, and whether $R$ occurs. Among all **fixed rational linear relations on an infinite subsequence containing the first input term with nonzero coefficient**, choose one with minimal support. Equation (4) ensures existence. Restrict to its terms. On any further infinite subsequence these terms have no second independent fixed rational relation. Otherwise a linear combination could eliminate a different coordinate while retaining the first input term. More explicitly, subtract a multiple of the chosen relation from the second to make its first coefficient zero, then use the nonzero result to shorten the chosen relation.
 
@@ -114,7 +114,7 @@ $$
 $$
 The coordinate height is at most $2^{O(n)}$. All forms are fixed on a subsequence, so the theorem places these points in finitely many proper rational subspaces. For one coordinate the same conclusion follows directly since a nonzero integer has product of its absolute values at $\infty,2,3$ at least one, and the fixed forms change this only by a constant. Passing to an infinite subsequence now supplies a second independent relation, a contradiction.
 
-Thus for each fixed $\eta$ and all sufficiently large $n$ there is no collision on $P$. Fix the $|I|-|P|$ additional input bits as advice to obtain (2), letting $\eta$ tend to zero. This proof does not give a useful threshold or a fast erasure decoder.
+Thus for each fixed $\eta$ and all sufficiently large $n$ there is no collision on $P$. Fix the $|I|-|P|$ additional input bits as advice to obtain (2), letting $\eta$ tend to zero. The argument gives no useful threshold.
 
 ## 5. Getting past the last fresh input bit
 
@@ -143,7 +143,7 @@ Condition on the good event. Given $X_{I^c}$ the pattern count of §2, summed ov
 
 ## 7. Relation to the companion work
 
-The two-coordinate separation used in [CUT](../space/CUT.md) motivates the use of the Subspace Theorem. Here multiple gaps give many coordinates. Selecting a minimal fixed relation containing the first changing input piece is essential since the individual input and output terms need not be separated at the same place. The argument also applies to real approximations $3^q2^{-t}x+e$ taking integer values, provided that when the inputs agree modulo $2^t$ the errors agree exactly. This last property was used at (4).
+The two-coordinate separation used in [CUT](../space/CUT.md) motivates the use of the Subspace Theorem. Here multiple gaps give many coordinates. Selecting a minimal fixed relation containing the first changing input piece is essential since the individual input and output terms need not be separated at the same place. The deterministic counting argument also applies to any family of pairs of positive integers $(x,y)$ with $x<2^n$ and $0\le y-3^q2^{-t}x\le2^E$. It needs neither physical parities nor agreement of errors at any pair of inputs. In (2) one counts distinct $x$ regardless of how many admissible $y$ a given $x$ might admit.
 
 [PR 249, EQUIVALENCE](https://github.com/GettysburgResearch/collatz/blob/17b1d1406c5bc5d11a7b30b5a43cdf77fa536007/research/circuit-memory-20261220/EQUIVALENCE.md) proposes recovering arbitrary iterates from one parallel batch of prediction or descent questions. Its many transformed queries do not give a way to assign (1) to a single decision bit. In particular no reading-time lower bound for first descent under the uniform law is inferred here. The output must contain linearly many digits for the information bound to be linear.
 

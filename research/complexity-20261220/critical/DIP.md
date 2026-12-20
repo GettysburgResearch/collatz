@@ -2,6 +2,8 @@
 
 **PROPOSED.** This combines the [five-label return of PR 249](https://github.com/GettysburgResearch/collatz/blob/17b1d1406c5bc5d11a7b30b5a43cdf77fa536007/research/circuit-memory-20261220/CRITICAL.md) with the new [strip lemma](STRIP.md). It extends the promise in [Survivors](../space/SURVIVORS.md) by controlling **all** multipliers and **all** crossings during the first $n$ steps. The last counting step uses the proportional extension bound of [Transition §2](../growth/TRANSITION.md) and hence the $p$-adic Subspace Theorem. Thresholds are ineffective. [Finite replay](check_dip.py) tests the arithmetic separately.
 
+[Logarithmic excursions](LOG.md) and [shared launch trits](SHARED.md) further reduce the strip to logarithmic width with a different counting proof. The body and the readout from this note are used in both extensions.
+
 ## 1. Result
 
 Use $T(2a)=a$, $T(2a+1)=3a+2$ and let $\tau(X)$ be the first positive date strictly below $X$. Write $Q_i$ for the number of odd departures in $i$ steps and $S_i=\lambda Q_i-i$, where $\lambda=\log_2 3$. A launch is an ordinary positive integer of binary length $n$.
