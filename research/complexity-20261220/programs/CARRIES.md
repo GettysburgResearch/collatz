@@ -87,3 +87,7 @@ $$
 Indeed, conditional on a fixed revealed set, the optimal real conditional mean of $F$ is its Walsh projection onto subsets of the revealed bits. Its squared norm averaged over erasures is $\sum_S(1-\eta)^{|S\cap Y|}|\widetilde F(S)|^2$. Use $(1-\eta)^k\le1/(\eta(k+1))$ by summing the first $k+1$ terms of the geometric series, then (6). Expected absolute conditional mean is bounded by the square root, and optimal binary advantage is half of it. The same squared-norm sum equals the sign correlation of the start with a second start obtained by resampling each bit of $Y$ independently with probability $\eta$. This is a noise-stability bound on the actual positive input distribution.
 
 For $\gamma=3/10$ the exponents are $\delta=3/20$ in the influence and probe bounds and $\delta/2=3/40$ in the fixed-rate erasure bound. These are consequences for a finite parity prediction, leaving the ultimate fate of a given orbit open.
+
+## Finite checks
+
+[check_carries.py](check_carries.py) verifies the one-step carry inequalities and Walsh energy identity for every function with values in $\{-1,0,1\}$ on cubes of one to three bits. It also checks (4) and the conditional-mean identity for erasures at rate $1/2$ directly on ordinary Collatz starts of three to nine bits, for all splits with nonempty low and free high parts. These checks use exact rational arithmetic. They do not test the asymptotic exponent.

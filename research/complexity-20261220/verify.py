@@ -25,6 +25,7 @@ incoming/check_binary.py
 incoming/check_incoming.py
 incoming/check_signed.py
 incoming/check_stream.py
+programs/check_carries.py
 programs/check_periods.py
 programs/check_reset.py
 programs/check_sensitivity.py
