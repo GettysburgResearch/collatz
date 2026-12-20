@@ -4,6 +4,8 @@
 
 The [conditional law](KERNEL.md) extends [PR 250's fixed-bit theorem][ord] and [PR 251's angular-column method][col] to the absolute positions of the two counts. Its [quantitative transfer](TRANSFER.md) controls moments under a conditioning event of order $1/\sqrt n$. We use the additional two-color estimate in Kernel for the main polynomial test. A [second comparison](#4-a-bound-without-pair-color-mixing) needs only the single-color conclusions. The dependencies, including the proposed ordinary angular path and renewal estimates, need review.
 
+[Moving bits](MOVING.md) extends the polynomial test to **every** bit sequence $a=o(n/\log n)$, to low XOR masks and small translations, and to independent redraws of any sublinear number of low bits. This second proof uses a [moment bound for each prescribed low word](ROWS.md) and a smooth-progression comparison.
+
 ## 1. An integer inequality
 
 Use $T(2v)=v,\ T(2v+1)=3v+2$ and let $Q_k$ count the odd departures in k steps. For each integer $x\in[2^n,2^{n+1})$, toggle one **fixed** bit a from the low end to get $x'$. One may just take bit zero. Put

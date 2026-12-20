@@ -43,7 +43,7 @@ Here the subtraction uses the moving threshold law of [Spectrum §4](../response
 $$
          p_C\gg\sum_{z\in C\text{ odd}}1/(3z+1)\asymp A_C .      \tag{4}
 $$
-This is the side-branch estimate in [Cycles §5](../signed/CYCLES.md). The constants are absolute and may be impractical.
+This is the side-branch estimate in [Cycles §5](../signed/CYCLES.md). The constants are absolute and may be impractical. [Section 6](#6-calibration-by-a-finite-table) eliminates the unspecified factor by dividing by a positive finite table minimum. The normalized lower bound is then at least $1.998$ times the sum of the other periods.
 
 **A point has a different behavior.** Along indices for which $k\equiv s\pmod2$, fix any integer $s\ge3$. The quantity
 $$
@@ -179,6 +179,52 @@ For example use geometric sums for trigonometric polynomials and squeeze the bou
 
 For a fixed s the inner sum in (15) is between $1/(2A)$ and $4/A$ by (1). Thus the point conclusion for infinitely many cycles follows just as for (2). With finitely many cycles, use (10). The sum of their finitely many functions $G_y$ is continuous and everywhere positive. Each such function has ordinary derivative $-(\ln 2)G_y$ almost everywhere. Indeed the distributional derivative of the translated kernel in (8) is its negative $\ln2$ multiple plus point masses at the jumps. Convolution of those point masses with the singular angular measure up to translation and reflection gives a singular measure. The resulting continuous function has bounded variation locally, so its ordinary derivative almost everywhere is the density of the absolutely continuous part. The finite sum therefore cannot be constant on any interval. On the specified parity subsequence the numbers $n-\mu k$ are dense in $[0,\mu]$ by irrational rotation modulo $2\mu$. Hence (5) has precisely the nondegenerate interval of limits claimed in §1.
 
-[Finite checks](check_point.py) replay the time, count, phase and weight conversions in (11)–(15), including a case in which dropping the negative-lap restriction too early gives a wrong answer. They do not certify the analytic inputs or any asymptotic estimate.
+## 6. Calibration by a finite table
+
+This gives an explicit comparison even when the uniform positivity constant in Renewal is unknown. For $d\ge0$, let $A_d(y)$ be the strict row of [Renewal §7](../flip_audit/RENEWAL.md). It sums $3^j2^{-d}$ over all length-d paths ending at y with j odd departures and with $11l-20q>0$ on every nonempty suffix of length l and odd count q. Define
+$$
+      b_0=1,\qquad
+      b_d=\min_{1\le y<3^d,\ 3\nmid y} A_d(y)\quad(d\ge1).
+$$
+There is **no zero denominator**. The all-even inverse path gives $b_d\ge2^{-d}$ at every finite depth. Each word's validity on positive y depends only on y modulo $3^j$ by inverse integrality and positivity. Thus $b_d$ is the infimum over all positive ternary units. The uniform convergence and unit lower bound in Renewal §7 give
+$$
+             b_d\longrightarrow b_*=\inf_{3\nmid y}A(y)>0.
+$$
+In particular $d=\lfloor\log_2 n\rfloor$ works when $n\ge1$. Direct enumeration at this depth needs at most $6^d$ tests of inverse words with $O(d)$-bit arithmetic. The limit below allows **any** integer sequence $d_n\ge0$ tending to infinity.
+
+Let $R_n$ be the difference on the left in (3), before taking the limit. Then
+$$
+ \boxed{\displaystyle
+       \lim_n\frac{R_n}{b_{d_n}}
+          \ \ge\ \frac{614016}{307225}
+                \sum_{C\ne\{1,2\}}P_C
+          \ \ge\ 1.998\sum_{C\ne\{1,2\}}P_C .}                     \tag{16}
+$$
+All inequalities are in the extended reals. No convergence rate or finite-time bound on the left follows here.
+
+To prove it, fix a cycle C and an odd state z on C. Use $y=Tz$ **on** the cycle. Every nonempty strict row ending at y has an even last predecessor by the suffix condition. The unique cycle predecessor of y is odd. Thus every such path enters C for the first time at its last step. All these sets of positive starts are disjoint over row lengths and over odd z on C. This choice of target recovers a factor of two compared with using only the rows at $2y$.
+
+For each fixed $\epsilon>0$ the weighted sum over grades $|j-t/2|\le\epsilon t$ at length t tends to $A(y)$. Indeed by [Cycles (2)](../signed/CYCLES.md) the sum even over $|j-t/2|\le t^{2/3}$ tends to $A(y)$, since its accumulated error is $O(t^{-1/3})$ and the fair binomial has vanishing tails there. The whole row has this same limit. For $V>y$ keep only these central grades and dates
+$$
+             1\le t\le\frac{\log_2(V/y)}{\mu+\gamma\epsilon}.
+$$
+Every retained input x satisfies $x\le2^t3^{-j}y\le V$ by the nonnegative intercept. It contributes at least $3^j2^{-t}/y$ to the reciprocal sum of starts in the basin up to V. Divide by $\ln V$, let V tend to infinity and then let $\epsilon$ decrease to zero. Since natural densities equal logarithmic densities when they exist, disjointness gives
+$$
+      p_C\ge\frac{b_*}{\mu\ln 2}\sum_{z\in C\text{ odd}}\frac1{Tz}
+          =\frac{2b_*}{\mu\ln 2}\sum_{z\in C\text{ odd}}\frac1{3z+1}.
+$$
+For a nontrivial cycle $z>4096$ and
+$$
+        A_C\ln 2=\sum_{z\in C\text{ odd}}\ln(1+1/(3z))
+          \le (1+1/12288)\sum_{z\in C\text{ odd}}1/(3z+1).
+$$
+Using $c_C=A_C/(\mu P_C)<1/1600$ gives
+$$
+       \frac{p_C(c_C^{-1}-1)}{b_*}
+             \ge \frac{2(1-1/1600)}{1+1/12288}P_C .
+$$
+This is the rational constant in (16). Sum over the cycles by (3).
+
+[Finite checks](check_point.py) replay the time, count, phase and weight conversions in (11)–(15), including a case in which dropping the negative-lap restriction too early gives a wrong answer. They also check the table minima through depth nine and disjointness at the known cycle. They do not certify the analytic inputs or any asymptotic estimate.
 
 [gauge]: https://github.com/GettysburgResearch/collatz/blob/4c6a5e16d1131f973b470e67a6a0a5f7a337b663/research/nine-escape-20261217/nine/GAUGE.md

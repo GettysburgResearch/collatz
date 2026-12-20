@@ -9,7 +9,7 @@ $$
       \lim_n\left(\frac{\sqrt{2\pi k}}{b_n}\Pr(b_n<D\le2b_n)
                                   -2\Pr(D>2b_n)\right)
 $$
-is zero if there are no other positive cycles. Otherwise it is at least an absolute positive constant times the **sum of their periods**, even if their basins are very small. The constant is ineffective here. A matching upper estimate excluding other cycles remains open. Escapes give neither term in the limit.
+is zero if there are no other positive cycles. Otherwise it is at least an absolute positive constant times the **sum of their periods**, even if their basins are very small. Dividing by the finite table minimum of [Point §6](POINT.md#6-calibration-by-a-finite-table) gives an explicit lower bound of 1.998 times the period sum in the limit. A matching upper estimate excluding other cycles remains open. Escapes give neither term in the limit.
 
 A fixed bin has a subtle problem. With finitely many cycles and any fixed integer $s\ge3$, the sequence $\sqrt k\Pr(D=s)$ at matching parities has a whole nondegenerate interval of limit points, even under universal convergence. [Point (9)](POINT.md) computes the oscillating coefficient from the angular measure of PR 246. Its proof and the moving band result extend [Clock averaging](../signed/AVERAGE.md) by leaving $t^{2/3}$ to $2t^{2/3}$ steps unread. Compare the traveling interval in [Cycles](../signed/CYCLES.md), which excludes the known cycle in its finite test.
 

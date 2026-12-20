@@ -124,6 +124,48 @@ def check_ordinary():
     return total
 
 
+
+def strict_row(y, d):
+    states = [(y, 0)]
+    for t in range(1, d + 1):
+        evens = [(2 * x, j) for x, j in states]
+        odds = [((2 * x - 1) // 3, j + 1) for x, j in states
+                if x % 3 == 2 and 11 * t > 20 * (j + 1)]
+        states = evens + odds
+    return states
+
+
+def check_calibration():
+    minima = [1]
+    for d in range(1, 10):
+        modulus = 3**d
+        low = None
+        for y in range(1, modulus):
+            if y % 3 == 0:
+                continue
+            row = strict_row(y, d)
+            assert (y << d, 0) in row
+            # Same inverse words at the next positive representative.
+            assert strict_row(y + modulus, d) == [
+                (x + (modulus << d) // 3**j, j) for x, j in row]
+            weight = sum(3**j for _, j in row)
+            low = weight if low is None else min(low, weight)
+        assert low >= 1
+        minima.append(low)
+    assert minima == [1, 1, 1, 4, 4, 7, 7, 19, 28, 40]
+    entered = set()
+    for d in range(1, 20):
+        for x, j in strict_row(2, d):
+            assert x not in entered
+            entered.add(x)
+            assert first(x, 2)[:2] == (d, j)
+            assert first(x, 1)[:2] == (d + 1, j)
+    ratio = 2 * (1 - Fraction(1, 1600)) / (1 + Fraction(1, 12288))
+    assert ratio == Fraction(614016, 307225) > Fraction(1998, 1000)
+    return [Fraction(v, 2**i) for i, v in enumerate(minima)]
+
+
 if __name__ == "__main__":
     print("Matched cut terms", check_rows())
     print("Accepted ordinary starts", check_ordinary())
+    print("Positive calibration minima", *(str(v) for v in check_calibration()))

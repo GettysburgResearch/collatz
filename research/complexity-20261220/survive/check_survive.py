@@ -52,6 +52,13 @@ def phase_checks():
             assert rem == 0
             assert (3**q * d + y) % (1 << s) == 0
             assert ((d << t) + x) % (3**trits) == 0
+            # Probe labels use the ideal angle (remove the affine error).
+            ideal_num = (x + (d << t)) % ((1 << (t+s)) * 3**trits)
+            ideal_den = (1 << (t+s)) * 3**trits
+            for low, width in [(2, 2), (6, 1), (8, 2)]:
+                scale = (3**trits) << (t + s - low - width)
+                observed = ((ideal_num * scale % ideal_den) << width) // ideal_den
+                assert observed == ((x >> low) & ((1 << width)-1))
             for i in range(0, t, 2):
                 if w[i:i+2] != [1, 0]:
                     continue
@@ -62,7 +69,12 @@ def phase_checks():
                 g = centered(pow(2, -(t + s - i), base), base)
                 assert (shift * (new_num - numerator) - g * (modulus // base)) % modulus == 0
                 swaps += 1
+    # For well-separated intervals the product polynomial has no collisions.
+    frequencies = [h0 + (3 << 9) * h1 + (3 << 15) * h2
+                   for h0, h1, h2 in product(range(-20, 21), range(-4, 5), range(-4, 5))]
+    assert len(frequencies) == len(set(frequencies))
     print(f"Phase and CRT decoding on {1 << t} words, {swaps} mixed swaps")
+    print(f"Separated probe frequencies {len(frequencies)}")
 
 
 def partition(centers, start, stop):
