@@ -175,3 +175,32 @@ bounded signed sums in §3 do not imply small mean squares. To rule
 out escape by (1) requires controlling the oscillation, even just
 on a sequence of arbitrarily long intervals. Nothing in the proof
 controls other cycles.
+
+## 6. A failed sign argument and exact finite checks
+
+The tempting inequality $A_n\le0$ holds for the first six transitions.
+It fails already at $n=15$. In fact $A_{14}< -0.0020$,
+$A_{15}>0.0011$, $A_{16}< -0.0017$ and $A_{17}>0.0017$.
+These are rigorous finite inequalities from
+[the check](check_trit.py), with no statistical error.
+
+The first calculation stores
+$h_n(r)=3^n\Pr(X_n\equiv r\bmod3^n)$ and solves
+$$
+   4h_n(r)=h_n(2r)+9\mathbf1_{r\equiv2\bmod3}h_{n-1}((2r-1)/3)
+$$
+on each doubling orbit modulo $3^n$, starting with $h_0=1$.
+This follows by separating the first gap one and using geometric
+memorylessness on longer gaps. The second calculation sums (2)
+over the first 25,000 odd starts with the exact lift cutoff.
+Its error is bounded using $\sum_{x>50000}x^{-2}\le1/50000$ and
+directed integer rounding. The two computations agree within
+that bound through row six. For the later signs use the second
+calculation and the exact identity
+$$
+   A_n=C_{n+1}(c\mathbf1_{y<2\cdot3^n})-B_n .
+$$
+Both summands have one-sided errors, so their difference has
+absolute error at most the larger bound. The sign changes rule
+out one proof by monotonicity. They give no evidence of
+nonzero limiting variance.
