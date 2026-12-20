@@ -206,4 +206,3 @@ Run **python3 -B check_collatz_weighted_sums.py --deep** with Python 3.10 or lat
 * Full weighted decoding and direct integer iteration are compared with Rule 110 on all 8 words at time 1, all 32 at time 2 and two words at time 3. The first two groups give 5 and 17 positive cases respectively. The final two are one negative and one positive. The orbit simulator receives only the positive integer, reconstructing the rule from its length.
 
 These finite tests check the implementation. The general claims depend on the proof above. Even P-completeness of ordinary bounded first descent would concern prediction on varying starts. It would give no eventual-descent theorem on its own.
-

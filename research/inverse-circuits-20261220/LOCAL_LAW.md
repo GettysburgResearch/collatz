@@ -165,7 +165,27 @@ Choose $L_B$ as the largest required free-clock meeting budget among pairs in $[
 
 The transferable information in (1) is the **factorization** of the leading coefficient into an ordinary label variance and a binary comparison constant. The latter is positive and does not know the target. A bound solely on the prefix merger process cannot give a zero leading constant for 1 and a positive one for 5. A possible use of the law is to test a proposed upper estimate on the fixed-bit comparison for 1 against the independent target 5 control. Establishing this upper estimate for 1 remains the missing step.
 
-[constants.py](constants.py) computes **finite** tape constants and verifies the grade-tie increment identity and the arithmetic behind the reference restart. It does not bound the uncomputed tail or certify any of the analytic inputs.
+[constants.py](constants.py) computes **finite** tape constants and verifies the grade-tie increment identity and the arithmetic behind the reference restart. It does not certify any of the analytic inputs.
+
+### Rate for the binary constants
+
+For each fixed chart the finite expectations increase to H with error $O(m^{-1/2})$ under Ties. To see this put $a=\lfloor m/2\rfloor$ and let $R_s$ be the sum of the square roots of the absolute residuals at date s. The normalized displacement satisfies $\sqrt{V_s}\le R_s$. Conditional contraction with $\chi=(1+\sqrt3)/(2\sqrt2)<1$ gives
+$$
+         \mathbb E[R_m\mid\mathcal F_a]\le\chi^{m-a}R_a+C.
+$$
+The remaining increase of the absolute first moment counts expected future effective ties. Conditional on the prefix through m it is at most $C1_{\sigma>m}(1+R_m)$ by the first-tie moment and absorption bounds of Ties §2. Enlarge this survival event to $\sigma>a$ **before** conditioning at a. Its expectation is then bounded by
+$$
+          C\Pr(\sigma>a)+C\chi^{m-a}\mathbb E R_a=O(m^{-1/2}).
+$$
+Fixed bit conditions cost a finite restart as in §4. This is an order estimate on the binary calculation only. It gives neither an explicit error constant at the depths below nor a rate for the ordinary integer limit.
+
+| m | Translation 1 | Translation 3 | Toggle 0 | Toggle 1 | Toggle 4 |
+|---:|---:|---:|---:|---:|---:|
+| 8 | 1.4140625 | 1.6328125 | 1.0625000 | 1.3281250 | 1.2031250 |
+| 12 | 1.5649414 | 1.8974609 | 1.1611328 | 1.5039062 | 1.5927734 |
+| 17 | 1.7262268 | 2.1567535 | 1.2782898 | 1.6886902 | 1.9679871 |
+
+Entries are the finite absolute moments rounded to seven decimals. In particular the adjacent and low-bit tests are distinct comparisons, even though both already have a positive constant after their first bit.
 
 [C]: https://github.com/GettysburgResearch/collatz/blob/76b7c082ebbdb03791693a75e74c770e410cee03/research/tate-20261220/adjacent/CURRENT.md
 [L]: https://github.com/GettysburgResearch/collatz/blob/76b7c082ebbdb03791693a75e74c770e410cee03/research/tate-20261220/adjacent/LOCAL.md

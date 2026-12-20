@@ -105,4 +105,3 @@ on admissible unit predecessors. Gaps above $j+4$ cannot win since $V_{j-1}\le(3
 The counts concern this finite range and ordering of the tests. They do not estimate the density of permanent winners. In particular, treating rare prefix changes as the only mechanism would discard most of the observed witnesses.
 
 **What to pursue.** The first goal is a proof of simultaneous loss on the crossing sets $y<X\le P(y)$ for infinitely many scales. Try to turn inequalities on competing affine intercepts into families of witness paths valid on residue classes with growing precision. Keep the exact clock comparison and allow the witness depth to grow beyond launch length. A single winning history can now be recovered in polynomial time for a chosen endpoint. This makes it practical to study how the winning launch changes at successive endpoints of the same orbit. The unbounded-scale statement and the full pair exclusion remain open.
-
