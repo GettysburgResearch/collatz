@@ -85,3 +85,13 @@ This includes $a=0$ by direct substitution. If $k/\sqrt N\to\infty$ it tends to 
 * For $V>0$ the necessary and sufficient condition for $B_N\to p$ in mean square is $|A-A'|/\sqrt n\to\infty$ in probability, by strict positivity and decay of the kernel. Equivalently the largest mass of any interval of $\lceil\sqrt n\rceil$ consecutive grades tends to zero. An interval of fixed positive mass would catch both samples with at least its squared mass. Conversely cover any interval of radius $C\sqrt n$ by a bounded number of the indicated intervals, then condition on the first grade. In particular no predetermined distribution of edits can give mean-square concentration at a nontrivial $p$ with only $O(\sqrt N)$ editable bits.
 
 These assertions allow repeated samples from a list and all choices of a representative word per grade. They do not permit the sampling law in (4) to depend on the retained high bits.
+
+### Numerical comparison
+
+[compare_edits.py](compare_edits.py) compares two independent uniform low words and two independent list choices on the same high word, recording disagreement over visiting 5. The seed is fixed. Each arm is followed until 5 or 1 with a cap checked by assertions. The counts below are finite diagnostics at $k=8\sqrt{N-k}$, so the critical formula in (4) applies to the list in the limit. They do not estimate a possible exceptional basin.
+
+| Free high bits | Editable bits | Trials | Uniform pair disagrees | List pair disagrees |
+|---:|---:|---:|---:|---:|
+| 256 | 128 | 7000 | 545 | 662 |
+| 1024 | 256 | 7000 | 400 | 623 |
+| 4096 | 512 | 7000 | 263 | 636 |
