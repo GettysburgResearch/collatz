@@ -32,7 +32,7 @@ $$
 $$
 distinct blocks are necessary, since $D(W)\le 3^l-2^l$. More strongly, if the odd fractions of all the blocks approach $1/\gamma$ and the deviations of the odd count from this slope on their prefixes are $o(n)$, the bound is $(3/4-o(1))K$ by the defining sum for D. No minimum number of repeats is assumed. For just four blocks in the second case, any two distinct block values are inadequate, regardless of the order or where the repetitions occur.
 
-The application to [the balanced sum](../signed/BRIDGE.md) is indirect. A counterexample has an infinite forward segment staying high, starting at its minimum, and all its high finite pieces must pay (1). This does not force a saving for an arbitrary trajectory. In particular even a constant number of unrelated blocks can have total cost greater than N. No growing-K estimate, absence of escapes or lower bound at the full balanced constant follows.
+The application to [the balanced sum](../signed/BRIDGE.md) is indirect. A counterexample has an infinite forward segment staying high, starting at its minimum, and all its high finite pieces must pay (1). This does not force a saving for an arbitrary trajectory. In particular even a constant number of unrelated blocks can have total cost greater than N. No growing-K estimate, absence of escapes or lower bound at the full balanced constant follows from this argument. For an explicit count of exceptional ranges of scales see [Escape](ESCAPE.md). For a result on the actual congruence-selected ensemble see [Sites](SITES.md).
 
 ### Relation to prior work
 
@@ -151,6 +151,8 @@ Suppose a length-n factor repeats at start s from an earlier start. For any $1\l
 Choose $l=\lfloor\theta N\rfloor$ with fixed $0<\theta<\rho$. In each residue class modulo l take the disjoint full l-blocks with starts in that class. Treat the end fragments as literals. Use a copy for each full block with an earlier occurrence and a literal otherwise. The number of pieces is bounded for fixed $\theta$. Averaged over the classes the literal length in full blocks is exactly $p_w(l)$, since each new start is used once and charged l. The average uncovered length is $l-1$ since there are $N-l+1$ starts. Some class therefore has $B\le p_w(n)+l-1$. Now (5) gives (4) on taking first a limit in N and then $\theta\downarrow0$. The case with no repeated n-factor is immediate.
 
 
+[Finite checks](check_surgery.py) test the offset, phase, first-occurrence and averaging identities through word length 11. They do not test the asymptotic inequalities.
+
 ## Appendix. An independent determinant inequality
 
 The main results above do not rely on this appendix. Here consider any finite list A of nonzero S-integers of log height $O(N)$, with the same construction of the field F and weights as in §3 using any finite list of S-units of log height $O(N)$. Stabilize the tests and limits there as before.
@@ -169,7 +171,7 @@ Common monomial changes cancel in the sum. Sections C–D prove (A1). Here we gi
 
 Specialize back to A from §3. Choose a basis B minimizing $\sum_{i\in B}w_{i\infty}-d_\infty(D_B)$ among bases **excluding Z**. Such bases exist by (2). We can include X in this choice. Indeed if not, write X in B by Cramer's rule, multiplying through by $D_B$. Use the numerical degree equality in §3. Consequently some replacement of a basis index by X has equal or smaller objective, by the triangle inequality in the Cramer identity for X and that equality. Use the resulting basis containing X. Let $B'$ replace X by Z. At the level of the primitive list, with signs from column order,
 $$
-          D_{B'}=\pm D_B+\sum_j \pm U_j D_{B-X+Y_{a_j}} .          \tag{A3}
+          D_{B'}=\pm D_B+\sum_j \pm U_j D_{B-X+Y_{a_j}} .          \tag{A2}
 $$
 Here a repeated column gives zero, and units include their constant rational factors in the Laurent representation. Every nonzero term after the first has real degree at most $d_\infty(D_B)-\delta$, by optimality of B and (2). A monomial $z^e$ of degree $d_\infty(D_B)$ therefore survives unchanged up to sign. In particular $B'$ is a basis and
 $$
@@ -201,7 +203,7 @@ Then $P_L$ has rank $kL^h+O(L^{h-1})$ and
 $$
   \max_{\text{nonzero minors of size }\operatorname{rank} P_L}
                   \text{displacement}
-                    = L^h d_*+O(L^{h-1}).                         \tag{A4}
+                    = L^h d_*+O(L^{h-1}).                         \tag{A3}
 $$
 Use zero throughout for rank zero. All implied constants in this calculation are for one fixed symbol P and fixed weights.
 
@@ -238,7 +240,7 @@ Work first on the original rational homogeneous map. Order output monomials by t
 
 In the finite piece let J be the output indices which occur as leading monomials of its image vectors. Row reduction gives $|J|=\operatorname{rank}P_L$ and a basis of image vectors whose J-coordinates are the identity. For each such basis vector indexed by b, all its nonzero coordinates have weight at most the weight of b. Indeed its largest index must be in J. Reduce this vector successively by monomial multiples of the fixed generators above, cancelling the largest remaining monomial each time. The reductions terminate in the same multidegree, always in the image. Applying the corresponding multiples of the chosen lifts gives a preimage in which every input monomial has weight at most the weight of b plus a fixed C. This is because multiplication by the same monomial adds exactly the same weight on both sides, and there are only finitely many chosen lifts.
 
-Return to the finite matrix weighted by powers of t. Let G be its projection onto the columns J. Then the full matrix is GE with every entry of E of logarithmic norm at most zero, by the image basis above. Also $HG=I$ for a matrix H of logarithmic norm at most C, by rescaling each preimage by its output weight and the inverse input weights. Thus any d-rowed minor of the weighted matrix has norm at most the largest d-rowed minor norm of G. For a selected minor of G append the rows of $HG$ for the remaining output columns. This determinant equals the selected minor up to sign. Expanding the appended rows in rows of G costs at most $C(|J|-d)$ in logarithmic norm, by the nonarchimedean inequality. The resulting full minors of G are full minors of the weighted matrix. Apply this with $d=kl^h$ in the torus estimate to obtain the lower half of (A4).
+Return to the finite matrix weighted by powers of t. Let G be its projection onto the columns J. Then the full matrix is GE with every entry of E of logarithmic norm at most zero, by the image basis above. Also $HG=I$ for a matrix H of logarithmic norm at most C, by rescaling each preimage by its output weight and the inverse input weights. Thus any d-rowed minor of the weighted matrix has norm at most the largest d-rowed minor norm of G. For a selected minor of G append the rows of $HG$ for the remaining output columns. This determinant equals the selected minor up to sign. Expanding the appended rows in rows of G costs at most $C(|J|-d)$ in logarithmic norm, by the nonarchimedean inequality. The resulting full minors of G are full minors of the weighted matrix. Apply this with $d=kl^h$ in the torus estimate to obtain the lower half of (A3).
 
 ## D. Proof of (A1)
 
@@ -267,7 +269,7 @@ At place v give $F_0$ type weights $w_{iv}$, all higher free modules type weight
 
 The minimum total weight of a rational basis sublist of the displayed finite list is $W_{0,v}-C_{1,v}$ by taking complementary columns of the relation space. The Subspace Theorem gives
 $$
-                   \sum_{v\in S}(W_{0,v}-C_{1,v})\ge0.            \tag{A5}
+                   \sum_{v\in S}(W_{0,v}-C_{1,v})\ge0.            \tag{A4}
 $$
 Indeed for fixed L take any one rational basis sublist as an S-integer input vector. At each place take the rational forms specifying a minimizing basis sublist in these coordinates. All forms are fixed after L is chosen, independent of N. A negative sum would save an exponential factor in N while projective height is at most exponential in N, with constant depending on L. This contradicts rational independence on further infinite restrictions. Dimension one also follows directly from the product formula and S-integrality.
 
@@ -275,11 +277,11 @@ For the finite matrix of $P_j$, a full rank minor is nonzero exactly when the se
 $$
                  C_{j,v}+C_{j+1,v}-W_{j,v}.
 $$
-Write $d_{j,v}$ for the right-hand degree $d_*$ from (A4) on the symbol $P_j$ at v. Since $\sum_v W_{j,v}=0$ for $j\ge1$, (A4) gives
+Write $d_{j,v}$ for the right-hand degree $d_*$ from (A3) on the symbol $P_j$ at v. Since $\sum_v W_{j,v}=0$ for $j\ge1$, (A3) gives
 $$
                \sum_v C_{1,v}
                 = L^h\sum_{j=1}^b(-1)^{j-1}\sum_v d_{j,v}
-                    +O(L^{h-1}).                                  \tag{A6}
+                    +O(L^{h-1}).                                  \tag{A5}
 $$
 
 ### Cancellation of the intermediate determinants
@@ -291,18 +293,17 @@ $$
 $$
 For $K_{b+1}=0$ put $a_{b+1,v}=0$. A full-rank minor of $P_j$ at output set I and input set J is
 $$
-              \pm h_j\,p_{j,I}\,p_{j+1,J^c}                       \tag{A7}
+              \pm h_j\,p_{j,I}\,p_{j+1,J^c}                       \tag{A6}
 $$
 with the same nonzero rational function $h_j$ up to sign. This follows by factoring through a basis of the image. The input minors are the complementary coordinates of the kernel, by extending a basis of the kernel to a full basis and taking complementary minors of the inverse change of basis.
 
-In fact $h_j$ is a **unit in R**. To check this, localize at each irreducible Laurent polynomial. The resulting ring is a discrete valuation ring. Each image over this ring is saturated in its target. At positive target indices this holds by exactness, and in $F_0$ it follows because $\mathcal K$ is the kernel of a map into a vector space over F. Over the discrete valuation ring a saturated submodule of a finite free module is a direct summand. Hence some rank minor of $P_j$ is a unit there, as one can choose bases splitting both the kernel and the image. The minimum valuation of all products $p_{j,I}p_{j+1,J^c}$ is zero by primitivity. Equation (A7) now gives valuation zero for $h_j$ at each irreducible. The Laurent polynomial ring is a unique factorization domain, proving the assertion.
+In fact $h_j$ is a **unit in R**. To check this, localize at each irreducible Laurent polynomial. The resulting ring is a discrete valuation ring. Each image over this ring is saturated in its target. At positive target indices this holds by exactness, and in $F_0$ it follows because $\mathcal K$ is the kernel of a map into a vector space over F. Over the discrete valuation ring a saturated submodule of a finite free module is a direct summand. Hence some rank minor of $P_j$ is a unit there, as one can choose bases splitting both the kernel and the image. The minimum valuation of all products $p_{j,I}p_{j+1,J^c}$ is zero by primitivity. Equation (A6) now gives valuation zero for $h_j$ at each irreducible. The Laurent polynomial ring is a unique factorization domain, proving the assertion.
 
-The input type weights are zero for all $j\ge1$. Therefore (A7) gives
+The input type weights are zero for all $j\ge1$. Therefore (A6) gives
 $$
        d_{j,v}=d_v(h_j)+a_{j,v}+a_{j+1,v},\qquad
                     \sum_v d_v(h_j)=0.
 $$
-All intermediate $a_{j,v}$ cancel in (A6). The first image is the relation space, so $p_{1,I}=\pm D_{I^c}$ up to a common Laurent unit, again by complementary minors. Substitute in (A5), divide by $L^h$ and let L tend to infinity. As $\sum_v W_{0,v}=(L+1)^h\sum_{i,v} w_{iv}$, the result is precisely (A1). With no relations (A5) alone gives the same result.
+All intermediate $a_{j,v}$ cancel in (A5). The first image is the relation space, so $p_{1,I}=\pm D_{I^c}$ up to a common Laurent unit, again by complementary minors. Substitute in (A4), divide by $L^h$ and let L tend to infinity. As $\sum_v W_{0,v}=(L+1)^h\sum_{i,v} w_{iv}$, the result is precisely (A1). With no relations (A4) alone gives the same result.
 
 This concludes the argument. The limits were taken first in N for each fixed L, then in L. The proof gives no permission to use an unbounded list of amplitudes or monomials in (2).
-

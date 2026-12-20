@@ -123,6 +123,11 @@ survive/check_survive.py
 logic/check_guard.py
 logic/check_machine.py
 logic/check_pairing.py
+strike/check_green.py
+strike/check_lift.py
+strike/check_color.py
+strike/check_surgery.py
+strike/check_erase.py
 """.split()
 
 
