@@ -65,3 +65,7 @@ For the remaining clocks no smaller launch arrives through $n+\lfloor\eta n\rflo
 Finally apply [Guess (1)](GUESS.md) to the enlarged finite table. The indicator $1_F$ is a function of that table. Replacing it by $U$ costs at most twice (5) and twice the ordinary error obtained by averaging. This proves (1). Relative, the unnormalized finite-table proof and this argument require no lower bound on $|A_n|$. The latter enters only in passing to its probability law.
 
 The proof does not iterate across a succession of newly revealed records, or extrapolate the allowed precision to cover the whole input. These would require new control on how much information a single positive trajectory can reveal.
+
+## 4. Finite replay
+
+Run **python3 -B check_late.py**. It considers every strict growth survivor with $4n\le x<2^n$ at $n=12,14$, expanding the inverse tree through $n+10,n+8$ respectively until a smaller arrival occurs. At $x\ge4n$ the correction estimates in §2 already give $d\ge0$, $|D|\le n3^d$ and $3^g\ge2^{j-1}$ for $1\le j\le n$. For each first late rival the script constructs the list of offsets and residues in (3) from the incoming prefix, delay and count difference, then checks the original launch against it. The two runs found 72 and 201 such arrivals, including 3 and 2 with positive $d$. They do not test the limiting order in (4) or the mixing argument.

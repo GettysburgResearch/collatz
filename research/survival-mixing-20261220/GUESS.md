@@ -1,5 +1,7 @@
 # Choosing the future word after reading the record
 
+[Late](LATE.md) upgrades the one-sided conclusion below to a two-sided estimate. The finite-table argument in §2 here is an input there.
+
 **PROPOSED written result.** Two different changes of quantifier are useful. On growth survivors we can choose the cell using the coarse parity record and the trits, then test the *whole* finite clock table. On unlimited least ancestors we obtain a one-sided adaptive estimate. In particular we can compute the optimal exact guessing probability to relative inverse-polynomial accuracy in the short linear range.
 
 ## 1. Statements

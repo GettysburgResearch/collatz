@@ -1,5 +1,7 @@
 # What the observer can keep about all arrivals
 
+[Guess §2](GUESS.md) and [Late](LATE.md) strengthen (2) by permitting the cell to depend on the original coarse parity record and low trits.
+
 **PROPOSED written result.** The upcoming bits remain relatively uniform if the observer keeps a table of counts of small incoming launches at *each exact clock*, with trits. This is useful for imposing a reciprocal sum along all competing histories at once. The two length ranges in [Ancestors](ANCESTORS.md) put different restrictions on what the table may reveal.
 
 ## 1. Table and statement

@@ -1,5 +1,7 @@
 # Relative mixing after the unlimited ancestor test
 
+[Late](LATE.md) strengthens the order of summation for adaptive predictions. For a lower bound without assuming Tail, see [Residues §4](RESIDUES.md). The unnormalized exceptional-set arguments below are used first.
+
 **PROPOSED written result.** The small-cell estimate of [Relative](RELATIVE.md) survives testing *all* smaller positive integers at *all* incoming times, with a change in the order of the maximum and the sum. The proof localizes the incoming comparison and uses the same binary output cell at two different arrival clocks. In particular it closes the gap between the two costs in [Sandwich](SANDWICH.md).
 
 ## 1. Result and inputs

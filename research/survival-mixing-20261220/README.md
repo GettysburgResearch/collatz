@@ -1,39 +1,49 @@
 # Mixing after survival in the shortcut Collatz map
 
-**20 December 2026 · PROPOSED research for review. Collatz remains open.** Start with [Predict](PREDICT.md) for the probability statement, [Sandwich](SANDWICH.md) for the count, or [Pairs](PAIRS.md) for a deterministic test. The estimates below are written arguments. The three Lean files cover specific finite steps. No priority or independent review of this packet or the other research branches is claimed.
+**20 December 2026 · PROPOSED research for review. Collatz remains open.** The main statements are written proofs with ineffective thresholds. Five Lean files cover finite steps only. For the most recent conclusions start with [Late](LATE.md), [Residues](RESIDUES.md), [Packing](PACKING.md) or [Contact](CONTACT.md). No priority or independent certification is claimed.
 
-## Where the randomness is
+## What becomes random?
 
-Use $T(2z)=z,\ T(2z+1)=3z+2$ and count an odd departure by $T^i x\bmod2=1$. Work below $2^n$, with leading zeros allowed. The first $n$ successive shortcut parities already specify the entire launch. Knowing all of them makes the future deterministic.
+Use the shortcut $T(2z)=z,\ T(2z+1)=3z+2$. A uniform $n$-bit input, allowing leading zeros, has exactly fair independent first $n$ departure parities by the parity bijection. These already specify the input completely. The question here concerns the **next** bits, after conditioning on rare survival and showing the observer much of the first word.
 
-Take a uniform launch from $G_n$, strict growth above the launch through dates $1,\ldots,n$, or from $A_n$, imposing in addition that no smaller positive integer ever reaches $T^n x$. Keep the parity tape except for orientations of mixed pairs in the interval between about $n/3$ and $n/2$, retaining every pair sum. Give this information to an observer. There are no additional input digits above the horizon.
+Use strict growth $G_n=\{0<x<2^n:T^i x>x,\ 1\le i\le n\}$. For $A_n$ also forbid every smaller positive start from reaching $T^n x$ at **any** time. Retain the first $n$ parities except for orientations of mixed pairs in the interval from about $n/3$ to $n/2$, keeping all pair sums. Add $K$ low trits of $x$ to form the record $R$. Let $C$ be the top $b$ input bits together with the next $s$ parities after date $n$.
 
-| Question | Proposed answer | Place to review |
+For every fixed $A>0$, for $b+s+K\le\delta_A n$ with some $\delta_A>0$, under either survivor law we propose
+$$
+ \boxed{\qquad
+   \sum_r\max_c
+      |2^{b+s}\Pr(R=r,C=c)-\Pr(R=r)|\ll_A n^{-A}.
+ \qquad}
+$$
+In particular this covers every sublinear total length to every fixed inverse power. A maximal coupling to independent uniform bits independent of $R$ fails with probability $O_A(n^{-A})$. The relative estimate controls even a rare word chosen from $R$. The joint test can also include the whole table of short incoming clocks and the unlimited ancestry flag, with the order of choices in [Late (1)](LATE.md). The trits retain their actual law. There is no assertion of fairness conditional on every single record. [Predict §4](PREDICT.md) illustrates how different these notions already are at 25 bits.
+
+## Consequences
+
+Write $H=h_2(\log_3 2)=0.94995552\ldots$, $M_n=2^{Hn}(1+n)^{-3/2}$ and $E(t;n)$ for $E=G,A$ tested to time $t$ below $2^n$.
+
+| Question | Proposed answer | Main argument |
 |---|---|---|
-| Can we couple the next $s$ parities and the top $b$ input bits to fresh coins independently of the coarse record? | Yes with failure $O_A(n^{-A})$ for every fixed $A$ when $s,b=O(\log n)$. One may also retain logarithmically many low trits with their actual law. | [Log](LOG.md) and [Scales](SCALES.md) |
-| How far does a coupling work if we allow a vanishing fraction of errors? | Every $s\to\infty$, $s=o(n)$. Even with feedback and extra log-sized leading and ternary records, optimal exact guessing has probability $2^{-s+o(s)}$. | [Predict](PREDICT.md) and [Long](LONG.md) |
-| What if the observer actually toggles one bit in the middle of a survivor? | With overwhelming probability all interior edits simultaneously release a fair empirical parity tape after the edit, jointly independent in fixed word frequencies of the original biased tape. | [Flip](FLIP.md) |
-| How many still survive after $k$ extra steps? | For sublinear diverging $k$ the extra cost relative to the bit horizon is between $0.05004447\ldots$ and $0.10128516\ldots$ bits per step up to $o(1)$. The lower cost is attained for logarithmic $k$. | [Sandwich](SANDWICH.md) |
-| Can two adjacent inverse optimizers both keep winning this long? | Yes for exponentially many pairs, even with the larger mapping to the smaller by one odd return. Their optimization over odd depths is distinct from $A_n$. | [Pairs](PAIRS.md) |
-| Is there a test on a single hypothetical escape? | There is a sufficient condition using the minima of equal-time classes and a convergent sum. Its simultaneous size and residue hypothesis is unproved. | [Escape](ESCAPE.md) |
+| How many survive $k$ extra steps? | At $t=n+k$, $k\le\delta_A t$, the count is $2^{-k}\lvert E_t\rvert(1+O_A(t^{-A}))$. Relative to $\lvert E_n\rvert$ the cost is $(1-H)k+O(1)$ bits. | [Ancestors](ANCESTORS.md), [Residues](RESIDUES.md) |
+| Can the incoming paths all stay high? | For typical survivors, simultaneously at every incoming clock the minimum is at least the launch times any fixed power of the distance to the nearer time boundary, divided by a random factor with a tail bound. | [Floor](FLOOR.md) |
+| Can a whole block of synchronous optimizers keep winning? | Yes on a positive proportion in **each** permitted residue modulo nine, even inside each prescribed leading and future cell in range. Requiring unlimited least ancestry at the same time leaves residues 1 and 7 and excludes 4 and 5. | [Share](SHARE.md), [Block](BLOCK.md), [Residues](RESIDUES.md) |
+| What follows on a single trajectory? | On every simple segment, on one period or among distinct synchronized classes, the count below $X$ is $O(X^{H-\sigma})$ for some $\sigma>0$. | [Packing](PACKING.md) |
+| When do the ordinary and weighted minima agree on an escape? | If the lower speed of the unit class minima exceeds $\log_2(9/8)/3$ bits per step, they agree on an odd start at positive lower density. There is a divergent sum without a speed assumption. | [Contact](CONTACT.md) |
+| What happens if the observer actually toggles a bit? | On typical survivors all interior edits simultaneously yield fair empirical parity frequencies after the edit, jointly independent in fixed word frequencies of the original biased tape. | [Flip](FLIP.md) |
 
-The empirical product in Flip concerns uniformly scanned dates within one pair of finite trajectories. Predict concerns conditional distributions across launches. Neither assertion says that a specified positive integer emits independent bits.
+## Review order and boundaries
 
-## Proof dependencies and audit priorities
-
-1. [The initial note](Collatz-Mixing-After-Survival.md) defines the score, parity coordinates, endpoint phase, record and tilted experiment. It is retained for its derivations and finite census. Its fixed-length statements are superseded by Log. In particular the original discussion of other branches is historical.
-2. Scales compares two entry counts into the **same** frozen sequence of pair sums. The key step pins both the date and the count of a transition. Log uses this to find a window whose orientations can be hidden even when the smaller-ancestor test is retained. Check the separate cases in Log §3, especially the comparisons with a long first segment of low score.
-3. Long uses disjoint windows of small integer carries to control Fourier mass. Check the order of conditioning in §§4–5. Predict takes an average of record-wise maxima and then constructs sequential coins. The estimate is insufficient for pointwise control at every record.
-4. Sandwich uses the transfer to a fair reference suffix only on events that retain a **terminal** portion of the first word. Earlier aligned competitors are excluded before the binary horizon by positive mismatch drift. Section 7 passes to an actual least ancestor and removes the deadline. The proof for the longer range only needs the finite-valuation occupation and prediction argument in Flip §5, not its stationary entropy argument.
-5. Pairs uses Sandwich with two input biases and a raised lower bound for short incoming histories. Check (10)–(11) there. On the arithmetic side the signed trajectory must reach $-1$ before its first $R$ steps are over or at their end. This forces another admissible deletion. The permanent application in Escape replaces the finite lower bound by a summable tail.
-
-For the $A_n$ accuracy in Log, the external research inputs are the proposed bit-horizon count and tail bound of [PR 248, Tail](https://github.com/GettysburgResearch/collatz/blob/b4dd6c17acdc9a46035e439fe1d63166870002ed/research/complexity-20261220/growth/TAIL.md). The sublinear cost estimates of Sandwich (1) and the finite pair construction include their own counting arguments. The external arithmetic input to the mixing estimates is the [Subspace Theorem](https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf#page=2). Thresholds are ineffective. The individual notes pin the sources of the coupling, entropy, packing and winner arguments.
+1. [The initial note](Collatz-Mixing-After-Survival.md) defines the parity bijection, tilted probability, scores, intercepts, ballot estimates and phase. The external arithmetic input is the [Subspace Theorem](https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf#page=2). The earlier [Scales](SCALES.md), [Log](LOG.md) and [Long](LONG.md) contain separate cancellation and conditioning arguments.
+2. [Gaps](GAPS.md) pays for the logarithm of every zero-run length in a carry string. Check the backward exposure in §§4–5, especially skipped fragments. [Relative](RELATIVE.md) uses injective windows, each containing a nonzero carry, to sum all Fourier errors. Its short proof no longer needs separate frequency decay from Scales. It gives the result directly for growth.
+3. Read the unnormalized parts of [Ancestors](ANCESTORS.md) and [Profile](PROFILE.md), then [Guess §2](GUESS.md) and [Late](LATE.md). Check the buffers before early cuts, where the bands for each error are hidden, and the congruences for the first late arrival. The mismatch estimates use [Flip §§2,5](FLIP.md), with a previous application in [Sandwich](SANDWICH.md). Full two-sided adaptive control uses the trit sieve in Late.
+4. For normalization one may use the proposed lower bound from [PR 248, Tail](https://github.com/GettysburgResearch/collatz/blob/b4dd6c17acdc9a46035e439fe1d63166870002ed/research/complexity-20261220/growth/TAIL.md). A second proof is internal. Use Profile on $G_n$, then Floor, Share, Block and Residues, only then normalize on $A_n$. This route adapts the sieve of [PR 250](https://github.com/GettysburgResearch/collatz/blob/f1ea8b229fcedd8c88293a5a30dff4c848c1f7ed/research/tate-20261220/synchronous/LATE.md). The signed argument uses [Pairs §§2–3](PAIRS.md).
+5. Packing §1 needs only the tilted binary estimate from Relative. Packing §2 states separately the extra record-cone hypothesis for ordinary basin counts. [Escape](ESCAPE.md) and Contact concern a single hypothetical escape. Contact can use the elementary summability in Escape, without the new power saving.
+6. Other proofs of overlapping survival and mixing results are in [PR 248, Survive](https://github.com/GettysburgResearch/collatz/blob/a6fca0b2df6d709db8c99ffba6b8390f9540dd6c/research/complexity-20261220/survive/README.md) and [PR 251, Mixing](https://github.com/GettysburgResearch/collatz/blob/d78dda3d0145b3c4ed37572f47dfcb0df11d27d3/research/inverse-circuits-20261220/mixing/FOURIER.md). Their carry arguments cover other biases. The one here uses a centered walk. The notes pin the other sources at the relevant steps.
 
 ## What remains open
 
-* Closing the difference between the two exponential costs requires a lower bound on favorable upward deviations of the continuation, or a different way of producing longer survivors. An upper bound on the best predictability of a random word gives no lower bound on any one rare favorable event.
-* To exclude the smallest failing integer, one would want a strong bound on the probability of a very long all-zero input prefix under weak growth and least ancestry. Under the ideal uniform bound the required horizon is about $19.98$ times the available bit length. See [the initial note §5](Collatz-Mixing-After-Survival.md). The small-linear-fraction bound in Long is far from that range.
-* The simultaneous bit-flip law says what a typical **rare survivor** looks like. A permanent exception can still lie inside the discarded set. For a component-sensitive comparison on ordinary unconditioned inputs see instead the proposed [PR 250 fixed-shift law](https://github.com/GettysburgResearch/collatz/blob/0975ce790877a59bfa4fed416fb190f0e9d79e0c/research/tate-20261220/adjacent/ORDINARY.md) and [PR 251 local law](https://github.com/GettysburgResearch/collatz/blob/738ed839c92ed142c20a1fc18f43d1f605326298/research/inverse-circuits-20261220/LOCAL_LAW.md). Those leading constants still involve the unknown component masses.
+* Proving the leading-cell upper bound far beyond the short proportional range could exclude a least counterexample. The ideal uniform count falls below one at a horizon about $19.98$ times the available bit length. The proof here gives no useful value of the small fraction, much less that extrapolation. Conditioning repeatedly on earlier rare records is unsupported.
+* Finite simultaneous winners need not give permanent winners. Conversely a permanent optimizer can be outside every set of typical survivors used for the estimates. The trit sieve gives a mass bound for each fixed delay cutoff, with the size limit taken afterward.
+* In Contact the speed of the original orbit gives an upper bound on the speed of the class minima. A lower comparison, or a way to exploit the divergent sum when the speed vanishes, remains open. The single-path count in Packing permits an isolated escape.
 
 ## Replays
 
@@ -43,9 +53,15 @@ Run from this directory, with assertions enabled. Lean 4.24.0 uses only Std here
 lean Separation.lean
 lean Incoming.lean
 lean Signed.lean
+lean Carry.lean
+lean Block.lean
 python3 -B check_scales.py
 python3 -B check_long.py
 python3 -B check_pairs.py
+python3 -B check_gaps.py
+python3 -B check_block.py
+python3 -B check_residues.py
+python3 -B check_late.py
 python3 -B edit_sample.py > /tmp/survival-edits.txt
 cmp edit_sample.txt /tmp/survival-edits.txt
 g++ -O3 -std=c++17 survivor.cpp -o /tmp/survival-census
@@ -58,6 +74,12 @@ cmp census.txt /tmp/survival-census.txt
 | [Separation.lean](Separation.lean) | Shared arithmetic centers and incompatible shifts in Scales |
 | [Incoming.lean](Incoming.lean) | Strict growth of the selected minimum and the late-arrival reduction in Sandwich |
 | [Signed.lean](Signed.lean) | Signed alignment and the forced visit to magnitude one given the cross-multiplied bound in Pairs and Escape |
+| [Carry.lean](Carry.lean) | Start classification, count recovery modulo powers of two and the window collision witness |
+| [Block.lean](Block.lean) | Signed expansion at either sign, backward bound and the last four residue exclusions under the finite hypotheses |
+| [check_gaps.py](check_gaps.py) | 177,147 reverse scan strings, 29,791 window triples and 12,780 reverse histories |
+| [check_block.py](check_block.py) | Exhaustive growth, deadlines and synchronous optimizers at five input and horizon pairs |
+| [check_residues.py](check_residues.py) | Two exact mass certificates for the bounded late-arrival sieve |
+| [check_late.py](check_late.py) | 273 first late rivals checked against the general trit restriction |
 | [check_scales.py](check_scales.py) | 27,904 phase differences and 2,833,292 synthetic boundary comparisons |
 | [check_long.py](check_long.py) | 51,200 carry records, 65 rational weighted tests and 6,957 aligned trials |
 | [check_pairs.py](check_pairs.py) | 198 small optimizer checks and 337 qualifying pairs compared with a separate optimizer |

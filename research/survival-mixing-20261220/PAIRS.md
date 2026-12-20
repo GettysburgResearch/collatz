@@ -1,5 +1,7 @@
 # Many adjacent intercept winners past the binary horizon
 
+[Share](SHARE.md), [Block](BLOCK.md) and [Residues](RESIDUES.md) now give positive proportions, stronger comparisons and prescribed future words. This note supplies the original signed and odd-depth comparisons.
+
 **PROPOSED written theorem.** We apply the same estimates as [Sandwich](SANDWICH.md) to the **other** inverse optimization in the project. A high lower bound on every short incoming history makes a signed comparison decisive. A biased coupling localizes the winning index before we specify a trit of the ordinary input.
 
 ## 1. Statement

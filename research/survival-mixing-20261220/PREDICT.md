@@ -1,5 +1,7 @@
 # How many fresh coins, and in which metric?
 
+[Late](LATE.md) now gives a two-sided adaptive estimate for the whole word. This earlier argument gives a sequential construction and the finite conditional diagnostic.
+
 **PROPOSED.** This is the direct stochastic interpretation of [Log](LOG.md) and [Long](LONG.md). On a sublinear stretch past the bit horizon we can couple the shortcut parities to independent fair coins with a vanishing fraction of errors. We can also give the sharp exponential rate for a predictor who tries to guess the entire stretch, or to get any specified fraction correct. On logarithmic stretches the coupling can avoid **all** errors with overwhelming probability.
 
 ## 1. Information given away

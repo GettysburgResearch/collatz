@@ -1,5 +1,7 @@
 # A lower bound past the input length, including unlimited incoming clocks
 
+The interval between the two costs in this earlier argument is closed by [Ancestors](ANCESTORS.md). The alignment estimates here remain useful.
+
 **PROPOSED.** Combine the Fourier upper bound in [Long](LONG.md) with a different coupling in each of two possible arrival ranges. This gives fairly close exponential rates for additional survival. We do not assume the high digits of the launch can be resampled. The bound is for genuine ordinary integers with **every** smaller starting value and **no deadline** for those competitors.
 
 ## 1. Result
