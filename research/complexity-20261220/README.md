@@ -21,3 +21,13 @@ python3 -B sources/cycles/replay.py
 ~~~
 
 The optional [full table test](sources/computation.md) additionally takes a local copy of a pinned CSV. All other source material is referenced in place with attribution.
+
+## New investigations
+
+The following are proposed proofs subject to review. The code checks finite identities and examples. The Lean entry below has a narrower scope.
+
+* [Logspace computation in first descent](programs/REDUCTION.md) uses [moving affine records](programs/PHYSICAL.md), [steering](logspace_audit/STEERING.md) and [pair absorption](logspace_audit/PAIR.md). [Arithmetic verification in Lean](lean/README.md) checks the height readout. [Randomized](logspace_audit/SYNTHESIS.md) and [deterministic](programs/DERANDOMIZATION.md) generation address the cost of constructing the constants offline.
+* [Logspace on typical inputs](space/RECORDS.md) uses simultaneous bounds at all record minima.
+* [Survival through equal-time comparisons](growth/SYNCHRONOUS.md) studies the growth-biased parity law and ordinary integers.
+* [Returns between thin automatic sets](feedback/RETURNS.md) and [variable return times](feedback/WINDOW.md) concern candidate machine descriptions.
+* [Incoming intercept](incoming/README.md) compares the optimum at consecutive inverse depths to the total contribution of escaping components.

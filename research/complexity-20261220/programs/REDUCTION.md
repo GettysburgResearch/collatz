@@ -50,7 +50,7 @@ $$
 $$
 The last bound follows by accumulating the additive $1/2$ at odd steps and ignoring any later halvings for an upper bound. In $\delta$ the terms in $B$ cancel. It is both dyadic and in $\mathbb Z[1/3]$, hence integral. Since $0\le u_j\le s_j$, both nonnegative terms in $E_1-3^{s_1-s_0}E_0$ are bounded by $3^{s_1}\le3^K$.
 
-For the constant-width version one can instead take $K=59q$, $s_0=s_1=34q$, $b_0=0,b_1=1$ using the backward anchor of the [earlier note](../descent/Collatz_first_descent.md). Here $q$ counts fixed-length instructions and the final continuation is normalized as in (1).
+For the constant-width version one can instead take $K=59q$, $s_0=s_1=34q$, $b_0=0,b_1=1$ using the exact rational backward anchor (replace modular reduction by equality in the unrolled sum) of the [earlier note](../descent/Collatz_first_descent.md). Here $q$ counts fixed-length instructions and the final continuation is normalized as in (1).
 
 ## 3. Convert the answer into many forced parities
 
