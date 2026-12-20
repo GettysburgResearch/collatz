@@ -33,6 +33,7 @@ Run in this directory with Python 3.10+ and Lean 4.24.0 with Std.
 ~~~sh
 python3 -B check_trace.py
 python3 -B check_decoder.py
+python3 -B boundary_phase.py
 lean Trace.lean
 lean Skip.lean
 ~~~

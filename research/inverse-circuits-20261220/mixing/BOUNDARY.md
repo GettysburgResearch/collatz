@@ -47,3 +47,13 @@ At the lengths in Decoder §6, with true $(l+1)$-bit input and minimum count, f 
 ## 3. Implication for a P-hardness search
 
 A reduction whose correctness rests only on a statistical preference on the minimum-count last-step boundary must account for this simple modular readout. A worst-case reduction could still target exceptional inputs or encode computation in establishing the survival promise itself. The elementary mask estimates do not settle either of those questions.
+
+## 4. Which frequency works? A finite calculation
+
+**EMPIRICAL for the magnitudes.** The most direct candidate in the balanced case is $k=-3^q$, using $q=\lceil l/\lambda\rceil$. The affine formula gives the exact identity
+$$
+          f(X)e(-3^qX/2^{l+1})=e(D(w)/2^{l+1}).
+$$
+Here $D=\sum_{i:w_i=1}2^i3^{q-Q_{i+1}}$. On the positive words ending at count q we can therefore compute the mean in quadratic many arithmetic operations. Start at $(0,0)$ with mass one. On adding a zero leave the mass unchanged. On adding a one at index i to reach count j multiply it by $e(2^i3^{q-j}/2^{l+1})$. Add masses at equal date and count, retaining only positive scores and feasible counts. Normalize by the analogous unweighted path count. Each word has exactly one launch on the upper octave.
+
+[boundary_phase.py](boundary_phase.py) compares the calculation with direct native character sums through length 16 on the eligible lengths. The computed magnitudes at lengths 500, 1000 and 1001 are approximately 0.004093, 0.022227 and 0.005381 respectively. These are floating-point estimates, with exact integers for the counts. The proof of (2) allows other harmonics and low-bit factors. Whether this **specific** coefficient stays bounded away from zero along the entire sequence of eligible lengths remains open here.
