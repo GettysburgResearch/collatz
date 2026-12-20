@@ -6,6 +6,12 @@ The shortcut map is $T(2a)=a,\ T(2a+1)=3a+2$. Unless stated otherwise clocks cou
 
 ## Current pass
 
+**[Incoming weights, predictions and individual trajectories](strike/README.md)** · [All-depth tail on positive odds](strike/ORDINARY.md) · [Coupling the whole path](strike/STOP.md) · [Power-size trit classes](strike/ERASE.md) · [What an escape would contribute](strike/EXTREMES.md) · [Quantitative parity complexity](strike/ESCAPE.md)
+
+The current pass compares large inverse weights with the entire later trajectory. The conditional laws still allow contributions of order the square of the endpoint from a fixed source. The individual-orbit arguments impose additional restrictions on repetitions. All new analytic arguments are proposed written proofs.
+
+## Balanced words
+
 **[Guide to balanced words and trajectory lengths](MOMENTS.md)** · [Full convergence target](signed/BRIDGE.md) · [Census to 80](signed/CENSUS.md) · [Worst-case length on successes](signed/TIME.md) · [Single-bin cycle test](signed/CYCLES.md) · [Prediction](logic/README.md)
 
 The proposed full-convergence test asks for a lower bound along any subsequence for a weighted count of balanced words in a single residue class. A fast rate for all indices would also bound individual stopping times. The census overshoots the target, so its finite values cannot be read as density lower bounds.
@@ -75,13 +81,13 @@ The [initial import](https://github.com/GettysburgResearch/collatz/commit/ce4dba
 
 ## Verification
 
-From this directory with Python 3.10 or later, the following command runs the 112 self-contained finite checks. It uses no network.
+From this directory with Python 3.10 or later, the following command runs the 117 self-contained finite checks. It uses no network.
 
 ~~~sh
 python3 -B verify.py
 ~~~
 
-With the [pinned Stérin table](sources/computation.md) downloaded locally, and Lean 4.24.0 with the [specified Mathlib environment](lean/README.md) on the search path, the extended command runs 119 checks.
+With the [pinned Stérin table](sources/computation.md) downloaded locally, and Lean 4.24.0 with the [specified Mathlib environment](lean/README.md) on the search path, the extended command runs 124 checks.
 
 ~~~sh
 python3 -B verify.py --table /path/to/a5-constants.csv --lean

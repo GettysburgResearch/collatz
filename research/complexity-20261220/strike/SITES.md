@@ -162,4 +162,3 @@ The remaining component type, two clusters and one edge, contributes at most $2^
 By the finite inclusion-exclusion bounds for $\Pr(Z=0)$ and (6), this probability is $\exp(-(N')^2 2^{-L-2})+o(1)$. Indeed truncate at successive even and odd orders and then let the orders grow, using boundedness of the exponential parameter. The difference between the exponent here and in (5) is $O(\delta)$. The suffix estimate now gives (5) on sending $\delta$ to zero.
 
 [Finite checks](check_surgery.py) include the inheritance and front rounding identities through length 11 with a faster moving front, plus 5,432 overlap checks for the two-pair argument. They do not test the estimates from Renewal, the summability in Bridge or any asymptotic conclusion.
-

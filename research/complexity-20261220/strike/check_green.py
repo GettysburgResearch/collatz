@@ -148,6 +148,38 @@ def table(depth):
             print(d, *(f"{u*sum(v > u for v in G)/len(G):.5f}" for u in (4,8,16,32,64)))
 
 
+def first_entries():
+    """Compare saturated first-entry weights by forward and inverse searches."""
+    count = 0
+    for height in range(2, 151):
+        expected = Counter()
+        for start in range(1, height, 2):
+            x, seen, gain = start, set(), F(1)
+            while x < height and x not in seen:
+                seen.add(x)
+                x, (g,) = forward(x, 1)
+                gain *= F(3, 2**g)
+            if x >= height:
+                assert 2*x < 3*height
+                expected[x] += gain**2 / x**2
+                count += 1
+
+        def tree(y, seen):
+            total = F(0)
+            g = 1
+            while (y << g)-1 < 3*height:
+                x, rem = divmod((y << g)-1, 3)
+                if rem == 0:
+                    assert x > 0 and x not in seen
+                    total += F(9, 4**g) * (1 + tree(x, seen | {x}))
+                g += 1
+            return total
+
+        for y in range(height | 1, (3*height+1)//2, 2):
+            assert expected[y] == tree(y, {y})/y**2
+    print("First crossing comparison through height 150, counted launches", count)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--table", type=int, choices=range(1,15))
@@ -156,6 +188,7 @@ def main():
     exact_rows(5)
     lookahead(4, 7)
     crt(5, 9)
+    first_entries()
     m = log(9) - 4*log(4)/3
     print(f"1/m = {1/m:.10f}, bit fraction boundary = {1-log(3)/(25*m):.10f}")
     if args.table:
