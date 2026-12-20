@@ -74,6 +74,7 @@ $$
 by contraction $(1+\sqrt3)/(2\sqrt2)<1$. At a common date the normalized displacement V of [Ties][T] for any two arms is at most the sum of the absolute residuals, by cancellation.
 
 Rebasing at i replaces $v$ by $R^i v$ and subsequent activation dates by $p_{i+j}-p_i$. All subsequent grades decrease by i. Fusion tests are unchanged after shifting the common deadline to $N-p_i$. We use this **on the actual integers** and can discard extra dates to get an upper bound on nonfusion. In particular, by Ties (1), each adjacent row pair is unfused after N own dates with probability $O(1/\sqrt N)$. This already gives the unconditional order upper bounds on $D_n$ and $M_n$ using that input.
+
 ## 4. Two estimates on prefix fusion
 
 In this and the next section constants are independent of block size. For an event $E_i$ defined intrinsically on the two starts in column i assume it implies nonfusion of that pair by N **own** dates. Use the same event rule at every i. In particular $E_i$ implies nonfusion at the earlier common date N.
@@ -161,6 +162,7 @@ There is even a bounded-gap conclusion in the positive-variance case. If $\limin
 [S]: https://github.com/GettysburgResearch/collatz/blob/b6340f3ad37a8c43cca75526ef0cd37284bd189e/research/complexity-20261220/flip_audit/SINGLE.md
 [B]: https://github.com/GettysburgResearch/collatz/blob/b6340f3ad37a8c43cca75526ef0cd37284bd189e/research/complexity-20261220/landing/BINARY.md
 [P]: https://github.com/GettysburgResearch/collatz/blob/9f319648d10ae47dd28d0f8ab412c23b3dcf254a/research/delayed-parity-20261212/harmonic/TAO.md
+
 ## Update and replay
 
 [Local law](LOCAL_LAW.md) subsequently gives the full proposed leading constant, including at an individual fixed bit, with a stronger angular input. The proof here retains its weaker hypotheses. Run **python3 -B octave.py** for 65,408 adjacent tests through octave 14 and 6,146 exact window checks including the common clock, tape truncation and occupied-block inequality. These are finite checks, with no claim that these short deadlines already exhibit the asymptotic regime.

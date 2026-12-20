@@ -163,4 +163,55 @@ theorem rankFloor {u v t k s j : ℕ} (hu : u % 2 = 1) (hk : 0 < k)
 
 #print axioms rankFloor
 
+/-- Odd multiples of three have only the all-even ray of incoming paths.
+Here we allow the endpoint to be even as well. -/
+theorem ray (x s : ℕ) (h : T^[s] x % 3 = 0) :
+    x = 2^s * T^[s] x := by
+  induction s generalizing x with
+  | zero => simp
+  | succ s ih =>
+    have hx : x%2 = 0 := by
+      by_contra he
+      exact afterOdd x (by omega) s h
+    rw [Function.iterate_succ_apply] at h ⊢
+    have he : x = 2*T x := by
+      unfold T
+      split <;> omega
+    rw [Nat.pow_succ', Nat.mul_assoc, ← ih _ h]
+    exact he
+
+/-- Exact description of every start whose trajectory changes at any time.
+The hypothesis on the support is the sole input about the modified rule. -/
+theorem divergence (W : ℕ → ℕ) (support : ∀ x, W x ≠ T x → x%3 = 0 ∧ x%2 = 1)
+    (x : ℕ) :
+    (∃ i : ℕ, W^[i] x ≠ T^[i] x) ↔
+    ∃ r z : ℕ, x = 2^r*z ∧ W z ≠ T z := by
+  constructor
+  · rintro ⟨i, hi⟩
+    induction i with
+    | zero => exact False.elim (hi rfl)
+    | succ i ih =>
+      by_cases he : W^[i] x = T^[i] x
+      · rw [Function.iterate_succ_apply', Function.iterate_succ_apply', he] at hi
+        exact ⟨i, T^[i] x, ray x i (support _ hi).1, hi⟩
+      · exact ih he
+  · rintro ⟨r, z, rfl, hz⟩
+    induction r with
+    | zero => exact ⟨1, by simpa using hz⟩
+    | succ r ih =>
+      obtain ⟨i, hi⟩ := ih
+      have hw : ∀ y, W (2*y) = y := by
+        intro y
+        have he : W (2*y) = T (2*y) := by
+          by_contra hh
+          have := (support _ hh).2
+          omega
+        rw [he, evenStep]
+      refine ⟨i+1, ?_⟩
+      rw [Nat.pow_succ', Nat.mul_assoc, Function.iterate_succ_apply,
+          Function.iterate_succ_apply, hw, evenStep]
+      exact hi
+
+#print axioms divergence
+
 end InverseRank

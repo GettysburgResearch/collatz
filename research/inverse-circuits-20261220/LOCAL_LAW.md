@@ -105,6 +105,7 @@ $$
 This follows by Cauchy–Schwarz as in §2, with the tape residual bound uniform in m for the fixed starting charts. No conditional independence of the labels is used. After the m-bit prefix the new base is the high part of x in a fixed scaled interval, with fixed integer offsets. Hence (5) gives $c\mathbb E|d_m|$ for the limiting scaled signed comparison in this order. Letting m grow proves that the scaled **unsigned** disagreement tends to $cH$ on the extracted subsequence.
 
 The same argument works with a fixed finite prefix condition, averaging H on that condition. In particular for bit a, partition by the first $a+1$ bits and restart after them. Through date a the two parities agree at every earlier date and differ at date a. Thus $|d_{a+1}|=1$, proving $J_a\ge1$. For displacement D the same argument works at date $v_2(|D|)$, giving $H_D\ge1$. Finite expectations and existence follow from the finite restart charts.
+
 ## 5. Calibration on ordinary rotations
 
 For uniform $v\in[0,1)$ let $U=2^{n+v}$ and use the aligned columns of [Octave §3](OCTAVE.md),
