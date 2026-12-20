@@ -117,4 +117,3 @@ if __name__ == "__main__":
     print("small-depth optimizer comparisons", check_optimizer())
     cnt = check(22, 28, 300) + check(32, 18, 3000) + check(40, 24, 3000)
     assert cnt[0] and max(cnt) >= 1
-

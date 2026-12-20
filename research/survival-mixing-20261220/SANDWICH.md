@@ -167,4 +167,3 @@ $$
 In the sublinear regime let $\epsilon$ tend to zero **after** taking the lower limit of the normalized log ratio. In the linear regime take $\epsilon=\delta$. This proves (1) and the lower assertion in (2). The elementary upper $|G(n;n)|\ll 2^{Hn}$ and the bit-horizon lower from the first note suffice to normalize (1) when $\log n=o(k)$.
 
 The remaining factor of about two in the cost comes from the continuation experiment. The upper bound in (4) transfers typical behavior and sufficiently unlikely bad events from the fair comparison. It does not force the actual continuation to realize an exponentially rare **favorable** upward deviation at the fair large-deviation rate. A lower estimate for just such an event, jointly with a smaller initial reserve, could narrow or close the gap.
-

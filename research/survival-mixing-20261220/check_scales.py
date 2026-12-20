@@ -100,4 +100,3 @@ if __name__ == "__main__":
     p, t = pairs(), boundary_examples()
     assert p > 0 and t > 0
     print("phase differences", p, "boundary comparisons", t)
-

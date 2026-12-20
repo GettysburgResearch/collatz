@@ -162,4 +162,3 @@ Run **python3 -B check_pairs.py**. It finds $B$ by expanding the entire inverse 
 | 40, 24 | 1,000 | 163 | 6 |
 
 For instance $r=22,\ m=28,\ u=120$ gives $x=503316479$. The successful indices are $0,1,2,3$. The pair $y=62914559,\ P(y)=167772157$ wins at depths 37 and 38 respectively at $Y=201292591943$, with shortcut clocks 47 and 50. The first launch has only 26 bits. Each pair in the table was verified by the finite optimizer and by direct forward iteration. None of these checks establishes permanence.
-

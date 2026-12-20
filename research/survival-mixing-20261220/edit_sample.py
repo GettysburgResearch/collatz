@@ -128,4 +128,3 @@ if __name__ == "__main__":
     print("n q trials edits fusions grows mean_x mean_y mismatch worst_p50 worst_p90")
     for n in (84, 569, 1054):
         run(n, 1024)
-

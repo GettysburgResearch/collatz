@@ -127,4 +127,3 @@ theorem pin {z j u d N : Nat}
 #print axioms late
 #print axioms pin
 end SurvivorClock
-

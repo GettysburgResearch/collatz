@@ -165,4 +165,3 @@ At each of the three chosen lengths, the code checks with integers that $\lambda
 | 1,054 | 1,024 | 270,336 | 0.612930 | 0.499800 | 0.500756 | 0 |
 
 All three samples recorded zero fusions. For the growth checks the code saves work by rejecting a negative terminal score when $3^{Q_n(y)}(y+n)<2^n y$. This is sound because strict survival gives $T^n y\le 2^{\lambda Q_n(y)-n}y\exp(n/(3y))\le 2^{\lambda Q_n(y)-n}(y+n)$ for $y>n$. Remaining cases use direct iteration. Edits of the same launch are dependent. These observations give no effective asymptotic error or universal survival test.
-

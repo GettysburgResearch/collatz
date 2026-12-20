@@ -161,4 +161,3 @@ if __name__ == "__main__":
     a, b, g = align()
     assert min(w, c, a, b, g) > 0
     print("aligned trials", a, "smaller positive", b, "positive gap", g)
-
