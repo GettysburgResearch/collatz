@@ -42,3 +42,11 @@ The packet runner with the --lean option invokes all four files separately. It r
 * exact_deadline uses the stronger SharpLoss on distinct segments above 2. The [exact decision argument](../response/EXACT.md) uses the first row in [Balance](../residue/BALANCE.md) for this hypothesis. No empirical claim or conjecture about convergence is a Lean premise.
 
 [Gate.lean](../collective/Gate.lean) verifies a construction for four target residues and one small example with two AND outputs. See the [register guide](../collective/README.md) for the scope of the formal results and the separate proposed circuit bounds.
+
+## The short interval and the word test
+
+The later part of [TwoCounts.lean](TwoCounts.lean) contains three additional results.
+
+* `middle_period` proves that $21\cdot4^m\le10x3^m<23\cdot4^m$ and $Q_{2m}(x)=m$ force a terminal period strictly between 0 and $2m$ at a state above 2. It uses the explicit `Loss17` hypothesis. See [Cycles §2](../signed/CYCLES.md).
+* `bridge_word` uses the prefix w obtained by omitting the two fixed zero departures in [Bridge (1)](../signed/BRIDGE.md). It proves that the congruence modulo three to the power of the count is equivalent to existence of a positive launch with that prefix and a first visit to 1 two steps later. It works for any count. The lemma `decode` starts with a signed integer and derives positivity from the terminal value and the affine equation.
+* `bridge_unique` proves uniqueness of that launch. These two word results have no assumptions on large integer dynamics. The weights in the sum, the estimates for binomial kernels and the asymptotic formula for the basin mass are outside Lean.

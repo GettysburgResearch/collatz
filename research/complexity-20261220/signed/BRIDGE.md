@@ -42,6 +42,8 @@ $$
 
 In fact a word ending at 1 has to start at $(4^m-D(w))/3^m$. The congruence makes this an integer and the parity lifting rule makes it the start following the specified word. To see positivity directly, reverse the steps from 1. An even predecessor doubles a positive state and an odd predecessor is $(2y-1)/3$, positive whenever it is integral. Every such division is integral by reducing the affine identity modulo 3 at the last odd departure and iterating the same argument after its removal. Equivalently the integer from the formula realizes the parity word on the signed integers by the parity bijection, and no nonpositive start can reach 1. At time $t\ge2$ a **first** arrival at 1 is exactly $T^{t-2}x=4$. The two preceding states must be 4 and 2 since the alternative predecessor of 2 is 1 itself. This is precisely the final pair of zeros in a word ending at 1. Each start has a unique word. Summing $1/x$ proves (4).
 
+[TwoCounts.lean](../lean/TwoCounts.lean) checks this correspondence as `bridge_word` and `bridge_unique` with no analytic premises. Its list is the prefix with the last two zeros removed. This leaves D unchanged and replaces $4^m$ by the equal quantity $2^{2m-2}\cdot4$. The sum and its limiting behavior are outside Lean.
+
 For a first arrival the inputs are distinct. The elementary reciprocal estimate following [Gap (3)](GAP.md) gives an absolute $K<\infty$ such that
 $$
          1\le \frac{2^t}{3^j x}\le K,\qquad

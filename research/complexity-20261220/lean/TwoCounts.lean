@@ -14,6 +14,7 @@ table, and the population asymptotics are outside this Lean file.
 The second test later_certificate does not require those inputs.
 Theorem exact_deadline assumes SharpLoss as stated below. The single
 count theorem middle_period uses the tighter Loss17 hypothesis.
+The final word and uniqueness theorems have no analytic premises.
 -/
 
 namespace TwoCounts
@@ -599,4 +600,152 @@ theorem middle_period (hl : Loss17) (x m : ℕ) (hx : 0 < x)
   apply window_period hl x (2*m) hx <;> rw [hq,h] <;> omega
 
 #print axioms middle_period
+end TwoCounts
+
+namespace TwoCounts
+
+/-! Binary words are in chronological order. A prefix ending at 4 has
+two final zero bits appended to make a first arrival at 1. -/
+
+def grade : List Bool → ℕ
+  | [] => 0
+  | b :: w => b.toNat + grade w
+
+def offset : List Bool → ℕ
+  | [] => 0
+  | b :: w => 3^(grade w) * b.toNat + 2 * offset w
+
+def bits (x : ℕ) : ℕ → List Bool
+  | 0 => []
+  | t+1 => decide (x % 2 = 1) :: bits (T x) t
+
+lemma emit (x t : ℕ) :
+    (bits x t).length = t ∧ grade (bits x t) = q x t ∧
+    3^(q x t)*x + offset (bits x t) = 2^t * f x t := by
+  induction t generalizing x with
+  | zero => simp [f,q,grade,offset,bits]
+  | succ t ih =>
+    obtain ⟨hu,hq,ha⟩ := ih (T x)
+    have h : (decide (x % 2 = 1)).toNat = x%2 := by
+      by_cases hh : x % 2 = 1
+      · simp [hh]
+      · simp [hh]; omega
+    have h1 : f x 1 = T x := rfl
+    have h2 : q x 1 = x%2 := by simp [q,f]
+    have h3 : 3^(x%2)*x+x%2 = 2*T x := by
+      unfold T
+      split
+      · rename_i e; rw [e,pow_zero]; omega
+      · rw [show x%2=1 by omega,pow_one]; omega
+    rw [bits, List.length_cons, grade, offset, h, hu, hq]
+    rw [show t+1=1+t by omega, addq, add, h1, h2, pow_add, pow_add]
+    refine ⟨by omega,rfl,?_⟩
+    rw [pow_one]
+    calc
+      _ = 3^(q (T x) t) * (3^(x%2)*x+x%2) + 2*offset (bits (T x) t) := by ring
+      _ = 2 * (3^(q (T x) t)*T x + offset (bits (T x) t)) := by rw [h3]; ring
+      _ = _ := by rw [ha]; ring
+
+lemma decode (w : List Bool) (y : ℕ) (hy : 0 < y) (x : ℤ)
+    (he : (3:ℤ)^(grade w)*x + offset w = 2^w.length * (y:ℤ)) :
+    0 < x ∧ bits x.toNat w.length = w ∧ f x.toNat w.length = y := by
+  induction w generalizing x with
+  | nil =>
+    simp [grade,offset] at he
+    subst x
+    simp [hy,bits,f]
+  | cons b w ih =>
+    rw [grade,offset,List.length_cons,pow_succ,pow_add] at he
+    push_cast at he
+    let a : ℤ := 3^b.toNat * x + b.toNat
+    have he' : (3:ℤ)^grade w * a + 2*(offset w:ℤ) = 2*(2^w.length*(y:ℤ)) := by
+      unfold a
+      convert he using 1 <;> ring
+    have hm : ((3:ℤ)^grade w * a) % 2 = 0 := by omega
+    have ho : ((3:ℤ)^grade w) % 2 = 1 := by
+      suffices ∀ k : ℕ, ((3:ℤ)^k) % 2 = 1 from this _
+      intro k
+      induction k with
+      | zero => decide
+      | succ k h => rw [pow_succ]; omega
+    rw [Int.mul_emod,ho] at hm
+    have ha : a = 2*(a/2) := by omega
+    have hc : (3:ℤ)^grade w*(a/2)+(offset w:ℤ)=2^w.length*(y:ℤ) := by
+      apply mul_left_cancel₀ (show (2:ℤ)≠0 by decide)
+      rw [← he']
+      calc
+        _ = 3^grade w * (2*(a/2))+2*(offset w:ℤ) := by ring
+        _ = _ := by rw [← ha]
+    obtain ⟨hz,hw,hf⟩ := ih (a/2) hc
+    have hp : 0 < x ∧ decide (x.toNat % 2 = 1) = b ∧ T x.toNat = (a/2).toNat := by
+      cases b <;> unfold T <;> simp [a] at ha hz ⊢ <;> split <;> omega
+    rw [List.length_cons,bits,hp.2.1,hp.2.2,hw]
+    rw [show w.length+1=1+w.length by omega, add, show f x.toNat 1=T x.toNat by rfl,
+        hp.2.2,hf]
+    exact ⟨hp.1,rfl,rfl⟩
+
+lemma difference_witness (A B N : ℕ) (h : B%N = A%N) :
+    ∃ z : ℤ, (N:ℤ)*z+B=A := by
+  have hA := Nat.mod_add_div A N
+  have hB := Nat.mod_add_div B N
+  rw [h] at hB
+  have he : N*(A/N)+B=N*(B/N)+A := by omega
+  have he' := congrArg Nat.cast (α := ℕ) (β := ℤ) he
+  refine ⟨(A/N:ℕ)-(B/N:ℕ),?_⟩
+  push_cast at he'
+  rw [mul_sub]
+  omega
+
+/-- The terminal zeros are implicit. The short word followed by
+two zeros realizes a first arrival at 1 iff it passes one congruence. -/
+theorem bridge_word (w : List Bool) :
+    offset w % 3^grade w = (2^w.length*4) % 3^grade w ↔
+    ∃ x : ℕ, 0 < x ∧ bits x w.length = w ∧ f x w.length = 4 ∧
+      q x (w.length+2) = grade w ∧ f x (w.length+2) = 1 ∧
+      (∀ j, j < w.length+2 → f x j ≠ 1) := by
+  constructor
+  · intro hm
+    obtain ⟨z,hz⟩ := difference_witness _ _ _ hm
+    push_cast at hz
+    obtain ⟨hp, hw, hf⟩ := decode w 4 (by decide) z hz
+    let x := z.toNat
+    have hg : grade w = q x w.length := by
+      have h := (emit x w.length).2.1
+      rw [show bits x w.length=w from hw] at h
+      exact h
+    change f x w.length = 4 at hf
+    refine ⟨x, by unfold x; omega, hw, hf, ?_, ?_, ?_⟩
+    · rw [addq,hf,show q 4 2=0 by rfl,hg,add_zero]
+    · rw [add,hf]; rfl
+    · intro j hj he
+      have h : f x (w.length+1) = 2 := by rw [f,hf]; rfl
+      by_cases hle : j ≤ w.length
+      · obtain ⟨d,hd⟩ := Nat.exists_eq_add_of_le hle
+        rw [hd, add, he] at hf
+        have := remains 1 d (Or.inl rfl)
+        omega
+      rw [show j=w.length+1 by omega,h] at he
+      contradiction
+  · rintro ⟨x,_,hw,hf,_⟩
+    obtain ⟨_,hg,he⟩ := emit x w.length
+    rw [hw] at hg
+    rw [hw,hf,← hg] at he
+    rw [← he, Nat.add_mod, Nat.mul_mod_right, zero_add, Nat.mod_mod]
+
+#print axioms bridge_word
+
+/-- The same prefix and prescribed first-arrival suffix have only one launch. -/
+theorem bridge_unique (w : List Bool) (x y : ℕ)
+    (hx : bits x w.length = w) (hy : bits y w.length = w)
+    (ex : f x w.length = 4) (ey : f y w.length = 4) : x = y := by
+  obtain ⟨_,gx,ax⟩ := emit x w.length
+  obtain ⟨_,gy,ay⟩ := emit y w.length
+  rw [hx] at gx
+  rw [hy] at gy
+  rw [ex,hx,← gx] at ax
+  rw [ey,hy,← gy] at ay
+  exact Nat.mul_left_cancel (show 0 < 3^grade w by positivity)
+      (Nat.add_right_cancel (ax.trans ay.symm))
+
+#print axioms bridge_unique
 end TwoCounts
