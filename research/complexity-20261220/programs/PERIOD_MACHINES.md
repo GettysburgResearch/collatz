@@ -4,7 +4,7 @@
 
 ## 1. One marked cycle of instructions
 
-Take $B=2^{59}$, $A=3^{34}$ and offsets $d_i\in(0,1,3,7,10)$ in order from slot zero to slot four. Let $I$ be the identity, $C=(0\,1\,2)$ and $J=(0\,1\,2\,3\,4)$. The cited rows $(r_g,w_g)$ have the property
+Take $B=2^{59}$, $A=3^{34}$ and offsets $(d_0,\ldots,d_4)=(0,1,3,7,10)$ in order from slot zero to slot four. Let $I$ be the identity, $C=(0\,1\,2)$ and $J=(0\,1\,2\,3\,4)$. The cited rows $(r_g,w_g)$ have the property
 $$
  T^{59}(r_g+BH+d_i)=w_g+AH+d_{g(i)}
 $$

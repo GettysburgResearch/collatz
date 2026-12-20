@@ -53,6 +53,12 @@ bit by bit, stopping on overflow above $NA$. Stop on hitting $[1,R]$, and flag f
 
 This works for arbitrary inputs whenever the stated certificates hold. More generally, for any polynomial horizon $P(L)$ and polynomial $A$, the same machine with cap $P(L)A$ simulates all $P(L)$ steps if (1) holds through that time. Neither threshold needs to be tested separately. For a first descent, until it happens $y_i\ge X$, and hence $\lambda_i\ge(1+1/(3X))^{-i}$ by multiplying the exact ratios. Thus even just a polynomial peak relative to $X$ suffices through a polynomial first-descent deadline, allowing a constant factor in the cap.
 
+**Deciding the promise.** For integer polynomial $A\ge1$ and any polynomial horizon $P$ (both logarithmic-space computable), the same space suffices to decide the actual-height condition
+$$
+                      y_j\le A y_i \qquad(0\le i\le j\le P).
+$$
+Keep a second triple for the smallest $y_i$ so far and compare on demand by the same arithmetic, updating the minimum when necessary. Reject on an inequality violation or correction overflow. This is exact since $y_j/y_i\ge\lambda_j/\lambda_i$, so any promised input obeys (1) and cannot overflow. The multiplier condition itself can equally be decided, by tracking the minimum multiplier via $(i,s_i)$ and comparing integer products. In either case one can run the output simulation after this test. Use the cap $PA$ throughout.
+
 ## 2. Paying for all possible records
 
 Put $S=2^{L-1}$ so $S\le X<2S$. For any fixed $\lambda>0$, integer $d$ and $h\ge1$ with $\lambda S\ge2^h$, a subset of residues modulo $2^h$ of fraction $\rho$ is hit by $\lfloor\lambda X\rfloor+d$ with probability at most

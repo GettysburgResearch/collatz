@@ -9,6 +9,17 @@ positive cycles are invisible to this particular limit.
 tables to detect **both** obstructions. The target limit is exactly
 $4/3$ if and only if every positive orbit reaches 1.
 
+**Exact family.** [The signed test](SIGNED.md) decides all smaller
+meetings of bounded odd count and unrestricted time after a long
+odd run, for every suffix of up to a twelfth of the preceding run
+minus one (precisely, $12h\le v_2(x+1)-1$). It also decides
+which launches still maximize the intercept in this window.
+[The savings theorem](SAVINGS.md) gives a sharp
+$\Theta(h^{-1/2})$ proportion surviving and a mean
+$\Theta(\sqrt h)$ saving in the initial run by relating signed
+collisions to Leen's synchronization estimate. All three notes
+are proposals for review.
+
 The starting point is [Banthia's use of competing short incoming
 histories](../sources/cycles/README.md). We let the depth go to infinity,
 compare at the real multiplier $3$ and optimize over arrivals with exactly
