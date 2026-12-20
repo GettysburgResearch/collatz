@@ -105,3 +105,49 @@ In particular the total influence on $Y$ alone for the slice is $(1/2+o(1))|Y|$,
 
 [R]: https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/backward/RATES.md
 [W]: https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/backward/WIENER.md
+
+## 6. Uniformity in an initial affine slope and in fixed low digits
+
+The same proof gives a stronger slice claim. Fix any $C>0$ and $0<\alpha<\beta<1$. On a full $h+1$ digit word $z$, take
+$$
+              g(z)=f_h(3^A z+b),\quad
+              Y_h=\{i:\alpha h\le i\le\beta h\}
+$$
+with $0\le A\le Ch$ integral and arbitrary integer $b$. Write $\mu=1-(\log_2 3)/2$. Assume
+$$
+              \alpha + (\log_2 3) A/h\ge \mu+\theta
+                                                                    \tag{7}
+$$
+for a fixed $\theta>0$. Then (6) holds with $g,Y_h$ in place of $f_n,Y$, uniformly in the indicated parameters. In particular $\alpha=0.80$, $\beta=0.95$ always works. Here is the required extension of the count input, using [FLIPS §§5,8](../landing/FLIPS.md) with its original dependencies.
+
+Toggling two digits gives one of four additive displacements $3^A(\pm 2^i\pm 2^j)$ for the initial physical input $x=3^A z+b$. The latter is Haar. To bound a small-gap probability, drop the conditions on the two original digits and sum the four unrestricted displacement bounds. Fix their separation $j-i\ge\eta h$ and their signs. Exchanging arms if needed, write the displacement as $3^A2^i B_0$ with $B_0>0$ and $d=\lfloor\log_2 B_0\rfloor=j-i+O(1)$. The gap for the unrestricted pair is the difference of its two ordinary departure counts, as the initial exponent $A$ is common.
+
+Restart at $s=\lfloor(1+\beta)h/2\rfloor$ and work to $k=h-\lfloor\sqrt h\rfloor$. At a tie of ordinary grade $K$ at time $u\in[s,k]$ the main term of the integer displacement is
+$$
+                       3^{K+A} B_0 2^{-p},\qquad p=u-i ,
+$$
+with the same additive error bound of $O(h^{10})$ on good prefixes as in FLIPS (7). Each marginal grade has the original binomial law. Under $|K-u/2|\le h^{2/3}$ we have
+$$
+ p-d\ge(1-\beta)h/2-O(1),\qquad
+ (\log_2 3)(K+A)-p+d\ge\theta h-O(h^{2/3}+1).
+$$
+For the second inequality use $u\le h$ and (7). These positive margins are precisely those used to sample the changed bits on the board of $B_0/2^d$.
+
+Use the rectangles of FLIPS §5 with scale $H=\lfloor\theta_0 h\rfloor$, for a sufficiently small fixed $\theta_0$, replacing the row $K$ by $K+A$ and taking $\lceil100(C+1)h\rceil$ rows. The corresponding three checks are as follows.
+
+* Under a large tile the rounded approximation uses terms $3^{K'}$ and $3^{K'}2^{j-i}$, with the original signs, and $2^{p'}v$ for a nonzero integer $v$, where $K'=K+A+O(H)$, $p'=p+O(H)$. Their heights remain at most $2^{O_C(h)}$. The separated two-orders remain $0,j-i,\ge p'$ with linear gaps. The Subspace Theorem argument excluding this approximation in FLIPS §5 is unchanged.
+* The vertical centers at fixed $u$ are $K+A-(p-d)/2$. They translate by the same $A$ for **all** varying $i$. The original binomial point-mass sum over locations is therefore unchanged, as are the uniform bad-band bounds before imposing a tie. This uses that a given affine coefficient is fixed for the whole experiment.
+* A selected changed bit on row $K'$ now gives the fresh odd count $q=K'-(K+A)$, so both the centered rectangle estimate and the small relative error upon replacing the main term by the actual integer displacement hold as in FLIPS §5. The drift and conditional normal-limit argument of §8 there gives (4) with $h$ in place of $n$. Both time margins stay proportional to $h$, and the bounds are uniform for fixed $C,\alpha,\beta,\theta,\eta$.
+
+After the exposed prefix the slopes in the two states have the same initial exponent $A$ plus their respective counts. Their difference is bounded by $h$ and §3 applies exactly as before. This proves the asserted affine form, with the top-bit restriction again handled outside $Y_h$.
+
+For a fixed low word $x$ of $p$ bits of an ordinary $n$-bit launch, take $h=n-p$, $A=Q_p(x)$ and $b=T^p x$. If $h\ge c n$ for a fixed $c>0$, the hypotheses hold for the displayed band $(0.80,0.95)$ with constants depending only on $c$. Thus the linear lower bound holds for **each fixed low word** and uniform remaining high digits. This does not assert uniformity when $h/n\to0$, where $A/h$ can diverge. The separate spectral estimate in [Applications](APPLICATIONS.md) has no such restriction.
+
+## 7. Erasures in the active band
+
+With $Y$ as in §5 or an affine band as in §6, let $m_Y=|Y|$ and let the erasure probability be $p_Y$. The squared norm of the optimal conditional sign mean, averaged over the independent erasure pattern, equals $\mathbb E_S (1-p_Y)^{|S\cap Y|}$ by Walsh projection. The same quantity is the sign correlation with the launch obtained by resampling each erased digit independently. These identities hold on the true leading-digit slice. Thus
+$$
+ \lim \mathbb E_S (1-p_Y)^{|S\cap Y|}=e^{-t/2}
+ \qquad\text{if }m_Yp_Y\to t\in[0,\infty],
+$$
+with value zero also for $m_Y p_Y\to\infty$, by the concentration (6). In particular erasing an unbounded expected number of digits in this band destroys every fixed predictive advantage, even when all other digits and the erasure pattern are disclosed. At a fixed number $r$ of uniformly chosen erasures without replacement, the corresponding limit is $2^{-r}$ by the hypergeometric avoidance probability. These are statements about squared conditional means. They do not identify the exact optimal success probability at a bounded positive erasure intensity.

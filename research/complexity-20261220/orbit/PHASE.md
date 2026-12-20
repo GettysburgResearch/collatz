@@ -52,6 +52,18 @@ The constant also depends on the desired success. This is a classical
 output-list argument. It gives no quantum lower bound and does not
 require a finite deadline.
 
+**Comparison.** [PR 215, smooth clock groups][groups] already
+studied the escape case and the quarter-power obstruction.
+[PR 237, Target][target] gives a necessary and sufficient
+condition via the scaled dual lattice for fixed first visits,
+including varying quotients and a sufficient result with polynomial
+phase tests. We are not claiming priority for either the quarter
+power or the lattice criterion. Here the focus is the uniform
+atom bound, the number of guesses in **all** regimes, and the
+conditional versions on escaping components and on each prescribed
+low word. Section 6 below extends the list calculation beyond
+rectangular moduli and explains how the older criterion enters.
+
 The inputs are [PR 246, Transfer (9)][transfer], its finite-threshold
 comparison as in [Gauge §1][gauge] for the fixed-component density
 and concentration directions, and the indicated optional progression
@@ -315,6 +327,108 @@ of two $R^2$-length windows are absent. These facts restrict
 how a single escaping component could be labelled. They do not
 force one to exist or to be absent.
 
+## 6. Optimal lists for any finite quotient
+
+For a finite-index sublattice $\Lambda\subset\mathbb Z^2$ let
+$$
+    D(l,g)=(l-\lambda g,g/\sqrt n),\quad
+    L=D\Lambda,\quad b=\#\{u\in L: \|u\|_2\le1\}.
+$$
+Allow $\Lambda$ to change with $n$. In the setting of (7), the
+smallest list of cosets of $\Lambda$ covering a fixed fraction
+in $(0,1)$ of the conditional law has size
+$$
+                            \asymp_C\sqrt n/b .                  \tag{10}
+$$
+As before the constants may depend on the fraction. Indeed, in
+the scaled coordinates, the part retained by (6) and (9) lies in
+a translate of a bounded disk. Each coset contains $O(b)$ points
+in that disk by covering with boundedly many sets of diameter one
+and subtracting one point inside each occupied set. Apply (3) for
+the lower bound. Conversely, select one point from each coset in
+the disk and add the $b$ vectors from the unit ball. All these sums
+are distinct. The enlarged disk contains $O(\sqrt n)$ points of
+$D\mathbb Z^2$ since there are $O(\sqrt n)$ choices of $g$ and
+$O(1)$ choices of $l$ for each. This proves (10), including the
+low-word version.
+
+Here is the corresponding uniformity test, adapting
+[Target][target]. Write $s$ for the shortest nonzero vector length
+in the Euclidean dual $L^*$. The distance from uniform in sum norm
+is $O_C(1/s+n^{-2})$ when $s$ is large. Moreover it tends to zero
+**only if** $s\to\infty$ under the additional singularity input
+[Gauge (2)][gauge]. The two choices of diffusive coordinate
+$g/\sqrt n$ here and $l/\sqrt n$ in Target make equivalent bounded
+linear changes of the plane and its dual.
+
+For sufficiency take a shortest vector $v$ in $L$ and complete it
+to a lattice basis $v,w$, possible by primitivity. Reduce $w$
+along $v$ so the parallel component has length at most $|v|/2$.
+Its perpendicular component has length $h\ge\sqrt3|v|/2$ by
+minimality. The dual contains a vector of length $1/h$ normal to
+$v$, so $|v|+|w|\ll1/s$. Reduce any coset representative in the
+plane into this basis parallelogram. Its preimage $(u,v')\in
+\mathbb Z^2$ still represents that coset and has
+$|u-\lambda v'|+(|u|+|v'|)/\sqrt n\ll1/s$. Use (4) **once**
+for each such representative and average over cosets. This also
+works at the comparable log size and after the fixed translation
+of §4.
+
+For clarity, the necessary direction uses the following joint limit
+on a fixed positive-density class in $[2^n,2^{n+1})$:
+$$
+   (l-\lambda g-n,\ (g-n/B)/\sqrt n)
+                    \ \Rightarrow\ (U+\Theta,Z).                 \tag{11}
+$$
+Here $U$ is the log base two of a uniform real on $[1,2)$,
+$\Theta$ has the ordinary limiting law of $l-\lambda g-\log_2 X$
+conditional on membership, and $Z$ is centered normal of variance
+$2/B^3$. The three variables on the right are independent. Existence
+of the ordinary limit is the real-line statement of [Order §1][order].
+Independence of $U$ at an ordinary octave follows by subtracting
+the natural means at any fixed pair of relative endpoints.
+
+To verify the Gaussian and its independence, run (1) for the fixed
+number $k=\lfloor2(n-n^{3/4})/B\rfloor$ of steps, abandoning
+comparisons on paths whose remaining log size first falls below
+$n^{3/4}/2$. Such paths in the fair comparison have probability
+$o(1)$ by a maximal inequality for centered sums, and errors on
+all other paths total $o(1)$. With $q$ the binomial count, the
+remaining log size is
+$n'=n-k+\lambda q=n^{3/4}+O_{\rm prob}(\sqrt n)$.
+The remaining law comes from a fresh ordinary octave there.
+The first coordinate of (11) equals the residual clocks' first
+coordinate centered at $n'$. Its law converges to that of
+$U+\Theta$ uniformly for $n'\ge n^{3/4}/2$, and the membership
+probability tends to the same positive constant. Thus conditioning
+does not bias the binomial limit. By (6) the residual odd clock
+is $n'/B+O_{\rm prob}(\sqrt{n'})$. After adding $q$ and centering,
+the diffusive coordinate is $2(q-k/2)/(B\sqrt n)+o_{\rm prob}(1)$.
+The binomial central limit theorem proves (11). The argument uses
+ordinary log sizes, so also applies with real $n$.
+
+Suppose $s$ stays bounded along a subsequence, and choose a
+shortest nonzero $w_n=(u_n,v_n)\in L^*$ there. Its character on
+$D\mathbb Z^2/L$ is nontrivial for large $n$. Otherwise
+$u_n\in\mathbb Z$ and $-\lambda u_n+v_n/\sqrt n\in\mathbb Z$,
+impossible by boundedness and irrationality unless both are zero.
+The same applies to each fixed nonzero multiple. Pass to a limit
+$(u,v)$ of the vectors. The uncentered character differs from the
+one in (11) only by a deterministic phase. Its limiting absolute
+expectation at any fixed integer multiple $a$ is the product of
+the absolute characteristic functions of $U,\Theta,Z$ at
+$au,au,av$, in cycles per unit. The factors for $U$ and $Z$ have
+no real zeros, the first by integrating $2^t\ln2$ on $[0,1]$.
+If $u=0$, take $a=1$. Otherwise the law of $u\Theta$ modulo one
+is singular by [Gauge (2)][gauge], since the real correction is
+bounded and a singular circle projection implies singularity on
+the line. Thus some nonzero integer coefficient survives by Fourier
+uniqueness. This contradicts convergence to uniform. For prescribed
+low words use the translated fresh octave of §4 and pass also to
+a limit of the ratio of its log size to $n$, bounded away from
+zero and infinity. This rescales the Gaussian coordinate by a
+fixed positive factor after deterministic centering.
+
 [Check](check_phase.py) replays the finite label identities and the
 random-clock anti-concentration count. Infinite estimates and
 source hypotheses require mathematical review.
@@ -324,3 +438,6 @@ source hypotheses require mathematical review.
 [gauge]: https://github.com/GettysburgResearch/collatz/blob/4c6a5e16d1131f973b470e67a6a0a5f7a337b663/research/nine-escape-20261217/nine/GAUGE.md
 [order]: https://github.com/GettysburgResearch/collatz/blob/4c6a5e16d1131f973b470e67a6a0a5f7a337b663/research/nine-escape-20261217/nine/ORDER.md
 [prog]: https://github.com/GettysburgResearch/collatz/blob/bdcaaa01525a00fa1b07e5758eb42dbe7867e597/research/astra-open-range-20261130/explorer_a/LOCAL_TERNARY_PROGRESSION_LAWS.md
+
+[groups]: https://github.com/GettysburgResearch/collatz/blob/4f33ecc2de6f0ccf605a68c28da5abea0348e47b/research/astra-nine-hour-20261128/escape/phase5/SMOOTH_SOURCE_CLOCK_GROUPS.md
+[target]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trace/TARGET.md
