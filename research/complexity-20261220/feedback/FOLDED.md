@@ -152,3 +152,27 @@ $$
 Now every large admissible $u$ gives an integer $k\equiv k_0\pmod M$ in the required high-prefix condition. The lower bound $T^j x\ge2^{-j}x$ keeps (4) high through its $k+l$ steps. All subsequent preparatory mergers have lengths bounded independently of $u$, and their inputs tend to infinity. The ascent from $W$ and final halvings stay at or above $y$ for large $u$. Thus arbitrarily large accepted $x$ reach $y$ without crossing below it. This proves Theorem B.
 
 If closure holds above some cutoff, choose $y$ larger than it. Membership propagates to $y$. With exact closure there is no cutoff. Together with Sections 3–5 this proves Theorem A. $\square$
+
+## 8. An adaptive choice of return times
+
+Let $S$ be folded binary. Suppose every sufficiently large $x\in S$ returns to $S$ at some time $1\le j\le K$, where $K$ is fixed and the choice may inspect the whole trajectory.
+
+- If $S$ has zero upper density, there are $H,J$ such that every $x\in S$ enters $[1,H]$ within $J$ odd departures.
+- Otherwise $S$ has positive lower density. In the case of **no exceptions** to the return rule, for each $y$ prime to three at least one of $y,T y,\ldots,T^{K-1}y$ belongs to $S$.
+
+For the first assertion form
+$$
+                             V=\bigcup_{j=0}^{K-1}T^j S.
+$$
+This set is eventually forward closed. In the last position use a return by step $K$ and count forward from that return. The finitely many small starting exceptions have finitely many images in this construction. Also $|V\cap[1,X]|\le K|S\cap[1,2^K X]|$ since $T^j x\ge x/2^j$.
+
+Here $V$ is still folded binary. For completeness, on each fixed parity class the relation between input and output has form $p x+u=q y$ with fixed positive $p,q$ and fixed integer $u$. It is regular on paired ordinary equal-length binary words padded with leading zeros, by the bounded carry check of [RETURNS §6](RETURNS.md#6-from-a-full-exponent-return-to-an-embedding). The parity test is regular as well. An ordinary regular test becomes a folded one by composing the transition maps for the left and right pieces in opposite orders. Input and output lengths differ by a bounded amount for fixed $j$. Adding or removing a fixed number $b$ of leading padding zeros preserves folded regularity. Indeed, in checking the relation between a padded and an unpadded folded stream, the low digits have no offset and the high digits have offset $b$. Keep the last $b$ unmatched high digits in a finite buffer. When either stream reaches its center there are at most $2b+2$ remaining bits on the other side, and all unmatched bits can be compared directly. Thus one can guess the other word and padding length and run the two folded tests together, projecting away the guessed stream. This proves the closure used here.
+
+Apply Theorem A to $V$. In the positive density case, Theorem B supplies an ancestor $x\in S$ of $y$. Iterate the return rule along its trajectory. If $y$ occurs at a return checkpoint it belongs to $S$. Otherwise the next checkpoint comes within $K-1$ steps of arrival. This also works with exceptions whenever the path through arrival stays above the exceptional range. By Theorem B that suffices for every sufficiently large $y$ prime to three.
+
+**No unbounded waiting cost for ordinary regular languages.** If $S$ is ordinary regular binary, the first assertion still holds when a return uses between 1 and $K$ **odd departures**, allowing arbitrarily many halvings. To see this, put
+$$
+    D(A)=\{z:2^e z\in A \text{ for some }e\ge0\},\quad
+    V_0=D(S),\quad V_{j+1}=D(T(V_j\cap(2\mathbb N+1))) .
+$$
+In this paragraph $D$ denotes removal of trailing zeros. For each regular $A$ this gives a regular language, and whenever a witness $e$ exists one is bounded by the size of the automaton. Indeed the shortest accepting path of zeros from the state reached by $z$ need never repeat a state. Thus each fixed $V_j$ inherits zero upper density from $S$, using $T x\ge x/2$ as well. The union for $0\le j<K$ is eventually forward closed. If the next step makes $K$ odd departures, some return with at least one odd departure has already occurred by then. The remaining suffix uses fewer than $K$ odd departures. Finitely many exceptional starts cause only bounded outputs, since each odd step multiplies by at most two. Apply Theorem A again. This last argument uses ordinary regularity precisely in the removal of unbounded trailing zeros.

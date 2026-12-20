@@ -18,6 +18,10 @@ This holds in **every radix**. In particular almost all accepted starts, counted
 
 The following version applies even when the trajectory falls. Fix $0<\alpha\le1$. Replace the floor by $x^\alpha$. In radices with an odd prime divisor (1) still holds with adjusted constants. In a power-of-two radix impose also $p_t(x)\ge J$, where $p_t$ counts odd departures. This extra condition is automatic in the original statement up to increasing the minimum clock, as shown below.
 
+There is also a version without any floor. By Section 5, after reducing $\eta$ as necessary, the **total number of distinct outputs in $B$** from all eligible starts and all eligible clocks is $O(X^{d-\epsilon'})$. Thus even a choice of trajectories with many temporary losses in height cannot carry a full exponent of distinct inputs injectively back to these languages.
+
+For comparison, [Freelan Lab, rStation 203](https://rstation.ai/problems/collatz/papers/203) studies leading words and frequencies on individual orbits, with a restriction to odd states for the power-of-two frequency result. Here we count starts admitting even one return in a prescribed time range. There are no restrictions on the leading digits between the two visits.
+
 The proof combines three facts.
 
 1. The finite list of exact embeddings from [RETURNS](RETURNS.md) has rational slopes. For an approximate embedding close to a listed slope, the discrepancy tests **earlier** digits after a delay logarithmic in the inverse discrepancy.
@@ -126,6 +130,23 @@ has absolute value at least $(2+t)^{-C_2}$ after enlarging $C_2$. Omit zero term
 
 Apply Section 3 with $\gamma=\alpha/3$ and $b=0$. Choose $\eta>0$ smaller than $\alpha/2$, $\kappa/(2C_3)$ and $\xi/4$ (take $C_3\ge1$). Condition (5) holds at all sufficiently large $n$. Summing over at most $O(r^{2\eta n})$ triples $(t,s,n-m)$ leaves $O(r^{(d-\xi/2)n})$ sources. Decrease the saving if necessary to be less than $d$. Summing input lengths proves (1). $\square$
 
-## 5. Scope
+## 5. Counting distinct outputs removes the floor
+
+**Corollary.** Under the language hypotheses in Section 1, there are $J$ and $\eta,\epsilon'>0$ with
+$$
+ \#\{T^t x\in B:x\in S,\ x\le X,\ J\le t\le x^\eta\}
+                =O(X^{d-\epsilon'}) .                               \tag{6}
+$$
+In a power-of-two radix impose $p_t(x)\ge J$ as in the second version of (1). There is **no lower bound** on intermediate values. All clock choices are counted together, once per distinct output. Outputs may be much larger than $X$.
+
+Take $\alpha=d/3$ in the variable-floor result and shrink its $\eta$ to be smaller than both $d/3$ and $\epsilon/2$. Trajectories satisfying that floor start from at most $O(X^{d-\epsilon})$ inputs and have at most $X^\eta$ possible clocks each. Each remaining trajectory has passed through an integer $z\le X^{d/3}$ and has at most $X^\eta$ steps left. Its endpoint is specified by just $z$ and the remaining clock. This gives
+$$
+                  O(X^{d-\epsilon+\eta}+X^{d/3+\eta}),
+$$
+as claimed. $\square$
+
+For $B=S$, an encoding that requires each of a full-exponent family of inputs to have its own distinct final configuration cannot achieve such returns, even with a separate clock for each input. The conclusion also holds for $X^{o(1)}$ starting inputs per endpoint. A decision device with only two possible terminal values is compatible with (6).
+
+## 6. Scope
 
 The order of the quantifiers is important. The time and the target configuration may be chosen separately for every input. The languages and the base must be fixed first. The theorem does not force descent of a particular trajectory. An escaping orbit could use configurations outside a thin automatic set, or occupy only an exceptional fraction of that set. No complexity-class separation or general prediction lower bound follows from these counts.

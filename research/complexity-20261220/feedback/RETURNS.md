@@ -125,4 +125,4 @@ where only the intercept needs reduction modulo one, and $b''$ is the fixed inte
 
 ## 7. What this leaves open
 
-The input is an entire thin regular language. One escaping positive orbit could be an exceptional subset of lower growth exponent at every fixed horizon. Theorem 1 does not give the orbit any automatic envelope. It also does not treat languages of exponent zero. The role of a fixed clock in Corollary 2 is substantive because the power saving may deteriorate with $t$. In particular no claim about iterating a program for a number of steps proportional to its input size follows.
+The input is an entire thin regular language. One escaping positive orbit could be an exceptional subset of lower growth exponent at every fixed horizon. Theorem 1 does not give the orbit any automatic envelope. It also does not treat languages of exponent zero. The fixed-clock proof alone gives no uniform saving as $t$ grows. [WINDOW](WINDOW.md) supplies a uniform estimate for a variable clock and a separate bound on all distinct outputs.

@@ -82,3 +82,14 @@ Using §3, take any fixed sufficiently large integer $A$ and $N=At$. The decisio
 Equivalently, use a separately supplied unary deadline $t$ and the promise that the entire aligned block of width $2^t$ shares these first-hit data. The computational task is to decide an earlier descent. The same applications with NC¹ in place of L bypass the switch theorem.
 
 The deadline here is deliberately earlier than the full binary length. The result is consistent with early predictions being hard throughout a family whose eventual fate is already known.
+
+## 5. Two finite replays
+
+Run `python3 -B programs/check_reset.py` from the packet root. The deterministic searches use fixed Python random seeds. The first-hit clock in the table counts shortcut steps. A joint state includes the cumulative number of odd departures.
+
+| Family actually tested | First common state and count | Common first 1 and count |
+|---|---|---|
+| All 1,024 choices of ten low bits in a 1,024-bit block | 3,916 steps, 1,955 odds | 4,788 steps, 2,375 odds |
+| Two settings of a seven-step switch with the same high part in 16,384 bits | 63,453 steps, 31,917 odds | 81,039 steps, 40,793 odds |
+
+The second pair differs only within its low 793 bits. One first descends at 793 and the other stays strictly above its own launch through 991. The pair test does not enumerate the entire second block. Neither example establishes a general convergence result or the parameters of §2.
