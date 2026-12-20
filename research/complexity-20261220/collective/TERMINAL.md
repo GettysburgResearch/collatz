@@ -187,7 +187,6 @@ $$
 
 Choose $\eta$ with $h(\eta)+c\eta<\epsilon/2$ and substitute $H=2^{(c-\epsilon)w}$. This proves (2). The same proof bounds the probability of the *intersection* of successful prediction with correctness of (1) if some inputs are allowed to fail.
 
-**First missing step.** Large upward gains are possible on ordinary launches. We have no construction that combines this much joint information with the exact output-only interface (1) in polynomial time. A one-bit answer, a suffix leaking additional raw bits, or a seed with general joint preprocessing may avoid this interface entirely.
 
 ## 5. Decoding with unrestricted side information in the residue
 
@@ -205,3 +204,5 @@ To see this, discard the joint outcomes $(y_0,z_0)$ where either conditional pro
 In particular suppose $R\le w+o(w)$ and a decoder of the next $R$ parities gets all but $o(w)$ output bits right in expectation. These parities are equivalent to $Y$. The error vector relative to the decoder has entropy at most $w h(o(1))=o(w)$ by subadditivity and concavity, so $H(Z\mid Y)=o(w)$. Also $H(Y\mid Z)\le R-w+H(Z\mid Y)=o(w)$. Thus (3) with $c=1$ holds with probability tending to one, despite arbitrary leakage, errors and nonlinear decoding. If decoding is exact and $R\le w+o(w)$, the exceptional probability is exponentially small. Indeed at most $2^{R-aw}$ decoded labels can have more than $2^{aw}$ possible residues each, and the labels are uniform. Discard those labels and use the same rank argument.
 
 The length restriction matters here. A sufficiently redundant residue could simply reveal the two raw inputs to a decoder.
+
+**First missing step.** Large upward gains are possible on ordinary launches. We have no construction that combines this much joint information with the exact output-only interface (1) in polynomial time. A one-bit answer, a highly redundant suffix leaking raw bits, or a seed with general joint preprocessing may avoid this interface entirely.

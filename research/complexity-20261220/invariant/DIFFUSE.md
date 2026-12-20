@@ -205,3 +205,5 @@ The operator argument has a useful scope distinction. For **any** bounded table 
 ## 8. Finite checks
 
 Run `python3 -B check_frequencies.py --depth 7`. The script checks the conditional Fourier projections of [FREQUENCIES §2](FREQUENCIES.md), the one-cut comparison when the representative has not wrapped, the direct recurrence, weighted isometry and adjoint inversion, wrap arithmetic and the positive phase average in §2. It uses an arbitrary finite test depending on both the landing and the count. Input computations are exact and the Fourier comparisons use double precision. These identities do not quantify the asymptotic losses.
+
+For the matching square-root **Shannon entropy** estimate for signs and a single-translation finite miss comparison, see [ENTROPY](ENTROPY.md).

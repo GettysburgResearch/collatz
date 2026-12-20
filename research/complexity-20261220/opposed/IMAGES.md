@@ -35,6 +35,8 @@ arithmetic input. For the sharp lower bounds we assume the
 uniform inverse statement in [Witnesses](WITNESSES.md), with
 its stated dependencies on [PR 230, Supplied][supply].
 We include weaker versions for escape without this assumption.
+For a different route to (1), and the full distribution of
+merger class sizes, see [Multiplicity](MULTIPLICITY.md).
 
 ## 1. Exact exponential loss to the binary horizon
 

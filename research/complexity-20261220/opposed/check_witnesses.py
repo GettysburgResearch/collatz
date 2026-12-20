@@ -1,6 +1,7 @@
-"""Exact finite checks for WITNESSES.md and IMAGES.md. Python 3 standard library."""
+"""Exact finite checks for WITNESSES.md, IMAGES.md, MULTIPLICITY.md and LARGEST.md. Python 3 standard library."""
 from fractions import Fraction as F
 from itertools import product
+from collections import Counter
 from math import comb
 
 
@@ -71,6 +72,69 @@ def finite_images():
     print("image monotonicity and grade bounds checked through 12 bits")
 
 
+def trit_rows():
+    count = 0
+    for t in range(1, 11):
+        # Reversed gaps are distances to ones in the forward parity word.
+        n = t + 2
+        words = {}
+        answers = {}
+        for x in range(1, (1 << n) + 1):
+            y = x
+            ones = []
+            for i in range(t):
+                if y % 2:
+                    ones.append(i)
+                y = step(y)
+            q = len(ones)
+            if not q:
+                continue
+            mod = 3**q
+            r = sum(3**i * pow(2, -(t-j), mod)
+                    for i, j in enumerate(reversed(ones))) % mod
+            assert r == y % mod
+            key = (q, r)
+            words.setdefault(key, set()).add(tuple(ones))
+            answers.setdefault(key, Counter())[y] += 1
+            count += 1
+        for key, row in answers.items():
+            m = len(words[key])
+            assert sum(row.values()) == 4 * m
+            assert max(row.values()) <= m
+            assert len(row) >= 4 and sum(v*v for v in row.values()) <= 4*m*m
+    print("trit projections and ordinary lifts checked:", count)
+
+
+def repetition_cuts():
+    t = 60
+    terminals = {}
+    middles = {}
+    repeats = 0
+    for x in range(1, 4097):
+        trajectory = [x]
+        grades = [0]
+        seen = {x}
+        a = t
+        for j in range(t):
+            y = trajectory[-1]
+            z = step(y)
+            trajectory.append(z)
+            grades.append(grades[-1] + y % 2)
+            if a == t and z in seen:
+                a = j + 1
+            seen.add(z)
+        repeats += a < t
+        end = (trajectory[t], a)
+        assert terminals.setdefault(end, trajectory[a]) == trajectory[a]
+        r = max(range(a + 1), key=lambda j: F(1 << j, 3**grades[j]))
+        assert 1 << r <= 3**grades[r] * x * (r + 1)
+        key = (end, r, grades[r], grades[a])
+        mids = middles.setdefault(key, set())
+        mids.add(trajectory[r])
+        assert 3 * (max(mids) - min(mids)) <= a - r
+    print("least multiplier and repetition cuts checked:", 4096, "early repeats:", repeats)
+
+
 def levels():
     # Finite middle part of a staircase. For each tested l include
     # all later phases up to the final height cutoff, even if the
@@ -107,3 +171,5 @@ if __name__ == "__main__":
     records()
     finite_images()
     levels()
+    trit_rows()
+    repetition_cuts()

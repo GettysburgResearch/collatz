@@ -117,4 +117,4 @@ $$
 $$
 The score in (2) is now taken at $\beta_0$ and $j=t_M(z)-1$. Even the single term $z=2y$ shows $e_M(y)\gg1/M$ if $3\nmid y$. The missing mass is determined by subtraction. If $M$ is smaller, first land at any sufficiently large fixed threshold and apply the deterministic remaining rule. For odd input intervals, remove even starts by subtracting the corresponding counts at half the scale, since $Y_M(2x)=Y_M(x)$ when $2x>M$. Thus all natural limits used above exist. In particular $p=\Pr(Y_1=\infty)$ is well-defined. Bounds (1) and (6) pass unchanged to the limits.
 
-The comparison of the **whole** first-entrance law with a finite computation from ternary residues is given in [Profile](PROFILE.md). All finite and limiting conclusions above assume the stated analytic inputs. The proof does not verify them formally.
+For a guide to the inverse prediction results see the [overview](README.md). The comparison of the **whole** first-entrance law with a finite computation from ternary residues is given in [Profile](PROFILE.md). All finite and limiting conclusions above assume the stated analytic inputs. The proof does not verify them formally.

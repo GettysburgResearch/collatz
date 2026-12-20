@@ -1,3 +1,5 @@
+import Mathlib.Data.Finset.Card
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
@@ -6,9 +8,10 @@ import Mathlib.Tactic.Positivity
 
 /-!
 A finite detection test on two ordinary odd departure counts.
-The one hypothesis SmallLoss is a bound on distinct segments.
+The first test takes SmallLoss as a bound on distinct segments.
 The elementary counting proof of that hypothesis, the final small
 table, and the population asymptotics are outside this Lean file.
+The second test later_certificate does not require those inputs.
 -/
 
 namespace TwoCounts
@@ -252,4 +255,184 @@ theorem reaches_small (hl : SmallLoss) (x n k s r : ℕ)
 
 #print axioms reaches_small
 
+
+/- A slightly later readout, with no distinct-segment hypothesis. -/
+open Finset
+
+lemma distinct_weight (s : Finset ℕ) (hp : ∀ u ∈ s, 0 < u) :
+    (∏ u ∈ s, (u+1)) ≤ (s.card+1) * (∏ u ∈ s, u) := by
+  induction s using Finset.strongInductionOn with
+  | _ s ih =>
+    by_cases hem : s = ∅
+    · simp [hem]
+    have hbig : ∃ u ∈ s, s.card ≤ u := by
+      by_contra! h
+      have hs : s ⊆ range s.card := by
+        intro v hv; exact mem_range.mpr (h v hv)
+      have hpos := card_pos.mpr (nonempty_iff_ne_empty.mpr hem)
+      have hzero : 0 ∉ s := fun h0 => (Nat.lt_irrefl 0) (hp 0 h0)
+      have := card_lt_card ((ssubset_iff_of_subset hs).mpr ⟨0,mem_range.mpr hpos,hzero⟩)
+      rw [card_range] at this
+      exact Nat.lt_irrefl _ this
+    obtain ⟨u,hu,hcu⟩ := hbig
+    have he := ih (s.erase u) (erase_ssubset hu)
+      (by intro v hv; exact hp v (mem_of_mem_erase hv))
+    rw [card_erase_add_one hu] at he
+    rw [← prod_erase_mul s (fun v => v+1) hu, ← prod_erase_mul s (fun v => v) hu]
+    calc
+      _ ≤ (s.card * ∏ v ∈ s.erase u, v) * (u+1) := Nat.mul_le_mul_right _ he
+      _ = (s.card*(u+1)) * (∏ v ∈ s.erase u, v) := by ring
+      _ ≤ ((s.card+1)*u) * (∏ v ∈ s.erase u, v) :=
+        Nat.mul_le_mul_right _ (by nlinarith)
+      _ = _ := by ring
+
+lemma path_weight (x d : ℕ) :
+    2^d * f x d * (∏ i ∈ range d, f x i) ≤
+    x * 3^(q x d) * (∏ i ∈ range d, (f x i+1)) := by
+  induction d with
+  | zero => simp [f, q]
+  | succ d ih =>
+    have he (y : ℕ) : 2*T y ≤ 3^(y%2)*(y+1) := by
+      unfold T; split
+      · rename_i h; rw [h, pow_zero]; omega
+      · have h : y%2=1 := by omega
+        rw [h, pow_one]; omega
+    rw [prod_range_succ, prod_range_succ, pow_succ, f, q, pow_add]
+    calc
+      _ = (2^d * f x d * (∏ i ∈ range d, f x i)) * (2*T (f x d)) := by ring
+      _ ≤ (x * 3^(q x d) * (∏ i ∈ range d, (f x i+1))) *
+          (3^(f x d%2) * (f x d+1)) := Nat.mul_le_mul ih (he _)
+      _ = _ := by ring
+
+lemma path_cost (x d l : ℕ) (hx : 0 < x) (hl : d+1 ≤ 2^l)
+    (hd : ∀ i j, i < j → j < d → f x i ≠ f x j) :
+    Cost x d l := by
+  have hi : Set.InjOn (f x) ↑(range d) := by
+    intro i hi j hj he
+    have h1 := mem_range.mp hi
+    have h2 := mem_range.mp hj
+    rcases lt_trichotomy i j with h|h|h
+    · exact (hd i j h h2 he).elim
+    · exact h
+    · exact (hd j i h h1 he.symm).elim
+  have hp : ∀ u ∈ (range d).image (f x), 0 < u := by
+    intro u hu
+    obtain ⟨i,_,rfl⟩ := mem_image.mp hu
+    exact pos _ _ hx
+  have h := distinct_weight _ hp
+  rw [card_image_of_injOn hi, card_range, prod_image hi, prod_image hi] at h
+  have hpos : 0 < ∏ i ∈ range d, f x i := by
+    apply prod_induction (f x) (fun v => 0 < v) (fun a b u v => Nat.mul_pos u v)
+      (by decide)
+    intro i _; exact pos _ _ hx
+  unfold Cost
+  apply Nat.le_of_mul_le_mul_left _ hpos
+  calc
+    _ = 2^d*f x d*(∏ i ∈ range d, f x i) := by ring
+    _ ≤ _ := path_weight x d
+    _ ≤ x*3^q x d*((d+1)*(∏ i ∈ range d, f x i)) := Nat.mul_le_mul_left _ h
+    _ ≤ x*3^q x d*(2^l*(∏ i ∈ range d, f x i)) :=
+        Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hl)
+    _ = _ := by ring
+
+
+lemma step_four (x : ℕ) (hx : 2 < x) :
+    16 * (T x)^4 ≤ x^4 * 2^(7*(x%2)) := by
+  unfold T
+  split
+  · rename_i he
+    rw [he]
+    have h := Nat.pow_le_pow_left (show 2*(x/2) ≤ x by omega) 4
+    simpa [mul_pow] using h
+  · have ho : x%2 = 1 := by omega
+    rw [ho]
+    have h := Nat.pow_le_pow_left (show 6*((3*x+1)/2) ≤ 10*x by omega) 4
+    rw [mul_pow, mul_pow] at h
+    norm_num at h ⊢
+    omega
+
+lemma return_four (x d : ℕ) (hx : 0 < x) (hh : ∀ i < d, 2 < f x i)
+    (hret : f x d = x) : 4*d ≤ 7*q x d := by
+  have h : 2^(4*d) * (f x d)^4 ≤ x^4 * 2^(7*q x d) := by
+    clear hret
+    induction d with
+    | zero => simp [f, q]
+    | succ d ih =>
+      have hp := ih (by intro i hi; exact hh i (by omega))
+      have hs := step_four _ (hh d (by omega))
+      rw [Nat.mul_succ, pow_add, f, q, Nat.mul_add, pow_add]
+      calc
+        _ = 2^(4*d) * (16 * (T (f x d))^4) := by ring
+        _ ≤ 2^(4*d) * ((f x d)^4 * 2^(7*(f x d%2))) := Nat.mul_le_mul_left _ hs
+        _ = 2^(4*d) * (f x d)^4 * 2^(7*(f x d%2)) := by ring
+        _ ≤ x^4 * 2^(7*q x d) * 2^(7*(f x d%2)) := Nat.mul_le_mul_right _ hp
+        _ = _ := by ring
+  rw [hret, mul_comm] at h
+  exact (Nat.pow_le_pow_iff_right (by decide : (1:ℕ)<2)).mp
+    (Nat.le_of_mul_le_mul_left h (by positivity))
+
+lemma long_guard (x k P : ℕ) (hx : 0 < x) (hh : ∀ i < k, 2 < f x i)
+    (hg : 100*q x (k+16*P) ≤ 100*q x k + 51*(16*P)) :
+    ∀ i j, i < j → j < k → j ≤ i+P → f x i ≠ f x j := by
+  intro i j hij hj hp he
+  let p := j-i
+  have hpos : 0 < p := by unfold p; omega
+  have hper : f x (i+p) = f x i := by rw [show i+p=j by unfold p; omega, he]
+  have hall (v : ℕ) (hv : i ≤ v) : 2 < f x v := by
+    obtain ⟨w,rfl⟩ := Nat.exists_eq_add_of_le hv
+    have hm := Nat.mod_lt w hpos
+    have hel := loops x (i+w%p) p (w/p) (later x i p _ hper (by omega))
+    rw [Nat.add_assoc, Nat.mod_add_div] at hel
+    rw [hel]
+    have hhij : i+p = j := by unfold p; omega
+    exact hh _ (by omega)
+  let d := p*((16*P)/p)
+  have hd : d ≤ 16*P := Nat.mul_div_le _ _
+  have hlo : 15*P ≤ d := by
+    have hm := Nat.mod_lt (16*P) hpos
+    have hl : 16*P%p+d=16*P := Nat.mod_add_div _ _
+    have hsp : p ≤ P := by unfold p; omega
+    omega
+  have hret : f (f x k) d = f x k := by
+    rw [← add]
+    exact loops x k p _ (later x i p _ hper (by omega))
+  have hq := return_four (f x k) d (pos x k hx)
+    (by intro u _; rw [← add]; exact hall _ (by omega)) hret
+  have hm : q x (k+d) ≤ q x (k+16*P) := by
+    obtain ⟨b,hb⟩ := Nat.exists_eq_add_of_le hd
+    rw [hb, ← Nat.add_assoc, addq x (k+d)]
+    omega
+  rw [addq x k d] at hm
+  omega
+
+/-- A certificate on the actual positive input. The final sample may
+be after k, but acceptance forces a visit no later than k. -/
+theorem later_certificate (x n k s l R P : ℕ)
+    (hx : 0 < x) (hu : x < 2^(n+1)) (hc : 4^n * 3^k < 4^(k+1))
+    (hs : 7 ≤ s) (hl : k+1 ≤ 2^l) (hr : 2*(l*R) ≤ s) (hp : k ≤ P*R)
+    (hq : 2*q x k + s ≤ k)
+    (hg : 100*q x (k+16*P) ≤ 100*q x k + 51*(16*P)) :
+    ∃ i ≤ k, f x i = 1 := by
+  by_contra! hm
+  have hh (i : ℕ) (hi : i < k) : 2 < f x i := by
+    have h1 := hm i (by omega)
+    have h2 : f x i ≠ 2 := by
+      intro h
+      have h3 := hm (i+1) hi
+      rw [f, h] at h3
+      exact h3 rfl
+    have := pos x i hx
+    omega
+  have hn := long_guard x k P hx hh hg
+  have h : Cost x k (l*R) := by
+    change Cost (f x 0) k _
+    apply cover x 0 P l R k hp
+    intro i m hi hm'
+    rw [zero_add]
+    apply path_cost _ _ _ (pos x i hx) (by omega)
+    intro u v huv hv; rw [← add, ← add]; exact hn _ _ (by omega) (by omega) (by omega)
+  have := expensive x n k s _ hx hu hc hq h
+  omega
+
+#print axioms later_certificate
 end TwoCounts

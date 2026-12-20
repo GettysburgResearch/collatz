@@ -14,7 +14,7 @@ Here $w$ is the number of outputs, $B$ the physical deadline before readout, and
 
 ## 1. Hypotheses and result
 
-As in [Terminal §1](TERMINAL.md), use $T(2a)=a$, $T(2a+1)=3a+2$ on positive integers. Write $Q_t$ for the first $t$ odd count, $p_t$ for the departure parity at $t$, and $\lambda=\log_2 3$. For an interval $I=[a,d)\subseteq[0,B)$ define
+As in [Terminal §1](TERMINAL.md), use $T(2a)=a$, $T(2a+1)=3a+2$ on positive integers. Write $Q_t$ for the number of odd departures before date $t$, $p_t$ for the departure parity at $t$, and $\lambda=\log_2 3$. For an interval $I=[a,d)\subseteq[0,B)$ define
 
 $$
  C_I=\sum_{t\in I}2^{t-a}p_t3^{Q_d-Q_{t+1}},

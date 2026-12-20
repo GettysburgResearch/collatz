@@ -1,7 +1,10 @@
-"""Deterministic finite checks for WINDOW.md and PROBES.md.
+"""Deterministic finite checks for WINDOW.md, PROBES.md and GUARD.md.
 
 No test of asymptotic probabilities or convergence of a trajectory.
 """
+
+from fractions import Fraction as Q
+from math import isqrt
 
 
 def advance(x, t):
@@ -30,6 +33,10 @@ def response(x, t, K):
 
 
 def test_corners():
+    for t in range(1, 11):
+        for x in range(1 << (t+1)):
+            delta = parity(x, t) ^ parity(x ^ (1 << (t-1)), t)
+            assert delta == ((advance(x, t)[1] ^ (x >> (t-1))) & 1)
     probes = changes = 0
     for n in range(2, 9):
         j, N = n+2, 12
@@ -113,7 +120,64 @@ def test_stabilizers():
     print("Affine stabilizer tests", total)
 
 
+def test_guards():
+    assert Q(5, 4)**5 / Q(3, 2)**3 == Q(3125, 3456) < Q(10, 11)
+    assert Q(12289, 4096)**3 < 28
+    assert 1+5*(Q(100, 11)+Q(49, 4)) < 108
+    assert Q(128, 128-36)**128 == Q(32, 23)**128 < 2**64
+    assert 16*Q(2, 3)**7 < 1
+    assert Q(4, 7)*Q(15, 16) > Q(51, 100)
+    segments = 0
+    for x in range(4097, 12289):
+        y = x
+        grade = 0
+        seen = set()
+        for j in range(1, 33):
+            if y <= 4096 or y in seen:
+                break
+            seen.add(y)
+            grade += y & 1
+            y = advance(y, 1)[0]
+            assert 2**j*y <= 2**64 * 3**grade*x
+            assert 2**j*y <= (j+1)*3**grade*x
+            segments += 1
+    print("Distinct segments", segments)
+    cases = accepts = 0
+    for n in (90, 96, 100, 128, 150):
+        k = 0
+        while 4**(k+1) <= 4**n*3**(k+1):
+            k += 1
+        assert 4**k <= 4**n*3**k < 4**(k+1)
+        s = isqrt(k)
+        ell = k.bit_length()
+        R = s//(2*ell)
+        assert s >= 7 and R >= 1
+        P = (k+R-1)//R
+        L = 16*P
+        assert R*P >= k
+        assert (k+1)**(2*R) <= 2**s
+        for i in range(50):
+            x = 2**n + ((3**(2*i+1)+7**(i+20)) % 2**n)
+            y, q = advance(x, k)
+            _, q_late = advance(y, L)
+            if 2*q+s <= k and 100*q_late <= 51*L:
+                # These starts exceed 1. Entry to 2 by k must have
+                # included 1 by k unless k is the first visit to 2.
+                # Check the first arrival directly.
+                a = x
+                for _ in range(k):
+                    if a == 1:
+                        break
+                    a = advance(a, 1)[0]
+                assert a == 1
+                accepts += 1
+            cases += 1
+    assert 0 < accepts < cases
+    print("Lookahead checks", cases, "accepted", accepts)
+
+
 if __name__ == "__main__":
     test_corners()
     test_lifts()
     test_stabilizers()
+    test_guards()

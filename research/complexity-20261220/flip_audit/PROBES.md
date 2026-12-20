@@ -22,6 +22,15 @@ $$
 $$
 Use $t+2\le K$ for the second. Strip the $K-t$ initial halvings. Until date $t-1$ on the resulting launch the shift by $2^{t-1}$ leaves all departures unchanged, then adds $3^{Q_{t-1}(x)}$ to the state $y=T^{t-1}x$. Since $b_1(y)=\lfloor y/2\rfloor\bmod2$ and $3^q\equiv1+2(q\bmod2)\bmod4$, the resulting bit change is $(y+q)\bmod2$ with $q=Q_{t-1}(x)$. This proves (1). Thus the terminal comparison also has a direct reading in the ordinary parity word. There is no need to simulate the padded launches to calculate it.
 
+More generally write $\partial_i F(x)=F(x)\oplus F(x^i)$ and $x_i$ for the digit in position $i$. On a full binary period, allowing $T(0)=0$, the same calculation gives
+$$
+        \partial_{t-1} b_t(x)=(Q_t(x)\bmod2)\oplus x_{t-1},
+    \qquad
+        \partial_i\partial_{t-1} b_t(x)
+                      =\partial_i(Q_t\bmod2)(x)\quad (i<t-1).
+$$
+Indeed when the toggled digit was one the shift after $t-1$ steps is the negative of the odd displacement, adding one to the bit-change formula modulo two. The second derivative removes the digit correction.
+
 For an even length $2N$ and a starting date $j$ large enough for the bit conditions, set $K=j+2N$ and
 $$
        E(x,i;j,N)=\frac1N\sum_{v=0}^{N-1}

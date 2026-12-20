@@ -74,6 +74,32 @@ time/check_order.py
 time/check_parallel.py
 time/check_search.py
 time/check_union.py
+basin/check_readout.py
+coupled/check_rigidity.py
+invariant/check_frequencies.py
+opposed/check_witnesses.py
+response/check_spectrum.py
+basin/check_entrance.py
+basin/check_finite.py
+basin/check_flow.py
+basin/check_tangent.py
+basin/check_weighted.py
+collective/check_collective.py
+coupled/check_ancestors.py
+coupled/check_lags.py
+coupled/check_swap.py
+flip_audit/check_probes.py
+flip_audit/check_renewal.py
+flip_audit/check_single.py
+invariant/check_recoding.py
+invariant/check_shifts.py
+invariant/check_transition.py
+opposed/check_contacts.py
+response/check_concentration.py
+response/check_counts.py
+response/check_kernel.py
+response/check_ones.py
+response/check_translate.py
 """.split()
 
 
@@ -93,7 +119,7 @@ def main():
         commands.append(python+["descent/replay_table.py", str(args.table.resolve())])
     if args.lean:
         commands += [["lean", s+".lean"] for s in (
-            "lean/Readout", "lean/LastEntrance", "lean/Signal", "critical/Dip"
+            "lean/Readout", "lean/LastEntrance", "lean/Signal", "lean/TwoCounts", "critical/Dip", "collective/Gate"
         )]
     for i, cmd in enumerate(commands, 1):
         print(f"\n[{i}/{len(commands)}] " + " ".join(cmd), flush=True)

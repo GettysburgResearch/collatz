@@ -33,7 +33,9 @@ Here $B\simeq0.1706054$ and $J\simeq0.007865$ by numerical integration. B is the
 
 The time is roughly $4.819n$. We have not proved the lower bounds needed in (2) or (3). In particular, replacing $Q_k$ by a binomial variable on the whole sample at this date would assume a crucial part of the problem.
 
-## 1. The only segment hypothesis in Lean
+A variant with the second count taken later has **unconditional Lean soundness**. See [Guard §2](../flip_audit/GUARD.md) and the theorem later_certificate. It needs neither (4) nor the small replay. Its limiting law is the same under the written inputs.
+
+## 1. The segment hypothesis for the earlier guard
 
 For any segment of length d with pairwise distinct inputs $y_i=T^i y>4096$, $0\le i<d$, the assertion called SmallLoss is
 $$

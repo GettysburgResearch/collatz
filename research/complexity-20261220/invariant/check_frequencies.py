@@ -1,9 +1,9 @@
 """Small exact input checks and double-precision weighted Fourier identities."""
 import argparse
 from cmath import exp, pi
-from math import comb
+from math import comb, log, log2
 
-from check_shifts import paths
+from check_shifts import paths, finite_label
 from check_transition import landing, rational_steps
 
 
@@ -22,6 +22,15 @@ def norm2(v):
 
 def near(a, b):
     assert abs(a-b) <= 2e-10, (a, b)
+
+
+def entropy(law):
+    return -sum(x*log2(x) for x in law if x > 0)
+
+
+def phase_bit(law, c):
+    M = len(law)
+    return sum(p*(1 - exp(2j*pi*((k*c) % M)/M).real)/2 for k, p in enumerate(law))
 
 
 def center(k, M):
@@ -47,6 +56,11 @@ def run(d):
             law = [abs(z)**2 for z in fft(row)]
             if i:
                 children = [high[a], high[a+(1 << t)]]
+                hh = entropy(law) - sum(entropy(v) for _, v in children)/2
+                assert hh > -1e-9
+                for c in [1, 3]:
+                    u, v = [phase_bit(probs, c*3**(b-q)) for b, probs in children]
+                    assert hh+1e-9 >= (u-v)**2/(8*log(2)*max(u, v, 1e-20))
                 for k in range(M//2):
                     rhs = 0
                     for b, probs in children:
@@ -129,14 +143,27 @@ def run(d):
     rhs = sum(abs(z)**2*abs(sum(exp(2j*pi*((k*s) % N)/N) for s in offsets))**2
               for k, z in enumerate(spec))
     near(lhs, rhs)
-    print(f"{d:2}  {N:6}   {i0:3}     {matched:5}/{masks:<5}  {lhs/len(offsets)**2:.6f}")
+    wc = [1 if q >= d else -1 for q in count]
+    wp = [abs(z)**2 for z in fft(wc)]
+    for c in [1, 3, 9]:
+        off = c*3**d
+        rate = sum(wc[k] != wc[(k+off) % N] for k in range(N))/N
+        near(rate, phase_bit(wp, off))
+    assert entropy(wp) <= n+1e-10
+    late = [finite_label(m, d, n) if wc[m-N] == -1 else 0 for m in range(N, 2*N)]
+    mp = [abs(z)**2 for z in fft([2*x-1 for x in late])]
+    dw = sum(wc[k] != wc[(k+3**d) % N] for k in range(N))
+    dl = sum(late[k] != late[(k+3**d) % N] for k in range(N))
+    assert dw > 0
+    near(dl/dw, phase_bit(mp, 3**d)/phase_bit(wp, 3**d))
+    print(f"{d:2}  {N:6}   {i0:3}     {matched:5}/{masks:<5}  {lhs/len(offsets)**2:.6f}  {entropy(wp):.6f}    {dl}/{dw}")
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--depth", type=int, default=5)
     args = p.parse_args()
-    print(" d     N    cut    matched/kept   shift energy")
+    print(" d     N    cut    matched/kept   shift energy  W entropy    D(L)/D(W)")
     for d in range(2, args.depth+1):
         run(d)
 
