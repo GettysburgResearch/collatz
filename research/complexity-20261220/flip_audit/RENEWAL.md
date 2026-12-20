@@ -207,8 +207,52 @@ $$
 $$
 to accuracy $O_f(W^{-c_4})$, for some fixed $c_4>0$. Thus any two triples with heights in $[W,1.05W]$ differ in mean by that order. Chain, for example, through overlapping intervals with left endpoints $(1.02)^j W$ and use a triple of exponent zero in each overlap. The geometric error sum is $O_f(W^{-c_4})$ all the way to infinity. This is the Cauchy criterion for the common limit. Taking exponent zero gives the natural mean and proves (2).
 
-## 7. What still needs review
+## 7. Arbitrary translations and positive basin mass
+
+We record how the one-block estimate supplies the input of [PR 237, TAO §4][T] **without** the separate geometric waiting-time Fourier estimate in that source. The inverse argument here is the positive-record construction there. It gives
+$$
+           p_y=\lim_{V\to\infty}\frac{\#\{1\le x\le V:\tau_y(x)<\infty\}}V
+                             \gg 1/y \qquad(y\ge3,\ 3\nmid y).    \tag{13}
+$$
+Existence follows from §6 for the visit indicator. Positivity is an additional argument.
+
+### The translated comparison
+
+For any $H$ consecutive positive starting integers let $l=\lfloor(\log_2 H)/8\rfloor$. Sample $x$ uniformly there. For $0\le a\le l^{1/5}$, the conditional laws of $(Q_t(x),T^t x)$ in **each** class of $x\bmod 3^a$ are pairwise within $O_B(l^{-B})$ in total variation for any $B$, uniformly for $t\ge l$. Indeed partition the interval into full aligned blocks of length $3^a2^l$ and at most two end pieces. In a full block beginning at $m3^a2^l$, each class consists of $x=m3^a2^l+3^a U+b$ with $0\le U<2^l$. By §2 the pair after $l$ steps is modeled by the **same** law for all $b$, translated in the second variable by $m3^{a+q}$ at count $q$. The number of points per class in each full block is identical. End pieces cost $O(3^a2^l/H)$ even within each class. The later pair is a function of the earlier pair. In particular with $d(x)=3\,1_{\{x=2\bmod 3\}}-1$,
+$$
+    \sup_{|g|\le1}
+       \left|\sum_{x\text{ in the interval}}
+                        d(x)g(Q_t(x),T^t x)\right|
+                      \ll_B H(1+\log H)^{-B}.                     \tag{14}
+$$
+The initial class frequency discrepancy contributes only $O(1)$. This is the fixed-clock input used next.
+
+### Inverse rows
+
+Use the integer score $D_i=11i-20Q_i(x)$ in this paragraph only. Keep a path of length $t$ ending at $y$ when $D_t>D_i$ for all $0\le i<t$. Each nonempty suffix then has odd fraction below $11/20$. Include the empty path at $t=0$. Weight a path of grade $j=Q_t(x)$ by $R^{-1}=3^j2^{-t}$. Let $A_t(y)$ be the total of these weights over positive integer launches. At fixed $t,j$,
+$$
+              R(y-C_0)\le x\le Ry,\qquad R\ge(2/3^{11/20})^t .
+$$
+The final additive correction is bounded by $C_0=\frac12\sum_{s\ge0}(3^{11/20}/2)^s$ by the suffix condition.
+
+Prefixing an even predecessor multiplies weight by $1/2$ and always works. An odd predecessor contributes $3/2$ times the old weight when $x=2\bmod3$ and $m=11t-20j>9$. The latter inequality imposes positivity of the new whole suffix. Thus $A_{t+1}-A_t$ is half the weighted sum of $d(x)$ with a deletion at low scores. We verify uniform summability of these changes.
+
+For $0<m\le t/1000$, take $r=\lfloor t/100\rfloor$. The record condition forces $Q_r>(11r-m)/20>.53r$ for large $t$. The complete binary periods of length $2^r$ and the binomial tail bound give $O(Re^{-c r}+2^r)$ candidates in the enclosing interval. Since $2^r/R$ is exponentially small, these grades including the deletion cost exponentially little after summation. For $m>t/1000$, take $r'=\lfloor t/22000\rfloor$. Every earlier score through $r'$ is less than $m$ automatically. At fixed $t,j,y$, membership in the record row is therefore a test of $(Q_{r'},T^{r'}x)$ alone. Split the enclosing interval restricted to positive integers into consecutive blocks of length $2^{r'}$ and a remainder. Apply (14) on each block and the trivial bound on the remainder. After weighting, the cost per grade is $O_B(t^{-B})$ for any $B$. The number of grades is $O(t)$, so
+$$
+                    \sup_y|A_{t+1}(y)-A_t(y)|\ll_B(1+t)^{-B}
+$$
+after raising the input exponent. The limit $A(y)$ is uniform in $y$.
+
+A word of grade $j$ is valid precisely on one residue class of $y\bmod3^j$, since $2^t y\equiv D(w)\pmod {3^j}$ in the word notation of §1. Backward doubling is unrestricted and each odd inverse requires the correct trit, then preserves positivity. Averaging $A_t(y)$ over $y\bmod3^t$ thus gives the probability that a fair walk with increments $11,-9$ stays strictly positive at all nonzero dates through $t$ by reading the word backwards. This has an absolute positive lower bound. Prescribe a sufficiently long initial run of $11$'s and apply the exponential moment $\tfrac12(e^{-11u}+e^{9u})<1$ at a small $u>0$ to sum the ruin probabilities thereafter.
+
+Hence by uniform convergence, $A$ has a positive absolute lower bound on some whole fixed class modulo $3^K$, since the finite rows are locally constant. The class consists of units, as $A(y)=0$ on multiples of three by the all-even inverse path. For any unit $y$ choose $e\ge2$ bounded by an absolute constant with $r=(2^e y-1)/3$ in this fixed class. This is possible since 2 generates the units modulo $3^{K+1}$, by repeated cubing of 4 and $v_3(4^{3^i}-1)=i+1$. From $r$ to $y$ take one odd step and $e-1$ halvings. Every nonempty suffix has positive score, so concatenation gives $A_{t+e}(y)\ge3\cdot2^{-e} A_t(r)$ and thus $A(y)\gg1$ uniformly on the units.
+
+For $y\ge3$ the retained starts are distinct over all $t$. Otherwise a nonempty return from $y$ to itself has odd fraction below $11/20$. Such a return avoids $1,2$ and multiplies the state by at most $(10/3)^j2^{-t}$ over any segment of length $t$ and count $j$. The odd fraction on a return is therefore at least $1/\log_2(10/3)>11/20$, a contradiction. Every start in a row has $1/x\ge1/(Ry)$ and $x\le2^t y$. Summing the disjoint rows through $t\le\log_2(V/y)$ gives lower logarithmic density $\gg1/y$ at this fixed $y$. Natural density equals logarithmic density when the former exists, proving (13). All constants in this positivity argument can be impractically small. The proof does not give any particular cutoff for testing a proposed target.
+
+## 8. What still needs review
 
 The arithmetic input particular to this route is the uniform rational-phase extension (3) and the layer comparison (4), especially the distinction between cutting a **prefix of the input interval** in (5) and conditioning on a departure word. The renewal estimate keeps no extra side information from earlier blocks other than the parameters specified there. The natural mean theorem does not supply the rotation-average estimate [Single (3)](SINGLE.md). It is possible for general bounded tables to have small ordinary disparity and large angular correlations.
 
 [F]: https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/ramanujan/FLOW.md
+
+[T]: https://github.com/GettysburgResearch/collatz/blob/9f319648d10ae47dd28d0f8ab412c23b3dcf254a/research/delayed-parity-20261212/harmonic/TAO.md
