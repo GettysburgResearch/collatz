@@ -2,6 +2,10 @@
 
 **Exploration, 20 December 2026. PROPOSED, pending independent review.** No solution of Collatz, proof of descent, or exclusion of a cycle or escape is claimed. The [starting note](Collatz-Tate-rank-test.md) was imported unchanged in [the first commit](https://github.com/GettysburgResearch/collatz/commit/2be9cca7e3833d663c7ccba9b3ed36ba7df2550a). It pins the December 19 Tate paper and the analytic inputs for the landing test. The other three investigations below use elementary models inspired by packing, amplification and local intersection. They do not import arithmetic geometry theorems.
 
+## Continuation
+
+[Fixed neighbors, clocks and inverse winners](CONTINUATION.md) gives the ordinary and rational rare-event calculations, a polynomial-size sampled rank test, and a finite criterion for strict loss to an incoming competitor. Two finite arguments have Lean proofs. The original investigation follows below.
+
 ## Main question
 
 At depth $n=2k$ the landing mark is a finite test for missing 1. Each of d cells knows only its own summand. Can their local operators make a matrix with high rank at sum zero and rank loss at least the global test's loss on sums nonzero modulo $3^k$? The desired compressed construction at $d\asymp k^2$ remains **open**. Under the inputs of the starting note, any failure of Collatz makes that loss bounded below. No numerical sample gives such a lower bound.
@@ -43,4 +47,4 @@ c++ -O3 -std=c++17 -Wall -Wextra -Werror capacity.cpp -o /tmp/capacity
 /tmp/capacity 12 | python3 -B capacity.py 12
 ~~~
 
-The last run needs about 1.03 GB of array storage and proves the stronger finite inequality used in Packing if the code and derivation are correct. [Calibration](CALIBRATION.md) has the GMP commands, fixed seeds, deadline controls and Monte Carlo caveats for [sample.txt](sample.txt). These are finite checks. There is no Lean certification of the new mathematical arguments. The repository validation suite covers its own integrity and bounded regressions separately.
+The last run needs about 1.03 GB of array storage and proves the stronger finite inequality used in Packing if the code and derivation are correct. [Calibration](CALIBRATION.md) has the GMP commands, fixed seeds, deadline controls and Monte Carlo caveats for [sample.txt](sample.txt). These are finite checks. The rank and packing arguments in this initial investigation have no Lean certification. The repository validation suite covers its own integrity and bounded regressions separately.

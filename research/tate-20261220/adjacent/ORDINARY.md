@@ -2,6 +2,8 @@
 
 **PROPOSED, source-qualified.** This builds on [PR 251, Octave][oct], which adapted [Window](WINDOW.md) and [Ties](TIES.md) to ordinary integers and obtained a positive liminf criterion, with a bounded-gap conclusion for each fixed bit. We obtain a limit for **every fixed bit**, and identify the constants for both the finite first-visit and the free-clock meeting tests. The input theorems are research claims. No vanishing bound for the failure label has been proved.
 
+**Parallel work.** [PR 251, Local Law](https://github.com/GettysburgResearch/collatz/blob/738ed839c92ed142c20a1fc18f43d1f605326298/research/inverse-circuits-20261220/LOCAL_LAW.md) also derives the fixed-bit and fixed-translation coefficients and the adjacent free-meeting limit, adapting the signed comparison from this branch to the ordinary block reference. The arguments share inputs and do not constitute independent verification. Here the comparison acts on states and grades at a common time, including smoothed tests for the deadline. It also yields the distribution of the difference in first-hit odd counts.
+
 ## 1. The limits
 
 Use $T(2u)=u,\ T(2u+1)=3u+2$, $\gamma=\log_2 3$, $\mu=1-\gamma/2$. Draw X uniformly on the integers $[2^n,2^{n+1})$. For each fixed positive target b use the same deadline $d_n$ on both arms, with
