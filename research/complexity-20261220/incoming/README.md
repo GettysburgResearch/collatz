@@ -17,8 +17,13 @@ which launches still maximize the intercept in this window.
 [The savings theorem](SAVINGS.md) gives a sharp
 $\Theta(h^{-1/2})$ proportion surviving and a mean
 $\Theta(\sqrt h)$ saving in the initial run by relating signed
-collisions to Leen's synchronization estimate. All three notes
-are proposals for review.
+collisions to Leen's synchronization estimate. [The streaming lower bound](STREAM.md) shows that deciding a
+specified one-step saving from the observed suffix needs linear
+memory in a deterministic, chronological, single pass. It also
+yields a linear lower bound on passes times state bits, even with
+nondeterministic acceptance. The
+larger disjunction over all possible savings remains open in
+this model. These notes are proposals for review.
 
 The starting point is [Banthia's use of competing short incoming
 histories](../sources/cycles/README.md). We let the depth go to infinity,

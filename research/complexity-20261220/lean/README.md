@@ -14,3 +14,13 @@ The local replay used the Lean executable with `LEAN_PATH` from that Lake enviro
 * `readout` uses the structure `Budget`, which exposes the price, the lower bound $2^{r+33m}\le x$, the $r$ odd departures and the lower bound $r+s$ for the odd count through the middle section. For acceptance, assume equality at the middle and a zero terminal residue modulo $2^{32m}$. For rejection, supply a nonzero signed representative in the indicated range. The conclusions include the entire pre-crossing inequality, the acceptance height interval, and the rejection height and extended survival.
 
 The construction of the two terminal forms, their encoded residue, the circuit complexity and the passage from subsections of the source program to these hypotheses are written mathematics. The Lean theorem has no hidden premise concerning Collatz convergence.
+
+## Compressing an unbounded incoming clock
+
+[LastEntrance.lean](LastEntrance.lean) verifies a finite theorem used in [Transition §1](../growth/TRANSITION.md). Run it the same way, replacing the filename by `LastEntrance.lean`. The proof is independent of the program readout above.
+
+Suppose $t\le B$. Let $X$ be a finite set of starts below $N$ staying at least their initial value through $t$ and avoiding every smaller launch with clocks bounded by $t,B$. Each start in $X$ nevertheless has a smaller ancestor of its date-$t$ state at some finite depth and falls below half its start by $K$. Let $W$ contain every positive start below $N$ staying at or above itself through $B$. Then
+$$
+                          |X|\le K|W| .
+$$
+The theorem `extend` covers a meeting at any earlier target date, `certificate` constructs a pair consisting of the last smaller value and a bounded distance from its first drop, and `unique` proves that such a pair determines its target. The general result `count` works for any map preserving positive integers and satisfying $F(w)\le2w$. The specialization `shortcut_count` discharges those properties for shortcut Collatz. The axioms printed by Lean are contained in the same three listed above. No Subspace Theorem, entropy bound or asymptotic count is formalized in this file.

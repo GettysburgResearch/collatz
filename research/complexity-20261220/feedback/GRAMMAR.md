@@ -111,3 +111,49 @@ For reversed input order the same argument marks the reversed middle interval an
 For any sufficiently large $H$ set $k=\lfloor(H-3)/6144\rfloor$. Use $L=H-47k-3$ for $T$ or $L=H-52k-3$ for $U$. Then $L\ge6000k$, $n=\Theta(H)$, and $7k\ge H/1024$ for all sufficiently large $H$. This gives the theorem. $\square$
 
 This is a lower bound on descriptions or memory in specified access models. It does not show a sequential time lower bound for a general machine with arbitrary access, or a lower bound against randomized bounded-error readers. All witnesses reach 1. The proof only needs long delays on damaged words, which might eventually reach 1 too.
+
+## 5. Matching bounds close to the fastest possible hit
+
+This complements the [hardness result for a near-minimal stopping time](FIRST_HIT.md#6-a-long-run-of-opposite-parities). The available time **above the bit length** can replace the whole deadline as the grammar parameter.
+
+**Theorem.** For either clock, all sufficiently large $n$ and all integer $g$ with
+$$
+                    512\log_2 n\le g\le n/2048 ,
+$$
+any context-free grammar accepting $n$-bit inputs with $\tau(x)\le n+g$ and rejecting those with $\tau(x)>n+n/1024$ needs $2^{\Omega(g)}$ variables in Chomsky normal form. The exact predicate $\tau(x)\le n+g$ is accepted by a deterministic finite automaton with $2^{O(g+1)}$ states reading from the low end. This automaton works at **all lengths** for a fixed slack $g$. The lower bound for one-way nondeterministic readers in either order already holds for all large $g\le n/2048$, without the logarithmic lower cutoff.
+
+**Upper bound.** No $n$-bit start can hit 1 before shortcut time $n-1$. Read from the low end with a one-bit delay, reserving the last symbol for the leading one. At an intermediate position with $i$ processed bits representing $u<2^i$, store $s=p_i(u)$ and $c=T^i u$. Use $T(0)=0$. To process the next bit $b$, use the parity of $c+3^s b$ to update $s$ and apply $T$ to this same integer to update $c$. This follows from the shift identity. Always
+$$
+            0\le c/3^s=u/2^i+
+                 \sum_{j<i,\ T^j u\ {\rm odd}}2^{j-i}3^{-p_{j+1}(u)}
+                      <4/3 .
+$$
+If $\tau(x)\le n+g$ then the number of odd departures through the first hit is at most $(g+1)\log_3 2$, since $3^s 2^{n-1}\le 2^{n+g}$ by the nonnegative affine correction for the shortcut clock. This remains necessary for the ordinary clock since its first-hit time is no smaller. Reject on exceeding that odd budget. At the end $i=n-1$ and the state after those shortcuts is $c+3^s$, with $s$ odd departures. Acceptance is a finite table test for a hit from here within $g+1$ remaining shortcut steps or $g+1-s$ ordinary steps, respectively. Neither the table nor the stored state requires knowing $n$. This proves the bound, and reversal gives a nondeterministic reader in the other direction.
+
+**Lower bound.** Adapt Section 2 with
+$$
+     k=\lfloor g/16\rfloor,\qquad m=n-r-\ell,\qquad
+     P=\lceil n/512\rceil,\qquad L=m-16k-P.
+$$
+The proof uses the enlarged guard $m-L=16k+P$ instead of $16k$. The witness before any length adjustment first hits at $n$ shortcuts and $n+5k$ standard steps. Its value differs from $2^{r+m}y_i/D$ by less than $2^r$. Thus it is less than $2^n$ and greater than $2^{n-8k-1}$ by (1), since $3^{5k}<2^{8k}$ and $r=24k$. Again there are at most two possible lengths. Keep a common class and append $b$ zero bits to each word to give exactly $n$ bits, with $0\le b\le8k$. This prepends $b$ halvings. The YES deadlines are met, since $b+5k\le13k\le g$.
+
+Section 2.3 still gives pairwise distinct substrings of length $7k$ anywhere in the marked interval. For a damaged word with a smaller middle, the checkpoint after $b+r$ steps is $2^m y_i-\Delta$, with $0<\Delta<D2^L$. Section 2.4 gives $3^j\ge2^m/\Delta>2^{16k+P}/D$, hence
+$$
+ Z> \frac{2^{16k+P}}{D3^k}\left(\tfrac78\,2^\ell-1\right)
+       >2^{\ell+P}.
+$$
+Consequently neither map can hit by $n+n/1024$.
+
+Here $n-L=47k+3+P<n/120$ for large $n$, and $L>0.99n$. The extraction in Section 3 gives more than $n/(30k)$ pieces. At least half have at most one hole so some such piece has fewer than $k/2$ exterior leaves. The same record count for $v$ variables gives
+$$
+          \log_2(v+1)\ge k/4-1/2-2\log_2(n+2)=\Omega(g)
+$$
+under the stated lower cutoff.
+
+For the one-way bound, cut at the boundary between $X_i$ and $M_i$. Replacing the whole suffix including its appended zeros by the $j$th suffix gives the first checkpoint after $b+r$ steps as
+$$
+                      2^m y_i+D(M_j-M_i)+c_j-c_i
+$$
+where $M_i$ now also denotes the integer encoded there. When $M_j<M_i$ the negative perturbation has magnitude strictly between zero and $D2^L$. The same rejection follows. No two selected accepting runs can therefore share a state at that cut, in either reading direction. This yields $2^{k-1}$ states independently of $n$. $\square$
+
+For a single grammar required to work at **every** length with the same slack $g$, just take $n=4096g$ in the lower bound for all sufficiently large $g$. In particular the exact language for fixed slack has grammar size $2^{\Theta(g)}$ as $g$ tends to infinity.

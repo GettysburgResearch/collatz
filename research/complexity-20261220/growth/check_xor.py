@@ -77,20 +77,26 @@ def ln(x, N=45):
     return I(point(x.lo)[0], point(x.hi)[1])
 
 
-def bound():
+def bound_at(t, upper_limit, *, sharp):
     ln2 = ln(2)
     lam = ln(3)/ln2
     beta = 1/lam-F(1, 10**7)
-    t = I(F(7, 40))
+    t = I(t)
     e = exp_pos(t)
     cosh = (e+1/e)/2
-    u = (e-1/e)/(e+1/e)
+    r = (e-1/e)/(e+1/e)
+    u = r/(1+r) if sharp else r
     for j in (0, 1):
         fj = (1-u)*ln(1+exp_pos((2*t+j*lam*u*ln2)/(1-u)))/ln2 - j*u
         value = fj+u*(1+F(1, 10**5))+(ln(cosh)-(6*beta-1)*t)/(2*ln2)
-        assert value.hi < F(93846, 100000)
-        print("part", j, "upper rounded up at 12 decimals",
+        assert value.hi < upper_limit
+        print("sharp" if sharp else "basic", "part", j, "upper rounded up at 12 decimals",
               -(-value.hi*10**12//1), "/ 10^12")
+
+
+def bound():
+    bound_at(F(7, 40), F(93846, 100000), sharp=False)
+    bound_at(F(36907, 200000), F(936463, 1000000), sharp=True)
 
 
 def tape(x, l):

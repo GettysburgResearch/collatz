@@ -1,6 +1,6 @@
-# Hard first descent after excluding all short mergers
+# Hard first descent even with an unlimited clock for smaller starts
 
-**Proposed proof, 20 December 2026.** Here the promise concerns the same inputs on which the complexity bound is proved. The objective is to test the idea that a difficult prediction might always disappear after excluding inputs admitting a quick reduction to a smaller launch.
+**Proposed proof, 20 December 2026.** Here the promise concerns the same inputs on which the complexity bound is proved. The objective is to test the idea that a difficult prediction might always disappear after excluding inputs admitting a reduction to a smaller launch at an early target state, even allowing the smaller start unlimited time.
 
 ## 1. A two-clock promise
 
@@ -8,10 +8,10 @@ Use the shortcut map $T(2a)=a$, $T(2a+1)=3a+2$ and write $\tau(X)=\inf\{i>0:T^i(
 $$
  \begin{aligned}
  T^i(X)&>X &&(1\le i\le r),\\
- T^i(X)&\ne T^j(Z) &&(0<Z<X,\quad 0\le i,j\le r).
+ T^i(X)&\ne T^j(Z) &&(0<Z<X,\quad 0\le i\le r,\quad j\ge0).
  \end{aligned}                                                     \tag{1}
 $$
-In particular, the clocks need not be synchronized, either partner can arrive first, and there is no distance bound on the smaller launch.
+There is **no deadline** for the smaller partner and no distance restriction on its starting value. The second line is equivalent to requiring $X$ to be the smallest positive integer in the entire inverse tree of $T^r(X)$. Indeed append the common path from any meeting at an earlier target state up to that endpoint.
 
 **Claim.** For some $c=c(\delta)>0$ and every sufficiently large $n$, distinguishing
 $$
@@ -22,7 +22,7 @@ on survivors requires $\Omega_\delta(n)$ bits of bounded-error randomized commun
 * Under [the sequential conventions](STREAM.md), $P$ passes with $S$ work bits require $P(S+1)=\Omega_\delta(n)$. For one two-way sequential input head, $T_{\rm run}(S+1)=\Omega_\delta(n^2)$.
 * Real polynomial approximation of the sign with any fixed error below one needs degree $\Omega_\delta(n)$, even allowing arbitrary behavior off the promise. Classical and quantum random-access algorithms with error at most $1/3$ on every promised input need $\Omega_\delta(n)$ bit queries.
 
-We use the proposed [terminal-record lemma](../growth/RECORDS.md#1-endpoint-histories-and-records), the counting strategy of [Two clocks](../growth/TWO_CLOCKS.md), and [the contiguous-cut construction](CUT.md). The latter uses the $p$-adic Subspace Theorem, making the threshold ineffective. Section 7 gives an alternative for queries without this Diophantine ingredient. The result concerns finite decisions. It does not imply that the trajectory must be followed sequentially, or assert hardness on a positive fraction of survivors. All constants below can be very small.
+We use the proposed [post-horizon estimate](../growth/TRANSITION.md#2-a-variable-length-prefix-before-the-two-digit-contributions), [terminal-record lemma](../growth/RECORDS.md#1-endpoint-histories-and-records), the counting strategy of [Two clocks](../growth/TWO_CLOCKS.md), and [the contiguous-cut construction](CUT.md). The post-horizon estimate and the cut construction use the $p$-adic Subspace Theorem, making the threshold ineffective. Section 7 gives an alternative for queries without this Diophantine ingredient when the smaller partner is allowed through step $r$. The result concerns finite decisions. It does not imply that the trajectory must be followed sequentially, or assert hardness on a positive fraction of survivors. The constants in the lower bounds can be very small. A promised algorithm receives just the binary input. It need not decide whether the promise holds.
 
 ## 2. Notation and parameters
 
@@ -38,7 +38,7 @@ $$
  p_0=1/\alpha,\qquad H_0=H(p_0),\qquad
  \kappa=-H'(p_0)/\alpha,\qquad \mu=1-\alpha/2.
 $$
-Here $.94<H_0<.951$, $.4<\kappa<.6$, $.207<\mu<.208$. Choose a sufficiently small **constant** $B>0$ depending on $\delta$, with $B<\delta/10$. Use
+Here $.94<H_0<.951$, $.4<\kappa<.6$, $.207<\mu<.208$. Choose a sufficiently small **constant** $B>0$ depending on $\delta$, with $B<\delta/100$. Use
 $$
  \begin{gathered}
  b=\lfloor Bn\rfloor,\qquad t=n-b,\qquad K=\lfloor .99b/\alpha\rfloor,\\
@@ -91,9 +91,11 @@ $$
 $$
 have a smaller partner in (1). This strengthened exponent pays for specifying the program. A plain $2^{H_0 n+o(n)}$ estimate would not suffice.
 
-For a meeting write $u=j-i$ and $e=Q_j(Z)-Q_i(X)$. If $u\le b$ and $e\le K$, append the actual common tail of length $r-i$. The competitor then has length $r+u\le n$ and odd count $Q_r(X)+e$. The restricted comparison excludes a higher competitor score and also equal score, since in that case the smaller launch would force a larger intercept. Appending preserves the score difference and the intercept ordering on ties.
+### 4a. Bounded arrival times and delays
 
-A lower competitor score is impossible as well, by [the integral gap argument](../growth/TWO_CLOCKS.md#3-from-scores-to-actual-smaller-starts). For clarity put $A=2^{S_i(X)}$, $A'=2^{S_j(Z)}<A$. If $Q_j(Z)=0$, the competitor intercept is zero. Otherwise, for $j\le i$ we have $A/A'-1\ge 2^{-(i-j)}$ by integrality of $3^{-e}$, as $e<0$. Its normalized intercept is at most $2^{j-1}\le X2^{-(i-j)}$. For $j>i$, $1-A'/A\ge2^{-u}$ by integrality of $3^e$ if $e\ge0$, and directly otherwise. Its normalized intercept is at most $2^{j-1}\le X2^{-u}$ since $j+u\le r+b\le n$. Both cases give $T^j(Z)<AX$.
+For a meeting write $u=j-i$ and $e=Q_j(Z)-Q_i(X)$. First suppose $u\le r$ **and** $j\le n$. If $u\le b$ and $e\le K$, append the actual common tail of length $r-i$. The competitor then has length $r+u\le n$ and odd count $Q_r(X)+e$. The restricted comparison excludes a higher competitor score and also equal score, since in that case the smaller launch would force a larger intercept. Appending preserves the score difference and the intercept ordering on ties.
+
+A lower competitor score is impossible as well, by [the integral gap argument](../growth/TWO_CLOCKS.md#3-from-scores-to-actual-smaller-starts). For clarity put $A=2^{S_i(X)}$, $A'=2^{S_j(Z)}<A$. If $Q_j(Z)=0$, the competitor intercept is zero. Otherwise, for $j\le i$ we have $A/A'-1\ge 2^{-(i-j)}$ by integrality of $3^{-e}$, as $e<0$. Its normalized intercept is at most $2^{j-1}\le X2^{-(i-j)}$. For $j>i$, $1-A'/A\ge2^{-u}$ by integrality of $3^e$ if $e\ge0$, and directly otherwise. Its normalized intercept is at most $2^{j-1}\le X2^{-u}$ since $j+u\le r+2b\le n$. Both cases give $T^j(Z)<AX$.
 
 It remains to count two kinds of exceptions.
 
@@ -107,7 +109,28 @@ In either case $S_l(Z)\ge .19 b+(n-l)-2$. For fixed $l$, the parity bijection up
 $$
        2^{H_0 n-\kappa\cdot .19 b+(1-H_0-\kappa)(n-l)+O(1)}.
 $$
-The extra coefficient is negative. Given $Z,l,i'$ and $Q_{i'}(X)$, the endpoint fixes $X$ up to an interval of width $n/3$ by (3) and the bound on $I$. Summing the polynomially many choices proves (5).
+The extra coefficient is negative. Given $Z,l,i'$ and $Q_{i'}(X)$, the endpoint fixes $X$ up to an interval of width $n/3$ by (3) and the bound on $I$. Summing the polynomially many choices proves (5) for these meetings.
+
+### 4b. A smaller partner with unlimited time
+
+Let $l_*=\lfloor\delta n/2\rfloor$ and $N_*=n+l_*$. We use a slightly relaxed form of [Transition §2](../growth/TRANSITION.md#2-a-variable-length-prefix-before-the-two-digit-contributions). The number of $2^{n-2}\le Y<2^n$ satisfying
+$$
+                T^v(Y)\ge Y/2\qquad(0\le v\le N_*)
+$$
+is at most $2^{H_0 n-.02l_*+o(n)}$. Indeed the product of the odd corrections is bounded by $\exp(2N_*/(3Y))$, so $Q_v(Y)\ge p_0 v-O(1)$. In that proof replace the $o(1)$ count allowances by $O(1)$ at the initial prefix, the first block and the terminal time. The spacing proof still has $\alpha(q-a)\ge l_*-O(1)$, the last-block parity sum loses $O(1)$, and the prefix entropy tangent costs at most an extra $O(1)$. Thus the exponent is at most $H_0n-2(H_0-.9386)l_*+o(n)$ using the first [XOR](../growth/XOR.md) estimate. Here $2(H_0-.9386)>.02$.
+
+Suppose $X$ has any meeting, but none covered in §4a. On the smaller partner's path take $W$ to be the **last** value strictly below $X$ before meeting $T^i(X)$. Such a value exists since the partner starts below $X$ and $T^i(X)\ge X$. Restart the partner at $W$ and denote its new clock by $j$, with $u=j-i$. Since $T(W)\ge X$ we have $X/2\le W<X$. Also $j>n$ or $u>r$, else this would be a meeting in §4a. Both imply $u\ge\delta n$. The restarted trajectory satisfies
+$$
+               T^v(W)\ge X\qquad(1\le v\le t+u).
+$$
+Before the meeting this follows by the choice of $W$, and after it by (3). Since $t+u\ge N_*$, the preceding estimate bounds the number of possible $W$.
+
+Choose one such witness for each $X$. For a fixed $W$ let $u_*$ be the largest assigned delay. It exists since there are only finitely many $X$ at each $n$. Two possibilities suffice.
+
+* If $u+N_*\le t+u_*$, then $T^v(X)\ge X/2$ through $N_*$. Up to $i$ use (3). After $i$ use $T^v(X)=T^{v+u}(W)$ and the trajectory guaranteed by the witness of delay $u_*$. It stays at least $W\ge X/2$. Count all these $X$ directly by the same post-horizon estimate, with no factor for the number of $W$.
+* The remaining delays lie in an interval of length $N_*-t=O(n)$ per $W$, regardless of how large $u_*$ is. Given $W,u,i,Q_i(X)$ the endpoint $T^{i+u}(W)$ fixes $X$ to within an interval of width $n/3$ as before.
+
+This bounds all additional losses by $2^{H_0 n-.02l_*+o(n)}$, which is smaller than (5) since $B<\delta/100$. No bound on a single waiting time, and no convergence assumption, enters this argument.
 
 ## 5. A common ternary residue on Bob's side
 
@@ -171,9 +194,9 @@ $$
 $$
 Here we used injectivity of $v\mapsto R_v\bmod2^h$ at fixed $A$. Fix the top $\lfloor d/4\rfloor$ digits of Alice's side by pigeonhole to form a common spacer. Since $10^{-9}h\le d/8$ for large $n$, there remain at least $2^{d/2}$ rows and all $2^d$ columns. The signs on these survivors are distinct orthogonal rows of the inner-product matrix. The rank, correlation, quantum and sequential bounds of [CUT §5](CUT.md#5-the-rank-and-communication-bounds) apply directly. This proves the claim.
 
-## 7. An elementary variant for bit probes
+## 7. An elementary variant for bit probes with both clocks bounded
 
-If only query complexity or approximation bounded on the full cube is wanted, one can omit the Subspace Theorem and the variable balanced word entirely. Take $D=0$ and $L=k$ throughout §§2–4. For each $A$ let $a_A$ be its low digits and $R_A=T^k(a_A)$. Use the same intervals and common $c_3$, and determine the upper quotient $q$ by
+For the promise with $j\le r$ in (1), one can obtain the query and globally bounded degree lower bounds without invoking the Subspace Theorem or using a variable balanced word. Omit §4b entirely and take $D=0$ and $L=k$ throughout §§2–4a. For each $A$ let $a_A$ be its low digits and $R_A=T^k(a_A)$. Use the same intervals and common $c_3$, and determine the upper quotient $q$ by
 $$
          q\equiv 3^{-s}(f(x)+g(y)-R_A)\pmod{2^h},\qquad
          q\equiv c_3\pmod{3^K}.

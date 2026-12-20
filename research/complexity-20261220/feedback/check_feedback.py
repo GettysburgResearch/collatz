@@ -188,9 +188,47 @@ def grammar(k, L):
           f"{L-7*k+1} distinct-substring checks, {damaged} delayed inputs")
 
 
+def slack_reader(x, slack, standard):
+    """LSB finite-state rule of GRAMMAR §5, reserving the leading one."""
+    c = s = 0
+    while x > 1:
+        y = c + (x & 1) * 3**s
+        s += y & 1
+        if 3**s > 1 << (slack + 1):
+            return False
+        c = step(y)
+        assert 3*c < 4*3**s
+        x >>= 1
+    value = c + 3**s
+    remaining = slack + 1 - (s if standard else 0)
+    while value != 1 and remaining > 0:
+        remaining -= 1 + (int(standard) & value)
+        value = step(value)
+    return remaining >= 0 and value == 1
+
+
+def slack():
+    tests = 0
+    for x in range(1, 4096):
+        for g in range(11):
+            for standard in (False, True):
+                y = x
+                for _ in range(x.bit_length() + g):
+                    if y == 1:
+                        break
+                    if standard and y & 1:
+                        y = 3*y + 1
+                    else:
+                        y = step(y)
+                assert slack_reader(x, g, standard) == (y == 1)
+                tests += 1
+    print(f"Slack: {tests} reader checks against direct stopping tests")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Assertions must be enabled")
     folded()
+    slack()
     grammar(4, 64)       # replay the entire m-step checkpoint directly
     grammar(4, 24_000)   # full-length interior, verify via signed shift
