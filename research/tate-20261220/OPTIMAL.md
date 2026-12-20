@@ -55,3 +55,9 @@ The final step fills the cheapest locations first under the density bound one. F
 The top-bit choice hides the initial interval with $a=0,b=1-\rho$ in [Bands (2)][bands], so attains equality. Use monotone bracketing by fixed fractions for varying s and for the endpoints. When $V=0$ a constant suffices. In the interior every optimal sequence must have the unique minimizing limit measure above along every convergent subsequence. Its mass outside the bottom interval tends to zero since the boundary has zero mass. This proves the claimed stability, also for sets of at most s bits by strict monotonicity of the optimum in the interior.
 
 [bands]: https://github.com/GettysburgResearch/collatz/blob/ff59f446699f8b8036ef4574d1893789112a12a7/research/complexity-20261220/landing/BANDS.md
+
+## 3. Finite control
+
+[check_masks.py](check_masks.py) compares every mask of half the free bits for visiting 5 through $5n$ shortcut steps on the ordinary octave, using integer Walsh transforms and checking selected risks by direct conditional averaging. The top half need not win at finite n. At $n=12$ the optimum is $61487/262144$, against $63441/262144$ for the top half. At $n=16$ the top half achieves the best $988767/4194304$ among 12,870 masks. Neither fact verifies an asymptotic statement.
+
+For the ternary stability assertion, if a mask with at most s visible digits omits a positive fraction of the lowest s along a subsequence, then for some fixed $0<\epsilon<\rho$ it omits a positive fraction below $(\rho-\epsilon)n$. Apply [TRITS (3)](TRITS.md) at that lower cutoff. This loses a fixed amount of explained variance whenever $V>0$. Thus in both experiments asymptotically optimal masks must agree with the indicated end on all but a vanishing fraction of positions.

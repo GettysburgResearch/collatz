@@ -4,7 +4,7 @@
 
 ## 1. Cyclic inputs with carries
 
-Use $A=\mathbb Z/3^{2k-1}$, $d\ge2$ and the loss profile $g(z)=1-\rho(D_z)$ from [POSTERIOR](POSTERIOR.md), for any Boolean mark. In place of the array there take $m$ rows, the smallest power of two at least $512k$. For each desired modulus $3^h$ take the deterministic multiplier table of [SLICES §1](SLICES.md) with m entries. Its union bound uses only the number of entries. Each nonzero sum modulo $3^h$ has at least $m/6$ rows separating it from zero.
+Use $A=\mathbb Z/3^{2k-1}$, $d\ge2$ and the loss profile $g(z)=1-\rho(D_z)$ from [POSTERIOR](POSTERIOR.md), for any Boolean mark. In place of the array in SLICES take $m$ rows, the smallest power of two at least $512k$. For each desired modulus $3^h$ take the deterministic multiplier table of [SLICES §1](SLICES.md) with m entries. Its union bound uses only the number of entries. Each nonzero sum modulo $3^h$ has at least $m/6$ rows separating it from zero.
 
 Independently at each cell choose a uniform affine permutation of $\mathbb F_m$ and take the images of the first b rows in a fixed ordering. Record the permutation (at most $m^2$ options) and report the phases rounded as in SLICES only at the selected rows. The same row positions can be used for every modulus. For every fixed separated set, let Z count its rows sampled at **all** d cells. Then
 $$
