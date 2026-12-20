@@ -1,0 +1,253 @@
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Positivity
+
+/-!
+A finite detection test on two ordinary odd departure counts.
+The one hypothesis SmallLoss is a bound on distinct segments.
+The elementary counting proof of that hypothesis, the final small
+table, and the population asymptotics are outside this Lean file.
+-/
+
+namespace TwoCounts
+set_option exponentiation.threshold 10000
+set_option maxHeartbeats 800000
+
+def T (x : ℕ) := if x % 2 = 0 then x / 2 else (3*x+1)/2
+def f (x : ℕ) : ℕ → ℕ
+  | 0 => x
+  | i+1 => T (f x i)
+def q (x : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | i+1 => q x i + f x i % 2
+
+lemma add (x i j : ℕ) : f x (i+j) = f (f x i) j := by
+  induction j with
+  | zero => rfl
+  | succ j ih => rw [← Nat.add_assoc, f, f, ih]
+
+lemma addq (x i j : ℕ) : q x (i+j) = q x i + q (f x i) j := by
+  induction j with
+  | zero => simp [q]
+  | succ j ih => rw [← Nat.add_assoc, q, ih, add, q, Nat.add_assoc]
+
+lemma pos (x i : ℕ) (hx : 0 < x) : 0 < f x i := by
+  induction i with
+  | zero => exact hx
+  | succ i ih => rw [f]; unfold T; split <;> omega
+
+def Cost (x l c : ℕ) := 2^l * f x l ≤ x * 3^(q x l) * 2^c
+
+def SmallLoss : Prop :=
+  ∀ x d, (∀ i < d, 4096 < f x i) →
+    (∀ i j, i < j → j < d → f x i ≠ f x j) → Cost x d 64
+
+lemma join (x a b c d : ℕ) (ha : Cost x a c)
+    (hb : Cost (f x a) b d) : Cost x (a+b) (c+d) := by
+  unfold Cost at *
+  rw [add, addq, pow_add, pow_add, pow_add]
+  calc
+    _ = 2^a * (2^b * f (f x a) b) := by ring
+    _ ≤ 2^a * (f x a * 3^q (f x a) b * 2^d) := Nat.mul_le_mul_left _ hb
+    _ = (2^a * f x a) * (3^q (f x a) b * 2^d) := by ring
+    _ ≤ (x * 3^q x a * 2^c) * (3^q (f x a) b * 2^d) :=
+        Nat.mul_le_mul_right _ ha
+    _ = _ := by ring
+
+lemma cover (x a L c B d : ℕ) (hd : d ≤ L * B)
+    (step : ∀ i m, i+m ≤ d → m ≤ L → Cost (f x (a+i)) m c) :
+    Cost (f x a) d (c*B) := by
+  induction B generalizing d with
+  | zero =>
+    have : d = 0 := by simpa using hd
+    simp [this, Cost, f, q]
+  | succ B ih =>
+    let t := min d (L*B)
+    have ht : t ≤ d := Nat.min_le_left _ _
+    have hb : t ≤ L*B := Nat.min_le_right _ _
+    rw [Nat.mul_succ] at hd
+    have hr : d-t ≤ L := by unfold t; omega
+    have h := ih t hb (by intro i m h h'; exact step i m (by omega) h')
+    have h' := step t (d-t) (by omega) hr
+    rw [add] at h'
+    have := join _ _ _ _ _ h h'
+    rwa [Nat.add_sub_of_le ht, ← Nat.mul_succ] at this
+
+lemma step_cost (x : ℕ) (hx : 4096 < x) :
+    12288 * (2*T x) ≤ x * 3^(x%2) * 12289 := by
+  unfold T
+  split
+  · rename_i he
+    rw [he, pow_zero]
+    omega
+  · have ho : x%2=1 := by omega
+    rw [ho, pow_one]
+    omega
+
+lemma short_cost (x d : ℕ) (hd : d ≤ 8192) (hx : ∀ i < d, 4096 < f x i) :
+    Cost x d 1 := by
+  have hs : 12288^d * (2^d * f x d) ≤ x * 3^(q x d) * 12289^d := by
+    clear hd
+    induction d with
+    | zero => simp [f, q]
+    | succ d ih =>
+      have hh := ih (by intro i hi; exact hx i (by omega))
+      have he := step_cost _ (hx d (by omega))
+      rw [pow_succ, pow_succ, f, q, pow_add, pow_succ]
+      calc
+        _ = (12288^d*2^d) * (12288*(2*T (f x d))) := by ring
+        _ ≤ (12288^d*2^d) * (f x d * 3^(f x d%2) * 12289) :=
+          Nat.mul_le_mul_left _ he
+        _ = 12288^d * (2^d * f x d) * (3^(f x d%2)*12289) := by ring
+        _ ≤ (x * 3^(q x d) * 12289^d) * (3^(f x d%2)*12289) :=
+          Nat.mul_le_mul_right _ hh
+        _ = _ := by ring
+  have hr : (12289:ℕ)^d ≤ 2 * 12288^d := by
+    have htop : (12289:ℕ)^8192 ≤ 2 * 12288^8192 := by decide
+    have hm := Nat.pow_le_pow_left (show (12288:ℕ) ≤ 12289 by decide) (8192-d)
+    apply Nat.le_of_mul_le_mul_left (c:=12288^(8192-d)) _ (by positivity)
+    calc
+      _ ≤ 12289^(8192-d) * 12289^d := Nat.mul_le_mul_right _ hm
+      _ = 12289^8192 := by rw [← pow_add, Nat.sub_add_cancel hd]
+      _ ≤ 2 * 12288^8192 := htop
+      _ = _ := by rw [mul_left_comm _ 2, ← pow_add, Nat.sub_add_cancel hd]
+  unfold Cost
+  apply Nat.le_of_mul_le_mul_left (c:=12288^d) _ (by positivity)
+  exact hs.trans ((Nat.mul_le_mul_left _ hr).trans (by ring_nf; exact le_rfl))
+
+lemma step_cube (x : ℕ) (hx : 4096 < x) :
+    8 * (T x)^3 ≤ x^3 * 2^(5*(x%2)) := by
+  unfold T
+  split
+  · rename_i he
+    rw [he]
+    have h := Nat.pow_le_pow_left (show 2*(x/2) ≤ x by omega) 3
+    simpa [mul_pow] using h
+  · have ho : x%2 = 1 := by omega
+    rw [ho]
+    have h := Nat.pow_le_pow_left (show 20*((3*x+1)/2) ≤ 31*x by omega) 3
+    rw [mul_pow, mul_pow] at h
+    norm_num at h ⊢
+    omega
+
+lemma return_count (x d : ℕ) (hx : 0 < x) (hh : ∀ i < d, 4096 < f x i)
+    (hret : f x d = x) : 3*d ≤ 5*q x d := by
+  have h : 2^(3*d) * (f x d)^3 ≤ x^3 * 2^(5*q x d) := by
+    clear hret
+    induction d with
+    | zero => simp [f, q]
+    | succ d ih =>
+      have hp := ih (by intro i hi; exact hh i (by omega))
+      have hs := step_cube _ (hh d (by omega))
+      rw [Nat.mul_succ, pow_add, f, q, Nat.mul_add, pow_add]
+      calc
+        _ = 2^(3*d) * (8 * (T (f x d))^3) := by ring
+        _ ≤ 2^(3*d) * ((f x d)^3 * 2^(5*(f x d%2))) := Nat.mul_le_mul_left _ hs
+        _ = 2^(3*d) * (f x d)^3 * 2^(5*(f x d%2)) := by ring
+        _ ≤ x^3 * 2^(5*q x d) * 2^(5*(f x d%2)) := Nat.mul_le_mul_right _ hp
+        _ = _ := by ring
+  rw [hret, mul_comm] at h
+  exact (Nat.pow_le_pow_iff_right (by decide : (1:ℕ)<2)).mp
+    (Nat.le_of_mul_le_mul_left h (by positivity))
+
+lemma later (x i p r : ℕ) (he : f x (i+p) = f x i) (hr : i ≤ r) :
+    f x (r+p) = f x r := by
+  obtain ⟨d,rfl⟩ := Nat.exists_eq_add_of_le hr
+  rw [show i+d+p=i+p+d by omega, add x (i+p), he, ← add]
+
+lemma loops (x a p b : ℕ) (he : f x (a+p) = f x a) :
+    f x (a+p*b) = f x a := by
+  induction b with
+  | zero => simp
+  | succ b ih =>
+    rw [Nat.mul_succ, ← Nat.add_assoc, later x a p _ he (by omega), ih]
+
+lemma no_short (x k s r : ℕ) (hx : 0 < x) (hk : k=r+1024*s)
+    (hh : ∀ i < k, 4096 < f x i)
+    (hg : 100*q x k ≤ 100*q x r + 51*(1024*s)) :
+    ∀ i j, i < j → j ≤ r → j ≤ i+128*s → f x i ≠ f x j := by
+  intro i j hij hj hp he
+  let p := j-i
+  have hpos : 0 < p := by unfold p; omega
+  have hper : f x (i+p) = f x i := by rw [show i+p=j by unfold p; omega, he]
+  let a := r + (1024*s)%p
+  let d := p*((1024*s)/p)
+  have hlen : a+d=k := by unfold a d; rw [Nat.add_assoc, Nat.mod_add_div, hk]
+  have ha : r ≤ a := Nat.le_add_right _ _
+  have hrem : a < r+128*s := by
+    have := Nat.mod_lt (1024*s) hpos
+    have : p ≤ 128*s := by unfold p; omega
+    unfold a; omega
+  have hret : f (f x a) d = f x a := by
+    rw [← add]
+    exact loops x a p _ (later x i p a hper (by omega))
+  have hq := return_count (f x a) d (pos x a hx)
+    (by intro u hu; rw [← add]; exact hh _ (by omega)) hret
+  have hu : q x k = q x a + q (f x a) d := by rw [← hlen, addq]
+  have hr : q x r ≤ q x a := by
+    obtain ⟨b,hb⟩ := Nat.exists_eq_add_of_le ha
+    rw [hb, addq]
+    omega
+  omega
+
+lemma expensive (x n k s c : ℕ) (hx : 0 < x) (hu : x < 2^(n+1))
+    (hc : 4^n * 3^k < 4^(k+1)) (hq : 2*q x k + s ≤ k) (h : Cost x k c) :
+    3*s < 4*c+8 := by
+  have h1 : 2^k < 2^(n+1) * 3^q x k * 2^c := by
+    calc
+      _ ≤ 2^k * f x k := by simpa using Nat.mul_le_mul_left (2^k) (pos x k hx)
+      _ ≤ x * 3^q x k * 2^c := h
+      _ < _ := by gcongr
+  have h2 : 4^k * 3^s < 4^k * 2^(2*c+4) := by
+    calc
+      _ = (2^k)^2 * 3^s := by rw [← pow_mul, Nat.mul_comm k, pow_mul]; norm_num
+      _ < (2^(n+1) * 3^q x k * 2^c)^2 * 3^s := by gcongr
+      _ = (4^n * 3^(2*q x k+s)) * 2^(2*c+2) := by
+        rw [show (4:ℕ)=2^2 by decide, pow_add (3:ℕ), pow_add (2:ℕ) (2*c), pow_succ, Nat.mul_comm 2 (q x k), pow_mul, Nat.mul_comm 2 c, pow_mul, ← pow_mul (2:ℕ) 2 n, Nat.mul_comm 2 n, pow_mul]
+        ring
+      _ ≤ (4^n * 3^k) * 2^(2*c+2) := by gcongr ; omega
+      _ < 4^(k+1) * 2^(2*c+2) := by gcongr
+      _ = _ := by rw [pow_succ, show 2*c+4=2*c+2+2 by omega, pow_add _ (2*c+2)]; ring
+  have h3 := Nat.lt_of_mul_lt_mul_left h2
+  have h4 : 2^(3*s) < (2:ℕ)^(4*c+8) := by
+    calc
+      _ = 8^s := by rw [pow_mul]; norm_num
+      _ ≤ 9^s := Nat.pow_le_pow_left (by decide) _
+      _ = (3^s)^2 := by rw [← pow_mul, Nat.mul_comm s, pow_mul]; norm_num
+      _ < (2^(2*c+4))^2 := by gcongr
+      _ = _ := by rw [← pow_mul, show (2*c+4)*2=4*c+8 by omega]
+  exact (Nat.pow_lt_pow_iff_right (by decide : (1:ℕ)<2)).mp h4
+
+theorem reaches_small (hl : SmallLoss) (x n k s r : ℕ)
+    (hx : 0 < x) (hu : x < 2^(n+1)) (hc : 4^n * 3^k < 4^(k+1))
+    (hs : 2048 ≤ s) (hk : k = r + 1024*s) (hsize : k < (s+1)^2)
+    (hq : 2*q x k + s ≤ k)
+    (hg : 100*q x k ≤ 100*q x r + 51*(1024*s)) :
+    ∃ i < k, f x i ≤ 4096 := by
+  by_contra! hh
+  have hn := no_short x k s r hx hk hh hg
+  have hr : r ≤ 128*s*(s/128+2) := by
+    have hv : s ≤ 128*(s/128)+127 := by omega
+    nlinarith [Nat.mul_le_mul_left s hv]
+  have hL : 1024*s ≤ 8192*(s/8+1) := by omega
+  have ha : Cost x r (64*(s/128+2)) := by
+    change Cost (f x 0) r _
+    apply cover x 0 (128*s) 64 _ r hr
+    intro i m hi hm
+    rw [zero_add]
+    apply hl
+    · intro j hj; rw [← add]; exact hh _ (by omega)
+    · intro u v huv hv; rw [← add, ← add]; exact hn _ _ (by omega) (by omega) (by omega)
+  have hb : Cost (f x r) (1024*s) (1*(s/8+1)) := by
+    apply cover x r 8192 1 _ _ hL
+    intro i m hi hm
+    apply short_cost _ _ hm
+    intro j hj; rw [← add]; exact hh _ (by omega)
+  have hm := join _ _ _ _ _ ha hb
+  rw [← hk] at hm
+  have hv := expensive x n k s _ hx hu hc hq hm
+  omega
+
+end TwoCounts
