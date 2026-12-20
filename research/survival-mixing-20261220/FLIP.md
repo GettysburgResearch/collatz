@@ -152,3 +152,17 @@ For strict survivors $x\ge n$ the accumulated log correction is bounded, so $\la
 
 One consequence is isolation. For typical $x$ in $A_n$ no smaller positive $y$ in the edit list with $n-a\ge\eta n$ can itself belong to $G_n$. Indeed $Q_a(x)=pa+o(n)$ uniformly by (4), while (1) gives at most $(1/2+\epsilon)(n-a)+O(1)$ further ones in $y$. Take $\epsilon<p-1/2$. For $y\ge n$ this contradicts the necessary terminal bound. Small $y$ can be omitted with exponentially small cost over the polynomial list. For $G_n$ the same exclusion holds for both signs of edits with $\eta n\le a\le(1-\eta)n$. A typical survivor can still have an exceptional history of its own. This isolation theorem does not exclude a single permanent least ancestor.
 
+## 8. Finite diagnostic on a fixed-count slice
+
+Run **python3 -B edit_sample.py** for [the saved output](edit_sample.txt). This is a seeded sample with replacement, **not** a census and **not** the whole $G_n$ law. It uses the subpopulation of positive words with $q=\lceil pn\rceil$, whose size is $\gg 2^{h_2(p)n}(1+n)^{-3/2}$ by the rotation argument of the first note. The transfer in §7 applies also to this slice.
+
+At each of the three chosen lengths, the code checks with integers that $\lambda q-n$ is smaller than every strictly positive score of a shorter word. Indeed for $j<q$ the best length is $\lfloor\lambda j\rfloor$ and for $j\ge q$ shorter lengths only increase the score. Rotate a uniformly shuffled word after the minimum partial score to get a positive one. This is the only positive rotation. Any other cut in that positive word would need a positive partial score strictly below the terminal one in order to be positive at the old endpoint. There is no shorter period, and each output therefore has exactly $n$ preimages under this construction. The code inverts each word to an ordinary launch and checks the full parity word. It toggles each bit from $\lceil n/4\rceil$ through $\lfloor n/2\rfloor$ inclusive. The original and edited frequencies and their disagreements are **averages of suffix proportions over edits**. The last two columns in the output are the median and 90th percentile over launches of the largest $|\text{edited proportion}-1/2|$ on their lists.
+
+| Length | Launch draws | Edits | Original odd | Edited odd | Disagree | Edited strict survivors |
+|---:|---:|---:|---:|---:|---:|---:|
+| 84 | 1,024 | 22,528 | 0.569847 | 0.496340 | 0.508577 | 2,536 |
+| 569 | 1,024 | 145,408 | 0.606533 | 0.499592 | 0.501404 | 20 |
+| 1,054 | 1,024 | 270,336 | 0.612930 | 0.499800 | 0.500756 | 0 |
+
+All three samples recorded zero fusions. For the growth checks the code saves work by rejecting a negative terminal score when $3^{Q_n(y)}(y+n)<2^n y$. This is sound because strict survival gives $T^n y\le 2^{\lambda Q_n(y)-n}y\exp(n/(3y))\le 2^{\lambda Q_n(y)-n}(y+n)$ for $y>n$. Remaining cases use direct iteration. Edits of the same launch are dependent. These observations give no effective asymptotic error or universal survival test.
+
