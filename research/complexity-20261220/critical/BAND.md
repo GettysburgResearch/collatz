@@ -13,6 +13,16 @@ $$
 $$
 The same estimate holds if one also requires $T^i X>n^{10} X$ for $Ca\le i\le t$ and a later visit below $X/2$ by $n+\lfloor n/2000\rfloor$. The constants in the two sides of the $\Theta$ need not coincide. Equation (1) does not assert a positive relative density inside the band.
 
+**Ordinary height formulation.** For every sufficiently large fixed $d$, (1) also holds when the score test is replaced by
+$$
+                   X<T^i X\le n^d X\qquad(1\le i\le t)
+$$
+with the same unrestricted ancestor requirement. Indeed along any such path
+$$
+         2^{S_i}\le T^i X/X\le 2^{S_i}\exp(t/(3X)).
+$$
+Thus the upper argument in §1 needs only the harmless enlargement of the strip to $[-o(1),da]$ and a constant factor in its lower bound on atom masses. Conversely the lower construction at a fixed score constant $C$ meets this height condition for every $d>C$, by the displayed inequalities and positivity. The two versions therefore have the same order of loss in the exponent without identifying the leading constant.
+
 ## 1. Upper bound and a new reference law
 
 Take independent Bernoulli-$p$ letters with $p=1/\lambda$. A qualifying word of length $n$ has mass at least $2^{-Hn}$ since $S_n>0$. Cut into disjoint full blocks of length $\lceil C' a^2\rceil$. In each such block the absolute score increment is at most $Ca$. The largest binomial atom is $O(1/(\sqrt{C'}a))$, so this event has probability below $1/2$ for large enough $C'$ depending on $C$. Multiplying the independent bounds proves the upper estimate using the parity bijection through $n$.
@@ -32,7 +42,7 @@ This is a pointwise bound on each affected conditional kernel by $c_0^{-1}$ time
 
 ## 2. The first affine meeting at the new sampling scale
 
-We verify [EXACT §2a](EXACT.md) for this law. The bounds on global trit probabilities for a much longer winner are unaffected since the initial trit launch is still independent. The smaller conditional probabilities of long affine comparisons require care: a loss like (2) cannot simply multiply a bound of order $\exp(-c a)$ when $l$ is large.
+We verify [EXACT §2a](EXACT.md) for this law. The bounds on global trit probabilities for a much longer winner are unaffected since the initial trit launch is still independent. For long affine comparisons we cannot simply multiply the loss in (2) by a bound of order $\exp(-c a)$ when $l$ is large.
 
 Use [DOUBLE §2](DOUBLE.md) and set $J=\lceil a^{3/2}\rceil$. Its block estimate (4) is valid with block size $J$ in place of the stated sufficient threshold $a^2$. The proof there uses only $J\gg\log n$ so that $J-2-\lceil\log_2(4n)\rceil\ge J/2$, and $J$ larger than an initial deterministic segment of length $O_B(a)$. We shall use the tie condition that the offset at each earlier tie is a nonzero integer of magnitude less than $2^J$, or the case of no earlier tie. Set $\theta,\gamma$ as in DOUBLE (3) for probability $p$. For $l\ge8J$ the probability of the conditions
 $$
@@ -60,7 +70,7 @@ Thus all properties of EXACT §2a hold, including the description count, the tri
 
 The unjoined comparisons of EXACT §2b used a very large tie block. Here we transfer typicality to edited words directly. On any event of §2, the selected length-$N$ word $w_*$ differs from the reference word, after alignment, by a deletion or insertion of at most $D_0a+1$ initial letters, changes at at most $C_3a$ sites, and final truncation. For a fixed $B$, with probability tending to one **every** such edit passes the following test on every segment of length $l\ge P$.
 
-There is no comparison $U=3^gV+c'$ of the segment against a partner word with all these properties:
+There is no comparison $U=3^gV+c'$ of the segment against a partner word simultaneously satisfying
 $$
  \begin{aligned}
  &|g|\le C_4 a,\quad |c'|\le2^{C_4a},\quad

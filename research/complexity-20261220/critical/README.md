@@ -20,3 +20,5 @@
 Run `python3 -B critical/check_dip.py`, `python3 -B critical/check_shared.py`, `python3 -B critical/check_alignment.py`, and `python3 -B critical/check_band.py` from the packet root. The finite tests exercise row arithmetic, the dip and the trit collision, aligned histories, and small exact incoming trees. They do not verify the asymptotic proofs or certify all-depth exclusion on the large encoded launches.
 
 All results concern changing finite ordinary inputs. The two-block arguments use the $p$-adic Subspace Theorem with ineffective thresholds. The lower bound in the first result takes the ancestry condition as a promise. It does not decide that promise or show that following the trajectory is the only efficient algorithm. No all-time survivor is obtained.
+
+[Dip.lean](Dip.lean) proves the actual one-dip readout for every lift of the two relevant row entries under explicit incoming height hypotheses. It also proves that the late label **must** admit a smaller partner at step 104 of the readout. This explains why the current hard-input construction cannot claim the full ancestry horizon of the separate counting theorem. See [DIP §7](DIP.md).

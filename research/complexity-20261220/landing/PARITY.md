@@ -132,3 +132,33 @@ The two means differ substantially at these sizes. The exact tests do not verify
 [T]: https://github.com/GettysburgResearch/collatz/blob/fa63693e44312363bec66d8d3acb71dd55c68248/research/pointwise-20261212/capacity/TOWERS.md
 [R]: https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/backward/RATES.md
 [W]: https://github.com/GettysburgResearch/collatz/blob/52975dae3138620482529508193c898321e9c367/research/coordinates-20261212/backward/WIENER.md
+
+## 6. Full degree law past the input length
+
+This extension **additionally** uses the proposed [HORIZON §§1–2,7](../prediction/HORIZON.md) final-record comparison and the full prospective grid construction of [FLIPS §§2–6](FLIPS.md). Let x be an ordinary uniform n-bit integer and $N\ge n$ with $N/n\to\tau<1/\mu$. Draw B from the squared Walsh spectrum of $(-1)^{T^N x}$ on the free digits, including the constant. Then
+$$
+             \boxed{\displaystyle
+             \frac{|B|}n\Longrightarrow
+                         \frac{1-\mu\tau}{2}+\mu\tau Y .}           \tag{8}
+$$
+In particular the lower support edge decreases linearly to zero as the horizon fraction approaches $1/\mu$ from below. The proof requires a fixed positive margin from this endpoint. It gives no law there or beyond. At $N=n$ the shorter proof of §§2–4 avoids the extra inputs.
+
+To see this take a fixed number of toggles, excluding the negligible boundary neighborhoods as in §3, also separating their changing times from the observation time $\tau$. For limiting scaled locations $z_l$ put
+$$
+             E=\bigcup_l (z_l,z_l/\mu)\cap(0,\tau).
+$$
+By FLIPS §§2–6 the two centered count paths on the $\sqrt n$ scale converge to the motions independent on E and coalescing off E, with variance rate $1/4$ in time units of n. Here and below convergence of comparisons with the locations is in averaged absolute error in the sense of FLIPS (2). Indeed the cell length exponent is 1 on the ordinary n-bit slice and $\mu\tau<1$. One may work up to a slightly larger precritical horizon. The finite fixed bit prescriptions are those of FLIPS §3.
+
+Use a short final interval of length $H=\lfloor\lambda n\rfloor$, starting at $u=N-H$, with $\lambda$ small enough that the interval is after all toggled positions by a positive linear margin and strictly in the final active or inactive segment. Apply [HORIZON (7)](../prediction/HORIZON.md) to the pair of translates given the original toggle digits. Its independence argument applies with the finitely many bit coordinates, cutting the earlier intervals at every prescribed bit as in HORIZON §7. The required positive grid slack follows from $1-\mu\tau>0$ and $1-\max z_l>0$. In particular one can make $\lambda$ smaller than the small-total-duration budget. There is no need for the active-band condition (13) of HORIZON in §§1–2 there. That condition enters its particular application to separating the grades. Here their entire incoming law is supplied by FLIPS.
+
+Use common bins and common representatives for the two grades at u. Their limiting bin probabilities are those of the two motions at $\tau-\lambda$. If the time segment is inactive, at equal representative grades the two linearized launches in HORIZON (5) differ before flooring by $3^g 2^{-u}\Delta=o(1)$ exponentially, uniformly for $g=u/2+O(\sqrt n)$, where $\Delta$ is the signed sum of the toggled powers. Their ideal floors therefore agree except with exponentially small probability by the uniform fractional phase in that formula. Thus the ideal product at coincident grades has expectation tending to one. In an active terminal segment the model at $\tau-\lambda$ has no diagonal mass.
+
+For representatives whose gap is at least $c\sqrt n/2$, the last-tape argument of HORIZON §7 bounds the absolute ideal correlation by $O(\exp(-c'c^2/\lambda))+o(1)$ with absolute $c'>0$. Indeed conditional on the phase the common tape has odd slopes and the effective grade gap is a martingale with steps bounded by one. Apply Azuma up to $H-\lfloor H^{1/3}\rfloor$, then [TERMINAL (3)](../prediction/TERMINAL.md) on the fresh suffix except where the gap fell below twice the suffix length. The effective gap remains at most $2H$ for large n on bounded representative ranges. All these estimates allow arbitrary floor offsets.
+
+Now take n large, then remove the grade-bin width and the truncation error at fixed $c,\lambda$ as in HORIZON (7). The remaining error in comparison to the model equality probability at $\tau-\lambda$ is bounded by that exponential term and the probability of a model gap strictly between zero and c in absolute value. As $\lambda\downarrow0$, the laws on the coincident and distinct strata converge in total variation separately. This follows on a final active segment by independent Gaussian convolution, on a final inactive segment by the meeting comparison of FLIPS §7. Send c to zero. We have proved the terminal sign correlation equals the model equality probability at $\tau$ up to the stated averaged error. Parameters can be taken along countable sequences on each retained subsequence of FLIPS §6.
+
+Rescale time by $\tau$ in the Brownian zero formula of BINARY §2. The corresponding intervals for W are
+$$
+                  (\max(0,1-z/(\mu\tau)),1-z/\tau).
+$$
+Every $z>\mu\tau$ enters the zero-set union almost surely. For $z<\mu\tau$ set $z=\mu\tau v$ to get the defining interval for Y. The Walsh moment argument of §4 proves (8), including convergence of the corresponding measures over bit locations.

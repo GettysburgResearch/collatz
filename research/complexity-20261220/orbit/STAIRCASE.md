@@ -112,7 +112,21 @@ This proves the assertion with (2). With the additional
 $H(x)/x<9/8$ of [Clocks §3][clocks], $a=0$ and $v<u$ as there.
 That bound uses the published $2^{71}$ computational cutoff.
 Together with (3) we obtain the numerical version in the
-introduction. As with the original two-clock test, a cover at
+introduction.
+
+**Alternative without the external cutoff.** The small-cutoff
+case of the [reciprocal sum calculation](../residue/check_balance.py)
+in this pass is enough. Under its finite-chain estimate, every
+escaping path has $H(x)/x\le\exp(0.931/3)<\sqrt2$. Indeed its
+states are distinct and avoid all integers through $18\cdot2^{17}$
+by the elementary exhaustion there, so this follows by summing
+$\log(1+1/(3T^i x))$ over odd departures and passing to the limit.
+Now $H(x_-)/h_i<\sqrt2$ by ordinary minimality, forcing $a=0$.
+Also $H(y)/H(x_-)<\sqrt2$ while $v\ge u$ would give
+$H(y)/H(x_-)=3^d2^v\ge(3/2)^d$. This again gives $v<u$.
+The same alternative works for the semicircle argument in §3.
+
+As with the original two-clock test, a cover at
 unboundedly many scales violating this necessary condition would
 exclude escapes. We do not have such a cover.
 

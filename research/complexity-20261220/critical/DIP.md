@@ -17,7 +17,7 @@ and a constant $C_\delta$ such that distinguishing the following alternatives ne
 * Early. At the single date $t$ the height is in $(.96X,.99X)$. At **every other** date $1\le j\le n$ the height is strictly above $X$.
 * Late. Every date $1\le j\le n$ has height strictly above $X$, and $n+n^{1/3}<\tau(X)\le n+\delta n/4$.
 
-Both alternatives have the following additional promises:
+Both alternatives satisfy
 $$
  \begin{aligned}
  |S_j-S_i|&\le C_\delta n^{1/3} &&(0\le i\le j\le n),\\
@@ -54,7 +54,7 @@ Call the whole segment from just after $w$ through this return the body. Its len
 
 ## 3. Many launches with a programmable tail
 
-Put $L=n-r-m-b$. Append a tail word $v$ of length $L$, independent of the Boolean instance. Take words with positive scores relative to their beginning, with all relative scores $O_A(h)$ and the following plateau:
+Put $L=n-r-m-b$. Append a tail word $v$ of length $L$, independent of the Boolean instance. Take words with positive scores relative to their beginning, with all relative scores $O_A(h)$ and scores on the second half satisfying
 $$
            |S_j(v)-2b|\le C h\qquad (L/2\le j\le L).            \tag{2}
 $$
@@ -68,7 +68,7 @@ The first $n-b$ departures now specify a residue of $X$ modulo $2^{n-b}$. Also i
 $$
                             M_*=2^{n-b}3^K,
 $$
-discarding the incomplete remainder. Each complete interval gives a unique solution for each pair of prescribed residues. There are at least $2^{b-2}/3^K$ complete intervals. A tuple consists of $w$, its good trit residue, a tail $v$ and an interval index. For any fixed Boolean instance this is an injection into launches. Count from (2) of STRIP and (3) here:
+discarding the incomplete remainder. Each complete interval gives a unique solution for each pair of prescribed residues. There are at least $2^{b-2}/3^K$ complete intervals. A tuple consists of $w$, its good trit residue, a tail $v$ and an interval index. For any fixed Boolean instance this is an injection into launches. Combining (2) of STRIP and (3) here gives
 $$
            \#\text{tuples}\ \ge             2^{H(n-m)+(1-H)b-2\kappa b-O(h)} .                 \tag{4}
 $$
@@ -149,3 +149,17 @@ For a degree-$E$ approximant bounded by two on the full cube, restrict it to the
 Run `python3 -B critical/check_dip.py` from the packet root. The replay checks all 30 base row transitions, 30 letter traces, the dip inequalities, and the six-letter permutation closure. A four-input example uses the AND commutator and common advice. The launches have 18,164 bits, obey the additive identity modulo the interval length and stay strictly above their starts through the bit length except for a single dip at date 8,077 in three of the four cases. The fourth case stays above throughout.
 
 Separately, the replay checks restricted trit preference for the word $1^7$ with launch zero modulo 27, then checks every smaller ordinary launch at every incoming time for all 19 starts below $2^{16}$ matching those trits and parities. No unrestricted ancestor search was performed for the large examples. The examples use their own scales and do not establish the asymptotic estimates.
+
+## 7. Lean check and an intrinsic limit of the readout
+
+[Dip.lean](Dip.lean) checks the two relevant labels of $R_{63}$ on **all nonnegative lifts** in Lean 4.24.0 with Mathlib. Write $X$ for the initial launch, $Y$ for the entry to this row and $A$ for its anchor. The theorem `CriticalDip.dip` assumes
+$$
+       Y=A+i+2^{262}z,\quad i\in\{0,1\},\quad z\ge0,\quad
+       86{,}100{,}000X\le Y\le86{,}800{,}000X,\quad
+       X>100\cdot3^{131}.
+$$
+It proves the stated strict inequalities on the **actual** heights at each date $0\le j\le262$, including the unique dip at $j=131$ on label 0. The incoming bounds follow in the paper construction from the score range $(26.36,26.37)$ and $o(X)$ additive error before the row. The exact rational endpoint slack and the input anchor congruence are checked in `compatibility`.
+
+There is a sharp limitation. On label 1, the state $y=T^{104}Y$ satisfies $y\equiv2\bmod3$ and $2y<3X$. Thus the odd predecessor $(2y-1)/3$ is positive and strictly smaller than $X$. The theorem `CriticalDip.forced` proves this meeting under the corresponding row and upper-height assumptions. On label 0 the dip itself gives a smaller ancestor at its own date. In particular this compiler **cannot** move the ancestor exclusion through the entire readout. Its earlier promise through $r$ is unaffected.
+
+Run `lean critical/Dip.lean` from the packet root in the stated environment. The two main declarations report only `propext`, `Classical.choice` and `Quot.sound`. This verifies the row implications from their listed hypotheses. The construction of suitable inputs and all asymptotic claims remain written arguments.

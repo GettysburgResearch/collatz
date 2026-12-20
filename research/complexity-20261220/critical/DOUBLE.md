@@ -13,7 +13,7 @@ $$
  T^i(X)&\ne T^j(Z) &&(0<Z<X,\quad 0\le i\le r,\quad j\ge0).
  \end{aligned}                                                       \tag{1}
 $$
-Exactly one alternative holds:
+The decision distinguishes two alternatives.
 
 * The only date in $[1,n]$ at or below $X$ is a single $t\in(r,r+\delta n/100)$ with $T^t X\in(.96X,.99X)$.
 * Every date in $[1,n]$ is strictly above $X$, with $n+h<\tau(X)\le n+\delta n/4$.
@@ -66,7 +66,7 @@ The same bound holds at a first tie, with no restrictions on offsets. For $l<8D_
 
 ## 3. A path measure with local exclusions
 
-Fix $\eta>0$ small enough that $p_*=p-\eta>1/2$, $p^*=p+\eta<1$, and changing a Bernoulli-$p$ probability to either changes each atom by a factor at most $2^{\xi/4}$. Start as in LOG §2a with $k=\lceil B h\rceil$ ones and $r$ further letters, $L_0=k+r$, and independent Haar trit launch $x$. Use the feedback law of that section on the further letters: probability $p_*$ of a one when their score is nonnegative, $p^*$ otherwise. Call this the reference law. Break the $r$ letters into chunks of lengths from $M$ to $2M$, chosen in advance.
+Fix $\eta>0$ small enough that $p_*=p-\eta>1/2$, $p^*=p+\eta<1$, and changing a Bernoulli-$p$ probability to either changes each atom by a factor at most $2^{\xi/4}$. Start as in LOG §2a with $k=\lceil B h\rceil$ ones and $r$ further letters, $L_0=k+r$, and independent Haar trit launch $x$. Sample each further letter with probability $p_*$ of a one if the cumulative score since the initial ones is nonnegative, and $p^*$ otherwise. Call this the reference law. Break the $r$ letters into chunks of lengths from $M$ to $2M$, chosen in advance.
 
 We construct a second law as follows. At each chunk $j$, consider a bad event $B_j$ determined through at most the next chunk.
 
@@ -112,7 +112,7 @@ Here $U=3^g V'+c$ is exactly the relation of LOG §2b. At a first affine meeting
 
 **Large positive $g$.** Discard $g>G$ in either alignment. This is legitimate even though $g$ can greatly exceed the strip width of $w$. Before the first tie there is no need to bound offsets. Apply the first-tie estimates after (5) with $D_0=G$, including (6). For $l\ge8G$ the exponential loss $\exp(O(M^{-3}(1+l/M)))$ is absorbed by half the negative exponent in $l/G$. At $l<8G$ use (3) directly. Thus for each specified first-tie date and candidate the loss is $O(\exp(-c_1 G))$ since $l\ge g$ at any tie. There are only polynomially many dates and candidates given the relevant past and $x$. Initial deterministic ones have length $k<G$ for large $n$. The total loss tends to zero.
 
-**Late first affine meeting.** Now $-100G\le g\le G$. At a tie $m_i=0$, formula (2) gives $|C_i|\le 2^{O(G)}$. Indeed the score on the aligned prefix of $w$ is $O(h)$, its normalized intercept is at most $n2^{O(h)}$, and the aligned prefix of $v$ has intercept at most $2n2^{100G}$ by positivity before deleting any initial segment. The same bounds at the end of the words control $c$. At a tie the odd denominators cancel: $C_i$ is a power-of-two denominator fraction by (2) since $Q_i(u)+g=Q_i(v)$ for the aligned words, and is binary integral. Choose $D_0=C_2 G$ for sufficiently large fixed $C_2$. The loss from a first affine meeting at any $l>M$ is at most
+**Late first affine meeting.** Now $-100G\le g\le G$. At a tie $m_i=0$, formula (2) gives $|C_i|\le 2^{O(G)}$. Indeed the score on the aligned prefix of $w$ is $O(h)$, its normalized intercept is at most $n2^{O(h)}$, and the aligned prefix of $v$ has intercept at most $2n2^{100G}$ by positivity before deleting any initial segment. The same bounds at the end of the words control $c$. At a tie $C_i$ has power-of-two denominator by (2) since $Q_i(u)+g=Q_i(v)$ for the aligned words, and is binary integral. Choose $D_0=C_2 G$ for sufficiently large fixed $C_2$. The loss from a first affine meeting at any $l>M$ is at most
 $$
             O\big(\exp(O(G)-c_2 l/G)\big)
 $$
@@ -159,7 +159,7 @@ Take $\xi=10^{-6}\delta$ as in LOG, $b=\lceil A h\rceil$ and $K=\lfloor b/(2\lam
 Here are the changes to the upper estimates for the longer delays. For $b/3<u\le a^2$ use (8), and for the other delays use the count from LOG unchanged.
 
 * The residue list in LOG (5) for $b/3<u\le a^2$ has size at most $a^{O(1)}2^{Hu}$. Indeed in the proof of LOG (5), align at the first meeting $l$. Then $|c|=O((l+u)2^u)=a^{O(1)}2^u$ for the integer $c=2^u X-3^e W$, using (8) and the prefix height bounds. The possible first $u$ partner letters have count at least $pu-2$ and hence at most $O(u)2^{Hu}$ choices. The list may be taken uniformly over all instances and all these initial words.
-* Dividing by the conditional lift count in LOG §4 costs at most a fixed power of $a$. For $b/3<u\le300 b$ the resulting total loss per delay is $a^{O(1)}2^{-.01b}$. For $300b<u\le\lfloor\delta n/200\rfloor$ the sliding and two-block estimates of LOG §4 apply verbatim: $u\to\infty$ suffices for the determinant gap with fixed chunk size, and the Subspace Theorem saving is proportional to $n$ independently of $u$. The two-block estimate contains no polynomial-in-$n$ loss. Its exponents use the cardinalities of the two fixed chunk products and injectivity, with only a bounded number of wraps. Thus after summing the list, the cost per delay is at most $a^{O(1)}2^{-.009u}$ for $u\le a^2$ and $n^{O(1)}2^{-.009u}$ for $u>a^2$.
+* Dividing by the conditional lift count in LOG §4 costs at most a fixed power of $a$. For $b/3<u\le300 b$ the resulting total loss per delay is $a^{O(1)}2^{-.01b}$. For $300b<u\le\lfloor\delta n/200\rfloor$ the sliding and two-block estimates of LOG §4 apply because $u\to\infty$ suffices for the determinant gap with fixed chunk size, and the Subspace Theorem saving is proportional to $n$ independently of $u$. The two-block estimate contains no polynomial-in-$n$ loss. Its exponents use the cardinalities of the two fixed chunk products and injectivity, with only a bounded number of wraps. Thus after summing the list, the cost per delay is at most $a^{O(1)}2^{-.009u}$ for $u\le a^2$ and $n^{O(1)}2^{-.009u}$ for $u>a^2$.
 * The constants in these polynomial factors are independent of $A$. Taking $A$ sufficiently large, the total loss tends to zero. In particular $2^{-.009 a^2}$ dominates every polynomial factor in $n$. For delays beyond $\lfloor\delta n/200\rfloor$ and the first visit below $X/2$, use precisely LOG §5, still losing an exponentially small fraction in $n$.
 
 The query conclusion follows by averaging as in DIP §5. For the single-query circuit reduction, take $J=N^2+1$ for source length $N$, and use [SHARED](SHARED.md). Two details change. For a bucket count $B'=n^{C+4}$ and good fraction $a^{-C}$, the loss at the endpoints of the reference interval is now at most

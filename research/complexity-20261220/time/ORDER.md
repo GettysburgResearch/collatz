@@ -9,7 +9,7 @@ $$
 $$
 Here $\widetilde O$ suppresses fixed powers of $\log(2+N)$. There are at most $N$ output records. Storing every state explicitly could require quadratic space. In particular one can compute every lower record on every path, first descents from *every date on each supplied path* within its remaining budget, and all finite merger classes. The simpler [label algorithm](LABELS.md) suffices for equalities alone.
 
-The idea is to separate almost all comparisons by a leading approximation. The difficult case is many very large values indistinguishable in their leading digits. Rather than increasing precision to the full state lengths, we align those comparisons on **two integer clocks**, then propagate only local differences at successively finer scales.
+First separate pairs whose leading approximations already determine the order. Many very large values can still agree in their leading digits. We align those comparisons on **two integer clocks**, then propagate only local differences at successively finer scales.
 
 ## 1. Approximate clusters and length scales
 

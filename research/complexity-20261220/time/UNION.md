@@ -8,11 +8,11 @@ $$
 $$
 Repeated states and edges are identified, even across dates and launches.
 
-**Claim.** If $U$ is finite, the graph with all launch labels can be constructed in deterministic $\widetilde O(L+U)$ bit time on a multitape machine. The output uses **short identifiers**, with an exact launch and iterate index identifying each vertex, rather than writing every integer in full. It permits enormous repeated suffixes and arbitrary finite cycles. A supplied positive budget $B$ also permits the unconditional decision
+**Claim.** If $U$ is finite, the graph with all launch labels can be constructed in deterministic $\widetilde O(L+U)$ bit time on a multitape machine. The output uses **short identifiers**, with an exact launch and iterate index identifying each vertex. It permits enormous repeated suffixes and arbitrary finite cycles. A supplied positive budget $B$ also permits the unconditional decision
 $$
                           U\le B
 $$
-in deterministic $\widetilde O(L+B)$ bit time, on every input including infinite unions. When $U\le B$ return the complete graph; otherwise one can return a prefix graph containing more than $B$ distinct vertices. The budget is a number of states, not its binary length.
+in deterministic $\widetilde O(L+B)$ bit time, on every input including infinite unions. When $U\le B$ return the complete graph. On a larger union return a prefix graph containing more than $B$ distinct vertices. The cost bound uses the numerical budget in states.
 
 No logarithmic forms bound is needed for these assertions. They use [the exact labels for a list of finite prefixes](LABELS.md). Adding [the order algorithm](ORDER.md) once gives the full order of the distinct heights in the same soft bound, using the additional inputs of that proof.
 
