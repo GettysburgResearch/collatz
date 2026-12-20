@@ -95,3 +95,5 @@ Run **python3 -B check_block.py**. For each growth survivor in the entire stated
 | 16 | 20 | 1676 | 1668 | 986 | 437 | 100 | 116 | 108 | 113 |
 
 The last four columns split the block by $y\bmod9$. The first examples in the last row are $91,31,671,871$ in that order. This checks definitions and the finite optimizer. These ratios are not estimates of an asymptotic constant.
+
+[Block.lean](Block.lean) checks two finite implications in Lean 4.24.0. On the integral part of the signed path, if its length is $n'$, its even count is $e<n'$ and $3^{n'+e}|V_t|<4^{n'}$, **forcedOne** proves $V_t=1$ for either initial sign, including the exclusion of a zero start. This stricter finite bound also follows here for sufficiently large fixed $r$ from (4) and bounded $f$. For the whole path multiply $V_i$ by $3^J$ to clear denominators, since $d+Q_t(w)=J+R$. Its parity-labelled recurrence gives **Path**. Given this scaled path ending at $3^J$, the score relation, the residue and $d\le0$, **noJump** rules out $J\ge2$. These checks do not construct the path from a trajectory in Lean or verify the asymptotic inputs.
