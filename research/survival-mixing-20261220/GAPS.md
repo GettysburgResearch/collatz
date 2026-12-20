@@ -116,3 +116,7 @@ $$
 Apply Hölder with powers $2,4,4$ to the first factor and the two gap estimates in (3). Explicitly the two quarter powers contribute $e^{\theta(K_F+K_R)/4-\delta N/2}$. Since $K\le N+1+\log(1+n)+K_F+K_R$ and $N\le2m+1$, take $\delta>0$ small compared with $\beta$, then $0<\alpha\le\theta/4$ small enough that $2\alpha+\delta<\beta/2$. All remaining terms are bounded by a polynomial. This proves (1).
 
 Only the forward ballot step uses zero drift. The backward argument needs independence, the count atom bound and the binary order of three. A change to an arbitrary biased source may invalidate the forward step.
+
+## 7. Lean scope
+
+[Carry.lean](Carry.lean) verifies both start tests, the zero-run identity and its length bound, the reverse count restriction and the finite collision witness from [Relative §2](RELATIVE.md). Run **lean Carry.lean** with Lean 4.24.0 and Std. For the count restriction compare any two admissible candidates with the same $b_t$. On the preceding $H$ transitions they have the same cumulative pair sums relative to entry and the same proposed carries. The offsets at entry differ by $e=Q_1-Q_2\ge0$ on ordering them. Thus $4^H\mid(3^e-1)G$ by subtracting the recurrences, and $4\nmid G$ gives $2^{2H-3}\mid e$ as proved in **recoverCount**. This weaker common modulus for both possible valuations suffices for (4). The probability bounds, asymptotics and Subspace Theorem step are written proofs only.
