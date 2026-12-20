@@ -23,7 +23,7 @@ simultaneously for all G. If G has pointwise norm one, its frequency law has Sha
 
 **Lower.** For the vector-valued table $G(U)=\mathbf e_{Y_d}$ of distinct orthonormal vectors indexed by the landing, for each $c\ge0$,
 $$
-          \limsup_{n\to\infty}\ 
+          \limsup_{n\to\infty}\,
                  \sup_{|L|\le 2^{c\sqrt n+o(\sqrt n)}}
                        \sum_{k\in L}p_G(k)\le\Phi(c-s).              \tag{2}
 $$
@@ -126,3 +126,5 @@ Finally assign independent fair signs to the countable set of odd y. At any freq
 
 [E]: https://github.com/GettysburgResearch/collatz/blob/9f319648d10ae47dd28d0f8ab412c23b3dcf254a/research/delayed-parity-20261212/trace/ENTROPY.md
 [M]: https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/MIXED_AFFINE_FAMILIES.md
+
+For a stronger small-list lower bound specific to invariant labels and a finite check of the conditional projection identity, see [DIFFUSE §§1 and 8](DIFFUSE.md).

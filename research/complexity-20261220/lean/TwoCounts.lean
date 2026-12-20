@@ -250,4 +250,6 @@ theorem reaches_small (hl : SmallLoss) (x n k s r : ℕ)
   have hv := expensive x n k s _ hx hu hc hq hm
   omega
 
+#print axioms reaches_small
+
 end TwoCounts

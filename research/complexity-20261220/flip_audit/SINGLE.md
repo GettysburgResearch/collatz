@@ -123,7 +123,12 @@ The mean disagreement on each normalized box therefore tends to $2p(1-p)$ by bou
 
 ## 5. Averaging and the constants
 
-The last limit holds in mean absolute error over the positions with comparison values $2V U(i/n)$. Indeed on any fixed interior proportional band the exceptional set has size $o(n)$ and any sequence of the remaining indices admits a subsequence of scaled positions converging in that band. Then trim arbitrarily small neighborhoods of the two outer endpoints. The agreement of $F_n$ with $f$ in probability transfers the conclusion uniformly in $i$ since the toggle preserves the input law. This proves (1) by Riemann sums.
+The last limit holds in mean absolute error over the positions with comparison values $2V U(i/n)$. Indeed on any fixed interior proportional band the exceptional set has size $o(n)$ and any sequence of the remaining indices admits a subsequence of scaled positions converging in that band. Then trim arbitrarily small neighborhoods of the two outer endpoints. The agreement of $F_n$ with $f$ in probability transfers the conclusion uniformly in $i$ since the toggle preserves the input law. This proves (1) by Riemann sums. To recover the original covariance formulation, even after prescribing the toggled digit, use
+$$
+       2(f(x)-p)(f(x^i)-p)
+         =(f(x)-p)^2+(f(x^i)-p)^2-1_{\{f(x)\ne f(x^i)\}} .
+$$
+The two squares together have conditional mean twice the unconditioned mean square since the toggle exchanges the two half-cubes. This tends to $2V$. Thus the conditional mean product differs from $V C_0(i/n)$ by $o(1)$ in average absolute error over the positions, precisely the single-bit assertion of Flips (2).
 
 Put $r=\sqrt{1-\mu}$. The elementary antiderivative vanishing at zero is
 $$

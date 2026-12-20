@@ -121,4 +121,3 @@ For a proof, after changing variables the parity function $b_h$ would be invaria
 Since $d/2=O(m c)=o(n)$, a nonzero grade difference in the displayed range of §4 cannot give identical slopes by $v_2(3^{|a-b|}-1)\le 2+\log_2 |a-b|$. On success by $j$ the maps agree exactly. Thus the Boolean OR of these $O(n)$ two-launch terminal comparisons differs from $g(X)$ on $o(1)$ of the octave by Renewal alone. Its one-bit source disagreement tends to $D$ under Single. This finite stabilizer calculation gives no lower bound comparable to $1/2$ for a random high word of that logarithmic length.
 
 [check_probes.py](check_probes.py) replays the identities of (1)–(3), the lifted launches in Window and the finite stabilizer tests. The checks do not test asymptotic error bounds.
-
