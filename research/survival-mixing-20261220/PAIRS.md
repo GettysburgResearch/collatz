@@ -144,3 +144,22 @@ distinct $x$. Each $y$ is produced by at most $r+1$ choices of $x$ since $x=2^h(
 
 **Boundary.** This produces the high barrier by selection among varying finite histories. It does not force (2) on a specified escaping or periodic component. Also the proof buys an initial run of $r$ ones, so it does not give a fixed positive proportion in the bit-horizon asymptotic. The permanence question is open.
 
+## 6. A finite test without asymptotic thresholds
+
+In the deterministic proof take $B$ to be the actual least positive ancestor of $Y$ through $m$. The proof only needs
+$$
+  R\ge2,\quad B>y,\quad B\ge m,\quad
+           (B+m(a_h+1))3^R < B\,4^R .                            \tag{12}
+$$
+Use (7) with $1+m(a_h+1)/B$ unchanged. For these hypotheses the requirement $r/\log N$ sufficiently large is unnecessary. At an odd $Y$, if $3\mid u$, **every smaller successful deletion index loses** at the same total odd depth. Indeed the largest successful index shortens the clock, and $x_h/2^{N-h}=(2^r u-2^h)/2^N$ strictly decreases with $h$. All the compared launches are odd units for indices at most $h$.
+
+Run **python3 -B check_pairs.py**. It finds $B$ by expanding the entire inverse tree through $m$, checks deletions and (12), and independently calculates the two winners at $Y$ using the prefix update of PR 251. The optimizer itself is compared at 198 small targets and depths to a direct maximizing recursion. For that recursion a gap $b>3l+1$ cannot win, since the remaining intercept at $l-1$ is at most $(3/2)^{l-1}-1$ and a first gap at most four gives at least $1/16$. At $l=1$ the large-gap contribution is at most $1/32$, and for $l\ge2$ use $3(3/2)^{l-1}2^{-3l-2}<1/16$.
+
+| $r,m$ | Multiples of three tested for $u$ | Cases passing the odd endpoint, residue and (12) tests | Largest successful deletion seen |
+|---|---:|---:|---:|
+| 22, 28 | 100 | 6 | 3 |
+| 32, 18 | 1,000 | 168 | 4 |
+| 40, 24 | 1,000 | 163 | 6 |
+
+For instance $r=22,\ m=28,\ u=120$ gives $x=503316479$. The successful indices are $0,1,2,3$. The pair $y=62914559,\ P(y)=167772157$ wins at depths 37 and 38 respectively at $Y=201292591943$, with shortcut clocks 47 and 50. The first launch has only 26 bits. Each pair in the table was verified by the finite optimizer and by direct forward iteration. None of these checks establishes permanence.
+
