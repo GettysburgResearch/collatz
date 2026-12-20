@@ -175,6 +175,24 @@ each proper subspace accounts for at most
 $O(d\log(100kL^{k+1}))$ dyadic lengths. Combined with §2 this
 proves (2).
 
+There is also a direct argument, with its finite counting step
+formalized in [Scales.lean](Scales.lean) as `ScaleCount.hyperplane`.
+Choose one nonzero integer equation for the changed subspace,
+with nonzero coefficients $a_i$ on its support. In any solution
+at least two terms must tie for minimum 2-adic valuation. Hence
+for some distinct pair $i,j$ the fixed number
+$w=|v_2(a_i)-v_2(a_j)|$ lies in
+$
+                     [m/(2L^{k+1}),5m] .
+$
+For one pair this covers at most $b$ dyadic lengths whenever
+$2^b>10L^{k+1}$. Indeed their exponents must be distinct modulo
+$b$. Thus even $d^2 b$ suffices per subspace, which gives the
+same exponential order in (2). Lean verifies the tie and this
+count given the nonzero coordinate and coefficient factorizations,
+the valuation gaps and the common equation. It does not verify
+the construction or the Subspace Theorem.
+
 ## 4. Applying the uniform count
 
 For $N$ large take $k=\lfloor c_0\log\log N\rfloor$ with a sufficiently
