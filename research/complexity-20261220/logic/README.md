@@ -5,7 +5,7 @@
 | Note | Main point |
 |---|---|
 | [Machine](MACHINE.md) | A finite-state permutation of the odd arguments of $T$ makes both parity prediction exactly at the bit length and first descent by that date P-complete. It preserves the entire parity law on binary periods, the length of the initial odd run and the number and types of predecessors at each integer. |
-| [Pairing](PAIRING.md) | Matching the first three quarters of the parity word gives a permutation to ordinary starts. On each high-digit block it matches first descent dates except for an exponentially small fraction. It matches the programmed answers too. Constructing the match is itself P-hard, even if only a much shorter prefix has to match. |
+| [Pairing](PAIRING.md) | Matching the first three quarters of the parity word gives a permutation to ordinary starts. On each high-digit block it matches first descent dates except for an exponentially small fraction. It matches the programmed answers too. Constructing the match is itself P-hard. A one-pass low-to-high matcher needs $\Omega(n/\log n)$ bits of memory even with no time bound. |
 | [Guard](GUARD.md) | In the descent reduction, each modified step can be exponentially close in relative size to the ordinary step **at the same state**, all the way to the deadline. |
 | [Rigidity](RIGIDITY.md) | A global sublinear correction with exact parity coding would force a finite residue table. With the usual odd image restriction the sharp relative threshold for this rigidity implication is 1. |
 

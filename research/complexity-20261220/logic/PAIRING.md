@@ -80,7 +80,7 @@ contrary to (2), since 2 has order 6 modulo 9. This recovers the NAND output wit
 
 Thus an arbitrary P computation reduces to one evaluation of the matching function with deterministic logspace preprocessing and postprocessing. Conversely $P_n$ is polynomial-time computable. Iterate $W$ for $H$ steps, accumulate the ordinary intercept on its parity word and solve $3^qY+C\equiv0\bmod 2^H$. The unique solution gives the required low bits by the ordinary parity bijection. This proves the function lower bound. It imposes no lower bound on obtaining a **different** ordinary encoding that only has to match the Boolean decision.
 
-Run **python3 -B check_pairing.py** for complete block matches at lengths 8 through 13 and both answer branches at $K=1942$. The large tests replay the first $K$ ordinary steps and use the exact all-odd formula for the matched continuation.
+Run **python3 -B check_pairing.py** for complete block matches at lengths 8 through 13 and both answer branches at $K=1942$. The large tests replay the first $K$ ordinary steps and use the exact all-odd formula for the matched continuation. The checker also includes the two answer branches of §4 and the 28 pairs of different three-bit left inputs in §5, scanning the low fields and computing the pair intercepts directly in that last test.
 
 ## 4. Even if the total count is supplied for free
 
@@ -103,3 +103,25 @@ $$
                   C'\equiv 2^{S-3-z}\pmod3.
 $$
 This distinguishes $z=0,1$ by logspace arithmetic. In this variant even knowing the common count at every pair boundary leaves the hard bit in the ordering of the runs.
+
+## 5. An unconditional memory lower bound for matching
+
+Consider a deterministic machine reading the $n$ launch digits once from low to high. It may append output digits in that order at any time, without reading its output back. It must produce the low $2K$ digits of any ordinary match for the first $2K$ parities on the programmed inputs of §4. Even with arbitrary time between digits and length-dependent transition tables, its working memory must be
+$$
+                            \Omega_A(n/\log n)
+$$
+bits on an infinite sequence of lengths. Memory counts all internal state. This rules out a fixed finite-state transduction for the parity match. The conclusion concerns constructing the match, with no such assertion for ordinary prediction.
+
+Take two strings $x,y$ of length $m$. The first $m$ gates are $z_i=\operatorname{NAND}(x_i,y_i)$, and the next $m$ are $\operatorname{NAND}(z_i,z_i)$ in order. Use the last gate as output. Order the date-zero records with all $x$ wires before all $y$ wires. The input prefix through the last $x$ record depends on $x$ alone. The rest of the input depends on $y$ alone. All counters and the total length are fixed. There are $O(m)$ wires with $\Theta(\log m)$ bits per record, hence $n=\Theta_A(m\log m)$.
+
+Suppose distinct $x,x'$ give the same state at this cut and the same number of digits already emitted, capped at $2K$. Let $Y(x,y)$ denote the integer represented by the low $2K$ output digits. For every $y$ the mixed difference
+$$
+   \Delta Y=Y(x,y)-Y(x',y)-Y(x,0)+Y(x',0)
+$$
+vanishes. Indeed the prefix contribution cancels between the two suffix choices, and for each suffix the later output is identical. Since the count $Q$ is fixed, §4 then implies $\Delta C\equiv0\bmod 2^{2K}$ for the intercepts of the first $K$ parities.
+
+Choose $i$ with $x_i\ne x'_i$ and take $y$ supported just at $i$. To evaluate $\Delta C$, partition the parity word into the fixed initial and final blocks and the ordinary symbol pairs in between. A pair starting at date $s$ contributes $2^s3^r C_{\rm pair}$ to $C$, where the number $r$ of odd departures **after** the pair is independent of all data. The two possible pair intercepts differ by a number of valuation exactly $A$. In fact both words have the same count, their first different departure is at index $A$, and their launch residues for $T$ are the negatives of their intercepts divided by the same odd power of three modulo $2^{2p}$. Use exact parity coding for $T$.
+
+Thus each pair contributes a fixed term plus its logical bit times a coefficient of valuation $s+A$. The only data-dependent bits in the scanned symbols are input values and written gate values. Input values have zero mixed difference. The two wire copies of $z_i$ each have mixed difference $x'_i-x_i=\pm1$, and other first-layer gates have zero mixed difference. Any dependent final payload comes later. The earliest nonzero contribution therefore has valuation $s+A<K$, and all later contributions have larger valuation. This contradicts the congruence for $\Delta C$.
+
+There must be at least $2^m/(2K+1)$ different states at the cut, proving the claim. Unlike a counting argument based on the number of possible parity words, the proof uses a specific interaction of the two parts of the tape. It needs neither a separation of complexity classes nor a bound on computation time.

@@ -56,6 +56,17 @@ def records(x,limit):
             yield d,s,y,q
 
 
+def check_majority():
+    def peak(x):
+        k=critical(x.bit_length()-1)
+        return max((s for _,s,_,_ in records(x,k+3)),default=0)
+    for x in range(1,2049):
+        y=(3*x+1)//2 if x%2 else x//2
+        s=1-2*(x%2)
+        D=int(x%2==1 and peak(y)==0)
+        assert peak(x)==s+peak(y)+D
+
+
 def replay():
     assert F(1,6)<LOSS<F(1,5) and RATIO<F(5,4)
     assert tree(1)==(74,481,[(45,897,22)])
@@ -82,3 +93,4 @@ def replay():
 if __name__=="__main__":
     assert __debug__
     replay()
+    check_majority()

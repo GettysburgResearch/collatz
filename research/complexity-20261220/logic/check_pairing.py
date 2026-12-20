@@ -1,6 +1,6 @@
 """Tests for PAIRING.md. Run with check_machine.py available."""
 from check_machine import (
-    T, cell_bits, compile_start, schedule, step, symbol, valuation,
+    T, cell_bits, compile_start, scan, schedule, step, symbol, valuation,
 )
 
 
@@ -100,9 +100,61 @@ def balanced(xs):
     print(f"balanced input {xs}, K={K}, fixed count {q}, answer {z}")
 
 
+def streaming_example(m=3):
+    """Replay scans on low fields, then form the fixed-count pair intercept."""
+    A = 8
+    p = A+3
+    gates = tuple([(-1-i, -1-m-i) for i in range(m)]
+                  + [(i, i) for i in range(1, m+1)])
+    d = (len(gates)+5).bit_length()
+    block = 3*(2*d+2)
+    a = A + len(gates)
+
+    def encoded(x, y):
+        xs = [(value >> i) & 1 for value in (x, y) for i in range(m)]
+        bits = cell_bits(xs, gates) + [0]
+        # Gate enumeration interleaves x and y. Move all x records first.
+        wires = [bits[i:i+block] for i in range(0, len(bits), block)]
+        order = wires[:2*m:2] + wires[1:2*m:2] + wires[2*m:]
+        bits = [b for record in order for b in record]
+        K = a + 4 + 2*p*len(bits) + A + 6
+        last = (1 << (4*K))-1
+        raw = symbol(A, 6) + ((last >> 1) << (A+6))
+        for bit in reversed(bits):
+            for z in (1-bit, bit):
+                raw = (raw << p) + symbol(A+z, 3-z)
+        u = 1 + 2*raw
+        for _ in range(len(gates)+1):
+            u, _, _ = scan(u, 4, A)
+        c = 3**a - 2**a
+        time = a+4
+        for _ in range(2*len(bits)):
+            f = (u >> (time-a-4+A)) & 15
+            assert f in (5, 6)
+            odd = A + (f == 5)
+            c = 3**odd*c + ((3**odd-2**odd) << time)
+            time += p
+        c = 3**A*c + ((3**A-2**A) << time)
+        return c
+
+    strings = range(1 << m)
+    table = {(x,y): encoded(x,y) for x in strings for y in [0]+[1 << j for j in range(m)]}
+    checks = 0
+    for x in strings:
+        for other in range(x):
+            i = valuation(x ^ other)
+            y = 1 << i
+            diff = table[x,y]-table[other,y]-table[x,0]+table[other,0]
+            payload = (2*m+2*i+1)*block-1
+            assert valuation(abs(diff)) == a+4+2*p*payload + A
+            checks += 1
+    print(f"streaming cut, {checks} pairs of distinct left inputs, all separated")
+
+
 if __name__ == "__main__":
     small_periods()
     check((1, 1))
     check((0, 1))
     balanced((1, 1))
     balanced((0, 1))
+    streaming_example()

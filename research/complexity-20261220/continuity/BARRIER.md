@@ -79,3 +79,19 @@ For $\ell=1$ the fair survival probability through $d_1$ is $p_{d_1}(0)$ or $p_{
 For $a\le\sqrt n\log n$ subtract the two survival probabilities at levels $a+1,a$. In the fair experiment one may use the same horizon $d_{a+1}$ for both at cost $O(a n^{-3/2})$, by (5) at distances bounded by the constant difference of the horizons. For $a=0$ use just level one. By reflection the difference is $p_{d_{a+1}}(a)$ or $p_{d_{a+1}}(a+1)$ according to parity. Stirling gives the expression in (1) with error $O(n^{-1}\log^4 n)$ from this fair term, since $d_{a+1}=k+O(\sqrt n\log n)$ and the parity adjustment is at most one. Applying (2) with a smaller exponent gives (1).
 
 Beyond this range the **whole** tail is rapidly decreasing. Apply §3 at $\ell=\lfloor\sqrt n\log n\rfloor$. Early hits are bounded by the fair maximum tail plus rapidly decreasing error. Any late hit requires $S_D\ge\ell-CM$ on survival, also a rapidly decreasing fair tail. Summing the central local errors with a smaller exponent again, and replacing each normal density value by its integral over the corresponding unit cell, proves the total variation assertion.
+
+## 6. Rare at launch, frequent on every failure
+
+There is an elementary orbit contrast for the **strict** population of §1. Define $D(x)=1_{\{S_i(x)<0\ {\rm for\ all}\ i\ge1\}}$. By Record it is decidable in a number of shortcut steps linear in the bit length. The identity
+$$
+       \boxed{\quad\sum_{i=0}^{t-1}D(T^i x)=A(x)-\sup_{s\ge t} S_s(x)\quad}       \tag{6}
+$$
+holds exactly. Indeed $A(x)=\max(0,S_1(x)+A(Tx))=S_1(x)+A(Tx)+D(x)$ because the inner sum can be negative only when it is $-1$. Telescope and shift the supremum by t.
+
+On success the count in (6) stabilizes at $A(x)-S_{\tau(x)}(x)$ from the first hit of 1 onward. Every failing x satisfies for all t
+$$
+            \sum_{i=0}^{t-1}D(T^i x)
+       \ \ge\ A(x)+\frac{1599}{1600b}t-\frac{2}{\gamma}\log_2 x,
+       \qquad b=\frac{\gamma}{2\mu}.
+$$
+Indeed it avoids all integers through 4096 by the [small replay](../response/check_counts.py). Writing $\gamma'=\log_2(3+1/4096)$ gives $0\le\log_2 x+\gamma' Q_s-s$ for every s. Use $2/\gamma'-1\ge1599/(1600b)$, since $\gamma'-\gamma<1/8192$ and $\gamma\mu>3/10$. Apply (6). In particular a failure would have lower time frequency above 26 percent for a test whose probability on ordinary octaves, **even within its own fixed component**, is asymptotic to $1/\sqrt{2\pi k}$ by §1. There is no assertion of equidistribution along an individual orbit. The [record replay](check_records.py) also tests the one-step identity behind (6).
