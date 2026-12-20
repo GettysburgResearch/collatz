@@ -57,13 +57,13 @@ The [initial import](https://github.com/GettysburgResearch/collatz/commit/ce4dba
 
 ## Verification
 
-From this directory with Python 3.10 or later, the following command runs the 25 self-contained finite checks. It uses no network.
+From this directory with Python 3.10 or later, the following command runs the 26 self-contained finite checks. It uses no network.
 
 ~~~sh
 python3 -B verify.py
 ~~~
 
-With the [pinned Stérin table](sources/computation.md) downloaded locally, and Lean 4.24.0 with the [specified Mathlib environment](lean/README.md) on the search path, the extended command runs 28 checks.
+With the [pinned Stérin table](sources/computation.md) downloaded locally, and Lean 4.24.0 with the [specified Mathlib environment](lean/README.md) on the search path, the extended command runs 29 checks.
 
 ~~~sh
 python3 -B verify.py --table /path/to/a5-constants.csv --lean

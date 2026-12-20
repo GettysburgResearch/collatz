@@ -20,6 +20,7 @@ growth/check_beyond.py
 growth/check_full.py
 growth/check_linear.py
 growth/check_synchronous.py
+growth/check_unlimited.py
 growth/check_xor.py
 incoming/check_binary.py
 incoming/check_incoming.py

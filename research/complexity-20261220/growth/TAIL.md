@@ -102,3 +102,14 @@ Send each remaining $x$ to this $m$ if a partner exists, and to itself otherwise
 An earlier meeting with both clocks at most $n$ advances to a meeting at target date $n$ with competitor clock at most $2n$. Thus these images have injective terminal map. To remove the competitor bound altogether, discard images not falling below half their launch by $2n$, an exponentially small fraction by (1). For any remaining image whose endpoint has a smaller ancestor, take the last value $w$ below the launch on that incoming path. Its time to the endpoint exceeds $2n$, so $w$ has no descent through $2n$. By [last entrance](TRANSITION.md) the first drop of $w$ occurs within $2n$ further steps and specifies, together with a distance in that range, at most one target. Equivalently apply [the Lean counting theorem](../lean/LastEntrance.lean) at $t=n$, $B=2n$ and $K=2n$. Here the finite hypothesis needed for the count is precisely exclusion of earlier arrivals at the terminal date through $2n$ competitor steps. In total at most $O(nM_n e^{-cn})$ images are lost.
 
 Finally, $O(M_l)$ is an upper bound for the number of such launches in octave $l\le n$ by (1) at $s=0$. The geometric sum outside a large fixed number of top octaves is arbitrarily small compared with $M_n$. This proves the second assertion.
+
+## 5. An exhaustive finite check
+
+Run `python3 -B growth/check_unlimited.py` from the packet root. Below $2^{18}$ the following counts include every positive launch. Strict growth requires every positive date through the listed date to be above the launch. The least-ancestor column imposes strict growth and excludes every smaller launch at every incoming time. The last column only asks for height at least half the launch.
+
+| Target date | Strict growth | Also least ancestor | At least half |
+|---:|---:|---:|---:|
+| 18 | 7,495 | 2,222 | 23,538 |
+| 27 | 3,443 | 1,000 | 11,635 |
+
+The script processes launches in increasing order and records each new state's smallest source. It stops extending a trajectory only at a state whose entire future is already recorded. It checks the cycle of 1 directly and would fail on any new cycle encountered. Thus the incoming clock is genuinely unrestricted for this finite launch range. A second enumeration compares the visited sets directly for launches below 256. These counts do not establish the asymptotics or bound their threshold.
