@@ -28,70 +28,63 @@ In particular (1) holds for **every** $\log M=o(n)$ with an error smaller than e
 
 The proof uses the [Subspace Theorem cited in Scales](SCALES.md), so large-$n$ thresholds are ineffective. The boundary for a fixed error exponent is a sufficiently small **positive constant fraction**. We make no claim about the size of that fraction in practice. Parts 1–3 above do not use other research branches as unproved inputs.
 
-## 2. A deterministic partition function
+## 2. A small deterministic sum over all nonzero frequencies
 
-Take a band of $\gg n$ consecutive pairs in the middle interval, and suppose the number of ones when the band starts is $\ge c_0 n$, for some fixed $c_0>0$. Pair start positions are denoted $t_i$ with $t_{i+1}-t_i=2$. Fix the starting count and use independent Bernoulli-$p$ pairs in this band. The [Gaps](GAPS.md) coordinates are
+Take a band of at least $\tau n$ consecutive pairs for fixed $\tau>0$ in an interior interval. Suppose the number of ones when the band starts is $\ge c_0 n$, for some fixed $c_0>0$. Pair start positions are denoted $t_i$ with $t_{i+1}-t_i=2$. For fixed pair sums use the [Gaps](GAPS.md) coordinates
 $$
    a_i=n+s-t_i,\qquad b_i=1+K+Q_{t_i},\qquad
    g_i(h)=[h2^{-a_i}]_{3^{b_i}}^{\rm centered}.
 $$
-For fixed pair sums write $\mathcal K_h$ for the gap cost called $K$ in Gaps. The letter $K$ in this note is reserved for trit precision. For any fixed $\sigma>0$ and all $r\le c_\sigma n$ for a sufficiently small constant $c_\sigma>0$, we have
+Write $\mathcal K_h$ for the gap cost called $K$ in Gaps. The letter $K$ in this note is reserved for trit precision. For any fixed $\sigma,D>0$ and $r\le c_{\sigma,D} n$ for a sufficiently small constant $c_{\sigma,D}>0$, we have
 $$
-               \sum_{0<|h|\le 2^r} e^{-\sigma \mathcal K_h}
-                                     \ll_\sigma (n+1)^{C_\sigma}. \tag{2}
+      \boxed{\displaystyle
+               \sum_{0<|h|\le 2^r} e^{-\sigma\mathcal K_h}
+                                     \ll_{\sigma,D} n^{-D}.}      \tag{2}
 $$
-Here $r$ may be taken integral. Constants can depend on $c_0$ and the minimum band length as fractions of $n$. We assume $K,s\le n$.
+The constants may depend on $c_0,\tau$ and the fractional distance to the right end. Take $K,s\le n$. We give the short proof, which works without the count-shift estimates of Scales.
 
-To prove this, put $L=r+10$. As in [Long §§2–3](LONG.md), for any fixed $J$ there are $J$ disjoint windows each of $L$ transitions where the carry list uniquely identifies $h$ in $|h|\le2^r$. We recall the uniformity needed. A bad ending $i$ admits integers $U,d$ with
+Partition the entire band into $J$ consecutive windows of $L$ or $L+1$ transitions each, with $J$ a fixed integer to be chosen and $L\ge\tau n/(2J)$ for large $n$. We may take $r\le L$. In **each** window its carry list uniquely identifies $h$ for $|h|\le2^r$, including zero, once $n$ is sufficiently large. Indeed if two frequencies match on a window of length $l$ ending at date $i$, their difference $d$ and $U=2^{a_i}\Delta g_i$ satisfy
 $$
-  0<|d|\le2^{r+1},\quad 2^{a_i+2L}\mid U,\quad
-  3^{b_i}\mid U-d,\quad |U|\le 2^{a_i}3^{b_i}.
+  0<|d|\le2^{r+1},\quad 2^{a_i+2l}\mid U,\quad
+  3^{b_i}\mid U-d,\quad |U|\le 2^{a_i}3^{b_i}
 $$
-Here $U=0$ is impossible by $c_\sigma$ small. On a whole bad interval $U_i/d_i$ is constant by the adjacent determinant bound in Long. From its first date $i$ to last $j$, the product of forms of Long §2 on $(U_j,d_j)$ is at most $2^{-2(j-i)-2L+2r+2}$, while height is at most $2^{O(n)}$. Thus no interval of length $\eta n$ can be entirely bad for any fixed $\eta>0$ and large enough $n$, as the exceptional lines cannot have $|U_j/d_j|\to\infty$. This permits the stated choice of windows for fixed $J$, shrinking $c_\sigma$ so they fit. Matching lists give $\Delta g_j=4^L\Delta g_{j-L}$, so two distinct frequencies sharing one list contradict goodness. These choices use only the sums and parameters.
+by the carry recurrence. Here $U=0$ is impossible by $3^{b_i}>2^{r+1}$ for a sufficiently small fraction. On $(U,d)$ use the Subspace Theorem with $X,Y$ at infinity and 2 and $X-Y,Y$ at 3 as in [Long §2](LONG.md). The product is at most $2^{r+1-2l}$, exponentially small in $n$ at height $2^{O(n)}$. The finitely many exceptional lines cannot have $|U/d|\ge 2^{a_i+2l-r-1}\to\infty$. This proves uniform injectivity. In particular, for $h\ne0$ **every window contains a nonzero carry**.
 
-For a list of $L$ carries encode the signs and sizes of its $l$ nonzero entries and all gap lengths including both boundary gaps, with cost
+For any carry list $w$ with $u$ nonzero entries put
 $$
-      k=l+1+\sum_{\rm all\ gaps}\log(1+\text{length}).
+      k(w)=u+1+\sum_{\rm all\ gaps}\log(1+\text{length}).
 $$
-For $\nu$ sufficiently large the sum of $e^{-\nu k}$ over all finite lists is bounded. An upper bound is
+For $\nu$ sufficiently large the sum of $e^{-\nu k(w)}$ over all finite lists is bounded. An upper bound is
 $$
-      \sum_{l\ge0}12^l\left(e^{-\nu}
-                    \sum_{d\ge0}(1+d)^{-\nu}\right)^{l+1}<\infty .
+      \sum_{u\ge0}12^u\left(e^{-\nu}
+                    \sum_{d\ge0}(1+d)^{-\nu}\right)^{u+1}<\infty .
 $$
-Cutting a long zero gap into many windows could multiply its cost. For the $J$ windows, ignoring their boundary gaps, all interior gap costs sum to at most the full gap sum. Including the boundary gaps gives
+Also $k(w)\ge\log(1+|w|)$ by multiplying the gap factors and using $e^u\ge1+u$. The list on window $j$ has cost $k_{j,h}$. Because every window contains a nonzero carry, a full zero gap breaks into at most two pieces. The total number of nonzeros is at least $J$. Consequently
 $$
-     \sum_{u=1}^J k_{u,h}\le \mathcal K_h+J(1+2\log(n+1)).
+     \sum_{j=1}^J k_{j,h}\le 2\mathcal K_h\qquad(h\ne0).
 $$
-Applying Hölder with powers $J$ across the windows, using injectivity and the last geometric series with $\nu=J\sigma$, proves (2).
+Hölder with powers $J$ now bounds the left side of (2) by
+$$
+ \prod_{j=1}^J
+   \left(\sum_{0<|h|\le2^r}e^{-(\sigma J/2)k_{j,h}}\right)^{1/J}
+          \ll (1+L)^{\nu-\sigma J/2} .                            \tag{3}
+$$
+Indeed injectivity permits summing over all lists and all these window lists have length at least $L$. Choose $J$ with $\sigma J/2\ge\nu+D$. This proves (2).
 
 ## 3. Summable Fourier errors
 
-Use
+Now let the band have independent Bernoulli-$p$ symbols with fixed starting count. Use
 $$
        F_h=\prod_{i:\ D_i=1}|\cos(\pi g_i(h)/3^{b_i})|
 $$
-in a band, a function of the pair sums. This is at most the factor $F$ in Gaps. Choose $\sigma=\alpha/2$ with $\alpha$ from Gaps (1). Equations (1) there and (2) here will be used with their polynomial losses.
-
-First, for every fixed $D>0$, by restricting $r\le c_D n$ if necessary we have
-$$
-       \sup_{0<|h|\le2^r}\mathbf E F_h \ll_D n^{-D}.              \tag{3}
-$$
-This extends [Scales (1)](SCALES.md) to the needed heights. Here is the change in detail. The number of fixed macroscopic subdivisions used in Scales §4 is chosen in terms of $D$ and the desired multiple of $\log n$ active mixed pairs, before choosing $c_D$. In each frozen half the first and last long runs on a good scale have dates separated by at least $\eta_D n$ for a fixed $\eta_D>0$. They cannot have a common arithmetic center. In Scales §1 the product bound on $(U,h)$ is at most $2^{r-2\eta_D n}/100$, exponentially small after taking $c_D<\eta_D$. The height is $2^{O(n)}$ since $K,s\le n$, and $|U/h|\to\infty$ for $c_D$ small. Also $U=0$ is impossible by the starting count restriction. This is the only use there of polynomially bounded frequencies or logarithmic precision. The shift comparison, dyadic packing and binomial amplification are unchanged, uniformly over the starting count. Apply the mixed-pair bound with a sufficiently large multiple of $\log n$ for the factor $\cos(\pi/100)$. This proves (3). No union over the exponentially many frequencies is made here.
-
-By Cauchy–Schwarz,
-$$
-  \mathbf E[F_h e^{\sigma\mathcal K_h}]
-    \le(\mathbf E F_h)^{1/2}(\mathbf E[F_h e^{\alpha\mathcal K_h}])^{1/2}
-    \ll_D n^{-D}
-$$
-for any fixed $D$ by increasing the exponent in (3). For **any** event $E$ on pair sums, another application gives
+in a band, a function of the pair sums. This is at most the factor $F$ in Gaps. For **any** event $E$ on pair sums, Cauchy–Schwarz, [Gaps (1)](GAPS.md) with its absolute $\alpha>0$, and (2) give
 $$
  \sum_{0<|h|\le2^r}(\mathbf E[F_h1_E])^2
- \le\sum_{0<|h|\le2^r}\mathbf E[F_h e^{\sigma\mathcal K_h}]
-                   \ \mathbf E[e^{-\sigma\mathcal K_h}]
-                                \ll_D n^{-D},                    \tag{4}
+ \le\sum_{0<|h|\le2^r}\mathbf E[F_h e^{\alpha\mathcal K_h}]
+                   \ \mathbf E[e^{-\alpha\mathcal K_h}]
+                                \ll_D n^{-D}.                    \tag{4}
 $$
-where we used $F_h\le1$ and summed by (2), again increasing the exponent first. Thus the single-frequency saving beats the polynomial for **the entire sum**. Choose the constants in order, first Gaps, then (2), then the desired exponent and (3), finally the small allowed frequency fraction.
+We used $F_h\le1$ and increased the exponent requested in (2) first to absorb the fixed polynomial in Gaps. Thus the only $D$-dependent restriction needed here is on the order of $1/(D+1)$ for a fixed band. No separate supremum estimate over frequencies is needed.
 
 Take two consecutive such bands. Fix the outer past up to their start, with sufficient count. Split by the total count of band one, so the entry count of band two is fixed. For each choice apply (4) with that count event in band one and no restriction in band two. Independence of the fresh pairs and Cauchy–Schwarz in frequency, followed by summation over at most $n+1$ counts, give
 $$
