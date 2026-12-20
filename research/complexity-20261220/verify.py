@@ -37,6 +37,42 @@ space/check_gap.py
 space/check_inner.py
 space/check_records.py
 space/check_survivors.py
+critical/check_alignment.py
+critical/check_band.py
+critical/check_dip.py
+critical/check_shared.py
+extensions/check_blocks.py
+extensions/check_denominators.py
+extensions/check_height.py
+extensions/check_long.py
+extensions/check_sums.py
+landing/check_bands.py
+landing/check_binary_law.py
+landing/check_clocks.py
+landing/check_landing.py
+landing/check_native.py
+landing/check_summary.py
+oracle/check_deadline.py
+oracle/check_records.py
+oracle/check_signal.py
+orbit/check_phase.py
+orbit/check_rank.py
+orbit/check_spectrum.py
+orbit/check_staircase.py
+prediction/check_ancestors.py
+prediction/check_paths.py
+prediction/check_renew.py
+residue/check_balance.py
+residue/check_clock.py
+time/check_batch.py
+time/check_decoder.py
+time/check_delay.py
+time/check_labels.py
+time/check_matching.py
+time/check_order.py
+time/check_parallel.py
+time/check_search.py
+time/check_union.py
 """.split()
 
 
@@ -55,7 +91,9 @@ def main():
             parser.error("table does not match the pinned Stérin source")
         commands.append(python+["descent/replay_table.py", str(args.table.resolve())])
     if args.lean:
-        commands += [["lean", "lean/"+s+".lean"] for s in ("Readout", "LastEntrance")]
+        commands += [["lean", s+".lean"] for s in (
+            "lean/Readout", "lean/LastEntrance", "lean/Signal", "critical/Dip"
+        )]
     for i, cmd in enumerate(commands, 1):
         print(f"\n[{i}/{len(commands)}] " + " ".join(cmd), flush=True)
         subprocess.run(cmd, cwd=ROOT, check=True)

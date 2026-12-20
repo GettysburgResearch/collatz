@@ -115,9 +115,9 @@ Together with (3) we obtain the numerical version in the
 introduction.
 
 **Alternative without the external cutoff.** The small-cutoff
-case of the [reciprocal sum calculation](../residue/check_balance.py)
+case of the [reciprocal sum calculation](../residue/BALANCE.md)
 in this pass is enough. Under its finite-chain estimate, every
-escaping path has $H(x)/x\le\exp(0.931/3)<\sqrt2$. Indeed its
+escaping path has $H(x)/x\le\exp(0.901/3)<\sqrt2$. Indeed its
 states are distinct and avoid all integers through $18\cdot2^{17}$
 by the elementary exhaustion there, so this follows by summing
 $\log(1+1/(3T^i x))$ over odd departures and passing to the limit.
