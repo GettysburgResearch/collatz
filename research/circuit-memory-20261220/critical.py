@@ -52,6 +52,11 @@ def check_tables():
             assert walk(r + D[i], k) == (w + D[int(g[i])], s)
     # Check the prefix inequalities with integers, including the junction.
     for first, l, i in product(ORIGINAL, (53, 54), range(5)):
+        # The first full letter already forces a large ordinary input (LIFETIME).
+        k0, _, r0, w0, _ = first
+        k1, _, r1, _, _ = return_block(l)
+        z = r0 + ((((r1-w0)*pow(3, -34, 1 << k1)) % (1 << k1)) << k0)
+        assert 2**307 <= (z+D[i]) % (1 << 311)
         a = b = 1
         for k, s, r, w, g in (first, return_block(l)):
             x = r + D[i]
