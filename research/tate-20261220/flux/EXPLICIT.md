@@ -86,6 +86,17 @@ $$
 At each nonexceptional length the window $[h,2h)$ needs at least
 $k$ mismatches by the cutting argument. These windows are disjoint.
 
+[Cut.lean](Cut.lean) verifies the finite cutting and summation
+step for any finite set of admissible windows, assuming a bound
+on the number admitting the indicated cuts. The cut convention
+allows redundant boundary cuts. Restrict the cut set to the
+interior of the window, which can only decrease its size. Then
+the comparison condition is exactly periodicity inside each
+piece, using its length as period if shorter than the shift.
+The theorem `CutCount.cycleBound` also verifies the conversion
+to twice the number of cyclic even-to-odd transitions. The
+exceptional count and the choice of windows are outside Lean.
+
 ## 3. Closing the calculation
 
 For a cycle take $p=1$ and the minimum launch $x$. For $q$ odd
