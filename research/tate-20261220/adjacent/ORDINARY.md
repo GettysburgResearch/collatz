@@ -48,7 +48,7 @@ $$
 Weakly as finite measures on $[0,\infty)$,
 $$
  \sqrt n\,\mathcal L(v\,;\ \text{both hit, counts different})
-       \ \Longrightarrow\
+       \Longrightarrow
           \lambda A\, p_b^2\,2\mu^3 v e^{-\mu^3 v^2}\,dv.          \tag{2}
 $$
 One can require hits by the deadline as well. The coefficient for $b=1$ is positive whether or not the conjecture is true. Thus mismatched counts on successful trajectories alone give an obstruction to replacing free meetings by equality of these first-hit clocks.
