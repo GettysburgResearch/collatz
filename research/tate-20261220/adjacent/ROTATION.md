@@ -23,7 +23,7 @@ $$
  \le\liminf_n\sqrt n\,M_n(b_n)
  \le\limsup_n\sqrt n\,M_n(b_n)<\infty .\quad}                       \tag{1}
 $$
-If any positive integer fails, $p(1-p)>0$ by [LAW §1][law]. Consequently a subsequence saving even an arbitrarily slowly growing factor at the inverse square root scale suffices for **both** cycles and escape. At infinite budget the vanishing is also necessary. At finite budgets a late success may contribute.
+If any positive integer fails, $p(1-p)>0$ by [LAW §1][law]. Consequently a subsequence saving even an arbitrarily slowly growing factor at the inverse square root scale suffices for **both** cycles and escape. At infinite budget the vanishing is also necessary. At finite budgets a late success may contribute. [Window](WINDOW.md) proves the converse even for an arbitrarily slowly diverging finite budget, under the specified inputs.
 
 ## 2. A finite rotation inequality
 
