@@ -11,6 +11,7 @@ def schedule(t, q):
     z = 0
     while 3**(r0+q+z) >= 1 << (r0+t+2*z):
         z += 1
+    assert 4 <= z <= 5*t
     for r in range(r0, r0+5):
         a = 3**(r+q+z)
         end = a.bit_length()
@@ -60,6 +61,18 @@ def probabilities(t, q):
     return lo, hi
 
 
+def ballot(X, r, t, q, H, L):
+    """Twice the answer minus the two calibration bits from the same random tape."""
+    a = 3**(r+q)
+    below, above = False, False
+    for j in range(1, L+1):
+        if H >> (j-1) & 1:
+            a *= 3
+        below |= a**8 <= 1 << (8*(r+t+j)-1)
+        above |= 3*a < 1 << (r+t+j+1)
+    return 2*hit(X)-int(below)-int(above)
+
+
 if __name__ == "__main__":
     assert __debug__
     for t in range(1, 61):
@@ -79,11 +92,14 @@ if __name__ == "__main__":
             lo, hi = probabilities(t, q)
             for x in range(1, 2**t+1):
                 c = f.walk(x, t)[1]
-                hits = 0
+                hits = votes = 0
                 for H in range(2**L, 2**(L+1)):
                     X = seed(x, t, r, H)
                     assert X.bit_length() == r+t+L+1
                     hits += hit(X)
+                    votes += ballot(X, r, t, q, H, L)
                     tests += 1
                 assert hits >= lo if c <= q else hits <= hi
+                assert votes == 2*hits-lo-hi
+                assert votes >= lo-hi if c <= q else votes <= hi-lo
     print("Individual bit-length first-descent queries checked:", tests)
