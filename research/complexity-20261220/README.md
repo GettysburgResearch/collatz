@@ -6,6 +6,12 @@ The shortcut map is $T(2a)=a,\ T(2a+1)=3a+2$. Unless stated otherwise clocks cou
 
 ## Current pass
 
+**[Guide to balanced words and trajectory lengths](MOMENTS.md)** · [Full convergence target](signed/BRIDGE.md) · [Census to 80](signed/CENSUS.md) · [Worst-case length on successes](signed/TIME.md) · [Single-bin cycle test](signed/CYCLES.md) · [Prediction](logic/README.md)
+
+The proposed full-convergence test asks for a lower bound along any subsequence for a weighted count of balanced words in a single residue class. A fast rate for all indices would also bound individual stopping times. The census overshoots the target, so its finite values cannot be read as density lower bounds.
+
+## One-bit pass
+
 **[Guide to the one-bit question](ONE_BIT.md)** · [A single-count test for cycles and escape](response/SPECTRUM.md) · [Exact deadline from two counts](response/EXACT.md) · [Conditional and unconditional Lean certificates](lean/TwoCounts.lean) · [Single-toggle audit](flip_audit/AUDIT.md) · [Nonlinear gates](collective/README.md)
 
 The proposed leading target compares the normalized effect of the same middle-bit change at two dates on ordinary launches. A proof that the later effect does not exceed the earlier one asymptotically would settle convergence under the stated analytic inputs. The finite two-count certificate and the asymptotic claim have different dependencies.
