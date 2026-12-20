@@ -84,3 +84,33 @@ if __name__ == "__main__":
         check(2873, 5, 8, 48, 102, variant, True)
     check(1313273, 7, 11, 48, 103, "II", True)
     check(169708025, 12, 19, 48, 175, "II", False)
+
+
+def three():
+    a, b, c = 1915, 1819, 1787
+    altered = {a: step(c), b: step(a), c: step(b)}
+    require(altered == {a: 2681, b: 2873, c: 2729})
+    require(sorted(altered.values()) == sorted(map(step, altered)))
+    require(all((altered[v] - step(v)) % 48 == 0 for v in altered))
+    cycle = [1819, 2873, 4310, 2155, 3233, 4850, 2425, 3638]
+    for x, y in zip(cycle, cycle[1:] + cycle[:1]):
+        require(altered.get(x, step(x)) == y)
+        require(1 in path(x, 120))
+    for v in (a, c):
+        for _ in range(120):
+            if v == 1:
+                break
+            v = altered.get(v, step(v))
+        require(v == 1)
+    changes = []
+    for v in range(1, a + 1):
+        before, after = drop(v, {}), drop(v, altered)
+        require((before is None) == (after is None))
+        if before != after:
+            changes.append((v, before, after))
+    require(changes == [(1915, (8, 1819), (11, 1910))])
+    print("three-image permutation, all descent bits identical, changes:", changes)
+
+
+if __name__ == "__main__":
+    three()
