@@ -1,6 +1,10 @@
 # Mixing after survival in the shortcut Collatz map
 
-**20 December 2026 · PROPOSED research for review. Collatz remains open.** The main statements are written proofs with ineffective thresholds. Six Lean files cover finite steps only. For the most recent conclusions start with [Late](LATE.md), [Residues](RESIDUES.md), [Packing](PACKING.md) or [Contact](CONTACT.md). No priority or independent certification is claimed.
+**20 December 2026 · PROPOSED research for review. Collatz remains open.** The main statements are written proofs with ineffective thresholds. Seven Lean files cover finite steps only. Start with the [new guide](GUIDE.md) for the low-bit editing threshold, prescribed destinations, approach to the critical order comparison and the joint real and ternary series. See [Late](LATE.md), [Residues](RESIDUES.md), [Packing](PACKING.md) or [Contact](CONTACT.md) for the earlier survival work. No priority or independent certification is claimed.
+
+## Editing one high word
+
+For a typical high word, with $k$ editable bits below it, there is a transition on the square root scale in the bit length $N+1$. When $k=o(\sqrt N)$, all completions typically have a common future by the merger theorem of PR 242. When $k/\sqrt N\to\infty$ and $k=o(N)$, [Switches](SWITCHES.md) proposes that just $k+1$ predetermined completions can reach any fixed finite collection of targets prime to three, choosing separately. [Slabs](SLABS.md) constructs whole intervals sharing a chosen destination and derives the consequence of a hypothetical isolated counterexample. [Order](ORDER.md) describes precisely where the direct attempt to exclude that possibility stops. For comparison, the next sections concern a random launch conditioned on survival.
 
 ## What becomes random?
 
@@ -51,7 +55,9 @@ Write $H=h_2(\log_3 2)=0.94995552\ldots$, $M_n=2^{Hn}(1+n)^{-3/2}$ and $E(t;n)$ 
 * Finite simultaneous winners need not give permanent winners. Conversely a permanent optimizer can be outside every set of typical survivors used for the estimates. The trit sieve gives a mass bound for each fixed delay cutoff, with the size limit taken afterward.
 * In Contact the speed of the original orbit gives an upper bound on the speed of the class minima. A lower comparison, or a way to exploit the divergent sum when the speed vanishes, remains open. The single-path count in Packing permits an isolated escape.
 
-## Replays
+## Earlier replays
+
+The additional Lean check, enumeration scripts and numerical diagnostics for the new work are in [the guide](GUIDE.md).
 
 Run from this directory, with assertions enabled. Lean 4.24.0 uses only Std here. Local runs used Python 3.12.16 and GCC 14.2.0.
 
