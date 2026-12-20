@@ -147,7 +147,8 @@ def schedule(g0, N, A):
         if (7 << K) <= 10*P and 20*P <= (19 << K):
             B = K - (a + 4 + N*p + A)
             assert B >= 6
-            return a, K, B
+            if (B + 1) % 6:  # optional separation in PAIRING.md
+                return a, K, B
     raise AssertionError("no schedule")
 
 

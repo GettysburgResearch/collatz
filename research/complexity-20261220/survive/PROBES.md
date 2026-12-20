@@ -8,7 +8,7 @@ Use $T(2x)=x,\ T(2x+1)=3x+2$ and the notation of [Survival](SURVIVAL.md). Fix a 
 $$
                  k+s+\lambda K+u\le\delta_r t.
 $$
-Draw $X$ uniformly from $G(t;t-k)$ or $A(t;t-k)$. The latter conclusion uses the proposed $|A_t|\gg M_t$ of [Tail §4](../growth/TAIL.md) and [Ancestors](ANCESTORS.md).
+Draw $X$ uniformly from $G(t;t-k)$ or $A(t;t-k)$. The latter conclusion uses the proposed $|A_t|\gg M_t$ of [Profile §6](PROFILE.md#6-recovering-the-bit-horizon-lower-bound-within-this-argument) and [Ancestors](ANCESTORS.md).
 
 * Give the observer $X\bmod3^K$ and the record $Z$ from Ancestors §5. This includes **every** departure through the first $t$ steps except for orientations of pairs in the interval from one third to one half, and even there all pair sums are given.
 * Have it predict $F_s=(T^{t+i}X\bmod2)_{0\le i<s}$ in order, revealing the true symbol after every prediction.
@@ -51,7 +51,7 @@ $$
              A_j\theta_0\bmod1,\qquad
              A_j=3^K2^{s+t-d_j-b_j}.
 $$
-Put $A_0=1$. At each coordinate replacing $\theta_0$ by $\theta$ changes it by at most $t2^{-\gamma t}$ on positive words. Decrease $\gamma$ first if needed to have $\gamma<1$.
+Put $A_0=1$. At each coordinate replacing $\theta_0$ by $\theta$ changes it by at most $t2^{-\gamma t}$ on positive words. Decrease $\gamma$ first if needed to have $\gamma<\nu$, where $\nu$ is the band margin from Phase.
 
 For clarity we give the Fourier approximation. Put $H_j=\lceil m_j2^{\epsilon t}\rceil$. The sums $\sum_j A_j h_j$ for $|h_j|\le H_j$ are all distinct. Indeed $A_j\mid A_{j+1}$, and each ratio is at least $m_j 2^{4\epsilon t}$ by the gaps. Reduce a difference successively modulo the next ratio. All nonzero sums are in (2) with $R=r+2$ by decreasing $\epsilon$, absorbing $3^K$ into each $u_j$. In particular the exponent bound in (2) is ensured by the distance of the blocks from the band.
 

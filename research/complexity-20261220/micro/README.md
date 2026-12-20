@@ -6,6 +6,8 @@ The [conditional law](KERNEL.md) extends [PR 250's fixed-bit theorem][ord] and [
 
 [Moving bits](MOVING.md) extends the polynomial test to **every** bit sequence $a=o(n/\log n)$, to low XOR masks and small translations, and to independent redraws of any sublinear number of low bits. This second proof uses a [moment bound for each prescribed low word](ROWS.md) and a smooth-progression comparison.
 
+[Redraw](REDRAW.md) finds the first nonzero error from hiding $b\to\infty$, $b=o(n)$ low bits, including the distribution of uncertain prefixes. [Masks](MASKS.md) proves a sharp lower bound over all b hidden positions among the lowest $Cb$ bits. Reducing the leading squared error by a fixed fraction on the contiguous block costs order $b\sqrt{b/n}$ expected bit queries with unrestricted computation.
+
 ## 1. An integer inequality
 
 Use $T(2v)=v,\ T(2v+1)=3v+2$ and let $Q_k$ count the odd departures in k steps. For each integer $x\in[2^n,2^{n+1})$, toggle one **fixed** bit a from the low end to get $x'$. One may just take bit zero. Put

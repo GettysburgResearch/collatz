@@ -7,6 +7,7 @@ these small parameters to the ineffective asymptotic estimates.
 from collections import Counter
 from fractions import Fraction
 from itertools import product
+from math import comb
 
 
 def step(x):
@@ -181,7 +182,45 @@ def alignment_check(x, w, y, m, length, counts):
     assert left == right == y and g == c == 0
 
 
-def ordinary_counts():
+def profile_checks():
+    """Exact integer versions of the two minimum splittings in Profile §2."""
+    limit = 40
+    pos = [[1]]
+    neg = [[1]]
+    lifted = [[1]]  # start at height 1-p, after one odd departure
+    cells = 0
+
+    def extend(row, sign, padding):
+        bits = [0] + row + [0]
+        return [(bits[j] + bits[j+1]) *
+                (sign * (3**(j+padding) - 2**(len(row)+padding)) > 0)
+                for j in range(len(row)+1)]
+
+    for n in range(1, limit+1):
+        pos.append(extend(pos[-1], 1, 0))
+        neg.append(extend(neg[-1], -1, 0))
+        lifted.append(extend(lifted[-1], 1, 1))
+        for q in range(n+1):
+            full = shifted = recurrence = 0
+            for i in range(n+1):
+                j = n - i
+                for a in range(max(0, q-j), min(i, q)+1):
+                    b = q - a
+                    mass = neg[i][a] * pos[j][b]
+                    full += mass
+                    if 3**(a+1) > 2**(i+1):
+                        shifted += mass
+                    if 3**b > 2**j:
+                        recurrence += pos[i][a] * comb(j, b)
+            assert full == comb(n, q)
+            assert shifted == lifted[n][q]
+            assert recurrence == n * pos[n][q]
+            cells += 1
+    print(f"Positive recurrence and both minimum splittings on {cells} count cells")
+    return [sum(row) for row in pos]
+
+
+def ordinary_counts(positive_counts):
     """Enumerate every launch below 2^20 and all smaller incoming clocks."""
     horizons = (12, 16, 20)
     # For x=1 the whole forward orbit is {1, 2}.
@@ -221,6 +260,8 @@ def ordinary_counts():
     print("Arrival counts at t=12", dict(sorted(counts.items())))
     print("t group all top-000 minimum-cell maximum-cell (3 leading + 2 future bits)")
     for (t, group), row in hist.items():
+        if group == "G":
+            assert sum(row) == positive_counts[t]
         print(t, group, sum(row), sum(row[:4]), min(row), max(row))
     assert all(counts[key] > 0 for key in ("early", "equal", "late", "congruence"))
 
@@ -231,4 +272,4 @@ if __name__ == "__main__":
     phase_checks()
     carry_checks()
     pinned_arrival_check()
-    ordinary_counts()
+    ordinary_counts(profile_checks())

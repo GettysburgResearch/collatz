@@ -23,13 +23,13 @@ $$
 $$
 For the $A$ estimate in (1) we need the extra reasoning in Ancestors, but no prior lower bound on $|A_t|$.
 
-Since $|G_t|\asymp M_t$ by §2, and using the [earlier proposed bit-horizon bound](../growth/TAIL.md) $|A_t|\asymp M_t$ for the $A$ corollary, we obtain for some absolute $\delta'>0$,
+Since $|G_t|\asymp M_t$ by §2, and using the [bit-horizon bound](PROFILE.md#6-recovering-the-bit-horizon-lower-bound-within-this-argument) $|A_t|\asymp M_t$ for the $A$ corollary, we obtain for some absolute $\delta'>0$,
 $$
  \boxed{\displaystyle
    \frac{|E(n+k;n)|}{|E_n|}\asymp 2^{-(1-H)k}
                  \qquad (0\le k\le\delta' n).}                   \tag{2}
 $$
-Thus the additional exponential cost is $1-H=0.05004447\ldots$ bits per step throughout this range, with only a bounded log error. Formula (1) keeps any oscillation in the leading constant at the later date. The thresholds are ineffective. No extension to the exclusion of individual growing orbits follows.
+Thus the additional exponential cost is $1-H=0.05004447\ldots$ bits per step throughout this range, with only a bounded log error. Formula (1) keeps any oscillation in the leading constant at the later date. An explicit description of the oscillating factor for $G$ and a limiting formula for $A$ are given in [Profile](PROFILE.md). The thresholds are ineffective. No extension to the exclusion of individual growing orbits follows.
 
 ## 2. Counts, weights and ordinary launches
 
