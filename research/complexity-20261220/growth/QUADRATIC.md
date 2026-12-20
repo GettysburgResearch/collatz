@@ -43,7 +43,7 @@ $$
 $$
 Here and below it suffices to prove estimates for all sufficiently large s depending on a.
 
-For a proof, set $R=D/a$ with a sufficiently large fixed D. Starting at zero, mark the first index when the walk has moved at least R in absolute value from its previous mark and repeat. The waiting times $\tau$ are independent with the same law, using the infinite walk. Their Laplace transform satisfies $\mathbb E e^{-\tau/R^2}\le\theta<1$ with absolute $\theta$. Indeed Kolmogorov's maximal inequality gives $\Pr(\tau\le R^2/16)\le\lambda^2/16$, since each increment has variance at most $\lambda^2$. Thus the probability of at least k marks after the initial one by s is at most $e^{s/R^2}\theta^k$. Take $k=\lceil\delta as/(6R)\rceil$. Increasing D makes this probability at most $e^{-c a^2s}$. Over an interval the absolute increment is at most $2R+(R+2)$ times the number of marks in the following precise sense,
+For a proof, set $R=D/a$ with a sufficiently large fixed D. Starting at zero, mark the first index when the walk has moved at least R in absolute value from its previous mark and repeat. The waiting times $\tau$ are independent with the same law, using the infinite walk. Their Laplace transform satisfies $\mathbb E e^{-\tau/R^2}\le\theta<1$ with absolute $\theta$. Indeed Kolmogorov's maximal inequality gives $\Pr(\tau\le R^2/16)\le\lambda^2/16$, since each increment has variance at most $\lambda^2$. Thus the probability of at least k marks after the initial one by s is at most $e^{s/R^2}\theta^k$. Take $k=\lceil\delta as/(6R)\rceil$. Increasing D makes this probability at most $e^{-c a^2s}$. On any interval we have
 $$
              |W_j-W_i|\le2R+(R+2)\#\{\text{marks in }(i,j]\}.
 $$
@@ -86,3 +86,21 @@ It follows that the union of intervals of radius L around the initial P values o
 For the conditional probability argument expose all bits in blocks with a guessed mismatch and the pair sums in the other full blocks. Also expose the incomplete tail. The usable blocks, their initial P values, the mixed pair positions and the collection chosen by a fixed greedy rule are now determined. Expose the remaining unselected orientations. Whenever the selected collection is sufficiently large, the independent unbiased orientations force a cost of at most $2^{-c_3 as/L}$ for the endpoint identity by [Beyond (5)–(6)](BEYOND.md#independent-swaps-on-separated-scales), ordering the changes by their P values. No conditioning on (4) is needed here. It served only to show that a successful path outside the discarded events must have such a collection.
 
 There are at most $2^{s h_2(b_*a^2)}$ guessed sets. As $h_2(b_*a^2)=O(a^2\log(1/a))=o(a/L)$, this leaves a bound $C_a e^{-c a^2s}$ as required. Section 1 now gives (1). The prescribed extension in [Beyond §3](BEYOND.md#3-exponential-first-failure-and-ordinary-inputs) costs at most $\exp(O(N-n+1))$ with absolute constant as $a\downarrow0$. Choosing $c'$ sufficiently small proves the quadratic extension. Taking $a=\sqrt{\varepsilon/c'}$ and using smoothness of $h_2$ near $\alpha$ proves (2).
+
+## 5. The exponential scale in (1) is sharp up to constants
+
+Let $F$ denote the first failure date, with $F=\infty$ if none occurs. For some absolute positive integer L and all sufficiently large t,
+$$
+       \Pr_p(t<F\le t+L)\ \gg\ (1+t)^{-3/2}
+                       \exp(-t\,D(\alpha\Vert p)),                 \tag{6}
+$$
+uniformly for $\alpha<p\le3/4$. Here $D(\alpha\Vert p)=\alpha\ln(\alpha/p)+(1-\alpha)\ln((1-\alpha)/(1-p))$ is binary relative entropy in nats.
+
+Indeed [Sharp (2)](../logspace_audit/SHARP.md) gives an absolute H such that under the critical law $\mu_\alpha$ the mass of passing length-t words with $0<S_t\le H$ is $\gg(1+t)^{-3/2}$. For every such word of count q the likelihood ratio is
+$$
+      \frac{\mu_p(w)}{\mu_\alpha(w)}
+       =\exp(-tD(\alpha\Vert p))
+          \left(\frac{p(1-\alpha)}{\alpha(1-p)}\right)^{q-\alpha t}
+       \ge \exp(-tD(\alpha\Vert p)).
+$$
+Append $L=\lfloor H\rfloor+1$ zeros, costing at least $4^{-L}$. The score becomes negative, so failure must occur within those L dates. This proves (6). By Taylor expansion $D(\alpha\Vert p)\asymp a^2$ near $\alpha$. Together with (1) this pins down the order of the exponential rate on bounded windows as the drift tends to zero. [Linear](LINEAR.md) improves the ordinary integer application by using two biases.

@@ -19,7 +19,7 @@ The construction of the two terminal forms, their encoded residue, the circuit c
 
 [LastEntrance.lean](LastEntrance.lean) verifies a finite theorem used in [Transition §1](../growth/TRANSITION.md). Run it the same way, replacing the filename by `LastEntrance.lean`. The proof is independent of the program readout above.
 
-Suppose $t\le B$. Let $X$ be a finite set of starts below $N$ staying at least their initial value through $t$ and avoiding every smaller launch with clocks bounded by $t,B$. Each start in $X$ nevertheless has a smaller ancestor of its date-$t$ state at some finite depth and falls below half its start by $K$. Let $W$ contain every positive start below $N$ staying at or above itself through $B$. Then
+Suppose $t\le B$. Let $X$ be a finite set of starts below $N$ staying at least their initial value through $t$ and whose date-$t$ endpoint is reached by no smaller launch through its first $B$ steps. Each start in $X$ nevertheless has a smaller ancestor of its date-$t$ state at some finite depth and falls below half its start by $K$. Let $W$ contain every positive start below $N$ staying at or above itself through $B$. Then
 $$
                           |X|\le K|W| .
 $$

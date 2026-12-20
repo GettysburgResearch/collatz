@@ -160,16 +160,16 @@ def mergers(n):
     return totals
 
 
-def lifted_matrix():
+def lifted_matrix(after=False, residue=20261220):
     # Reuse the low-word witnesses from CUT. At this size h and d are
     # chosen separately. Extend Bob's digits to implement both CRT tests.
     ordinary, base_n, *words = WITNESSES[0]
-    h, m = H-256, 13
+    h, m = (940 if after else H-256), 13
     S, t, _ = schedule(base_n, ordinary)
     k, P = t-H, h-59*m
     t = k+h
     s = S-34*m
-    b = next(b for b in range(3150, 3300)
+    b = 2340 if after else next(b for b in range(3150, 3300)
              if 3**(2*S+P+b-1) <= 1 << (2*(t+b)) <= 3**(2*S+P+b+1))
     n, K = t+b, K_budget(b)
     mod2, mod3 = 1 << h, 3**K
@@ -186,7 +186,6 @@ def lifted_matrix():
             translation = (R-f) % mod2
         assert (R-f) % mod2 == translation
         left.append(a)
-    residue = 20261220
     for y in (0, 1):
         g = local_sum([y], 1, C, m, h-1)
         q0 = pow(3, -s, mod2)*(g-translation) % mod2
@@ -195,7 +194,8 @@ def lifted_matrix():
         assert q % mod2 == q0 and q % mod3 == residue
         right.append(q)
     assert right[0] != right[1]
-    horizon = n+P//8
+    horizon = n+(2300 if after else P//8)
+    cut_values = set()
     observations = []
     for x, a in enumerate(left):
         for y, q in enumerate(right):
@@ -208,19 +208,36 @@ def lifted_matrix():
                 if i > t:
                     tail += z & 1
                 z = step(z)
+                if after and i == k:
+                    cut_values.add(z % (1 << (h+b+2300)))
                 if i == t-P:
                     assert z % (1 << P) == (x*y-1) % (1 << P)
                 if i == t:
                     assert odd == S+(1-x*y)*P
-                if t < i <= n:
+                if after:
+                    if t < i:
+                        assert abs(2*tail - (i-t)) <= 100
+                    if i == n+1150:
+                        if x*y:
+                            assert (z << 30) < X
+                        else:
+                            assert z > (X << 30)
+                elif t < i <= n:
                     assert abs(8*tail - 4*(i-t)) <= P
                 if z < X and tau is None:
                     tau = i
-            if x*y:
+            if after:
+                if x*y:
+                    assert tau is not None and n+100 < tau <= n+1000
+                else:
+                    assert tau is not None and n+1400 < tau <= n+2300
+            elif x*y:
                 assert tau is not None and t < tau <= n-P//8
             else:
                 assert tau is None
             observations.append(tau if tau is not None else f">{horizon}")
+    if after:
+        assert len(cut_values) == 4
     print("Lifted IP1", "n", n, "K", K, "tail", b, "first descents", observations)
 
 
@@ -230,3 +247,4 @@ if __name__ == "__main__":
     totals = sum((mergers(n) for n in (9, 12, 15)), Counter())
     assert min(totals[k] for k in ("bounded", "long", "no partner")) > 0
     lifted_matrix()
+    lifted_matrix(after=True)

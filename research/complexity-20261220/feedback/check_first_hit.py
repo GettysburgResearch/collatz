@@ -205,6 +205,14 @@ def simultaneous(programs, K, s):
             if i+1 == r:
                 assert value == Y
         assert odd == r+s
+        # The n-bit checkpoint is slightly beyond the constant tail here.
+        # Bound its odd count from the length of the unforced interval.
+        rest = n - (r + K + p)
+        assert rest >= 0
+        if e:
+            assert (2 * (odd + rest) + 1)**4 <= n**3
+        else:
+            assert (2 * (n - odd - p) + 1)**4 <= n**3
         assert value == (v << p) - (1-e)
         if e:
             for i in range(r+K+1, dstar+1):

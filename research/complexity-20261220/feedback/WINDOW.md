@@ -65,7 +65,7 @@ On the compact parameter set at distance at least $\delta$ the continuous functi
 $$
                    \max_{u\in K_i}\operatorname{dist}(a u+b,G)
 $$
-has a strictly positive minimum, taking all finitely many states. If that parameter set is empty there are no bad tests. Otherwise some fixed depth $l$ suffices for the following conclusion: whenever $k$ is bad and $k\le m-l$, one admissible word of length $l$ immediately after position $k$ violates (3) for every continuation. Choose $l$ so the possible image diameter $2r\cdot r^{-l}$ and tolerance $r^{-l}$ sum to less than the minimum. The forbidden word has conditional probability at least $u_0>0$, uniformly by the Perron path law.
+has a strictly positive minimum, taking all finitely many states. If that parameter set is empty there are no bad tests. Otherwise one can fix a depth $l$ such that whenever $k$ is bad and $k\le m-l$, one admissible word of length $l$ immediately after position $k$ violates (3) for every continuation. Choose $l$ so the possible image diameter $2r\cdot r^{-l}$ and tolerance $r^{-l}$ sum to less than the minimum. The forbidden word has conditional probability at least $u_0>0$, uniformly by the Perron path law.
 
 **Step B. A good parameter restricts a delayed block.** If there can be a good time, for $\delta$ smaller than half the minimum spacing of distinct elements of $P$, there is a unique $c_0\in P$ with $|a-c_0|\le\delta$. Set
 $$

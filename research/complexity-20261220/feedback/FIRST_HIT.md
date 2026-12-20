@@ -155,7 +155,7 @@ Here is a stronger readout. It requires the same switch and common-block inputs 
 - on YES, $\tau_T,\tau_U\le n+n^\alpha$,
 - on NO, every state through $c_Tn$ shortcuts or $c_U n$ ordinary steps exceeds $2^{\beta n}$, for some $\beta>0$ depending only on $c_T,c_U$.
 
-Moreover after $o(n)$ initial shortcut steps there is a prescribed interval of $n-o(n)$ steps which consists entirely of halvings on YES and entirely of odd departures on NO. Thus the separation holds on ordinary positive inputs despite practically the whole remaining binary length carrying a constant parity symbol. To require the interval strictly shorter than $n$, we may truncate it by $o(n)$.
+Moreover after $o(n)$ initial shortcut steps there is a prescribed interval of $n-o(n)$ steps which consists entirely of halvings on YES and entirely of odd departures on NO. The fraction of the first $n$ shortcut positions covered by this interval tends to one. To require the interval strictly shorter than $n$, we may truncate it by $o(n)$.
 
 **Variant without any common-block input.** Use only the switch construction or only the three fixed instructions for the respective L or NC¹ statements. Replace the YES condition by reaching $[1,2^{n^\alpha}]$ by time $n+n^\alpha$ under both clocks. Keep all NO and opposite-parity conclusions. This is a decision about a fall to subexponential size.
 
@@ -211,7 +211,7 @@ with infinity allowed.
 | Shortcut | $\le n^\alpha$ | $>(\log_2 3-\lambda)n$ | $\le n+n^\alpha$ | $>(1+\log_2 3-\lambda)n$ |
 | Ordinary | $\le n^\alpha$ | $>(1+\log_2 3-\lambda)n$ | $\le n+n^\alpha$ | $>(2+\log_2 3-\lambda)n$ |
 
-The two first-descent columns by themselves require **only the switch compiler** for L-hardness, or only the three-instruction construction for NC¹-hardness. They do not use any density or block synchronization statement. With these same weaker inputs one can also retain the NO first-hit estimates and guarantee that YES reaches a state below $2^{n^\alpha}$ by $n+n^\alpha$.
+The two first-descent columns by themselves require **only the switch compiler** for L-hardness, or only the three-instruction construction for NC¹-hardness. They do not use a predecessor density or common-block theorem. With these same weaker inputs one can also retain the NO first-hit estimates and guarantee that YES reaches a state below $2^{n^\alpha}$ by $n+n^\alpha$.
 
 **Proof.** Take the consecutive records of Section 6, with clock $K$, common odd count $s$, and accepting numerator $E$. Put $r=2K$. We will enter the program after $r$ odd steps, at an integer $Y$ with $Y+1$ divisible by $3^r$. Enlarge the block parameter to $t=2(K+r)+8$ and use the Section 6 choice of $p$ with $R$ enlarged to include $r$. Choose
 $$
@@ -256,3 +256,21 @@ For the polynomial-width construction the [spacing argument of REDUCTION §6](..
 In more detail, the compiler writes $B=B_*+\sum_j z_j 2^{t_j}3^{-a_j}$ with $z_j$ a control bit or its complement and all other quantities known from advice. The position and exponent spacings give $2^{t_{j+1}-t_j}\ge16\cdot3^{a_{j+1}-a_j}$ with nondecreasing $a_j$. Bit $t_j$ of $3^{a_j}(Y-B_*)$ recovers $z_j$. The earlier contributions are nonnegative integers totaling less than $2^{t_j}$ and later contributions vanish modulo $2^{t_j+1}$. The extra optional output exchange has known orientation as well.
 
 The stated TC⁰ arithmetic can be evaluated with logarithmic work space and polynomial advice. One can then follow the swaps using a label and instruction counter. To keep source lengths distinguishable, enlarge the polynomial $p$ so that its increments dominate a polynomial bound for all length errors $|n-p|=O(R)$ at consecutive source lengths. This does not affect the congruence selection or asymptotic inequalities. Thus on the promise of **valid encodings of one fixed complete logspace source problem**, the two answers in Section 7 are also in L/poly under the compiler and spacing assumptions. The upper bound does not apply to arbitrary integers even when they satisfy the numerical promises.
+
+## 9. At the input-length checkpoint the two heights approach opposite extremes
+
+For every canonical $n$-bit input, write $Q_n$ for the first $n$ shortcut odd departures counted with multiplicity. The shift formula gives
+$$
+      3^{Q_n}/2\le T^n X<\tfrac43\,3^{Q_n},\qquad
+      1\le T^n X\le 3^n-1.
+$$
+Indeed the multiplicative term is $3^{Q_n} X/2^n$. Dividing the additive correction by $3^{Q_n}$ gives a sum of terms $2^{j-n}3^{-Q_{j+1}}$ over odd positions $j<n$, totaling less than $1/3$. For the second upper bound use $T(z)+1\le(3/2)(z+1)$ and $X+1\le2^n$.
+
+The protected encoding in Section 7 has $n=p+O(R)$ and $R=o(n^\alpha)$. All but $O(R)$ of the first $n$ shortcut positions are in its constant-parity interval. Consequently for all sufficiently large lengths it also gives the promises
+
+| Answer | Odd departures | Height at the bit-length clock |
+|---|---|---|
+| YES | $Q_n\le n^\alpha$ | $\log_2 T^n X\le n^\alpha$ |
+| NO | $Q_n\ge n-n^\alpha$ | $\log_2 T^n X\ge n\log_2 3-n^\alpha$ |
+
+These bounds require only the compiler and padding, with no fast common block. They locate the role of the first $n$ bits in the long survival proof. Even the maximum possible height $3^n-1$ at this checkpoint could certify at most about $n\log_2 3$ further steps before a hit of 1 using only the factor-of-two decrease bound. Section 7 approaches this limit of that particular argument. No bound on the true maximum stopping time follows.

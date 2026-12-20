@@ -39,10 +39,9 @@ odd. The bit is a sufficient test for losing protected status.
 The unrestricted test $Q(w)>q$ allows *other* savings too, and
 the bound below does not cover that disjunction.
 
-This is a lower bound on remembering a single observed tape
-for an exact decision. It leaves open ordinary random-access
-speedups, bounded
-error, and the eventual fate of any fixed positive orbit.
+These are lower bounds for exact streaming decisions. They
+leave open random-access speedups, bounded error and the
+eventual fate of any fixed positive orbit.
 
 ## 1. Pair representation
 
@@ -259,8 +258,8 @@ is between $K's$ and $K''s$ for an absolute $K''$ since
 $h=O(m)$ and the earlier construction allowed $K's$ extra
 bits after the tie. The distinguished agreement still occurs
 with probability at least $3/4$. The probability of any
-other gap hitting zero is at most
-$N\exp(-\delta^2s/(8K''))$ by the bounded-increment
+other gap dropping below $\delta s/4$ is at most
+$N\exp(-\delta^2s/(32K''))$ by the bounded-increment
 martingale inequality stopped at zero. Fix $\eta$ so small
 that both exponential union bounds tend to zero. No
 independence between partners is required. This proves the
@@ -295,7 +294,7 @@ The ratio $(A+R_A)/(B+R_B)$ lies strictly between one and
 nine, so the only possible power of three is three.
 
 Use the choice of j from §2 and the same cut length
-$l=6+2j+m$. Restrict u to weight $a=\lfloor m/2\rfloor$.
+$l=6+2j+m$. Restrict u to weight $a=\lfloor m/4\rfloor$.
 For each such u there is a unique $B_0\in[0,2^l)$ yielding
 the specified l-bit **A tape**, since $B_0\mapsto3B_0+2$
 has odd slope and the parity coding is bijective on residues.
@@ -309,9 +308,11 @@ Keep a largest group with both c and the partner block weight b
 fixed. There are at least
 $$
         \frac{\binom m a}{4\cdot3^{a+2}(m+1)}
-          =2^{(1-\frac12\log_2 3)m-O(\log m)}
+          =2^{m\log_2(4/3)-O(\log m)}
 $$
-members. For those low prefixes, writing $B=B_0+2^l U$,
+members, by the binomial estimate and
+$H_2(1/4)-(\log_2 3)/4=\log_2(4/3)$.
+For those low prefixes, writing $B=B_0+2^l U$,
 we have **identically the same actual value**
 $$
              T^l(3B+2)=c+3^{a+3}U .
@@ -336,7 +337,45 @@ both trajectories using $O(h)$ bits, giving the matching
 one-pass order. Nothing here bounds parallel time or general
 random-access computation.
 
-## 7. Independent finite checks
+## 7. A linear output gap for a single ordinary trajectory
+
+The same submatrix works for questions about B alone. In
+§5 all off-diagonal signed partner gaps finish at least
+$\delta s/4$. In §6 the actual path of $A=3B+2$ has
+**identical final value and odd count across each column**,
+since the prefix weight, the value at the cut and all
+subsequent values are identical. The adjusted partner count
+is $p_h(B)-1$. If $B_{ji}$ denotes row j and column i, this
+proves for every $j\ne i$
+$$
+             p_h(B_{ji})\ge p_h(B_{ii})+\delta s/4.
+$$
+
+The same separation holds for the output bit lengths up to
+absolute constants. Indeed the formula in §6 implies
+$$
+               3^{p_h(B)}\le T^h B<3^{p_h(B)+1}.
+$$
+Thus all off-diagonal output lengths in column i exceed the
+diagonal length there by at least
+$(\delta s/4-1)\log_2 3-1$. Keep a largest set of indices
+sharing **both** diagonal odd count and diagonal output length.
+This costs only a factor $O(h^2)$. We still have exponentially
+many indices with some common diagonal count k and length l,
+and the off-diagonal counts and lengths are at least
+$k+\rho h$ and $l+\rho h$, respectively, for a fixed
+$\rho>0$ and all sufficiently large h. These k and l may
+vary with h.
+
+In particular the passes-times-state bound holds for estimating
+either quantity even to additive error $\rho h/4$ when the
+answer is returned from the final state. A threshold separates
+all diagonal from all off-diagonal estimates. The communication
+lower bound at fixed h may use this threshold as advice. See
+[the one-tape corollary](TAPE.md) for the corresponding
+quadratic time result.
+
+## 8. Independent finite checks
 
 Run `python -B -O check_stream.py`. It checks the pair
 recognizer against the signed decoder at all words through
@@ -360,4 +399,26 @@ particular deterministic choices tested, followed by direct
 decoder checks of each acceptance and rejection. The proof
 uses the probabilistic existence argument of §§3–4 and makes
 no general claim for those deterministic choices.
+
+
+Run `python -B -O check_binary.py` for the raw input transfer.
+It enumerates the indicated fixed-weight blocks, chooses a
+common endpoint and count group, and constructs a column for
+each selected row. The code uses particular deterministic
+choices at these small examples and five times the gap for the
+suffix length. It directly runs the **ordinary integer** pair
+for every entry of the resulting matrix and requires that it
+be exactly the identity.
+
+The last two columns give minimum off-diagonal excess over
+the diagonal of the same column, using only the B trajectory.
+
+| m | h | Low bits l | Identity size | Odd count gap | Output length gap |
+|---:|---:|---:|---:|---:|---:|
+| 12 | 1377 | 402 | 2 | 485 | 768 |
+| 16 | 1839 | 534 | 3 | 625 | 990 |
+| 20 | 2286 | 666 | 5 | 775 | 1228 |
+| 24 | 2753 | 798 | 9 | 930 | 1474 |
+
+These are witnesses, with no optimality claim on dimensions.
 

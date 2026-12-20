@@ -1,0 +1,63 @@
+"""Reproduce this directory's finite tests. Python 3.10+, no network.
+
+Run without options for the self-contained Python checks. Use --table with
+the pinned A5 CSV and --lean with the Mathlib v4.24.0 environment activated.
+"""
+import argparse
+from hashlib import sha256
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parent
+CHECKS = """
+sources/cycles/replay.py
+descent/check_collatz_descent.py
+feedback/check_feedback.py
+feedback/check_first_hit.py
+growth/check_beyond.py
+growth/check_full.py
+growth/check_linear.py
+growth/check_synchronous.py
+growth/check_xor.py
+incoming/check_binary.py
+incoming/check_incoming.py
+incoming/check_signed.py
+incoming/check_stream.py
+programs/check_periods.py
+programs/check_reset.py
+programs/check_sensitivity.py
+space/check_after.py
+space/check_communication.py
+space/check_cut.py
+space/check_gap.py
+space/check_inner.py
+space/check_records.py
+space/check_survivors.py
+""".split()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--table", type=Path)
+    parser.add_argument("--lean", action="store_true")
+    args = parser.parse_args()
+    if sys.version_info < (3, 10):
+        parser.error("Python 3.10 or later required")
+    python = [sys.executable, "-B"]
+    commands = [python+[s] for s in CHECKS]
+    if args.table:
+        data = args.table.read_text(encoding="utf8").strip().encode()
+        if sha256(data).hexdigest() != "1796ae43f06f5bfe2f214c4fdb9d20d7ad8cc6dbe54c328975765a08e3dda023":
+            parser.error("table does not match the pinned Stérin source")
+        commands.append(python+["descent/replay_table.py", str(args.table.resolve())])
+    if args.lean:
+        commands += [["lean", "lean/"+s+".lean"] for s in ("Readout", "LastEntrance")]
+    for i, cmd in enumerate(commands, 1):
+        print(f"\n[{i}/{len(commands)}] " + " ".join(cmd), flush=True)
+        subprocess.run(cmd, cwd=ROOT, check=True)
+    print(f"\nPassed {len(commands)} commands including {len(CHECKS)} self-contained Python replays.")
+
+
+if __name__ == "__main__":
+    main()

@@ -15,7 +15,7 @@ Allow $J=\infty$, meaning that a smaller launch can run for **arbitrarily many s
    $$
         G(n,n,\infty)\ge 2^{Hn}/n^{O(1)} .
    $$
-   This statement needs no extension lemma from Beyond.
+   This statement needs no extension lemma from Beyond. [Uniform tail](TAIL.md) improves it to a constant fraction of all the growth survivors, of order $2^{Hn}(1+n)^{-3/2}$.
 2. For **every** $t_n=n+o(n)$ with $t_n\ge n$,
    $$
                   \log_2 G(n,t_n,\infty)=Hn+o(n).
@@ -93,3 +93,13 @@ $$
 on the allowed range. At $r=0$ the prefix is empty. Summing over the possible counts proves the bound $2^{rH+2\zeta L+o(n)}$.
 
 For complementary lower estimates at proportional extensions, [Biased initial segment](../logspace_audit/BEYOND.md) studies growth without the merger test. The full exponential rate for a fixed positive extension remains open here.
+
+
+## 3. Matching linear cost at small proportional extensions
+
+By [Linear](LINEAR.md), for $t=n+\lfloor cn\rfloor$ and all sufficiently small fixed $c>0$, the earlier-arrival set $B$ in §1 has size at least $2^{(H-Cc-o(1))n}$ for an absolute $C$. Shrink the permitted range of $c$ so $H-Cc>\zeta$. Neither the polynomial loss of (1) nor the removal of $O(n2^{\zeta n})$ terminals changes this lower rate. Combining with §2 gives
+$$
+ H-Cc\ \le\ \liminf_n n^{-1}\log_2 G(n,t,\infty)
+ \ \le\ \limsup_n n^{-1}\log_2 G(n,t,0)\ \le\ H-2(H-\zeta)c .
+$$
+Thus the cost in the growth exponent has linear order in $c$ near zero, even with an unlimited incoming clock. The statement concerns lower and upper limits and does not assume that the exact rate exists.

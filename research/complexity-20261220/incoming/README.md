@@ -11,19 +11,30 @@ $4/3$ if and only if every positive orbit reaches 1.
 
 **Exact family.** [The signed test](SIGNED.md) decides all smaller
 meetings of bounded odd count and unrestricted time after a long
-odd run, for every suffix of up to a twelfth of the preceding run
-minus one (precisely, $12h\le v_2(x+1)-1$). It also decides
+odd run, for every suffix satisfying $12h\le v_2(x+1)-1$. It also decides
 which launches still maximize the intercept in this window.
 [The savings theorem](SAVINGS.md) gives a sharp
 $\Theta(h^{-1/2})$ proportion surviving and a mean
 $\Theta(\sqrt h)$ saving in the initial run by relating signed
-collisions to Leen's synchronization estimate. [The streaming lower bound](STREAM.md) shows that deciding a
+collisions to Leen's synchronization estimate.
+
+**Complexity.** [The streaming lower bound](STREAM.md) shows that deciding a
 specified one-step saving from the observed suffix needs linear
 memory in a deterministic, chronological, single pass. It also
 yields a linear lower bound on passes times state bits, even with
-nondeterministic acceptance. The
+nondeterministic acceptance. The same bounds hold for the
+ordinary binary-input decision $T^h(B)=T^h(3B+2)$ on an
+$(h+1)$-bit positive integer, in either bit order. The
 larger disjunction over all possible savings remains open in
-this model. These notes are proposals for review.
+this model.
+
+**Time on one tape.** [The crossing argument](TAPE.md)
+gives a tight $\Theta(n^2)$ worst-case time for computing
+$T^{n-1}(B)$ from an n-bit positive integer on a one-head
+single-tape machine. It covers even estimates of the odd count or output
+bit length with additive error at most $\epsilon n$ for some
+absolute $\epsilon>0$. Random-access time and bounded-error algorithms
+are outside this argument. These notes are proposals for review.
 
 The starting point is [Banthia's use of competing short incoming
 histories](../sources/cycles/README.md). We let the depth go to infinity,

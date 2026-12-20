@@ -7,7 +7,7 @@ $$
  &T^i(x)\ne T^j(m) &&(0<m<x,\ 0\le i\le n-r,\ 0\le j\le n)
  \end{split}                                                       \tag{1}
 $$
-is $\asymp 2^{hn} n^{-3/2}$, where $h=h_2(\log_3 2)$. Only the distinguished arm reserves a constant number of steps. The other can use the full bit length. This is the **same order** as for the first line alone with this fixed r.
+is $\asymp 2^{hn} n^{-3/2}$, where $h=h_2(\log_3 2)$. Only the distinguished arm reserves a constant number of steps. The other can use the full bit length. This is the **same order** as for the first line alone with this fixed r. Sections 4–5 remove the competitor deadline entirely and give uniform bounds at every earlier target date.
 
 Use [Two clocks](TWO_CLOCKS.md) and the sharper [critical record estimate](../logspace_audit/SHARP.md) with its indicated ballot bound. This argument selects large fixed constants without optimizing them. As in [Full clocks](FULL_CLOCKS.md), we use the fixed-logarithm estimate for 2 and 3.
 
@@ -37,7 +37,7 @@ $$
         =\Gamma^{-d}\rho^{(S_l(m)-S_t(x))/\lambda}
         =[2(1-p)]^{-d}\rho^b.                                    \tag{2}
 $$
-By the last expression and $b>pd$, this ratio is at most one, including $d<0$. The total charge to $m<n^A$ is therefore negligible.
+The first expression gives a ratio at most one for $d\ge0$. For $d<0$ use the last expression and $b>K\ge0$. The total charge to $m<n^A$ is therefore negligible.
 
 For larger m use the positive word bound of §1. For $d\ge0$ the charge is bounded by
 $$
@@ -79,3 +79,49 @@ $$
           \sum_{D>D_0}(1+L_D)^3 D^{-3/2}\right).
 $$
 First choose $D_0$ so this is at most one quarter of (3). Next choose r sufficiently large to make the charges of order $O((1+D_0)2^{hn}n^{-3/2})$ at most another quarter of (3), using the factor $2^{(1-h)r}$ in (3). This proves the lower bound, and §1 gives the matching upper bound for the fixed r.
+
+## 4. Removing the competitor deadline
+
+In fact the theorem holds with **arbitrary $j\ge0$** in (1). Use the last entrance argument of [Transition §1](TRANSITION.md#remove-the-competitor-deadline-entirely), with the reserve now absorbing all costs at the ballot scale. Write $M_n=2^{hn}(1+n)^{-3/2}$. In §3 we may take any sufficiently large fixed r and keep at least $c_1 2^{(1-h)r} M_n$ starts, with $c_1>0$ independent of r.
+
+First discard x not falling strictly below $x/2$ by date n. These cost $O(M_n)$ uniformly in r. Indeed the correction on these top-octave paths has log $O(n/x)$, so all prefix scores through n are at least $-2$. The same ballot bound with initial height two, summed against $\rho^{a/\lambda}$ over terminal bands $[a,a+1)$ for integers $a\ge-2$, gives this count.
+
+If any remaining x admits a smaller competitor at any clock, advance to the target date t of x. Take w the last value below x on the incoming trajectory before this meeting at $T^t(x)$. Since $T(w)\le2w$, we have $x/2\le w<x$. Its own arrival time j exceeds n by the test already passed. All its positive dates through j have height at least x. Thus w is one of $O(M_n)$ possible starts by the length-n positive-word count, since $w\ge 2^{n-2}$. Let $D(w)$ denote its first strict drop below w. The orbit of x drops below $x/2\le w$ by date n, necessarily after t. Thus
+$$
+                           1\le D(w)-j\le r .
+$$
+For each w there are at most r possible arrival dates. Each pair $(w,j)$ determines at most one retained x by the injectivity of $T^t$ on that set. Hence the additional cost is $O(r M_n)$, with absolute implied constant. Increase the fixed r so that the exponential factor $2^{(1-h)r}$ absorbs both costs. This proves the extension on the exact top octave, with the same order of magnitude.
+
+By extending meetings to t, the new conclusion says each retained x is the least positive ancestor of $T^t(x)$ over **all finite depths**. This assertion concerns one target date $t=n-r$ per launch.
+
+## 5. Uniform version for all earlier target dates
+
+There is an absolute integer $r_0$ such that, uniformly for $1\le t\le n-r_0$, the number of n-bit x passing (1) with target date t in place of $n-r$ and **no upper bound on j** is
+$$
+                     \asymp 2^{n-(1-h)t}(1+t)^{-3/2} .             \tag{4}
+$$
+Here n must be sufficiently large. This gives the exact order of the count for every weaker merger test combined with the same strict growth requirement, by the upper bound in §1.
+
+To check uniformity, put $r=n-t\ge r_0$. First take t larger than the absolute threshold for the estimate from SHARP in §2. All errors in §1 are uniform for $t\le n$. The discrepancy and the two convergent tails of §2 are bounded by a constant times $(1+t)^{-3/2}$ times a quantity tending to zero as $r_0$ grows, uniformly for $r\ge r_0$. The small-start error $O_H(n^{A+1}p^n)$ is negligible even compared with $(1+n)^{-3/2}$. Thus (3) holds uniformly.
+
+In §3 the ballot estimate on x is relative to the right side of (4) with absolute constants. Choose $D_0$ first as there. All other charges in §§3–4 together cost $O((1+D_0+r)M_n)$, using the same length-n ballot estimate regardless of t. The ratio
+$$
+              \frac{M_n}{2^{n-(1-h)t}(1+t)^{-3/2}}
+                   = 2^{-(1-h)r}\left(\frac{1+t}{1+n}\right)^{3/2}
+                   \le 2^{-(1-h)r}
+$$
+shows that increasing $r_0$ absorbs these charges simultaneously for every $r\ge r_0$. Finally, for bounded t below the absolute threshold, apply the lower bound at that threshold and use monotonicity in t, with the trivial upper bound $2^n$. This proves (4).
+
+## 6. Local version within the octave
+
+There are absolute $\kappa>0$ and $r_1$ such that for $1\le t\le n-r_1$ and **every** interval I of consecutive n-bit integers with $|I|\ge 2^{n-\kappa(n-t)}$, the count in §5 restricted to I is
+$$
+                      \asymp |I|\,2^{-(1-h)t}(1+t)^{-3/2}.         \tag{5}
+$$
+All constants are independent of the interval and the two lengths, for sufficiently large n.
+
+First fix the upper s digits, including the leading one, with $1\le s\le\kappa_0 r$, $r=n-t$, for a sufficiently small absolute $\kappa_0>0$. This gives an aligned interval of length $2^{n-s}$. The $W_t$ mass of every parity event through time t is multiplied by exactly $2^{-s}$ when restricted to the interval, since $r\ge s$. This applies to the upper bound, to the initial positive-word and bounded-score restriction, and to the direct ballot charge on x at the end of §3. For the restricted comparison in §2, inside each parity class the discrepancy is now at most $3^K2^{-(r-s)}$, still exponentially small in r for $\kappa_0<1-\lambda/3$. Thus the lower mass before the other charges is $\gg 2^{-s}(1+t)^{-3/2}$ for t above the absolute threshold used in §5.
+
+The discarded tails in §2 cost $O_H(2^{-c r}(1+t)^{-3/2})$ even without restricting the upper digits, for some absolute $c>0$. Indeed in the first convergent series either d or a exceeds $(\lambda K-1)/2$, so one of the two geometric decays gives an exponential tail after absorbing the polynomial factors. In the second series put $a=e+b$. The factors in e then decay as $(\Gamma\rho^{1/\lambda})^e$ up to a polynomial, and $b>\lambda K-1$ supplies the exponential tail. Choose $\kappa_0<c$ and also $\kappa_0<-\log_2 p$ to absorb the small-start error $O_H(n^{A+1}p^n)$. The remaining unrestricted charges of §§3–4 are $O((1+D_0+r)M_n)$ as in §5. Relative to the claimed lower count their cost is $O((1+D_0+r)2^{s-(1-h)r})$, so take $\kappa_0<1-h$ as well. This proves (5) on the aligned intervals by choosing $D_0$ and then $r_1$ large.
+
+Finally take $\kappa=\kappa_0/4$. Any interval of the stated length contains an aligned interval of length greater than $|I|/4$, by using the largest power of two at most $|I|/2$. Its number of fixed digits is at most $\kappa r+2\le\kappa_0 r/2$ for large $r_1$. For bounded t below the absolute threshold apply the aligned lower estimate at that threshold, which still allows these fixed digits for large n. The upper bound also follows directly by counting the lifts of each length-t parity class into I, at most $|I|2^{-t}+1\le2|I|2^{-t}$. This proves (5).

@@ -22,7 +22,7 @@ lemma add_run (x i j : ℕ) : run F x (i+j) = run F (run F x i) j := by
   | succ j ih => rw [← Nat.add_assoc, run, run, ih]
 
 def Safe (F : ℕ → ℕ) (x t B : ℕ) : Prop :=
-  ∀ m, 0 < m → m < x → ∀ i, i ≤ t → ∀ j, j ≤ B → run F m j ≠ run F x i
+  ∀ m, 0 < m → m < x → ∀ j, j ≤ B → run F m j ≠ run F x t
 
 def Reached (F : ℕ → ℕ) (x t : ℕ) : Prop :=
   ∃ m, 0 < m ∧ m < x ∧ ∃ j, run F m j = run F x t
@@ -86,7 +86,7 @@ theorem certificate {x t B K : ℕ} (pos : ∀ w, 0 < w → 0 < F w)
   rw [eq] at e
   have hb : B < r := by
     by_contra! hu
-    exact safe w hw hsmall t le_rfl r hu e
+    exact safe w hw hsmall r hu e
   have h2 := hall 1 (by decide) hr
   change x ≤ F w at h2
   have bound := le_trans h2 (bounded w)
@@ -133,12 +133,12 @@ theorem unique {x y t B K w d : ℕ} (ht : t ≤ B)
   subst s
   have e := er.symm.trans es
   rcases lt_trichotomy x y with h|h|h
-  · exact False.elim (sy x (by omega) h t le_rfl t ht e)
+  · exact False.elim (sy x (by omega) h t ht e)
   · exact h
-  · exact False.elim (sx y (by omega) h t le_rfl t ht e.symm)
+  · exact False.elim (sx y (by omega) h t ht e.symm)
 
 
-/-- All targets in X pass through clock t against B, yet admit a
+/-- All targets in X pass through clock t against B, yet have a
 partner with no time limit. They drop by a factor greater than two by K.
 W contains all possible long-lived launches in the specified interval. -/
 theorem count {t B K N : ℕ} (X W : Finset ℕ) (ht : t ≤ B)
@@ -191,5 +191,7 @@ theorem shortcut_count {t B K N : ℕ} (X W : Finset ℕ) (ht : t ≤ B)
 #print axioms certificate
 #print axioms unique
 #print axioms shortcut_count
+
+
 
 end LastEntrance

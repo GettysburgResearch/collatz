@@ -24,6 +24,8 @@ on survivors requires $\Omega_\delta(n)$ bits of bounded-error randomized commun
 
 We use the proposed [post-horizon estimate](../growth/TRANSITION.md#2-a-variable-length-prefix-before-the-two-digit-contributions), [terminal-record lemma](../growth/RECORDS.md#1-endpoint-histories-and-records), the counting strategy of [Two clocks](../growth/TWO_CLOCKS.md), and [the contiguous-cut construction](CUT.md). The post-horizon estimate and the cut construction use the $p$-adic Subspace Theorem, making the threshold ineffective. Section 7 gives an alternative for queries without this Diophantine ingredient when the smaller partner is allowed through step $r$. The result concerns finite decisions. It does not imply that the trajectory must be followed sequentially, or assert hardness on a positive fraction of survivors. The constants in the lower bounds can be very small. A promised algorithm receives just the binary input. It need not decide whether the promise holds.
 
+The [stronger finite version](#9-both-outcomes-finite-including-decisions-beyond-the-bit-length) gives two separated finite descent windows, including a choice where **both** are beyond the bit length, and complexity reductions on the same promise.
+
 ## 2. Notation and parameters
 
 For a parity word $w$ of length $i$ with $q$ ones write
@@ -206,3 +208,119 @@ Now $q$ depends on both parties. For fixed $x,y$, the same injective count (7) h
 The launch has fixed low digits and $q=H_J+v$, where $H_J$ is the interval start and $v$ is a sum of two local shares modulo $M$ by the Chinese remainder theorem. A polynomial of degree $E\ge1$ bounded by two on the full cube restricts to a polynomial on the $h+b$ binary digits of $q$ with cyclic Fourier norm at most $2^{O(E\log(en/E))}$ by [LATEGAP §2](LATEGAP.md#2-a-degree-bound-for-addition-of-locally-supplied-residues). Restricting to $q=H_J+v$ and taking the cyclic Fourier norm modulo $M$ costs at most a further $O(1+\log M)$ factor. Indeed each old character restricts to a constant phase times $e^{2\pi i\theta v}$, whose normalized Fourier coefficients modulo $M$ are bounded by $\min(1,1/(2M\|\theta-j/M\|))$ by the geometric series, using one at zero distance. Sum by distance on the circle.
 
 Correlation with the inner-product matrix forces norm at least $(1-\epsilon)2^{d/2}$ for error $\epsilon<1$, as in [LATEGAP §3](LATEGAP.md#3-apply-the-inner-product-correlation). Hence $E=\Omega_\delta(n)$. This includes quantum query algorithms, whose expected signs are bounded everywhere even when their success guarantee is confined to promised inputs. This alternative alone provides no contiguous communication bound.
+
+## 8. Finite replay
+
+Run `python3 -B check_survivors.py` here. Two checks separate the merger argument from the large program.
+
+* At toy lengths 9, 12, 15, the script enumerates all ternary test histories through the bit length and follows every smaller ordinary start to the cycle. Of 389 starts satisfying the restricted comparison and the chosen score bounds, 85 lose to bounded mergers of §4a, 21 lose only when longer clocks are examined and 283 have no smaller partner. The check verifies the last-below-start replacement and the reduction of all target dates to one endpoint. These examples use $r=n-\lfloor n/3\rfloor$ and $b=\lfloor n/6\rfloor$, outside the asymptotic choices.
+* A scaled two-by-two example reuses [the CUT low digits](check_cut.py) with a shorter signal and adds 3,183 free lift bits. It fixes the high quotient modulo $3^{1988}$ in both columns, tests the binary program and all tail count inequalities and iterates the resulting 15,238-bit starts. The early descent is at step 13,045 and the other three remain above launch through step 15,302. This example does not test the absence of smaller partners at that size.
+
+Neither computation verifies the asymptotic entropy or communication bounds.
+
+## 9. Both outcomes finite, including decisions beyond the bit length
+
+This strengthening combines [AFTER](AFTER.md) with the unlimited-clock argument above. It does not require certifying any particular large example as a survivor. The parameters in §2 are adjusted here. Use the **same survivor promise (1)** and $b=\lfloor Bn\rfloor$ for a sufficiently small constant $B>0$ depending on $\delta$. Choose either row of the following table. All time entries show the offset from $n$, in units of $b$.
+
+| Choice | Early first descent | Late first descent | Decision date |
+|---|---|---|---|
+| I | $(-.003,-.001)$ | $(.001,.014)$ | $0$ |
+| II | $(.002,.004)$ | $(.006,.014)$ | $.005$ |
+
+Round the decision date down. The height there is below $2^{-.0002b}X$ in the early case and above $2^{.0002b}X$ in the late case. All earlier positive times up to the lower endpoint of the relevant descent window have height strictly above $X$.
+
+For **each** choice the communication, sequential and degree bounds of §1 still apply. Even strict sign representation, with no margin requirement, needs degree $\Omega_\delta(n)$ and $2^{\Omega_\delta(n)}$ monomials. Independently, the distinction is NC¹-hard under nonuniform TC⁰ reductions. With the proposed [polynomial-width switch lemma](../programs/PHYSICAL.md) it is **L-hard** under those reductions. These reductions need advice whose existence is shown by counting. There is no claim of efficient certification of that advice.
+
+### 9a. Revised scales and programs
+
+Use $n,b,t,K,r$ as before. Take
+$$
+ .001 b\le h\le .0011b,\qquad k=t-h,\qquad
+ F=\lfloor .015 b\rfloor,\qquad
+ D=2\lfloor(1-10^{-9})F/2\rfloor,\qquad L=k-D .
+$$
+Here $D$ is **larger** than $h$. We will need two different estimates for low words. Set $\beta=-.00035$ in I and $\beta=.0007$ in II. Use an $h$-step program with $U$ odd steps on early instances and $U+e$ on late instances, with
+$$
+              U\le 10^{-6} b,\qquad .00049 b\le e\le h .
+$$
+Here $U$ denotes the program count only and is fixed across instances. Use the same complete intervals as in §5. The required cut residue modulo $2^h$ is denoted by $a$.
+
+* For the separated inner product use $d=\lfloor10^{-10}b\rfloor$, $m=13d$ and $a=f(x)+g(y)$ as in §5. Here $U=34m$, $e=h-59m$.
+* For the complexity reductions use the program of [REDUCTION §§2–3](../programs/REDUCTION.md). For a source length $a_0$, choose $n$ polynomially large so $a_0\le10^{-10}b$ and its physical length before the signed readout is $m'\le10^{-6}b$. Take $p'=h-m'\ge32m'$. Then $U\le m'$ and $e\ge(p'-2m')/2$ by that note's signed integer estimate. The residue $a$ is computed by its nonuniform TC⁰ encoder. Its constant-width version from the three checked rows suffices for NC¹, and the L version uses the stated switch input.
+
+Round $s$ to the nearest integer to $(t+\mu b+\beta b)/\alpha-U$. Force the same counts $s-D/2,D/2$ in the first $L$ and next $D$ positions. Then
+$$
+  S_k=\mu b+\beta b+h-\alpha U+O(1),\qquad S_L=S_k+\mu D<.214 b .
+$$
+Also $S_k-h>.20 b$. Apply §3 through $L$ with this new $S_L$. The same Taylor estimate (4) holds, taking $B$ smaller if necessary. Use balanced words $v$ as in §5 for the next $D$ digits. Every suffix of such a word has multiplier at most one, so the score on this part is at least $S_k$. Thus (3) holds through $t$ even allowing $h$ arbitrary departures after $k$. This use of the suffix bound replaces the earlier crude $S_L-D-h$ bound. In particular the entire unlimited-clock argument of §4 applies.
+
+### 9b. Joint separation of the two sources of future digits
+
+Fix the length-$L$ prefix $A$. As in §5 let $a_v,R_v$ be the low launch and its cut state and write $a_v=a_*+2^L z_v$, $0\le z_v<2^D$. We use two facts.
+
+1. Any one residue $R_v\bmod2^h$ occurs at most $2^{D-(1-10^{-9})h+O(1)}$ times.
+2. For $v$ and $0\le q<2^{h+b}$ varying **jointly**, all
+$$
+                   R_v+3^s q\pmod{2^{h+b+F}}
+$$
+are distinct.
+
+For the first, two words in a fiber yield a difference of numerators $C=D(v)-D(v')$ with $0<|C|<2^D$ and $2^{D+h}\mid3^s(z_v-z_{v'})+C$. If $|C|\le2^{(1-10^{-9})h}$, the product in [CUT §1](CUT.md#1-the-diophantine-observation) is at most $2^{-10^{-9}h}$. The height is $2^{O_\delta(h)}$ and the ratio of coordinates grows without bound, an impossibility for all sufficiently large $n$ by that proof. Thus numerators are separated by more than $2^{(1-10^{-9})h}$ in an interval of width $2^D$.
+
+For the second, a collision with equal $v$ trivially forces equal $q$. Otherwise put
+$$
+                  z=z_v-z_{v'}+2^D(q-q').
+$$
+This is nonzero, $|z|<2^{D+h+b}$ and
+$$
+                     2^{D+h+b+F}\mid 3^s z+C .
+$$
+The product is at most $2^{D-F}\le2^{-10^{-9}F}$. Again the height is $2^{O_\delta(F)}$ and the coordinate ratio diverges since $\alpha s-D\to\infty$. The same argument finishes. This joint separation lets the $b$ unprescribed upper digits and the balanced block supply $b+F$ steps of tail control.
+
+### 9c. The common choices
+
+For inner product take tuples $(A,v,c_3,J)$ exactly as in §5, with $c_2=R_v-f(x)\bmod 2^h$. For the reductions use the same tuples and choose $q$ in interval $J$ with
+$$
+         q\equiv 3^{-s}(a-R_v)\pmod{2^h},\qquad
+         q\equiv c_3\pmod{3^K}.
+$$
+For each fixed pair or instance, the launch $a_v+2^k q$ still determines the tuple. The lower bound (7) counts tuples passing the good-residue test, and goodness is independent of column or instance at fixed tuple. In the comparison to (5) retain the term $+D$ in (7). The excess per $b$ is at least
+$$
+      1-H_0-.0011-.001-\kappa(.214-.19)-o(1)>.03
+$$
+since $(1-H_0)D\ge0$. The surviving tuples can therefore pay for a union over all columns for each row, or all source instances.
+
+It remains to control tail counts for $b+F$ steps instead of $b$. Demand
+$$
+        |Q_{t+j}(X)-Q_t(X)-j/2|\le .00004 b
+                     \qquad(0\le j\le b+F).                     \tag{8}
+$$
+At fixed $A$ and fixed instance or pair, by §9b the chosen tuples give distinct lifts of $a$ to $h+b+F$ digits at the cut. Indeed $q$ recovers $(c_3,J)$. All possible lifts of $a$ induce all $b+F$ tail words once, since the coefficient on the upper digits after $h$ steps is odd. Thus the number of failing tuples for this $A$ is at most
+$$
+            2^{b+F}\,2(b+F)\exp\big(-2(.00004 b)^2/(b+F)\big).
+$$
+The good tuple count per $A$ is at least a positive constant times $2^{D+b}/(D+1)^2$. The relative loss tends to zero even after multiplying by $2^{10^{-10}b}$, since
+$$
+   (F-D)/b\le .015\cdot10^{-9}+o(1),\qquad
+                 2(.00004)^2/(1.015\ln2)>4\cdot10^{-9}.
+$$
+
+For the reductions this gives one common tuple working for the entire source length. Its digits and all needed modular constants are polynomial advice. Chinese remaindering with fixed moduli, reduction to interval $J$ and concatenation are nonuniform TC⁰ by the arithmetic theorem cited in REDUCTION. The encoder does not compute the answer.
+
+For inner product sum over rows and average over common $(A,c_2,c_3,J)$ as in §6. A row may now occur multiple times. Divide by the first multiplicity bound of §9b. This leaves at least
+$$
+          2^{d+D-h-O(\log n)}\,2^{-D+(1-10^{-9})h-O(1)}
+                     =2^{d-10^{-9}h-O(\log n)}
+$$
+distinct rows. Choose any retained $v$ per row. Every column works for it, and column digits depend only on $y$ and the common parameters. Fix the spacer as before. The orthogonal matrix argument gives the communication bounds. [AFTER §5](AFTER.md#5-a-sign-lower-bound-with-no-approximation-hypothesis) gives the strict-sign degree and monomial bounds by repetition and Forster's theorem. That argument applies to §1 as well.
+
+### 9d. Read the finite outcome
+
+For $0\le j\le b+F$ put $z=(j-b)/b$, so $t+j=n+zb$. By (8),
+$$
+        S_{t+j}/b=\beta+\alpha e'/b-\mu z+E,
+      \qquad e'=0\text{ or }e,\qquad |E|<.000064
+$$
+for all large $n$. For example in II the early lower bound through $z=.002$ is $.0007-.208\cdot .002-.000064>0$ and the upper bound at $.004$ is $.0007-.207\cdot .004+.000064<0$. The late bounds at $.006$ and $.014$ are respectively at least $.0007+1.584\cdot .00049-.208\cdot .006-.000064>0$ and at most $.0007+1.585\cdot .0011-.207\cdot .014+.000064<0$. In I the early signed margins at $-.003,-.001$ exceed $.00020,.00007$ and the late margins at $.001,.014$ exceed $.00015,.001$, respectively. At the decision dates the two signed margins exceed $.00026$ in each choice. These strict inequalities absorb rounding of dates. Earlier scores are positive by the same linear lower bound and (3). For all steps through $n+F$ the total additive term is at most $(3/2)^{n+F}$, exponentially smaller than $2^{-.0002b}X$. This proves the intervals and height claims.
+
+**Another finite readout.** The same `check_survivors.py` includes a scaled post-horizon example with $n=14{,}056$, $h=940$, $D=1{,}534$, $b=2{,}340$ and $F=2{,}300$. It checks distinct cut lifts, a common upper quotient residue modulo $3^{1461}$, all tail count deviations at most 50 through $n+F$ and the two height inequalities with factors $2^{\pm30}$ at $n+1{,}150$. The first descents for inputs $(0,0),(0,1),(1,0),(1,1)$ occur at 16,061, 15,825, 15,791 and 14,620. This tests the finite readout and digit arithmetic separately from the survivor property and uses its own scales.
