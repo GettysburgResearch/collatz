@@ -2,6 +2,18 @@
 
 **Exploration, 20 December 2026. PROPOSED, pending independent review.** No solution of Collatz, proof of descent, or exclusion of a cycle or escape is claimed. The [starting note](Collatz-Tate-rank-test.md) was imported unchanged in [the first commit](https://github.com/GettysburgResearch/collatz/commit/2be9cca7e3833d663c7ccba9b3ed36ba7df2550a). It pins the December 19 Tate paper and the analytic inputs for the landing test. The other three investigations below use elementary models inspired by packing, amplification and local intersection. They do not import arithmetic geometry theorems.
 
+## Exact endpoint verification and first descent
+
+[One ordinary descent query](descent/ONE.md) verifies a whole
+list of claimed states at their bit lengths. For longer unary
+times the test takes odd counts too. [A second reduction](descent/SAMPLER.md)
+uses a deterministic batch for proportional gaps in the odd count.
+Both are proposed written proofs. P-hardness remains open.
+[Guard](descent/Guard.lean) proves the cost of a nonzero signed
+integer in a long guard interval. The [replay](descent/check.py)
+checks small examples of packing and sampling. The [combined
+check script](scales/check.sh) runs both topics.
+
 ## Finite dictionaries and a stronger cycle estimate
 
 [The fifth pass](scales/README.md) proposes a uniform obstruction
