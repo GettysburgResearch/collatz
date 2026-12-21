@@ -128,3 +128,74 @@ theorem high (n x : Nat) (h : ∀ j ≤ n, 3 ≤ run x j) :
 #print axioms solid
 #print axioms high
 end ArrivalRows
+
+namespace ArrivalRows
+
+/-- On seeing a nonpositive centered count at time 10m a small state
+    has already occurred. No probabilistic hypothesis is used. -/
+theorem smallBy (x m : Nat) (hx : x < 2^m)
+    (hg : 2 * grade x (10*m) ≤ 10*m) :
+    ∃ i ≤ 10*m, run x i ≤ 2 := by
+  apply Classical.byContradiction
+  intro bad
+  have ha : ∀ i ≤ 10*m, 3 ≤ run x i := by
+    intro i hi
+    exact Nat.le_of_not_gt (fun hl => bad ⟨i, hi, by omega⟩)
+  let q := grade x (10*m)
+  let r := 5*m-q
+  have qr : q+r=5*m := by unfold r q; omega
+  have hq : 2^(10*m)*3^q ≤ 10^q*x := by
+    have p := high _ _ ha
+    have h1 : 1 ≤ run x (10*m) := by have := ha (10*m) (by omega); omega
+    have hp := Nat.mul_le_mul_left (2^(10*m)*3^q) h1
+    rw [Nat.mul_one] at hp
+    exact Nat.le_trans hp p
+  have h2 : 2^(10*m)*3^(5*m) ≤ 10^(5*m)*x := by
+    calc
+      _ = (2^(10*m)*3^q)*3^r := by rw [← qr, Nat.pow_add]; ac_rfl
+      _ ≤ (10^q*x)*10^r := Nat.mul_le_mul hq (Nat.pow_le_pow_left (by decide) r)
+      _ = _ := by rw [← qr, Nat.pow_add]; ac_rfl
+  have h3 : 10^(5*m)*2^m ≤ 2^(10*m)*3^(5*m) := by
+    rw [Nat.pow_mul, Nat.pow_mul, Nat.pow_mul, ← Nat.mul_pow, ← Nat.mul_pow]
+    exact Nat.pow_le_pow_left (by decide) _
+  exact (Nat.not_lt_of_ge (Nat.le_trans h3 h2))
+    (Nat.mul_lt_mul_of_pos_left hx (by exact Nat.pow_pos (by decide)))
+
+private theorem lowTwo (x i : Nat) (h : run x i ≤ 2) :
+    run x (i+2) = run x i ∧ grade x (i+2) ≤ grade x i + 1 := by
+  rw [(append x i 2).1, (append x i 2).2]
+  have hcases : run x i = 0 ∨ run x i = 1 ∨ run x i = 2 := by omega
+  rcases hcases with hz | hz | hz <;> rw [hz] <;>
+    simp [run, grade, step]
+
+/-- GATE section 4. The full infinite prefix condition has a finite guard. -/
+theorem forever_iff (x m : Nat) (hx : x < 2^m) :
+    (∀ i, 2*grade x i ≤ i) ↔ (∀ i ≤ 10*m+2, 2*grade x i ≤ i) := by
+  constructor
+  · exact fun h i _ => h i
+  intro h
+  obtain ⟨i, hi, hz⟩ := smallBy x m hx (h (10*m) (by omega))
+  have low : ∀ a, run x (i+a) ≤ 2 := by
+    intro a
+    induction a with
+    | zero => exact hz
+    | succ a ih =>
+      rw [← Nat.add_assoc, (append _ _ 1).1, run, run]
+      unfold step
+      split <;> omega
+  intro j
+  induction j using Nat.strongRecOn with
+  | ind j ih =>
+    by_cases e : j ≤ 10*m+2
+    · exact h j e
+    have hlow : run x (j-2) ≤ 2 := by
+      rw [show j-2 = i+(j-2-i) by omega]
+      exact low _
+    have bound := (lowTwo _ _ hlow).2
+    rw [show j-2+2=j by omega] at bound
+    have hp := ih (j-2) (by omega)
+    omega
+
+#print axioms smallBy
+#print axioms forever_iff
+end ArrivalRows

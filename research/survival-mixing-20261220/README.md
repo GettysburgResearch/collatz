@@ -1,6 +1,6 @@
 # Mixing after survival in the shortcut Collatz map
 
-**20 December 2026 · PROPOSED research for review. Collatz remains open.** The main statements are written proofs with ineffective thresholds. Seven Lean files cover finite steps only. Start with the [new guide](GUIDE.md) for the low-bit editing threshold, prescribed destinations, approach to the critical order comparison and the joint real and ternary series. See [Late](LATE.md), [Residues](RESIDUES.md), [Packing](PACKING.md) or [Contact](CONTACT.md) for the earlier survival work. No priority or independent certification is claimed.
+**21 December 2026 · PROPOSED research for review. Collatz remains open.** The main statements are written proofs with ineffective thresholds. Seven Lean files cover finite steps only. Start with [the latest pass](LAST.md) for the full future word cutoff and first-passage results. See [the preceding guide](GUIDE.md) for the low-bit editing threshold, prescribed destinations, approach to the critical order comparison and the joint real and ternary series. See [Late](LATE.md), [Residues](RESIDUES.md), [Packing](PACKING.md) or [Contact](CONTACT.md) for the earlier survival work. No priority or independent certification is claimed.
 
 ## Editing one high word
 
