@@ -2,6 +2,17 @@
 
 **Exploration, 20 December 2026. PROPOSED, pending independent review.** No solution of Collatz, proof of descent, or exclusion of a cycle or escape is claimed. The [starting note](Collatz-Tate-rank-test.md) was imported unchanged in [the first commit](https://github.com/GettysburgResearch/collatz/commit/2be9cca7e3833d663c7ccba9b3ed36ba7df2550a). It pins the December 19 Tate paper and the analytic inputs for the landing test. The other three investigations below use elementary models inspired by packing, amplification and local intersection. They do not import arithmetic geometry theorems.
 
+## Finite dictionaries and a stronger cycle estimate
+
+[The fifth pass](scales/README.md) proposes a uniform obstruction
+to an escaping parity word assembled from a bounded dictionary
+in any order. [Exponentially growing substitutions](scales/MORPHIC.md)
+and [rotation sequences](scales/ROTATION.md) are consequences.
+A separate [cycle and enumeration estimate](scales/ORBIT.md)
+improves the earlier dependence on the number of minima. Two
+additional Lean proofs check the cofactor and primitive height
+steps. The Diophantine arguments are written proofs.
+
 ## Cycle lengths and escaping trajectories
 
 [The fourth pass](flux/README.md) proposes a subexponential
