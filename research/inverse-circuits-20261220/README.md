@@ -4,6 +4,8 @@
 
 ## What to review first
 
+The [height-one pass](dyck/README.md) evaluates a harmonic sum on Catalan words and gives a [fixed suffix test](dyck/SUFFIX.md) for all positive starts. It also separates possible cycle ratios and gives an [exponential rate alternative](dyck/GAP.md) for biased layers. The guide credits the concurrent height-one law of PR 252.
+
 The [third pass](records/README.md) gives a single ballot layer measuring the density of all failures. A size cutoff separates other cycles from escape. The [reflected sum](records/REFLECTION.md) has a full nonzero limit. The same analysis yields a [worst-case time equivalence](records/DEADLINES.md) from the exponential rate of ordinary deadline errors and [relative estimates](records/TILT.md) for exponentially rare counts. The translated comparison in PR 248 is the main shared input.
 
 The [second pass](mixing/README.md) compares the native launch and its parity history on the same balanced last-step decision. [Skip](mixing/SKIP.md) proposes a parallel algorithm for the exact endpoint on almost all surviving inputs. [Native](mixing/NATIVE.md) uses an odd-count induction to exclude fixed-degree polynomial phase predictors on unconditioned binary inputs. The guide identifies overlapping work in PRs 248, 250 and 252, formalization limits and a small-parameter failure. Its replay instructions use only Python and Lean with Std.
