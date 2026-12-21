@@ -128,3 +128,8 @@ Finally $A_\infty^*\ge1$ on $K$. For $h\ge0$, $S\le a^h U+O(2^{-\beta h})$ by (3
 [R]: https://github.com/GettysburgResearch/collatz/blob/b352f7e78bb61331ebe6f831968a3d899f47403c/research/complexity-20261220/flip_audit/RENEWAL.md
 [RC]: https://github.com/antoshashakov/collatz-atg/blob/8754722b83eb2c9cbaa24c2035f3af4174859690/research/record-cap.md
 [HR]: https://github.com/antoshashakov/collatz-atg/blob/8754722b83eb2c9cbaa24c2035f3af4174859690/inverse/record-upper.md
+## 5. Checked conditional reduction and remaining trit test
+
+[Origins.lean](Origins.lean) checks the implication from exclusion of every origin at or above 6657 to full convergence. At this smaller threshold the integer inequality $(3\cdot6657+1)^{6309}\le 2^{10000}6657^{6309}$ already holds. A bounded descent certificate covers 2 through 6657 in the Lean kernel. The proof multiplies the step inequalities along a putative never-decreasing-below-start trajectory and uses strong induction. There is **no** proof of the exclusion hypothesis. The conservative clipping level in the real estimates above remains 65536.
+
+[LADDER](LADDER.md) gives a necessary concentration inequality on $K$ which does not involve the analytic assumptions of §4.
