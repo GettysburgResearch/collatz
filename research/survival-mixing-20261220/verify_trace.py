@@ -40,7 +40,7 @@ def verify(x, t, c, y):
     length = 16*k*k
     if not probe(x, t, c, y, length, 0, True):
         return False, False
-    for j in range((6*k+1)*(t+1)):
+    for j in range(6*k):
         if probe(x, t, c, y, length, 1 << j, False):
             return False, True
     return True, False
@@ -86,6 +86,7 @@ if __name__ == "__main__":
                         fakes += 1
                         assert cnt == e
                         j = r-1
+                        assert j < 6*(t+x.bit_length()+y.bit_length()+10)
                         shifted = d+(1 << j)
                         grade = 0
                         for _ in range(j):
@@ -99,6 +100,9 @@ if __name__ == "__main__":
         h = 16*k*k
         assert probe(x, t, c, y, h, 0, True)
         assert probe(x, t, c, y, h, 1 << j, False)
+    for x, t in ((1, 1), (7, 4), (10, 3), (31, 8)):
+        c, y = forward(x, t)
+        assert verify(x, t, c, y) == (True, False)
     assert fakes and examples
     print("Pairs checked algebraically:", cases, "spurious zero fits:", fakes)
-    print("Positive-lift witness replays:", len(examples))
+    print("Positive-lift witness replays:", len(examples), "plus 4 complete true lists")

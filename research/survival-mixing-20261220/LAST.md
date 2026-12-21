@@ -28,3 +28,19 @@ python3 -B check_budget.py
 ~~~
 
 [Rows](Rows.lean) checks the deterministic finite guard for permanent noncrossing, including the small-state implication. The printed dependencies of the new theorems are contained in propext, Classical.choice and Quot.sound. It proves no asymptotic statement. [The first check](check_onegrade.py) compares 13,495 first-passage words through 16 steps with direct parity generation, checks loss collisions through 10 steps and exercises the finite Taylor identity on 676 formal positive-gain lap types. [The second check](check_budget.py) compares a block calculation with direct iteration on 131,070 launches and includes a [seeded sample](budget-sample.txt). The residue test uses a single event, hence gives a diagnostic for a lower bound on total variation. None of the sample sizes can certify a limiting density.
+
+## First-descent complexity
+
+The problem $G$ has an unpadded binary input $X$ and asks whether there is a strict drop below $X$ through its bit length. Membership in P follows by iteration. P-hardness remains open.
+
+* [Margin](MARGIN.md) gives a deterministic logspace many-one equivalence with crossing an arbitrary nonnegative initial multiplicative margin during a unary horizon. It preserves the exact first crossing date up to a known offset. The twenty-step prefix permits the last copied bit to be the very last departure before the deadline.
+* [Trace](TRACE.md) gives a deterministic uniform parallel batch of queries verifying any proposed state and odd count. False matches that reach an auxiliary zero are caught by probing powers of two. A short candidate list at each strict new minimum then recovers **all record lows** in one batch, even with arbitrarily large rises in between. No proposed reduction here simulates general circuit value in one trajectory.
+
+Run the following additional finite checks in this directory.
+
+~~~sh
+python3 -B reduce_margin.py
+python3 -B verify_trace.py
+~~~
+
+The first checks all 531,441 modular unit multipliers up to reflection for the fixed prefix certificate and 32,122 date comparisons on actual ordinary launches. The second exercises the arithmetic obstruction on 114,304 pairs including 3,253 false zero fits, with separate positive-lift replays. These tests do not assume a limiting probability law.
