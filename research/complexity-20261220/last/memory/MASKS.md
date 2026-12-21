@@ -1,6 +1,6 @@
 # Two programmable rounds already limit moving memory
 
-**Proposed theorem, elementary.** Encode $w$ Boolean wires, offer independent NOT controls on those wires, then offer another independent round of NOT controls. Permit a completely different nonlinear description of the memory at each of the three boundaries. A block's entire departure word can depend on every wire. In the common-continuation model below, if either round can be run with any mask in at most $K$ shortcut steps per round, then
+**Proposed theorem, elementary.** Encode $w$ Boolean wires, offer independent NOT controls on those wires, then offer another independent round of NOT controls. Permit a completely different nonlinear description of the memory at each of the three boundaries. A block's entire departure word can depend on every wire. In the common-continuation model below, if each round can be run with any mask in at most $K$ shortcut steps per round, then
 $$
                             w=O(\log(K+1)).
 $$

@@ -22,6 +22,17 @@ As a scope correction, [Color §8](../strike/COLOR.md) and [PR 246, Flux §1](ht
 * [Mantissa](flux/MANTISSA.md) gives sparse bit tests of a uniformly sampled date together with middle digits of an odd state on **one** long block of distinct states. Even some simple, explicit finite paths satisfy the tests. The conditional polynomial-growth conclusions have additional hypotheses.
 * [Phase](orbit/PHASE.md) bounds mistakes of finite-state parity predictors with learned real thresholds on an escape. [Returns](orbit/RETURNS.md) refines the asymptotic rate for fixed machines. [Covers](orbit/COVERS.md) gives quantitative counts outside a phase cover of consecutive odd pairs.
 
+## Is ordinary bounded first descent P-complete?
+
+We use $G_{\rm drop}(X)=[\exists\,1\le j\le\ell(X):T^jX<X]$ on positive integers in binary. Here $\ell$ denotes bit length. This decision bit is separate from the sum of incoming weights above. Direct iteration is polynomial time, since at each step bit length increases by at most one. The same applies to a supplied unary time bound. The P-hardness direction is open.
+
+* [Pulse](memory/PULSE.md) and [Selectors](memory/SELECTORS.md) give P-complete reversible source problems. The first includes a physical 17-step implementation on four states. The proof of P-completeness is for the circuit source problems. The small implementation does not extend the proof to ordinary first descent.
+* [Masks](memory/MASKS.md) treats **moving**, fully nonlinear descriptions of memory. Even two independently programmable XOR layers force $2^w\le10^5(K+1)^{18}$ for $w$ wires and $K$ steps per layer under the interface in §1. Two placements of the controls give short ordinary integer differences from congruences. A swap across a median must pass through a small prefix multiplier. States are then crowded at a common time and count. The inputs and outputs are precise at the scales specified in the theorem.
+* [Robust](memory/ROBUST.md) treats exact ordinary states on almost all input triples, requiring neither exponent labels nor an assumption on counts. It uses equality of actual states at the two cuts. [Reuse](memory/REUSE.md) covers reusable gate alphabets via an affine action on fractional parts of rational periodic points.
+* [Alternate](pbridge/ALTERNATE.md) gives a two-query test of a proposed exact endpoint at bounded count discrepancy and a family of parallel tests in general. It includes the first counterexample to the unshifted alternating test at discrepancy 26. These are verifiers for a given candidate.
+
+A reduction to a single decision bit can avoid all these interfaces. For instance, it could let different histories with the same logical data have unrelated physical states, only requiring agreement at the final threshold. No simulation of such general computations is established here.
+
 ## Finite checks
 
 Run these with Python 3 from this directory.
@@ -35,6 +46,9 @@ python3 -B orbit/check_phase.py
 python3 -B orbit/check_returns.py
 python3 -B orbit/check_covers.py
 python3 -B flux/check_mantissa.py
+python3 -B memory/check_memory.py
+python3 -B memory/check_masks.py
+python3 -B pbridge/check_alternate.py
 ~~~
 
 The first checks the Fourier recurrence numerically and all 65,536 eight-step lifted paths exactly, together with 1,441 coefficient comparisons, 8,192 bin transports, 5,688 class transformations and stationarity at four trits. The second includes seeded samples at $n=1280$ and a geometric path at $n=50000$. The remaining scripts check finite formulas in their companion notes. No asymptotic statement here is Lean-verified.

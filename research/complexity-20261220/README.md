@@ -6,7 +6,7 @@ The shortcut map is $T(2a)=a,\ T(2a+1)=3a+2$. Unless stated otherwise clocks cou
 
 ## Final pass
 
-**[Exact transition laws and obstructions](last/README.md)** · [Sharp trit threshold](last/SHARP.md) · [Sampled path cutoff](last/CUTOFF.md) · [Single orbit tests](last/flux/MANTISSA.md) · [Computing first-arrival rows](last/balance/ROWS.md)
+**[Exact transition laws and obstructions](last/README.md)** · [Sharp trit threshold](last/SHARP.md) · [Sampled path cutoff](last/CUTOFF.md) · [Single orbit tests](last/flux/MANTISSA.md) · [Computing first-arrival rows](last/balance/ROWS.md) · [Moving circuit memory](last/memory/MASKS.md)
 
 ## Incoming weights
 
