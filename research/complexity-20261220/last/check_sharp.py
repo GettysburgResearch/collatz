@@ -173,4 +173,3 @@ if __name__ == "__main__":
     print("stationary components", len(stationary(4)))
     for n, M in [(10, 3), (14, 3), (12, 9)]:
         print("n", n, "M", M, "max TV", sample_tv(n, M))
-

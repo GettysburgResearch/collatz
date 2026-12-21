@@ -49,4 +49,3 @@ For $j$ large, the TV distance between $\pi_j$ and the uniform lift of $\pi_{j-1
 It follows by summation that between any two diverging precisions the higher law is within $o(1)$ of the uniform lift of the lower. On $|Q-n/2|\le n^{2/3}$, every class at the higher of $r,K$ has exponentially many representatives in $3^Q2^{-n}I$ by (1) and Late (1). Their numbers differ by at most one. Hence uniform lifting followed by a uniform point in the higher class has the required lower-class law to $o(1)$, uniformly. The discarded count tail is negligible. This proves the sampler.
 
 The use of $\pi_r$ is substantive. In particular the law at the lowest trit need not be uniform. Nor can one apply the sampler at a bounded final height, where individual integer atoms may control convergence.
-

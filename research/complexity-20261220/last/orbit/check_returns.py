@@ -35,4 +35,3 @@ def check(a):
 if __name__ == "__main__":
     print("Return endpoints and interiors",
           sum(check(F(j, 997)) for j in range(1, 997, 13)))
-

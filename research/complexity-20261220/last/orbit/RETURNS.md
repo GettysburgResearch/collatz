@@ -64,4 +64,3 @@ All inequalities required by Escape (5) follow.
 ## Summing
 
 The separated-sample obstruction bounds the number of possible dyadic exponents j with $n=2^j$ by $(2+\lceil\log G\rceil)(1+P_*)\le 2^{A^{4\cdot10^7 K}}$, including the small n. Take $A=\lfloor(\log^{(2)} N)^{1/(10^8 K)}\rfloor$, so this is $o(\log N)$. As in Phase §4, if the maximum bit length is at most $\sqrt N$ use Phase (2). Otherwise take the same upward crossings at the same separated exponents. The later portion starting $\lceil An/4\rceil$ steps after each crossing is precisely a segment satisfying our size and floor hypotheses. Outside the exceptional exponents it must incur more than A errors. The disjointness argument of Phase §4 completes the proof.
-

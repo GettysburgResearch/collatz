@@ -36,4 +36,3 @@ $$
                          O(2^{-\xi n}+\Delta N).
 $$
 Again sum (3) and use the norm bound. This gives the claimed exponentially small fraction. The exponent may depend on the tolerance. In particular no exponential rate of TV decay for any fixed sequence of good moduli follows.
-

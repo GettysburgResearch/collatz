@@ -95,4 +95,3 @@ def check(row, depth=10, limit=2048):
 if __name__ == "__main__":
     for name in ROWS:
         check(name)
-

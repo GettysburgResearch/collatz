@@ -168,4 +168,3 @@ In §1 use the union $Jk\equiv r\bmod 2^t$, $1<J\le 2^t$ supported on $\mathcal 
 The opposite bound also extends. On $1\le X\le M2^n$ a single class has at most $2^n$ output atoms. In the unconditioned law discard $D_n>2^n n^4$. At any fixed atom $(q,y)$ the remaining distinct $D_n$ lie in one class modulo $3^q$ and each fixes $X$. Thus the remaining mass at this atom is at most $(1+2^n n^4/3^q)/(M2^n)$. For $\log_2 M+\gamma q\ge n+n^{1/4}$ the whole class support in these counts has unconditional probability $o(1)$ if $M$ is exponentially large. Binomial concentration gives distance tending to one for $\log_2 M\ge(\mu+\epsilon)n$, and lower limit at least $1/2$ if $\log_2 M=\mu n+o(\sqrt n)$.
 
 The fixed set of primes matters to the proof. Nothing here gives a uniform assertion for a new large prime at each $n$.
-

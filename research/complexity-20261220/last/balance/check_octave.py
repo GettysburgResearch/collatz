@@ -192,4 +192,3 @@ if __name__ == "__main__":
     print("strict row tests", check_row_unrolling(12))
     print("nonunit terminals", check_nonunit(20000))
     print("progressions", check_progressions())
-

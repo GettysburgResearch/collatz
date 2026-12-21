@@ -210,4 +210,3 @@ if __name__ == "__main__":
             print(hex(answer.numerator) + "/" + hex(answer.denominator))
         else:
             print(float(answer))
-
