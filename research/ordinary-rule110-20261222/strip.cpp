@@ -70,7 +70,7 @@ struct Words {
         for(int i=at;i<=k-left;i++) generate(k,left-1,i+1,3*c+(Z(1)<<i));
     }
     Words(int k,int q):B(1<<k),M(int(power3(q))),first(M+1) {
-        assert(k<=23 && q<=14 && q>=0 && q<=k);
+        assert(k<=25 && q<=16 && q>=0 && q<=k);
         generate(k,q,0,0);
         for(Z c:all) first[c%M]++;
         int n=0;
