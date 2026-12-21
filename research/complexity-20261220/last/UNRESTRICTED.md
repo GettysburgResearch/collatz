@@ -100,3 +100,68 @@ The proof gives a potentially very small constant, with no assertion of recovery
 ## 5. Finite replay
 
 Run `python3 -B check_unrestricted.py` in this directory. It checks the slope rounding, the floor carry, the affine displacement bound and the deconvolution identity on individual Fourier modes. For $d=3/20$ and $n=1280$, the seeded samples of 2048 inputs per law gave $P'\ne P$ on 32 prescribed inputs and 34 mixed inputs. The hidden event $D=0$ occurred 118 and 70 times respectively. These are finite diagnostics. The lower bound on observable total variation uses the argument in §4.
+
+## 6. Many moduli have the obstruction
+
+For any $\mu/2<d<\mu$ and $\epsilon>0$, there are at least
+$$
+                   2^{(2d-\mu-\epsilon)n}
+$$
+odd moduli in $[2^{dn},2^{dn+1}]$ satisfying (1) with a common positive lower bound depending on $d,\epsilon$, for all sufficiently large $n$.
+
+Keep $h,g,a$ as before and now take $k=\lfloor\tau n\rfloor$ with
+$$
+          0<\tau<\min\{\epsilon/3,(d-\mu/2)/2\}.
+$$
+Let $A$ vary over the positive integers with $A2^k/a$ in the middle third of the indicated band. There are $\asymp 2^{(d-\mu/2-\tau)n}$ choices. Around each center include every odd integer $M$ at distance at most $2^{(d-\mu/2-\tau)n}$. The intervals are disjoint and stay in the band since the spacing is $2^{(\mu/2+\tau)n+O(1)}$ and $d<\mu$. This proves the count. For each such modulus,
+$$
+          |aM-A2^k|\le 2^{-(\mu-d+\tau)n+O(1)} .
+$$
+In §1 the resulting floor error is at most $2^{-\tau n+o(n)}$ before rounding. The rest of §§1–4 only requires $A\to\infty$, $k/n\to\tau>0$, $h+k\le n$ and the same uniform input and offset estimates. All bounds are uniform over the choices.
+
+## 7. A limitation of deterministic path exclusion at smaller exponents
+
+This section concerns the Fourier method in [Sharp §§1–3](SHARP.md). We exhibit individual frequencies that evade its deterministic path argument. Their contribution to the count tests tends to zero. We do not obtain a total variation lower bound for these smaller moduli.
+
+Fix any integer $K\ge10$, let $l$ tend to infinity through even integers, and take spectral time $t=Kl$. Put
+$$
+ C=3^{l/2},\quad M=2^l-C,\quad
+ k=\sum_{i=1}^K 2^{t-il} C^i .
+$$
+Then $M$ is odd with $\log_2 M\sim t/K$ and $1/K<\mu/2$. The positive $k$ is centered modulo $2^t$ for large $l$, since $k/2^t$ is a geometric sum with ratio $2^{-\mu l}$. Its residue obeys
+$$
+     Mk=2^t C-C^{K+1},\qquad
+     r=-C^{K+1},\qquad \gcd(M,r)=1,\qquad
+     \log_2|r|=(1-\mu)(1+1/K)t .
+$$
+Thus $Mk\equiv r\bmod 2^t$ falls inside the frequency union with $\delta=\mu-1/K>0$, since $1-\delta$ exceeds $(1-\mu)(1+1/K)$ by $\mu/K$. Even using the smaller cutoff $|r|\le M3^{t/2}$ would retain this witness.
+
+There is a path to $k$ satisfying the step rule of [Sharp (3)](SHARP.md) with arbitrarily small proportion of bad blocks in a fixed fine subdivision. Start at $k_0=0$. For each period starting at $u=0,l,\ldots,(K-1)l$ use the branch bits
+$$
+                   0000\,(01)^{l/2-4}\,1111 .
+$$
+At $u=0$ take $k_1=k_2=1$. At every later start take
+$$
+           k_{u+1}=k_u-2^u,\qquad k_{u+2}=k_u+2^u .
+$$
+Both are allowed centered lifts since $0<k_u\le2^{u-1}$ there. Take every remaining step in the period exact. Writing $q(v)$ for the number of ones through step $v$ of the period, this gives
+$$
+             k_{u+v}=3^{q(v)}(k_u+2^u),\qquad 2\le v\le l .
+$$
+These are centered. Through step four this follows directly. Up to step $l-4$ thereafter use $q(v)\le(v-4)/2$. At the last four steps use $q(v)\le v/2$ and large $l$. At the end $k_{u+l}=C(k_u+2^u)$, giving the required sum by iteration. Every chosen branch has nonzero scalar factor in the character expansion prior to adding the two branches.
+
+For any fixed integer $J>51$, take $l$ divisible by $J$ and subdivide each period into $J$ equal blocks of length $p=l/J$. At every endpoint with $v\ge51p$,
+$$
+       |k_{u+v}|/2^{u+v}\le2^{1-\mu v}\le2^{-10p},\qquad
+       v_3(k_{u+v})\ge q(v)\ge v/2-3\ge p
+$$
+for large $l$. Hence at most $50/J$ of the blocks are bad. In particular this proportion can be smaller than $\delta/4$ even for arbitrarily large fixed subdivisions.
+
+The same witness has little actual spectral energy. It is odd. For any function $f$ on $\mathbb Z/2^t$, normalized as in Sharp,
+$$
+ \sum_{k'\ {\rm odd}}|\widehat f(k')|^2
+     =\tfrac14\mathbb E_x|f(x+2^{t-1})-f(x)|^2 .
+$$
+The shift preserves the first $t-1$ departures and flips the last. For $f=z^{Q_t}$ and $|z|=1$ the right side is $|1-z|^2/4$, in particular $O_\lambda(1/t)$ for $z=\exp(i\lambda/\sqrt t)$. For any interval indicator $\mathbf1_{\{Q_t\in I\}}$ the two values can differ only at up to two boundary values of $Q_{t-1}$, giving $O(1/\sqrt t)$ by the binomial maximum atom. These estimates control the full odd shell. They leave the entire union over the other shells unresolved by this example.
+
+The [finite replay](check_unrestricted.py) checks all centered steps for $t=50000$, $K=10$, $J=2500$, obtaining 400 bad blocks out of 25000. It also checks the odd-shell identity by a direct Fourier transform at $t=8$ for an exponential test and an interval test.

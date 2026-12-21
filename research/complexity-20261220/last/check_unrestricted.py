@@ -1,5 +1,6 @@
 """Finite checks for UNRESTRICTED.md, with d = 3/20 and a fixed sample seed."""
 
+import cmath
 import math
 import random
 
@@ -90,5 +91,64 @@ def check(n=1280, samples=2048):
         print(f"{law}: sample={samples} P'!=P={replaced} D=0={ties}")
 
 
+def check_path(periods=10, subdivision=2500, width=2):
+    length = subdivision * width
+    assert length % 2 == 0
+    t = periods * length
+    c = 3 ** (length // 2)
+    modulus = 2 ** length - c
+    target = sum(
+        c ** i << (t - i * length) for i in range(1, periods + 1)
+    )
+    assert target % 2
+    assert modulus * target == (c << t) - c ** (periods + 1)
+    assert c ** (periods + 1) < modulus * 3 ** (t // 2)
+    bits = "0000" + "01" * (length // 2 - 4) + "1111"
+    current = 0
+    bad = 0
+    for u in range(0, t, length):
+        start = current
+        for v, bit in enumerate(bits, 1):
+            branch = current * (3 if bit == "1" else 1)
+            current = branch
+            if v == 1:
+                current = start - (1 << u) if u else 1
+            if v == 2:
+                current = start + (1 << u)
+            bound = 1 << (u + v - 1)
+            assert -bound < current <= bound
+            assert (current - branch) % bound == 0
+            if v % width == 0:
+                bad_here = abs(current) << (10 * width) > 2 * bound
+                bad_here |= (current % 3 ** width) != 0
+                if v >= 51 * width:
+                    assert not bad_here
+                bad += bad_here
+        assert current == c * (start + (1 << u))
+    assert current == target and bad <= 50 * periods
+    print(f"geometric path: time={t} bad={bad}/{periods * subdivision}")
+
+
+def check_odd_shell(t=8):
+    size = 1 << t
+    z = cmath.exp(1j / math.sqrt(t))
+    q = [advance(x, t)[0] for x in range(size)]
+    for values in ([z ** j for j in q], [2 <= j <= 5 for j in q]):
+        energy = math.fsum(
+            abs(sum(value * cmath.exp(-2j * math.pi * k * x / size)
+                    for x, value in enumerate(values)) / size) ** 2
+            for k in range(1, size, 2)
+        )
+        shifted = math.fsum(
+            abs(values[x ^ (size // 2)] - value) ** 2
+            for x, value in enumerate(values)
+        ) / (4 * size)
+        assert abs(energy - shifted) < 1e-12
+        if values[0] == 1:
+            assert abs(energy - abs(1 - z) ** 2 / 4) < 1e-12
+
+
 if __name__ == "__main__":
     check()
+    check_path()
+    check_odd_shell()
