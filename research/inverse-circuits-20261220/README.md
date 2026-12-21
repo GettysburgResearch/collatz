@@ -4,6 +4,8 @@
 
 ## What to review first
 
+[One ordinary query](ordinary/PACK.md) combines a polynomial list of exact state-and-count checks into a single ordinary first descent, with an exponential rejection gap. This is a deterministic logspace many-one reduction. It still requires an encoding of Circuit Value to prove P-hardness. [Replay](ordinary/pack.py).
+
 The [height-one pass](dyck/README.md) evaluates a harmonic sum on Catalan words and gives a [fixed suffix test](dyck/SUFFIX.md) for all positive starts. It also separates possible cycle ratios and gives an [exponential rate alternative](dyck/GAP.md) for biased layers. The guide credits the concurrent height-one law of PR 252.
 
 The [third pass](records/README.md) gives a single ballot layer measuring the density of all failures. A size cutoff separates other cycles from escape. The [reflected sum](records/REFLECTION.md) has a full nonzero limit. The same analysis yields a [worst-case time equivalence](records/DEADLINES.md) from the exponential rate of ordinary deadline errors and [relative estimates](records/TILT.md) for exponentially rare counts. The translated comparison in PR 248 is the main shared input.
