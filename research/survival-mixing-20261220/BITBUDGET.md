@@ -88,3 +88,28 @@ Its modulus is $|\sin(\pi\theta)|/(\pi\theta)$ and has strictly positive average
 For (2), on rows with $H_v\ge d+v^{1/4}$ use §3. Rows with $H_v\le d-v^{1/4}$ give a matching lower bound even without knowing $j$. By (4) the decoded fraction is below $3\cdot 2^{-v^{1/4}}$ there except on negligible probability, an event of vanishing reference probability. The remaining rows have vanishing probability by continuity of the two count limits. Hence the limit is the probability that the limiting $b_v/\sqrt v$ is less than $2x/\gamma$, as asserted. Diverging offsets on this scale follow by monotonicity.
 
 The result explains a distinction relevant to [Gate](GATE.md). A long block regenerated after date $v$ consumes the remaining physical bit length at rate one per observation. The predicted arrival at small integers is about $H_v/\rho$ steps away. Iterating this comparison with a fixed previously revealed full history would exceed the available entropy.
+
+## 5. Through the nominal arrival date, including possible escapes
+
+There is a stronger ordinary conclusion in the critical window. Write $L_n=n/\rho$. Suppose $v=L_n+O(\sqrt n)$, $d=d(n)$ is deterministic and $2^d/\sqrt n\to\infty$. Then, with or without the count,
+$$
+    \boxed{\displaystyle
+    \delta_n=\Phi\left(\frac{2(d-n+\rho v)}{\gamma\sqrt v}\right)+o(1).}  \tag{5}
+$$
+In particular at $v=\lfloor L_n\rfloor$, even for a block of only $\lceil\log_2 n\rceil$ bits the limit is **one half**. This conclusion allows escaping orbits of arbitrary speed. Here we need the ordinary input law, without a barrier.
+
+To prove it split at $J$, the last strict score record above 2. If $J<v$, then up to arbitrarily small probability $T^v X$ belongs to a deterministic list of $O_\epsilon(\sqrt n)$ states. Indeed the terminal belongs to a fixed finite set and $|J-L_n|=O_\epsilon(\sqrt n)$ by [Octaves (1)][lateoct] and the summable terminal bound. Use that many steps of **each** forward path from this list. The actual integers could be huge. Their next words still form a set of vanishing reference probability.
+
+Put $g=\lfloor n^{1/4}\rfloor$. For any real $b\ge g$, the ordinary mass of $J\ge v,\ H_v\ge b$ equals
+$$
+     \Pr_{\rm fair}(n-\rho v+(\gamma/2)S_v\ge b)+o(1)             \tag{6}
+$$
+uniformly in $b$, where $S$ is the fair walk. Moreover for $b\ge d+g$ the actual subprobability of the count and next word there is within $o(1)$ in sum norm of its count marginal times fair words. To check these assertions use the same last record $w$ through $v$, dropping $s>M$ on $J\ge v$ by the long-gap argument of Corridors. When $s\le M$ and $H_v\ge b$ we have $\log_2 D\ge b-\gamma M$. Any extra paths counted on dropping $J\ge v$ have $w=J$, a terminal of size at least $2^{b-\gamma M}$ by the lower affine bound. The terminal tail makes this negligible. Now average at the cut using $m=\lfloor n^{1/8}\rfloor$ in (3). For (6) the binary period needed is $2^s$. For the word assertion it is $2^{s+d}$ and $3^m2^{s+d}/D\le2^{-g+\gamma(m+s)}$. The period means give the fair prefix with the same count restriction and a fresh word. Summing the negligible errors as in §3 proves both claims, since the fair suffix score also excludes $s>M$ except on negligible mass.
+
+Octaves (1) summed over terminals gives
+$$
+    \Pr(J\ge v)=1-\Phi\left(2(\rho v-n)/(\gamma\sqrt v)\right)+o(1).
+$$
+Comparing with (6) at $g$ shows the part with $J\ge v,\ H_v<g$ is negligible. Above $g$ an interval of width $2g$ in $H_v$ has negligible mass by (6). In particular the region between $d-g$ and $d+g$ on $J\ge v$ is negligible. On the lower part $H_v<d-g$ with $J\ge v$ and $s\le M$, the bounded additive error at $w$ gives $T^v X\le 2^{H_v+1}+2^{O(M)}$. When $H_v\ge g$ this makes the decoded fraction at most $3\cdot2^{-g}$ for large $n$. The low part is empty there if $d<2g$. Use the union of this small-residue test with the list for $J<v$ for a lower bound. Both tests ignore the count. On the complementary high part we have the fresh-word comparison above. The two bounds agree, giving (5) by the binomial normal approximation.
+
+[lateoct]: https://github.com/GettysburgResearch/collatz/blob/a4e60cc84dbc6385726d703f3fe307fa1d433c5b/research/inverse-circuits-20261220/records/OCTAVES.md
