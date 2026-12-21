@@ -1,0 +1,12 @@
+Exact octave launches 131070
+Asymptotic gate fraction if all succeed 0.45554
+Predicted TV limits under survival 0.04140 0.45106 1.00000
+n 256 draws 150000 conditioned 7409
+  fraction surviving lower, center, upper, exact guard 0.45985 0.45782 0.45782 0.45782
+  residue test gap from uniform at -2,-1,0 0.00365 0.12054 0.71603
+n 1024 draws 150000 conditioned 3659
+  fraction surviving lower, center, upper, exact guard 0.45969 0.45368 0.45368 0.45368
+  residue test gap from uniform at -2,-1,0 0.01195 0.25846 0.92859
+n 4096 draws 150000 conditioned 1825
+  fraction surviving lower, center, upper, exact guard 0.46192 0.46082 0.46082 0.46082
+  residue test gap from uniform at -2,-1,0 0.03007 0.34787 0.97637
