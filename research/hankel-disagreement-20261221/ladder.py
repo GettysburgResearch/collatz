@@ -66,6 +66,9 @@ def replay(n):
 
 
 if __name__ == "__main__":
+    assert 3**37 < 2**59 and 3**630900 < 2**999958
+    assert F(77,100)**100 < F(45,10**13)
+    assert F(32767,32768)**100 - F(1,2**26) > F(9969,10000)
     print("Finite mean and legal real-word tests", replay(13))
     # Floating values for inspection only.
     print("Negative exponential moment",(exp(-alpha/den)+exp(1-alpha/den))/2)

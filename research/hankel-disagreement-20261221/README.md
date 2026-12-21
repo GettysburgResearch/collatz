@@ -19,6 +19,8 @@ $$
       \sum_{\substack{1\le x<2^t\\x\in K_t}}\frac{G_N(x)-1/2}{x}\le0
                \quad\text{for arbitrarily large fixed }N .
 $$
+By [LADDER §5](LADDER.md#5-one-explicit-finite-test), a **single** choice $N=64,000,000$ suffices. The smaller test cutting off the total length at that same number works as well. The cutoff is explicit and impractically large.
+
 No bound on the length of the transient of an arbitrary start is assumed. The exponent in the large-start bound pays for removing the upper tail at a fixed cutoff. It gives no decay for a single fixed origin. The trit test is a function of $x$ whose values can exceed one. Substituting its uniform average into the displayed sum would be the missing argument.
 
 ## Dependency and verification boundaries

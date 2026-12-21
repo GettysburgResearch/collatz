@@ -69,3 +69,27 @@ Uniform operator approximation implies that **one finite nonnegative trit test**
 Thus a one-sided upper by $1/2$ under the actual normalized weights on $K_t\cap[1,2^t)$ along an unbounded subsequence would suffice for any such fixed test. If the set is empty assign the normalized average zero. Indeed on failure the denominator converges to $U>0$ and the numerator converges as in §3. Equivalently one may seek a nonpositive liminf of the signed unnormalized sum with $P_N^{100}1-1/2$. These upper estimates remain **open**. The integrands can be large, and the small uniform mean does not imply a comparably small mean on the set of origins.
 
 [ladder.py](ladder.py) verifies the legal-word and return calculation for short words, including the finite mean $701/1024$ through length 13. The two 100th-power bounds are rational comparisons. They concern expectations of a nonnegative test, not probabilities of an event or a bound on the proportion of failures.
+## 5. One explicit finite test
+
+We can make §4 quantitative without estimating a product of 100 operator norms. Let $G$ keep the words of $P^{100}1$ whose **total** length is at most $64\,000\,000$. Then
+$$
+  0\le P^{100}1-G\le 2^{-26},\qquad
+  \int G\,d\mathcal H<4.5\cdot10^{-12},\qquad
+  \int G\,d\eta>0.9969\quad\text{on failure}.                       \tag{2}
+$$
+Also $G\le P_N^{100}1$ for $N=64\,000\,000$. This is an explicit mathematical cutoff. No such large table was constructed.
+
+Indeed the cut into 100 words is unique, by reading backwards to each first weak descent. The concatenated path of length $n$ has **every prefix** nonpositive, total score in $[-369100,0]$, and every suffix score at least $-369100$. At most 38 grades $q$ are possible. For fixed $n,q$ write $R=2^n/3^q$. Since $3^{37}<2^{59}$, we have
+$$
+ R\ge2^{-59}(2/3^\theta)^n,\qquad
+       R(z-2^{74})\le x\le Rz.
+$$
+For the second estimate each suffix of length $j$ has grade at most $\theta j+36.91$, so the additive bound in ORIGINS (8) increases by at most $2^{59}$.
+
+Use $l=\lfloor n/25000\rfloor$. The number of starts per grade in this interval is at most
+$$
+       2^{74}R\,2^{-l/20}+2\cdot2^l .
+$$
+This follows by complete binary periods and the prefix test at $l$. Each individual start accounts for at most one word at length $n$. Now $1-\theta\log_2 3>42/10^6$, equivalently $3^{630900}<2^{999958}$. After division by $R$ and summation over grades the cost at length $n$ is at most $2^{82}2^{-n/500000}$. Group the tail after $64\,000\,000$ into stretches of 500000 terms. Its total is at most $2^{82}\cdot 10^6\cdot 2^{-128}<2^{-26}$. This argument applies to every positive $z$, hence to the periodic finite subsums on all trits. Subtracting $2^{-26}$ from $(1-2^{-15})^{100}$ proves (2).
+
+In particular the signed target in §3 with $B_N-0.99$ replaced by the single explicit $G-1/2$ suffices. Even here the unknown estimate concerns the distribution of the starts that pass **all initial** grade constraints, not the distribution of a fresh trit string.
