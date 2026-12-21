@@ -1,4 +1,4 @@
-"""Finite checks for COPY and DECIMATE. No asymptotic conclusion."""
+"""Finite checks for COPY, DECIMATE and PRESSURE. No asymptotic conclusion."""
 from __future__ import annotations
 from collections import Counter
 from fractions import Fraction
@@ -124,7 +124,23 @@ def iterate(x,t):
     return x
 
 
+def clearance():
+    worst = (0, 0)
+    for n in range(1,257):
+        x = n
+        for t in range(81):
+            if x <= 2:
+                worst = max(worst,(t,n))
+                break
+            x = step(x)
+        else:
+            raise AssertionError(n)
+    assert worst[0] == 80
+    return worst
+
+
 if __name__ == "__main__":
+    print("Last clearance (time, largest start) through 256", clearance())
     print("Gram and copy equalities", gram_and_copy())
     print("Local rank checks", local_identities())
     print("Rank checks on orbit labels", dict(decimate()))
