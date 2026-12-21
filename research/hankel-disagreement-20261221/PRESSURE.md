@@ -76,3 +76,25 @@ $$
 at 136. At 137 the enclosure straddles the threshold. It gives no sign there. The largest first entry date for $1\le n\le256$ is 80. The finite test ranges cannot be extrapolated.
 
 Run the commands in the guide. The pressure calculation and the analytic joint law in COPY use different inputs. No analytic estimate is needed to certify these finite-date inequalities.
+## 5. What is checked in Lean
+
+[Pressure.lean](Pressure.lean) is a standalone Lean 4.24.0 proof with the standard library. It uses the actual map, both positive branches, the absorbing pair and integer weights. For each positive queried input $b$ choose a finite interval $[1,R]$ containing it and weights $w$ supported there. Put
+$$
+ C(y)=\sum_{1\le x\le R,\ Tx=y} w(x),\qquad
+ e(y)=(1000C(y)-354w(y)-1843\mathbf1_{y\equiv2\bmod3}w(y))_+.
+$$
+Use $Z,B$ with these weights and $E_t=\sum_{y\le 2R}e(y)u_t(y)$. The checked inequality is
+$$
+ 1000 Z_{t+1}\le354Z_t+1843B_t+E_t.
+$$
+If $b$ survives, each occurrence of
+$$
+          1843(20B_t-7Z_t)_+ +20 E_t < 19w(b)                       \tag{5}
+$$
+strictly decreases the nonnegative integer $Z_t$. For each $b$, arbitrarily late occurrences with its **fixed** weights suffice for convergence. This is the hypothesis of the checked theorem, not a verified estimate on trajectories.
+
+To relate the infinite statistic to this finite one on paper, take $w(x)=\lfloor A/x^{3/2}\rfloor$ for $1\le x\le R$, zero elsewhere. At any $256<y\le R$, (1) bounds the excess by 2197 in integer units, since rounding the parent weights down cannot increase the excess. For $y>R$, every contributing parent is above $(2R-1)/3$. Therefore after date 80,
+$$
+             E_t/A=O(R/A+R^{-1/2}).
+$$
+The two masses divided by $A$ approximate their infinite counterparts with the same absolute error, uniformly in $t$. For fixed $b$ first take $R$ large then $A$ large with these errors sufficiently small compared to $b^{-3/2}$. A nonpositive liminf of the infinite signed excess now supplies (5) at arbitrarily late dates. The approximation argument and the specific $3/2$ choice are outside Lean. The finite proof allows any nonnegative integer weights.
