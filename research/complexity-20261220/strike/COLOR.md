@@ -320,6 +320,8 @@ For the second equality repeat (16) for an arbitrary target, using the **first**
 
 ## 8. One depth suffices
 
+**Attribution update.** Equation (18) is the same scalar limit as [PR 246, Flux §1 (1)](https://github.com/GettysburgResearch/collatz/blob/4c6a5e16d1131f973b470e67a6a0a5f7a337b663/research/nine-escape-20261217/nine/FLUX.md), with its $E$ written here as $\sum_E b_E$ by exhaustion. This section gives a derivation via reciprocal telescoping. Count the scalar test once.
+
 Here is a shorter, single-depth test. It uses Renewal, the component and correction inputs of §§6–7, and **does not require** Diagonal or the grid arguments. Let $Y_k$ be the unique odd representative of $Z_k$ in $[1,2\cdot 3^k)$. Then
 $$
  \boxed{\displaystyle

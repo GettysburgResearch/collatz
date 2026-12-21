@@ -4,11 +4,15 @@
 
 The shortcut map is $T(2a)=a,\ T(2a+1)=3a+2$. Unless stated otherwise clocks count shortcuts, $n$ is a bit length and the first descent is the first positive time strictly below the launch. The ordinary clock counts an odd operation and its first halving separately. Prediction, first descent and first arrival at 1 ask different questions.
 
-## Current pass
+## Final pass
+
+**[Exact transition laws and obstructions](last/README.md)** · [Sharp trit threshold](last/SHARP.md) · [Sampled path cutoff](last/CUTOFF.md) · [Single orbit tests](last/flux/MANTISSA.md) · [Computing first-arrival rows](last/balance/ROWS.md)
+
+## Incoming weights
 
 **[Incoming weights, predictions and individual trajectories](strike/README.md)** · [All-depth tail on positive odds](strike/ORDINARY.md) · [Coupling the whole path](strike/STOP.md) · [Power-size trit classes](strike/ERASE.md) · [What an escape would contribute](strike/EXTREMES.md) · [Quantitative parity complexity](strike/ESCAPE.md)
 
-The current pass compares large inverse weights with the entire later trajectory. The conditional laws still allow contributions of order the square of the endpoint from a fixed source. The individual-orbit arguments impose additional restrictions on repetitions. All new analytic arguments are proposed written proofs.
+The preceding pass compares large inverse weights with the entire later trajectory. The conditional laws still allow contributions of order the square of the endpoint from a fixed source. The individual-orbit arguments impose additional restrictions on repetitions. All new analytic arguments are proposed written proofs.
 
 ## Balanced words
 
