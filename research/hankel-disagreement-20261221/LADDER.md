@@ -41,3 +41,31 @@ $$
 By the same octave bound as in ORIGINS, this converges to zero if there is no failure, and to $U(\mathbb E_\eta B_N-0.99)>0$ otherwise. Hence it suffices to show $\liminf_t E_{t,N}\le0$ for arbitrarily large fixed $N$. The order of limits avoids assuming a uniform estimate on moving masks.
 
 There is a direct obstruction to the most immediate upper. A single odd word of length one contributes $3/2$ on $z\equiv2\bmod3$. This high weight can occur on starts passing arbitrarily many forward prefix tests by the Chinese remainder theorem. The uniform trit average is small, but the ordinary harmonic weights on the exceptional starts must be addressed. A pointwise bound by one or an exchange for uniform trits would be invalid.
+## 4. Amplifying the separation without a fresh-input assumption
+
+The one-step comparison can be iterated, even though the actual distribution on origins is unknown. For bounded nonnegative $g$ define
+$$
+  (Pg)(z)=\sum_{w:\ z\in I_w} L_w g(X_w(z)),
+$$
+over the retained words, with $X_w$ the integral inverse. Let $P_N$ restrict to lengths through $N$. On the trit ring this inverse is defined on the cylinder $I_w$. On positive integers it is the actual positive parent. The series converges in operator norm by §1. In particular $P1=B$.
+
+Let $\mathcal H$ denote Haar probability on the trit ring. On $I_w$ the inverse sends conditional Haar measure to Haar measure, since division by $3^q$ removes the specified trits and the remaining multiplier $2^n$ is a unit. Hence
+$$
+ \int Pg\,d\mathcal H=\left(\int B\,d\mathcal H\right)\int g\,d\mathcal H .
+$$
+On the exceptional origins, use the exact bijection of §2. Denote the next origin by $z(x)$ and the selected word by $w(x)$. Then
+$$
+ \int Pg\,d\eta=\sum_{x\in K}\eta(x)
+       \left(1-\frac{v_{w(x)}}{z(x)}\right)g(x)
+                \ge(1-2^{-15})\int g\,d\eta .
+$$
+Here the factor is obtained from $L_w/z=(1-v_w/z)/x$. No mixing of the returned input is presumed. Iteration gives the simultaneous bounds
+$$
+  \int P^{100}1\,d\mathcal H < 0.77^{100}<4.5\cdot10^{-12},\qquad
+  \int P^{100}1\,d\eta\ \ge(1-2^{-15})^{100}>0.9969.               \tag{1}
+$$
+Uniform operator approximation implies that **one finite nonnegative trit test** $P_N^{100}1$ has uniform mean below $4.5\cdot10^{-12}$ and forced expectation above $0.996$ on failure, for every sufficiently large fixed $N$. It uses at most $100N$ trits. The onset is independent of the actual origins. No claim is made that this depth is practical.
+
+Thus a one-sided upper by $1/2$ under the actual normalized weights on $K_t\cap[1,2^t)$ along an unbounded subsequence would suffice for any such fixed test. If the set is empty assign the normalized average zero. Indeed on failure the denominator converges to $U>0$ and the numerator converges as in §3. Equivalently one may seek a nonpositive liminf of the signed unnormalized sum with $P_N^{100}1-1/2$. These upper estimates remain **open**. The integrands can be large, and the small uniform mean does not imply a comparably small mean on the set of origins.
+
+[ladder.py](ladder.py) verifies the legal-word and return calculation for short words, including the finite mean $701/1024$ through length 13. The two 100th-power bounds are rational comparisons. They concern expectations of a nonnegative test, not probabilities of an event or a bound on the proportion of failures.
