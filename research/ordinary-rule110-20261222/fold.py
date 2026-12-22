@@ -95,8 +95,13 @@ def wire(k,q):
     # Hide the accumulator for exactly the duration of the new child.
     if k==8 and q>=1:
         return ((26,19,61865968,1071459791),),-1
+    return displacement(4<<k),4
+
+
+@cache
+def displacement(target):
     B,M,inverse,paths=wire_data()
-    d=4<<k
+    d=target
     suffix=[]
     while abs(d)>200:
         c,f=inverse[(B*d)%M]
@@ -111,8 +116,8 @@ def wire(k,q):
         assert run(x,14)==(y,9) and run(x+e,14)==(y+e2,9)
         e=e2
         rows.append((14,9,x,y))
-    assert e==4<<k
-    return tuple(rows),4
+    assert e==target
+    return tuple(rows)
 
 
 def append(rows,child,mask):
@@ -177,13 +182,17 @@ def verify(rows,answer):
     return a.bit_length(),n
 
 
-def main():
+def load_edges():
     assert __debug__
     for line in sys.stdin:
         if line.startswith("edge "):
             a,b,c,k,x=map(int,line.split()[1:])
             EDGES[(a,b,c)]=k,x
     assert len(EDGES)==103775
+
+
+def main():
+    load_edges()
     for k,q,x,ys in [(11,4,26,(2,1,1)),(10,4,541,(43,44,44)),(9,3,205,(11,11,11))]:
         for p,y in zip((0,-3,-9),ys):
             assert run(x+p,k)==(y,q)
