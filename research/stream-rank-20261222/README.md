@@ -38,6 +38,7 @@ The internal arithmetic in $\mathbb Z[1/3]$ records how lifting the launch by $2
 
 | Question | Where to read | Scope |
 |---|---|---|
+| What if the ordinary input is uniformly random? | [UNIFORM](UNIFORM.md) | For a balanced split of the raw bits, prediction with fixed advantage requires real rank $\Omega(\sqrt n)$ and at least $\tfrac12\log_2 n-O(1)$ bits of worst-case communication. This uses the pair estimate from PROBES. |
 | How hard are the two decisions on blocks of actual digits? | [BLOCKS](BLOCKS.md) | For each fixed $r\ge2$, a suitable partition into $r$ contiguous blocks and a product law give linear number-on-the-forehead communication, external information and approximate one-hot analytic rank for each decision. This uses the classical $p$-adic Subspace Theorem with ineffective onset. |
 | Can both bits remain jointly unpredictable on the same inputs? | [JOINT](JOINT.md), [DYADIC](rankwork/DYADIC.md) | With a prescribed low run and independent odd factors, $(F,G)$ tends jointly to uniform, even given one factor and a transcript of sublinear external information. DYADIC studies a whole block of earlier parity bits of an ordinary product. Neither result concerns unrestricted circuit size. |
 | Can a stationary encoding stream Rule 110? | [Two generations](Collatz-Rule110.md), [History](barrierwork/History.md), [Positions](barrierwork/Positions.md), [Horizons](barrierwork/Horizons.md), [Final](barrierwork/Final.md) | The exact two-generation construction scales to arbitrary width. The growing-depth lower bounds require the stated offset model. Final also embeds one-way INDEX in one terminal Rule 110 bit. [Delay](barrierwork/Delay.md) and [Even](barrierwork/Even.md) treat restricted parity patterns. |
@@ -59,7 +60,7 @@ The third script recovers $Q_4$ by four two-outcome experiments on all 16 low wo
 
 ~~~sh
 set -eo pipefail
-for f in collatz_rule110.py blocks.py joint.py barrierwork/check_*.py historywork/*.py; do
+for f in collatz_rule110.py blocks.py joint.py uniform.py barrierwork/check_*.py historywork/*.py; do
     python3 -B "$f"
 done
 (cd rankwork
