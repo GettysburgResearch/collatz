@@ -1,0 +1,7 @@
+n fill limit completions multiplier_tuples fixed_clean adaptive_clean
+14 0 395 8 8 5 8
+14 1 395 8 8 5 8
+21 0 558 16 64 44 64
+21 1 558 16 64 16 64
+26 0 672 128 512 6 175
+26 1 672 128 512 0 72

@@ -14,7 +14,7 @@ $$
 $$
 for each fixed real $z$, where $\Phi$ is the standard normal distribution function.
 
-Assume the sources in [LATE §§1–2](LATE.md), including the one-arm cell and landing argument, [Coarse §3][C] for the correction, and [PR 230, Spectrum (1)][S]. The ordinary inputs about hitting 1 are supplied by [ROOTS §§1–2](ROOTS.md). We are retaining a cutoff on the landing grade in the proof of Coarse. Merely applying its final assertion to a moving timed mark would be unjustified.
+Assume the sources in [LATE §§1–2](LATE.md), including the one-arm cell and landing argument, [Coarse §3][C] for the correction, and [PR 230, Spectrum (1)][S]. The ordinary inputs about hitting 1 are supplied by [ROOTS §§1–2](ROOTS.md). The cutoff and truncated-Gaussian argument below follow [PR 239, Products §4][P], which treats two factors and also a signed weight. Here we isolate the argument for a general **positive** weight under the three hypotheses of Coarse. The changes of support and the analytic-rank and information tests occur outside that argument. Merely applying its final assertion to a moving timed mark would be unjustified.
 
 ## 2. Keeping the grade in the landing comparison
 
@@ -83,3 +83,5 @@ In particular at $z=0$ the best constant guess has error $p/2$, positive by [ROO
 
 [C]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/primes/COARSE.md
 [S]: https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/marks/SPECTRUM.md
+
+[P]: https://github.com/GettysburgResearch/collatz/blob/741b359c05b85b652cd5865d20c8f71968b1196f/research/trace-fibres-20261213/ranks/PRODUCTS.md
