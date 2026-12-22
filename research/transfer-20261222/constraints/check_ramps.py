@@ -153,4 +153,3 @@ if __name__ == "__main__":
         print(us, js, n, check(us, js, n))
     assert 3**17 < 2**27
     assert F(3, 136) / F(5, 2)**2 > F(1, 300)
-

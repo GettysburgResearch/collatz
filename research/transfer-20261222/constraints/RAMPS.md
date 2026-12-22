@@ -313,4 +313,3 @@ entrance. An arbitrary positive cycle can lack such patterns as
 well. This is an exclusion for a specified class of parity words.
 [The exact checks](check_ramps.py) cover finite identities and
 sample determinants. They do not prove the universal estimates.
-

@@ -187,4 +187,3 @@ Add this to RAMPS §4 before dividing by $N$ to obtain (1).
 [Exact replay](check_cyclotomic.py) tests specialized polynomial
 division and the numerical sign change. The truncations used for
 finite checking are independent of the all-orders proof above.
-

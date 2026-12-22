@@ -94,4 +94,3 @@ if __name__ == "__main__":
         c = sum(1/(k+d*((k+1)//2))**2 for k in range(1, 1_000_001))/pi**2
         cutoff = lambda x: log2(3)*(2/3-e-x)/(2/3+b)
         print("d", d, "old %.5f" % cutoff(0), "new %.5f" % cutoff(c))
-

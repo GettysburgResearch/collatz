@@ -5,7 +5,7 @@ $$
        F_n(X)=T^n X\bmod 2,\qquad
        G_n(X)=[T^i X<X\text{ for some }1\le i\le n]
 $$
-requires log size greater than $n^{1/(2h)-\epsilon}$ at **every sufficiently large n**, for every fixed $\epsilon>0$, for randomized depth-h AND, OR, NOT, XOR circuits succeeding with probability at least $2/3$ on each input. Inputs are in raw binary. Gates may be unbounded, and the depth used in the polynomial substitution counts layers of nonlinear gates (at most h). This claim assumes the profile below. See [Peak](PEAK.md) for a direct density-one argument for G and [Window](WINDOW.md), [Descent](DESCENT.md) for lower exponents at all lengths without the profile.
+requires log size greater than $n^{1/(2h)-\epsilon}$ at **every sufficiently large n**, for every fixed $\epsilon>0$, for randomized depth-h AND, OR, NOT, XOR circuits succeeding with probability at least $2/3$ on each input. Inputs are in raw binary. Gates may be unbounded, and the depth used in the polynomial substitution counts layers of nonlinear gates (at most h). This claim assumes the profile below. See [Probes](PROBES.md) for a direct argument for F at all sufficiently large lengths, [Peak](PEAK.md) for a direct density-one argument for G and [Window](WINDOW.md), [Descent](DESCENT.md) for lower exponents at all lengths without the profile.
 
 The proof for G uses a frequency on an **intermediate** digit level of the free word. The terminal power of three in [Peak](PEAK.md) is pinned to $\lfloor n/\log_2 3\rfloor$, whereas the intermediate exponent can be moved over a linear interval at each fixed n. The new issue is the future survival probability. Its discrete difference is nearly constant across the grades contributing to the chosen coefficient.
 
@@ -21,7 +21,7 @@ $$
   \lim_{D\to\infty}\limsup_{s\to\infty}
        \sqrt{s}\sum_{|v-k|>D}|M_{s,v}(h)|=0 .                     \tag{1}
 $$
-For F only the first part is needed. These are consequences of the profile and nonvanishing cited in [PR 237, Terminal][T] and its equations (6) and (10), with the supplied nonvanishing in [Signed][S] or [PR 229, Profile][P]. In detail, choose c with nonzero profile sum. At some fixed difference $v-k$ the individual profile term is nonzero, so the grade bound (6) places any maximizing grade within bounded distance of k, giving the asserted tail. Alternatively, the sum profile and the maximizing-grade tail bound suffice for our argument for G if its multiplier is estimated on the maximizing grades. We use the explicitly centered version in (1). These sources are research proposals. We have not independently established (1).
+For F only the first part is needed. These are consequences of the profile and nonvanishing cited in [PR 237, Terminal][T] and its equations (6) and (10), with the supplied nonvanishing in [Signed][S] or [PR 229, Profile][P]. In detail, choose c with nonzero profile sum. At some fixed difference $v-k$ the individual profile term is nonzero, so the grade bound (6) places any maximizing grade within bounded distance of k, giving the asserted tail. We use the explicitly centered version in (1). These sources are research proposals. We have not independently established (1).
 
 ## 2. Applying the parity profile to F
 

@@ -100,4 +100,3 @@ odd-denominator rational has this word even after a finite prefix
 change. Other examples can use arbitrary fixed words on either side
 of $b$ over fixed letters, with any binary coding. This argument
 does not supply a substitution description for an arbitrary escape.
-
