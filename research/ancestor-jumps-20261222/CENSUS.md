@@ -69,6 +69,19 @@ states being compared, so a zero-length competitor at one of these
 states is impossible. The checker continues the growth test separately
 after a meeting, including the extra step beyond the final horizon.
 
+## Independent count by parity words
+
+The Python checker also reproduces the entire growth column by a
+small dynamic program. Start with the empty word and its odd count
+zero. At each date append 0 and 1, grouping by the new count $q$,
+and keep a child at depth $i$ exactly when $3^q>2^i$.
+These positive words give distinct strict growth survivors by the
+parity bijection. Agreement with the ordinary census shows that
+there are no additional strict growth survivors in these specific
+rows. No all-length equivalence is assumed. Whenever the smallest
+retained count at $i$ already satisfies $3^q>2^{i+1}$ the checker
+also requires one more step of growth for the entire row.
+
 ## Replay
 
 Run from this directory. The default horizon is 20 for both programs.

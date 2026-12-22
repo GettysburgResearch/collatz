@@ -95,6 +95,30 @@ def mark_check():
     print("Two-sided tests by (equal, strict)", dict(sorted(outcomes.items())))
 
 
+def positive_counts(rows):
+    # Independent of T iteration. Append one bit, retaining exactly the words
+    # with strict prefix multipliers. Agreement with the physical column is
+    # a check on this finite range only.
+    require(len(rows) == 30)
+    by_count = {0: 1}
+    for n in range(1, 32):
+        nxt = Counter()
+        for q, count in by_count.items():
+            for new_q in (q, q+1):
+                if 3**new_q > 2**n:
+                    nxt[new_q] += count
+        by_count = nxt
+        if n >= 2:
+            index, growth, least, growth_next, least_next, lost = map(int, rows[n-2])
+            require(index == n and sum(nxt.values()) == growth)
+            require(0 <= lost and 0 <= least_next <= least <= growth)
+            require(least_next + lost <= min(least, growth_next))
+            require(least - least_next - lost <= growth - growth_next)
+            if 3**min(nxt) > 2**(n+1):
+                require(growth_next == growth and lost == least - least_next)
+    print("Positive words agree with all 30 growth rows")
+
+
 def ordinary(limit=20):
     # Maintain the forward-closed union of the orbits of every earlier launch.
     # A failure to reach the old set is an error, never an exclusion certificate.
@@ -129,7 +153,7 @@ def ordinary(limit=20):
         require((growth[i], ancestor[i]) == expected)
     with Path(__file__).with_name("retention.csv").open(encoding="ascii") as source:
         rows = list(csv.reader(source))[1:]
-    require(len(rows) >= limit-1)
+    positive_counts(rows)
     for i in range(2, limit+1):
         expected = (i, growth[i], ancestor[i], continued[i], retained[i], lost[i])
         require(tuple(map(int, rows[i-2])) == expected, i)
