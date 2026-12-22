@@ -1,6 +1,6 @@
 # Letting a trajectory answer control a polynomial-width computation
 
-**PROPOSED, nonuniform.** The target is ordinary shortcut Collatz, $T(2v)=v$, $T(2v+1)=3v+2$. Write $Q_k$ for the number of odd departures in the first $k$ steps. The two decision problems $F,G$ are as in [NESTED](NESTED.md). This argument uses [PHYSICAL][P] and [STEERING][S] from PR 248, especially their separated-position tracking and their estimates on the spectrum of a short parity observation. It also uses the adjacent-bit append of [FOLD][A] from PR 254. The two new steps are §§2 and 3. The exponent separations below are chosen for existence, not efficiency in practice.
+**PROPOSED, nonuniform.** The target is ordinary shortcut Collatz, $T(2v)=v$, $T(2v+1)=3v+2$. Write $Q_k$ for the number of odd departures in the first $k$ steps. The two decision problems $F,G$ are as in [NESTED](NESTED.md). This argument uses [PHYSICAL][P] and [STEERING][S] from PR 248, especially their separated-position tracking and their estimates on the spectrum of a short parity observation. It uses the local [XOR compiler](historywork/XOR.md), specializing the adjacent-bit append of [FOLD][A] from PR 254. The two new steps are §§2 and 3. The exponent separations below are chosen for existence, not efficiency in practice.
 
 ## 1. Result and the issue with a direct substitution
 
@@ -20,7 +20,7 @@ Fix a large size parameter $w$, and a block length $L=w^{B_0}$ as in [STEERING �
 
 **Claim.** There is a probability distribution on the $L$ bits for which the upper selected record has expected increment at least $\eta$, the lower at most $-\eta$, each has absolute expected increment at most $5\eta$, and **every** other record has absolute expected increment $O(w^{-3}\eta)$, with $\eta=1/(16\sqrt N)$. The distribution requires only the two selected records.
 
-Here are the details, including the correlation estimate for a single distant record. Under fair bits write $\xi_{i,r}=2e_{i,r}-1$ for the signed parity at date $r$ from block entry. For $r=s+t$ with $0\le s<L-t$, expose the first $s$ bits. On the next $t+1$ bits $z$ this sign is a translate and odd dilation of the negative of the function $f$ of [STEERING §1][S]. The exponent of the dilation is the current $p_i(s)=a_i+u_i(s)$ where $u_i$ counts odd departures so far. Let $Z_{i,r}$ be the normalized Fourier projection of this sign to $3^{p_i(s)}\mathcal B$ on $\mathbb Z/N$. The frequency set is symmetric and odd, so the projected function is real and unbiased conditional on **all bits before date $r$**, by flipping the last bit. Moreover
+Here are the details, including the correlation estimate for a single distant record. Under fair bits write $\xi_{i,r}=2e_{i,r}-1$ for the signed parity at date $r$ from block entry. For $r=s+t$ with $0\le s<L-t$, expose the first $s$ bits. On the next $t+1$ bits $z$ this sign is a translate and odd dilation of the negative of the function $f$ of [STEERING §1][S]. The exponent of the dilation is the current $p_i(s)=a_i+u_i(s)$ where $u_i$ counts odd departures so far. Let $Z_{i,r}$ be the orthogonal Fourier projection (with normalized counting measure) of this sign to $3^{p_i(s)}\mathcal B$ on $\mathbb Z/N$. The frequency set is symmetric and odd, so the projected function is real and unbiased conditional on **all bits before date $r$**, by flipping the last bit. Moreover
 $$
      |Z_{i,r}|\le\sqrt N,\qquad
      \mathbb E[Z_{i,r}\xi_{i,r}]\in[0.99,1].
@@ -44,7 +44,7 @@ Here $+$ and $-$ are the two selected records in increasing target direction and
 
 ## 3. A simultaneous reset lemma for an exponentially large family
 
-Here is the form needed for each unselected slot. Each data choice $z$ has, at a common starting date, value $X+\delta_z$ where $X$ is a fixed reference including the shared free continuation, the common exponent at that date is $a$, and the initial shifts $\delta_z\in\mathbb Z[1/3]$ have denominator dividing $3^J$ and magnitude at most $2^J$. There are at most $2^w$ data choices. Follow these records over a fixed preliminary segment of length $l_0$ (which may already include data-dependent low digits encoded by the shifts), then a common fresh fair segment of length $B$. Count $q_z$ from the common starting date. At any total elapsed time $l$ write
+Here is the form needed for each unselected slot. Each data choice $z$ has, at a common starting date, value $X+\delta_z$ where $X$ is a fixed reference including the shared free continuation, the common exponent at that date is $a$, and the initial shifts $\delta_z\in\mathbb Z[1/3]$ have denominator dividing $3^J$ and magnitude at most $2^J$. There are at most $2^w$ data choices. Follow these records over a fixed preliminary segment of length $l_0$ (which may already include data-dependent low digits encoded by the shifts), then a common fresh fair segment of length $B$. At the initial date the unresolved part beyond the preliminary segment has coefficient $2^{l_0}3^a$, so at its end every record has an odd slope on fresh bits. Count $q_z$ from the common starting date. At any total elapsed time $l$ write
 $$
        Y_z=3^{q_z}X/2^l+d_z,\qquad
        d_z=(3^{q_z}\delta_z+G_z)/2^l,\quad 0\le G_z\le3^l-2^l.
@@ -67,11 +67,11 @@ Sort the distinct final survivors by count. Sum the pair estimate [PAIR][Q] over
 $$
     \sqrt{\log(1+|d'-3^g d|)}\ll 1+g+\sqrt{|d|}+\sqrt{|d'|}.
 $$
-The expected cost of this union bound is $O((1+H)/\sqrt P)$. If all pairs coalesce, all survivors give the same exact record. The unconditional probability of any killing is at most $2^{w+1}\exp(-cH^2/B)$ by the maximal Hoeffding bound for each arm. This proves the reset estimate with no factor $2^w$ on the slow $1/\sqrt P$ term. All count estimates refer to trajectories sharing bits. No independence between arms is needed.
+The bound in [PROBES §3, (6)](historywork/PROBES.md) also suffices, since $|d'-3^g d|/3^g\le |d|+|d'|$. The expected cost of this union bound is $O((1+H)/\sqrt P)$. If all pairs coalesce, all survivors give the same exact record. The unconditional probability of any killing is at most $2^{w+1}\exp(-cH^2/B)$ by the maximal Hoeffding bound for each arm. This proves the reset estimate with no factor $2^w$ on the slow $1/\sqrt P$ term. All count estimates refer to trajectories sharing bits. No independence between arms is needed.
 
 ## 4. One switch whose setting is computed inside the trajectory
 
-Use $w$ large enough to dominate the total number of switches, data bits, slots, and the polynomial description lengths and clocks of all local clean programs below. The local programs are constructed **before** picking this bound. Choose a large fixed power $U$ of $w$ so that $U\ge(w L N)^{20}$. Put
+Use $w$ large enough to dominate the total number of switches, data bits, slots, and the polynomial description lengths and clocks of all local clean programs below, including both orientation choices. The local programs are constructed **before** picking this bound. Choose a large fixed power $U$ of $w$ so that $U\ge(w L N)^{20}$. Put
 $$
  R=U^2,\quad A=U^8,\quad D=U^{11},\quad B=U^{12},
  \quad P=\lfloor A^2/w^2\rfloor,\quad H=\lceil A/w^{5/2}\rceil .
@@ -82,7 +82,7 @@ Here $L,N$ are from §2. These scales satisfy $B=o(P)$, $H=o(B)$, $H^2/B\gg w^2$
 
 For the requested neighboring positions apply the approach and two-point normalization of [PHYSICAL §§2–3][P]. This costs $O(U^{12})$, maintains all other gaps $\gg D$, and leaves the selected pair at a common exponent $a$ with adjacent states $b,b-1$ plus $3^a$ times the same variable. The additive bound in the cited approach is used only through the fact that its logarithm is $O(L+\log U)$ and it is preserved by blocks with at most $0.6L$ odds. The same facts hold for the displayed bound. For reference, integrality of the pair displacement at exponent gap $g$ follows by writing both records from the same canonical history. The initial-variable terms cancel in $Y-3^gX$, leaving a dyadic rational in $\mathbb Z[1/3]$. At gap $O(R)$ its logarithmic size is $O(R)$. The two-point rules then cost $O(R^2)$.
 
-**Computing the switch.** Use the append construction of [FOLD §1][A] with the incoming bit given by the two adjacent offsets and the other child the clean control. Use the XOR or complemented XOR table to implement the desired order. More precisely it gives a fixed clock $k$, fixed count $q$, fixed terminal anchor $B_1$ and affine entry $C(z)$ such that the two starts $C(z)-i$ for $i=0,1$ have terminal values
+**Computing the switch.** Use [the XOR construction](historywork/XOR.md) with the incoming bit given by the two adjacent offsets and the other child the clean control. Use the XOR or complemented XOR table to implement the desired order. More precisely it gives a fixed clock $k$, fixed count $q$, fixed terminal anchor $B_1$ and affine entry $C(z)$ such that the two starts $C(z)-i$ for $i=0,1$ have terminal values
 $$
                B_1-(i\mathbin{\mathrm{xor}} b(z))
 $$
@@ -133,7 +133,7 @@ Index the starting slot by zero, so the ordinary input variable is exactly $H_0$
 
 All operations used substitutions of the form $H=r+2^k H'$. Only $r$ at a computed switch depends on the data, and then affinely. All later choices are constants, since even in the exponential family argument a common word was fixed **simultaneously** for every data value. The packed initial variable is affine with coefficients in $\mathbb Z[1/3]$ of polynomial bit lengths. For instance, each ordinary block update on fixed representatives multiplies magnitudes by at most $3^{O(k)}$ and divides only by powers of two which cancel on the parity branch. Each switch substitution adds at most a polynomial to the exponent of three in denominators and to logarithmic magnitude. There are polynomially many blocks. The free continuation acts on the two final adjacent offsets with slope $3^q$ where $q$ is the common count. This proves clean closure.
 
-Use the positive-integer wrappers of [FOLD §3][A] to obtain $F$ and $G$, as in [NESTED §4](NESTED.md). Fixing all constants permits evaluation of the packed affine expression modulo a power of two, and the final wrapper, in nonuniform $\mathrm{TC}^0$. No switch or normalization occurs outside ordinary shortcut iteration on the resulting integer.
+Use the positive-integer wrappers of [COMPILER §6](historywork/COMPILER.md) to obtain $F$ and $G$, as in [NESTED §4](NESTED.md). Fixing all constants permits evaluation of the packed affine expression modulo a power of two, and the final wrapper, in nonuniform $\mathrm{TC}^0$. No switch or normalization occurs outside ordinary shortcut iteration on the resulting integer.
 
 ## Boundary
 

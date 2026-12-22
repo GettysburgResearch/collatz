@@ -11,7 +11,7 @@ def run(z, k):
     for _ in range(k):
         e = z & 1
         q += e
-        z = ((3 if e else 1) * z + e) // 2
+        z = ((3 * z + 1) if e else z) >> 1
     return z, q
 
 
@@ -232,12 +232,15 @@ def nand_parts(k, q, wires, triples):
 
 def launch(rows, terminal, extra):
     # The backward anchor substitution uses only fixed counts and anchors.
-    v, bits = terminal, extra
+    numerator, denominator = terminal, 1
+    bits = extra
     for k, q, x, y in reversed(rows):
-        t = ((v-y)*pow(3**q, -1, 1 << bits)) % (1 << bits)
+        translated = (numerator - y * denominator) << k
+        denominator *= 3**q
+        numerator = x * denominator + translated
         bits += k
-        v = (x + (t << k)) % (1 << bits)
-    return v
+    modulus = 1 << bits
+    return numerator * pow(denominator, -1, modulus) % modulus
 
 
 def wrappers(rows, ans):
@@ -260,12 +263,15 @@ def wrappers(rows, ans):
     M0 = 1 << (m+p)
     a = launch(rows, 1, p)
     y = 2*(2*a-1)*pow(3, -1, M0) % M0
-    r = 0
-    v3, v2 = 2*3**s, M0
-    while v3 < v2:
-        v3 *= 3
-        v2 *= 2
-        r += 1
+    lo, r = -1, 2 * (m + p)
+    while r - lo > 1:
+        mid = (lo + r) // 2
+        if 2 * 3**(s + mid) >= M0 << mid:
+            r = mid
+        else:
+            lo = mid
+    assert 2 * 3**(s + r) >= M0 << r
+    assert r == 0 or 2 * 3**(s + r - 1) < M0 << (r - 1)
     v = M0 + (pow(3, -r, M0)*(y+1)) % M0
     X = (v << r)-1
     N = X.bit_length()

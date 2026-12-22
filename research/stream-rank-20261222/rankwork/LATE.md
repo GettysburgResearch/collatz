@@ -15,9 +15,9 @@ In particular any deterministic deadline $L/\nu+\omega(\sqrt L)$ works in the fi
 
 The proof uses these written inputs with their dependencies.
 
-* [PR 237, All Products][A] proof of hypotheses 1–3, degree one, and [Coarse][C] §§2–5 up to and including the conditional single-arm landing grades. Only the positive cell law is needed. This is stronger than assuming just the final mean statement in Coarse.
+* [PR 237, All Products][A] proof of hypotheses 1–3, degree one, and [Coarse][C] §§2–5 up to and including the conditional single-arm landing grades. The hypotheses on the product law are also proved directly in [SPARSE §4](SPARSE.md). Only the positive cell law is needed. This is stronger than assuming just the final mean statement in Coarse.
 * [PR 237, Curves §5][V] or [PR 237, Mergers §3 (4)][M] for the aligned mixed-family coupling. Below we detail why the grade identity is unnecessary and why the date identity holds in this use.
-* [PR 230, Coalescence §3][T] for the ordinary first-hit clock on uniform integer octaves on hits, itself citing [PR 215, timed floors][F]. This input concerns a single fixed site, 1, and has no product restriction.
+* [PR 230, Coalescence §3][T] for the ordinary first-hit clock on uniform integer octaves on hits, itself citing [PR 215, timed floors][F]. Alternatively [ROOTS §§1–2](ROOTS.md) derives this clock and the needed density entirely from PR 231 record cones. Either route concerns only a single site, 1, and has no product restriction.
 
 The argument uses the same landing device as [PR 239, Products §4][P]. The simplification for (1) is that a single corrected cell law **dominates** the input law. There is no subtraction of signed errors, no spectral estimate, no small-scale limit for the cell parameter and no product-specific clock theorem in the hypotheses.
 
@@ -66,7 +66,7 @@ $$
 The scaled variation over a cell at the baseline is $O(2^a h/X)=o(1)$. Taking $i_{\max}-i'$ actual steps leaves the same absolute date for all members. The remaining mixed-family bound is exactly the one used in [Curves §5][V] and [Mergers (4)][M], with an additional $\lfloor a/3\rfloor$ steps. The cellular estimate transfers since the event is a union of cells. Even by halving alone each candidate stays above one through this comparison. Hence
 $\tau(v)=i_0+\tau(y_0)$ with the convention for infinity, outside these errors and the discarded paths. We only use equality of the absolute dates. Conditional grade convergence weights the bad-cell cost by the corresponding normal bin probability **before** summing it.
 
-For each fixed $q_0$ the law of $y_0$ under the cell marginal is bounded by a constant times uniform on $[2^{a-1},2^a)$ independently of $q_0$. Each inverse image occupies boundedly many intervals of length $O(X2^{-a})$, the cell probability is $O(h/X)$ and $h=o(X2^{-a})$. The ordinary first-hit input [Coalescence §3][T] therefore gives on hits
+For each fixed $q_0$ the law of $y_0$ under the cell marginal is bounded by a constant times uniform on $[2^{a-1},2^a)$ independently of $q_0$. Each inverse image occupies boundedly many intervals of length $O(X2^{-a})$, the cell probability is $O(h/X)$ and $h=o(X2^{-a})$. The ordinary first-hit input [Coalescence §3][T] or [ROOTS §2](ROOTS.md) therefore gives on hits
 
 $$
                    \tau(y_0)=a/\mu+O_{\Pr}(\sqrt a).
@@ -76,7 +76,7 @@ This absolute tail estimate also transfers to a bin chosen independently of the 
 
 ## 3. The one-sided direction costs less
 
-Assume the density and positive-weight inputs of §§2–3 in [the original note](../Collatz-Analytic-Rank.md), including the linear partition-rank comparison. For any binary $B_N$ of analytic rank $o(\log X)$ they give
+Assume the ordinary density and positive-weight transfer inputs of [BIAS §2](BIAS.md). The translation identity there removes the need for a partition-rank comparison. For any binary $B_N$ of analytic rank $o(\log X)$ these inputs give
 
 $$
             \Pr(B_N=1,H(V)=0)=(1-p)\mathbb E B_N+o(1),             \tag{2}
@@ -90,7 +90,7 @@ $$
  \quad\Longrightarrow\quad p=1 .
 $$
 
-A subsequence suffices. There is no need to predict all hits or to control the deadline on any unselected inputs. Under the positive-density-of-each-component input, this forces universal convergence. This **sufficient** direction needs none of §2 of the present file. Conversely if Collatz holds, at the deadline of (1) the all-ones table works, under the inputs for (1). The missing step is a positive-mass certificate on ordinary tuples. The rank comparison by itself gives no such certificate.
+A subsequence suffices. There is no need to predict all hits or to control the deadline on any unselected inputs. Under the positive-density-of-each-component input, this forces universal convergence. This **sufficient** direction needs none of §2 of the present file. Conversely if Collatz holds, at the deadline of (1) the all-ones table works, under the inputs for (1). The missing step is a positive-mass certificate on ordinary tuples. The translation identity by itself gives no such certificate.
 
 [A]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/primes/ALL_PRODUCTS.md
 [C]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/primes/COARSE.md

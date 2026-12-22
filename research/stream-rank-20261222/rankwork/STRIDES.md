@@ -40,6 +40,34 @@ For $f=[\tau_1<\infty]$, where $\tau_1$ is the first time at 1, one may replace 
 
 For context, [PR 230, Flow][F] gives a different kind of progression result, with individual control when the part outside a fixed prime set is subpower. [PR 248, Typical][T] treats a stronger joint total-variation statistic, in a different size range and with a different exception bound. The elementary count here is tailored to the weaker mark statistic and uses the upstream positive transfer in an essential way.
 
+## An adaptive choice of digits and translation
+
+Here is a different estimate with a stronger choice of the sampled progression, for the structured multiplier laws of [SPARSE](SPARSE.md). All constants $\delta,\lambda,r,d$ there are fixed. Draw only $U_1,\ldots,U_d$ by its sparse rules and form $a=\prod_{i=1}^d U_i$. **After** seeing this tuple, allow any of the following choices.
+
+* Choose any permissible free positions and remaining fixed digits for the factor $U_0$ in [SPARSE §1](SPARSE.md). Its required high and low blocks remain free.
+* Choose any translation $s$ keeping $v=aU_0+s$ in $[cX,CX]$ on the resulting support.
+
+Then for every fixed $\tau>0$ there exists $\zeta>0$ such that
+$
+  \Pr_{U_1,\ldots,U_d}\left(
+      \sup_{\text{permitted choices}}
+      |\mathbb E_{U_0} f(aU_0+s)-p|\ge \tau \right)
+                         \ll X^{-\zeta}.                           \tag{2}
+$
+An empty choice set contributes no exceptional tuple. With [LATE](LATE.md) the same statement holds for the late hit mark against the eventual density, and with [CENTRAL](CENTRAL.md) for the central hit mark against $p\Phi(z)$. No numerical exponent is claimed.
+
+**Proof.** If a power bound fails, pass to an unbounded subsequence on which the exceptional event has probability $X^{-o(1)}$. Select a witnessing choice for each tuple and a common signed discrepancy as in the proof of (1). Condition the multiplier law on that subset, still of probability $X^{-o(1)}$, then sample $U_0$ by the selected rule. Verify [Coarse][C] for the resulting single probability law scaled by $X$.
+
+The interval and binary tests hold **conditionally on every tuple** by the free end blocks and oddness of $a$. There is no loss from normalization here. For a tested interval $J$ and phase $\beta$, take $A=d+4$, $h=H_*/X$ and a dyadic $R\asymp Y_0 h X^{-\kappa}$. The inverse image in $U_0$ has length $O(hY_0)$. Its complete $R$-cells have total mass $O(h)$ and at most two partial cells contribute $O(R/Y_0)=O(hX^{-\kappa})$. The latter bound uses $2\kappa<\lambda$ and the free **upper** bits. Thus for each conditional choice the absolute exponential mean over $J$ is at most
+$
+              O\big(h F(\beta a)+hX^{-\kappa}\big),
+$
+with the low-digit product $F$ in [SPARSE §3](SPARSE.md). Although the mask and thus $F$ may depend on $a$, the exceptional set there is contained in a **common** set of binary prefixes with few transitions. For every fixed $\sigma>0$ we can choose $\rho>0$ so that $F>X^{-\rho}$ implies membership in this same union of at most $X^\sigma$ intervals of length $1/R$ for all masks.
+
+Use [SPARSE (5)](SPARSE.md) under the original multiplier law, now with $D_i=U_i$ instead of differences and $W_i=Y_i$. Its proof applies verbatim by setting $z=0$ in [SPARSE (4)](SPARSE.md). The hypotheses follow from $|\beta|R\prod_iY_i\gg X^{(A-2)\kappa+o(1)}$ and the scale bounds. For some $b>0$ each exceptional interval is hit with probability $O(X^{-b})$. Take $\sigma<b/2$. Passing to the conditional multiplier law costs only $X^{o(1)}$, so a power saving survives. This proves the oscillatory test, and applying the specified transfer theorem contradicts the signed discrepancy.
+
+**One-sided sufficient condition.** A set of multiplier tuples of probability $X^{-o(1)}$ is now enough. It suffices that one can choose a permitted mask and shift separately for each retained tuple so that the mean missed fraction, averaged over those tuples and their respective final-factor laws, tends to zero by **any finite deadlines**. Indeed the same proof gives eventual hit mean $p+o(1)$ under that conditional law. This forces $p=1$, hence convergence under [ROOTS](ROOTS.md). Finding such choices along unbounded scales remains open. A single retained tuple out of polynomially many does not meet this sufficient condition.
+
 [C]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/primes/COARSE.md
 [F]: https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/ramanujan/FLOW.md
 [T]: https://github.com/GettysburgResearch/collatz/blob/b352f7e78bb61331ebe6f831968a3d899f47403c/research/complexity-20261220/last/TYPICAL.md

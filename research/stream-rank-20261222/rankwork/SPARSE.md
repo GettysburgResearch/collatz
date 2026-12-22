@@ -13,13 +13,13 @@ Fix $d\ge1$, put $Y_i=2^{n_i}$ for $0\le i\le d$, $X=\prod_i Y_i$ and assume $Y_
 
 Set $V=\prod U_i$. Define $H(v)$ to indicate eventually reaching 1 under $T(2z)=z,\ T(2z+1)=3z+2$, and let $p$ denote its ordinary natural mean.
 
-Assume [Coarse §1][C] in degree one for the single arm $v$ and assume the density input of [Applications][A]. For every binary selector $B$ on this product of supports with a decomposition into $o(\log X)$ partition terms over $\mathbb F_2$,
+Assume [Coarse §1][C] in degree one for the single arm $v$ and assume the density input of [Applications][A] or [ROOTS](ROOTS.md). For every binary selector $B$ on this product of supports whose one-hot tensor over $\mathbb F_2$ has analytic rank $o(\log X)$,
 
 $$
             \mathbb E[B(U)(H(V)-p)]=o(1).                         \tag{1}
 $$
 
-The same holds if the one-hot tensor has **analytic rank** $o(\log X)$, assuming the fixed-order linear comparison of the [original note](../Collatz-Analytic-Rank.md) for this order. For the original four factors set $d=3$. Arbitrary varying cuts are allowed. The rank condition is measured **only on the supports**. Padding a multilinear form by unused coordinates has no effect on its bias.
+The algebra is supplied directly by [BIAS](BIAS.md). A decomposition into $o(\log X)$ partition terms also suffices by the elementary expansion in the [original note](../Collatz-Analytic-Rank.md). For the original four factors set $d=3$. Arbitrary varying cuts are allowed. The rank condition is measured **only on the supports**. Padding a multilinear form by unused coordinates has no effect on its bias.
 
 Take the finite mark $M(v)=[\tau(v)\le\lceil8\ln X\rceil]$. With the extra clock inputs of [LATE](LATE.md), $H(V)$ may be replaced throughout (1) by $M(V)$. The sufficient condition
 $$
@@ -109,9 +109,15 @@ First obtain $b$ from (5), then choose $\sigma<b/2$ and the corresponding $\rho$
 
 ## 4. Transfer and an extension
 
-Use the single nonnegative weight $w_B(v)=X\mathbb E[B(U)[V=v]]$. The highest free bits of $U_0$ give the required interval upper bound at every length at least $X^{1-\lambda/2}$. The lowest free bits give the exact uniform law of $V$ on odd residues up to $\lfloor\lambda\log_2 X\rfloor$ binary places, since all other factors are odd. Both estimates pass by domination. The expansion in [the original note §3](../Collatz-Analytic-Rank.md) gives $X^{o(1)}$ products $G$ of the kind in (6). Its cost is absorbed in the **power saving** before applying [Coarse][C] once to $w_B$. Thus (1) follows. The clock argument of [LATE §2](LATE.md) uses exactly these three hypotheses for the unselected law, with $A=d+4$.
+Use the single nonnegative weight $w_B(v)=X\mathbb E[B(U)[V=v]]$. The highest free bits of $U_0$ give the required interval upper bound at every length at least $X^{1-\lambda/2}$. The lowest free bits give the exact uniform law of $V$ on odd residues up to $\lfloor\lambda\log_2 X\rfloor$ binary places, since all other factors are odd. Both estimates pass by domination. The translation identity in [BIAS (2)](BIAS.md) gives an average of products $G$ of the kind in (6), with total coefficient cost $X^{o(1)}$. This cost is absorbed in the **power saving** before applying [Coarse][C] once to $w_B$. Thus (1) follows. The clock argument of [LATE §2](LATE.md) uses exactly these three hypotheses for the unselected law, with $A=d+4$.
 
 The same proof works if $V$ is replaced by an integer multiaffine polynomial in all coordinates, with fixed nonzero coefficient $a$ of $\prod_i U_i$, subject to the following bounds on the full box. Require positive values comparable to $X$, $|\partial_i V|\ll X/Y_i$ for each $i$, and $|\partial_0 V|\gg X/Y_0$ with $\partial_0 V$ odd on the support. The derivative bounds give the box and interval estimates, and the odd coefficient gives uniformity on a single parity class conditional on the other variables. In (7), all lower terms involving $Z_0$ disappear under differencing. Any remaining term independent of $Z_0$ contributes just a constant phase. The new coefficient is $a\beta$ and the same proof applies with a slightly smaller $\xi$.
+
+### Ordinary interval variant
+
+For the original factors, take any integer scales $Y_i\ge X^\delta$ with $X=\prod_iY_i$, and all independent uniform integers in $[Y_i,2Y_i)$, of either parity. The interval bound needs just counting in one variable. For the binary bound take $m=\lfloor(\delta/2)\log_2X\rfloor$. Each factor law modulo $2^m$ is bounded by twice uniform. Outside a set of arbitrarily small mass the product of the factors with $i\ge1$ has valuation at most a fixed large $B_0$, by the geometric valuation bound and a union bound. Conditional on those factors, every residue has at most $2^{B_0}$ preimages for $U_0\bmod 2^m$. Hence $o(2^m)$ product residues have probability $o(1)$.
+
+For (6) pad the interval endpoints to full dyadic cells of lengths $W_i\asymp hY_i$. The normalizing change is bounded, and the indicators of the original intervals can be included in $G$ since each indicator depends on only one coordinate and $d\ge1$. The total probability of padded boxes meeting the test is still $O(h)$ by the same interval argument. Inside these cells all low bits are free, so (3)–(7) and the transition count apply with $r=1$. Thus (6) also holds in this setting, giving a standalone elementary proof for the ordinary four-factor exponential sums, even with $A=7$.
 
 ## 5. Why the sparse choice matters
 

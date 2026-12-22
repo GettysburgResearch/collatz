@@ -1,6 +1,6 @@
 # From random suffixes to a single fixed instance
 
-**PROPOSED.** This gives the uniformity argument for the two-record method. It uses the [two-record estimate, §5](historywork/PROBES.md) in the companion proof and the logspace compiler in [FOLD][F]. The new point is that the short initial samples and the much longer continuation samples must be chosen at different scales. All error probabilities can refer to the construction of an entire circuit, simultaneously for all of its data inputs.
+**PROPOSED.** This gives the uniformity argument for the two-record method. It uses the [two-record estimate, §5](historywork/PROBES.md) in the companion proof and the local [NAND compiler](historywork/COMPILER.md). The new point is that the short initial samples and the much longer continuation samples must be chosen at different scales. All error probabilities can refer to the construction of an entire circuit, simultaneously for all of its data inputs.
 
 Write $T(2v)=v,\ T(2v+1)=3v+2$, and $Q_j$ for the number of odd departures at dates $0,\ldots,j-1$. The targets are
 
@@ -95,7 +95,7 @@ $$
 
 Every prescribed lower parity fixes a unique fresh bit. At a first tie with merger one would necessarily have had $g=1,e=1,f=0,D=1$. Hence in all cases of stopping we get two **distinct** endpoints and a common count. The preassigned labels survive this extra segment.
 
-Before the exception this is exactly the walk to first count tie of [PAIR][P]. Its tail through $s$ bits is $O(g/\sqrt s)$ from any conditional starting point. Truncate after a polynomial $s$ large enough for the union of all these failures to have probability below $N^{-c}/8$, allowing a further five forced steps. The number of samples and their initial gaps are already polynomially bounded before choosing $s$.
+Before the exception this is exactly the walk to first count tie of [PROBES §3](historywork/PROBES.md), also in [PAIR][P]. Its tail through $s$ bits is $O(g/\sqrt s)$ from any conditional starting point. Truncate after a polynomial $s$ large enough for the union of all these failures to have probability below $N^{-c}/8$, allowing a further five forced steps. The number of samples and their initial gaps are already polynomially bounded before choosing $s$.
 
 The generator does not store exponentially large offsets. Track $j,a,h$ in the floor representation, using binary arithmetic on demand as in [RECORDS][D]. For the next step compute
 
@@ -127,7 +127,7 @@ $$
                    x(z)=z+2^t u
 $$
 
-for fixed $u$. The actual label is unknown. On the simultaneous good event the promise holds for every $z$. Another $2^k v$ added to this launch changes both candidates by $3^qv$. The promises of [FOLD][F] therefore suffice. Both candidates and all clocks are independent of the data. Constant contributions may be hardwired. An ordinary literal can equally be a clean clock-zero row with anchor $1$ and input $1-x_i$, using the finite-lift interpretation of [JOIN §1][J].
+for fixed $u$. The actual label is unknown. On the simultaneous good event the promise holds for every $z$. Another $2^k v$ added to this launch changes both candidates by $3^qv$. Use the signed two-point normalization of [COMPILER §2](historywork/COMPILER.md), specifically the small-space option after the first tie. Its dummy label only serves to invoke an adjacent triple computation. This yields a clean adjacent bit, in either chosen orientation. Both candidates and all clocks are independent of the data. Constant contributions may be hardwired. An ordinary literal can equally be a clean clock-zero row with anchor $1$ and input $1-x_i$, using the finite-lift interpretation of [COMPILER §1](historywork/COMPILER.md).
 
 Use (3) at every desired date, including $Q_0=0$ directly. Consecutive differences give the departure parities. The affine formula
 $$
@@ -136,11 +136,11 @@ $$
 $$
 then gives every trajectory bit. Inactive summands can set their exponent to zero. The decoding arithmetic, signed sums, rounding with a fixed rule on ties and comparisons have uniform $\mathrm{TC}^0$ circuits by [HAB][H]. Invalid intermediate counts on a bad string may be clipped to their legal ranges. Bounded fan-in logarithmic-depth circuits implement these operations by replacing each threshold with a logarithmic-depth addition and comparison. A constant number of such layers followed by the given logarithmic-depth circuit still has logarithmic depth. Unfold it to a polynomial tree by reading the bits of a root-to-node path, using the logspace indexing of the gates. Repeated references reuse precisely the same sample constants. For a horizon exceeding the input length the missing bits of $z$ are zeros.
 
-Apply [FOLD §§1–3][F] to this formula. For clarity on uniformity, the leaves use the listed candidates as references, not the values of the actual paths. Every schedule, normalization, gate and padding decision is a function solely of the fixed formula and sampled constants. The nonuniform map therefore has, before final wrapping, the form
+Apply the NAND compiler [COMPILER §§3–6](historywork/COMPILER.md) to this formula, or alternatively [FOLD §§1–3][F]. For clarity on uniformity, the leaves use the listed candidates as references, not the values of the actual paths. Every schedule, normalization, gate and padding decision is a function solely of the fixed formula and sampled constants. The nonuniform map therefore has, before final wrapping, the form
 $$
                  A(x)=a_0+\sum_i a_i x_i\pmod {2^L}
 $$
-for fixed coefficients. This follows by substituting the displayed $x(z)$ into the backward affine sum of FOLD. Its denominators are powers of three, units modulo $2^L$. The sum includes a fixed terminal anchor. All constants can be recomputed by a logspace machine with random-string access using the tree scheduling and bounded-correction argument there. Composition of a fixed number of logspace stages just simulates bit queries afresh. This does not recursively store a workspace per tree level.
+for fixed coefficients. This follows by substituting the displayed $x(z)$ into the backward affine sum of COMPILER §1. Its denominators are powers of three, units modulo $2^L$. The sum includes a fixed terminal anchor. All constants can be recomputed by a logspace machine with random-string access using the tree scheduling and bounded-correction argument there. Composition of a fixed number of logspace stages just simulates bit queries afresh. This does not recursively store a workspace per tree level.
 
 For $F$ use the six-step wrapper there, which chooses a representative of $A$ in a specified interval prime to three. For $G$ use the even-odd prefix, the odd run and the final halving test of that note. In its notation, $y=2(2A-1)/3\bmod M$ and $v=M+(3^{-r}(y+1)\bmod M)$, so $X=2^rv-1$. The launch is positive and has the prescribed length. Both wrappers cost uniform $\mathrm{TC}^0$ with their numerical parameters supplied, and the transducer can generate these parameters in logspace. All costs are polynomial, with no attempt to make the exponents practical.
 
@@ -148,11 +148,10 @@ The union of the four failure budgets plus the cap budget is at most $N^{-c}$ (t
 
 ## What remains open
 
-The first outstanding uniformity issue is deterministic generation of suitable short prefixes and continuation families, or another construction avoiding them. Standard logspace access to a reusable random string does not solve that problem. The closure theorem compiles a fixed nonadaptive list of trajectory calls with a logarithmic-depth postprocessor. Applying the polynomial-size construction anew at every level of a polynomial-depth circuit gives no polynomial bound. Thus P-hardness of either decision problem remains open.
+This particular argument uses no four-label normalization or three-label routing table. The first outstanding uniformity issue is deterministic generation of suitable short prefixes and continuation families, or another construction avoiding them. Standard logspace access to a reusable random string does not solve that problem. The closure theorem compiles a fixed nonadaptive list of trajectory calls with a logarithmic-depth postprocessor. Applying the polynomial-size construction anew at every level of a polynomial-depth circuit gives no polynomial bound. Thus P-hardness of either decision problem remains open.
 
 [R]: https://github.com/GettysburgResearch/collatz/blob/b352f7e78bb61331ebe6f831968a3d899f47403c/research/complexity-20261220/programs/RESET.md
 [P]: https://github.com/GettysburgResearch/collatz/blob/b352f7e78bb61331ebe6f831968a3d899f47403c/research/complexity-20261220/logspace_audit/PAIR.md
 [D]: https://github.com/GettysburgResearch/collatz/blob/b352f7e78bb61331ebe6f831968a3d899f47403c/research/complexity-20261220/space/RECORDS.md
 [F]: https://github.com/GettysburgResearch/collatz/blob/b560e7e8f58e3c9765350f2f5e74a0ad222c03a3/research/ordinary-rule110-20261222/FOLD.md
-[J]: https://github.com/GettysburgResearch/collatz/blob/b560e7e8f58e3c9765350f2f5e74a0ad222c03a3/research/ordinary-rule110-20261222/JOIN.md
 [H]: https://doi.org/10.1016/S0022-0000(02)00025-9
