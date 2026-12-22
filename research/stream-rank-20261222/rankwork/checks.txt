@@ -1,0 +1,13 @@
+translation summands 28672
+stopped records through 16384 [3, 4]
+multiaffine differences 729
+prime stride frequency tests 1500
+sparse mask and frequency pairs 104608
+capped protocol inputs 9
+n fill tuples central limit8 hits_c hits_8 clean_fibres fibres
+14 0 64 269 311 32 53 22 32
+14 1 64 269 311 36 45 16 32
+21 0 1024 404 466 552 860 121 256
+21 1 1024 404 466 376 739 70 256
+26 0 65536 501 577 33543 52996 1654 8192
+26 1 65536 501 577 29596 49917 1032 8192
