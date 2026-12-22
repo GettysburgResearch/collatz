@@ -1,6 +1,6 @@
 # From random suffixes to a single fixed instance
 
-**PROPOSED.** This gives the uniformity argument for the two-record method. It uses the two-record estimate in the companion proof and the logspace compiler in [FOLD][F]. The new point is that the short initial samples and the much longer continuation samples must be chosen at different scales. All error probabilities can refer to the construction of an entire circuit, simultaneously for all of its data inputs.
+**PROPOSED.** This gives the uniformity argument for the two-record method. It uses the [two-record estimate, §5](historywork/PROBES.md) in the companion proof and the logspace compiler in [FOLD][F]. The new point is that the short initial samples and the much longer continuation samples must be chosen at different scales. All error probabilities can refer to the construction of an entire circuit, simultaneously for all of its data inputs.
 
 Write $T(2v)=v,\ T(2v+1)=3v+2$, and $Q_j$ for the number of odd departures at dates $0,\ldots,j-1$. The targets are
 
@@ -51,7 +51,7 @@ $$
              |\mathbb E V_i-(a_i-a_*)|\le\delta.                 \tag{1}
 $$
 
-Indeed $\mathbb E(A_i-A_*)=a_i-a_*$ by the fair marginal at every step. The required bound is the expected **range of counts on discarded samples**, not just the probability of discard. This is the substantive input from the companion proof. If its exceptional event is larger than having three or more terminal records, its range bound still suffices. The estimate is applied to the polynomial superset itself and is conditional on the entire short prefix.
+Indeed $\mathbb E(A_i-A_*)=a_i-a_*$ by the fair marginal at every step. The required bound is the expected **range of counts on discarded samples**, not just the probability of discard. This is the estimate (12) of the companion proof, applied with scale at least $\max(2,b,B)$. If its exceptional event is larger than having three or more terminal records, its range bound still suffices. The estimate is applied to the polynomial superset itself and is conditional on the entire short prefix.
 
 ## 2. Nested sampling resolves the cutoff problem
 
