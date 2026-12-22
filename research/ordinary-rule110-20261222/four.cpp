@@ -7,6 +7,7 @@
 #include <cassert>
 #include <cstdio>
 #include <vector>
+#include <string>
 using namespace std;
 constexpr int N=24;
 using Pattern=array<int,3>;
@@ -78,7 +79,7 @@ void contract(){
 }
 
 // Work backwards inside the cube. Here labels keep their ordering.
-void normalize(){
+void normalize(bool emit){
     constexpr int S=2*N+1;
     bool done[S][S][S]={};
     done[N+1][N+3][N+4]=true;
@@ -106,6 +107,7 @@ void normalize(){
                         // A zero entry marks a collision or unusable row.
                         // Such states are never put into done.
                         if(!done[N+d[a][i]][N+d[b][i]][N+d[c][i]])continue;
+                        if(emit)printf("edge %d %d %d %d %d\n",a-N,b-N,c-N,k,i);
                         done[a][b][c]=true;
                         rem--;
                         break;
@@ -118,7 +120,7 @@ void normalize(){
     assert(rem==0);
 }
 
-int main(){
+int main(int argc,char **argv){
     contract();
-    normalize();
+    normalize(argc==2 && string(argv[1])=="--paths");
 }
