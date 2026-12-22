@@ -16,6 +16,8 @@ that are also least ancestors at step 29, exactly 116,603 lose that
 property at the next step. They stay above their launch but a smaller
 integer reaches their new endpoint.
 
+![One-step losses split between a smaller arrival and falling to or below the launch](retention.svg)
+
 Here are the later dates where no growth survivors are lost.
 The last column divides the preceding column by $|A_n|$.
 
@@ -81,6 +83,8 @@ c++ -O3 -std=c++17 -Wall -Wextra -pedantic check_retention.cpp -o /tmp/check-ret
 diff -u retention.csv /tmp/retention-replay.csv
 /tmp/check-retention 31
 python -B check_transfer.py
+python -B plot_retention.py > /tmp/retention-replay.svg
+diff -u retention.svg /tmp/retention-replay.svg
 ~~~
 
 The SHA-256 digest of the LF-terminated CSV is

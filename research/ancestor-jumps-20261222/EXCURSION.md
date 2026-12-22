@@ -100,6 +100,11 @@ overlapping intervals give tightness on the whole interval and
 justify removing the compact cutoffs. The centering difference is
 $O(1)$ before scaling.
 
+[check_cycles.py](check_cycles.py) checks the labelled bijection
+and the last counting identity at each count through length eight.
+The permutation cycles here are a counting device and do not
+represent periodic Collatz orbits.
+
 The perturbations do not change this limit. The Brownian bridge has
 an almost surely unique minimum, and the rotation at that minimum
 is continuous there in the uniform topology on continuous bridges.

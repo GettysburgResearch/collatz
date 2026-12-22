@@ -77,3 +77,17 @@ by right continuity. Thus the support is the whole closed range,
 which is nontrivial by Loss (2). This gives the claimed singular
 law. A finite plot of the fractions would not establish this covering
 estimate.
+
+## 3. Consequence at finite resolution
+
+At the resolution of the counting error this also predicts a bound
+on how many bins the actual fractions can occupy. For any large integer
+$N$, bin $[0,1]$ at width $N^{-1/2}$. Then
+$$
+        \#\{\lfloor\sqrt N R_n\rfloor:n\ge N\}=O(N^{1/4}).
+$$
+Indeed (1) places each point within a fixed multiple of one bin width
+of the closed range. Apply the cover above with $\delta=N^{-1/2}$,
+enlarging each covering interval by that same multiple at both ends.
+This is a bound on the entire tail of the sequence. The argument
+does not give a small implicit constant at accessible horizons.

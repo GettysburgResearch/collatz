@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="500" viewBox="0 0 1020 500" role="img" aria-labelledby="title desc">
+<title id="title">One-step losses among least ancestors</title>
+<desc id="desc">Stacked bars by horizon from 12 to 31. At horizon 29, 6.54 percent acquire a smaller competitor and none drop.</desc>
+<rect width="1020" height="500" fill="white"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="32" y="40" fill="#192e43" font-size="25" font-weight="700" text-anchor="start">Why least ancestors fail the next step</text>
+<text x="32" y="70" fill="#44596a" font-size="17" font-weight="400" text-anchor="start">Share of all least ancestors at horizon n, keeping the same launches below 2ⁿ</text>
+<rect x="33" y="94.00" width="16" height="16.00" fill="#be501e"/>
+<text x="58" y="108" fill="#192e43" font-size="16" font-weight="400" text-anchor="start">Still above launch, now reached by a smaller start</text>
+<rect x="554" y="94.00" width="16" height="16.00" fill="#087875"/>
+<text x="579" y="108" fill="#192e43" font-size="16" font-weight="400" text-anchor="start">At or below launch</text>
+<text x="59" y="408" fill="#44596a" font-size="14" font-weight="400" text-anchor="end">0%</text>
+<rect x="70" y="403.00" width="925" height="1.00" fill="#44596a"/>
+<text x="59" y="366" fill="#44596a" font-size="14" font-weight="400" text-anchor="end">3%</text>
+<rect x="70" y="361.00" width="925" height="1.00" fill="#dbe4e9"/>
+<text x="59" y="324" fill="#44596a" font-size="14" font-weight="400" text-anchor="end">6%</text>
+<rect x="70" y="319.00" width="925" height="1.00" fill="#dbe4e9"/>
+<text x="59" y="282" fill="#44596a" font-size="14" font-weight="400" text-anchor="end">9%</text>
+<rect x="70" y="277.00" width="925" height="1.00" fill="#dbe4e9"/>
+<text x="59" y="240" fill="#44596a" font-size="14" font-weight="400" text-anchor="end">12%</text>
+<rect x="70" y="235.00" width="925" height="1.00" fill="#dbe4e9"/>
+<text x="59" y="198" fill="#44596a" font-size="14" font-weight="400" text-anchor="end">15%</text>
+<rect x="70" y="193.00" width="925" height="1.00" fill="#dbe4e9"/>
+<text x="59" y="156" fill="#44596a" font-size="14" font-weight="400" text-anchor="end">18%</text>
+<rect x="70" y="151.00" width="925" height="1.00" fill="#dbe4e9"/>
+<g><title>n = 12, 0 caught and 6 at or below launch out of 65</title>
+<rect x="79" y="403.00" width="31" height="0.00" fill="#be501e"/>
+<rect x="79" y="273.77" width="31" height="129.23" fill="#087875"/>
+<text x="94.5" y="265.7692307692308" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">9.2</text>
+<text x="94.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">12</text>
+</g>
+<g><title>n = 13, 10 caught and 0 at or below launch out of 115</title>
+<rect x="125" y="281.26" width="31" height="121.74" fill="#be501e"/>
+<rect x="125" y="281.26" width="31" height="0.00" fill="#087875"/>
+<text x="140.5" y="273.2608695652174" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">8.7</text>
+<text x="140.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">13</text>
+<rect x="129" y="435.00" width="23" height="3.00" fill="#be501e"/>
+</g>
+<g><title>n = 14, 5 caught and 14 at or below launch out of 211</title>
+<rect x="171" y="369.82" width="31" height="33.18" fill="#be501e"/>
+<rect x="171" y="276.93" width="31" height="92.89" fill="#087875"/>
+<text x="186.5" y="268.93364928909955" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">9.0</text>
+<text x="186.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">14</text>
+</g>
+<g><title>n = 15, 5 caught and 56 at or below launch out of 386</title>
+<rect x="217" y="384.87" width="31" height="18.13" fill="#be501e"/>
+<rect x="217" y="181.76" width="31" height="203.11" fill="#087875"/>
+<text x="232.5" y="173.75647668393782" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">15.8</text>
+<text x="232.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">15</text>
+</g>
+<g><title>n = 16, 42 caught and 0 at or below launch out of 646</title>
+<rect x="263" y="311.98" width="31" height="91.02" fill="#be501e"/>
+<rect x="263" y="311.98" width="31" height="0.00" fill="#087875"/>
+<text x="278.5" y="303.9783281733746" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">6.5</text>
+<text x="278.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">16</text>
+<rect x="267" y="435.00" width="23" height="3.00" fill="#be501e"/>
+</g>
+<g><title>n = 17, 20 caught and 74 at or below launch out of 1208</title>
+<rect x="309" y="379.82" width="31" height="23.18" fill="#be501e"/>
+<rect x="309" y="294.06" width="31" height="85.76" fill="#087875"/>
+<text x="324.5" y="286.0596026490066" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">7.8</text>
+<text x="324.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">17</text>
+</g>
+<g><title>n = 18, 173 caught and 0 at or below launch out of 2222</title>
+<rect x="355" y="294.00" width="31" height="109.00" fill="#be501e"/>
+<rect x="355" y="294.00" width="31" height="0.00" fill="#087875"/>
+<text x="370.5" y="285.999099909991" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">7.8</text>
+<text x="370.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">18</text>
+<rect x="359" y="435.00" width="23" height="3.00" fill="#be501e"/>
+</g>
+<g><title>n = 19, 114 caught and 159 at or below launch out of 4081</title>
+<rect x="401" y="363.89" width="31" height="39.11" fill="#be501e"/>
+<rect x="401" y="309.35" width="31" height="54.55" fill="#087875"/>
+<text x="416.5" y="301.3464837049743" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">6.7</text>
+<text x="416.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">19</text>
+</g>
+<g><title>n = 20, 107 caught and 763 at or below launch out of 7656</title>
+<rect x="447" y="383.43" width="31" height="19.57" fill="#be501e"/>
+<rect x="447" y="243.91" width="31" height="139.52" fill="#087875"/>
+<text x="462.5" y="235.9090909090909" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">11.4</text>
+<text x="462.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">20</text>
+</g>
+<g><title>n = 21, 1004 caught and 0 at or below launch out of 13632</title>
+<rect x="493" y="299.89" width="31" height="103.11" fill="#be501e"/>
+<rect x="493" y="299.89" width="31" height="0.00" fill="#087875"/>
+<text x="508.5" y="291.88967136150234" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">7.4</text>
+<text x="508.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">21</text>
+<rect x="497" y="435.00" width="23" height="3.00" fill="#be501e"/>
+</g>
+<g><title>n = 22, 340 caught and 1130 at or below launch out of 25234</title>
+<rect x="539" y="384.14" width="31" height="18.86" fill="#be501e"/>
+<rect x="539" y="321.44" width="31" height="62.69" fill="#087875"/>
+<text x="554.5" y="313.4433700562733" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">5.8</text>
+<text x="554.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">22</text>
+</g>
+<g><title>n = 23, 332 caught and 5172 at or below launch out of 47378</title>
+<rect x="585" y="393.19" width="31" height="9.81" fill="#be501e"/>
+<rect x="585" y="240.36" width="31" height="152.83" fill="#087875"/>
+<text x="600.5" y="232.35911182405337" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">11.6</text>
+<text x="600.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">23</text>
+</g>
+<g><title>n = 24, 5613 caught and 0 at or below launch out of 83305</title>
+<rect x="631" y="308.67" width="31" height="94.33" fill="#be501e"/>
+<rect x="631" y="308.67" width="31" height="0.00" fill="#087875"/>
+<text x="646.5" y="300.6695276393974" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">6.7</text>
+<text x="646.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">24</text>
+<rect x="635" y="435.00" width="23" height="3.00" fill="#be501e"/>
+</g>
+<g><title>n = 25, 2217 caught and 7771 at or below launch out of 155250</title>
+<rect x="677" y="383.01" width="31" height="19.99" fill="#be501e"/>
+<rect x="677" y="312.93" width="31" height="70.08" fill="#087875"/>
+<text x="692.5" y="304.931078904992" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">6.4</text>
+<text x="692.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">25</text>
+</g>
+<g><title>n = 26, 1837 caught and 32873 at or below launch out of 290522</title>
+<rect x="723" y="394.15" width="31" height="8.85" fill="#be501e"/>
+<rect x="723" y="235.74" width="31" height="158.41" fill="#087875"/>
+<text x="738.5" y="227.73555875286553" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">11.9</text>
+<text x="738.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">26</text>
+</g>
+<g><title>n = 27, 35181 caught and 0 at or below launch out of 512023</title>
+<rect x="769" y="306.81" width="31" height="96.19" fill="#be501e"/>
+<rect x="769" y="306.81" width="31" height="0.00" fill="#087875"/>
+<text x="784.5" y="298.80627432752044" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">6.9</text>
+<text x="784.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">27</text>
+<rect x="773" y="435.00" width="23" height="3.00" fill="#be501e"/>
+</g>
+<g><title>n = 28, 13931 caught and 47577 at or below launch out of 952716</title>
+<rect x="815" y="382.53" width="31" height="20.47" fill="#be501e"/>
+<rect x="815" y="312.62" width="31" height="69.91" fill="#087875"/>
+<text x="830.5" y="304.61503742983217" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">6.5</text>
+<text x="830.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">28</text>
+</g>
+<g><title>n = 29, 116603 caught and 0 at or below launch out of 1782420</title>
+<rect x="861" y="311.41" width="31" height="91.59" fill="#be501e"/>
+<rect x="861" y="311.41" width="31" height="0.00" fill="#087875"/>
+<text x="876.5" y="303.4142906834528" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">6.5</text>
+<text x="876.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">29</text>
+<rect x="865" y="435.00" width="23" height="3.00" fill="#be501e"/>
+</g>
+<g><title>n = 30, 75282 caught and 94812 at or below launch out of 3331870</title>
+<rect x="907" y="371.37" width="31" height="31.63" fill="#be501e"/>
+<rect x="907" y="331.53" width="31" height="39.84" fill="#087875"/>
+<text x="922.5" y="323.5291442943452" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">5.1</text>
+<text x="922.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">30</text>
+</g>
+<g><title>n = 31, 68801 caught and 521359 at or below launch out of 6322332</title>
+<rect x="953" y="387.76" width="31" height="15.24" fill="#be501e"/>
+<rect x="953" y="272.32" width="31" height="115.45" fill="#087875"/>
+<text x="968.5" y="264.31657495999895" fill="#192e43" font-size="13" font-weight="400" text-anchor="middle">9.3</text>
+<text x="968.5" y="428" fill="#192e43" font-size="15" font-weight="700" text-anchor="middle">31</text>
+</g>
+<text x="32" y="474" fill="#44596a" font-size="15" font-weight="400" text-anchor="start">Underlined horizons had no drops among any strict growth survivors. Labels show total loss in percent.</text>
+</g>
+</svg>

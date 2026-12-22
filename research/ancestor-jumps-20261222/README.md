@@ -22,6 +22,8 @@ above its launch for one more step. Yet **116,603 of the 1,782,420
 least ancestors lose that status** at this step. Two implementations
 agree on all five [census counts](CENSUS.md) through $n=31$.
 
+![Two ways to leave the least-ancestor population at the next date](retention.svg)
+
 * [Loss](LOSS.md) proposes a uniform positive loss at the next step
   among least ancestors, even on dates when the growth population
   alone loses an asymptotically negligible fraction.
@@ -41,7 +43,7 @@ $\rho=(1-p)/p$ and $\kappa=1/\sqrt{2\pi p(1-p)}$.
 
 **Count and jumps.** [PR 248, Profile][profile] proposes an
 oscillating leading factor with a vanishing error for $A_n$, and
-proves a dense-jump formula in the simpler model without the incoming
+gives a proposed dense-jump formula in the simpler model without the incoming
 test. With the unlimited clock we propose
 $$
  \begin{aligned}
@@ -71,7 +73,7 @@ at least $X\,3^{\sqrt{np(1-p)\log n}}$ is $n^{-2+o(1)}$ with natural
 log in this threshold.
 
 **First ties.** [Ties](TIES.md) gives an exhaustive proof with replay.
-Two different parity words with every prefix multiplier above one
+Two different parity words with every nonempty prefix multiplier above one
 first have the same multiplier and a common endpoint at length 34.
 There are exactly five unordered pairs there. Two pairs attain the
 best score through that deadline. This is why the integer ancestor
@@ -133,6 +135,7 @@ Run in this directory with standard-library Python 3.11+.
 python -B check_jumps.py
 python -B check_ties.py
 python -B check_transfer.py
+python -B check_cycles.py
 ~~~
 
 * The first script checks positive ballot coefficients through length
@@ -146,6 +149,9 @@ python -B check_transfer.py
   ancestors, agreeing with the [earlier table][table]. The oracle
   for that finite range stops upon reaching an already covered state,
   with a guard that fails the test rather than certifying an unknown.
+* The fourth checks the cycle-to-path bijection and marked-cycle
+  formula on 409,112 labeled permutations across all counts through
+  length eight.
 
 The two optional full C++17 runs, exact commands and resource requirements
 are in [Census](CENSUS.md).
