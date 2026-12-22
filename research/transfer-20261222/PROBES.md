@@ -1,15 +1,15 @@
-# Six projections for a parity, two more per level for the count
+# Five projections for a parity, two more per level for the count
 
 **PROPOSED, elementary.** The map is $T(2a)=a,\ T(2a+1)=3a+2$. Write $Q_t(x)$ for the number of odd departures before t. An oracle call supplies just $F_n(X)=T^n X\bmod2$ on an **ordinary positive n-bit integer**. All calls below can have that same length n. Each input digit of a call is a constant or a copy of one digit of the original x. There is no arithmetic preprocessing, modular division or iterative choice of queries.
 
-* For **any** $0\le t\le n-3$, six calls and one extra input digit suffice to compute $T^t x\bmod2$ on arbitrary positive x. The six answers use one fixed truth table.
+* For **any** $0\le t\le n-3$, five calls and one extra input digit suffice to compute $T^t x\bmod2$ on arbitrary positive x. The five answers use one fixed truth table.
 * More generally for $3\le l\le n-t$, exactly $2l$ specified calls recover
 $$
         Q_t(x)\bmod 2^{l-1},
            \qquad T^t(x\bmod 2^t)\bmod 2^{l+1}.                 \tag{1}
 $$
   Here $T(0)=0$ for the auxiliary computation. The input to every actual query is positive. When $2^{l-1}>t$, this gives the **exact** count. In particular one may take $l=O(\log(t+2))$. Postprocessing for (1) is deterministic logspace-uniform $\mathrm{AC}^0$ for such l.
-* For any polynomial horizon one parallel batch therefore recovers the full departure word and every prefix count, with only projections before the calls and $\mathrm{AC}^0$ postprocessing. The formula for the full integer states uses standard threshold arithmetic, as in [PR 249, Equivalence §4][E]. The reduction for the departure word at all times works already with six queries per date, plus a common padding allowance of three bits.
+* For any polynomial horizon one parallel batch therefore recovers the full departure word and every prefix count, with only projections before the calls and $\mathrm{AC}^0$ postprocessing. The formula for the full integer states uses standard threshold arithmetic, as in [PR 249, Equivalence §4][E]. The reduction for the departure word at all times works already with five queries per date, plus a common padding allowance of three bits.
 
 The starting idea is the decoder of [Decode](constraints/DECODE.md). The key difference is to probe **different lengths of the residual time**, with the same external deadline. This removes the need for a full period of translations or inversion of an odd slope. It also reduces the number of responses to the information bound for the unrestricted affine parameters in (1). The earlier [six-step wrapper][W] for obtaining a parity uses a single launch with arithmetic preprocessing. Here we study the complexity of the encoding, not just the number of launches. We have no simulation of arbitrary polynomial-size circuits by ordinary Collatz.
 
@@ -43,6 +43,8 @@ At levels through three these six bits are a permutation of the 64 possibilities
 38 07 28 17     3d 32 2d 22     1b 30 0b 20     0c 27 1c 37
 26 39 36 29     13 3c 03 2c     0d 16 1d 06     02 19 12 09
 ~~~
+
+**Five calls for parity alone.** Omit $(j,v)=(3,5)$. Replacing q by $q+2$ leaves all five remaining bits unchanged, since $3^{q+2}-3^q$ has valuation three and the two remaining level-three multipliers are even. Thus each reduced signature has at least two preimages among the 64 cases. It has at most two by the six-bit bijection. Consequently five bits recover the entire pair $(z\bmod16,q\bmod2)$. This also determines the actual state modulo four using two further input digits. Among these seven available probes through level three, the five indicated are the unique subset of size five determining even just the parity of z for arbitrary abstract parameters, by the exhaustive check in [probes.py](probes.py). There is no claim of optimality outside this family.
 
 At level $j\ge4$ suppose z is known modulo $2^j$ and q modulo $2^{j-2}$. Lifting the former by $b2^j$ and the latter by $c2^{j-2}$, for bits b,c, changes the affine argument by
 $$

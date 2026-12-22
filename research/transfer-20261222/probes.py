@@ -1,5 +1,5 @@
 """Check the exact projection decoder of PROBES.md using only integers."""
-from itertools import product
+from itertools import combinations, product
 from random import Random
 
 
@@ -29,6 +29,17 @@ def signature(z, q, level):
 
 small = {signature(z, q, 3): (z, q) for z in range(16) for q in range(4)}
 assert len(small) == 64
+five = {w[:4]+w[5:]: (z, q % 2) for w, (z, q) in small.items()}
+assert len(five) == 32
+assert all(five[w[:4]+w[5:]] == (z, q % 2) for w, (z, q) in small.items())
+available = tuple(slots(3)) + ((3, 7),)
+good = []
+for group in combinations(available, 5):
+    answers = {}
+    if all(answers.setdefault(tuple(entry(z, q, *v) for v in group), z % 2) == z % 2
+           for z in range(16) for q in range(4)):
+        good.append(group)
+assert good == [available[:4]+available[5:6]]
 
 
 def decode(bits):
