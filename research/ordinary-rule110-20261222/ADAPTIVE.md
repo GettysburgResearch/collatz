@@ -33,3 +33,33 @@ All new displacements and candidate differences have bit lengths $O(1+k+\log H)$
 ## Limit
 
 The incoming bit can come from one computation and determine which new computation runs. Only **one** such bit is retained between stages. Also both possible queries must be specified in advance. There is no reproduction here of the many simultaneous choices needed for successive general Rule 110 rows.
+
+## Extension to three adaptive states
+
+**PROPOSED, theoretical.** There is also a three-state version, this time using the full [THREE](THREE.md) result. At each date supply three launches, one nonempty list per state, at most four entries **total**, with each entry labeled by the next state in $\{0,1,2\}$. The active promise is unchanged. Return any specified Boolean function of the final state. The same linear length bound and logspace reduction hold.
+
+Carry the state at the three offsets $P_3=(0,-3,-9)$. Define $H$ as before and choose the least $h$ with $2^h>3^{q+1}H$. Apply THREE with precision $k+h$ to send the three offsets to
+
+$$
+                       x_i+2^k iH \pmod {2^{k+h}}.
+$$
+
+One must account for the unknown higher bits before compressing. Fix a particular positive selector anchor $A$, for example the prescribed residue plus twice its modulus. Write its three **exact** endpoints as
+
+$$
+                 W_i=x_i+2^k(iH+2^h u_i).
+$$
+
+These integers have bit length linear in the stage size and are available in logspace. Indeed THREE constructs the three words explicitly with indexed access to their constants. If the selector's totals are $K,S$, use $W_i=(3^S(A+p_i)+C_i)/2^K$ with $p_i=P_3[i]$. This computation uses only selector words, with no simulation of the three supplied queries.
+
+Use as prospective labels the exact integers
+
+$$
+                        y+3^q(iH+2^h u_i).
+$$
+
+They are distinct because their residues modulo $2^h$ are the distinct positive integers $y+3^q iH$ in that range. Changing the selector launch by $2^{K+k}V$ adds exactly $3^{S+q}V$ to every active result. Thus the entire selector followed by its chosen query is one row of clock $K+k$, count $S+q$, input reference $A$ and output reference the first prospective label. Its three possible starting offsets are precisely $P_3$. This supplies the common translation needed for the rest of the program.
+
+With four prospective labels, merge a pair carrying the same next state by JOIN §3. With three, start directly at the following step. If two remaining labels have the same next state, add a distinct fictitious fourth offset, merge that equal-state pair and retain the fictitious point as a spare. Repeat on real labels until all remaining real labels have distinct states. Each such merge reduces the number of real labels by one. Normalize the three points to $P_3$ in state order, filling unused slots with spares. Every added normalization or merger has linear length and there are only constantly many per date. Initialization uses the offset for the supplied state directly, and the last three-way Boolean readout is in FOLD §2.
+
+This extension uses the finite covering certificate and its constructive proof. The Python adaptive replay covers only two states. In particular a date with three nonempty lists and four total entries allows only one state to have two possibilities. Scaling the number of states or choices remains open.

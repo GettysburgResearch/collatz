@@ -26,7 +26,7 @@ $$
   (0,1,\bar a,b,\bar b,1,0)\ \mapsto\ (1,\overline{a\oplus b},1,1,1).
 $$
 
-Independently in each 16-site tile put this seven-site test starting at $j-1$, filling the rest with zeros. Use the same $j$ throughout, one of $7,8,10,11$. Only the output site $j$ in each tile varies, with the XOR complemented. The two outside bits at either end of the test are fixed.
+Independently in each 16-site tile put this seven-site test starting at $j-1$, filling the rest with zeros. Use the same $j$ throughout, one of $7,8,10,11$. For $j=11$ the last fixed zero is site zero of the next tile, or is dropped at the right end of the entire word. This affects no tested variable output. Only the output site $j$ in each tile varies, with the XOR complemented. The two outside bits at either end of the test are fixed.
 
 For a different experiment concatenate the following 16-site words, with independent bits $s,z$ per tile.
 

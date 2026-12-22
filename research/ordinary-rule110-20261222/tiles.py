@@ -33,6 +33,8 @@ def check():
             ref = [0]*48
             for p in starts:
                 ref[p:p+7] = first(0,0)
+            raw,ref=raw[:48],ref[:48]
+            assert len(raw)==len(ref)==48
             changes = [j for j,(a,b) in enumerate(zip(step(raw),step(ref))) if a!=b]
             assert changes == [16*i+offset for i in range(3)
                                if vals[2*i]^vals[2*i+1]]
