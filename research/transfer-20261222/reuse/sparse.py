@@ -13,7 +13,7 @@ def changes(x):
 
 def unroll(x, N):
     y = x & ((1 << (8*N))-1)
-    z = (x >> (8*N)) & ((1 << (4*N))-1)
+    high = (x >> (8*N)) & ((1 << (8*N))-1)
     a, q = y, 0
     ys, qs = [], []
     for t in range(8*N):
@@ -22,8 +22,8 @@ def unroll(x, N):
         fixed = a >> (8*N-t)
         tail = ((x - a) >> (8*N-t))
         assert (x-a) % (1 << (8*N-t)) == 0
-        assert (tail-3**q*z) % (1 << (4*N)) == 0
-        assert row == (fixed+tail) & mask
+        assert (tail-3**q*high) & mask == 0
+        assert row == (fixed+3**q*high) & mask
         ys.append(row)
         qs.append(q)
         if x & 1:
