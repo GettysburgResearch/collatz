@@ -225,4 +225,3 @@ Here $2^t\le4(R+1)^2$, and all polynomial degrees are absolute. Absorbing the po
 The proof demands a large number of offsets even after fixing a single canonical state. It does not show that this many different offsets require exponentially many **bits**. A linear number of extra bits can already store that many offsets. A natural next test is a construction preserving the forgotten part of the raw input without resetting it. The comparison in §4 would then have many distinct ending offsets available.
 
 The accompanying checker tests the four local shift identities, the silent replacement, the affine algebra in rational arithmetic, and the covering calculation on small examples. These are finite checks only. The lower bound is a written argument for independent review.
-
