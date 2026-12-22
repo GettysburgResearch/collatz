@@ -32,3 +32,9 @@ if __name__ == "__main__":
     assert __debug__
     data = Path(__file__).with_name("offsets.txt").read_text()
     verify(list(map(int, data.split())), 21, 6)
+    for x, expected in ((21, 6), (63, 68)):
+        for _ in range(expected):
+            assert x != 1
+            x = (3*x+1)//2 if x & 1 else x//2
+        assert x == 1
+    print("first hit dates at 21 and 63", 6, 68)

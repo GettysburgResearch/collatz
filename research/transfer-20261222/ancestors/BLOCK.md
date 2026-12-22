@@ -38,10 +38,12 @@ There exists $v$ with $f(v)\ne f(3v)$. Otherwise the set of integers with label 
 
 The test uses exact parity cancellation. It gives no constant lower bound for the fraction of errors under random inputs.
 
-## 3. The same lower bound for a fully finite table
+## 3. An unconditional bound for a finite table
 
-Let $G_n$ be the bit on **all $n$ raw bits** asking whether the represented positive integer reaches 1 by $n$ shortcuts. Leading zeros are allowed and the value at zero can be chosen arbitrarily. If Collatz fails, then
+Let $G_{n,L}$ be the bit on **all $n$ raw bits** asking whether the represented positive integer reaches 1 by $L$ shortcuts. Leading zeros are allowed and the value at zero can be chosen arbitrarily. Then, unconditionally,
 $$
-                         \deg_{\mathbb F_2} G_n\ge (2/7)n-O(1)
+                         \deg_{\mathbb F_2} G_{n,n}\ge 6\lfloor(n-6)/21\rfloor .
 $$
-for every large $n$. Indeed choose the same fixed differing pair $v,3v$ for the eventual hit bit as above. Fix $R\ge b(3v)$ greater than the hitting time of the member that reaches 1 and put $k=\lfloor(n-R)/B\rfloor$. Now both $X,Y$ fit in the table and have exactly the same deadline. Every nonzero control vector causes a merger by step $Bk$. If one input hit 1 before the merger, both are already in the cycle $\{1,2\}$ there and both hit by step $Bk+1$. Otherwise the common tail gives identical finite answers. On the zero vector just halve $Bk$ times and use the spare $R$ steps. The two answers differ, and the same monomial-sum argument applies. This consequence uses no approximation of an infinite label by a finite one on a random input.
+Take $v=21$, $3v=63$, which first hit 1 after 6 and 68 shortcuts respectively by direct iteration. Put $k=\lfloor(n-6)/21\rfloor$ for $n\ge6$. Both $X,Y$ fit in the table and have exactly the same deadline. Every nonzero control vector causes a merger by step $Bk$. If one input hit 1 before the merger, both are already in the cycle $\{1,2\}$ there and both hit by step $Bk+1$. Otherwise the common tail gives identical finite answers. On the zero vector just halve $Bk$ times. The spare $n-Bk$ steps number between 6 and 26, so the answers differ. The same monomial-sum argument applies.
+
+If Collatz fails, then **uniformly for every $L\ge n$**, the degree of $G_{n,L}$ is at least $(2/7)n-O(1)$. Indeed take a fixed differing pair $v,3v$ for the eventual hit bit as in §2. Fix $R\ge b(3v)$ greater than the hitting time of the member that reaches 1, and put $k=\lfloor(n-R)/B\rfloor$ for $n\ge R$. At least $R$ steps remain at the zero control, giving distinct answers even with an arbitrarily extended deadline. This consequence uses no approximation of an infinite label by a finite one on random inputs.

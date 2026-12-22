@@ -7,7 +7,7 @@ $$
  \Delta_m(T^n X\bmod2)^{1/16}\ge \exp(-O(\sqrt n))
                    & \text{by the direct argument of [List]},\\[3pt]
  \Delta_m(T^n X\bmod2)^{1/16}\gg n^{-1/2}
-                   & \text{assuming the profile and inverse theorem in PR 237},\\[3pt]
+                   & \text{assuming a full-period peak of this size as in PR 237},\\[3pt]
  \Delta_m(\mathbf1_{\min_{1\le j\le n}T^j X<X})^{1/16}\ge 1/2
                    & \text{directly for }n\ge 3.
 \end{array}
@@ -64,3 +64,34 @@ $$
 The left side equals one quarter of the average under $U$. Expand $W$ again, this time in **that** restricted average. Its Fourier absolute sum is one, so some single character on the positive $n$-bit inputs has correlation $\gg n^{-1/2}$, as required. The very same proof works for any fixed positive-length subarc of the full period using a smaller translated triangle.
 
 [T]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trace/TERMINAL.md
+
+## 3. A finite comparison dispensing with the inverse theorem
+
+The covering device of [Peak §3](../PEAK.md) gives a second argument. Define $P_l$ by the full-period convention of §1 at date $l$ and $C_n$ by maximizing the absolute parity correlation over single characters on ordinary positive $n$-bit inputs. One has for all sufficiently large $n$
+
+$$
+                        C_n\ \ge\ 2^{-11}\max_j|P_{n-6}(j)|.
+$$
+
+This is an elementary finite inequality. In particular, for the polynomial-size lower bound on the box derivative one can assume **only** a lower bound on the largest full-period coefficient, without any inverse theorem or control of adjacent coefficients.
+
+Put $l=n-6$, $D=2^{l+1}$. Use all six-letter words with three ones. Each corresponds to a low residue $A\bmod64$ and, writing $X=A+64y$,
+
+$$
+     (-1)^{T^n X}=H(y+s_A),\quad
+     H(z)=(-1)^{T^l(27z)},\quad
+     s_A=27^{-1}T^6 A\pmod D .
+$$
+
+Conditionally on that residue, $y$ is uniform on $[D/4,D/2)$. The translated quarters have start points with maximum circular gap at most $(6/27+o(1))D$, by Peak §3. Multiplication by 27 permutes the full-period characters, so $\max_j|\widehat H(j)|=\max_j|P_l(j)|$.
+
+Partition unity on the period by 128 triangular hats of height one with centers spaced $D/128$ and radii $D/128$. Each is a normalized autocorrelation of an interval of length $D/128$, translated, with Fourier absolute sum one. Each support fits inside some translated quarter, since $6/27+1/64<1/4$. For one hat $W$ and such a quarter, the term in the coefficient of $H$ equals
+
+$$
+ \mathbb E_{z\bmod D} W(z)H(z)e(-jz/D)
+      =16\,\mathbb E_U \mathbf1_{X\equiv A\bmod64}
+          W((X-A)/64+s_A)(-1)^{T^n X}
+                        e(-j((X-A)/64+s_A)/D).
+$$
+
+On the right use the ordinary Fourier expansion of $W$ (defining its extension off the selected residue if necessary). The congruence indicator also has Fourier absolute sum one. Every resulting phase is a character of $X$ up to a constant, so the magnitude costs at most $16C_n$. Sum over the 128 hats. This proof also works when $C_n$ maximizes only over multiples of $2^{-n-1}$ in the phase angle.
