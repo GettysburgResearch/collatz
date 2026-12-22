@@ -12,7 +12,7 @@ $$
        n^{3/2}a_n(s)=\kappa\mathcal B\,\Phi(s)
                               + O((1+s)^4 n^{-1/2}).              \tag{1}
 $$
-The value is exactly one by [Root](ROOT.md). The main
+The constant $\mathcal B$ is exactly one by [Root](ROOT.md). The main
 idea is to retain the actual path through the central block. Count
 the existence of a winning match, even if several words tie.
 
@@ -23,7 +23,7 @@ history. Time $n$ is the endpoint. Fix a nonnegative integer $g$
 and give the cut height $H_0=g$. Heights increase by $e-p$ along
 each forward bit $e$, including in the older past. Write $Z_t$ for
 the ternary endpoint at each date $t$. The actual word must satisfy
-$H_n=s$, that is $g=s-\sigma(u)$. If $M=s$ then:
+$H_n=s$, that is $g=s-\sigma(u)$. When $M=s$ the following conditions are necessary.
 
 * $g$ is a nonnegative integer, since $u$ is an eligible competitor
   and the winning word has length $n$.
@@ -52,7 +52,7 @@ word of score $s+k'-H_t$ and length $n-t$.
 For the initial test through $L$, require at least one equal mark
 and no strict mark with $0\le t+j\le L$ (allow $t<0$), counting
 marks by their **ending date**. Call the indicator $D_L$. A strict
-mark ending at or before zero is impossible under $M(Z_0)\le g$:
+mark ending at or before zero is impossible under $M(Z_0)\le g$. To see this,
 extend it to zero. An infinite union over earlier start dates is
 measurable. At the terminal end require $T_L(s)$ from Bridge §2.
 
@@ -71,7 +71,7 @@ also passes because equality is impossible at a shorter length.
 
 For an actual height $h=H_t\ge0$ and fixed $Z_t$, fresh independent
 actual letters give the following bound for either kind of mark of
-length $j$ with nonnegative path heights on the segment:
+length $j$ with nonnegative path heights on the segment, namely
 $$
                   C\exp(-c h-c j^{1/4}).                         \tag{2}
 $$

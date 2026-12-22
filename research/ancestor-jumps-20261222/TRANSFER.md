@@ -25,7 +25,7 @@ staying above or at half launch through $N=n+B$, use the $N$-letter
 word and prescribe its first $B$ leading **binary input** bits zero.
 Except for launches below $2^{0.8N}$ all prefix scores are at least
 $-2$ by the log correction. Under $P$, requiring this lower barrier
-is a product of orientation restrictions given the record in Early:
+is a product of orientation restrictions given the record in Early because
 only the score inside a mixed pair can vary. The terminal score $s$ is
 visible. Convert mass to counts by $2^{HN}\rho^s$ with $\rho^s$
 bounded on this event. By Early (1) with $k=B,K=0$ and by Walk (1),
@@ -48,7 +48,7 @@ $$
  l>i:    & l-i\le B,\quad b'\le B .
  \end{array}                                                     \tag{1}
 $$
-Call this pass event $E'_L$. It needs at most $B$ trits of $X$:
+Call this pass event $E'_L$. It needs at most $B$ trits of $X$ because
 the target endpoint $F_{w_i}(X)$ is known modulo $3^{q(w_i)+B}$.
 Restricting to positive rivals is harmless by trimming. In the
 second line if trimming makes the word shorter than or equal to the

@@ -9,7 +9,7 @@ and $\Phi(s)=\nu\{M<s\}$ from [Jump sizes](SIZES.md).
 ## 1. A uniform form of the ballot estimate
 
 Two heights may grow with the word length. For $a,y>0$ with
-$y=a+q-pm$, the following product estimate holds:
+$y=a+q-pm$, we have
 $$
  \left|m^{3/2}P_m(a,q)-\kappa U^-(a)U^+(y)\right|
  \ll U^-(a)U^+(y)\frac{1+a+y}{\sqrt m}.                          \tag{1}
@@ -68,10 +68,8 @@ $$
 
 To prove this, a first detection at $k$ has a witness of length
 $m\le k$. At date $m$ let $g=q(v)-q(u_m)=h-S_m>0$. Immediately
-before that block the remaining height is $s-S_m\le g$. Either
-$k=m$ or the older letters must supply the missing $g$ ones, with
-the last required one at distance $r=k-m$. In fact $g>0$ excludes
-$k=m$; retaining that case as an upper bound is harmless.
+before that block the remaining height is $s-S_m\le g$. The older letters must supply the missing $g$ ones, with
+the last required one at distance $r=k-m>0$.
 
 For precision, redo the count of [Matching §3](MATCH.md) for fixed
 $g,h,m$ with a constraint on the older past. At each fixed past the
@@ -87,7 +85,7 @@ Otherwise retain half the exponential $\rho^g$ to pay for $r$.
 The height weight in (3) is at most $(1+g+r)^{b_0}$.
 At given $g$, $s\le h<s+g$ allows at most $1+g$ scores, and
 $1+h\le(1+s)(1+g)$. Summing now gives
-$O_{b_0}((1+s)L_m e^{-c' r})$ at each $m$; convolution proves (3).
+$O_{b_0}((1+s)L_m e^{-c' r})$ at each $m$, giving (3) by convolution.
 Consequently $\Phi_L(s)=\nu_s(T_L(s))$ differs from $\Phi(s)$ by
 $O((1+s)/\sqrt{1+L})$.
 

@@ -156,7 +156,7 @@ $$
 
 On the other event the first $D_*$ active dates cost at most
 $(1-2p(1-p)(1-\eta))^{D_*}$ in expected orientation factors.
-This follows by predictable sampling: extend beyond the scale with
+For this predictable sampling argument, extend beyond the scale with
 fresh pairs declared active to complete the list if necessary, then
 drop the indicator of completion inside the scale for this upper bound.
 Thus the conditional expected product on a scale is at most

@@ -1,5 +1,7 @@
 """Finite comparisons for Early, Marks and the ordinary trajectory definitions."""
+import csv
 from collections import Counter
+from pathlib import Path
 from fractions import Fraction as F
 from itertools import product
 
@@ -98,6 +100,7 @@ def ordinary(limit=20):
     # A failure to reach the old set is an error, never an exclusion certificate.
     known = {1, 2}
     growth, ancestor, grades = Counter(), Counter(), Counter()
+    continued, retained, lost = Counter(), Counter(), Counter()
     for x in range(2, 2**limit):
         y = x
         new = []
@@ -114,12 +117,22 @@ def ordinary(limit=20):
                 break
             if i >= x.bit_length():
                 growth[i] += 1
+                if step(y) > x:
+                    continued[i] += 1
+                    retained[i] += i + 1 < len(new)
+                    lost[i] += i + 1 == len(new)
                 if i < len(new):
                     ancestor[i] += 1
                     grades[i, count] += 1
         known.update(new)
     for i, expected in {12: (226, 65), 16: (2114, 646), 20: (27328, 7656)}.items():
         require((growth[i], ancestor[i]) == expected)
+    with Path(__file__).with_name("retention.csv").open(encoding="ascii") as source:
+        rows = list(csv.reader(source))[1:]
+    require(len(rows) >= limit-1)
+    for i in range(2, limit+1):
+        expected = (i, growth[i], ancestor[i], continued[i], retained[i], lost[i])
+        require(tuple(map(int, rows[i-2])) == expected, i)
     for i in range(12, limit+1):
         row = {q: grades[i, q] for q in range(i+1) if grades[i, q]}
         require(sum(row.values()) == ancestor[i])

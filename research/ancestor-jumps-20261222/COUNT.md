@@ -1,6 +1,6 @@
 # A rate for the ordinary least-ancestor profile
 
-**PROPOSED, conditional on the arithmetic inputs in §1.**
+**PROPOSED.** [Transfer](TRANSFER.md) supplies the needed arithmetic comparisons locally.
 For $T(2v)=v$, $T(2v+1)=3v+2$ write
 $$
  A_n=\{0<x<2^n:T^i x>x\ (1\le i\le n),\
@@ -21,17 +21,18 @@ error. The jump theorem is proved separately on the limiting function.
 ## 1. Arithmetic inputs and the local tests
 
 Freeze [PR 248, Survival][survival] at
-**b352f7e78bb61331ebe6f831968a3d899f47403c**. We use these
-source-qualified ingredients. No independent proof of its Phase
-estimate is claimed here.
+**b352f7e78bb61331ebe6f831968a3d899f47403c**. The short route uses the three source-qualified ingredients below.
+For a self-contained route relative to classical results, use Transfer §1
+for the first and third, and Transfer §§2–4 in place of the second.
+The latter proves only the replacement needed for the joint tests.
 
-* §2: unequal scores at lengths at most $2n$ differ by at least
+* By §2, unequal scores at lengths at most $2n$ differ by at least
   $2^{-o(n)}$ uniformly, by the rational Subspace Theorem. For starts
   at least $2^{0.8n}$, strict growth through $n$ is equivalent to a
   positive word, since the cumulative log correction on a growing
   path is $O(n2^{-0.8n})$. The same argument applies to a path staying
   strictly above its start for up to $n+O(\log n)$ steps.
-* Formula (6): among growth survivors through $n$ below $2^n$, a
+* By formula (6), among growth survivors through $n$ below $2^n$, a
   record keeping the two end blocks and total count can be compared
   with independent uniform launch trits. Use the record hiding mixed
   pair orientations in a fixed interior band as in [Phase §1][phase].
@@ -40,7 +41,7 @@ estimate is claimed here.
   Any event on these data costs error $O_D(n^{-D}M_n)$ in counts,
   $M_n=2^{Hn}L_n$, for any fixed $D$. Indeed sum the maximum error
   per record over trit labels, canceling the factor $3^L$ in (6).
-* Formula (7): for $B=O(\log n)$, the number of $0<x<2^n$ staying
+* By formula (7), for $B=O(\log n)$, the number of $0<x<2^n$ staying
   at least $x/2$ through $n+B$ is $O(2^{-(1-H)B}M_n)$.
 
 Take $\alpha<1/10$, decreasing it as needed. A length-$n$ word
@@ -58,8 +59,8 @@ $$
 Indeed the endpoint is an ordinary integer and division back through
 $v$ leaves only a power of three in the denominator. The word then
 holds by binary lifting. The trit test needs only $x\bmod 3^L$.
-For positive $v$ and $x\ge 2^{0.8n}$, a better score gives $0<m<x$:
-the ratio is separated from one, is at least $(2/3)^L$, and the
+For positive $v$ and $x\ge 2^{0.8n}$, a better score gives $0<m<x$.
+Indeed the ratio is separated from one, is at least $(2/3)^L$, and the
 two normalized intercepts are at most $n$. At equal scores (2)
 uses the exact intercept comparison. The same reasoning at the full
 endpoint proves soundness of the terminal rejection since $s>0$ and
@@ -74,7 +75,7 @@ We include the argument adapted from [Ancestors §1][anc] to specify
 how the unbounded time is treated. Set $B=\lceil C_0\log_2 n\rceil$
 for a sufficiently large constant $C_0$. Discard starts not dropping
 below $x/2$ by $n+B$, using §1. At any fixed endpoint $Y$ at time $n$
-there are $O(n^2)$ positive-word launches: for each count the interval
+there are $O(n^2)$ positive-word launches since for each count the interval
 for $x=3^{-s}Y-R(w)$ has length at most $n$.
 
 If a smaller positive launch reaches $Y$ but none does so within

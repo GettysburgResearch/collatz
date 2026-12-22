@@ -57,7 +57,7 @@ Represent a uniform permutation of the labels in disjoint cycles.
 In each cycle rotate the increments to start after the minimum of
 the partial sums centered by the cycle's own mean. This is unique
 by genericity. Arrange the cycles in increasing mean and concatenate.
-This is a bijection to ordered lists of labels: take the successive
+This is a bijection to ordered lists of labels. To invert it take the successive
 faces of the lower convex minorant of the resulting partial sums.
 Each piece lies strictly above its chord internally, with strictly
 increasing chord slopes, so the faces recover exactly the cycles.
@@ -91,7 +91,7 @@ of specified counts on a fixed partition are products of binomial
 masses divided by the full-count mass. Stirling on compact normalized
 deviations gives the Gaussian increment densities conditioned on total
 zero by Riemann summation. Tightness follows by domination on either
-half: the density relative to fresh bits is the complementary
+half because the density relative to fresh bits is the complementary
 binomial atom divided by the specified full atom, bounded by a
 constant when revealing at most two thirds of the list. Apply the
 usual independent-increment functional central limit theorem on
@@ -111,7 +111,7 @@ height. This proves the claim from zero. The negative version follows
 by using the opposite increments and reflecting the sign.
 
 For general $a>0$, split at the minimum as in Walk (3).
-One of the two pieces has tight length: terms with both lengths at
+One of the two pieces has tight length. Indeed terms with both lengths at
 least $K$ have mass $O(L_n/\sqrt K)$ by Walk (1) and bounded endpoint
 heights, while the full mass is $\gg L_n$ by Bridge (1).
 Condition on the split and counts. The long piece is either a
@@ -151,7 +151,7 @@ This argument proves (2) for the centered score process.
 On ordinary words the total errors in Count §§2–4 and Transfer
 hold also with arbitrary additional tests of all even-date counts
 and the final count. For the comparison steps this follows by
-discarding the very same exceptional sets; for the digit estimate
+discarding the very same exceptional sets. For the digit estimate
 these counts are all visible. Equivalently the estimates are in
 total variation on this record, since one may test any subset.
 Linearly interpolating just these dates, including the end, changes

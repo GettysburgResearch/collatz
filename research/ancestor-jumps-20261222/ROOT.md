@@ -18,7 +18,7 @@ $$
 $$
 At integer $g\ge0$ these are exactly the forward weights of Marks §2,
 because $g+S_i$ cannot be zero at positive dates and cannot equal
-a nonempty negative record loss: such an equality would require
+a nonempty negative record loss because such an equality would require
 $p(i+j)$ integral for some record length $j$.
 At $g=0$ the restricted future is the probability $\mathcal Q$.
 
@@ -61,7 +61,7 @@ height $h$, Marks (2) next and the harmonic weight $O(1+h+j)$ at
 the end, summing $h$ against the exponential. For $t=-d<0$ and
 $t+j>0$, split off $d$ older symbols as in Marks §2. At height
 $h=-\sigma(u_d)\ge0$ the remaining older mass is at most
-$\bar U^+(h)$; apply Marks (2) to the $j$ fresh product letters,
+$\bar U^+(h)$. Apply Marks (2) to the $j$ fresh product letters,
 paying $O(1+h+j)$ at the end. Summing over the unit grid costs
 $O(\exp(-c_2 j^{1/4}))$ for each $1\le d<j$. Both series are
 summable. There are almost surely only finitely many strict marks
@@ -69,7 +69,7 @@ ending after zero.
 
 If $\Delta_i>\Delta_0=M_0\ge0$ at $i>0$, take a winning word and
 cut it at first fusion with the actual block of the same length.
-The cut date $l$ cannot be at or before zero: in that case extending
+The cut date $l$ cannot be at or before zero, since extending
 the winning prefix by the actual letters to zero would give score
 $\Delta_i>M_0$ there. Hence a strict mark ends at $l>0$, and
 $\Delta_l=\Delta_i$ by the prefix score and monotonicity. Thus every

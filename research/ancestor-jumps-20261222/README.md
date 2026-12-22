@@ -1,4 +1,4 @@
-# How many Collatz starts are still the least ancestor at the bit horizon?
+# Least ancestors of Collatz trajectories at the bit horizon
 
 **22 December 2026 · PROPOSED research for review.** The conjecture
 remains open. This packet studies a rare finite population of positive
@@ -14,6 +14,26 @@ $$
 The second clock is unlimited. A meeting earlier on the target path
 would give a meeting at the endpoint by following the common tail.
 
+## What changes when smaller competitors count?
+
+Write $G_n$ for starts satisfying just the first condition.
+At $n=29$ every one of the 6,385,637 strict growth survivors stays
+above its launch for one more step. Yet **116,603 of the 1,782,420
+least ancestors lose that status** at this step. Two implementations
+agree on all five [census counts](CENSUS.md) through $n=31$.
+
+* [Loss](LOSS.md) proposes a uniform positive loss at the next step
+  among least ancestors, even on dates when the growth population
+  alone loses an asymptotically negligible fraction.
+* [Fractions](FRACTIONS.md) deduces that $|A_n|/|G_n|$ does not
+  converge. Its subsequential limits lie in a nontrivial compact
+  set of upper box dimension at most $1/2$. The key is cancellation
+  of the leading jumps, which requires computing their constant
+  exactly for both populations.
+
+For a finite contribution independent of those proofs, start with
+[the first equal-score collisions](TIES.md).
+
 ## Results to check
 
 Write $p=\log_3 2$, $H=h_2(p)$ in bits, $x_n=\{pn\}$,
@@ -22,7 +42,7 @@ $\rho=(1-p)/p$ and $\kappa=1/\sqrt{2\pi p(1-p)}$.
 **Count and jumps.** [PR 248, Profile][profile] proposes an
 oscillating leading factor with a vanishing error for $A_n$, and
 proves a dense-jump formula in the simpler model without the incoming
-test. We propose the following sharpening for the unlimited clock:
+test. With the unlimited clock we propose
 $$
  \begin{aligned}
  |A_n|&=2^{Hn} n^{-3/2}\left(F_A(x_n)+O(n^{-1/2})\right),\\
@@ -45,7 +65,10 @@ $$
 The proposed limit in law is a standard Brownian excursion. The final
 odd count retains a phase-dependent distribution. [Excursion](EXCURSION.md)
 also treats conditioning on a prescribed logarithmic number of leading
-input bits and future parity bits.
+input bits and future parity bits. [Peaks](PEAKS.md) gives the
+moderate-deviation prediction. For example the fraction with a peak
+at least $X\,3^{\sqrt{np(1-p)\log n}}$ is $n^{-2+o(1)}$ with natural
+log in this threshold.
 
 **First ties.** [Ties](TIES.md) gives an exhaustive proof with replay.
 Two different parity words with every prefix multiplier above one
@@ -75,6 +98,7 @@ with an independent uniform ternary launch.
 | 3a. [Count](COUNT.md) | Reduce all incoming times to two tests. For a short reading one can take the arithmetic inputs from PR 248 as hypotheses. |
 | 3b. [Early](EARLY.md) and [Transfer](TRANSFER.md) | Supply the arithmetic actually needed at the native horizon locally, using Yu and Matveev. [Labels](LABELS.md) gives polynomially many cells. [Excursion](EXCURSION.md) passes the path law through the tests. |
 | 4. [Marks](MARKS.md), [Root](ROOT.md), [Sizes](SIZES.md) | Count histories whose best incoming length is $n$. On a two-sided tape the lowest date and the eventual winning start each select one date. Changing between them gives the exact normalization. This route uses no integer mixing assumption. |
+| 5. [Loss](LOSS.md) and [Fractions](FRACTIONS.md) | Use two consecutive even branches at a ternary endpoint to force a strict deficit. Compare the relative jumps and cover the limiting range. |
 
 The formula agrees with [Profile §5][profile] because its finite
 terminal factor is the mass under $\nu_s$ passing the terminal test
@@ -122,6 +146,9 @@ python -B check_transfer.py
   ancestors, agreeing with the [earlier table][table]. The oracle
   for that finite range stops upon reaching an already covered state,
   with a guard that fails the test rather than certifying an unknown.
+
+The two optional full C++17 runs, exact commands and resource requirements
+are in [Census](CENSUS.md).
 
 These checks test finite identities and examples. The asymptotic
 arguments remain written proposals.

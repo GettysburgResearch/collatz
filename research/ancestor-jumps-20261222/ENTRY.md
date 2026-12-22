@@ -72,7 +72,7 @@ $$
 Here $c$ is fixed before the fresh bits. To verify this, reaching zero
 by that date costs at most $e^{-\tau g}$. Fusion with $N_j\ge j^{1/4}$
 costs at most $e^{-\tau g-\epsilon j^{1/4}}$. Otherwise $g\le j^{1/4}$
-is necessary. The agreement-run proof of Matching (5) now applies:
+is necessary. We apply the agreement-run proof of Matching (5). The
 prefix score deviations of the fresh arm are at most $j^{2/3}$
 outside cost $O(j e^{-c_1 j^{1/3}})$, and those of the forced arm
 differ by at most $j^{1/4}$. The initial log translation is
@@ -179,7 +179,7 @@ $d=n-l$ can only increase in trimming and is unchanged by cutting
 common tails. Sum (5) over $d>D_0,j\ge0$. For $l>n+D_0$ cut the
 common tail and sum (6) over $e>D_0,j\ge0$. Positivity is inherited
 by prefixes. The same short-event exclusion ensures
-$|q(v)-q(w_n)|\le 2D_0+1$: a larger positive excess could be trimmed to
+$|q(v)-q(w_n)|\le 2D_0+1$. Indeed a larger positive excess could be trimmed to
 a rival shorter than $n-D_0$, and a negative difference is bounded
 by the score comparison.
 

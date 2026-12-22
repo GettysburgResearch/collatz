@@ -42,9 +42,9 @@ the score gap and $R\le n+B$ as in Count §1. Extending a detected
 meeting gives an arrival by $n+B$.
 
 Apply Transfer §§3–4 to this full comparison. Nothing in the
-localization needs a gap between the last target date and $n$:
-the longer-clock detection still uses only the first $J$ letters;
-a shorter-clock cut uses the last $g$ ones before it and at most
+localization needs a gap between the last target date and $n$.
+The longer-clock detection still uses only the first $J$ letters,
+while a shorter-clock cut uses the last $g$ ones before it and at most
 $J$ following letters. There is no terminal test here. Choose $C_1$
 and the fixed number of padded bands large enough that discarded
 word mass is $O(n^{-D-A-6})$. The product bound in Transfer §4
