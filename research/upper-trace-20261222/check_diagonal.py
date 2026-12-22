@@ -98,6 +98,29 @@ def test_counts():
             require(run(x, 512)[0] in (1, 2), ("hit", x))
 
 
+def test_sparse(s, f):
+    """Every retained precision and allowed class, including the empty suffix."""
+    m = 7*s
+    M = 1 << m
+    count = 0
+    for r in range(5, m+1):
+        L = 1 << r
+        # Folding the f table has the effect of subsampling the transform.
+        folded = [sum(f[x::L]) for x in range(L)]
+        out = apply_filter(folded, 32, 23)
+        row = [comb(m-r, i) for i in range(m-r+1)]
+        for v in range(L):
+            if v % 8 != 7 and v % 32 != 21:
+                continue
+            j = 3*v+1
+            a, b = (run(x, r)[2] for x in (j, j-1))
+            exact = sum(row[max(0, 4*s-a):]) - sum(row[max(0, 4*s-b):])
+            require(folded[j % L]-folded[(j-1) % L] == exact, ("fold", s, r, v))
+            require(abs(out[j % L]-exact) < 1e-9, ("sparse DFT", s, r, v))
+            count += 1
+    print(f"s={s} all precisions: {count} signed class totals checked")
+
+
 def test_bias(s, f):
     M = 1 << (7*s)
     for v, bits, first, second in [(7, 3, 2, 1), (21, 5, 0, 5)]:
@@ -121,6 +144,7 @@ if __name__ == "__main__":
         f = test_word_table(m, (4*m)//7)
         if m % 7 == 0:
             test_bias(m//7, f)
+            test_sparse(m//7, f)
     print("floating DFT and exact class totals passed")
     test_counts()
     print("8192 two-length comparisons, allowed single jumps and transient controls passed")
