@@ -1,5 +1,6 @@
 cut parameters 253 prefix cases 159754
 ordinary products 87376
+subgroup ranks N=3..12 [2, 3, 5, 9, 17, 33, 65, 129, 257, 513]
 N t max_nonconstant rho_t
 10 3 0.70710678 1.41421356
 12 9 0.13913771 0.79056942

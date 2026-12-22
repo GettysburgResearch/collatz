@@ -50,6 +50,27 @@ def ordinary():
     print("ordinary products", tested)
 
 
+
+def exact_rank(n):
+    modulus = 1 << n
+    size = modulus // 4
+    mask = (1 << size) - 1
+    row = sum(((parity_word(pow(5, j, modulus), n) >> (n-1)) << j)
+              for j in range(size))
+    basis = {}
+    for _ in range(size):
+        v = row
+        while v:
+            i = v.bit_length() - 1
+            if i not in basis:
+                basis[i] = v
+                break
+            v ^= basis[i]
+        row = ((row << 1) & mask) | (row >> (size-1))
+    check(len(basis) == size//2 + 1, "exact subgroup rank")
+    return len(basis)
+
+
 def fft(data, roots):
     size = len(data)
     if size == 1:
@@ -94,6 +115,7 @@ def max_character(n, t):
 if __name__ == "__main__":
     count_pairs()
     ordinary()
+    print("subgroup ranks N=3..12", [exact_rank(n) for n in range(3, 13)])
     print("N t max_nonconstant rho_t")
     for n, t in ((10, 3), (12, 9), (14, 9), (16, 12), (18, 16)):
         maximum, bound = max_character(n, t)

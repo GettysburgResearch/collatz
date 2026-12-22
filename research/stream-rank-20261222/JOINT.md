@@ -106,6 +106,8 @@ since $\|f-f_0\|_\infty\le2$. Under $I=o(t)$ this vanishes at every fixed $\delt
 
 A rank-$j$ Boolean matrix over $\mathbb F_2$ has a deterministic $j+1$ bit protocol by sending one side of a rank factorization and announcing the result. This proves the rank consequence. The information lower bound for fixed advantage follows by contradiction on any subsequence with $I/t\to0$.
 
+One can additionally reveal either one input after communication. For a public test now depending on $(U,R,\Pi)$, absorb its section at fixed coins and transcript into the $U$ factor of each product in the cap integral. Its modulus is still at most one. The same pointwise error bound for capping applies. The argument for $V$ is identical. Both the conclusion and the rate below hold when conditioning on $(U,R,\Pi)$ or on $(V,R,\Pi)$, with $I$ still charging the original transcript alone.
+
 ## 5. An explicit rate in terms of information
 
 The proof gives, with absolute implicit constant,
