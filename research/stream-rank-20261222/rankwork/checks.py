@@ -125,6 +125,66 @@ def check_farey():
     print("prime stride frequency tests", tested)
 
 
+def check_transition_cover():
+    tested = 0
+    r = 3
+    for m in range(5, 10):
+        denominator = 1 << m
+        for mask in range(0, denominator, 2):
+            if not all(any(mask & (1 << j) for j in range(i, i+r))
+                       for i in range(1, m-r+1)):
+                continue
+            for num in range(denominator):
+                digits = format(num, f"0{m}b")
+                transitions = sum(
+                    digits[i-1] != digits[i] for i in range(r+1, m))
+                damped = 0
+                for j in range(1, m):
+                    if mask & (1 << j):
+                        remainder = (num << j) % denominator
+                        dist = min(remainder, denominator - remainder)
+                        if dist * (1 << (r+1)) >= denominator:
+                            damped += 1
+                check(transitions <= r*damped, "binary transition cover")
+                tested += 1
+    print("sparse mask and frequency pairs", tested)
+
+
+def check_protocol():
+    # Two players, each posting a biased private bit. The second
+    # player's response depends on the public first bit and U_1.
+    inputs = list(product(range(3), repeat=2))
+    transcripts = list(product((0, 1), repeat=2))
+    conditional = {}
+    for u in inputs:
+        x, y = u
+        for first, second in transcripts:
+            p = Fraction(y, 3)
+            p2 = Fraction(x + first, 4)
+            conditional[u, (first, second)] = (
+                (p if first else 1-p) * (p2 if second else 1-p2)
+            )
+        check(sum(conditional[u, w] for w in transcripts) == 1,
+              "transcript probabilities")
+    marginal = {w: sum(conditional[u, w] for u in inputs) / len(inputs)
+                for w in transcripts}
+    for cap in (Fraction(1), Fraction(3, 2), Fraction(2), Fraction(7)):
+        for u in inputs:
+            raw = truncated = tail = 0
+            for w in transcripts:
+                likelihood = conditional[u, w] / marginal[w]
+                value = likelihood
+                if likelihood > cap:
+                    value = cap**2 / likelihood
+                    tail += conditional[u, w]
+                if w[0] != w[1]:
+                    raw += conditional[u, w]
+                    truncated += marginal[w] * value
+            check(0 <= raw - truncated <= tail,
+                  "pointwise capped transcript error")
+    print("capped protocol inputs", len(inputs))
+
+
 def digit_support(n, axis, fill):
     free = set(range(7, n, 7))
     if axis == 0:
@@ -186,4 +246,6 @@ if __name__ == "__main__":
     check_roots()
     check_differences()
     check_farey()
+    check_transition_cover()
+    check_protocol()
     sample()

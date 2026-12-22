@@ -23,7 +23,7 @@ The argument uses the same landing device as [PR 239, Products §4][P]. The simp
 
 ## 2. Proof
 
-Let $w(v)=X\Pr(V=v)$ on $XI$, $I=[1,16]$. By [All Products][A] this is an admissible degree-one weight with $A=13$ in the notation of [Coarse §1][C]. The same argument below works for any such weight on a fixed positive interval with $\sum_v w(v)\asymp X$.
+Let $w(v)=X\Pr(V=v)$ on $XI$, $I=[1,16]$. By [SPARSE §4](SPARSE.md) this is an admissible degree-one weight with $A=7$ in the notation of [Coarse §1][C]. The original [All Products][A] proof also gives admissibility with $A=13$. The same argument below works for any such weight on a fixed positive interval with $\sum_v w(v)\asymp X$.
 
 Fix one sufficiently small $\kappa>0$ among the scales of [Coarse §3][C]. Put
 
@@ -38,7 +38,7 @@ $$
         w^\circ=C_0+w-Sw+E_h w\ \ge\ 1+w .
 $$
 
-Its total mass is comparable to $X$ and each cell has mass comparable to $h$. Thus its normalized law dominates the restricted raw law up to a fixed factor. The conditional array and path arguments for this law in [Coarse §§3–5][C] use only those bounds, the unconditional path inputs and the cancellation of $w-Sw$ on slowly varying phases. Orthogonality across a sequence of cell scales is only needed to remove a correction in a signed average, which is unnecessary here. All remaining probabilities in the proof are for this one positive corrected law unless specified.
+Its total mass is comparable to $X$ and each cell has mass comparable to $h$. Thus its normalized law dominates the restricted raw law up to a fixed factor. The conditional array and path arguments for this law in [Coarse §§3–5][C] use those bounds, the unconditional path inputs, the oscillatory hypothesis on the tested frequencies and the cancellation of $w-Sw$ on slowly varying phases. Orthogonality across a sequence of cell scales is only needed to remove a correction in a signed average, which is unnecessary here. All remaining probabilities in the proof are for this one positive corrected law unless specified.
 
 Let $Q_j$ be the number of odd departures in steps $0,\ldots,j-1$. Stop the first time $i$ that $3^{Q_i}2^{-i}v<2^a$, and write $q=Q_i$, $q_*=(L-a\ln2)/(2\nu)$. [Coarse §§2,5][C] gives, apart from probability tending to zero,
 

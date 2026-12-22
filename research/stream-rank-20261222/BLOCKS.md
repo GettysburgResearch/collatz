@@ -9,7 +9,7 @@ $$
 $$
 For any fixed $r\ge2$ and all sufficiently large $n$, each of these functions admits a partition into $r$ contiguous digit blocks of lengths $\Theta_r(n)$ with the following properties. The partitions may differ between the functions.
 
-* There is a product distribution on the blocks for which the discrepancy of the sign against products of arbitrary real $[-1,1]$-valued functions, each missing one block, is $2^{-\Omega_r(n)}$. The leading digit is always one.
+* There is a product distribution on the blocks for which the discrepancy of the sign against products of arbitrary complex functions of modulus at most one, each missing one block, is $2^{-\Omega_r(n)}$. The leading digit is always one.
 * The randomized number-on-the-forehead communication cost with bounded error is $\Omega_r(n)$ bits. Each player sees **all but one** of the blocks, a different block missing per player.
 * Regard a Boolean prediction table on the blocks as a multilinear tensor over $\mathbb F_2$ by indexing the basis in each space by the possible words in that block. Matching the decision with probability at least $1/2+\epsilon$ on the product distribution, for any fixed $\epsilon>0$, requires analytic rank $\Omega_r(n)$. This includes the exact table. The distribution need not be uniform on all $n$-bit integers.
 
@@ -131,7 +131,7 @@ $$
 $$
 Inside each variable block the multiplier is at least its end value because every suffix has at most half ones. Each whole variable block contracts, so the end of the last one is the minimum over these blocks. The opening run of ones increases the multiplier and the subsequent zeros decrease it to a value still above one. Thus no positive date through this time gives a drop.
 
-The program letters also contract, since $3^{34}<2^{59}$. At their end the multiplier is $R2^p$, and throughout the program it is at least $R2^{p-25}$ since a partial letter contains at most 25 halvings. We are now at time $t-p$, with state congruent to $-1+b(x)$ modulo $2^p$. When $b=1$ exactly the next $p$ prescribed branches are even. Through the first $p-1$ of these the multiplier is at least $2R>1$. At time $t$, the actual height divided by $X$ lies in
+The program letters also contract, since $3^{34}<2^{59}$. At their end the multiplier is $R2^p$, and throughout the program it is at least $R2^{p-25}$ since a partial letter contains at most 25 halvings. We are now at time $t-p$, with state congruent to $-1+b(x)$ modulo $2^p$. When $b=1$ the next $p$ branches are even. Through the first $p-1$ of these the multiplier is at least $2R>1$. At time $t$, the actual height divided by $X$ lies in
 $$
              [R,\ R+(3/2)^t/X)\subset(1/2,4/5)
 $$
@@ -157,6 +157,10 @@ $$
              (-1)^{\mathcal B(v_S,Y_{S^c})}.                    \tag{6}
 $$
 Each factor on the right misses a block, so the correlation of this sign with the true answer is at most $\beta^{-1}2^{-\alpha_r d/2}$. Advantage $\epsilon$ therefore requires analytic rank at least $\alpha_r d/2+\log_2(2\epsilon)$. This last argument uses no analytic-to-partition rank comparison.
+
+## 6. External information
+
+The same product law forces $\Omega_r(n)$ external information in a public blackboard protocol with fixed advantage, even with independent private coins. Use [INFORMATION §2](rankwork/INFORMATION.md), which is elementary and independent of the convergence claims there. For the expected sign of any public answer, replace each transcript likelihood ratio by the cap at log height $K$. The expectation of the absolute error is at most $(I+1/e)/K$, where $I$ is mutual information between the block tuple and the transcript conditional on the public coins, in natural units. The correlation of the capped answer with the correct sign is at most $e^K2^{-\alpha_r d/2}$ by the Fourier integral of that note and the complex form of §5. Take $K=\alpha_r d(\ln 2)/4$. A fixed advantage now gives the claimed bound. This argument permits unbounded transcript length.
 
 ## Replay scope
 

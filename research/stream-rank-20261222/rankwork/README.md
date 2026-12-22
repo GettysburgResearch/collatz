@@ -4,6 +4,7 @@
 
 | File | Main point |
 |---|---|
+| [DYADIC](DYADIC.md) | **No unproved Collatz inputs.** A full suffix of ordinary product parity bits stays nearly uniform after low-information communication. One exact subtable has exponential binary rank. |
 | [BIAS](BIAS.md) | A translation identity removes the need for any partition-rank theorem. |
 | [SPARSE](SPARSE.md) | Elementary cancellation for prescribed binary digits. The proof also covers the original unrestricted interval factors. |
 | [ROOTS](ROOTS.md) | The proposed record-cone counts in PR 231 imply both ordinary inputs, density and first-hit timing. A finite list of odd checkpoints cannot certify a positive-mass low-rank selector. |
@@ -12,9 +13,21 @@
 | [INFORMATION](INFORMATION.md) | A protocol that beats the better constant predictor needs order $\log X$ bits of external information in a specified distributed model. |
 | [STRIDES](STRIDES.md) | Individual prime strides and a stronger adaptive test with a separate choice of mask and translation for each sparse multiplier. |
 
-The unresolved step in this approach is to construct a selector that covers a fixed positive fraction of tuples with vanishing false positives. In the adaptive version of [STRIDES](STRIDES.md) even an $X^{-o(1)}$ fraction of multiplier tuples suffices. A special case of the original rank test selects a triple precisely when **all** completions in the last coordinate reach 1 by a specified deadline. This has partition rank at most one since the last coordinate is absent. Its success on a positive fraction along an unbounded sequence would suffice. The one-sided direction permits any finite deadline. No asymptotic lower bound for the fraction is supplied.
+The unresolved step in the convergence approach is to construct a selector that covers a fixed positive fraction of tuples with vanishing false positives. In the adaptive version of [STRIDES](STRIDES.md) even an $X^{-o(1)}$ fraction of multiplier tuples suffices. A special case of the original rank test selects a triple precisely when **all** completions in the last coordinate reach 1 by a specified deadline. This has partition rank at most one since the last coordinate is absent. Its success on a positive fraction along an unbounded sequence would suffice. The one-sided direction permits any finite deadline. No asymptotic lower bound for the fraction is supplied.
 
-## Finite checks
+## Finite parity checks
+
+[dyadic.py](dyadic.py) checks 159,754 prefix cases in 253 choices of cut parameters, exhausts 87,376 small ordinary products, and checks the exact subgroup rank by binary Gaussian elimination through $N=12$. The ranks for $N=3,\ldots,12$ are $2,3,5,9,17,33,65,129,257,513$.
+
+For five pairs $(N,t)$ it also computes, numerically,
+$\max_{\chi\ne1}\sum_y |\mathbb E_x\chi(x)[Y(x)=y]|$ using Fourier transforms on the cyclic factors of the odd-unit group. This tests the worst bounded complex function of the retained parity block. These are floating-point checks of small instances only. Both commands gave [dyadic.txt](dyadic.txt).
+
+~~~sh
+python3 -B dyadic.py
+python3 -BO dyadic.py
+~~~
+
+## Other finite checks
 
 Run the following in this directory with Python 3.11 or later. Both commands were run and gave [checks.txt](checks.txt).
 

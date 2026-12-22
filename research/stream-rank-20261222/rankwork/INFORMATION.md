@@ -9,15 +9,17 @@ $$
  M=[V\text{ reaches 1 within }\lfloor L/\nu+z\sigma\sqrt L\rfloor
              \text{ shortcut steps}],\qquad q=p\Phi(z),
 $$
-for fixed $z$, where $p$ is the ordinary hit density. The shortcut is $T(2n)=n,\ T(2n+1)=3n+2$ and $\Phi$ denotes the standard normal distribution function.
+for fixed $z$, where $p$ is the ordinary hit density. Write $\tau$ for its first-hit time at 1, infinite on failure. The shortcut is $T(2n)=n,\ T(2n+1)=3n+2$ and $\Phi$ denotes the standard normal distribution function.
 
-Use the number-on-forehead model. Player $i$ sees every factor **except** $U_i$. They communicate on a public blackboard, with independent private random coins and independent public randomness $R$. There are no other shared secrets. Next speaker and termination are specified by the public history and $R$. A player can announce a final output bit on the blackboard. Include all public messages in the almost surely finite, binary protocol-tree transcript $\Pi$. Local computations and worst-case transcript length are unrestricted. Write $I$ for mutual information in natural units.
+Use the number-on-forehead model, numbering factors and players from 1 in their listed order. Player $i$ sees every factor **except** $U_i$. They communicate on a public blackboard, with independent private random coins and independent public randomness $R$. There are no other shared secrets. Next speaker and termination are specified by the public history and $R$. A player can announce a final output bit on the blackboard. Include all public messages in the almost surely finite, binary protocol-tree transcript $\Pi$. Local computations and worst-case transcript length are unrestricted. Write $I$ for mutual information in natural units.
 
 If $I(U;\Pi\mid R)=o(\ln X)$ then
 $$
        \mathbb E\left|\Pr(M=1\mid R,\Pi)-q\right|=o(1).            \tag{1}
 $$
 In particular, beating the better constant guess by any fixed positive amount requires external information $\Omega(\log X)$, hence expected public communication $\Omega(\log X)$ bits. If the final output is private to one player it can be announced at an additional cost of at most one bit. At $z=0$ and assuming universal convergence, the limiting best constant success is $1/2$. More generally $0<q<1$ for every fixed $z$ using [ROOTS](ROOTS.md), with no assumption of a failure.
+
+In particular exact prediction of this finite central bit requires order $\log X$ communication in this model, whether or not all starts converge.
 
 The same argument applies to the eventual bit or the deadline $\lceil8\ln X\rceil$ with $q=p$ using [BIAS §2](BIAS.md) and [LATE](LATE.md). At that late deadline a low-information protocol recognizing a positive mass with vanishing false positives would imply convergence. The sufficient direction uses only the eventual upper bound on the finite bit.
 
@@ -79,8 +81,19 @@ Indeed adding the later coordinates to the observations for term $i$ increases i
 
 The lower bound is of the right order in this model. One player can announce a single factor to the player missing it, who then knows the full input and can compute the bit locally. This uses $O(\log X)$ bits.
 
-## 4. A consequence for streams of factors
+## 4. Choosing a deadline after the communication
+
+Write $Y=(\tau(V)-L/\nu)/(\sigma\sqrt L)$, with value $+\infty$ at failure. For a sequence of protocols of external information $o(\log X)$ we have the stronger conclusion
+$$
+    \mathbb E\sup_{z\in\mathbb R}
+       \left|\Pr(Y\le z\mid R,\Pi)-p\Phi(z)\right|=o(1).
+$$
+Indeed, choose finitely many fixed thresholds with successive increments of $p\Phi$ at most $\eta$, including in both tails. Between thresholds use monotonicity and (1) at each endpoint. Use zero for the lower endpoint at $-\infty$ and the conditional **eventual hit** probability for the limit at the upper end. The latter differs from $p$ in mean by $o(1)$ by the eventual version of (1). The supremum is bounded by $\eta$ plus the sum of the finitely many endpoint errors. Take $X$ large and then $\eta$ small.
+
+Thus a deadline $z$ chosen from the public transcript and coins still has conditional success probability $p\Phi(z)$ up to vanishing mean absolute error. This controls cumulative probabilities. It is not a total variation approximation to a continuous clock law.
+
+## 5. A consequence for streams of factors
 
 Suppose an algorithm receives the binary factors as contiguous blocks in order and makes $t$ left-to-right passes with at most $s$ bits of persistent state, including any control information needed when resuming the computation. Assume public or independently generated fresh randomness. Player 2 can simulate the first block and player 1 the remaining blocks, passing the state at the boundary and again on each reset. The transcript uses at most $2ts+1$ bits including the answer. Thus $ts=\Omega(\log X)$ is necessary for fixed advantage on these inputs.
 
-This concerns the stream **of factors**. It does not establish the same lower bound when the stream contains the binary digits of $V$ itself. There is a precise obstruction to extending this proof simply by building $V$ out of separate blocks readable by the players. If $V=\sum_i b_i(U_{\ne i})$, then $e(-\beta V)$ itself is a product of bounded functions missing coordinates. Taking those factors in [SPARSE (6)](SPARSE.md) would leave the entire mass of the tested interval. Some interval of length $H_*$ has mass at least a constant times $H_*/X$ by covering the range $XI$. This contradicts the power saving required there. Disjoint blocks of the output digits, each locally computable by one player, give just such a sum after inserting their place values.
+This concerns the stream **of factors**. It does not establish the same lower bound when the stream contains the binary digits of $V$ itself. There is a precise obstruction to extending this proof simply by building $V$ out of separate blocks readable by the players. If $V=\sum_i b_i(U_{\ne i})$, then, with $e(t)=\exp(2\pi i t)$, $e(-\beta V)$ itself is a product of bounded functions missing coordinates. Taking those factors in [SPARSE (6)](SPARSE.md) would leave the entire mass of the tested interval. Some interval of length $H_*$ has mass at least a constant times $H_*/X$ by covering the range $XI$. This contradicts the power saving required there. Disjoint blocks of the output digits, each locally computable by one player, give just such a sum after inserting their place values.
