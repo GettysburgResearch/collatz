@@ -13,3 +13,4 @@ Status vocabulary:
 Current imports:
 
 - [`mazur-2026/`](mazur-2026/README.md) — Lech Mazur's July 2026 formally checked predecessor-set and natural-density/logarithmic-time Collatz results, with exact PDF fingerprints, source pins, claim matrix, local checks, repository crosswalk, and a quantitative bridge program.
+- [`plasma-ai-2026/`](plasma-ai-2026/README.md) — comparison with the Plasma AI corpus (783-page paper, 7,490-claim ledger) at a pinned December 2026 head: what each side has, a check of their announced headline results, and proposed connections. Source inspection only; nothing imported.
