@@ -8,11 +8,19 @@ and whether $T^j x<x$ for some $1\le j\le n$. Both are in P by
 iteration. Convergence and P-hardness under deterministic logspace
 many-one reductions remain **OPEN** in this draft.
 
+[Arbitrary second differences](Defect.md) constructs three
+equally spaced ordinary starts of the same bit length. At their
+actual deadlines all have the same odd count and the second
+difference of the three endpoints can be any prescribed signed
+integer. The same construction gives an exact identity with
+three dependent typical codes. Run `python3 -B check_defect.py`
+for 26,569 local cases and 269 triples.
+
 [Two observation speeds](Clocks.md) gives an undecidable question
-about ordinary integers. Given a positive gap D, can a fixed finite
-automaton accept a prefix of the two parity sequences from y+D and y
-for some positive y, reading the latter twice as fast? The proof
-builds such an automaton. Even requiring simultaneous arrival at 1
+about ordinary integers. For one fixed finite automaton the input
+is a positive gap D. We ask whether it can accept a prefix of the
+parity sequences from y+D and y for some positive y, reading the
+latter twice as fast. Even requiring simultaneous arrival at 1
 leaves the question undecidable. The simulation compares different
 dates on a common tail after a merger. Run `python3 -B check_clocks.py`
 for 640 ordinary lifts and 20 simultaneous power landings.
