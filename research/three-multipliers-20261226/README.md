@@ -70,3 +70,10 @@ python3 -B finish.py
 ```
 
 Page numbers in the cover assume the supplied fonts and margins. If you revise the text, adjust the section entries in finish.py. To regenerate the vector diagram, run python3 -B visuals.py before typesetting. It reads the same exact lattice path as the verifier.
+
+## 6. Further work on bounded errors
+
+- [ConstantCorrection.md](ConstantCorrection.md) gives a proposed simultaneous P-completeness result for both binary-length questions while preserving initial odd runs, even halving, odd image and predecessor counts, with a global additive bound below 2^28. Run `python3 -B check_constant.py`.
+- [ThreeUnits.md](ThreeUnits.md) sharpens the parity construction to additive corrections in {−3,0,3}, the smallest nonzero difference compatible with the odd image. This version allows the initial odd run to change. Run `python3 -B check_three_units.py`.
+
+These are fixed maps with selectors allowed to inspect high digits. The new idea is to recover the entire stored computation in parallel by rounding backwards along an expanding trajectory.

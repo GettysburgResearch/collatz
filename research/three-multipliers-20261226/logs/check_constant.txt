@@ -1,0 +1,4 @@
+grid residues [43592849, 24710291, 32819687] interior tests 336
+parameters through P=64, contracting indices tested 92835
+YES length 126027 terminal exponent 125991 strict drop, final even
+NO  length 126027 growth edges 11457 no drop, final odd
