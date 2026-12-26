@@ -1,0 +1,4 @@
+D 2048 s 4096 C bits 8388609 P ones 361851
+SHA256 of little-endian C 6f749c2326dbbe68058cccf580cd72d0359a901d7060cd30987caddbe99b08a7
+permitted token/phase cases 145
+register cases 137781 short queue cases 1496

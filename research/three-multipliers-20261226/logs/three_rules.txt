@@ -1,0 +1,8 @@
+address periods 262144 verified
+period 979665099423756 branch path lengths [(64, 63), (192, 62)]
+tile cases, longest local walk (41, 288)
+prime-register examples 63
+literal integer steps 60
+nodes, edges, width 715 911 3291
+tile visits, crossing visits, longest edge 6286497 1902016 10381
+types used before terminal 17

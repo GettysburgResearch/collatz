@@ -1,0 +1,72 @@
+# Three multipliers and the limits of a queue
+
+Research draft for the Gettysburg Collatz project, 26 December 2026. The starting point was a set of screenshots by deckard (@slimer48484). All new mathematical arguments are **proposals for independent review**. The notes do not assume that the screenshots contain a correct proof. The supplied constants were constructed independently. Status **PROPOSED**. No Lean verification or priority claim is made.
+
+Read the accompanying [Collatz-Three-Multipliers.pdf](Collatz-Three-Multipliers.pdf) first. Editable manuscript sources are under [paper](paper/). The source and notes in this archive are sufficient to reconstruct the report. The programs use Python 3.10 or later, with standard library only for the mathematical checks, and a C++17 compiler for the ordinary counts. Leave Python assertions on. Run the commands from this directory. Text from the completed checks is in [logs](logs/).
+
+## 1. Three multiplication formulas and a finite selector
+
+See pages 2–12. The proposed undecidable periodic example uses a single fixed selector with period 979,665,099,423,756 and the three maps 2n, 3n and n/12. Division is used only where exact. See A10–A11 for the proof covering arbitrary coprime bases and all nonnegative division exponents.
+
+```sh
+python3 -B three_rules.py
+python3 -B audit_three.py
+```
+
+The compiler uses the instruction table in [collatz_tag.py](collatz_tag.py), transcribed and fused from [Korec, Table 4, page 295](https://www.cs.cmu.edu/~cdm/resources/Korec1996-small-universal-RM.pdf#page=29). The second program checks every route through its actual integer-site paths, caching repeated local traversals. Its 642,885,179 moves are summed over separate tests. No execution of that many steps on a single input is claimed.
+
+For a symbolic launch, set `layout = Layout(counter_program())` and take `x, y = layout.initial(i,j)` in three_rules.py. The represented integer is 2^x times 3^y. Its bit length grows very rapidly. The fixed selector on arbitrary integers is specified by `F(n,layout,FixedSelector())`. That definition uses an exhaustive finite lookup of up to 2^36 labels per step, so use the symbolic checks for practical evaluation. Do not try to generate an explicit modulus-sized table. The cited undecidability concerns unbounded time. Page 10 explains how little of the input a periodic pure-multiplication system can remember.
+
+## 2. The unmodified shortcut
+
+See pages 13–23 and 30–32. The new proof step most in need of review is the treatment of repeated landings on pages 18–20. To reproduce [counts.csv](counts.csv), run
+
+```sh
+g++ -std=c++17 -O3 crossings.cpp -o crossings
+./crossings 28 > new-counts.csv
+cmp counts.csv new-counts.csv
+```
+
+There are 342 rows with X = 2^n and Y = 2^a X. Each row counts excursions starting at their last departure from [1,X]. The columns paths and targets count excursions and distinct first landings. The suffix by_n imposes a deadline of n shortcut iterations. Quantiles and means use the earliest arrival for each distinct target. The final column is the normalized count RY/X². Every unresolved count is zero. At n ≤ 18 both sets of targets are also checked against direct simulation of every start. Floating-point output may vary in its final digit on a different platform.
+
+These are finite enumerations. The fixed-ratio rows do not estimate an asymptotic constant in a regime requiring Y/X to tend to infinity. No numerical experiment proves convergence.
+
+## 3. The two fixed binary tag maps
+
+See pages 24–27. Each .bin file is the integer C as minimal unsigned little-endian bytes. Its length in bits is D s + 1. The encoded word runs from the least significant end. The highest one is a sentinel.
+
+```sh
+python3 -B collatz_tag.py --D 384 --s 674 --write replay384.bin
+python3 -B collatz_tag.py --D 2048 --s 4096 --write replay2048.bin
+cmp C384.bin replay384.bin
+cmp C2048.bin replay2048.bin
+python3 -B audit_tags.py
+```
+
+The generator refuses to overwrite an existing output. The independent byte check reads the bundled files, derives the production directly, and checks the sampled words including all padding, every admitted phase, and 3,923 adjacent block/phase pairs per constant. It uses the shared token and short-code definitions. The generator also checks 137,781 register examples and 1,496 short queue identities per size. Neither test simulates an unbounded run. Padding can make even a handful of logical steps prohibitively expensive.
+
+## 4. Six complementary notes
+
+| Proof | What it studies | Replay |
+|---|---|---|
+| [CommonBase.md](CommonBase.md) | Periodic affine branches with a common integer base, effective regularity, finite control, and the dependent-slope case | python3 -B check_common_base.py |
+| [TwoAffine.md](TwoAffine.md) | Two affine formulas with very few exceptions per bit length | python3 -B check_two_affine.py |
+| [PrefixSelector.md](PrefixSelector.md) | Fixed versus growing leading-digit precision for the same pair | python3 -B check_prefix_selector.py |
+| [SparseMerger.md](SparseMerger.md) | Sparse swaps of ordinary odd predecessors, two deadline problems, and halting | python3 -B check_sparse_merger.py |
+| [BoundedEdits.md](BoundedEdits.md) | Unbounded-time undecidability with pointwise change at most 18 | python3 -B check_bounded_edits.py |
+| [LongPrefix.md](LongPrefix.md) | Near-full initial parity agreement on every sufficiently long input, using larger corrections | python3 -B check_long_prefix.py |
+
+Read TwoAffine before PrefixSelector, and SparseMerger before BoundedEdits or LongPrefix. The sparsity and precision results have different hypotheses. The map in the bounded-correction result is a modification of the ordinary shortcut. Its exceptional inputs are chosen by examining digits at unbounded positions. No ordinary P-hardness or resolution of the Collatz conjecture follows.
+
+## 5. Manuscript
+
+The source uses XeLaTeX with Lato, Latin Modern Roman and DejaVu Sans Mono. The cover and folios use Python packages PyMuPDF and reportlab and a fontconfig installation with fc-match. The crossing diagram is included. From paper/ run XeLaTeX twice, then the finishing script.
+
+```sh
+cd paper
+xelatex -halt-on-error paper.tex
+xelatex -halt-on-error paper.tex
+python3 -B finish.py
+```
+
+Page numbers in the cover assume the supplied fonts and margins. If you revise the text, adjust the section entries in finish.py. To regenerate the vector diagram, run python3 -B visuals.py before typesetting. It reads the same exact lattice path as the verifier.

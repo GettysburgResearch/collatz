@@ -1,0 +1,3 @@
+2690 prescribed edges, 4523 paired or fixed arguments
+first arrival at 1 after 1042 steps
+corrections [(-18, 40), (-12, 496), (-6, 1297), (0, 857), (6, 1297), (12, 496), (18, 40)]

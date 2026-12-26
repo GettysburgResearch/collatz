@@ -1,0 +1,2 @@
+D=384, 153 column cases and 3923 adjacent phase pairs verified
+D=2048, 153 column cases and 3923 adjacent phase pairs verified

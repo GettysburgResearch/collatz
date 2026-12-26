@@ -1,0 +1,122 @@
+\page{B1 \quad THE SCREENSHOTS}{What the upper bit does}
+For a queue word $w=w_0\ldots w_{m-1}$, from front to back, encode
+\[
+        E(w)=2^m+\sum_{i<m} w_i2^i.
+\]
+The front is the least significant bit. The extra high one distinguishes every length, including trailing zeros. For $m\ge D$, put $q=\lfloor E(w)/2^D\rfloor$ and let $H(q)$ be its top power of two. If $v$ is the suffix after deletion, then $q=E(v)$ and
+\[
+           E(vP)=q+(E(P)-1)H(q).
+\]
+Thus the screenshot's $C$ must equal $E(P)-1$ for the desired one-production $P$. The zero-production is the one-letter word $0$, since $E(0)-1=1$. When $m<D$ we have $q=0$ and both rules send the state to zero by $H(0)=0$. At $m=D$ the remaining queue is empty and $q=1$, so a legal production still occurs.
+
+\topic{Theorem B \enspace An independently specified constant}
+\claim{There are explicit positive integers $C$ for $(D,\ell(C))=(2048,8388609)$ and $(384,258817)$ such that the screenshot formula has halting-complete zero reachability and orbit finiteness. The construction below proves existence for those dimensions. No equality with the poster's unavailable integer is asserted.}
+
+The history of binary tag systems [4,5] explains this type of simulation. An undecidable family where the tag program depends on the input does not on its own supply the single fixed constant here. Nor does endless computation alone rule out an eventually periodic orbit. We address both points by implementing the fixed control program from A3 via a different simulation and adding growing padding.
+
+\topic{The large cost is intentional}
+A tag transition consumes $D$ bits and appends either one zero or a fixed word $P$ of $sD$ bits. Take $s=4096$ for $D=2048$ and $s=674$ for $D=384$. A register value $R$ is represented by $2^R$ symbols. One logical instruction costs three passes over a growing list, and padding multiplies. This gives no polynomial time bound. In particular it cannot be used as a polynomial compilation of circuit value by appealing to universality alone.
+
+In the next two sections $q$ denotes a phase in $\mathbb Z/8\mathbb Z$, independently of the quotient in the integer formula above. All token orderings are from the low end of the integer toward the high end.
+
+\page{B2 \quad THE FIXED BINARY TAG PROGRAM}{Three passes implement one instruction}
+Start a list at $q=0$ with header $H_i$ followed by eight groups of $2^{R_j}$ copies of $R$ and one separator $L$ each, in order $j=0,\ldots,7$. Ignore padding. Reading token $a$ at phase $q$ appends a short list depending on $(a,q)$, then adds a weight depending solely on $a$ to $q$ modulo eight. In a pass consume just the list that was present when it began.
+
+For the instruction at $i$ write $r$ for its register and $o=0,1,2$ for decrement, increment and nondestructive test respectively. Weights not specified below are zero.
+
+\topic{First pass \enspace Select the register}
+$H_i$ emits $I_i$ and has weight $r$. The separator $L$ emits $M$ and has weight $-1$. Each $R$ becomes $S$ at phase zero or $B$ otherwise. Therefore exactly the desired group is selected. All eight separators together contribute zero modulo eight, so the final phase is $r$.
+
+\topic{Second pass \enspace Test parity and update}
+$I_i$ emits $J_i$ with input-token weight $o-r$. Each $M$ becomes $N$ and each passive $B$ becomes $A$. Each $S$ has weight 4 and therefore sees alternating phases $o,o+4$. Its output is
+\[
+ \begin{array}{c|cc}
+                 &q=o&q=o+4\\\hline
+ \text{decrement}&A&\text{empty}\\
+ \text{increment}&UU&UU\\
+ \text{test}&A&A
+ \end{array}
+\]
+This halves a selected group of even size, keeps the singleton under truncated decrement, doubles on increment and preserves on test. The ending phase is $f=o+4\one_{\{R_r=0\}}$, since only a zero register has odd group size.
+
+\topic{Third pass \enspace Branch and reset}
+$J_i$ sees $f$ and chooses the next instruction $j$ as in A3. On halt use the special output in B3. Otherwise emit $K_f H_j$ if $f\ne0$, and just $H_j$ if $f=0$. Each $N$ becomes $L$, and $A$ and $U$ both become $R$. The $U$ tokens have weight 4 but occur in pairs, so the final phase is $f$. The one-use reset $K_f$ has weight $-f$ and emits no data, leaving the next header at zero.
+
+This simulation uses the original 21 instructions without the extra factor of 23. Padding already makes nonhalting orbits unbounded. The token-level check compares all 21 labels on all eight-register vectors over $\{0,1,2\}$ with one direct instruction, a total of 137,781 cases.
+
+\page{B3 \quad BINARY COMPILATION}{A fixed word carries all the instructions}
+Put $b=D/8$. In addition to B2 use two zero-weight padding tokens. $Y$ emits $Y$ and replaces any empty output. $G$ has short code $1$ and emits $s$ copies of $G$. For any token $a$ other than $G$ with weight $w_a$ represented from 0 to 7, use
+\[
+ d_a=b\begin{cases}w_a&w_a>0,\\8&w_a=0,\end{cases}
+ \qquad e_a=0^{p_a}1\,0^{d_a-p_a},
+ \qquad 2\le p_a\le d_a-2,\quad p_a\ \text{even}.
+\]
+The \emph{physical} block replaces each short-code one by the full word $P$ of length $sD$ and leaves each zero alone. Its length is $sD+d_a$. The physical $G$ is $P$.
+
+\topic{Selecting a column}
+Number positions from zero. When the next sampled bit within a block is at $z(q)=(1-bq)\bmod D$, the next block starts at phase $q+w_a$, as the block length is $d_a$ modulo $D$. Thus a nonpadding token samples column $j=(z(q)-p_a)\bmod D$ of $P$, i.e. positions $j,j+D,\ldots,j+(s-1)D$. It also samples one external zero at the start if $z(q)<p_a$, or at the end if $p_a\le z(q)<d_a$. These are disjoint cases.
+
+Reserve the eight $z(q)$ columns for $G$ and fill them with ones. For other tokens take the first permitted even $p_a$ whose columns on all admitted phases are unused. Process tokens by decreasing number of phases, then increasing $d_a$, then lexicographic ASCII name as in \texttt{program()}. Use phases 0 for $H_i$, $r$ for $I_i$, $o,o+4$ for $J_i$, $f$ for $K_f$, all for $R,L,Y$, $1,5$ for $U$ and $0,1,2,4,5,6$ for the rest. The code verifies this succeeds on 77 tokens and 145 pairs at both sizes. All used columns are odd. All unassigned columns are zero.
+
+\topic{Writing output}
+For a normal transition concatenate the short codes of the desired outputs, using $Y$ for an empty list. Add single ones to reach length $s+\one_{\{z(q)<d_a\}}$, at the front if a trailing zero is forced, otherwise at the back. Drop the external zero if any and use the remaining $s$ bits as the column. The codes start and end with zero. The longest cores have lengths 3586 and 674, with minimum padding over all transitions 511 and 1, respectively. On the one halt transition, $J_{32}$ at phase 4, fill its column with ones. Since $d_a=D$, the sampled sequence then contains exactly one zero.
+
+\page{B4 \quad CORRECTNESS}{Why the halt signal survives the queue}
+Launch from the physical blocks for the B2 list at label 1, with the first bit removed so the initial offset is $z(0)=1$. Encode that word with the high sentinel. At each tag step the actual output is the physical expansion of the one sampled bit. Therefore the combined output from sampling a whole block is the physical expansion of its designated short output, including all extra $G$ tokens.
+
+\topic{Reading across a block boundary}
+A deletion can straddle two blocks. Use the conceptual stream formed by the initial word and all successive appends. The sampling positions are spaced exactly $D$ apart. A block offers at least $s$ samples. Up to the last such sample the needed bits are present, since a remaining sample in the block is at least $D$ places farther on. At the last one there are at least $s-1$ already appended bits from the block itself, plus at least one remaining bit, enough because $s\ge D$. This proves inductively that the conceptual stream is available on every normal block. It also covers $G$ and the special halt block.
+
+The phase is continuous across the end of a pass. A reset at the beginning of the next pass contributes its weight in that pass and leaves only padding in the pass after it. Inserting or deleting padding in the description of a pass does not affect the data or phase. Every pass consumes a finite list. On a nonhalting run every ordinary token has at least three physical successor blocks in both constructions, and $G$ has $s$. Thus generation sizes are unbounded. At a generation boundary fewer than $D$ bits of the next generation have been removed. The encoded numbers are unbounded.
+
+\topic{On halt}
+The special block appends a string of complete $G$ blocks with a single literal zero at one end. No further header or reset is produced by that block. Until the lone zero is encountered, the intervening blocks have their ordinary, even lengths. In particular the remainder of the third pass is still legal and has no other header. Any $G$ blocks before the zero preserve the sampling offset.
+
+Passing the extra zero flips the offset from odd to even, whether the zero is itself sampled or skipped. Every physical block has zero in all even positions, including $P$ itself. Consequently all samples beyond the flip are zero. Appended single zeros continue to give zero, and the queue shrinks by $D-1$ per step until it is too short and the integer reaches zero. If it becomes too short earlier, the same conclusion holds. This proves Theorem B.
+
+The bundle contains both constants in minimal unsigned little-endian form, their generator and tests. The proof uses the explicit program [3] and the construction here. It does not require accepting a particular implementation of Neary's simulation.
+
+
+\page{B5 \quad THE OTHER SCREENSHOT}{Two affine branches in a permutation}
+\claim{The finite-order assertion in the screenshot is correct. More precisely, up to the identity, all such permutations rotate consecutive blocks of one common size by one common nonzero offset.}
+Here the selector on positive integers is periodic from the beginning. We give an independent proof. Discard a branch which is never used. A single affine permutation is the identity. Otherwise both branches have positive slope by injectivity and positivity on unbounded sets.
+
+\topic{Restrictions on denominators}
+For a slope $p/q$ in lowest terms, the input set of the branch must lie in a single residue modulo $q$, by subtracting two of its integer outputs. Its image lies in a single residue modulo $p$. For a periodic input set of density $t$ the image has density $tq/p$ by counting inputs up to the affine inverse of the cutoff.
+
+If both slopes are nonintegral, coverage forces both denominators to be 2, with complementary parity domains. Image densities then sum to $1/p+1/p'=1$, impossible for two odd positive numerators. Suppose only one slope is nonintegral, say $p/q$, on a set $S$ of density $t$. The other slope is an integer $r$. Since
+\[
+                   tq/p+(1-t)/r=1 ,
+\]
+we have $r\ge2$ and $p<q$. Furthermore $1\le1/p+(1-t)/r$, forcing $p=1$.
+
+Write the branches as $(x+b)/q$ on $S$ and $rx+d$ off $S$, with $b,d$ integers. For every sufficiently large $y$, the only possible preimages of $ry+d$ are $y$ on the second branch and $q(ry+d)-b$ on the first. Exactly one branch supplies the value. Thus, writing $s$ for the indicator of $S$,
+\[
+                  s(y)=s(qry+qd-b).
+\]
+The least period $m$ of $s$ is divisible by $q$ because $S$ is nonempty and lies in one residue modulo $q$. The right side has period $m/\gcd(m,qr)<m$. An eventual period of a periodic sequence is a period everywhere. This contradiction excludes the nonintegral case.
+
+\topic{Translations}
+If both slopes are integers, density forces both to be one. A fixed branch leaves its complement invariant, which a nonzero translation cannot permute by its least element. Otherwise one displacement is $+a$, the other $-b$, both $a,b>0$. For the positive-displacement indicator $s$, positivity forces the first $b$ values to be ones. Coverage of $1,\ldots,a$ forces the next $a$ values to be zeros. Unique coverage of $x+a$ gives $s(x)=s(x+a+b)$. This is the stated rotation, of order $(a+b)/\gcd(a,b)$. The ordinary shortcut fails injectivity already at $T(1)=T(4)=2$.
+
+
+\textbf{Sharpness.} Three formulas already permit a permutation with every orbit escaping. Use $2x$ on evens, $x+1$ on $1\bmod4$, and $(x-1)/2$ on $3\bmod4$. The images partition into $0\bmod4$, $2\bmod4$ and all odds. Each odd descent ends at $1\bmod4$, then doubling continues forever.
+
+\page{B6 \quad WHAT IS LEFT FOR TWO RULES?}{Removing bijectivity}
+The companion \textbf{CommonBase.md} proves a different form of rigidity. If every slope is an integer power, positive or negative, of one integer $b\ge2$, any periodic selector with rational translations and positive integer outputs admits a decision procedure for both questions. In fact for a fixed target the basin and the set of finite-orbit launches are effectively regular languages in base $b$. There may be any finite number of formulas.
+
+\topic{Why the common base matters}
+Put $H_i$ equal to the sum of the first $i$ slope exponents along a launch $x$. Until and including the first negative $H_i$, the trajectory from $x+kM$ is exactly
+\[
+                        F^i(x)+kM b^{H_i}.
+\]
+Before that date the separation is a multiple of the selector period. The time of the first negative sum therefore depends only on the starting residue. A finite table finds all residues with such a time. Take one step and then repeatedly use already known first drops from the current residue until the sum becomes negative. Defer any calculation that needs an unknown record. Passes stabilize, and induction on the true first-drop time proves completeness, since each needed subcomputation is shorter.
+
+The resulting macro steps contract by at least a factor $b$ up to a fixed additive error. For a residue with no drop the same procedure leads to a further no-drop residue at nonnegative height. The resulting finite graph has cycles whose composed maps preserve their residue class and have slope at least one. They either repeat or grow monotonically at the corresponding dates. The companion gives the decision procedure, the bounded-carry automaton for finite drops, and the extension to \emph{two} arbitrary multiplicatively dependent positive slopes.
+
+\topic{A narrow remaining case includes ordinary Collatz}
+For two nonintegral slopes the domain argument in B5 forces parity selection and denominator two on each branch, even without bijectivity. Two expanding slopes give an elementary decision by growth outside a finite set. In the mixed case write the contraction as $(x+B)/2$, $B\in\mathbb Z$, and the expansion as $(mx+C)/2$ with $m\ge3$ odd. In the translated coordinate $z=x-B$ the contraction is selected exactly on even $z$. The two formulas are
+\[
+                z/2,\qquad (mz+C+(m-2)B)/2
+\]
+on the translated half-line, with odd offset on the second branch. Thus this mixed case is precisely of generalized $mx+d$ type. A second case with one integral slope and one fractional slope can allow more complicated selectors. The three-multiplier construction does not settle either independent-slope case.

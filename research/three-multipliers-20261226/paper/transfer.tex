@@ -1,0 +1,57 @@
+\page{08 \quad APPLICATION}{A limit on storing an unread queue}
+A binary tag update reads the first bit and deletes $D$ symbols. On a one it appends a fixed nonempty word $P$ of length $L$. The zero rule is arbitrary here. Ask for one ordinary positive integer per queue word, with the next queue represented somewhere later on the same ordinary $T$ orbit. Let $E$ be this encoding, injective on words. All encodings in this section are exact integer states.
+
+\topic{Corollary 3 \enspace An encoding-rate bound}
+Suppose $\ell(E(w))=c|w|+o(|w|)$ uniformly, with $\ell$ binary length. Suppose all legal updates are realized and either (i) the physical time for a linear number of updates on words of length $O(N)$ is $2^{o(N)}$, or (ii) every update goes to the \emph{first} subsequent visit to the set of encoded words, with no time bound. For $L>D$,
+\[
+            c\ \ge\ \max\left\{1,\frac{1-(1-h)D/(L-D)}{h}\right\}.
+\]
+For the screenshot dimensions this gives $c\ge1.05266799\ldots$. It applies without a regularity requirement on $E$.
+
+\textbf{Proof.} Injectivity gives $c\ge1$. Choose $j=\lceil bN\rceil$ with $bD<1$. Start from $1^{Dj}v$ with $v$ arbitrary of length $N-Dj$. After $j$ updates the distinct outputs are $vP^j$. The starts have at most $(c+o(1))N$ bits and the outputs at least $(c(1+b(L-D))-o(1))N$ bits. Choose a fixed $b>(1-h)/(L-D)$ if possible. Between the corresponding bounds $X,Y$ on magnitudes, the first-entry count is at most $2^{(hc+o(1))N}$ by Theorem 1.
+
+One entry can account for at most $2^{o(N)}$ different outputs in case (i), by counting remaining times. In case (ii) it accounts for at most $j+1$, by counting remaining visits to the encoded set, allowing the entry itself as a visit. Hence $1-bD\le hc$. Take the limit from above. If no such $b$ exists the asserted bound is already trivial.
+
+\topic{A real collision in the count}
+For $x=23807$, $x'=(9x+1)/8=26783$, both below $X=32768$, we have $T^{10}x=T^7x'=152543$. They stay above $X$ after the first step and first reach $32X$ together at $1158380$. The meeting lifts to every $x\equiv255\bmod1024$ by (7). For $u$ near $23807/32768$ the two lower-bound tests hold through the meeting. A positive tilted probability of continuations stays above the lower boundary forever. Thus excluding duplicates strictly reduces the constant in (5) compared with counting all excursions.
+\page{09A \quad A SECOND OBSTRUCTION}{An exponential cost for direct simulation}
+The next argument uses the ordinary real multiplier and the fact that output integers on a single orbit may merge. It permits an arbitrary constant encoding rate.
+
+\topic{Theorem 4 \enspace One-pass finite-state encodings}
+Use any fixed list of $p$ injective deterministic finite-state encoders. Each reads the entire queue once from either end and writes the canonical binary expansion from either end, with a final output allowed at termination. It may emit strings of different lengths. Each has at most $s$ states. At each boundary the simulator may choose any encoder on the list, depending on the input and history. The trajectory itself is always $T$.
+
+\claim{Let $J=ps^2$, and consider the $2^n$ words $1^{D(n+J)}vP^n$ for $v\in\{0,1\}^n$. There exists $\epsilon>0$ such that, for all large $n$, at most $2^{n/2}$ of these words can realize the next $J$ updates within $2^{\epsilon n}$ ordinary steps. Realization means the successive encoded states occur at strictly increasing dates. The clock may depend arbitrarily on the data.}
+This holds for every $D\ge1$ and every nonempty $P$. It is a worst-case obstruction on the full word domain. It does not assume that all the selected words arise under a particular simulation of a Turing machine.
+
+\topic{A size estimate for ordinary paths}
+Put $y=T^k x$, $k\ge1$, $m_0=\min_{0\le i<k}T^i x$ and $Q=Q_k(x)$. Then
+\[
+ 0\le \log(y/x)-Q\log3+k\log2
+      =\sum_{i<k:\,T^i x\ {\rm odd}}\log\!\left(1+\frac1{3T^i x}\right)
+      \le \frac{k}{3m_0}.
+\]
+Here $\log$ denotes the natural logarithm. If the normalized binary expansions agree for $b$ leading digits, $d=\ell(y)-\ell(x)$ satisfies $|\log(y/x)-d\log 2|\le 2^{1-b}$. Also $|d|\le k$ since one step changes length by at most one.
+
+By the two-logarithm lower bound [2], for some absolute $A,c_0>0$, either $Q=0,\ k+d=0$ or
+\[
+        c_0(1+k)^{-A}\le |Q\log3-(k+d)\log2|
+                    \le 2^{1-b}+k/(3m_0). \tag{8}
+\]
+The first alternative means $y=x/2^k$ by pure halving. In the second, a long shared leading string and a short clock force a visit to a small integer.
+\page{09B \quad PROOF AND SCOPE}{Why the free middle cannot be shifted away}
+At boundary $i=0,\ldots,J$ the queue is
+\[
+                   1^{D(n+J-i)}\,v\,P^{n+i}.
+\]
+For each word admitting a fast realization, choose one. Color each boundary by its encoder, the machine state after the first repeated block in its reading direction, and its final state before the terminal output. Among $J+1$ boundaries some $i<j$ have the same color. Group the words by $(i,j)$, this color, the state after reading $v$, and the number of bits emitted while reading $v$. There are $O(n)$ groups for fixed encoders.
+
+\topic{Shared high digits}
+Within a group, reading $v$ emits the same string at both dates, depending on $v$. The two versions of each exterior block start and end in identical states. The longer version therefore emits the shorter version's string followed in writing order by an extra loop. The extra string is nonempty, since an empty-output loop would contradict injectivity by deleting it. For the same reason, each exterior block emits at least $\lfloor n/s\rfloor$ bits. Every $s$ consecutive repetitions visit a state twice and must emit at least one bit.
+
+The exterior block at the high end supplies at least $\lfloor n/s\rfloor-O(1)$ shared leading digits. When it is written first, the shorter output is a prefix. When written last, repeated application of the same input block is eventually periodic in the state, after fewer than $s$ repetitions. The two equal exit states align the periodic tails in reverse writing order, and the terminal output agrees too.
+
+\topic{Pure halvings}
+In most-significant-first order let $H_i,L_i$ count exterior high and low bits at date $i$, including constant end outputs. Both $H_j-H_i$ and $L_j-L_i$ are nonzero, of opposite signs. Pure halving would prescribe $-k=H_j-H_i+L_j-L_i$. If it worked for two different payloads in the group, subtract their endpoint identities. The difference scales by $2^{L_j-L_i}$, since the middle output is identical at both dates for each payload and the outer strings are fixed. Injectivity makes that difference nonzero, forcing $H_j=H_i$, a contradiction.
+
+\topic{All other paths}
+Put $K=2^{\epsilon n}$. Choose $\epsilon$ so small that $A\epsilon<1/(2s)$ and $(A+2)\epsilon<1/3$. Equation (8) forces $m_0\ll(1+K)^{A+1}$. At most $O((1+K)^{A+2})$ endpoints are reachable from these small states in at most $K$ further steps. Endpoints at date $j$ are distinct within a group. Summing over the groups, with one additional pure halving per group, proves the stated bound.

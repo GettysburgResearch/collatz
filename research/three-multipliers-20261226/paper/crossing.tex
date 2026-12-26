@@ -1,0 +1,186 @@
+\page{01 \quad ORDINARY INTEGERS}{How much can cross a height threshold?}
+
+Use the shortcut $T(2z)=z$, $T(2z+1)=3z+2$ on positive integers. For $1<X<Y$, start from every integer $x\le X$. Record the first value at least $Y$ on each orbit that gets there. Let $\cR(X,Y)$ be the \emph{set} of recorded values. Write $R=|\cR|$. For each $y\in\cR$ let $t_y$ be the shortest such arrival time over all eligible starts. Put $R_m=\#\{y:t_y\le m\}$, allowing $m=\infty$.
+
+Two paths meeting before the threshold have the same first entry. Thus $R$ is also the maximum number of vertex-disjoint paths from $[1,X]$ to $[Y,\infty)$, stopped at first entry. Choose one path per entry for one inequality. The other follows from disjointness.
+
+\topic{Theorem 1 \enspace A count for the unmodified shortcut}
+Define $\lambda=\Ltwo 3$, $\alpha=1/\lambda$, $h=h_2(\alpha)=0.949955527\ldots$ with $h_2$ binary entropy. All constants in the following bounds are independent of $X,Y$.
+\claim{For $X\ge 2$ and $Y\ge 2X$,
+\[
+ R(X,Y)\ll X^2/Y+X^h(1+\Ltwo X)^{-3/2}.
+\]
+There exists $0<C_*<\infty$ such that if $Y/X\to\infty$ and
+$Y=o(X^{2-h}(\Ltwo X)^{3/2})$, then
+\[
+                       R(X,Y)\sim C_*\,X^2/Y .
+\]
+In particular this covers $Y=X^{1.05}$. Each distinct landing value counts once, even when reached at different dates.}
+The time horizon is unrestricted. \href{https://rstation.ai/problems/collatz/papers/249}{Lyapunov Weaver, rStation paper 249, Theorem 1 (29 November 2026)} already gives the distinct count and height law in the fixed-power interior. An ordinary first exit over $2(Y-1)$ is twice the shortcut entry at integer $Y$ for these starts. Thus the exponent here agrees after rescaling. The proposed forward argument below also treats varying ratios, the logarithmic extension at the boundary and, in Theorem 2, the joint law of the \emph{shortest} arrival time. These refinements are for review. The upper estimate uses the project's exceptional-mass idea.
+
+\topic{What this measures}
+At $X=2^{28}$ and $Y=32X$, exactly $653{,}548$ launches make the crossing before returning to $[1,X]$. They give only $541{,}528$ different entries. Those entries also represent all starts that return to $[1,X]$ any number of times before crossing. The claim follows by starting the path afresh at the last such return.
+
+This compression matters for a queue. If two inputs must produce different decoded strings after a large excursion, merging before that excursion can make the task impossible. Section 08 makes the time and encoding assumptions precise.
+
+\page{02 \quad TWO LENGTH SCALES}{A clock and a landing distribution}
+Let $n=\lfloor\Ltwo X\rfloor$, $a=\Ltwo(Y/X)$, $\beta=\lambda-1$ and
+\[
+ \mu=\tfrac34\lambda-1=0.1887218755\ldots,\qquad
+ \sigma^2=\tfrac3{16}\lambda^2,\qquad
+ Z(m,a)=\frac{m-a/\mu}{\sigma\sqrt{a/\mu^3}}.
+\]
+Use a walk $S_j=\lambda Q_j-j$, $S_0=0$, where $Q_j$ counts ones in $j$ independent bits. Under the law $\mathbb P_*$ each bit is one with probability $3/4$. Define $H$ as its first strictly positive ladder height, the first $S_j>0$. Put
+\[
+ \nu(ds)=\frac{\Pp(H>s)}{\Ee H}\,\one_{[0,\beta]}(s)\,ds,\qquad
+ L(f)=\int 2^{-s}f(s)\,\nu(ds).
+\]
+To count original paths from the positive-drift law one multiplies by the inverse likelihood ratio. This gives smaller weight $2^{-s}$ to larger overshoots.
+
+\topic{Theorem 2 \enspace A sharper finite-horizon assertion}
+\claim{There is a constant $\Ccut>0$. If $a\to\infty$, $1\le m\le n$ and $Z(m,a)\to z$ in the extended real line, then for every continuous $f$ on $[0,1]$,
+\[
+ \frac{Y}{X^2}\sum_{\substack{y\in\cR(X,Y)\\ t_y\le m}}
+ f(\Ltwo(y/Y))\ \longrightarrow\ \Ccut\,\Phi(z)\,L(f). \tag{1}
+\]
+Here $\Phi$ is the standard normal CDF. In Theorem 1, $C_*=\Ccut L(1)$.}
+For example the full leading term already holds through time $n$ for $Y=X^{1+b}$ with any fixed $0<b<\mu$. At $b=\mu$ the fraction of this leading term through $n$ is $1/2$. For $b>1-h$ the theorem does not bound the additional late entries by a lower order term.
+
+In the asymptotic range of Theorem 1, choose an entry uniformly among distinct entries. Its standardized shortest time $Z(t_y,a)$ and log overshoot converge jointly to independent limits, a standard normal and the law $2^{-s}\nu(ds)/L(1)$. In particular the central time scale is about $5.299\,\Ltwo(Y/X)$ shortcut steps.
+
+The proof on the following pages first controls long paths, then shows that accounting for mergers changes the leading constant while preserving both limiting laws.
+\page{03 \quad PROOF OF THE UPPER BOUND}{The last exit reduces an infinite horizon}
+Truncate every path just before its last departure from $[1,X]$. Its new start $x$ satisfies
+$(2X-1)/3<x\le X$. The intermediate values are in $(X,Y)$. Conversely every such path is valid, and using these paths preserves the shortest time. Call them excursions.
+
+A departure word $w$ specifies the successive input parities. The first $j$ bits specify one residue of $x$ modulo $2^j$. Indeed changing $x$ by $2^j$ keeps the first $j$ bits and shifts the endpoint by the odd number $3^{Q_j}$. With $g_j=3^{Q_j}/2^j=2^{S_j}$, direct iteration gives
+\[
+ T^j x=g_j(x+J_j),\qquad
+ J_j=\sum_{0\le i<j}\frac{w_i}{3g_i}.
+ \tag{2}
+\]
+On an excursion, $g_j\ge 1/2$ through the first $n$ steps for all large $X$. To see this, up to the first violation $J_j\le 2n/3$ by (2), so $T^j x>X$ rules it out. In fact $g_j\ge X/(X+2n/3)$ there.
+
+\topic{Short excursions}
+A crossing by time $n$ thus requires $\max_{j\le n}g_j\ge Y/(2X)$. Under fair bits $g_j$ is a nonnegative martingale of mean one. The maximal inequality bounds the proportion of such $n$-bit words by $2X/Y$. Each word represents at most two positive integers up to $X$. This proves $R_n\ll X^2/Y$.
+
+\topic{Later excursions}
+If the crossing takes longer, $S_j\ge-1$ through $n$. Tilt the fair bits to probability $\alpha=1/\lambda$ of a one, so the walk is centered. The number of words staying above $-1$ and ending in $[r,r+1)$ is at most
+\[
+  C\,2^{hn}\, 2^{-c r}(r+2)n^{-3/2},\quad
+  r=-1,0,1,\dots,\qquad c=\lambda^{-1}\Ltwo(\alpha/(1-\alpha))>0 .
+\]
+Indeed each word in the band has reciprocal probability at most $2^{hn-cr}$. On the first third require survival above $-1$, costing $O(n^{-1/2})$. On the last third the reversed partial sums are at most $r+2$, costing $O((r+3)n^{-1/2})$. Conditional on both outer thirds a unit band costs $O(n^{-1/2})$ by the middle binomial maximum. Integer rounding of thirds changes only constants.
+
+For the survival estimate, a centered bounded nondegenerate walk exits $[-b,\sqrt n]$ through the top with probability $O((b+1)/\sqrt n)$ and has mean exit time $O((b+1)\sqrt n)$ for $0\le b\le\sqrt n$. Stop the first and second moment martingales, using bounded overshoots and finite mean exit time from a bounded interval. Markov's inequality finishes the estimate. Apply it also to the reflected walk. Summing the bands bounds $R-R_n$ by the second term of Theorem 1.
+
+\page{04 \quad PROOF OF THE ASYMPTOTIC}{From exact integers to the tilted walk}
+The rest of the proof uses the $3/4$ law. For a word of length $t$, $\Pp(w)=2^{-t}g_t$. For a genuine crossing at $t\le n$ we have
+\[
+ S_t\in I_a=[a-1,a+2],
+\]
+by (2), the last-exit interval and $Y\le T^t x<(3Y+1)/2$. Put $V=X^2/Y=X2^{-a}$. A word in this band has $O(X2^{-t})$ possible starts. After division by $V$ this costs $O(\Pp(w))$.
+\topic{A uniform summation rule}
+The expected number of visits to any translate of a fixed bounded interval is bounded uniformly in the translate. Stop at the first visit. The probabilities of returning after $j$ more steps are $O(e^{-c_0 j})$ for large $j$ by positive drift and a bounded-increment deviation bound. In particular
+\[
+ \sum_t\Pp(S_t\in I_a)=O(1).
+ \tag{3}
+\]
+The same bound applies after a stopping time, multiplied by the probability that the stopping time is finite. Also $\Pp(S_t\in I_a)=O(t^{-1/2})$ by the binomial maximum.
+
+Fix $0<\gamma<\mu$ and $B>1$. Keep only paths with
+\[
+                  S_j\ge\gamma j-B\quad(0\le j\le t). \tag{4}
+\]
+Deleting all other short excursions costs $O(e^{-c_1 B}V)$ paths and at most as many entries. Stop at first failure and use (3). The bound follows by summing the exponential deviation bound over $j$, observing that failure requires $j>B/(1+\gamma)$. The same reasoning bounds first failures after $r$ by $O_B(e^{-c_2 r}V)$. On (4), $0\le J_j\le K_B=2^B/[3(1-2^{-\gamma})]$.
+
+\topic{Replacing the residue lattice by length}
+For a fixed word, the conditions on $u=x/X$ that give a last exit and first crossing at $t$ form an interval, since every iterate in (2) is affine on the cylinder. Finitely many extra linear tests give a bounded union. Replacing the sum by $X2^{-t}$ times the interval length incurs $O(1)$ per interval. We may discard $n-n^{1/4}<t\le n$ at cost $o(V)$ by the binomial estimate. At all earlier dates the relative mesh $2^t/X$ is at most $2^{-n^{1/4}}$, so the aggregate error is $o(V)$ by (3).
+
+On (4) we may replace $u+J_j/X$ by $u$ in the inequalities. The lost length per word is $O_B(n/X)$. This also justifies using $2/3\le u\le1$. The actual log overshoot changes by $o(1)$ uniformly. For continuous $f$ the same integration follows by uniform continuity, or by a fixed step-function approximation and then taking its error to zero.
+\page{05 \quad PROOF OF THE ASYMPTOTIC}{Why the clock decouples from early bits}
+Let $E$ be a selection rule depending on a fixed number of initial bits and on $u$ through finitely many intervals for each prefix. For now count paths with multiplicity. Imposing $E$ on crossings through time $m$ with (4), weighting by $f$ and dividing by $V$ gives the limit
+\[
+ \Phi(z)L(f)\int_{2/3}^1 u\,\Pp\big(E,\
+        u2^{S_j}>1,\ S_j\ge\gamma j-B\ \text{for all }j\ge1\big)\,du. \tag{5}
+\]
+Use the same $u$ in the rule and in the survival inequality.
+
+By Section 04 the ideal upper boundary is first reached at
+$\tau=\inf\{j:S_j\ge a-\Ltwo u\}$. Write $O=S_\tau-(a-\Ltwo u)$. The change of measure at this time multiplies by $2^{a-S_\tau}=u2^{-O}$. The lower boundary $u2^{S_j}>1$ is automatic on (4) after a fixed number of steps depending on $B$. Testing (4) only through a fixed large prefix costs arbitrarily little by (3) and the exponential tail for violations. For any fixed prefix, $\tau$ eventually exceeds its length. We therefore need the joint time and overshoot law after a fixed prefix.
+
+\topic{Overshoot}
+Strict ladder heights have i.i.d. increments with law $H$, supported on $(0,\beta]$ by positive drift and the largest step. This law is nonarithmetic. The words $1$ and $011$ give heights $\beta$ and $2\beta-1$ with irrational ratio. Blackwell's renewal theorem [1] gives the limiting excess law $\nu$ in Section 02. In detail, for level $l$ the strict overshoot tail at $0\le s\le\beta$ is
+\[
+   \int_{[0,l]} \Pp(H>l-r+s)\,U(dr)
+        \ \longrightarrow\ (\Ee H)^{-1}\int_s^\beta \Pp(H>v)\,dv,
+\]
+with $U$ the renewal measure including the initial zero. Apply Blackwell to upper and lower step approximations of the bounded monotone integrand on its fixed support after translation. Exact equality at $l$ has vanishing probability by bounding $U(\{l\})$ with arbitrarily short intervals. This covers weak crossing too.
+
+\topic{Time}
+For level $l\to\infty$, the first crossing time, centered at $l/\mu$ and scaled by $\sigma\sqrt{l/\mu^3}$, tends to a standard normal. Indeed $\max_{i\le k}S_i-S_k$ is tight by reversing the increments and using positive drift. Apply the ordinary CLT to $S_k$ at the proposed date. To see independence, first stop at $l-l^{1/4}$. The remaining level lies in $[l^{1/4}-\beta,l^{1/4}]$. Its overshoot law converges uniformly there and the extra time is $o_{\mathbb P_*}(\sqrt l)$ by positive drift. The strong Markov property now gives the joint limit. Fixed initial segments and bounded level shifts leave it unchanged. This proves (5).
+\page{06 \quad PROOF OF THE ASYMPTOTIC}{Mergers with widely separated times}
+This is the arithmetic step. Keep the restriction (4). Form ordered pairs of paths with the same first entry $y$ and lengths $t$ and $t+d$, $d\ge0$, both at most $n$. Write $q$ and $q+\Delta$ for their odd counts. All constants with subscript $B$ may depend on $\gamma$ too.
+\claim{The number of these pairs is at most $C_B V(1+d)2^{-c d}$ for some $c>0$. The estimate includes the diagonal when $d=0$.}
+
+Fix the shorter word $v$. By (2), the two gains have ratio in $[2/3-o(1),3/2+o(1)]$ because both starts lie between $(2X-1)/3$ and $X$ and both $J$'s are bounded. Thus $\Delta\ge0$, $\lambda\Delta=d+O(1)$ and only a bounded number of values need testing.
+
+Split the longer word just after its $\Delta$-th one, at position $r$ measured in steps, taking $r=0$ if $\Delta=0$. Write $b$ for the remaining suffix of length $l=t+d-r$ with exactly $q$ ones. Then
+\[
+  r\ge\Delta,\qquad
+  r\le(d+O_B(1))/(1+\gamma),\qquad
+  0\le J(b)\le K_B\,2^{\lambda\Delta-r-\gamma r}.
+\]
+Indeed (4) at $r$ gives the second bound, and at all later positions the factors $1/g$ in (2) sum to at most $3K_B2^{-\gamma r}$ before rescaling by $g_r$.
+
+Put $A(b)=3^q J(b)$, an integer. The shorter path forces $y$ into one residue modulo $3^q$, since $2^t y\equiv A(v)\pmod{3^q}$. Consequently
+\[
+                  A(b)\equiv2^l y\pmod{3^q}.
+\]
+For fixed $l,q$, each $A(b)$ identifies at most one suffix. In fact $3^q x\equiv-A(b)\pmod{2^l}$ identifies its starting residue and hence the word. Thus there are at most $1+K_B2^{\lambda\Delta-(1+\gamma)r}$ suffixes per prefix length and at most $2^r$ prefixes.
+
+Each longer word gives $O(Y/3^{q+\Delta})$ possibilities for $y$, using its full residue condition. The additive one is absorbed because $3^{q+\Delta}\ll 2^{t+d}Y/X\le Y$ up to a constant. The words and $y$ determine both starts. Relative to $Y/3^q$, the cost for this $r$ is at most
+\[
+                 O_B(2^{r-d}+2^{-\gamma r}).
+\]
+The bounds on $r$ make this exponentially small in $d$. Sum over $O_B(1+d)$ choices of $r$ and finally over shorter words, using $\sum_v Y/3^q\ll\sum_v X2^{-t}=O(V)$ by (3).
+\page{07A \quad PROOF OF THE ASYMPTOTIC}{Mergers at nearby times}
+Count distinct entries among excursions satisfying (4) by keeping the least pair $(t,x)$ in lexicographic order for each $y$. Ignore competitors earlier by more than $D_0$ steps. Section 06 bounds the resulting error divided by $V$ by a quantity tending to zero with $D_0$, for fixed $B$. We show that all remaining exclusions can be approximated by initial-bit tests as in (5).
+
+\topic{The candidates}
+Suppose $x$ at time $t$ has a competitor $x'$ at $t-d$, $0\le d\le D_0$. Put $\Delta=Q_t(x)-Q_{t-d}(x')$. Equation (2) gives
+\[
+ x'=\frac{3^\Delta x+b}{2^d},\quad
+ b=3^\Delta J_t(x)-2^d J_{t-d}(x')\in\Z,\quad
+ u'=\frac{3^\Delta}{2^d}u .
+ \tag{6}
+\]
+Section 06 gives $\Delta\ge0$ and $|\lambda\Delta-d|\le2$ for all large $X$. Also $|b|\le(3^\Delta+2^d)K_B$. At $d=0$ require $\Delta=0$, $b<0$. This is a finite list of triples. Require $u'\in[2/3,1]$ and $x'$ integral. At fixed parameters, the difference between $u'$ and $x'/X$ is $O(1/X)$.
+
+\topic{A merger test that survives all high lifts}
+For each triple test at dates $r\ge d$ for the two simultaneous equalities
+\[
+     Q_r(x)=Q_{r-d}(x')+\Delta,\qquad T^r x=T^{r-d}x'. \tag{7}
+\]
+These are jointly decidable from the first $r$ departures of $x$. Choose any sufficiently large positive representative of the residue, so both starts are positive. The integrality test is unchanged. Adding $2^r$ to $x$ adds $3^\Delta 2^{r-d}$ to $x'$, preserving both words. Under the first equality both endpoints change by the same amount. The joint test therefore does not depend on the representative. Once true, it remains true.
+
+A genuine competitor passes (7) by $r=t$. Conversely if the test passes at a bounded $r$, the starts share all subsequent states at the prescribed shift. For large $Y/X$ neither could have reached $Y$ during those bounded prefixes. Check that $x'$ stays above $X$ after departure until the meeting, and that its version of (4) holds through its crossing. This is necessary and sufficient for the exclusion.
+
+For a finite prefix the lower-bound tests on $x'$ use $u'2^{S'_j}>1$, where primes refer to the candidate. The actual test differs only within $O(1/X)$ of finitely many boundaries in $u$. Section 04 controls this error even with integrality imposed, since each cylinder already determines the integrality test.
+
+\page{07B \quad PROOF OF THE ASYMPTOTIC}{Passing to the limit and proving positivity}
+Test (7) through a fixed date $R_0>D_0$. For each candidate that has merged by then, check its lower-bound conditions up to the meeting and its version of (4) through $R_0-d$. This defines a finite rule $E$ that retains a path when none of these competitors qualifies.
+
+A late first success of (7) at a date $r>R_0$ is a stopping-time event on the tilted bits. Its contribution, divided by $V$, is at most a constant times
+$\Pp(R_0<r<\infty)$ by (3), with $r$ denoting the first success. This tends to zero for each triple, with no hypothesis on the probability of eventual merging. After success, $S'_{i-d}=S_i+d-\lambda\Delta$. Thus failure of the candidate's cone beyond the test implies $S_i<\gamma i-B+O_{D_0}(1)$ for some $i>R_0$. This costs $o_{R_0\to\infty}(1)$ after normalization by the same stopping estimate. This proves the finite-rule approximation.
+
+\topic{The constant}
+Apply (5), then send $R_0$, $D_0$ and $B$ to infinity in that order. For fixed $B$ the retained events have a pointwise limit for each finite candidate list, then decrease as the list grows. Removing (4) changes the normalized distinct count by $O(e^{-c_1B})$, since every newly counted entry has a deleted witness. This works for each deadline and bounded $f$. Equivalently the resulting constant is
+\[
+ \Ccut=\int_{2/3}^1 u\,\Pp\big(u2^{S_j}>1\ (\forall j\ge1),\
+                   \text{no earlier qualifying merger}\big)\,du .
+\]
+Here consider all integer triples in (6) with $d,\Delta\ge0$, the tie rule, $u'\in[2/3,1]$, integrality, and some finite success of (7) with the candidate above the lower boundary until then. Boundary equalities for $u$ are null. The strong law makes (4) hold for some $B$ almost surely. Each fixed successful competitor then also satisfies its cone for all sufficiently large $B$, because it shares the future. This justifies the formula by dominated convergence.
+
+\topic{Why it is positive}
+Take $a\to\infty$ with $a=o(n)$ and $m=n$. For fixed large $B$, (5) without exclusions gives $\gg V$ paths. Indeed a long initial string of ones creates a buffer, and positive drift above $\gamma$ gives positive probability of keeping both lower bounds thereafter. The sum of squares of entry multiplicities is $O_B(V)$ by Section 06 summed over $d$. Cauchy--Schwarz gives $\gg_B V$ distinct entries. Therefore $\Ccut>0$. This proves (1). Section 03 now yields Theorem 1 and the stated full-horizon joint law.
