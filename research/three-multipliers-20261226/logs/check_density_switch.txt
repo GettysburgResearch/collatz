@@ -1,0 +1,8 @@
+Budget None entrances 54589 via mark outside G 7656
+Budget 1 entrances 54589 via mark outside G 27624
+Auxiliary code 0 250 growing transitions, halt pilot reached 1 at 5752
+Auxiliary code 1 250 growing transitions, halt pilot reached 1 at 5752
+Auxiliary code 123 250 growing transitions, halt pilot reached 1 at 5752
+Delayed global switch from 5 reached 1 at 1605
+Circuit 1 bits 169088 first drop 249 parity 0 endpoint length 134051
+Circuit 0 bits 169088 first drop None parity 1 endpoint length 267998

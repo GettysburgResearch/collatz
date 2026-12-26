@@ -1,0 +1,5 @@
+Starts 65536 growth closure 5390 upward edits 1482 downward edits 2511
+Detection bits 1 distinct periodic states seen 2 reversed test grew to bits 80
+Detection bits 6 distinct periodic states seen 12 reversed test grew to bits 90
+Detection bits 10 distinct periodic states seen 42 reversed test grew to bits 98
+Detection bits 15 distinct periodic states seen 132 reversed test grew to bits 108

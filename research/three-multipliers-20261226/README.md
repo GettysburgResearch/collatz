@@ -100,3 +100,13 @@ The first two notes credit and adapt [Mo Li's generalized-map construction](http
 
 - [Terminal](Terminal.md) forces exact agreement with ordinary Collatz on the reduction launches until the last sublinear number of steps. Both ordinary answers are then always yes. The modified answers encode circuit value. The swaps are confined to explicit neighborhoods of rational progressions. Run `python3 -B check_terminal.py`.
 - [SparsePassage](SparsePassage.md) bounds how many launches can see an edit before first descent. Combining a local count with [rStation 102, Theorem 1](https://rstation.ai/problems/collatz/papers/102) gives an unbounded-time comparison for any edit set of counting exponent less than one. It yields natural densities for invariant labels and for first hits of sparse sets. The uniform conclusions are **SOURCE-QUALIFIED**. Run `python3 -B check_passage.py` for the finite checks, which do not verify the external analytic theorem.
+
+## 10. Opposite global outcomes and a sharp bound
+
+For the shortest argument, start with [DensitySwitch §2](DensitySwitch.md) and [ThreeFormulas](ThreeFormulas.md). Choose between ordinary shortcut and adding 3 on selected odds. One fixed selector gives convergence from every launch, another gives escape from every nonpower. A third family makes the density of **finite orbits** a halting bit. Universal finiteness in the last family is as hard as machine totality. These selectors can use polynomial time. Run `python3 -B check_three_formulas.py`.
+
+[DensitySwitch](DensitySwitch.md) uses more freedom. The density of actually **reaching 1** equals a halting bit, with a power-saving error. A separate program controls individual launches, so setting the first program to halt gives an example with provable density-one convergence and halting-complete individual exceptions. Both binary-length deadlines remain P-complete. The variants trade off sparsity and step cost. Run `python3 -B check_density_switch.py` for the simulators and two 169,088-bit examples.
+
+[SharpPassage](SharpPassage.md) proves optimal exponents for encounters with sparse edits during one bit-length above a floor. Its examples match the unbounded-time power in [SparsePassage §6](SparsePassage.md) in the stated range, where the upper bound uses an external theorem. Run `python3 -B check_sharp.py`.
+
+These are different maps. None of the ordinary conjecture, ordinary P-hardness, or an impossibility of ordinary P-hardness follows. All new proofs are proposed, with the external first-landing estimates explicitly identified.

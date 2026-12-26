@@ -88,3 +88,21 @@ For an ordinary application take the label to be the **first member of $E$ ever 
 ## 5. Checks
 
 [check_passage.py](check_passage.py) tests the dyadic witness, the handling of intermediate even encounters, the ancestor bound and the finite floor count. These checks are independent of (5) and neither estimate its constants nor certify the analytic input.
+
+## 6. Sharpening the upper rate and matching examples
+
+One can replace $h$ by $g=h+1/351$ in the strict upper limit on $\beta$ using **one more input**, equation (6) of [rStation 102](https://rstation.ai/problems/collatz/papers/102), with its stated dependencies. The relevant bound says that at most $O(mR^{1-g})$ starts in the shell fail to reach $2^{\lfloor 0.999999m\rfloor}$ within $L=m+\lfloor m/14\rfloor$ shortcut steps. Using that bound by itself would lose control of unusually high encounters after time $m$.
+
+Here is the added check. It suffices to handle $b\ge h$. Put $v=\min(b,g)$. Count hits by time $L$ and at height at most $3R^{1+v}$ by (3). The cost is $O((m+1)^3 R^{1-v})$ because $(1+v)(1-\delta)\le1-v$. Earlier higher hits through $m$ cost at most $mR^{1-v}$ as in §2. A higher hit between $m$ and $L$ requires
+$$
+ \lambda q_m-m\ \ge\ \left(v-\frac{\lambda-1}{14}\right)m-O(1),
+                   \qquad \lambda=\log_2 3.
+$$
+Indeed (2) controls the whole path to the encounter, and the homogeneous gain after $m$ is at most $(3/2)^{m/14}$. For $v\ge h>0.05$, the binomial cost exponent at time $m$ is at least
+$$
+ 1-H_2\left(\frac{1+0.05-(\lambda-1)/14}{\lambda}\right)
+            >0.0541>g .
+$$
+The strict inequalities can also be checked with the power series for $\log((1+x)/(1-x))$ using range reduction to $|x|\le1/3$ and twenty terms. The remaining encounters later than $L$ require the cited failure of the longer descent stage. This yields (4) with $\min(g,b)$ and the same proof of §§3–4 applies, allowing a slightly smaller $\delta$ for the extension to even edits.
+
+The lower construction in [SharpPassage](SharpPassage.md) shows that for $b=\delta/(2-\delta)\le g$ this exponent cannot be improved uniformly, even for bounded swaps of odd arguments. It uses $M=R-1$, $X=2R$ on infinitely many dyadic scales, and the loss in the lower fraction is only a square root of a logarithm. No optimality for the unbounded-time bound is asserted beyond that range.
