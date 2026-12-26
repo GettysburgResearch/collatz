@@ -61,7 +61,11 @@ total variation from \(\nu_u(J)\) times the uniform law. This is
 an absolute bound, without division by the mass of the label.
 The conclusion extends to any fixed digit base by the same proof.
 
-## 2. External inputs
+## 2. Analytic inputs
+
+[Inputs](Inputs.md) now gives alternative proofs of both estimates.
+We identify the external statements here to keep the dependencies
+of the argument in this note separate.
 
 We use the pair bound [Translations (3)](Translations.md), including
 its source qualifications. Namely for a uniform launch modulo

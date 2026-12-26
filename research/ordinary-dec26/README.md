@@ -104,6 +104,11 @@ correction before a hit has a limiting law with Fourier decay
 and almost sure normality. The result uses the two analytic
 inputs in §2 and allows invariant weights above a cutoff.
 
+[The two analytic inputs](Inputs.md) supplies internal proofs
+of the estimates stated in Terminal §2. The ternary estimate
+keeps the exact clock when applying Phases to a stopped word.
+The meeting estimate follows the pair argument of PR 258.
+
 [Conditional digits](Digits.md) allows the observer to retain
 every earlier digit of that correction and the first state at or
 below a growing cutoff. Under the same inputs a sublinear window
