@@ -1,0 +1,9 @@
+# Can ordinary Collatz reuse computed bits?
+
+**Explore · PROPOSED · 26 December 2026.** Use the positive shortcut $T(2x)=x,T(2x+1)=3x+2$. At the actual binary length $n$ of the input $X$, ask for $F(X)=T^n(X)\bmod 2$ or $G(X)=[\exists 1\le j\le n:T^j(X)<X]$. Both belong to P by iteration. The objective is P-hardness under deterministic logspace many-one reductions. **OPEN** for both in this packet.
+
+[Affine feedback](AffineFeedback.md) studies how an ordinary departure tape could encode the next layer of a computation. An odd affine change of launch preserving a proper independent symbol alphabet can only permute individual cells in the interior. This holds at finite precision even with varying weights. With **one extra symbol**, we construct a translation computing a nonlinear gate on every neighboring pair. Run `python3 -B check_feedback.py` from this directory for the ordinary trajectories on all 8,190 rows of lengths 1–12 and an exhaustive affine symmetry calculation on six small product sets. These are finite checks, separate from the proofs.
+
+The obstacle to iteration is that the output still distinguishes the two directions of a change. Only its observed Boolean value has discarded that distinction. The next gate needs a way to use this value without an external recoding pass.
+
+This follows the ordinary computation question in [PR 261](https://github.com/GettysburgResearch/collatz/blob/bada10b5a007fd287f4854452b64a8fb04fce763/research/three-multipliers-20261226/PolynomialSupport.md). No hardness result for a modified map is assumed.
