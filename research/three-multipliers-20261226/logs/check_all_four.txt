@@ -1,0 +1,8 @@
+symbol repeat 0 word lengths 10 11 spacing bits 26
+overlaid P/H grid edges 862 terminal 8740929536 reached 1 after 4509 steps
+symbol repeat 1 word lengths 51 151 spacing bits 322
+symbol repeat 2 word lengths 92 181 spacing bits 380
+symbol repeat 3 word lengths 143 199 spacing bits 411
+symbol repeat 5 word lengths 235 313 spacing bits 642
+symbol repeat 10 word lengths 460 505 spacing bits 1021
+symbol repeat 25 word lengths 1135 1213 spacing bits 2442

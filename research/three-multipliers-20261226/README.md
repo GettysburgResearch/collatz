@@ -89,3 +89,14 @@ All are **PROPOSED**. The PDF above describes the first packet. The following no
 | [ThreeUnitReturn](ThreeUnitReturn.md) | Sparse swaps of adjacent odd arguments with additive effect at most 3 | Strengthens ThreeUnits to both P-complete problems for the same map. Run check_three_return.py. |
 
 The first two notes credit and adapt [Mo Li's generalized-map construction](https://hexagonmath.org/pdf/2612.06924v1). The second note proves a separate input-parameter version with the addend constant along each simulated orbit. None of these results proves P-hardness for the ordinary shortcut. The large addends of the length selector and the sparse three-unit edits are different constructions.
+
+## 8. One bounded rule and a conditional transfer
+
+- [AllFour](AllFour.md) uses one sparse, bounded perturbation preserving each initial odd run, the predecessor counts and any fixed low-bit precision. Both deadline problems are P-complete and both orbit questions are halting-complete for this map. The bound depends on the precision and exceeds the three-unit bound above. Run `python3 -B check_all_four.py`.
+- [PolynomialSupport](PolynomialSupport.md) gives projection reductions and shows how polynomially many edited sites would permit ordinary trajectory queries to replace the entire perturbed trajectory, using advice. The examples still have a larger support bound. The last step to one ordinary deadline query depends separately on PR #258. Run `python3 -B check_support.py`.
+
+
+## 9. Comparing entire paths on the same launch
+
+- [Terminal](Terminal.md) forces exact agreement with ordinary Collatz on the reduction launches until the last sublinear number of steps. Both ordinary answers are then always yes. The modified answers encode circuit value. The swaps are confined to explicit neighborhoods of rational progressions. Run `python3 -B check_terminal.py`.
+- [SparsePassage](SparsePassage.md) bounds how many launches can see an edit before first descent. Combining a local count with [rStation 102, Theorem 1](https://rstation.ai/problems/collatz/papers/102) gives an unbounded-time comparison for any edit set of counting exponent less than one. It yields natural densities for invariant labels and for first hits of sparse sets. The uniform conclusions are **SOURCE-QUALIFIED**. Run `python3 -B check_passage.py` for the finite checks, which do not verify the external analytic theorem.

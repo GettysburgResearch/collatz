@@ -1,0 +1,3 @@
+grid residues [43592849, 24710291, 32819687] interior tests 336
+projected fields verified 1024
+full trajectory equalities for both methods 4096 touching an edit 1934
