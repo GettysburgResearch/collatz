@@ -9,3 +9,9 @@
 The obstacle to iteration is that the output still distinguishes the two directions of a change. Only its observed Boolean value has discarded that distinction. The next gate needs a way to use this value without an external recoding pass.
 
 This follows the ordinary computation question in [PR 261](https://github.com/GettysburgResearch/collatz/blob/bada10b5a007fd287f4854452b64a8fb04fce763/research/three-multipliers-20261226/PolynomialSupport.md). No hardness result for a modified map is assumed.
+
+## Where expansion can still be easy
+
+[Large corrections](CriticalCorrections.md) gives an exact logspace test with polynomially many candidate corrections per date and a sharp failure scale for the simplest choice on a uniform binary shell. [Phrase jumps](PhraseJumps.md) skips previously unseen repetitions in the departure word by comparing two orbit values modulo powers of two. It gives NC and polynomial-time polylogarithmic-space prediction when every interval between recognizable states has polylogarithmically many greedy phrases. There can be arbitrarily many such intervals. Both algorithms report failure outside their tests.
+
+Run `python3 -B check_corrections.py` and `python3 -B check_jumps.py` here for the finite checks. These include 4,096 complete phrase parses and 510 lists of candidate states tested with two budgets.
