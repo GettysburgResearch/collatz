@@ -54,6 +54,14 @@ translation has law mutually singular to the original joint law.
 The replay `python3 -B check_rational.py` covers the finite XOR
 identities and covariance calculation.
 
+[Translations and digit laws](Translations.md) lets the translation
+be arbitrary. Off the fair bias, overlap still requires a prefix
+replacement. At the fair bias there are uncountably many irrational
+approximate periods in total variation. At separated positive and
+negative powers of three the joint digit laws approach independent
+Haar digits on sublinear windows. The fair results use the uniform
+pair estimate specified in §2. Run `python3 -B check_translations.py`.
+
 [Entropy at the bit length](Endpoint.md) treats paths of distinct
 states and primitive cycles whose binary lengths are all $H+o(H)$.
 It bounds the entropy added by the last part of an $H$-bit parity
