@@ -8,6 +8,15 @@ and whether $T^j x<x$ for some $1\le j\le n$. Both are in P by
 iteration. Convergence and P-hardness under deterministic logspace
 many-one reductions remain **OPEN** in this draft.
 
+[A P-complete inverse bit](Adjacent.md) starts with the ordinary map
+from a departure word to its launch residue. Add the difference of
+two prefixed launch residues, exchanging just two adjacent positions
+in each nine-bit block in the second copy. We propose a proof that
+the last bit of the inverse of this permutation is P-complete. The
+uncorrected formula gives a constant on these reduction instances.
+Run `python3 -B check_adjacent.py` for the six-row table, terminal
+test, 760 reductions and 72 round trips.
+
 [Entropy at the bit length](Endpoint.md) treats paths of distinct
 states and primitive cycles whose binary lengths are all $H+o(H)$.
 It bounds the entropy added by the last part of an $H$-bit parity
@@ -15,6 +24,7 @@ word in terms of the frequency of fair coin patterns. At bounded
 height ratio this marginal entropy must vanish in the limit.
 The argument uses the rational Subspace Theorem. It leaves profiles
 that flatten earlier and paths with large changes of height open.
+Run `python3 -B check_endpoint.py` for the arithmetic in the proof.
 
 [Repeated circles](Rings.md) tests whether an ordinary orbit can encode
 a computation by a complete sequence of cellular automaton rows.
