@@ -2,6 +2,8 @@
 
 **Explore · PROPOSED · 26 December 2026.** Use the positive shortcut $T(2x)=x,T(2x+1)=3x+2$. At the actual binary length $n$ of the input $X$, ask for $F(X)=T^n(X)\bmod 2$ or $G(X)=[\exists 1\le j\le n:T^j(X)<X]$. Both belong to P by iteration. The objective is P-hardness under deterministic logspace many-one reductions. **OPEN** for both in this packet.
 
+[Forward and inverse prediction](Permutation.md) puts the unresolved question in a single permutation. Its final bit forward is logspace many-one equivalent to ordinary prediction. The inverse final bit is P-complete. A reduction from the inverse bit to the forward bit remains open. Run `python3 -B check_permutation.py` for 200 predictions and 280 round trips.
+
 [One delayed addition](SingleTap.md) gives **P-completeness for both questions on a modified map**. A single residue, 9 modulo 32, triggers an addition determined only by the current bit length. This sends each zero from a Rule 110 row to its cell in the next row. The proof includes a separate width-parameterized variant whose delayed addition is a power of two. Removing the feedback on these same launches gives the constant answer 1 to both ordinary questions. See §8 for the certificate and replay.
 
 [Padding and exact encoding](Padding.md) proves a conditional limit on replacing the correction by an ordinary launch. If a logspace encoder can reproduce the prescribed stream for all padded inputs then L = P, even for the expanding table in PR 254. A divided difference over several widths extracts a whole computed row. A closed formula reads its individual bits in either direction. Run `python3 -B check_padding.py` for three cell tables and 156 row reconstructions.
