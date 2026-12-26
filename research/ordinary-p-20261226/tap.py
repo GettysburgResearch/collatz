@@ -114,6 +114,15 @@ def check(data, scaled=False, long_prefix=False):
             assert x%32 != (9*H)%32 and x%2 == int(j<r)
             x = (3*x+H)//2 if x%2 else x//2
             assert x > X
+    if not scaled:
+        # Same encoded integer, same deadline, ordinary T throughout.
+        ordinary = x
+        first_drop = None
+        for t in range(17*J+16):
+            ordinary = (3*ordinary+1)//2 if ordinary%2 else ordinary//2
+            if ordinary < X and first_drop is None:
+                first_drop = t+1
+        assert ordinary%2 == 1 and first_drop is not None and first_drop > 17*J
     row = list(data)
     for _ in range((L-1)//2):
         row = [ca(*row[i:i+3]) for i in range(len(row)-2)]
