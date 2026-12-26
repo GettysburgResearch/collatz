@@ -15,5 +15,11 @@ encoder in the stated cyclic model would itself yield a logspace
 decoder of Rule 110. A reduction asking only for a final bit is
 outside the argument. Run `python3 -B check_rings.py` in this directory.
 
+[Open streams](OpenStreams.md) recovers the exact inverse affine maps
+of the rows even at mixed drift. When the two multipliers are on the
+same side of one it also reads their symbols in logspace. The argument
+uses just one and two padded copies of the active region.
+Run `python3 -B check_open_streams.py`.
+
 The notes are proposals for review. A finite replay checks the examples
 specified in each note. No Lean verification is claimed.
