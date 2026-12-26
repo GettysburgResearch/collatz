@@ -47,6 +47,13 @@ Separately, positive diagonal integers admitting an exact code are
 precisely the cycle states. Use `python3 -B check_boundary.py`
 to replay 34,833 finite affine identities.
 
+[Rational affine rigidity](Rational.md) extends the overlap test to
+all nonconstant rational affine maps. Every sum of two or more
+independent copies with nonzero rational coefficients and rational
+translation has law mutually singular to the original joint law.
+The replay `python3 -B check_rational.py` covers the finite XOR
+identities and covariance calculation.
+
 [Entropy at the bit length](Endpoint.md) treats paths of distinct
 states and primitive cycles whose binary lengths are all $H+o(H)$.
 It bounds the entropy added by the last part of an $H$-bit parity
