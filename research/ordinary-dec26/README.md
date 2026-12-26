@@ -55,6 +55,14 @@ map lacks the rounding choices that write this computation. Run
 `python3 -B check_unit.py` for 48 paths or add `--long` for eight
 more paths of 65,536 steps each.
 
+[Permanent exit](Exit.md) gives an autonomous rule with both
+P-complete decisions that always enters ordinary dynamics in linear
+time. Its convergence is equivalent to Collatz. The hard simulation
+uses corrections on odd multiples of three. On the untouched inputs
+prime to three both decisions retain exactly the ordinary complexity.
+Run `python3 -B check_exit.py` for 120 accidental entries and 48
+reductions.
+
 [Affine overlaps](Boundary.md) classifies the coincidences of
 typical real and ternary codes under the indicated affine maps.
 Separately, positive diagonal integers admitting an exact code are
