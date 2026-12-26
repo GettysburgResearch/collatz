@@ -41,6 +41,12 @@ uncorrected formula gives a constant on these reduction instances.
 Run `python3 -B check_adjacent.py` for the six-row table, terminal
 test, 760 reductions and 72 round trips.
 
+[Ordinary launches prime to three](UnitLaunch.md) reduces either
+decision to one instance of itself with a launch prime to three.
+The descent construction also tests running minima at supplied
+multiplicative thresholds. Run `python3 -B check_unit_launch.py`
+for 1,020 parity and 170 minimum tests.
+
 [Unit corrections](Unit.md) gives a globally convergent variant
 with changes of at most one on odd inputs, an injective odd branch
 and a uniform threshold circuit for each step. Prediction and
