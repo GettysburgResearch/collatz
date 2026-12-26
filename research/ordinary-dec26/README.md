@@ -70,6 +70,12 @@ negative powers of three the joint digit laws approach independent
 Haar digits on sublinear windows. The fair results use the uniform
 pair estimate specified in §2. Run `python3 -B check_translations.py`.
 
+[Terminal corrections](Terminal.md) treats ordinary positive
+integers under natural sampling. The accumulated logarithmic
+correction before a hit has a limiting law with Fourier decay
+and almost sure normality. The result uses the two analytic
+inputs in §2 and allows invariant weights above a cutoff.
+
 [Entropy at the bit length](Endpoint.md) treats paths of distinct
 states and primitive cycles whose binary lengths are all $H+o(H)$.
 It bounds the entropy added by the last part of an $H$-bit parity

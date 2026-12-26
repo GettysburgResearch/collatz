@@ -24,7 +24,7 @@ of its law \(\mu_p\) on \(\mathbb R\times\mathbb Q_3\), with
 
 The biased result uses Boundary and Rational, without any pair
 estimate. The fair translation construction and digit theorem use a
-published pair estimate as an input, specified in §2. These are
+preprint pair estimate as an input, specified in §2. These are
 probabilistic results and give no classification of individual
 ordinary orbits.
 
