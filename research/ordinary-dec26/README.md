@@ -8,6 +8,16 @@ and whether $T^j x<x$ for some $1\le j\le n$. Both are in P by
 iteration. Convergence and P-hardness under deterministic logspace
 many-one reductions remain **OPEN** in this draft.
 
+[Displacement on one trajectory](Lags.md) asks for a parity bit
+given the displacement modulo a power of two and a fixed relation
+between the two halves of the parity word. Every residue selects
+a unique launch. We propose a P-completeness proof even when the
+delays in the relation grow more slowly than any **prescribed**
+positive power of the length, by choosing the rule for that power.
+This is an implicit specification of the launch. Run
+`python3 -B check_lags.py` for 46 complete reductions and 400
+round trips.
+
 [Two starts](TwoStarts.md) gives a second P-completeness proof with
 only two launch residues added together. A prefix and a permutation
 of positions relate the two parity words. Run `python3 -B
