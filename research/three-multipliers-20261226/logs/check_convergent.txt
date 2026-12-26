@@ -1,0 +1,6 @@
+Finite background 1660 pairs, all launches through 65536 reached 1
+Grids [3642270269219, 1743680290607, 30846707424287, 821160361763, 2684050259759, 15800787917855]
+P 12 N 2964 R 2696 terminal odd part 83495 a,D,b 156 936 82
+Pairs in simultaneous pilot 2008 distinct interior states 29357
+YES 0 drop 13086 parity 1 terminal time 18234
+YES 1 drop 969 parity 0 terminal time 18234

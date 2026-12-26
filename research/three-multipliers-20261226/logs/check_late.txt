@@ -1,0 +1,3 @@
+source gain 0.054048920092836024 exit exponent in .05127743035 .05127743036
+source gain 0.05422231626266397 exit exponent in .05143347416 .05143347417
+Late or surviving, near, earlier cases 675 1576 21370

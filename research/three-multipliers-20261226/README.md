@@ -2,7 +2,18 @@
 
 Research draft for the Gettysburg Collatz project, 26 December 2026. The starting point was a set of screenshots by deckard (@slimer48484). All new mathematical arguments are **proposals for independent review**. The notes do not assume that the screenshots contain a correct proof. The supplied constants were constructed independently. Status **PROPOSED**. No Lean verification or priority claim is made.
 
-Read the accompanying [Collatz-Three-Multipliers.pdf](Collatz-Three-Multipliers.pdf) first. Editable manuscript sources are under [paper](paper/). The source and notes in this archive are sufficient to reconstruct the report. The programs use Python 3.10 or later, with standard library only for the mathematical checks, and a C++17 compiler for the ordinary counts. Leave Python assertions on. Run the commands from this directory. Text from the completed checks is in [logs](logs/).
+The accompanying [Collatz-Three-Multipliers.pdf](Collatz-Three-Multipliers.pdf) covers the first round. The follow-up proofs below are separate Markdown notes. Editable manuscript sources are under [paper](paper/). The source and notes in this archive are sufficient to reconstruct the report. The programs use Python 3.10 or later, with standard library only for the mathematical checks, and a C++17 compiler for the ordinary counts. Leave Python assertions on. Run the commands from this directory. Text from the completed checks is in [logs](logs/).
+
+## Start with the follow-up
+
+| Question | Recommended proof | Status |
+|---|---|---|
+| Does a new bound apply to the unmodified map? | [LateCrossings](LateCrossings.md) extends the stated power range in rStation 249 by combining its short paths with rStation 110. [SharpPassage](SharpPassage.md) ends with elementary two-sided peak estimates. | External inputs for the former. Both arguments are proposed. |
+| Is hard prediction compatible with convergence from every start? | [Convergent](Convergent.md) constructs one globally convergent map with both P-complete deadlines and preserved predecessor counts. | Modified shortcut, bounded edits, high-digit selector |
+| Can halting decide the density of convergence? | [DensitySwitch](DensitySwitch.md) gives a zero-or-one gap. [ThreeFormulas](ThreeFormulas.md) gives a smaller construction for orbit finiteness. | Two distinct families |
+| Does the simulation transfer to ordinary Collatz? | [Terminal](Terminal.md) computes the ordinary comparison exactly on the same inputs. [PolynomialSupport](PolynomialSupport.md) gives a conditional bridge. | Ordinary P-hardness remains open. |
+
+For the two new checks use `python3 -B check_late.py` and `python3 -B check_convergent.py`. Keep their companion scripts in the same directory. The first checks rational inequalities and finite cases. The second checks the background and both routes in a smaller schedule. Neither certifies a general proof.
 
 ## 1. Three multiplication formulas and a finite selector
 
