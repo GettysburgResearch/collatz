@@ -26,6 +26,11 @@ The argument uses the rational Subspace Theorem. It leaves profiles
 that flatten earlier and paths with large changes of height open.
 Run `python3 -B check_endpoint.py` for the arithmetic in the proof.
 
+[Unequal intervals](Unequal.md) gives a decay rate when the limiting
+law misses a word. In particular the entropy per new bit on the final
+fraction s vanishes faster than any inverse power of log(1/s). The
+argument uses a one-sided inequality for adding binary residues.
+
 [Repeated circles](Rings.md) tests whether an ordinary orbit can encode
 a computation by a complete sequence of cellular automaton rows.
 Even with symbol-dependent times and odd counts, an efficient launch
