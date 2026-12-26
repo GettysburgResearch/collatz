@@ -17,3 +17,11 @@ This follows the ordinary computation question in [PR 261](https://github.com/Ge
 [Large corrections](CriticalCorrections.md) gives an exact logspace test with polynomially many candidate corrections per date and a sharp failure scale for the simplest choice on a uniform binary shell. [Phrase jumps](PhraseJumps.md) skips previously unseen repetitions in the departure word by comparing two orbit values modulo powers of two. It gives NC and polynomial-time polylogarithmic-space prediction when every interval between recognizable states has polylogarithmically many greedy phrases. There can be arbitrarily many such intervals. Both algorithms report failure outside their tests.
 
 Run `python3 -B check_corrections.py` and `python3 -B check_jumps.py` here for the finite checks. These include 4,096 complete phrase parses and 510 lists of candidate states tested with two budgets.
+
+## Other ways of reading the ordinary orbit
+
+[Range and bit length](Range.md) recovers the entire odd count by one endpoint length after changing the input. Two lengths suffice for ordinary parity. Membership in the range of a particular nondecreasing map that moves any integer by at most one is equivalent to ordinary parity under logspace truth-table reductions.
+
+[Displacement](Displacement.md) bounds the number of positive solutions of $T^p(x)-cx=h$ by a polynomial in $p$ for each fixed nonzero integer $c$, independently of $h$. [Weighted displacement](WeightedDisplacement.md) treats powers of three and two as coefficients. [Monotone observations](MonotoneObservations.md) gives an elementary bound for several observations including the initial value. [Periodic signals](PeriodicMasks.md) rules out a form of long-term memory even when individual periods have an exponentially large least common multiple.
+
+Run the remaining checks with `python3 -B` followed by each of `check_range.py`, `check_displacement.py`, `check_weighted.py`, `check_monotone.py` and `check_masks.py`. All conclusions in this directory are research notes. No Lean verification is claimed.
