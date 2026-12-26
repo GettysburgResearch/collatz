@@ -96,6 +96,14 @@ below a growing cutoff. Under the same inputs a sublinear window
 of further digits becomes uniform on average. This also gives
 an almost sure bound for the information in an occupied interval.
 
+[Smoothing](Smoothing.md) proves that two independent fair
+real/ternary codes have a sum with a density in every $L^p$ for
+$1\le p<3$, using the fixed-shift pair estimate. The argument
+counts signed crossings of two scale thresholds. [Pairs](Pairs.md)
+gives absolute continuity for the sum of two independent ordinary
+terminal observations under the analytic inputs in Terminal.
+It uses an estimate for times of first arrival at a low cutoff.
+
 [Entropy at the bit length](Endpoint.md) treats paths of distinct
 states and primitive cycles whose binary lengths are all $H+o(H)$.
 It bounds the entropy added by the last part of an $H$-bit parity
