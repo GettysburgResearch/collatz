@@ -1,0 +1,7 @@
+Good high lifts [8, 12, 32, 60, 64, 80, 92, 100, 104, 108, 116]
+(0, 0) n 575 descent False parity 0 floor(10000*S/X) 31272
+(0, 1) n 575 descent True parity 1 floor(10000*S/X) 25309
+(1, 0) n 575 descent True parity 1 floor(10000*S/X) 31826
+(1, 1) n 575 descent True parity 1 floor(10000*S/X) 32079
+Checked both questions on 16 full launches through 20735 bits
+Track identities 66 plus five consecutive transitions to a release at 149595 bits

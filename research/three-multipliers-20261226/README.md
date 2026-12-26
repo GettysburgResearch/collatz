@@ -77,3 +77,15 @@ Page numbers in the cover assume the supplied fonts and margins. If you revise t
 - [ThreeUnits.md](ThreeUnits.md) sharpens the parity construction to additive corrections in {−3,0,3}, the smallest nonzero difference compatible with the odd image. This version allows the initial odd run to change. Run `python3 -B check_three_units.py`.
 
 These are fixed maps with selectors allowed to inspect high digits. The new idea is to recover the entire stored computation in parallel by rounding backwards along an expanding trajectory.
+
+## 7. New reductions and sharp correction bound
+
+All are **PROPOSED**. The PDF above describes the first packet. The following notes continue it.
+
+| Note | What varies | Result and replay |
+|---|---|---|
+| [Broadcast](Broadcast.md) | Odd multiplier supplied with the input. Two formulas, parity selection, addend 1 | P-complete parity at the launch's exact binary length, even with a long low-digit agreement with multiplier 3. Run check_broadcast.py. |
+| [LengthSelector](LengthSelector.md) | One fixed addend function of binary length, used only at 3 modulo 4 | Both deadline problems P-complete on the same inputs and both orbit questions halting-complete. Long initial agreement with ordinary parity words on every input. Run check_length.py. |
+| [ThreeUnitReturn](ThreeUnitReturn.md) | Sparse swaps of adjacent odd arguments with additive effect at most 3 | Strengthens ThreeUnits to both P-complete problems for the same map. Run check_three_return.py. |
+
+The first two notes credit and adapt [Mo Li's generalized-map construction](https://hexagonmath.org/pdf/2612.06924v1). The second note proves a separate input-parameter version with the addend constant along each simulated orbit. None of these results proves P-hardness for the ordinary shortcut. The large addends of the length selector and the sparse three-unit edits are different constructions.
