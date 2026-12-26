@@ -41,6 +41,14 @@ uncorrected formula gives a constant on these reduction instances.
 Run `python3 -B check_adjacent.py` for the six-row table, terminal
 test, 760 reductions and 72 round trips.
 
+[Unit corrections](Unit.md) gives a globally convergent variant
+with changes of at most one on odd inputs, an injective odd branch
+and a uniform threshold circuit for each step. Prediction and
+first descent are P-complete on the same launches. The ordinary
+map lacks the rounding choices that write this computation. Run
+`python3 -B check_unit.py` for 48 paths or add `--long` for eight
+more paths of 65,536 steps each.
+
 [Affine overlaps](Boundary.md) classifies the coincidences of
 typical real and ternary codes under the indicated affine maps.
 Separately, positive diagonal integers admitting an exact code are
