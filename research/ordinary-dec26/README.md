@@ -8,6 +8,15 @@ and whether $T^j x<x$ for some $1\le j\le n$. Both are in P by
 iteration. Convergence and P-hardness under deterministic logspace
 many-one reductions remain **OPEN** in this draft.
 
+[Two observation speeds](Clocks.md) gives an undecidable question
+about ordinary integers. Given a positive gap D, can a fixed finite
+automaton accept a prefix of the two parity sequences from y+D and y
+for some positive y, reading the latter twice as fast? The proof
+builds such an automaton. Even requiring simultaneous arrival at 1
+leaves the question undecidable. The simulation compares different
+dates on a common tail after a merger. Run `python3 -B check_clocks.py`
+for 640 ordinary lifts and 20 simultaneous power landings.
+
 [Displacement on one trajectory](Lags.md) asks for a parity bit
 given the displacement modulo a power of two and a fixed relation
 between the two halves of the parity word. Every residue selects
