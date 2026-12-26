@@ -8,6 +8,14 @@ and whether $T^j x<x$ for some $1\le j\le n$. Both are in P by
 iteration. Convergence and P-hardness under deterministic logspace
 many-one reductions remain **OPEN** in this draft.
 
+[Entropy at the bit length](Endpoint.md) treats paths of distinct
+states and primitive cycles whose binary lengths are all $H+o(H)$.
+It bounds the entropy added by the last part of an $H$-bit parity
+word in terms of the frequency of fair coin patterns. At bounded
+height ratio this marginal entropy must vanish in the limit.
+The argument uses the rational Subspace Theorem. It leaves profiles
+that flatten earlier and paths with large changes of height open.
+
 [Repeated circles](Rings.md) tests whether an ordinary orbit can encode
 a computation by a complete sequence of cellular automaton rows.
 Even with symbol-dependent times and odd counts, an efficient launch
