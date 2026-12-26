@@ -8,6 +8,11 @@ and whether $T^j x<x$ for some $1\le j\le n$. Both are in P by
 iteration. Convergence and P-hardness under deterministic logspace
 many-one reductions remain **OPEN** in this draft.
 
+[Two starts](TwoStarts.md) gives a second P-completeness proof with
+only two launch residues added together. A prefix and a permutation
+of positions relate the two parity words. Run `python3 -B
+check_two_starts.py` for the 15-step certificate and 52 reductions.
+
 [A P-complete inverse bit](Adjacent.md) starts with the ordinary map
 from a departure word to its launch residue. Add the difference of
 two prefixed launch residues, exchanging just two adjacent positions
@@ -30,6 +35,13 @@ Run `python3 -B check_endpoint.py` for the arithmetic in the proof.
 law misses a word. In particular the entropy per new bit on the final
 fraction s vanishes faster than any inverse power of log(1/s). The
 argument uses a one-sided inequality for adding binary residues.
+
+[Centered fluctuations](MeanError.md) studies the odd clock at
+bounded spread. Under the stated power saving for sums of centered
+reciprocal corrections, a fixed number of signed copies of the
+folded states covers an arithmetic progression proportional to
+the height, with comparable representation counts. Both this case
+and the alternative of large fluctuations remain open.
 
 [Repeated circles](Rings.md) tests whether an ordinary orbit can encode
 a computation by a complete sequence of cellular automaton rows.
