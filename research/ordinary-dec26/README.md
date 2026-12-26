@@ -41,6 +41,12 @@ uncorrected formula gives a constant on these reduction instances.
 Run `python3 -B check_adjacent.py` for the six-row table, terminal
 test, 760 reductions and 72 round trips.
 
+[Affine overlaps](Boundary.md) classifies the coincidences of
+typical real and ternary codes under the indicated affine maps.
+Separately, positive diagonal integers admitting an exact code are
+precisely the cycle states. Use `python3 -B check_boundary.py`
+to replay 34,833 finite affine identities.
+
 [Entropy at the bit length](Endpoint.md) treats paths of distinct
 states and primitive cycles whose binary lengths are all $H+o(H)$.
 It bounds the entropy added by the last part of an $H$-bit parity
