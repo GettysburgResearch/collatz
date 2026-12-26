@@ -1,0 +1,40 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=7.85in,paperheight=10.8in,top=.86in,bottom=.88in,left=.79in,right=.79in]{geometry}
+\usepackage{fontspec,amsmath,amssymb,amsthm,mathtools,xcolor,booktabs,enumitem,hyperref}
+\setsansfont{Lato}
+\setmainfont{Latin Modern Roman}
+\setmonofont[Scale=.87]{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142E41}
+\definecolor{teal}{HTML}{006E70}
+\definecolor{light}{HTML}{EAF5F3}
+\definecolor{muted}{HTML}{465D6C}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={First crossings, queues and ordinary Collatz},pdfauthor={Research draft}}
+\pagestyle{empty}
+\color{ink}
+\raggedbottom
+\linespread{1.05}\selectfont
+\setlength\parindent{0pt}
+\setlength\parskip{5.6pt plus 1pt minus .6pt}
+\setlist[itemize]{nosep,leftmargin=1.25em}
+\setlist[enumerate]{nosep,leftmargin=1.6em}
+\setlength\emergencystretch{1em}
+\newcommand{\page}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{part#1}\noindent{\color{teal}\sffamily\bfseries\small #1}\par\vspace{1pt}{\color{ink}\sffamily\fontsize{22pt}{24pt}\selectfont\bfseries #2\par}\vspace{2pt}}
+\newcommand{\topic}[1]{\par\vspace{3pt}{\color{teal}\sffamily\large\bfseries #1}\par\nopagebreak}
+\newcommand{\claim}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\parbox{\dimexpr\linewidth-18pt\relax}{#1}}\par\endgroup}
+\newcommand{\Pp}{\mathbb P_*}
+\newcommand{\Ee}{\mathbb E_*}
+\newcommand{\one}{\mathbf1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Ccut}{C_{\rm cut}}
+\newcommand{\Ltwo}{\log_2}
+\newcommand{\repo}[2]{\href{https://github.com/GettysburgResearch/collatz/#1}{#2}}
+\begin{document}
+\setcounter{page}{2}
+\input{mult.tex}
+\input{crossing.tex}
+\input{transfer.tex}
+\input{tags.tex}
+\input{end.tex}
+\end{document}

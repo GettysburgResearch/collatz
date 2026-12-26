@@ -1,0 +1,4 @@
+7 excess cases including all e>=6, 36 classes each, valid induction cases 118
+NO  8193 bits, step count 8193 first drop None
+YES 8193 bits, step count 4345 first drop 907
+intervals 2457 nontrivial launch swaps 6068

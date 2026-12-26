@@ -1,0 +1,9 @@
+ordinary words: lifts, endpoints, 12 boundaries, markers, interior starts passed
+resonance R=1, Q bits=1065, H bits=1065, certified |Q ln3 - H ln2| < 2^-38
+resonance R=2, Q bits=2131, H bits=2131, certified |Q ln3 - H ln2| < 2^-48
+resonance R=3, Q bits=3178, H bits=3179, certified |Q ln3 - H ln2| < 2^-53
+resonance R=5, Q bits=5300, H bits=5301, certified |Q ln3 - H ln2| < 2^-62
+finite P=1, N=5538, R=5475, terminal multiplier=254999503, 286 swaps, 6 deadline checks passed
+finite P=2, N=9888, R=9790, terminal multiplier=318679223, 531 swaps, 6 deadline checks passed
+finite P=4, N=19023, R=18856, terminal multiplier=241447820, 1024 swaps, 6 deadline checks passed
+first-entry example: two changed minima and four changed pairs

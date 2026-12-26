@@ -1,0 +1,71 @@
+
+\page{C1 \quad THE CONNECTION TO ESCAPE}{What the entry count can and cannot see}
+\topic{The far limit counts divergent components}
+For fixed $X$, let $D_T(X)$ count equivalence classes of escaping launches in $[1,X]$, identifying two if their forward orbits ever meet, even at different times. For any deterministic map on positive integers, a bounded orbit is eventually periodic and an unbounded orbit tends to infinity. Once $Y$ exceeds every bounded orbit's maximum and every prefix up to a chosen common point in each escaping class, the entry set has one point per class. There are only finitely many starts, so such a cutoff exists. Moreover the count is nonincreasing in $Y$, since each earlier entry has at most one later entry. Thus
+\[
+   D_T(X)=\lim_{Y\to\infty}R(X,Y)
+            \ll X^h(1+\Ltwo X)^{-3/2}.
+\]
+The bound follows from Theorem 1. For escape, one needs $D_T(X)=0$ for every $X$. Even that would leave the problem of other cycles.
+
+For a fixed computable map, finitely many escaping classes in total imply decidability of finiteness and reaching 1. Hardwire one representative tail per class, chosen beyond the final visit to 1 if necessary. Simulate the input while testing for a repeat, a hit or intersection with a tail, interleaving the searches. A hit alone resolves only reachability. For finiteness continue to a repeat or a tail. A tail intersection resolves both because its future is infinite and avoids 1. This is an existence proof of an algorithm for that map. It gives no uniform extraction of the representatives.
+
+\topic{Stability under sparse changes}
+Suppose $W$ differs from $T$ on $E$ inputs below $Y$. Keep all paths which avoid a changed point before first entry. They supply the same records for both maps. For either map a path using a changed point has its entry, if any, determined by the first changed point. There are at most $E$ such entries per map. Hence
+\[
+       |R^T_m-R^W_m|\le E\qquad\text{for every deadline, including infinity}.
+\]
+At most $2E$ values have a missing record or a different shortest time. This also bounds the discrepancy of bounded weighted sums up to an absolute factor.
+
+\claim{In particular all the asymptotic equivalents and probability limits of Sections 01--02 survive the perturbations in C2. In the range with $X^2/Y$ of positive polynomial size in $Y$, the error $Y^{o(1)}$ is negligible. In the rest of (1), $Z\to-\infty$ if $Y$ is too large, and one must check that no early crossing is possible.}
+
+
+\page{C2 \quad NEARBY RULES}{The same leading law can hide undecidability}
+All three nearby maps below satisfy $W(x)\le1.6x+B$ for a fixed $B$. At times up to $\lfloor\Ltwo X\rfloor$ they cannot reach $X^{1.8}$ for large $X$, by iteration. For $Y\le X^{1.8}$ the change count $Y^{o(1)}$ is negligible compared with $X^2/Y$. This completes the transfer of (1), including the zero limit. The overshoot stays below one log bit at large levels. Theorem 1's upper bound also transfers globally by monotonicity beyond $X^{1.8}$.
+
+\topic{An independent construction using ordinary predecessors}
+The companion notes in the bundle give proposed proofs. In each case $W=T\circ\pi$ with $\pi$ an involution of disjoint pairs of odd numbers fixing every even number. Each target keeps its even predecessor and its number of odd predecessors. The choice of pairs examines digits at unbounded positions. Reaching 1 and orbit finiteness are halting-complete.
+
+\textbf{BoundedEdits.md.} One version changes the output by at most 18 on $O(n\log(n+2))$ inputs below $2^n$, and nowhere else. To see how a swap can do this, take a source $x$ near a growing reference value and choose an odd destination $Y$ near $3x/2$ with $Y\equiv2\bmod3$. Exchange $x$ with $(2Y-1)/3$. For contraction exchange it with $(4Y-1)/3$ instead, choosing $Y\equiv1\bmod3$ near $3x/4$. Exact halving gives $Y$ after the second step. The two families can occupy different residues modulo four. The difficult part is arranging occasional transitions between them and a final landing on a power of two. The companion proves this using spaced approximations to the ratio of the logarithms of 2 and 3. A finite example checks 2,690 prescribed transitions and reaches 1 in 1,042 steps on the selected start.
+
+\textbf{SparseMerger.md and LongPrefix.md.} Separate versions allow larger corrections and encode symbols using ordinary paths that merge. They propose P-completeness under logspace reductions for parity at the binary-length deadline and for a strict drop by that deadline. The latter note obtains agreement with ordinary departure parities through $n-\lceil n^\xi\rceil$ steps on every sufficiently long input of length $n$, for fixed rational $0<\xi<1$. It uses larger, still relatively vanishing corrections. This prefix claim is separate from the bound of 18.
+
+\topic{How to use the distinction}
+These examples test what a proposed proof of convergence actually uses. An argument based entirely on the transferred statistics, small relative errors and the immediate predecessor counts would apply to a rule with escaping trajectories. An exact arithmetic identity sensitive to the sparse changes could still succeed.
+
+\page{C3 \quad PROJECT CONNECTIONS}{Which direction is worth pursuing?}
+\topic{Keep the ordinary launch, change what it has to store}
+The screenshot implements a queue by reading the low end and changing the high end. In ordinary Collatz, the geometric multiplication of the whole number makes this difficult. Sections 08--09B make that statement quantitative. For example, a one-pass encoder may choose either bit orientation, change output length, and even be selected from a finite list by an unrestricted controller. The proof requires the entire queue to be represented at each boundary. It leaves open the computation of one observable on a smaller family of launches.
+
+The project's \repo{pull/249}{PR 249} studies delayed gates and live memory. Theorem 4 covers a different model, with arbitrary physical dates and exact finite-state encodings of the queue. \repo{pull/254}{PR 254} already has a one-row Rule 110 construction and a terminal collision. \repo{pull/258}{PR 258} addresses packaging observations into an ordinary query. These suggest testing equivalence of future observables before insisting that different symbolic states remain distinct.
+
+\topic{A concrete test for the next compiler}
+Suppose starts at most $X$ are meant to yield $M$ distinguishable outputs after passing $Y>X$. Suppose the remaining computation after the first entry has at most $L$ possible lengths and the same endpoint decoder. Then $M\le L R(X,Y)$ by determinism. More generally, form a graph of partial computations. Join two vertices if a common continuation requires different decoded answers. For a fixed continuation interface this means that they cannot share the same entry and residual clock. A valid assignment colors the graph by at most $L R(X,Y)$ colors.
+
+The useful experiment is to define that interface for a multirow sweep, allowing a different continuation to be supplied after entry only if it acts identically on equal entry states. Prove a lower bound on the chromatic number, or explicitly merge compatible classes. A compiler which hides additional input in the clock or in an external decoder must count that resource too. This is a proposed research target. A one-bit final answer alone gives no large lower bound.
+
+\topic{Two more distinctions in the bundle}
+\textbf{TwoAffine.md} analyzes $2x+2$ on odd inputs and selected evens, and $x/2$ otherwise. Boundedly many exceptional evens on infinitely many bit lengths imply decidability for each fixed map. Any computable nondecreasing unbounded allowance per length can support a halting-complete example. \textbf{PrefixSelector.md} gives a different threshold for the same formulas. A fixed number of leading digits, length and parity give decidability, whereas arbitrarily slowly growing leading precision can suffice for universality. These selectors are allowed to depend on length. Neither gives a two-formula example selected by one fixed modulus.
+
+
+\page{C4 \quad READING AND REPLAY}{Sources and verification}
+The initial source is the three supplied screenshots of posts by deckard, \texttt{@slimer48484}. They state the dimensions and the bijection theorem. I could not identify a public copy of the exact integer or the full attached proof from those images. Sections B1--B5 are independent reconstructions and extensions.
+
+\topic{Mathematical inputs}
+\begin{enumerate}[label={[\arabic*]},itemsep=5pt,leftmargin=1.9em]
+\item Rick Durrett, \href{https://services.math.duke.edu/~rtd/EOSP/EOSP_beta.pdf\#page=165}{\emph{Essentials of Stochastic Processes}}, draft, Theorem 3.13. The renewal theorem is used only for the positive ladder heights.
+\item J.-H. Evertse, \href{https://www.math.leidenuniv.nl/~evertsejh/linearforms.pdf}{\emph{Linear Forms in Logarithms I}}, Theorem 1, after Matveev (2000). In (8) a single nonzero term is elementary.
+\item Ivan Korec, \href{https://www.cs.cmu.edu/~cdm/resources/Korec1996-small-universal-RM.pdf\#page=29}{\emph{Small universal register machines}}, Theoretical Computer Science 168 (1996), 267--301. See Theorem 7.1 and the scanned Table 4, page 295.
+\item Turlough Neary, \href{https://doi.org/10.4230/LIPIcs.STACS.2015.649}{\emph{Undecidability in binary tag systems and the Post correspondence problem for five pairs of words}}, STACS 2015, 649--661. Background for the sampled-column idea.
+\item Vesa Halava, \href{https://borowiecki.dev/pdf/2611.29559}{\emph{A detailed verification of Neary's PCP(5) construction}}, 2026 preprint, Section 2. Background on the restricted binary tag system.
+\item W. Hesse, E. Allender and D. A. Mix Barrington, \href{https://doi.org/10.1016/S0022-0000(02)00025-9}{\emph{Uniform constant-depth threshold circuits for division and iterated multiplication}}, JCSS 65 (2002), 695--716.
+\item MIT 18.785, \href{https://math.mit.edu/classes/18.785/2015fa/LectureNotes25.pdf}{\emph{Number Theory I}}, Fall 2015, Theorem 25.9. The family extension uses only the existence of primes for a specified conjugacy class.
+\end{enumerate}
+
+\topic{Project material}
+See \repo{blob/main/research/integrated/exceptional-mass/README.md}{exceptional mass} for the native-window counting approach. Compare \repo{pull/248}{PR 248} on exact coding and modified dynamics, \repo{pull/249}{PR 249} on memory and escape, \repo{pull/251}{PR 251} on weighted stopping words, \repo{pull/254}{PR 254} on ordinary sweeps and \repo{pull/258}{PR 258} on query composition. These are project proposals. The proofs here do not assume their main claims.
+
+\topic{Reproduction and review}
+The zip contains a reading guide, the two binary constants, generator, compiler, separate routing replay, exact enumeration, table and independent notes with small tests. The routing replay caches repeated local passages and counts 642,885,179 individual moves across its 911 test edges. These are separate control transitions, not one trajectory of that length.
+
+This is a research draft for independent checking. The finite checks do not certify the infinite deductions. No Lean verification, peer review, priority claim or proof of ordinary convergence or ordinary P-hardness is implied.

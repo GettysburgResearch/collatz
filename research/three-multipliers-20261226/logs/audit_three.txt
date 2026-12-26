@@ -1,0 +1,5 @@
+911 edges, 6286497 tile visits, 642885179 single-site steps
+1902016 crossing visits, longest edge 10381 tiles
+seam crossings [(('decrement', 0), 157), (('decrement', 1), 39), (('increment', 0), 316), (('increment', 1), 182)]
+cached local paths 22 plus four guard cases
+additional terminal steps from entry to 1 161

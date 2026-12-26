@@ -1,0 +1,6 @@
+m=16 l=10 q=8 witnesses=4 targets=4 edits=8 deadline=17
+m=18 l=12 q=9 witnesses=1 targets=1 edits=2 deadline=19
+m=20 l=14 q=12 witnesses=30 targets=30 edits=60 deadline=21
+m=21 l=12 q=9 witnesses=8 targets=8 edits=16 deadline=19
+m=22 l=16 q=12 witnesses=36 targets=36 edits=72 deadline=23
+m=22 l=16 q=15 witnesses=11 targets=11 edits=22 deadline=23

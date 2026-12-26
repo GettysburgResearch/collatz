@@ -1,0 +1,2 @@
+P=5 preliminary D words=545, answer time=16530, R=22543, terminal multiplier=327356392
+1444 swaps, first 14339 ordinary parities retained on both 22648-bit launches, both deadlines correct

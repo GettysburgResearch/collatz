@@ -1,0 +1,2 @@
+995 maps, 4582 drop records, 2814 no-drop edges
+35820 launch/target decisions, 6682 hits checked, 5980 launches with a direct repeat within 512 steps

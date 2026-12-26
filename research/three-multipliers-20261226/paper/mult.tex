@@ -1,0 +1,226 @@
+\page{A1 \quad FINITE RESIDUE RULES}{Three multipliers suffice}
+A periodic selector chooses one formula from a fixed list according to $n\bmod M$. Count distinct formulas, allowing the selector to contain a large program. The map is defined on \emph{all} positive integers and must take positive integer values there. A multiplicative formula is $n\mapsto rn$ with $r$ a positive rational.
+
+\topic{Theorem A \enspace A proposed sharp threshold}
+\claim{There is one fixed periodic selector, with period
+\[
+   M=979{,}665{,}099{,}423{,}756,
+\]
+for which the three available updates
+\[
+                      2n,\qquad 3n,\qquad n/12
+\]
+make both reaching 1 and having a finite forward orbit halting-complete under computable many-one reductions. With at most two positive rational multipliers both questions are decidable. With $2n,3n,n/6$ they are also decidable, for every periodic selector.}
+
+The upper construction uses a fixed register program of Korec [3]. Its main device is an intersection in the exponent plane where trajectories cross without sharing a state. The 50-bit modulus is an upper bound. There is no claim that the selector is small when written as a lookup table. The undecidability result concerns unbounded time. The input encoding is very expensive.
+
+\topic{Why two multipliers cannot do it}
+Let the multipliers be $r,s$. If they are multiplicatively independent, the counts of the two kinds of step uniquely determine the product, so no positive orbit repeats. A hit on 1 from $x$ requires $r^i s^j=1/x$. Two independent rows of the prime-exponent vectors of the fixed rational multipliers give the only possible $(i,j)$. Check integrality, nonnegativity, the full equality and the actual orbit through step $i+j$.
+
+Otherwise, except for the identity-only case, write $r=t^a,s=t^b$ for integers $a,b$ and a rational $t=P/Q>1$ in lowest terms. This follows by choosing a primitive generator of the rank-one lattice of exponent vectors on their line. From $x$ all states are $xt^j$. Integrality bounds $j$ below, and also above if $Q>1$. In a finite range simulate to repetition.
+
+When $Q=1$, the selector along $j\ge0$ is ultimately periodic by iterating multiplication by $P$ modulo $M$. In the periodic tail the next displacement is $a$ or $b$. Track the finite residue until exit or repetition. A repeated residue at higher height implies periodic upward drift, at equal height an actual cycle, and at lower height eventual exit from the tail. The remaining low region is finite. A test for 1 is included by putting the tail above all possible hits.
+\page{A2 \quad THE PLANAR CASE}{Why a division by six is different}
+For $2n,3n,n/6$, write $n=u\,2^x3^y$ with $u$ coprime to six. The factor $u$ is invariant. The allowed steps on $(x,y)\in\mathbb N_0^2$ are east, north and $(-1,-1)$. For fixed $u$ the rule is effectively ultimately periodic separately in each coordinate, since both sequences of powers are ultimately periodic modulo $M$. Choose a common threshold $b\ge2$ and period $p\ge4$. In the interior $x,y\ge b$ we have a deterministic walk on the $p$ by $p$ torus lifted to the plane.
+
+\topic{Interior cycles can only wind in parallel}
+The steps draw a square grid with a single diagonal per square. No two edges cross away from a shared vertex. Distinct directed cycles on the finite torus are vertex-disjoint. Therefore all nonzero displacement vectors of lifted cycles are parallel. Indeed two disjoint closed curves on a torus have zero algebraic intersection number, which for winding vectors $(a,b')$ and $(c,d)$ is $ad-b'c$ by bilinearity on the two coordinate generators. The displacement vectors are $p$ times those winding vectors.
+
+\topic{An effective decision procedure}
+Follow the walk until it hits a boundary strip $\min(x,y)<b$ or repeats an interior residue. In the latter case its path, up to hitting the strip, is a fixed finite path repeated with a fixed translation. Check zero displacement, infinite motion, or the first boundary hit by integer inequalities on each position of one period. Apply this also after every departure from the strip. A zero-displacement period is finite. An infinite flight with nonzero displacement escapes.
+
+It remains to decide repeated boundary returns. Away from a finite corner each strip has one bounded and one large coordinate. One return consists of a single step, or one step into the interior followed by the flight just described. The entry into the interior has one coordinate equal to $b$. On each fixed side, bounded coordinate and large-coordinate residue, the initial path and period until exit are fixed. There are two cases.
+
+\textbf{Opposite signs.} Let $(r,-s)$ with $r,s>0$ span the common direction. Use $L=sx+ry$. Every period leaves $L$ unchanged, so one return changes it by a bounded amount. If exit is through the initially small coordinate, this happens in bounded time or never. If the large coordinate decreases to the strip, the exit phase depends only on its residue modulo the absolute period displacement in that coordinate, once it is large enough. Indeed each position of the period gives one ceiling of a linear expression for the first possible repetition. The earliest is determined by these residues. Hence the next side, bounded coordinate and change in $L$ are ultimately periodic in $L$, after refining the modulus by the fixed coefficients $r,s$.
+
+\page{A3 \quad THE CONTROL PROGRAM}{From register instructions to two counters}
+\textbf{Other signs, completing A2.} Use $L=x+y$. When the displacement has both coordinates nonnegative there is either a quick exit or infinite motion. With both nonpositive and the initially small coordinate decreasing, exit takes bounded time. The remaining possibility for a long finite flight is a decrease parallel to the strip. The initially small coordinate then stays bounded, so the return lands in a fixed finite corner. Which point it hits is again ultimately periodic by the ceiling calculation. Zero-displacement cycles are handled directly.
+
+Thus on each sufficiently high boundary ray we have a finite control, a height with periodic bounded increments, and possible resets to a finite set or terminal outcomes. The periodic-tail algorithm from A1 applies with the control included. A negative drift is followed to its first exit, while a reset returns to a finite decision region. Repetition in that region is detectable. The point corresponding to 1 is in the corner when $u=1$, and impossible otherwise. This proves both decisions.
+
+\topic{The source for the division-by-twelve map}
+Use Korec's strongly universal program, Table 4 and Theorem 7.1 of [3]. It starts with $R_1=i,R_2=j$, other registers zero. Its halting set is complete because the first input can select a fixed universal partial recursive function. The extra register $R_8$ is always zero. Eliminate jumps using it and fuse adjacent tests and decrements. In particular label 32 jumps to 15 on the positive branch, so it also decrements $R_4$. Here $D_r(p,z)$ subtracts one and goes to $p$ if $R_r>0$, otherwise goes to $z$. $Z$ tests without subtraction, and $I$ increments.
+\[
+\begin{array}{rll rll rll}
+1&D_1(3,6)&&12&I_1(7)&&23&D_2(32,25)\\
+3&I_7(1)&&13&Z_6(14,1)&&25&D_0(1,32)\\
+4&D_5(6,7)&&14&D_4(1,16)&&27&D_3(32,29)\\
+6&I_6(4)&&16&D_5(18,23)&&29&I_0(1)\\
+7&D_6(9,4)&&18&D_5(20,27)&&30&I_2(31)\\
+9&I_5(10)&&20&D_5(22,30)&&31&I_3(32)\\
+10&D_7(12,13)&&22&I_4(16)&&32&D_4(1,\mathrm{halt})
+\end{array}
+\]
+Store $A=\prod_{r=0}^7 p_r^{R_r}$, with $p_r$ the first eight primes, and scratch counter $B=0$. Increment by transferring one unit of $A$ to $p_r$ units of $B$ repeatedly, then moving back. For a test, divide into $B$ by groups of $p_r$, retaining the remainder in control. A zero remainder indicates a positive register. On a successful decrement move back the quotient. Otherwise restore by multiplication and adding the remainder, including for a nondestructive test. Include the clock in A8 and clear both counters on halt. The supplied compiler produces 715 control vertices with 911 directed edges. Each vertex has one unconditional exit or a positive decrement exit and a zero exit.
+\page{A4 \quad THE FIXED SELECTOR}{Reading the control from a residue}
+Write $K=262144=64\cdot4096$, $p=14155777$, $q=5767169$. Use the period $M=12pq$ in A1. For the simulation, an integer $n=2^x3^y$ represents two counters $\lfloor x/K\rfloor,\lfloor y/K\rfloor$ and a position $(x\bmod K,y\bmod K)$ on a square torus. The allowed steps are now
+\[
+       E=(1,0),\qquad N=(0,1),\qquad J=(-2,-1).
+\]
+They implement $2n,3n,n/12$. Passing a seam of the torus changes a counter by one.
+
+\topic{Recovering the address}
+Label each position $(i,j)\in[0,K)^2\cap\mathbb Z^2$ by
+\[
+          ((2^i3^j)^{27}\bmod p,\quad (2^i3^j)^{22}\bmod q).
+\]
+Both components have period dividing $K$ in each coordinate. At $K/2$ the signatures for varying just one coordinate are
+\[
+ \begin{array}{c|cc}
+       &x&y\\\hline
+  \bmod p&-1&-1\\
+  \bmod q&1&-1
+ \end{array}
+\]
+by the four finite power checks in the code. These imply injectivity. A nonzero kernel in $(\mathbb Z/K)^2$ would contain an element of order two by successive doubling. The three possibilities at order two all have nonidentity signatures.
+
+Compare $(n^{27}\bmod p,n^{22}\bmod q)$ to the fixed labels. At a matching position use the program described below. If no label matches, or the position is unused, or division is prescribed on an input not divisible by 12, choose $2n$. At each special test point the only extra information is whether $n$ is odd or whether $3\nmid n$. All tests depend solely on $n\bmod M$. No operation measuring the binary length is used.
+
+\topic{The geometric invariant}
+Group positions into $4096^2$ tiles of side 64. Ports match across adjacent tiles. A route stays in its tile until its last step, including jumps that geometrically pass over other sites. Thus only a step across the outer seam changes a counter. Every negative seam crossing tests that the corresponding counter is positive. At the horizontal decrement site $x\bmod K=0$, so oddness is exactly the zero test for the first counter. At the vertical decrement site $y\bmod K=0$, indivisibility by 3 is the zero test for the second. The other coordinate of each jump stays inside its allowed range. Hence all divisions on the designated simulations are exact.
+
+\page{A5 \quad LOCAL ROUTING}{A crossing with disjoint integer states}
+Use cells of size $8$ by $8$ inside each tile. Number the local coordinates from 0 through 7, increasing east and north. For the west, east, south and north sides, entry and exit sites are as follows. The outgoing step lands on the opposite entry site of the neighboring cell.
+\[
+\begin{array}{c|cccc}
+ &W&E&S&N\\\hline
+ \text{entry}&(0,4)&(6,4)&(4,0)&(4,7)\\
+ \text{exit}&(0,5)&(7,4)&(6,0)&(4,7)\\
+ \text{step}&J&E&J&N
+\end{array}
+\]
+Every site can reach every other within the square. One can check this by reverse search from each target using the three possible incoming steps. This yields deterministic trees to fixed exits for turns, straight paths and merges. The exceptional case is a crossing. For a northbound path use the straight column $x=4$. For a westbound path use the following sites, in order,
+\[
+\begin{gathered}
+ (6,4),(7,4),(7,5),(7,6),(7,7),(5,6),\\
+ (5,7),(3,6),(3,7),(1,6),(2,6),(0,5).
+\end{gathered}
+\]
+The jump $(5,7)\to(3,6)$ skips the occupied column. This is precisely the option absent in A2.
+\begin{center}\includegraphics[width=.88\linewidth]{crossing_diagram.pdf}\end{center}
+Each 64-square tile uses $8\times8$ cells. To orient an arbitrary straight crossing, rotate the four incoming or outgoing arms together so that the two incoming sides at the center are south and east. The paths at the center then have the orientation above. The rotation belongs to the routing of the surrounding arms. The three allowed physical steps are unchanged.
+\page{A6 \quad LOCAL ROUTING}{Turning the arms and making a decision}
+The bundle specifies all paths by integer operations. Here are the details needed to reconstruct the local checks. Orient the four arms from the perimeter toward the central cell, reversing the cell order for an outgoing arm. In coordinates relative to the center the cell indices run from $-3$ to $4$. Begin on the axis of the designated side at radius 3, with an extra outer cell at radius 4 on the north and east sides.
+
+\topic{Crossings}
+A quarter turn from radius $r$ to radius $r-1$ follows a corner of a square. For instance starting at $(-r,0)$ one goes to $(-r,1-r)$ and then to $(0,1-r)$ by unit steps. Rotate this pattern for the other arms or reflect it for the other sense. At each of radii 3 and 2, all four arms turn together or all four go straight inward. The four arms are disjoint until the center. Use zero turns, one signed turn or two positive turns to orient the two incoming directions as in A5. For a merge or one path, keep the arms straight. Each visited cell contains the internal paths needed to link the specified ports.
+
+\topic{Branches}
+Special tiles test one counter. In local coordinates, let $a$ be the entry, $b$ the site of the conditional jump and $c$ the zero-case exit.
+\[
+ \begin{array}{c|ccc|cc}
+  &a&b&c&\text{positive}&\text{zero}\\\hline
+  A&(62,28)&(0,29)&(28,63)&W&N\\
+  B&(28,63)&(30,0)&(63,28)&S&E
+ \end{array}
+\]
+First take a shortest path from $b$ to $c$ avoiding $a$, then a shortest path from $a$ to $b$ avoiding the first path except at $b$. Breadth-first search tries $E,N,J$ in that order. The two pairs of lengths, counting sites, are $(64,63)$ and $(192,62)$ respectively in travel order. At $b$ take $J$ on a positive counter. Otherwise follow the previously chosen path to $c$ and exit. Only the choice at $b$ depends on divisibility.
+
+\topic{Terminal tile}
+With both counters zero, enter tile $(0,0)$ from the north. Route to $(0,0)$ in its local coordinates, stopping the route on first hitting the cycle
+\[
+ (0,0)\to(1,0)\to(2,0)\to(2,1)\to(0,0).
+\]
+The integer cycle is $1\to2\to4\to12\to1$. Unused sites default to east. The checks cover 41 ordinary port cases including the terminal, plus both branch tiles. Each ordinary case is tested from every prescribed entry through its exact exit.
+
+\page{A7 \quad THE COMPLETE LAYOUT}{Wiring 715 instructions on the torus}
+Use tile row 2048 for the controller. Place a horizontal strip for each instruction, starting at column 1 and moving right. Each strip has one column per incoming edge, then one reference column, then an output column. Incoming paths rise from the south, merge eastward, visit the reference column and turn north at the output. A start at a reference column uses its west entry port. Each instruction has a private upper row, and a conditional instruction has a second consecutive upper row. Each edge has a private lower row. Allocate these successively away from row 2048. Allocate private transit columns to the right of all strips.
+
+\topic{Unconditional edge}
+Go north to the upper row, then east to a private transit column. Travel south to the lower row for no change, or north around the seam to that row to increment $B$. Go west to the destination input column, or east around the seam to increment $A$. Finish by going north to the input. Only one coordinate needs to increase on a given edge.
+
+\topic{Conditional edges}
+For an $A$ test, go north to the first upper row and then west to column zero. If positive, jump west across the seam and continue west to a private transit column. If zero, go north by one tile and east to a different private column. In both cases descend to the corresponding lower row, go west to the destination column and rise to its input.
+
+For a $B$ test, go north, then east along the first upper row to a private column. Descend to row zero. If positive, jump south across the seam and descend to the second upper row. Turn east to another private column, then south to the lower row. If zero, go east one tile and then north to the lower row. Finish westward and then north as before. On the final zero exit after clearing both counters, instead go west to column zero along the lower row and south into the terminal.
+
+\topic{Checking the assembly}
+Dedicated rows and columns separate the turns. Remaining intersections of independent paths are straight crossings. The compiler checks all 911 edges using the local port identities. The layout uses columns below 3291 and regular routing rows 1137 through 2959, plus the stated seam passages. Every edge ends at the correct reference port with exactly the prescribed change of counters. Testing the smallest legal counter values suffices, because outside the two test sites the step depends only on the tile position. Translation by $K$ preserves all interior decisions.
+
+The initial exponents are the reference position of instruction 1 plus $K(3^i5^j,0)$. The only programmed visit to tile $(0,0)$ is terminal. A nonhalting machine could repeat a configuration, a point addressed next.
+\page{A8 \quad HALTING AND FINITENESS}{Ensuring nonhalting means escape}
+The extra clock is needed because a nonhalting program could in principle loop. Before executing any instruction with label $1,4,7$ or $16$, multiply $A$ by 23, using the same transfer procedure as for a register increment. This factor is coprime to every tested register prime. Dividing by any tested prime or restoring a failed division leaves the exponent of 23 unchanged. Deleting the four marked labels from the directed graph in A3 leaves no directed cycle, as can be checked by removing sinks successively.
+
+Every infinite execution therefore passes infinitely many ticks. At instruction boundaries $A$ is unbounded. Each transfer terminates on finite counters, and each routed control edge is finite. A nonhalting orbit is unbounded and hence tends to infinity, since a repeated positive integer would make it eventually periodic. A halting orbit clears both counters, enters the terminal cycle, and visits 1. This gives simultaneous computable reductions to both questions. Conversely a hit or a repeated state can be recognized by simulation. This completes Theorem A.
+
+\topic{Evidence for the finite layout}
+The program \texttt{three\_rules.py} constructs the rule from the 21 instructions in A3. It checks the four half-period signatures, that the feedback labels break all directed cycles, the 41 local cases, both guard paths and the compiled control graph. The final run reported
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Check & Count\\
+\midrule
+Control vertices & 715\\
+Control edges & 911\\
+Tile visits in the edge replay & 6,286,497\\
+Crossing visits within those paths & 1,902,016\\
+Longest edge in tiles & 10,381\\
+Examples of compiled register operations & 63\\
+Individual updates on literal integers & 60\\
+\bottomrule
+\end{tabular}
+\end{center}
+The local checks give the entry-to-exit action. The global pass uses those actions, walking tile by tile. The integer examples use the known label of each queried state. The $2^{36}$ possible position labels were not materialized. The period proof in A4 is what makes the compressed description sufficient. The code's exhaustive label lookup specifies an arbitrary-input evaluator and is intentionally slow.
+
+\topic{Limits}
+All formulas are homogeneous here. This leaves the case of two noncommuting affine formulas with translations and a fixed periodic selector unresolved. The actual shortcut is in that class. The construction proves no lower bound for its prediction problem.
+
+\page{A9 \quad BOUNDED PREDICTION}{What universality costs in launch length}
+\claim{For any fixed periodic selector with finitely many positive rational multipliers, all $N$-bit launches together have at most $N^{O(1)}$ distinct \emph{infinite} branch sequences. Through any fixed polynomial horizon the whole trajectory, output bits and first-descent test are computable in deterministic logspace and in nonuniform $\mathrm{TC}^0$.}
+
+Let $\mathcal P$ consist of the primes in all numerators and denominators. Split a launch as
+\[
+                     x=u\prod_{p\in\mathcal P}p^{e_p},
+       \qquad \gcd(u,\textstyle\prod_{p\in\mathcal P}p)=1 .
+\]
+The integer $u$ never changes. The vector of exponents plus $u\bmod M$ determines the branch and the next such data exactly. Each initial exponent is at most $N$, so there are at most $M(N+1)^{|\mathcal P|}$ possible control histories. Even for unbounded time this is a statement about the number of histories, with no algorithmic bound on their complexity.
+
+\topic{The two resource bounds}
+Given $N$ bits, test divisibility by all relevant prime powers in parallel, take the largest exponents, divide out the product and reduce $u$ modulo $M$. Uniform constant-depth threshold circuits for iterated multiplication and division [6] suffice. For a polynomial time limit, each exponent stays polynomially bounded. In logspace one can maintain the vector and residue and step directly, using modular arithmetic with the fixed $M$. To output any requested integer bit, recompute the unchanged cofactor and product with the arithmetic circuits. Their constant depth allows logspace evaluation.
+
+For the nonuniform bound, hardwire all polynomially many trajectories of exponent vectors through the deadline. Select their products, restore the cofactor by parallel multiplication and compare to the start at all dates. These tables are even constructible in logspace.
+
+\textbf{For unbounded time}, one advice bit per initial class still suffices for orbit finiteness, since two states are equal exactly when their exponents agree along that orbit. For reaching 1 also require $u=1$. Both undecidable languages in A1 thus have nonuniform $\mathrm{TC}^0$ circuits. Their advice cannot be computable.
+
+\topic{Where ordinary Collatz differs}
+This also works for commuting rational affine branches of positive slope. If a slope differs from one, the others preserve its unique rational fixed point $a/b$. In the signed coordinate $bx-a$ the actions are pure multipliers, and residues modulo $bM$ suffice. Treat zero separately. If all are translations, trajectories of displacements are determined by $x\bmod M$ alone.
+
+The ordinary branches have distinct fixed points $0,-1$. Among $N$-bit launches their first $N$ departure words are all different, by the parity argument in Section 03. A decoder depending only on the branch history of the multiplicative system cannot reproduce these words for all launches with polynomial length overhead. This is an information obstruction even allowing arbitrary decoding time. It does not constrain a decoder that reads the unused cofactor.
+
+
+\page{A10 \quad A FAMILY OF THREE FORMULAS}{Exactly which divisions work?}
+\claim{Fix any coprime integers $u,v>1$ and integers $a,b\ge0$. Allow a periodic selector on the three formulas
+\[
+                  un,\qquad vn,\qquad n/(u^a v^b).
+\]
+If $a,b>0$ and $\max(a,b)\ge2$, one fixed selector makes both questions halting-complete. In all remaining cases every such selector defines decidable questions, provided as always that the map takes positive integer values.}
+This gives a family version of Theorem A. Only A1--A8 need to be read for the concrete modulus. Here the existence of a modulus will follow from Chebotarev's theorem.
+
+\topic{The easy directions}
+Write $n=w u^x v^y$ using maximal powers. Coprimality ensures $u\nmid w$, $v\nmid w$, even if the bases are composite. This representation is unique and $w$ is fixed. For $a=b=1$ the planar proof A2--A3 applies without change. For $b=0$ the $y$ coordinate is nondecreasing. Keep its exact value below the threshold of ultimate periodicity and its residue thereafter. The remaining $x$ coordinate has bounded increments with a finite control and periodic tail as in A1. To detect repeated states on a control loop at equal $x$, distinguish whether $y$ increased anywhere on that loop. If it did, the loop drives $y$ to infinity, otherwise it repeats the actual state. The same test applies in the finite low region. The target 1 requires $w=1$ and $x=y=0$. This also treats $a=0$ by interchange.
+
+\topic{A finite way to read both coordinates}
+Interchange the bases if necessary so $a\ge2$, $b\ge1$. Choose an odd prime $t>\max(u,v,4096,4(a+b+1))$ and put $K=t^3$. There exist two distinct auxiliary primes $\ell_i\equiv1\bmod K$ such that modulo $\ell_1$, $u$ is a non-$t$-th power and $v$ is a $t$-th power, with the roles reversed modulo $\ell_2$. Avoid all prime factors of $uv$. Use labels
+\[
+        \big( n^{(\ell_i-1)/K}\bmod\ell_i\big)_{i=1,2}
+\]
+on the simulation states $n=u^xv^y$. These are periodic modulo $K$ in both exponents. On the order-$t$ subgroup of $(\mathbb Z/K)^2$, generated by $(K/t,0),(0,K/t)$, the signatures separately distinguish the two coordinates, by the power criterion in a finite cyclic group. As in A4, the kernel is trivial. Include $u^a v^b$ in the selector modulus together with both primes. This supplies both divisibility tests and permits a total fallback to $un$.
+
+\page{A11 \quad A FAMILY OF THREE FORMULAS}{A uniform construction for all jump sizes}
+\topic{Existence of the auxiliary primes}
+Let $F=\mathbb Q(\zeta_{t^3})$ and $L=F(u^{1/t},v^{1/t})$. Over $F$ the Galois group acts by two shifts in $\mathbb F_t$ on the roots. If the subgroup were proper, some monomial $u^{i/t}v^{j/t}$ with $0\le i,j<t$ not both zero would be fixed. But at a prime over a divisor of $u$ or $v$ with corresponding nonzero exponent, the valuation of $u^iv^j$ is not divisible by $t$. Indeed these primes are unramified in $F$, the bases are coprime and their prime exponents are smaller than $t$. Thus both shifts are independent. Apply Chebotarev [7] over $\mathbb Q$ to shifts $(1,0)$ and $(0,1)$ fixing $F$. Conjugates preserve which shift is zero. The primes split completely in $F$, and Frobenius fixes a root exactly for the zero shift. These are the asserted primes.
+
+\topic{A crossing for $J=(-a,-b)$}
+Take a torus of $t$ by $t$ tiles, each of $t$ by $t$ cells, each of $t$ by $t$ sites. In a square of side $s$ with center coordinate $h=(s-1)/2$, use ports
+\[
+\begin{array}{c|cccc}
+ &W&E&S&N\\\hline
+ \text{entry}&(0,h)&(s-a,h)&(h,0)&(h,s-b)\\
+ \text{exit}&(0,h+b)&(s-1,h)&(h+a,0)&(h,s-1).
+\end{array}
+\]
+Exits use $J,E,J,N$ respectively. Every rectangle with side lengths at least $a+1,b+1$ is strongly connected. Translate its lower left corner to zero. Raise each coordinate to at least $a,b$ respectively by east and north steps as needed, then jump. Iteration clips $(x-a,y-b)$ at zero coordinatewise until the origin is reached. From there east and north suffice.
+
+Use the central column for the northbound path. The westbound path reaches $(h+1,h)$ in the right rectangle, jumps to $(h+1-a,h-b)$ and reaches its exit in the left rectangle. Both rectangles have the required dimensions. Choose simple paths there. A6 now works using straight arms down to radius 3, with the same turns at radii 3 and 2. Tile ports have the displayed form at $s=t^2$.
+
+For an $A$ guard reach the west exit within $y\le h+b$. On zero, move north to the top row, then east to the north exit. These paths meet only at the guard. For $B$ transpose this prescription, using $x\le h+a$. Inside the terminal tile route to the cycle $E^aN^bJ$ from the origin. The A7 layout fits unchanged with middle row $\lfloor t/2\rfloor$, since enlarging the torus just lengthens straight passages. The launch and clock of A7--A8 give the required simulation.
