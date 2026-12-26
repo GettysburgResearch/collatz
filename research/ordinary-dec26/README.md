@@ -63,6 +63,12 @@ prime to three both decisions retain exactly the ordinary complexity.
 Run `python3 -B check_exit.py` for 120 accidental entries and 48
 reductions.
 
+[Continuing after a change](Continue.md) gives one nonadaptive
+batch of ordinary parity queries for a fixed number of the specified
+affine changes to unknown states. This also handles arbitrary
+unit-size corrections confined to odd multiples of three under the
+step assumptions there. Run `python3 -B check_continue.py`.
+
 [Affine overlaps](Boundary.md) classifies the coincidences of
 typical real and ternary codes under the indicated affine maps.
 Separately, positive diagonal integers admitting an exact code are
@@ -103,6 +109,12 @@ counts signed crossings of two scale thresholds. [Pairs](Pairs.md)
 gives absolute continuity for the sum of two independent ordinary
 terminal observations under the analytic inputs in Terminal.
 It uses an estimate for times of first arrival at a low cutoff.
+
+[Joint Fourier decay](Phases.md) gives a self-contained alternative
+to the pair estimate for the joint convolution-square conclusion of
+Smoothing. A fair code plus an independent code of any subcritical
+bias has a square-integrable density. Run `python3 -B check_phases.py`
+and `python3 -B check_smoothing.py` for the finite calculations.
 
 [Entropy at the bit length](Endpoint.md) treats paths of distinct
 states and primitive cycles whose binary lengths are all $H+o(H)$.
