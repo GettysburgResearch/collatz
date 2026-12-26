@@ -76,6 +76,12 @@ correction before a hit has a limiting law with Fourier decay
 and almost sure normality. The result uses the two analytic
 inputs in §2 and allows invariant weights above a cutoff.
 
+[Conditional digits](Digits.md) allows the observer to retain
+every earlier digit of that correction and the first state at or
+below a growing cutoff. Under the same inputs a sublinear window
+of further digits becomes uniform on average. This also gives
+an almost sure bound for the information in an occupied interval.
+
 [Entropy at the bit length](Endpoint.md) treats paths of distinct
 states and primitive cycles whose binary lengths are all $H+o(H)$.
 It bounds the entropy added by the last part of an $H$-bit parity
