@@ -198,7 +198,7 @@ For (4), take $A=\{0\}$ and $r_j=-u_j$. Now $w_{\ell j}=0$ on each used track, a
 
 In the flat case, every admissible witness for (1) or (2) has $D_j\le1$ in the limit. For (1) this follows from $|c|\le2^{F-\delta H+o(H)}$ and $|N|\ge2^F$, so $|\lambda\cdot x_t|\ge(1-o(1))|N|$. For (2) use $a<1$. Choose one witness per selected pair or date. On an arbitrary subsequence pass to a further subsequence on which the finite sets of triples
 $$
-                \left(t/H,\ v_2(N)/H,\ 
+                \left(t/H,\ v_2(N)/H,\
                 H^{-1}\sum_{p\in S}(\log_2 p)v_p(N)\right)
 $$
 converge in Hausdorff distance in a fixed compact box. Empty sets are harmless. Any finite subset of the limit set can be realized simultaneously by tests on the subsequence, with further extraction for other parameters. Thus the inequalities of §2 hold for every such finite selection.

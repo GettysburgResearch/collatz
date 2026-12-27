@@ -182,4 +182,4 @@ For $d\ge3$ we have $\varphi(d)\ge2$, proving the asserted full lower bound for 
 
 The [finite controls](check_cycle_inverse.py) use 1,320 words with 18,564 coefficient checks. They also test 809 split cases for each sign of $k$ and 144 examples of clearing determinants across all characters.
 
-[voutier]: https://www.impan.pl/shop/publication/transaction/download/product/108973?download.pdf=#page=4
+[voutier]: https://matwbn.icm.edu.pl/ksiazki/aa/aa74/aa7417.pdf#page=4

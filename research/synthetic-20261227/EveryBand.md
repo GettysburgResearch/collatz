@@ -4,6 +4,8 @@
 
 There is also a version with a growing occurrence count that bypasses the proposed triangle argument in [ROWS §§4–7][rows]. The second proof below gives the same percentages with at least $\lfloor\sqrt{\log\log h_t}\rfloor$ copies at high dates. It uses the stationary circle lemma of [WORDS §§1–2][words] and the classical quantitative $S$-unit equation theorem.
 
+[SparseRows](SparseRows.md) strengthens the alternative proof to $\lfloor h_t^{1/10}\rfloor$ copies by an elementary argument that also bypasses the S-unit estimate.
+
 ## Statement
 
 Use the shortcut map $T(x)=(3^e x+e)/2$ with $e=x\bmod2$. Take the first $N$ odd departures on any fixed escaping trajectory, or one lap with $N$ odd departures of a primitive positive cycle along a sequence with $N\to\infty$. Write $h_t=\log_2 x_t$ in shortcut time, $\gamma=\log_2 3$ and $d=1-1/\gamma$. Fix a finite list of nonempty binary words, $\epsilon>0$ and $0<r<1$.
