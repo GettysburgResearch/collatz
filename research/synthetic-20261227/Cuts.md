@@ -10,7 +10,8 @@ $$
 The construction uses the rational Subspace Theorem and the
 independence of different monomials at one real grade proved in
 [Windows §4](Windows.md#4-charging-all-the-high-intervals-at-once).
-The two arguments can be read separately. Here we pair the start
+The finite cut bound uses the dimension form of the pair law in
+[Synthetic arithmetic cohomology I, §3.2, Proposition 3.9](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf). Here we pair the start
 and end of the **whole** path even when it has arbitrarily many low
 returns. We keep track of relations among the formal generators
 *before* identifying their numerical values.
@@ -152,7 +153,7 @@ in the path, of limiting displacement of magnitude at least
 $1/2$. There are at most two powers of the ratio active on any
 open interval of cuts because $0<u-\beta_m<1$. Thus (1) holds
 without any height profile hypothesis. More generally the same
-argument applies whenever the map $m\mapsto\beta_m$ is injective
+argument applies in the absence of diagonal instructions whenever the map $m\mapsto\beta_m$ is injective
 on the quotient group and the spacing is at least $1/2$.
 For one instruction of any nonzero displacement the same conclusion
 holds if the source and destination interiors are disjoint and the
@@ -263,7 +264,150 @@ independence of the different representatives at one grade
 last assertion. Intersect the interval with a smaller open interval
 if necessary to keep the components fixed.
 
-## 4. Remaining gap
+## 4. Affine centers of the instructions
+
+There is a shorter algebraic consequence, including diagonal
+instructions. Let $K_0$ be the field generated over $\mathbb Q$
+by the actual $R_i$ after stabilization. One can work in an
+ultraproduct of the rational fields along a nonprincipal ultrafilter
+on this subsequence. For each original instruction from $s$ to
+$t$ write
+$$
+      V_i=U_t-R_i U_s=M_t(x_t-x_s),\qquad
+      Z_i=V_i/(1-R_i).
+$$
+Actual dates are meant. Neither denominator nor numerator is zero,
+by unique factorization and distinctness. These are centers in the
+following sense. At every common phase $j$,
+$$
+         U_{t+j}=R_i U_{s+j}+(1-R_i) Z_i .
+$$
+In the diagonal case the rational periodic realization gives
+$Z_i=M_t(x_t-z_t)$. Indeed the two actual positions are one period
+apart and the periodic rational phases there agree. Subtracting
+their recurrences gives $M_t(x_t-z_t)=M_s(x_s-z_s)$, which yields
+the formula for either sign of the shift.
+
+**Affine criterion.** If (1) fails, then
+$$
+                     0\in\operatorname{aff}_{K_0}\{Z_i\}.        \tag{7}
+$$
+For an ordinary occurrence, composition of the displayed affine
+changes gives
+$$
+            U_p=H U_a+\sum_i A_{p,i} Z_i,\qquad
+                           \sum_i A_{p,i}=1-H .
+$$
+For a short-period leaf the residual $M_p(x_p-z_p)$ is a linear
+combination of centers with coefficient sum one. This follows
+from the same composition ending at a diagonal instruction, since
+the preceding translations transport $M z$ by their multiplier
+and the terminal residual equals the diagonal center. Substitute
+these formulas in the relation at the piece starts in §3.
+The $U_a$ terms cancel by (5). For the same reason the remaining
+coefficients of the centers sum to
+$\sum_m c_m m$, nonzero by S-unit independence of distinct
+representatives. In that independence argument unequal real
+grades cause no problem, since the top grade already cannot
+cancel. Dividing by this sum proves (7).
+
+Equivalently, (1) follows if some $K_0$-linear functional on the
+span of the centers sends them all to one. This includes **any
+one instruction**, regardless of overlap and displacement, and
+any family with a common center. It permits linearly dependent
+centers, for example several copies of the same nonzero center.
+The one-instruction bound also follows by the one-comparison
+method of [PR 232](https://github.com/GettysburgResearch/collatz/blob/fa63693e44312363bec66d8d3acb71dd55c68248/research/pointwise-20261212/sums/COPY_DIFFERENCES.md)
+when applied with its stated budgets. The advantage here is the
+joint affine test and the location restriction (4)–(5).
+
+## 5. A quantitative restriction on the low return
+
+Let $G$ be the group of instruction monomials modulo constant
+ratios, and let $G^0$ be its subgroup with real log zero.
+These are finitely generated free abelian groups, since a positive
+rational sequence whose nonzero integer power is eventually constant
+is itself eventually constant.
+
+**Rank-one alternative.** Suppose (1) fails and $G^0$ has rank
+at most one. Then its rank is one. Along a further subsequence
+there are two distinct positive components and two fixed interior
+dates therein with an intervening ordinary state satisfying
+$$
+                          x_i\le N^{C}                              \tag{8}
+$$
+for a fixed finite exponent $C$. The two dates are obtained as
+limits of the earliest and latest top-grade dates of the exact
+cut relation. In particular this case is impossible on any escape
+growing faster than every power of the date. The constant can
+depend on the extracted relation and is ineffective here.
+
+**Proof.** Use a fixed interior cut in (4). The top terms involve
+distinct components and their multiplier ratios lie in $G^0$,
+so the rank is at least one. Choose an actual monomial $B_N$ for
+a generator of $G^0$, of the form $2^{d}3^{-e}$ with
+$|d|+|e|=O(N)$. Up to fixed rational factors and one common
+multiplier, the top monomials are distinct integer powers of $B_N$.
+Drop all lower-grade terms and the periodic subtractions, using
+the exponential gap from §3. After division by the common
+multiplier and multiplication by an integer power of $B_N$ we have
+$$
+            \left|\sum_{j\in I} b_j B_N^j U_{i(j)}\right|
+                 \le 2^{-\eta N}
+$$
+for some $\eta>0$, with a fixed finite $I\subset\mathbb Z_{\ge0}$
+and $b_j\in\mathbb Q^*$. Here $i(j)$ are the top dates.
+We give the useful strengthening that the polynomial lower bound
+below requires only that the **ratios occurring at the top**
+generate a rank-one subgroup.
+
+For $P(X)=\sum b_j X^j$, there exists $A<\infty$ with
+$$
+       |P(B_N)|\ge N^{-A}\sum |b_j| B_N^j                       \tag{9}
+$$
+eventually. Outside a compact subinterval of the positive line
+the extreme terms give this directly. In a compact subinterval
+near any fixed positive root $\xi$ of $P$, apply the classical
+[Baker–Wüstholz lower bound](https://doi.org/10.1515/crll.1993.442.19)
+to $d\log 2-e\log 3-\log\xi$, omitting a zero logarithm.
+It is nonzero eventually by nonconstancy and stabilization
+(irrational $\xi$ cannot equal a rational $B_N$).
+Factoring the polynomial, with multiplicities, proves (9).
+
+Write $U_-$ and $U_+$ for the lifts at the earliest and latest
+top dates. Positivity gives $1\le U_-\le U_{i(j)}\le U_+$.
+Replace the lifts by $U_-$ and use the triangle inequality and
+(9). Since $B_N=2^{o(N)}$ with reciprocal also $2^{o(N)}$, we get
+$$
+         U_+/U_- -1\ge \tfrac12 N^{-A}.
+$$
+But the log of this ratio is bounded above by a constant times
+$N/\min x_i$ on the intervening segment, by the step product.
+This proves (8). The extreme dates may be in the same component
+only if all intermediate top dates are too, which was excluded
+in §3. Both endpoints are exponentially high, so the small state
+is strictly between them. On a fixed escape these times are a
+positive fraction of $N$.
+
+In particular, for an escape growing faster than every polynomial,
+a failure of the linear word bound of Windows §1 requires **at
+least two multiplicatively independent balanced monomials** modulo
+constants at the top cut. Rank refers to actual sequences, not
+to their limiting real log weights. There is no assertion that an
+escaping path must grow at this rate. A cycle may very well have
+polynomial-sized low states.
+
+## 6. Finite example and remaining gap
+
+The orbit of **27** has $x_0=27,x_{15}=155,x_{30}=283$. These
+values form an arithmetic progression of difference $128$. The
+three seven-bit words there agree and their next bits differ
+between the middle and the two extremes. With the three
+multipliers $1/M_0,1/M_{15},1/M_{30}$ and coefficients $1,-2,1$,
+the translated identity holds all the way through those seven
+steps. This is a finite example of cancellation satisfying the
+shared-label constraint, not a counterexample to an asymptotic
+bound.
 
 The argument rules out a two-state equality on a single ordinary
 reference. A signed relation among three distinct integer states
