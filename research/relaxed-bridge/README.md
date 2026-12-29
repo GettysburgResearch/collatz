@@ -19,6 +19,16 @@ They are exactly the legal choices when $0\le k\le3$. On this
 alphabet a digit 2 or 3 uses one edit. An odd return skips from
 one odd value to the next and can cost many shortcuts.
 
+## Ordinary follow-up
+
+The [ordinary proof guide](critical/README.md) develops
+[hindsight edit bounds](critical/Edits.md), an
+[experiment separating cycles and escapes](critical/Speeds.md)
+and a [signed parity test](critical/Parity.md). It also covers
+first-visit statistics at individual dates and critical inverse
+counts. These are proposed written results. The additional
+finite checks run with `python3 -B critical/review.py`.
+
 ## The starting point and the distinction
 
 [Bridge](Bridge.md) compares the Price and Crnjak relaxed proofs,
