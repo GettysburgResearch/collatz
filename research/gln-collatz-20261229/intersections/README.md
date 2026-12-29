@@ -35,7 +35,7 @@ From this directory the fast checks, using the included integer tables, are
 ```sh
 set -e
 for test in small_doubling products_checks determinant_checks lattice_checks \
-    verify_pressure verify_calendar verify_excursions verify_two_gaps verify_greedy
+    verify_pressure verify_calendar verify_excursions verify_two_gaps verify_greedy verify_controls
 do
     python3 -B "$test.py"
 done

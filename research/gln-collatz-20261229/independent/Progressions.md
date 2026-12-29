@@ -213,3 +213,51 @@ very far above its least representative. It supplies no short
 path to a smaller integer. A theorem giving sufficiently low
 algebraic complexity of even one progression of actual basin
 labels remains missing.
+
+## 5. Compact digit machines on only one progression
+
+For an **exact** invariant binary label f, if the sequence
+$n\mapsto f_{Qn+c}$ is automatic in any integer base $d\ge2$,
+then f is constant on the positive integers. This version uses
+no algebraic-independence theorem. It also means that the compact
+digit machine in [CompactMachines](CompactMachines.md) would
+suffice on just one arithmetic slice of an actual basin label,
+with the same uniform boundedness and separation conventions.
+
+Indeed the binary subsequences and the interlacing in §4 preserve
+automaticity in base d. For a fixed affine subsequence one can
+compute its argument from low digits to high digits with a
+bounded multiplication carry and flush the carry at the end.
+For interlacing, compute the remainder and the quotient by a
+fixed J by long division from high digits to low digits. Run
+the finitely many section automata in parallel and choose the
+output at the end by the remainder. Either direction of reading
+is available by reversal of regular languages, and initial
+exceptions can be stored separately. Thus $v(n)=f_{2n+1}$
+would be automatic in base d.
+
+Here are details of the interval argument for the odd subsequence.
+Every nonempty color has an odd representative $y\equiv1\bmod3$.
+Take an odd shortcut step and remove powers of two to obtain a
+unit, then use one inverse odd block $y'=(2^g y-1)/3$ with
+$2^g y\equiv4\bmod9$ to achieve residue 1. All moves preserve
+color. From this representative take j further such blocks with
+arbitrarily large gaps. They have even gaps since each source is
+1 modulo three. The logarithm to base four of the resulting odd
+unit can thus be made arbitrarily close modulo one to
+$\log_4 y-j\log_4 3$. Take a finite selection of j so that these
+phases have gaps as small as desired, using the irrationality of
+$\log_4 3$. From each resulting point u a final block with
+arbitrary positive even gap $2k$ gives odd points
+$(4^k u-1)/3$ of the same color. Their base-four logarithms
+are $k+\log_4 u-\log_4 3+o(1)$. Consequently every color meets
+every fixed relative interval $[aX,b'X]$, $0<a<b'$, among the
+odd addresses for all sufficiently large X. The same holds on
+passing to the odd sequence index.
+
+The elementary merging argument cited in CompactMachines §4
+gives arbitrarily long monochromatic intervals, hence also
+arbitrarily long such intervals in the odd sequence. The same
+aligned base-d blocks and repeated prefix state as there now
+contradict the presence of another color. All positive inputs
+have the color of their odd part. This proves the assertion.

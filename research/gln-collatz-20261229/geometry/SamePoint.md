@@ -116,8 +116,8 @@ $$
 $$
 to $[0,1]$. Equation (15) gives
 $\mathbb E(z_l-p_l^\pm)_+\ll_{\beta',\theta}\eta+o(1)$.
-Moreover $\mathbb E z_l\ge(h-\beta')/(\theta-\beta')-o(1)$:
-clipping negative values helps, and the support bound $2^{qD}$
+Moreover $\mathbb E z_l\ge(h-\beta')/(\theta-\beta')-o(1)$
+because clipping negative values helps and the support bound $2^{qD}$
 gives $\mathbb E(f_l-qD)_+=O(1)$.
 
 Take an ordered pair of distinct blocks $l<k$, sampled uniformly

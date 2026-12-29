@@ -22,6 +22,14 @@ inferior of the maxima exceeds $.018/M$. The proof is elementary
 with explicit bounded checks. A vanishing subsequence would
 suffice to finish. We have no proof of that upper bound.
 
+[Split](counts/Split.md) separates cycles and escapes with the
+same trit weight on opposite sides of the exact line $3^k=2^t$.
+[Routes](Routes.md) records approaches set aside and the elementary
+dynamic program for the remaining maximum. The three independent
+indices are [geometry](geometry/README.md),
+[arithmetic intersections](intersections/README.md) and
+[digit methods](independent/README.md).
+
 [Arcs](counts/Arcs.md) transforms the problem into a question
 about intervals of limit values of real trigonometric sums.
 It also uses the progression estimate in PR 237.

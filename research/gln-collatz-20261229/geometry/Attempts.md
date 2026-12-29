@@ -8,8 +8,8 @@ inputs to the proofs.
 
 The local replacement $100\to001$ in [Forecast](Forecast.md)
 needs two consecutive even departures. Inverse odd words allow
-longer replacements without this restriction. Read the following
-gap words from a common odd terminal $y$, in inverse order:
+longer replacements without this restriction. These two
+gap words are read in inverse order from a common odd terminal $y$.
 
 ```text
 A = (1,2,2,2,2,2,2,2,2,1,1,2,1,2,1,2,1,2,1,2,1,1)
@@ -145,3 +145,22 @@ inductively to the iterates fails.
    world where all starts converge. The sign and the
    order of the Abel and time limits in [Raw](Raw.md)
    are therefore material.
+
+## A possible comparison at the fixed witness in Bands
+
+On an escaping odd launch $x\equiv2\pmod3$, put
+$y=(2x-1)/3$. At any $n\ge1$ for which $g(S^{n-1}x)=1$,
+the clocks of $x$ and $y$ agree at date $n$, since
+$B_n(y)=1+B_{n-1}(x)$. If $x\equiv5\pmod9$, then
+$y\equiv0\pmod3$ and the two terms have opposite signs.
+In the limit $H(y)=2H(x)/3$, so the smaller launch has
+larger absolute weight. Thus that pair alone eventually
+contributes negatively to its common lower-band entry.
+One can repeat this along runs of gap one. The frequency
+of gap one on an escape has lower limit at least
+$2-\log_2 3$ by its total-clock bound. This does not suffice
+to negate the positive upper-density witness of
+[Bands §3](Bands.md). The favorable dates could miss the
+witness dates, its residue modulo 9 need not be 5, and
+the same column may contain many other launches. A useful
+comparison would have to address all three issues.

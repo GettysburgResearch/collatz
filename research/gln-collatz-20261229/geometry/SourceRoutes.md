@@ -28,7 +28,7 @@ can lose the entire conclusion when the relevant return goes to infinity.
    disjoint supports using countable sets of sites and permutations. Independent
    tensor ranks multiply, and their degrees satisfy a Leibniz identity. The
    slope bound on quotient pieces also belongs to the world of hypotheses.
-   The graph volume defines a local length; normalized failure to add ranks
+   The graph volume defines a local length. The normalized failure to add ranks
    defines the distance at a divisor. Replacing all these operations by cardinalities
    of unrelated residue classes would discard the very hypotheses used later.
 3. [Theta/Defs](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/Foundations/Theta/Defs.lean) uses Taylor jets at marked points, sections

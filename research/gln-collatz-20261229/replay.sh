@@ -38,7 +38,9 @@ cmp calendar.txt "$tmp/calendar.txt"
 c++ -O3 -std=c++17 -Wall -Wextra two_gaps.cpp -o "$tmp/two"
 ( "$tmp/two" 2; "$tmp/two" 3 ) > "$tmp/two.txt"
 cmp two_gaps.txt "$tmp/two.txt"
+"$tmp/two" binary > "$tmp/binary.txt"
+cmp binary_control.txt "$tmp/binary.txt"
 c++ -O3 -std=c++17 -Wall -Wextra greedy_controls.cpp -o "$tmp/greedy"
 "$tmp/greedy" > "$tmp/greedy.txt"
 cmp greedy_controls.txt "$tmp/greedy.txt"
-echo 'Recomputed all four tables. All listed replays completed.'
+echo 'Recomputed all five tables. All listed replays completed.'

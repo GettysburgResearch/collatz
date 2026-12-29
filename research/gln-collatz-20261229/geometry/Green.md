@@ -224,7 +224,7 @@ In particular the unmodified matrices of [Columns (1)](../individual/Columns.md)
 already suffice with **fixed modulus three**. For each $r$ take the
 sum of the positive parts down that column. By
 [OneTrit §5](../individual/OneTrit.md) the argument for convergence
-of the column's counting norm applies verbatim to this statistic:
+of the column's counting norm applies to this statistic since
 on bounded starts the row labels eventually give exactly the
 partition above after removing successes, and the remaining
 tail is small in counting norm uniformly. Here use the odd column

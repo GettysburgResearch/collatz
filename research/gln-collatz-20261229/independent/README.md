@@ -1,8 +1,8 @@
 # Independent pass on local digit methods and Collatz labels
 
 **Status on 29 December 2026.** The positive Collatz conjecture
-remains open. These are proposed mathematical arguments and exact
-finite replays. No result advertised by the GL project is used as
+remains open. These are proposed mathematical arguments and finite
+replays, with floating-point diagnostics labeled separately. No result advertised by the GL project is used as
 a theorem. There is no Lean verification of the proofs in this
 directory. The most useful distinctions are between constructions
 on actual positive integers, obstructions to compact digit
@@ -24,7 +24,7 @@ time, and assign zero otherwise.
 | [Pair](Pair.md) | F and $F(z^{2^s})$ are algebraically independent for each positive s. The finite-error exception on rays explains why an odd-label hypothesis matters. | Contact §2 and an included proof using the scalar method of [PR 238](https://github.com/GettysburgResearch/collatz/blob/68a0d5c036e57c43e157c8f86d32e7c326e78b4b/research/dual-trace-20261213/labels/ALGEBRAIC.md). |
 | [All](All.md) | Proposed extension to the entire family of dyadic dilations, also for its odd part separately. | Uses substantial written inputs from [PR 238](https://github.com/GettysburgResearch/collatz/blob/68a0d5c036e57c43e157c8f86d32e7c326e78b4b/research/dual-trace-20261213/labels/ALL_DILATIONS.md). Read the qualification in All. |
 | [Progressions](Progressions.md) | A common odd count in an elementary routing construction transfers the test to every arithmetic slice. | Transcendence on one slice uses only Pair §1. Independence of all its dilations uses All. |
-| [SliceContact](SliceContact.md) | Polynomial contact bound on every fixed slice, with large exponents. A smaller bound is given for the odd sequence. | Contact, Pair §1 and the elementary routing construction. |
+| [SliceContact](SliceContact.md) | Polynomial contact bound on every fixed slice, with large exponents. A linear dimension lower bound follows on every slice for finite trit machines. | Contact, Pair §1 and the elementary routing construction. |
 
 The most direct proof target left by these tests is an upper
 bound. For the eventual-arrival-at-1 label, construct nonzero
@@ -68,7 +68,9 @@ the Collatz problem.
   for uniform finite-state approximation of bounded scalar
   observables of compactoid digit operators. In particular a
   separated representation of the positive basin would suffice
-  for Collatz.
+  for Collatz. [Progressions §5](Progressions.md) extends this
+  sufficiency to a representation restricted to any one arithmetic
+  progression, in any base.
 * [Discount](Discount.md) excludes every nonzero bounded
   p-adic first-hit discount except the desired value one.
   Small discounts give finite automata at each fixed accuracy,

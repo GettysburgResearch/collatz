@@ -19,7 +19,7 @@ A separate proof of vanishing would be needed to close the problem.
 | File | What is retained | Main claim |
 |---|---|---|
 | [Raw.md](Raw.md) | Total $B_n$ and a one-place shift, no endpoint | Under failure the time-averaged positive discrepancy exceeds $.001/M$ for minimum failure $M$. This is a good first proof to check. |
-| [Bands.md](Bands.md) | One raw clock and $\chi$, terminal value only in the lower-band weight | The lower band detects escapes and the upper band detects nonstandard cycles, even when both are allowed. |
+| [Bands.md](Bands.md) | One raw clock and $\chi$, terminal value only in the lower-band weight | The lower band detects escapes and the upper band detects nonstandard cycles. A fixed odd launch of residue 2 witnesses either type at its own clock. |
 | [Phases.md](Phases.md) | A single column of the unshifted clock at a specified slope | Each nonstandard cycle slope forces a positive limit on a progression of dates. The proof treats all cycles of that slope together. |
 | [Average.md](Average.md) | A binned moving average of the clock and $\chi$, no endpoint | Failure forces a lower limit above $.003/M$ without averaging the final statistics in time. |
 | [Scalar.md](Scalar.md) | Equal-date, equal-clock classes or a common scalar compression | The signed harmonic trit forces a positive discrepancy above $.07/M$ in each failing component. |
@@ -60,6 +60,8 @@ g++ -std=c++17 -O3 -Wall -Wextra -pedantic check_records.cpp -o /tmp/collatz-raw
 ```
 
 The checks cover the finite constants, first-drop computations
-and selected exact identities and examples. They do not verify
+and selected exact identities and examples. In particular
+[check_renewal.py](check_renewal.py) compares the clock
+recursion against direct inverse enumeration on finite sets. They do not verify
 the asymptotic proofs, the prior analytic inputs or any Lean
 development.

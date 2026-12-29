@@ -90,7 +90,7 @@ For $\sigma>1$ near 1, $\|Q\|_1=3^{\sigma-1}/(2^\sigma-1)<1$
 by differentiation at 1, and $\|T\|_1\to2$. Normalize $Q$
 to probability, denoted by $q$. This is geometric on the
 positive integers with success probability $1-2^{-\sigma}$.
-All terms in the following upper bound are nonnegative:
+Replacing signed terms by positive parts gives
 $$
   m_n\le q^{*n}*m_0+\sum_{j=1}^n q^{*(n-j)}
                          *(f_j+T*[e_{j-1}]_+).                  \tag{73}

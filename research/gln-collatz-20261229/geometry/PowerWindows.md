@@ -157,7 +157,7 @@ $$
                       =D_{s+L-1,r}+o(1)                       \tag{6a}
 $$
 **if** the endpoint energies differ by $o(1)$. Without that assumption
-the following relations hold:
+one still has
 $$
  D_{s,r}-o(1)\le\frac1L\sum_t B_{t,r}(u)\le D_{s+L-1,r}+o(1),
  \qquad \frac1L\sum_t(B_{t,r}(u)-D_{t,r})=o(1).               \tag{6b}

@@ -178,3 +178,36 @@ most h. This proves (1) with $A_{Q,c}=4M_0$.
 The bound is designed for the single-series question. It gives
 no effective multidilation analogue of the independence proof
 in [All](All.md).
+
+## 4. Consequence for finite digit representations of actual labels
+
+Suppose a single r-dimensional linear representation over
+$\mathbb F_3$ reads low trits first and gives $[z^n]S$ on
+all padded words of lengths 1 through N. Then
+$$
+                   N\le(A_{Q,c}+1)r+\log_3(r+1)+O_{Q,c,B,r_0}(1),
+$$
+where $r_0$ denotes the early witness of nonconstancy called r
+in the introduction, distinct from the machine dimension here.
+For the full sequence F of [Contact](Contact.md) one gets
+$N\le3r+\log_3(r+1)+O_{B,r_0}(1)$ directly by its sharper bound.
+For V, (3) gives the corresponding coefficient four instead of
+three. These assertions apply to the actual signed hitting-time
+example unconditionally, and to a nonconstant exact component
+label if one exists.
+
+Indeed suppose $N>r$ and write the digit polynomial matrix as
+$M(z)=M_0+zM_1+z^2 M_2$ with row and column endpoints. Modulo
+$z^{3^N}$ each $S(z)^{3^i}$, $0\le i\le r$, is obtained by
+multiplying between these endpoints the matrices
+$M(z^{3^i}),\ldots,M(z^{3^{N-1}})$ in order, by padding and
+Frobenius. The prefix rows up to but excluding $M(z^{3^r})$ have
+length r and degrees at most $3^r-1$.
+The suffix from that factor onwards is common to every row.
+Taking minors of a maximal independent set of rows gives a
+nonzero relation over $\mathbb F_3[z]$ between the rows of
+coefficient degrees at most $r3^r$. Hence there is a nonzero P
+of degrees $h\le r3^r,d\le3^r$ with
+$\operatorname{ord}_0 P(z,S)\ge3^N$. Substitution into (1),
+or the corresponding sharper bounds, proves the claims. The
+same conclusion holds for reversed reading by transposition.

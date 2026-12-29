@@ -50,3 +50,12 @@ An alternative was to let the same orbit occur both forward and reflected so tha
 ## 5. Why an isolated escape is still different
 
 A fast-growing path may have only $O(\log M)$ terms below $M$, and even the existence of exponentially many visits to one subpower strip is unproved. A visit density bound at exponent $0.495$ in a restricted family, or an exclusion of low rank on most dates of a long segment, gives no contradiction in that regime. Similarly a near-identity corrected real height is compatible with a summable total of reciprocal states. See [EscapePotentials](EscapePotentials.md) for the failed attempt to promote the local ternary comparisons to a single global maximum and the outstanding continuation question.
+
+[The two pressure controls](verify_controls.py) replay the failed binary cost $0.56888038\ldots$ (12 insertions, final slots $3,3,2,\ldots,2$) and a strict **lower** bound $0.5008687$ on the particular four-type cost at ratio $5.65$. The latter is a lower bound on this certificate's numerical expression, with no lower bound on actual trajectory counts implied. In the binary control the unrestricted initial residue is retained if its 14 shortcut parities contain no two consecutive zeros. The cyclic alphabet has size 987.
+
+```sh
+g++ -O3 -std=c++17 -Wall -Wextra two_gaps.cpp -o /tmp/two_gaps
+/tmp/two_gaps binary > /tmp/binary_control.txt
+cmp binary_control.txt /tmp/binary_control.txt
+python3 -B verify_controls.py
+```

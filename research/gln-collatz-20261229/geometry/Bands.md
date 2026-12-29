@@ -15,8 +15,8 @@ $$
        =x\prod_{j<n}\left(1+\frac1{3S^j x}\right),
        \qquad u_n=\gamma n+\sqrt n.
 $$
-Use the following two parts of a single table, summing only
-over positive odd integers:
+With all starts positive and odd, define two statistics on a
+single table by
 $$
  \begin{aligned}
  E_n&=\sum_{b\le u_n}
@@ -131,3 +131,88 @@ uniformly in $n$. On a bounded initial interval there is no
 difficulty with moving $H_n$ since $t^{-\sigma}\to1/t$
 uniformly on $[1,\infty)$. As $.004/(25\cdot.59)>.00025$,
 this proves (83).
+
+## 3. A fixed escaping launch visible at its own clock
+
+Write $V_n(b)$ for the signed inner sum of the lower band in
+(82), setting it to zero for $b>u_n$. If any escape exists,
+there is a **fixed** escaping odd integer $x\equiv2\pmod3$
+and a number $\epsilon>0$ such that
+$$
+                       V_n(B_n(x))>\epsilon
+$$
+on a set of dates of positive upper natural density.
+
+To see this choose $\delta>0$ below half the lower bound in
+(83). By §1 choose a fixed finite cutoff $X$ making the
+discarded tail smaller than $\delta$ in sum norm uniformly.
+In the retained interval only escapes contribute eventually.
+The positive entries from that interval occur only at clocks
+of members of the finite set
+$A=\{x\le X:\ x\text{ escapes},\ x\equiv2\pmod3\}$.
+Thus
+$$
+             E_n\le\delta+\sum_{x\in A}[V_n(B_n(x))]_+
+$$
+eventually. At least one of the finitely many terms has a
+positive upper time average. All entries are uniformly bounded
+by §1, giving the stated positive upper density. Consequently
+a pointwise zero upper-average theorem at the clocks of all
+fixed odd $x\equiv2\pmod3$ would suffice on the escape side.
+It cannot be inferred from the large-octave bound.
+
+For an entirely integer convention in the finite tests one
+may take $u_n=\lfloor\gamma n\rfloor+\lfloor\sqrt n\rfloor$.
+The first term is the binary length of $3^n$ minus one.
+All proofs above are unchanged.
+
+The cycle alternative also gives a fixed witness of residue
+2. In [Phases (77)](Phases.md) a positive signed sum at
+$(j,b)$ requires some odd $x\equiv2\pmod3$ in that class.
+Its own clock equals $\alpha n+b$ on the progression
+eventually. In particular if $V_n^*(s)$ denotes the signed
+entry from the appropriate band of (82), zero outside both
+bands, then ordinary Collatz is equivalent to requiring
+$$
+  \text{For each fixed odd } x\equiv2\pmod3,\qquad
+   \limsup_{N\to\infty}\frac1N
+      \sum_{n=1}^N[V_n^*(B_n(x))]_+=0.
+$$
+Use zero for the finitely many initial dates at which the
+bands would overlap or the lower band extends past $7n/4$.
+Each success has eventually zero entry at its clock. The
+converse uses the two witness arguments above.
+
+## 4. A square test and the order of limits
+
+The positive parts in (82) can also be traded for a square,
+retaining both signed bands. Define
+$$
+       A_n(t)=\sum_s V_n^*(s)\exp(2\pi i t s),\qquad
+       Q_n=\int_0^1|A_n(t)|^2\,dt=\sum_s |V_n^*(s)|^2.
+$$
+This is the average square of a single clock character with a
+signed trit at the source. If all starts succeed then
+$\sum_s|V_n^*(s)|\to0$ by §1, so $Q_n\to0$.
+Any failure implies
+$$
+             \liminf_{N\to\infty}\frac1N\sum_{n=1}^N Q_n>0.
+$$
+For cycles use the single column on a progression. On escapes
+use the finite set $A$ in §3. The sum of the positive parts
+at its clocks has positive lower time average and is at most
+$|A|\sqrt{Q_n}$. Apply Cauchy–Schwarz in time.
+
+Since the trit vectors are uniformly bounded in sum norm,
+a proof for almost every real $t$ that the time average of
+$|A_n(t)|^2$ tends to zero would suffice, by bounded convergence.
+Conversely under failure a set of $t$ of positive measure has
+positive upper time average. Testing only fixed rational phases
+does not by itself justify this exchange of limits. Moving
+integer clocks can agree modulo every fixed modulus eventually
+without becoming equal.
+
+In (82) and these consequences the cutoff $2^n$ can be reduced
+to any $X_n\le2^n$ with $X_n\to\infty$, however slowly. This
+follows from the uniform tail estimate in §1 and does not
+supply the missing upper on the remaining starts.

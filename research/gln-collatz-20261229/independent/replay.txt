@@ -76,6 +76,8 @@ q, available offset classes at h=1,6,18,24 for m=1,5,7,13
 6 486 81 27 81
 7 1458 243 81 243
 Running order_check.py
+one-level test D2 [0, 2, 0, 0, 2, 0, 0, 2, 0]
+one-level stabilization and extra moment through input depth 9
 level 1 stabilization and cubic forcing checked, contacts D=1..7 [2, 3, 3, 3, 3, 3, 3]
 level 2 stabilization and cubic forcing checked, contacts D=1..7 [2, 6, 9, 9, 9, 9, 9]
 level 3 stabilization and cubic forcing checked, contacts D=1..7 [2, 6, 10, 14, 21, 27, 27]

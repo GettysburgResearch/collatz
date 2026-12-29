@@ -1,6 +1,7 @@
 """Exact checks of the path bound and the heat recursion. Python 3.10+."""
 from fractions import Fraction as F
 from math import comb
+from itertools import product
 
 
 def escape():
@@ -36,6 +37,7 @@ def rows(t):
 
 def heat():
     m,d = rows(0)
+    columns = [d]
     for t in range(12):
         n,e = rows(t+1)
         v = [(a+b+c)/2 for a,b,c in zip(m+[0],[0]+m,[0]+d)]
@@ -47,7 +49,20 @@ def heat():
         assert v == n
         assert sum(comb(t,j) for j in range(t+1)) == 2**t
         m,d = n,e
+        columns.append(e)
     print('binary heat identity through 12 steps')
+    dp = {0: columns[0][0]}
+    for t,D in enumerate(columns[1:],1):
+        dp = {h: sum(D[h:])+max(dp[k] for k in (h,h-1) if k in dp)
+              for h in range(t+1) if 100*h>=63*t}
+    direct = []
+    for bits in product((0,1), repeat=12):
+        count = [sum(bits[:t]) for t in range(13)]
+        if all(100*h>=63*t for t,h in enumerate(count)):
+            direct.append(sum(sum(D[h:]) for D,h in zip(columns,count)))
+    assert max(dp.values()) == max(direct)
+    print('compared all admissible length-12 cutoffs', len(direct),
+          'V_13', float(max(direct)/13))
 
 
 if __name__ == '__main__':
