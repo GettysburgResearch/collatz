@@ -1,7 +1,7 @@
 # Sharp order for trit collisions at the full closing denominator
 
 **Explore · PROPOSED, source-qualified.** For halving schedules
-in a fixed strip we bound the second moment of the counts in
+in a fixed strip we bound all fixed moments of the counts in
 **all** trit classes of [Nearest §3](Nearest.md). We get the
 Cauchy lower bound up to a constant depending only on the
 strip. The proof uses coalescence of stochastic rounding on
@@ -45,6 +45,14 @@ The lower bound is Cauchy. In particular $\gg_F D$ classes
 are occupied, and the class containing a **uniform random
 word** has mean size $O_F(3^k/D)$. Its size exceeds
 $K3^k/D$ with probability $O_F(1/K)$, for any $K>0$.
+
+In fact the tail is exponentially small. With $Q=3^k/D$,
+there is $c_F>0$ such that
+$$
+             \frac1{3^k}\sum_a N_a\exp(c_F N_a/Q)\ll_F 1.       \tag{2a}
+$$
+Consequently $D^{-1}\sum_a(N_a/Q)^p\asymp_{F,p}1$ for every
+fixed $p\ge1$. We prove this strengthening in §6.
 
 All primitive ordinary positive cycles with odd maximum
 at most $B$ times their odd minimum $M$ obey (1) with
@@ -273,6 +281,69 @@ survival event (8). For $R=u\sqrt k/(1-1/\lambda)$
 and $u\ge1$, the expected number of fixed points above
 $R$ is $O_F((3^k/D)e^{-c_F'''u^2})$ for some $c_F'''>0$
 by restricting the sum over $s$.
+
+## 6. Exponential tail for the class of a uniform trit word
+
+Keep $Q=(\lambda-1)^{-1}$ and put $q=(1-1/\lambda)^{-1}$,
+so $q\ge1$ and $Q\le q\le FQ$. We show that for $u\ge1$
+$$
+      \Pr\{\#\{d>0:Z_k(d)=d\}\ge 2uq\}\ll_F e^{-c u},             \tag{10}
+$$
+with a positive constant $c$ depending only on $F$.
+Replacing every trit $U_j$ by $2-U_j$ and negating the
+integer inputs and outputs preserves the rounding rule.
+Thus negative fixed points obey the same estimate.
+The total count, including zero, is the class size of the
+random word by §2, so (10) implies (2a) upon summing the tails
+with a sufficiently small exponent. The stated moments
+follow by comparison with the exponential for the upper
+bound and Jensen for the lower bound.
+
+The pointwise bound $|Y_k-s|\le Fk$ shows that all positive
+fixed values are at most $qFk$. Thus we may assume
+$u\le Fk$. Set $R=q\sqrt{uk}$. By the final tail bound of
+§5 and Markov, the probability of at least $uq$ positive
+fixed values above $R$ is $O_F(e^{-c u})$. It remains to
+treat $[1,R]$.
+
+Let $I$ consist of the integers in this interval.
+The number of distinct images of $I$ cannot increase as
+we expose further trits. With probability $1-O_F(e^{-c u})$
+all such images throughout the $k$ steps belong to
+$[0,2FR]$. Indeed by monotonicity it suffices to control
+the trajectory from $\lfloor R\rfloor$. The maximal
+bounded increments inequality applied to its martingale
+$Y_j$ gives a probability at most
+$\exp(-R^2/(2F^2 k))$ that this martingale exceeds $2R$.
+
+Divide the steps into $m=\lfloor\epsilon u\rfloor$ blocks
+of lengths differing by at most one. Take $\epsilon>0$
+sufficiently small depending only on $F$, so $m\le k/2$.
+We may take $u$ sufficiently large that $m\ge\epsilon u/2$.
+Given the history at the start of a block with current
+images in $[0,2FR]$, the expected number of distinct
+images after the block is at most
+$$
+                  1+C_F R\sqrt{m/k}
+                       \ \le\ 1+C_F\sqrt\epsilon\,uq .
+$$
+Indeed we may start from all integers in the displayed
+interval and count distinct images by strict increases.
+Each strict increase costs survival of an adjacent
+difference through at least $k/(2m)$ steps. The subinterval
+hypothesis (1) allows (8) to be applied afresh on this block.
+For sufficiently small $\epsilon$ and large $u$ this
+expectation is at most $uq/2$.
+
+Therefore the probability of starting each block in the
+required range and having at least $uq$ distinct images
+at its end, for all $m$ blocks, is at most $2^{-m}$.
+This follows by conditional Markov and iteration, imposing
+the range test only as each block is reached. At least
+$uq$ fixed points in $I$ require that many distinct
+images at every block endpoint. Add the exceptional
+probability for the range, then the contribution from above
+$R$, to obtain (10).
 
 The finite replay [check_trit_mass.py](check_trit_mass.py)
 checks the class identity, displacement coupling and
