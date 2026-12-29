@@ -28,23 +28,21 @@ is held fixed as the moment order varies, in contrast to
 
 * For $0\le p\le p_0$, $\mathbb E H_n^p\asymp_{s,p}1$.
   At $p=p_0$ one can include a factor $(1+\log^+ H_n)^A$
-  inside the expectation for every $A>0$ if
-  $\theta\ne1/\log_2 3$ and every $0<A<1/2$ otherwise.
+  inside the expectation for every $A>0$.
   In particular $H_n^{p_0}$ is uniformly integrable.
 * For $p_0<p<s$ and every fixed $A>0$,
   $$
             \mathbb E H_n^p\ll_{s,p,A}
                  2^{(p-p_0)n}(1+n)^{-A}.                       \tag{1}
   $$
-* If $\theta\ne1/\log_2 3$, uniform boundedness at **some**
+* Uniform boundedness at **some**
   $p>p_0$ is equivalent to the existence of $c,C>0$ with
   $$
           E_n(x)\ge c n-C(1+\log x)                            \tag{2}
   $$
   for all $n$ and all positive integer starts $x$, where
   $E_n(x)$ counts even departures of the ordinary shortcut
-  $T$ through the first $n$ steps. At the remaining parameter
-  the implication from the moment bound to (2) still holds.
+  $T$ through the first $n$ steps.
 
 Equivalently (2) asks for $T^n x\ll x^B\lambda^n$ for some
 fixed $B>0$ and $1<\lambda<3/2$. Indeed
@@ -102,7 +100,7 @@ In (3) the term of $x$ is at most
 $$
         \theta^{-1}\pi_j(x)\, 2^{(p-p_0)m}2^{-(s-p)f},         \tag{5}
 $$
-where the probability $\pi_j$ is (1) of Postfix. Indeed
+where the probability $\pi_j$ is defined in Postfix §1. Indeed
 $W_n\ge 2^b$ and
 $(2^s-1)^j2^{-s b}=\theta^{j}(1-\theta)^{b-j}$.
 
@@ -131,14 +129,10 @@ $$
 using $F$ of Postfix with $t=(s-p)/2$. We can sum over all
 positive starts in $\pi_j$ for this upper bound.
 
-At $p=p_0$ and $A=0$, (3)–(5) of Postfix give a uniform
-bound. Indeed each positive $r=\min(j,m)$ occurs at most twice.
-At the exceptional parameter, on a dyadic block
-$R\le r<2R$ the ordinary terms are $O(R^{-2})$ in sum and
-the exceptional terms sum to $O(\log^6(2R)/\sqrt R)$.
-Both are summable over powers of two. The at most two terms
-with $r=0$ are harmless. This proves the elementary part.
-Use $H_n>1/2$ for lower bounds.
+At $p=p_0$ and $A=0$, (3) of Postfix gives a uniform
+bound. Indeed each $r=\min(j,m)$ occurs at most twice and
+the exponential bound is summable over $r$. This proves the
+elementary part. Use $H_n>1/2$ for lower bounds.
 
 For logarithmic factors we also use, for each $B>0$,
 $$
@@ -152,17 +146,14 @@ Now $b\ge j$, and $1+b$ has the law of a sum of $j+1$
 independent geometric waiting times, so its $B$th moment is
 $O_{B,\theta}((1+j)^B)$.
 
-For any fixed $0<\epsilon<1$, (8) gives
+For $A>0$, (8) gives
 $$
-      (1+m)^A F(j,m)\ll
-              (1+r)^A F(j,m)^{1-\epsilon}.
+      (1+m)^A F(j,m)\ll (1+r)^A F(j,m)^{1/2}.
 $$
 This is immediate for $r=m$ and otherwise follows by using
-(8) on $F^\epsilon$ with $B=A/\epsilon$. For $p=p_0$ sum
-as before, choosing $\epsilon$ sufficiently small so that
-$A<(1-\epsilon)/2$ at the exceptional parameter. At all
-other parameters the exponential bound in $r$ allows every
-$A$. This proves the logarithmic improvements.
+(8) on $F^{1/2}$ with $B=2A$. For $p=p_0$ sum as before,
+using the exponential bound in $r$ for every $A$. This proves
+the logarithmic improvements.
 
 For $p>p_0$, take $A=0$ in (7) and use (8). After extracting
 $2^{(p-p_0)n}(1+n)^{-B}$, the remaining sum is bounded by a
@@ -189,8 +180,7 @@ $e_d\le E_l(x)$. This yields (2), adjusting constants.
 Initial even steps already count toward (2), so it holds for
 all starts.
 
-Conversely suppose (2) and $\theta\ne1/\gamma$, where
-$\gamma=\log_2 3$. Fix $t=(s-p_0)/4>0$ in Postfix.
+Conversely suppose (2). Fix $t=(s-p_0)/4>0$ in Postfix.
 If $m\ge C_0(1+j)$ for a sufficiently large fixed $C_0$,
 then $F(j,m)\ll e^{-c' m}$. Indeed (2) at $T^b x$ gives
 $E_m(T^b x)\ge c m-C'(1+b)$. Under $\pi_j$ the probability
@@ -218,7 +208,7 @@ the count of even departures given by Scales is at least
 $c\log n\log\log n$. Sum the resulting estimate with weights
 $2^{-(p-p_0)j}$.
 
-For $\theta\ne1/\gamma$ the logarithmic factor at the endpoint
+The logarithmic factor at the endpoint
 $p=p_0$ can similarly be raised to
 $\exp(c_s\log u\log\log u)$ with $u=3+\log^+H_n$ and
 sufficiently small $c_s>0$. In (5), $\log^+ H_n\le(m+f)\log2$.

@@ -256,86 +256,55 @@ Let $q_i(x)$ count odd departures in the first $i$ shortcuts.
 For every $\rho>0$ there is $\eta>0$ such that
 $$
  \Pr_{\mathcal A_X(c)}
-   \left(\exists\, i\le K:\ q_i(x)<i/2-\rho B\right)
+   \left(\exists\, i\le\tau_1(x):\ q_i(x)<i/2-\rho B\right)
                                         \le X^{-\eta}.           \tag{7}
 $$
 This applies whenever the sample is nonempty, with a threshold
 depending on $c,\rho$. In particular no lower density of the
 sample is assumed. The comparison is with **its actual size**.
+The test includes every finite prefix on a failing trajectory.
 
-Given a launch in the exceptional set, choose $k\le K$
-maximizing $A_i=iL-q_iD$ through $K$. Then
-$$
-                  A_k\ge kG/2+\rho D B
-$$
-need not follow just from the maximum at a *different* time.
-Instead use the witnessing $i$ in (7) and maximize **through
-$i$**, so $k\le i$ and $A_k\ge A_i>iG/2+\rho D B$.
-Continue from $T^k x$ by halvings up to the next odd integer
-$z$, allowing zero extra steps. Write $j$ for the extended cut.
-It is still at the maximum through its own length and
-$$
-   A_j>jG/2+\rho D B,\qquad
-   \log(X/z)=A_j+O(\log B),\qquad j\le 2 B/L+O(\log B).
-$$
-Indeed $A_k\le KL\le\log X$ and
-$xe^{-A_k}\le T^k x\le xe^{-A_k}+k/2$ by maximality,
-so the logarithmic comparison holds at $k$, then remains
-unchanged by additional halvings. The stated length bound
-follows already from $T^k x\le 2X+K$. Since $c_0>2/L$,
-the cut precedes the deadline by a linear margin.
-At least one odd shortcut must occur by the cut. Otherwise
-$z$ may be a nonunit. We treat this case separately below.
+See [Records (2)](Records.md) for the sharper estimate with
+an explicit exponent. For $0<\rho<1/(2L)$ apply it directly,
+using $B=\log(2X)\ge\log X$ and $c>c_0>c_\rho$. Larger
+$\rho$ follow by decreasing the threshold.
 
-For a fixed $j,q_j,z$ with $q_j>0$, the number of exceptional
-launches giving that triple is at most $\exp(A_j-dB)$ for
-some $d=d(\rho)>0$ and all sufficiently large $X$. Indeed
-take $s<1$ close enough to one in the fast unmarked estimate
-of §3. Its exponent less $A_j$ is
+## 6. A finite-observation test with two possible answers
+
+For $c$ sufficiently close to $c_0$ from above the sample
+$\mathcal A_X(c)$ is nonempty in every large octave by
+[Coefficient](Coefficient.md). Define
 $$
- -(1-s)(A_j-Gq_j)+O((1-s)^2B)+\epsilon_m j+o_m(j).
+   b(c)=\liminf_{X\to\infty}
+                \mathbb E_{\mathcal A_X(c)}[q_K(x)/K] .
 $$
-Here $A_j-Gq_j=L(j-2q_j)>2L\rho B$. Choose $s$ first and
-$m$ large. This proves the bound. The same count holds at
-$q_j=0$ since even a single launch per triple is covered.
-For $q_j>0$, $z$ is a unit because a forward odd step
-produces a unit and halvings preserve it. Also $z\ne1$.
+Both sample membership and the statistic at each $X$ require
+only a finite prefix of each actual trajectory, even for an
+infinite first-visit time. The proposed limiting test is
+$$
+ \boxed{\displaystyle
+ \lim_{t\downarrow0}\frac{b(c_0+t)-1/2}{t}
+   =
+   \begin{cases}
+     G^2/(4D)&\text{if every positive integer reaches one
+                       in }O(1+\log x)\text{ shortcuts},\\
+     0&\text{otherwise}.
+   \end{cases}}                                                 \tag{8}
+$$
+Indeed (7) implies $b(c)\ge1/2$. In the first case (1)–(2)
+give $b(c_0+t)=p(c_0+t)+O(t^{3/2}\sqrt{\log(1/t)})$
+and $p'(c_0)=G^2/(4D)$.
 
-From that $z$ apply [Coefficient §2](Coefficient.md) at mean
-gap two and relative scale $Y=X/z$. For each small fixed
-$\epsilon>0$ there are at least $Y^{1-\epsilon}$ launches
-$w\in[X,2X)$ reaching $z$ after at least
-$(c_0-\epsilon)\log Y$ shortcuts. The construction gives
-first visits at times $O(B)$ by (2) of Moderate and the
-bounded odd count. Since
-$\log Y\ge jG/2+\rho D B-O(\log B)$ and $\log Y\le B$,
-these visits take at least $j+\rho' B$ steps for suitable
-$\rho'>0$ when $\epsilon$ is small enough. The trajectory
-from $w$ has not reached one before $z$, since odd $z>1$
-is outside the forward orbit of one. Hence $w\in\mathcal A_X(c)$
-by following the old suffix, even if that suffix never visits
-one. The difference between $c\log x$ and $c\log w$ is bounded.
+Otherwise the count including failures has exponent one
+along a subsequence at each fixed $c>c_0$, by
+[Dichotomy §§1,6](Dichotomy.md). Over the whole octave the
+number with $|q_K/K-1/2|>\rho$ has a power saving by the
+parity bijection and the ordinary binomial bound. Consequently
+the conditional mean tends to $1/2$ on that subsequence,
+giving $b(c)=1/2$ by (7). This proves (8).
 
-For $q_j=0$, the old launch is divisible by $2^j$ with
-$j>2\rho B$. If the new odd $z$ is a unit the same comparison
-works. For a nonunit $z$ replace it by the first odd return
-$z'=S z$ and update $j$ and $A_j$ by the additional shortcuts
-and their excess. This is one extra odd step together with
-halvings. Its excess is at least $L-D$ and, for $r$ added
-steps, differs from $rL$ by $-D$. Thus the odd deficit still
-exceeds $\rho B-O(1)$ and $\log(X/z')=A_{j+r}+O(\log B)$
-by the one-step correction identity. The updated length is
-at most $2B/L+O(1)$, since $2^j z=x$ and the next return
-takes at most $\log_2(3z+1)$ steps. At fixed updated length
-and $z'$, there are at most $O(B)$ choices of the original
-launch by prescribing the unique odd position. This replaces
-the inverse bound in this case by a stronger polynomial one.
-The updated $z'$ is a unit distinct from one.
-
-Sum these comparisons over triples. A new launch $w$ is
-counted only polynomially many times because its new target
-is visited within $O(B)$ steps and both cut indices and odd
-counts have only $O(B)$ choices. At each triple the ratio
-of old count to new count is exponentially small in $B$ by
-taking $\epsilon<d/2$ and small compared to $\rho$. This
-proves (7).
+In particular, a strictly positive bias in this **liminf**
+at just one fixed $c>c_0$ with eventually nonempty samples
+would imply both universal convergence and a finite logarithmic
+time bound. We have no proof of such a bias. A finite numerical
+experiment cannot decide which line of (8) holds.

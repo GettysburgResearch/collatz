@@ -44,9 +44,18 @@ modulus. This is a lower bound on selected families.
   for a fixed target. With a moving floor the estimates in §6
   are unconditional under the earlier inverse-count inputs.
 * [Profile](Profile.md) obtains the corresponding empirical
-  parity frequencies and log heights. [Curvature](Curvature.md)
-  calculates the fixed-target count spectrum on the fast
-  side. It gives the quadratic term at the fair tilt under the
+  parity frequencies and log heights. §§5–6 include infinite
+  times at target one. A positive limiting excess of early odds
+  on the slow tail would imply universal logarithmic convergence.
+* [Records](Records.md) gives the exact counting exponent
+  for large downward parity deviations at any time up to
+  first visit, including trajectories that fail to reach one.
+  Jointly testing such a deviation and a missed deadline gives
+  a second criterion for universal logarithmic convergence.
+  Section 6 gives a two-branch rate for lower reference slopes.
+  Its fair-bit branch extends beyond one bit length.
+* [Curvature](Curvature.md) calculates the fixed-target count
+  spectrum on the fast side. It gives the quadratic term at the fair tilt under the
   bounded-time hypothesis, with a different spectrum if that
   hypothesis fails.
 * [Information](Information.md) bounds conditional information

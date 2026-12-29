@@ -1,4 +1,4 @@
-"""Finite checks for Moderate, Profile, and Curvature.
+"""Finite checks for Moderate, Profile, Records, and Curvature.
 
 Enumerate genuine shortcut parity words. Check the forward cut, the
 inverse gap blocks, their weight loss and the power-sum identity.
@@ -127,6 +127,40 @@ def check_inverse(n=4, maximum=14):
     return len(forward)
 
 
+def check_records(length=12):
+    """Visit every first positive half-step record, including nonunits."""
+    L, D, G = log(2), log(3), log(4 / 3)
+    total = adjusted = 0
+    for x in range(1 << length, 2 << length):
+        value, odds, ratio, maximum, record = x, 0, Fraction(1), Fraction(1), 0
+        for i in range(1, 1025):
+            if value == 1:
+                break
+            odds += value % 2
+            ratio *= Fraction(2, (3 if value % 2 else 1))
+            value = shortcut(value)
+            if i - 2 * odds > record:
+                total += 1
+                record += 1
+                assert i - 2 * odds == record
+                assert ratio > maximum
+                correction = float(ratio * value / x)
+                assert 1 <= correction <= exp((1 + log(i)) / 3)
+                assert i * G / 2 + D * record / 2 <= log(x) + (1 + log(i)) / 3
+                run = (value & -value).bit_length() - 1
+                z = value >> run
+                if z % 3 == 0:
+                    assert odds == 0
+                    adjusted += 1
+                    g = ((3 * z + 1) & -(3 * z + 1)).bit_length() - 1
+                    assert i + run + g <= log2(x) + 2
+                    assert ((3 * z + 1) >> g) % 3 != 0
+            maximum = max(maximum, ratio)
+        assert value == 1
+    assert adjusted > 0
+    return total, adjusted
+
+
 def check_coefficients():
     L, D, G = log(2), log(3), log(4 / 3)
     for c in (1.5, 2.5, 5.0, 2 / G - 1e-3, 2 / G + 1e-3, 7.1):
@@ -141,8 +175,37 @@ def check_coefficients():
             assert abs((1 - rate) / t**2 - G**3 / (4 * D**2)) < 1e-6
 
 
+def check_record_rates():
+    L, D = log(2), log(3)
+    for b in (0.12, 0.20, 0.29, 0.40, 0.48):
+        left, right = 0.0, 1.0
+        for _ in range(100):
+            s = (left + right) / 2
+            if b * log(2**s - 1) < (s - 1) * L:
+                left = s
+            else:
+                right = s
+        s0 = (left + right) / 2
+        rate = (1 - s0) * L / b
+        assert abs(exp(b * rate) * (1 + exp(-rate)) - 2) < 1e-12
+        p0 = 1 - 2 ** (-s0)
+        transition = (b - p0) / (L - p0 * D)
+        assert 0 < (b - p0) / L < transition < b / L
+        for rho in (transition, (transition + b / L) / 2):
+            c = (1 - D * rho) / (L - D * b)
+            p = (L - 1 / c) / D
+            assert 0 < p <= p0 + 1e-12
+            entropy = -p * log(p) - (1 - p) * log(1 - p)
+            exponent = (entropy - D * p) / (L - D * p)
+            assert exponent <= 1 - rate * rho + 1e-12
+            if rho == transition:
+                assert abs(exponent - (1 - rate * rho)) < 1e-12
+
+
 if __name__ == "__main__":
     print("Parity words, clipped blocks:", check_cuts())
     print("Forward/inverse identities:", check_inverse())
+    print("Record times, nonunit adjustments:", check_records())
     check_coefficients()
+    check_record_rates()
     print("Rate identities: OK")
