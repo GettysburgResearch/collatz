@@ -16,9 +16,10 @@ $$
               E_{n,d}=(e_{i+j})_{0\le i<n-d,\ 0\le j\le d}.
 $$
 For a fixed survivor, at every fixed aspect $d=\lfloor\tau n\rfloor$
-with $0<\tau<g/\log 9=0.05360\ldots$, this gives rank
-$d+1-o(n)$ over the rationals. We sharpen it to $d+1-O_\tau(\log n)$
-and bound even the coefficient size of a single relation.
+with $0<\tau<g/\log 9=0.05360\ldots$, this gives full column
+rank over the rationals at all large $n$. Here we also give a
+finite-width bound with a shrinking margin and bound even the
+coefficient size of a single relation.
 No unbounded survivor is known here. The following estimates
 require only a **finite** run.
 
@@ -77,8 +78,25 @@ $$
         r\ge\frac{(d+1)\log(U+1)}{\log(1+(d+1)U)} .
 $$
 Taking $\log U\asymp_\tau n$ inside the bound proves
-$r\ge d+1-O_\tau(\log n)$. There is also exact full column
-rank whenever $R>\log((d+1)d^{d/2})$, $d\ge1$.
+$r\ge d+1-O_\tau(\log n)$. As in Rank, apply this at any
+larger fixed aspect still below the threshold and use shifts
+to deduce full column rank at the original aspect.
+
+For an explicit version take any $d\le D<n$ with $R_D>0$
+given by $R$ at $D$. For any positive integer $U$ with
+$(D+1)U<2^{R_D}$ there is full column rank at $d$ whenever
+$$
+             d<\frac{(D+1)\log(U+1)}{\log(1+(D+1)U)} .
+$$
+Indeed a relation at $d$ implies rank at most $d$ at $D$.
+For example for fixed $M_0$, with $c=g/\log 9$ and
+$S=\sqrt{n\log n}$, take $D=\lfloor cn-S\rfloor$ and
+$U=2^{\lfloor 2S\rfloor}$. Then $R_D\ge 3S$ for all large
+$n$, and the fraction is $D+1-S/2$ or larger, since its
+loss from $D+1$ is at most $(D+1)\log(D+1)/\log(U+1)$.
+Thus all $d\le cn-2S$ work on sufficiently long runs.
+
+A separate direct minor test is full column rank whenever $R>\log((d+1)d^{d/2})$, $d\ge1$.
 Otherwise a minimal dependence on at most $d+1$ columns can
 be expressed by signed minors of order at most $d$, each of
 size at most $d^{d/2}$ by Hadamard, contradicting (1).

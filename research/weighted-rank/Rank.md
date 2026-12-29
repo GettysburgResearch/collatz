@@ -28,7 +28,7 @@ the finite parity tape.
   For every $0<\tau<1-1/(p\log 3)$ put $d=\lfloor\tau n\rfloor$.
   Then
   $$
-             \operatorname{rank} H_{n,d}=d+1-o(n).               \tag{1}
+             \operatorname{rank} H_{n,d}=d+1\quad\text{for all sufficiently large } n.               \tag{1}
   $$
   Thus the lower limiting ratio of the rational linear complexity
   of the weighted tape to its length is at least $1-1/(p\log 3)$.
@@ -70,7 +70,7 @@ $$
  \end{aligned}
 $$
 For every fixed $0<\tau<\min(g,h)/(g+h)$, $d=\lfloor\tau n\rfloor$,
-the matrix $(A_{i+j})_{0\le i<n-d,0\le j\le d}$ has rank $d+1-o(n)$.
+the matrix $(A_{i+j})_{0\le i<n-d,0\le j\le d}$ has rank $d+1$ for all sufficiently large $n$.
 
 In §1 take $h=1$, $p_i=a_i=e_i$. The assumption on $z_n$
 follows by unrolling (3), using positivity and
@@ -165,9 +165,20 @@ $$
              \log\big(3^{P_L-P_n}z_n\big)
                          =gn-(g+h)d+o(n)>\Omega(n).
 $$
-This proves (1). Using the endpoint in (5) keeps the error
+This first proves rank $d+1-o(n)$. Using the endpoint in (5) keeps the error
 small even though the state grows appreciably across the
 columns.
+
+### From small defect to no defect
+
+If a nonzero column relation exists at width $d+1$, its shifts
+by $0,\ldots,D-d$ are column relations at width $D+1$, where
+$D=\lfloor\tau' n\rfloor$ for any $\tau<\tau'<\min(g,h)/(g+h)$.
+Indeed the row range shrinks to $0\le i<n-D$. These relations
+are independent by their successive first nonzero indices.
+The resulting linear defect contradicts the just-proved estimate
+at $\tau'$. This proves (1). [Scattered](Scattered.md) allows
+large intervals of rows to be deleted.
 
 ## 3. A finite estimate with unrestricted profile
 
