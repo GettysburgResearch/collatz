@@ -96,7 +96,7 @@ def route(x, y):
     word, _ = attempt(x, y, 1)
     if (len(word) << (isqrt(ell)//100)) > 128*n*n:
         # A uniform ceiling gives the determinant estimate asymptotically.
-        other, _ = attempt(x, y, (n+1)**48)
+        other, _ = attempt(x, y, (n+1)**36)
         word = min(word, other, key=len)
     return word
 

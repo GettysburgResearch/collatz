@@ -8,7 +8,7 @@ proofs below. Checking an output word uses only integer arithmetic.
 For positive $x,y$ with $3\nmid y$, write $N=\max(2,x,y)$ and
 $n$ for its binary length. In polynomial bit complexity we obtain
 a word of slots $U^kD$ with $k=0,1,2,3$, no two consecutive
-digits at least two, peak $O(N(1+n)^{48})$ and raw length
+digits at least two, peak $O(N(1+n)^{36})$ and raw length
 $$
          O(n^2\exp(-c_1\sqrt{\log\log n}))
 $$
@@ -98,15 +98,15 @@ forward words from the inverse contractions.
 ## Size and simultaneous guarantees
 
 At each contraction double $M$ on failure. Starting at one,
-this finds a path with $M=O((1+n)^{48})$ by the multiplier
+this finds a path with $M=O((1+n)^{36})$ by the multiplier
 bounds of [SeparatedBalance](../strict/SeparatedBalance.md).
 Those estimates apply at every contraction independently.
 In fact the proof there has strict slack in the induction
-factor, so the same estimate holds with $48-\epsilon$ for
+factor, so the same estimate holds with $36-\epsilon$ for
 some fixed $\epsilon>0$, keeping the split fractions fixed.
 This follows by continuity of the finitely many limiting
 induction factors. Thus for sufficiently large global $n$,
-$M=(1+n)^{48}$ by itself admits a turn witness at **every**
+$M=(1+n)^{36}$ by itself admits a turn witness at **every**
 contraction with start at most $N$.
 
 For each fixed pair of counts, before the first crossing all
@@ -130,7 +130,7 @@ $$
 $$
 This already suffices for the claimed length since
 $\ell\sim(\log\log n)/\log 2$ and each slot costs at most four
-operations. Otherwise also run with initial ceiling $(n+1)^{48}$
+operations. Otherwise also run with initial ceiling $(n+1)^{36}$
 at every stage, and return the shorter output. The extra run
 has the same polynomial complexity and peak estimates. It is a
 theoretical safeguard and can be expensive.

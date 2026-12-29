@@ -89,7 +89,7 @@ def test():
         y += int(y % 3 == 0)
         verify(x, y, route(x, y))
         if n <= 64:
-            verify(x, y, attempt(x, y, (n+1)**48)[0])
+            verify(x, y, attempt(x, y, (n+1)**36)[0])
     x, y = binary(1024), ternary(1024)
     print(x.bit_length(), y.bit_length(), verify(x, y, route(x, y)))
     print('PASS')
