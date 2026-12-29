@@ -148,3 +148,56 @@ This proves (1).
 
 [rec]: https://github.com/GettysburgResearch/collatz/blob/cf9f7e5d031bddf0421be739c2875e351c571cb2/research/inverse-circuits-20261220/records/FLUX.md
 [oct]: https://github.com/GettysburgResearch/collatz/blob/cf9f7e5d031bddf0421be739c2875e351c571cb2/research/inverse-circuits-20261220/records/OCTAVES.md
+
+## 5. One empirical histogram also sees nontrivial cycles
+
+At the common date $v=0$, let $\pi_{m,N}(z)$ be the
+fraction of the $m$ observations equal to $z$. On the same
+full-measure set, uniformly for $N\ge10m$,
+$$
+    \boxed{\displaystyle
+         \sum_z\pi_{m,N}(z)^2
+               \longrightarrow\sum_{C\ {\rm cyclic}} p_C^2/P_C.} \tag{4}
+$$
+As in [Output §6](Output.md), $p_C$ is natural component
+density and $P_C$ the shortcut period. Thus the two statistics
+on the same $m$ samples separate the following cases.
+
+| Dynamics | $H_m(N,0)/\log_2 m$ in the limit | Collision limit |
+|---|---:|---:|
+| All reach 1 | $0$ | $1/2$ |
+| Other cycle(s), no escape | $0$ | below $1/2$ |
+| Escape, with or without other cycles | positive | below $1/2$ |
+
+Indeed, on the escaping indices the largest empirical
+atom tends to zero by §3 at $v=0$, summing over finitely
+many targets with $\eta<1$ and then shrinking the omitted
+fraction. Fix one cyclic component. Its empirical mass tends
+to $p_C$, and all but $o(m)$ of its indices have reached
+the cycle by date $N$, by PrefixClocks applied to a cycle
+member and $2/\rho<10$.
+
+On a constant run of $W_s$ the component is fixed and the
+observations on its cycle form an initial subinterval, since
+they are $T^{N-s}W_s$. The cycle phases in this subinterval
+run consecutively in reverse order. The count of each phase
+differs from its uniform share by at most one per run.
+There are $o(m)$ runs. Thus each cycle state has empirical
+mass tending to $p_C/P_C$. Truncating to finitely many
+components by the simultaneous component law proves (4).
+
+In fact, if the limits in (1) at $v=0$ after dividing
+by $\log_2 m$ and in (4) are $e$ and $L$, respectively,
+then
+$$
+         L\le (1-e)^2/2,\qquad
+         L<(1-e)^2/2\ \Longleftrightarrow\
+                            \text{some nontrivial cycle exists}. \tag{5}
+$$
+This separates the cycle question even in the presence of
+escape. Indeed $\sum_{C\ {\rm cyclic}}p_C=1-e$ and every
+period is at least two. If a second cycle exists then two
+positive masses occur by component positivity, making
+$\sum p_C^2<(\sum p_C)^2$. Otherwise only the two-cycle
+contributes. The two limits here have no supplied effective
+convergence rate. A finite sample cannot certify their values.
