@@ -1,0 +1,150 @@
+# Two exceptional observation speeds on a single binary expansion
+
+**Explore · PROPOSED, source-qualified.** Combine the run bound
+of [Prefixes](Prefixes.md), the almost sure component theorem
+of [empirical prefixes](erase/Prefixes.md), and the simultaneous
+clock theorem of [PrefixClocks](erase/PrefixClocks.md). These
+are used with their respective analytic inputs. This is an
+ordinary positive-integer result. We identify the coefficient
+of a finite experiment without evaluating the escape density.
+
+## 1. A uniform statement
+
+Fix $u\in[1,2)$, and let $X_s=\lfloor2^s u\rfloor$.
+Take the empirical distribution of the following **$m$ outputs**,
+using one launch at each $s\in[m,2m)\cap\mathbb Z$:
+$$
+           Z_s=T^{N+\lfloor v(s-m)\rfloor} X_s,\qquad
+                         N\ge10m,\qquad v\ge0 .
+$$
+Write $H_m(N,v)$ for the Shannon entropy in bits of that
+histogram, counting equal integers together. All randomness
+in the entropy calculation is the uniform choice of $s$,
+with the real number fixed. Put
+$$
+     \rho=1-\tfrac12\log_2 3,\qquad
+     d(v)=\min(1,|v-1|,|v-1/\rho|).
+$$
+Then for Lebesgue almost every $u$, with $e$ the natural
+density of escaping launches,
+$$
+     \boxed{\displaystyle
+        H_m(N,v)= e\log_2\big(\sqrt m+m\,d(v)\big)+o(\log m)}
+                                                                     \tag{1}
+$$
+uniformly in integer $N\ge10m$ and real $v\ge0$.
+
+For example, a common date gives coefficient $e$ while
+one extra step per extra input bit gives $e/2$. The other
+speed giving $e/2$ is the typical first-visit time per bit
+$1/\rho$. At distance $m^{-b}$ from either exceptional
+speed the coefficient is $e\max(1/2,1-b)$ for $b>0$.
+
+For comparison [Output (1)](Output.md) gives coefficient
+$e/2$ for the full ordinary octave at any sufficiently late
+date. Here only $2m$ bits after the point are needed, for
+the same $u$ throughout. Even the common-date conclusion
+leaves the possibility $e>0$ open.
+
+## 2. Typical launches and runs
+
+Use one real number in the simultaneous full-measure sets
+of the three inputs. We need two properties.
+
+* For every $\epsilon>0$, choose finitely many positive
+  targets $y$ and $C<\infty$ such that outside at most
+  $\epsilon m$ indices for all large $m$, each launch has
+  a target from this list with
+  $$
+           |\tau_y(X_s)-s/\rho|\le C\sqrt m.                    \tag{2}
+  $$
+  Indeed membership in the set of trajectories visiting
+  $[1,K]$ is eventually invariant and its natural density
+  tends to one. For the latter assertion use [PR 251,
+  Flux (1),(3)][rec] and [Octaves (1)][oct] on an input
+  octave, since the last record value has a tight law.
+  The simultaneous prefix theorem gives the same frequency,
+  also on $[m,2m)$ by subtraction. On the finite list apply
+  PrefixClocks (1), whose tightness on $[1,2m]$ controls
+  the exceptional tails in (2). Assign one qualifying target
+  to each retained index. All its visits in (2) occur by the
+  observation time because $2/\rho<10$.
+  The empirical escaping frequency on $[m,2m)$ tends to $e$.
+* The list $W_s=T^s X_s$ has at most $m^{1/2+o(1)}$ constant
+  runs on this range. Indeed use the pair-run bound of
+  Prefixes for $u-1$, since
+  $T^s(2^s+x)=3^{Q_s(x)}+T^s x$.
+  For each fixed $\eta>0$, a window of length $L$ with
+  $1\le L\le m$ around **most** indices therefore intersects
+  few runs.
+
+More precisely discard $o(m)$ more indices so each
+  remaining index has at most
+  $$
+                 O\big(m^\eta(1+L/\sqrt m)\big)                  \tag{3}
+  $$
+  runs within distance $L$ simultaneously for all $L$.
+  For each dyadic $L$, sum the number of nearby changes over
+  the $m$ possible centers. Each change costs at most $2L+1$
+  centers. Markov's inequality, summation over dyadic scales,
+  and rounding up prove (3).
+
+## 3. Counting distinct values and repetitions
+
+Restrict to good indices from §2 assigned to one fixed escaping
+target $y$. Set $D=\sqrt m+m\,d(v)$. We claim the number of
+distinct outputs is at most $O_C(m^{o(1)}D)$, and the
+multiplicity of any one output is at most
+$O_C(m^\eta m/D)$, uniformly in $v,N$.
+
+For the first bound, (2) puts the exponents
+$N+\lfloor v(s-m)\rfloor-\tau_y(X_s)$ along the orbit of $y$
+in an interval of length $O_C(\sqrt m+m|v-1/\rho|)$.
+Also on each constant run of $W_s$ we have
+$$
+            Z_s=T^{N+\lfloor v(s-m)\rfloor-s}W_s.
+$$
+The number of different exponents on a run of length $l$ is
+at most $2+l|v-1|$. Add over runs and take the minimum of
+the two bounds and $m$.
+
+For the second bound, equality of outputs forces equality of
+exponents along the orbit of $y$ by nonrepetition. Thus all
+occurrences lie in a window of diameter at most
+$$
+               L=\min(m,(2C\sqrt m+2)/|v-1/\rho|),
+$$
+with infinite quotient at zero. Use (3) at one good occurrence,
+rounding up the distance. Within each run the common state
+$W_s$ also escapes, so exponents in the second display must
+agree on the repetitions.
+
+If $|v-1|\ge1/2$ this permits at most a constant number
+of repetitions per run, and (3) gives the bound because
+$1+L/\sqrt m\ll_C m/D$. If $|v-1|<1/2$ we have
+$L=O_C(\sqrt m)$, so there are $O_C(m^\eta)$ runs. Each
+permits at most
+$O_C(1+\min(\sqrt m,1/|v-1|))=O_C(m/D)$ repetitions.
+This proves both bounds.
+
+## 4. Entropy
+
+There are only finitely many target labels for fixed $\epsilon$.
+If a good escaping label has empirical mass $p_y$, the
+subprobability entropy for that label is between
+$$
+   p_y(\log_2 D-\eta\log_2 m-O_C(1))
+      \quad\text{and}\quad
+   p_y(\log_2 D+o(\log m))-p_y\log_2 p_y
+$$
+by the multiplicity and support bounds. The good nonescaping
+labels have a fixed finite union of possible states, so their
+total contribution is bounded. Mixing labels costs $O_\epsilon(1)$
+bits. The bad indices cost at most
+$(\epsilon+o(1))\log_2 m+O(1)$, and the sum of $p_y$ over the
+good escaping labels differs from $e$ by at most
+$\epsilon+o(1)$. Let $\epsilon,\eta$ decrease to zero.
+This proves (1).
+
+[rec]: https://github.com/GettysburgResearch/collatz/blob/cf9f7e5d031bddf0421be739c2875e351c571cb2/research/inverse-circuits-20261220/records/FLUX.md
+[oct]: https://github.com/GettysburgResearch/collatz/blob/cf9f7e5d031bddf0421be739c2875e351c571cb2/research/inverse-circuits-20261220/records/OCTAVES.md
