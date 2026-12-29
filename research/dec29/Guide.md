@@ -136,6 +136,9 @@ oscillations. [Levels](../escape-dec29/Levels.md) gives positive
 entropy of the increments of $\lfloor\log_4(x_i/R)\rfloor$
 in every limiting process for cycles of maximum $M^{1+o(1)}$.
 These results allow rapid oscillations in wider strips.
+[Periods](Periods.md) sums over all cycles at once and bounds the
+number of different odd periods up to $K$ by $K^{.477}$ for
+large $K$ under the same irrationality input.
 [TwoSided](../cycle-pressure/TwoSided.md) and
 [Occupancy](../cycle-pressure/Occupancy.md) give separate
 occupation bounds.
