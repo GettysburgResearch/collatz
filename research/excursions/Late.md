@@ -1,6 +1,9 @@
 # Peaks after the supply of independent bits
 
-**Explore · PROPOSED.** Let $T$ halve even arguments and send
+**Explore · PROPOSED.** [Beyond](Beyond.md) extends the peak
+range via the later omission argument. This shorter test at
+$1.9k$ can be read separately.
+ Let $T$ halve even arguments and send
 odd $x$ to $(3x+1)/2$. Use logs base two. Take a progression
 $$
           x=u+D z,\quad 0\le z<2^k,\qquad u,D\ge1

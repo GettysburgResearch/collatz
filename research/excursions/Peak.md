@@ -3,8 +3,9 @@
 **Explore · PROPOSED.** The object here is the first excursion
 of an ordinary integer trajectory above its own launch. We count
 **launches**, with multiplicity even when paths merge. We use
-[Late](Late.md), including the finite-place Subspace Theorem
+[Beyond](Beyond.md), including the finite-place Subspace Theorem
 in its proof, and classical elementary random walk limit laws.
+[Late](Late.md) supplies a second route through exponent .0702.
 An independent prefix proof suffices for a smaller power range
 as explained in §5. No ordinary convergence assumption is made.
 
@@ -20,7 +21,7 @@ $$
  P=\sup_{0\le j<D} T^jx/x ,
 $$
 using infinity for an empty hitting time.
-Uniformly as $H\to\infty$ with $H\le C\,2^{.0702k}$ for
+Uniformly as $H\to\infty$ with $H\le C\,2^{.08958k}$ for
 any fixed $C>0$,
 $$
              \boxed{\Pr(A<D)=\Pr(P\ge H)
@@ -32,7 +33,7 @@ $H$, with limiting tail $1/t$ at each fixed $t\ge1$.
 
 Put $z=\log_2 H,\ \gamma=\log_2 3,\ u=3\gamma/4-1,\ \alpha=1-\gamma/2$.
 Condition on $A<D$. Then with probability tending to one
-both clocks finish within $0.73 k$ steps, and
+both clocks finish within $0.92 k$ steps, and
 $$
  \left(\frac{A-z/u}{\sqrt z},\
         \frac{D-A-z/\alpha}{\sqrt z}\right)
@@ -145,10 +146,10 @@ the opposite of a new fair walk to cross $z+O_z$, with
 $O_z$ bounded, giving the second normal independently.
 In particular
 $$
-             .0702(1/u+1/\alpha)<.72,
+             .08958(1/u+1/\alpha)<.92,
 $$
 so with conditional probability tending to one the experiment
-ends before $0.73 k$. The event of a high crossing on the fair
+ends before $0.92 k$. The event of a high crossing on the fair
 experiment which fails to do so has probability $o(1/H)$.
 
 ## 4. Back to actual integers
@@ -158,7 +159,7 @@ all earlier actual states are at least $x$, the actual
 logarithmic ratio is between $S_j$ and $S_j+\epsilon_k$,
 with $\epsilon_k=O(k2^{-k/2})$ by summing the positive odd
 corrections. This includes the first step dropping below $x$.
-By [Late (1)](Late.md), actual upper hits at or after $k$
+By [Beyond (1)](Beyond.md), actual upper hits at or after $k$
 before first descent cost $o(1/H)$.
 
 Before date $k$ the actual upper event contains the model

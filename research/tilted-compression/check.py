@@ -1,4 +1,4 @@
-"""Exact finite inequalities in Three.md, Tilt.md and Recycling.md. No asymptotic checks."""
+"""Exact finite inequalities in Three.md, Tilt.md, Recycling.md and Omission.md. No asymptotic checks."""
 from fractions import Fraction as Q
 from functools import lru_cache
 from itertools import product
@@ -78,6 +78,23 @@ def trit(p):
     print("trit conditioning cases", len(margins), "least margin", float(min(margins)))
 
 
+def omission():
+    eps = Q(".0000001")
+    for horizon, p, lam, target in [
+            (100, ".622", ".88761", ".08953"),
+            (170, ".621", ".88935", ".08957"),
+            (2000, ".6201", ".89090", ".08959")]:
+        p, lam = Q(p), Q(lam)
+        assert (2/(1-lam)-1)*(1-2*p)**2 < 1
+        rho = 1/(1-lam/2)
+        d, upper = ratio(p/(1-p), 3)
+        assert 0 < d and upper < 1
+        assert d*(1-rho/horizon) > lam/2
+        saving = rho*(1-upper_cross(p, 0))-2*eps
+        assert saving > Q(target)
+        print("omission", horizon, "rho", float(rho), "saving", float(saving))
+
+
 def recycling():
     p = Q(".618")
     lam = Q(".89445")
@@ -142,3 +159,4 @@ if __name__ == "__main__":
         raise RuntimeError("Run without -O to enforce all checks.")
     schedule()
     recycling()
+    omission()
