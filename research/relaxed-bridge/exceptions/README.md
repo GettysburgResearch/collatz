@@ -34,6 +34,10 @@ modulus. This is a lower bound on selected families.
   processes. [Generic](Generic.md) gives matching dimension
   bounds and one nested path of ordinary ancestors attaining
   the limiting ratio.
+* [Dichotomy](Dichotomy.md) gives a test for unbounded first-hit
+  ratios inside one basin. They are unbounded exactly when a
+  slow tail above the typical clock has upper counting exponent
+  one. The note keeps infinite times separate.
 
 ## Two different questions
 
