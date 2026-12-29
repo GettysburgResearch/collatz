@@ -48,3 +48,37 @@ All parts remain exploratory. No registry or reviewed result is changed.
 * [Compact digit machines](independent/CompactMachines.md) applies a
   p-adic automata construction to finite-valued observables and records
   the representation problem left open.
+
+## A finite-time spectral test
+
+* [Deadline](spectrum/Deadline.md) gives a linear rank lower bound at a
+  finite time t at least the binary logarithm of N. It takes only **one**
+  launch through N with a nonzero terminal label. The label must vanish on
+  1 and 2. No assumption on the limiting basin density enters.
+* [Inertia](spectrum/Inertia.md) pairs the two signs using a rank-four
+  displacement. With the binary miss label the smaller of the two
+  eigenvalue counts above magnitude $1/(2N)$ is at least
+  $(1/384-o(1))N$ whenever there is such a witness. The conclusion
+  can be triggered by a long transient. The required upper remains open.
+* [Characters](spectrum/Characters.md) proves a related estimate inside
+  any fixed phase interval. Its minor bound is independent of the size
+  of the terminal integers.
+* [Check](spectrum/check_spectrum.py) uses Python 3.10+ and NumPy.
+  Run with OPENBLAS_NUM_THREADS=1. [Replay](spectrum/replay.txt) gives
+  the exact binary ranks and floating-point eigenvalue diagnostics.
+  For N = 256, at t = 79 two inputs through 256 still miss. The
+  matrix through input 511 has binary rank 253. All these starts
+  eventually reach the usual cycle.
+
+## Further independent explorations
+
+* [Power windows](geometry/PowerWindows.md) and
+  [two-sided sampling](geometry/TwoSides.md) use conditional Fourier
+  norms for powers of two and three and distinguish the two clocks.
+* [Other GL techniques](independent/GLSources.md) includes the digit
+  matrices and p-curvature route. [Stopping discounts](independent/Discount.md)
+  tests genuine compactness against a precision-dependent automatic
+  approximation.
+* [Small doubling](intersections/SmallDoubling.md) gives an entropy
+  cost of a biased parity count on a structured set of starts. Its
+  constructions are finite and do not assert occurrence on one orbit.
