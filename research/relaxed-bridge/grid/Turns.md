@@ -15,13 +15,14 @@ $T$ or $9T+2$. Its multiplier is $3^k/2$. Put $c=99999/100000$.
 1. Every positive integer $x$ has a path to 1 of length
    $O((1+\log x)^2)$, counting **raw operations**.
 2. Every positive integer has a word of multiplier $\le c$ within
-   $7\lceil\log_2(x+2)\rceil+448$ slots.
-3. Among the $2^B$ classes modulo $2^B$, only $O((1+B)^6)$ resist
+   $3\lceil\log_2(x+2)\rceil+333$ slots.
+3. Among the $2^B$ classes modulo $2^B$, exactly $\Theta(B^2)$ resist
    all words of multiplier $\le c$ through $B$ slots. In particular
-   the 2-adic set resisting forever has upper box dimension zero.
+   the 2-adic set resisting forever consists only of negative
+   rationals with denominator a power of three.
    [Signed](../strict/Signed.md) gives a quadratic lower bound.
 4. In every interval of $H\ge2$ positive integers, all except
-   $O((1+\log H)^6)$ starts have a path to at most
+   $O((1+\log H)^2)$ starts have a path to at most
    $(1-1/200000)x$ in $\le\lfloor\log_2 H\rfloor$ slots.
 
 All claims concern **existence** of a word. When taking an available
@@ -62,22 +63,24 @@ modulo 64 with $m\ge2$.
 
 ## Finite turn lemma
 
-At each of the following departures one of two things holds within
-the next **64** dates, allowing success also on the current date.
+At each of the following dates, within **64** further slots, some
+word from $X$ has multiplier at most $c$, or there is a new marker
+$r'=-1/2-L'$ at a strictly later date, with $L'\le1.25$ and the
+indicated lower bound. The word may also succeed on the current date.
 
-* Some word from $X$ has multiplier at most $c$.
-* There is a new marker $r'=-1/2-L'$ at a strictly later date,
-  with $L'\le1.25$ and the indicated lower bound.
-
-| Departure | Assumptions | Increase |
+| Case | Assumptions | Required if no success |
 |---|---|---|
-| Initial | $b=m$, $L=.50$ | $L'\ge L+.03$ |
-| Later | $b\ge6$, $.53\le L\le.55$ | $L'\ge L+.05$ |
-| Later | $b\ge6$, $.55\le L\le1.25$ | $L'\ge L+.15$ |
+| Initial | $2\le b=m\le13$, $L=.50$ | $L'\ge .53$ |
+| Initial | $b=m\ge14$, $L=.50$ | $L'\ge .65$ |
+| Departure | $b\ge6$, $.53\le L\le1.25$ | $L'\ge .65$ |
+| Departure | $b\ge6$, $.65\le L\le1.25$ | $L'\ge .84$ |
+| Departure | $b\ge6$, $.84\le L\le1.25$ | $L'\ge 1.09$ |
+| Either parity | $b\ge6$, $1.09\le L\le1.25$ | Success required |
 
 We need only select **one** such later marker. We do not claim
-monotonicity for all possible visits. All marker changes in this
-lemma take at least nine dates, as shown below.
+monotonicity for all possible visits. An increase in any of the
+first five rows takes at least nine dates. The last row is stronger
+than a ban on further changes. A long wait there is impossible.
 
 ### Proof using a finite table
 
@@ -89,10 +92,11 @@ $$
  q'=3^t q/2,\qquad
  W'=(3^t W-243N)/2,\qquad h'=(3^t h+243N)/2.
 $$
-At $j=0$ use only $v=1$, subsequently both choices. The checker
+At $j=0$ use only $v=1$ except in the last row. Subsequently use
+both choices. The checker
 chooses $N$ to keep $h$ small. The indicated return condition is
 exactly $L'=L-h/q$ in the required range, since the new marker
-is $r+h/q$. At $j>0$, $2^j h$ is an odd multiple of 243 by induction
+is $r+h/q$. Following a departure, at $j>0$, $2^j h$ is an odd multiple of 243 by induction
 from the first step. Thus $|h/q|\le.75$ at return requires $j\ge9$.
 
 Carry a list of *available* targets $3^eW+d$ at the current date,
@@ -125,8 +129,9 @@ first alternative. We may omit any of the higher targets.
   of length $m$ with multiplication count $A\le a_m+5$.
   Their parity decisions are valid on $X$ through date $m$.
   A signed endpoint $d$ gives $(A-a_m,d)$ since the difference
-  of endpoints is $3^{A-a_m}W$. For $m\ge14$, use only $(2,-1)$.
-  Indeed $3^{a_m+2}/2^m=9q_m>3c>q_-$ and $a_m+2\le m-3$,
+  of endpoints is $3^{A-a_m}W$. For $m\ge14$, use only $(e,-1)$
+  with $e=1$ on $q_m\ge.70$ and $e=2$ on $q_m\le.70$.
+  Indeed $3^e q_m\ge\min(2.1,3c)>q_-$ and $a_m+2\le m-3$,
   the last inequality holding at 14 and persisting. The unrestricted
   sufficient direction of [Clocks](../strict/Clocks.md) supplies
   the signed word. Its large-clock necessity estimate is unused.
@@ -139,7 +144,9 @@ closed. At a clock change, intersect the outward enclosure for
 $3^t q/2$ with $[c/3,c]$ for **both** $t$. Signed division by two
 rounds toward zero in C++, so subtracting one before dividing a
 lower numerator and adding one to an upper numerator enclose the
-result. The return test uses $-h_{\max}\ge\text{gain}\cdot q_{\max}$
+result. For the first five rows take gain at least the required new lower
+bound minus the **lower** edge of the $L$ interval, and at least
+$10^{-6}$. The return test uses $-h_{\max}\ge\text{gain}\cdot q_{\max}$
 and $-h_{\min}\le(1.25-L_{\max})q_{\min}$. The grid test bounds
 $h-qL$ using opposite endpoints. For positive $V$, the extrema of
 $2V/(3^e q)$ are enclosed using opposite endpoints once again.
@@ -156,24 +163,48 @@ updates check bounds before narrowing.
 
 ## Counting and length
 
-The consecutive lower bounds for $L$, starting from $1/2$, are
+Use the strongest applicable row. A long stationary interval can
+end at a departure, followed by a change in at most 64 dates. The
+lower bounds in the two cases are
 $$
-      .50,\ .53,\ .58,\ .73,\ .88,\ 1.03,\ 1.18 .
+\begin{array}{rcl}
+ m\ge14 &:& .50\to.65\to.84\to1.09,\\
+ m\le13 &:& .50\to.53\to.65\to.84\to1.09.
+\end{array}
 $$
-The second step also works for $L>.55$, which has the larger
-guarantee. No seventh increase is possible.
+After reaching $1.09$ no departure is needed for success. If later
+dates skip a level the bounds only improve.
 
-Suppose a class resists through $B\ge64$. If $m\ge B$ there is
-only the all-ones class. Otherwise keep the current marker while
-$W$ is even. At any departure by $B-64$ the lemma forces a new
-marker within 64 dates. The resulting history is specified by at
-most six departure dates and constant-size choices at each, since
-$r'=r+h/q$ is determined by the date, elapsed time and finite
-string of choices of $N$ (the clocks are fixed). After the last
-change, or from the start if there is none, the marker agrees with
-$X$ modulo at least $2^{B-64}$. This also holds if the last change
-itself lands after date $B-64$. Each history therefore allows at
-most $2^{64}$ classes. This proves the third claim.
+Suppose a class resists through $B\ge128$. If $m\ge B$ there is
+only the all-ones class. Otherwise keep each marker as long as
+$W$ is even. For a departure at or before $B-128$ apply the lemma.
+The last transition into $[1.09,1.25]$ would contradict resistance
+since it gives success within another 64 slots. Consequently only
+the first two changes are possible in the first row, or the first
+three in the second row, where the first departure date has only
+twelve possible values. Altogether there are **at most two free
+departure dates**. At each change there are only constantly many
+possible values of $r'-r=h/q$ for a given date, since the elapsed
+time is bounded, the clock is prescribed, and $N$ ranges over a
+fixed finite set.
+
+After the last such change, or from the start if there is none,
+the marker agrees with $X$ modulo at least $2^{B-128}$. This holds
+also if the change lands after $B-128$. Each history therefore
+allows at most $2^{128}$ classes, proving the quadratic upper bound.
+The lower bound from [Signed](../strict/Signed.md) applies even
+to the larger move set with no cap.
+
+For a 2-adic start that resists forever, apply the proof to each
+finite horizon. The initial $m$ is fixed unless the start equals
+$-1$. If a fixed marker is congruent to the start at all higher
+precisions, they are equal. Otherwise their discrepancy has a
+fixed valuation and the next departure date is fixed. Pass to
+an unbounded subsequence of horizons choosing the same next
+marker, possible since there are finitely many choices. After
+boundedly many such changes equality is forced. The resulting
+marker has denominator dividing a power of three. This proves the
+one-way classification without using an infinite positive lift.
 
 Now consider a positive integer $x$ in the specified class. A
 marker first attained at date $b$ and valid through date $d\le B$
@@ -185,9 +216,13 @@ $$
 The divisibility holds for $X$ and transfers to $x$. Thus
 $d-b<\log_2(x+2)$. For the initial $-1$, measure from date zero
 with numerator one. In particular if $m\ge B$ then $2^B\le x+1$.
-The at most seven stationary intervals and six changes, with at
-most 64 untested final dates, give
-$B<7\lceil\log_2(x+2)\rceil+448$ for any resistant $x$.
+At most three stationary intervals need this bound. For $m\le13$
+charge at most 13 separately for the initial interval. At most four
+changes cost at most $4\cdot64$, and at most 64 more dates are
+needed either for terminal success or at the final departure.
+Indeed every fixed marker differs from the positive start, so its
+departure must occur unless the available horizon ends first.
+Thus $B<3\lceil\log_2(x+2)\rceil+333$ for any resistant $x$.
 This proves the second claim.
 
 Stop a successful word at its first multiplier $Q\le c$. Its
@@ -210,8 +245,8 @@ c++ -std=c++17 -O3 -Wall -Wextra -pedantic Turns.cpp -o /tmp/turns
 /tmp/turns /path/to/slots.bin
 ~~~
 
-The run passed 9,823 initial nodes and 411 accepted later rectangles,
-using 161,465 later visits including subdivision attempts. Node totals
+The run passed 8,201 initial nodes and 882 accepted later rectangles,
+using 330,905 later visits including subdivision attempts. Node totals
 are diagnostics. Acceptance requires exhaustive branching on every
 accepted rectangle. This does not check the input file itself. Use
 the independent grid replay and the signed clock check first.

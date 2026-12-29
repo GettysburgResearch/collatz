@@ -16,7 +16,7 @@ using I = std::int64_t;
 using U = std::uint64_t;
 constexpr I D=10000000000LL, K=1000000, top=D*99999/100000;
 constexpr int P[]={1,3,9,27,81,243}, C=5, bound=64;
-constexpr I start=500000, base=530000, last=1250000, jump=150000;
+constexpr I start=500000, base=530000, last=1250000;
 U masks[200][180][243];
 
 void require(bool ok) {
@@ -51,7 +51,9 @@ using Bag=std::array<std::vector<int>,C+1>;
 struct Check {
     int x;                 // original start modulo 64
     int date=14;           // lower bound on the starting date
-    I gain=jump;           // required increase of L, in units 1/K
+    bool terminal=false;
+    I target=0;            // required new lower bound (later dates)
+    I gain=0;           // required increase of L, in units 1/K
     int local=0, budget=30000;
     U visits=0, returns=0, boxes=0;
     int depth=0;
@@ -103,7 +105,7 @@ struct Check {
         require(-122*D<=h.l && h.l<=h.h && h.h<=122*D);
         require(top/3<=q.l && q.l<=q.h && q.h<=top);
         if (j+date>=6 && grid(0,q,h,L,z)) return true;
-        if (j && -h.h*K>=gain*q.h && -h.l*K<=(last-L.h)*q.l) {
+        if (j && !terminal && -h.h*K>=gain*q.h && -h.l*K<=(last-L.h)*q.l) {
             ++returns;
             return true;
         }
@@ -118,7 +120,7 @@ struct Check {
         for (int t:{0,1}) {
             Interval nq{std::max(top/3,P[t]*q.l/2),std::min(top,(P[t]*q.h+1)/2)};
             if (nq.l>nq.h) continue;
-            for (int v=j?0:1;v<2;++v) {
+            for (int v=(j || terminal)?0:1;v<2;++v) {
                 int N=v;
                 auto cal=[&](I a){return P[t]*a+243*D*N;};
                 if (cal(h.l)>=243*D) N-=2;
@@ -133,7 +135,7 @@ struct Check {
     }
 
     // Start at m = v_2(x+1), which has prescribed low bits.
-    void first(int m) {
+    void first(int m,int level=0) {
         date=m;
         gain=base-start;
         local=0;
@@ -142,7 +144,11 @@ struct Check {
         Interval q{top/3,top};
         if (m==14) {
             // All m>=14. See Clocks.md for this return to -1.
-            z[2].push_back(-1);
+            gain=650000-start;
+            require(level==1 || level==2);
+            if (level==1) q.l=7000000000LL;
+            else q.h=7000000000LL;
+            z[level].push_back(-1);
         } else {
             require(2<=m && m<14);
             int a=0;
@@ -173,7 +179,7 @@ struct Check {
     void prove(Interval q,Interval L,int split=0) {
         local=0;
         budget=split<6?400:split<16?3500:30000;
-        gain=L.l<550000 ? 50000 : jump;
+        gain=std::max(I(1),target-L.l);
         if (visit(0,q,{0,0},L,{})) { ++boxes; return; }
         require(split<35);
         if ((q.h-q.l)*K>=(L.h-L.l)*D) {
@@ -196,12 +202,20 @@ int main(int argc,char **argv) {
         Check s{x};
         for (int m=2;m<=14;++m) {
             int mod=1<<std::min(m+1,6);
-            if ((x+1)%mod==(1<<m)%mod) s.first(m);
+            if ((x+1)%mod!=(1<<m)%mod) continue;
+            if (m==14) { s.first(m,1); s.first(m,2); }
+            else s.first(m);
         }
         std::cout<<x<<" initial nodes "<<s.visits;
         Check c{x};
-        c.prove({top/3,top},{base,550000});
-        c.prove({top/3,top},{550000,last});
+        I lower=base;
+        for (I new_lower:{650000,840000,1090000}) {
+            c.target=new_lower;
+            c.prove({top/3,top},{lower,last});
+            lower=new_lower;
+        }
+        c.terminal=true;
+        c.prove({top/3,top},{lower,last});
         std::cout<<", later nodes "<<c.visits<<", leaves "<<c.boxes
                  <<", depth "<<c.depth<<std::endl;
     }
