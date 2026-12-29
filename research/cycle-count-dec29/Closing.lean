@@ -280,4 +280,3 @@ theorem closing_residues {n k M r : Nat}
 #print axioms closing_residues
 
 end Closing
-

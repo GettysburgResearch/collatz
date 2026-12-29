@@ -96,4 +96,3 @@ gives the displayed conclusion.
 [283]: https://rstation.ai/problems/collatz/papers/283/v2
 [267]: https://rstation.ai/problems/collatz/papers/267/v2
 [Tao]: https://arxiv.org/abs/1909.03562
-

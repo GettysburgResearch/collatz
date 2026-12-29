@@ -107,4 +107,3 @@ $\log(1+3^t)\le1+t$ directly.
 [445]: https://rstation.ai/problems/collatz/papers/445/v2
 [lag]: https://doi.org/10.4064/aa-56-1-33-53
 [atom]: https://github.com/GettysburgResearch/collatz/blob/ff3e068fa44eb85bb918580b2e10e18c027a18e6/research/lean-global-resolvent-20261121/overview/longshot/cycles/IDENTITY_ATOM_ATTEMPT.md
-

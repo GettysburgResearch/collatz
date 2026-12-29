@@ -75,4 +75,3 @@ count of exceptional powers give the assertion. In particular
 the count is for a union over dimensions, chains and positions
 of the largest term. There is no count of possible rounded
 systems of inequalities in this proof.
-
