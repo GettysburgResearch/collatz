@@ -201,3 +201,12 @@ budget is then at least the improved threshold. The normalization
 bound in §3 did not require a special size guarantee on the
 adjustment. The schedule identity alone bounds its contribution.
 Accordingly §5 permits $M\le c'\log X/(\log\log X)^3$ as well.
+
+The further improvement in [Orders](../eliminate/Orders.md)
+permits every fixed $\kappa<2(1+\gamma)/(3\gamma)$, about
+$1.08728$, for $M\le n^\kappa$ in §1 and
+$M\le(\log X)^\kappa$ in §5. Choose $\beta$ in Orders with
+$\beta\kappa<1$. Then the adjustment costs $o(n)$ shortcuts
+and $O(\log^3(2n))$ odd departures. The rest of the proof
+is unchanged. The earlier ranges are retained to show the
+lighter hypotheses sufficient for each conclusion.
