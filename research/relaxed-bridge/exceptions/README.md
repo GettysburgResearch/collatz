@@ -95,6 +95,21 @@ implying positive failure density use the further renewal input.
   give tests for ordinary Collatz under the named inputs. The
   required vanishing or coverage is still open.
 
+## Ordinary escape without a density hypothesis
+
+* [Rivals](Rivals.md) compares an actual escaping trajectory with
+  the permanent score winners at equal shortcut times. On every
+  tail at least a third of the winners’ normalized gain comes from
+  odd launches no larger than the corresponding actual launch.
+  Replacing that actual path by successive class minima gives a
+  different alternative involving equal-count mergers.
+* [Coincidence](Coincidence.md) improves the sufficient lower speed
+  in [PR 252, Contact](https://github.com/GettysburgResearch/collatz/blob/d391e10ff369ff9de9fcc2c48b39e9e8284f5221/research/survival-mixing-20261220/CONTACT.md)
+  from $0.0566416\ldots$ to $0.0363216\ldots$ bits per shortcut
+  for the least unit launch and the permanent optimum to coincide
+  at positive lower density. The threshold concerns the least unit
+  launches in the successive classes. No such speed bound is known.
+
 ## Checks and points for review
 
 Run the following commands in this directory. They use only Python's
@@ -106,6 +121,7 @@ python -B check_adaptive.py
 python -B check_layers.py
 python -B check_count.py
 python -B check_half.py
+python -B check_rivals.py
 ~~~
 
 The first compares raw paths, packed labels and affine lifts. The
@@ -114,6 +130,7 @@ the multilevel comparisons and their reflection inequalities under
 both per-division caps. The fourth checks the closed mean against
 a numerical quadrature of the unsimplified collision density.
 The fifth checks the finite lattice color identity by exact fractions.
+The last checks finite inverse trees and the 17-step scalar comparison.
 
 Priority review points are simultaneous order and movement in
 [Layers §3](Layers.md), the uniform block estimate in
