@@ -5,6 +5,8 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <fstream>
+#include <string>
 #include <stdexcept>
 #include <vector>
 
@@ -189,9 +191,16 @@ void finish() {
     std::cout<<"All "<<X<<" start residues covered for all unit target residues. PASS\n";
 }
 } // namespace
-int main() {
+int main(int argc,char** argv) {
     initialize();
     arithmetic();
     solve();
     finish();
+    if (argc==2 && std::string(argv[1])=="--export") {
+        std::ofstream out("slots.bin",std::ios::binary);
+        for (const auto &cell:table) for (Bits v:cell)
+            for (int k=0;k<8;++k) out.put(char((v>>(8*k))&255));
+        out.close();
+        require(bool(out));
+    }
 }

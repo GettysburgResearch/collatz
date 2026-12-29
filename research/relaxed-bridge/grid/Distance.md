@@ -178,4 +178,4 @@ the finite table. The short list of ratios does not confer that
 freedom on a prescribed ordinary trajectory.
 
 [logs]: https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/well-spaced-integers.pdf
-[kerr]: https://ems.press/content/serial-article-files/25418
+[kerr]: https://ems.press/content/serial-article-files/25418#page=6

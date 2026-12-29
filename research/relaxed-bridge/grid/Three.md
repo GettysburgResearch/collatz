@@ -162,3 +162,24 @@ checker. It is not a Lean formalization.
 
 [price]: https://github.com/Leeham06972452/relaxed-collatz-conjecture/tree/a6790f95a53b4ff213d022bc57b35788e68a719a
 [crnjak]: https://github.com/lefttosolve2/open-math-agents/pull/368327
+
+## Independent finite replay
+
+To check the generated table as an untrusted witness, run the following
+with the executable from above and Python 3.10 or later. Run in a scratch
+directory to keep the exported table outside the checkout.
+
+```sh
+checker="$PWD/replay.py"
+scratch=$(mktemp -d)
+(cd "$scratch" && /tmp/collatz-slots --export && python3 -B "$checker" slots.bin)
+```
+
+The file contains a little-endian 64-bit mask per target residue,
+ordered by increasing $u$ cell, $v$ cell, then target residue.
+[replay.py](replay.py) checks the base by **last** blocks via
+$C'=(C-(3^k-1)2^{b-1})/3^k$. It uses rational corners, enumerates
+inverse residues directly, and checks both source lifts individually
+when no final block suffices. It also checks entrance. This replay
+passed on all 255,339,717 retained states. The table need not be stored
+or credited as a separate assumption.
