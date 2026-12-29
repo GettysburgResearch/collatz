@@ -12,16 +12,16 @@ to limit that price.
 Use the progressions and notation of [Late](Late.md), with $L$
 in place of $k$. Its estimate (1) holds uniformly for
 $$
-                         0\le v\le .09046,                         \tag{1}
+                         0\le v\le .09109,                         \tag{1}
 $$
 with the same additional saving .000005 and the same freedom
 of constant factors. Its survival estimate (2) holds with
-saving $.09047$ at the longer horizon $120L$.
-Consequently [Peak](Peak.md) holds through $H\le C 2^{.09046L}$,
-with $.92L$ as the high-probability
+saving $.09110$ at the longer horizon $180L$.
+Consequently [Peak](Peak.md) holds through $H\le C 2^{.09109L}$,
+with $.93L$ as the high-probability
 end of the excursion.
 
-We use [Octet](../tilted-compression/Octet.md) for the long
+We use [Sixteen](../tilted-compression/Sixteen.md) for the long
 horizon and its positive-length stopping case, plus
 [Omission](../tilted-compression/Omission.md) including
 its fixed-prime stride convention, and the ternary channel
@@ -34,14 +34,14 @@ with collision counts. We use entropy for both steps below.
 Write $\Delta_j=\gamma J_j-j$, $\gamma=\log_2 3$. Discard
 $x<2^{L/2}$ as in Late. While the lower floor holds, the
 logarithm of the true ratio is $\Delta_j+o(1)$ through
-$120L$ steps. Thus it suffices to bound, for each date
-$L\le N\le 120L$, the count with
+$180L$ steps. Thus it suffices to bound, for each date
+$L\le N\le 180L$, the count with
 $$
        \min_{i\le N}\Delta_i\ge-O(1),\qquad \Delta_N\ge vL-O(1).
                                                                     \tag{2}
 $$
 Later peaks and the survival estimate are already paid
-for by Octet (1).
+for by Sixteen (1).
 
 Partition up to $N$ at mesh $\delta L$ and cut each piece
 at a minimum of $\Delta$ on it, endpoints included.
@@ -49,9 +49,9 @@ Freeze lengths $\ell_i$, odd counts $h_i$, cuts and
 minimum conditions. Write $s_i=\gamma h_i-\ell_i$,
 $R_i=\max(s_i,0)$. A rising piece has $s_i\ge0$.
 If the rising pieces have combined length at least
-$1.82 L$, use the positive-length stopping case of
-Octet §1, since $\rho<1.82$ there. This gives a saving
-$.09047$, i.e. a count $O(2^{(1-.09047)L})$.
+$1.84 L$, use the positive-length stopping case of
+Sixteen §1, since $\rho<1.84$ there. This gives a saving
+$.09110$, i.e. a count $O(2^{(1-.09110)L})$.
 
 ## 2. Two choices of reference measure
 
@@ -122,9 +122,9 @@ from $d$ to $.504$ is taken only for such lists.
 ## 3. Where to stop and what to omit
 
 Measure all lengths and rises in units of $L$. Let $P$ be
-the total length of rising pieces. The case $P\ge1.82$
+the total length of rising pieces. The case $P\ge1.84$
 was covered above. Otherwise take row I when $P\le1.62$
-and row II when $1.62<P<1.82$.
+and row II when $1.62<P<1.84$.
 
 If $P\le r$, keep every rising piece. For row I add
 falling pieces as necessary to reach at least one unit
@@ -139,8 +139,8 @@ If $P>r$, first stop as soon as the rising length reaches
 $r$ and keep all rising pieces up to that date, of total
 rise $U$. Rounding errors in length are $O(\delta)$.
 The saving there is at least $br+sU$ up to the usual
-errors. If this is at least .09047 before errors, use this
-stop. Otherwise $U<(.09047-br)/s$. Return to the full date
+errors. If this is at least .09110 before errors, use this
+stop. Otherwise $U<(.09110-br)/s$. Return to the full date
 $N$ and delete falling pieces and the **least steep**
 rising pieces of that first list until the retained length
 is at most $r$ (with $O(\delta)$ rounding). There is enough
@@ -148,7 +148,7 @@ length in that first list since $P<2r$. Their omitted rise
 is at most
 $$
               U_{\rm del}\le
-            \left(\frac{P}{r}-1\right)\frac{.09047-br}{s}
+            \left(\frac{P}{r}-1\right)\frac{.09110-br}{s}
                                +O(\delta).
 $$
 Indeed their mean slope is at most the mean on the list.

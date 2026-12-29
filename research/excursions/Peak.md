@@ -21,7 +21,7 @@ $$
  P=\sup_{0\le j<D} T^jx/x ,
 $$
 using infinity for an empty hitting time.
-Uniformly as $H\to\infty$ with $H\le C\,2^{.09046k}$ for
+Uniformly as $H\to\infty$ with $H\le C\,2^{.09109k}$ for
 any fixed $C>0$,
 $$
              \boxed{\Pr(A<D)=\Pr(P\ge H)
@@ -33,7 +33,7 @@ $H$, with limiting tail $1/t$ at each fixed $t\ge1$.
 
 Put $z=\log_2 H,\ \gamma=\log_2 3,\ u=3\gamma/4-1,\ \alpha=1-\gamma/2$.
 Condition on $A<D$. Then with probability tending to one
-both clocks finish within $0.92 k$ steps, and
+both clocks finish within $0.93 k$ steps, and
 $$
  \left(\frac{A-z/u}{\sqrt z},\
         \frac{D-A-z/\alpha}{\sqrt z}\right)
@@ -146,10 +146,10 @@ the opposite of a new fair walk to cross $z+O_z$, with
 $O_z$ bounded, giving the second normal independently.
 In particular
 $$
-             .09046(1/u+1/\alpha)<.92,
+             .09109(1/u+1/\alpha)<.93,
 $$
 so with conditional probability tending to one the experiment
-ends before $0.92 k$. The event of a high crossing on the fair
+ends before $0.93 k$. The event of a high crossing on the fair
 experiment which fails to do so has probability $o(1/H)$.
 
 ## 4. Back to actual integers

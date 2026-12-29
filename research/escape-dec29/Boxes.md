@@ -19,8 +19,9 @@ $$
                |\gamma J_j(x)-j|\le\delta N
                   \qquad(0\le j\le LN).
 $$
-At any single date $D\ge LN$ there are at most $m^{.908}$ distinct
-pairs $(T^D(x),J_D(x))$ among the selected starts.
+Then **at most $m^{.908}$ starts** are selected. The same bound
+holds for the number of distinct pairs $(T^D(x),J_D(x))$ at
+any single later date $D$.
 
 In particular, suppose $k$ successive distinct states in
 positive integer dynamics satisfy
@@ -75,11 +76,14 @@ through stage $i$.
 
 It suffices to bound the count at $LN$ under the assumption of
 a common discrepancy bound $E_N=o(N)$ in place of $\delta N$.
-Indeed the pair evolves deterministically. Failure at arbitrarily
+Failure at arbitrarily
 large $m$ for every $\delta>0$ would give such a sequence for
 each fixed $L$, with counts larger than $m^{.908}$.
 
-Take one representative per pair at $LN$. Partition the dates
+Take one representative per pair at $LN$. This loses a factor
+$2^{o(N)}$ at most. Indeed when both $T^{LN}$ and $J_{LN}$ are
+fixed, formula (3) below shows that the diameter of the starts
+is $2^{o(N)}$, since $3^{J_{LN}}=2^{LN+o(N)}$. Partition the dates
 into consecutive blocks of length
 $$
           K=\lceil\sqrt{N(E_N+\log N)}\rceil
@@ -286,7 +290,7 @@ as checked by [check_boxes.py](check_boxes.py) in Python 3
 using rational arithmetic and integer powers. The script checks
 the finite constants only. The short final block costs $O(K)$.
 Use (4) with $\eta$ sufficiently small, taking account of the
-$2^{o(N)}$ loss in synchronizing paths. This proves the theorem.
+$2^{o(N)}$ loss in selecting representatives and synchronizing paths. This proves the theorem.
 
 For the orbit application we need only consider $k/\log M\to\infty$.
 Take $m=\lceil M^{1+o(1)}\rceil$ large enough to cover the good
@@ -305,14 +309,11 @@ division by two.
 Each window thus supplies at least $LN$ shortcut steps with
 $\max_{j\le LN}|\gamma J_j-j|=o(N)$ by telescoping logs in
 (3), or directly by summing the corrections
-$e\log(1+1/(3x))$ per step. The shortcut states at date $LN$
-are distinct across windows. In the inserted sequence every
-state identifies its next odd state, including itself if odd,
-and the number of halvings to get there. This gives uniqueness
-by distinctness on the odd clock. The theorem now bounds
+$e\log(1+1/(3x))$ per step. The starts themselves are
+distinct on either clock. The theorem now bounds
 $k-o(k)\le m^{.908}$, proving the application.
 
-This argument gives a count of possible images, with no
+This argument gives a count of possible starts, with no
 exclusion of a single path that grows indefinitely. A cycle
 with period between $M^{1/2-o(1)}$ and $M^{.908+o(1)}$ in a
 fixed but wide strip remains compatible with the estimates.

@@ -3,10 +3,10 @@
 **Explore · PROPOSED, SOURCE-QUALIFIED.** Write $T$ for ordinary
 shortcut Collatz, use binary logs, and put
 $$
-              a=.09047,\qquad a_0=.09046 .
+              a=.09110,\qquad a_0=.09109 .
 $$
 There are two ingredients. A quantitative first-passage estimate
-on comparable powers follows from [Octet](../tilted-compression/Octet.md).
+on comparable powers follows from [Sixteen](../tilted-compression/Sixteen.md).
 We then spend the weaker exponent of an **external** result over
 the remaining, possibly arbitrarily large, range.
 
@@ -39,7 +39,7 @@ by a polynomial in $\log R$ and no external passage law is needed.
 
 A start $x\in[2^m,2^{m+1})$ is called bad when it does not reach
 a value at most $2^{m-\lceil 10^{-8}m\rceil}$ by date
-$\lfloor 120m\rfloor$. There are at most
+$\lfloor 180m\rfloor$. There are at most
 $$
                           O(2^{(1-a)m})                             \tag{2}
 $$
@@ -47,8 +47,8 @@ such starts. Indeed, on a bad path, all logarithmic ratios to
 the starting value are at least $-10^{-8}m-2$ during this time.
 Replacing each odd update by multiplication by $3/2$ changes
 these logarithmic ratios by a total $O(m 2^{-(1-10^{-8})m})$.
-For large $m$ this implies condition (1) of Octet with its
-original tolerance $10^{-7}$ and horizon $120m$. Apply that
+For large $m$ this implies condition (1) of Sixteen with its
+original tolerance $10^{-7}$ and horizon $180m$. Apply that
 estimate. For comparison, the earlier [LAYER][layer]
 uses a horizon $300m$ to obtain $.08947$ for ordinary minima.
 Our main interest here is the bound for arbitrary sets in (1)
@@ -120,7 +120,7 @@ least $R$. The estimate remains valid for a marked set of
 count $O(Z^{1-\delta}\log(2Z))$ through height $Z$.
 Overcount by allowing all starts in the shell.
 
-* Dates later than $\lfloor120k\rfloor$ cost $O(R^{1-a})$
+* Dates later than $\lfloor180k\rfloor$ cost $O(R^{1-a})$
   starts by [Beyond §1](Beyond.md), with floor fraction $1/2$.
 * Encounters above $3R^{1+b}$ from date $k$ onward cost
   $O(R^{1-b-.000005})$ by [Beyond §1](Beyond.md). Before $k$
@@ -128,7 +128,7 @@ Overcount by allowing all starts in the shell.
   $3^{J_i}2^{-i}$ and maximal inequality, since the correction
   factor in §2 is at most $\exp(k/(3R))$.
 * For the remaining encounters use the fiber count with
-  $U=B=R$ and $H=\lfloor120k\rfloor$. This costs at most
+  $U=B=R$ and $H=\lfloor180k\rfloor$. This costs at most
   $O((k+1)^4 R^{(1+b)(1-\delta)})$, which is
   $O((k+1)^4 R^{1-b})$.
 
@@ -152,7 +152,7 @@ costs at most $\sum_{j\ge0} D(X/2^j)^{1-\delta}=O(X^{1-\delta})$.
 Sum the odd-source bound over the initial power of two. This
 proves (3) with constants depending on $D,\delta$.
 
-When $\delta/(2-\delta)\le .09046$ this power of $M$ is optimal
+When $\delta/(2-\delta)\le .09109$ this power of $M$ is optimal
 apart from the subpower factor. [SharpPassage, refinement A][sharp]
 constructs one support with bounded swaps of odd inputs yielding
 $\gg X M^{-b}$ disagreements even before first shortcut entry,

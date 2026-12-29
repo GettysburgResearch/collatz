@@ -16,7 +16,7 @@ first strict descent time and $P$ for the peak ratio before
 that descent under the shortcut. Define the data $W$ to be
 the entire parity word of departures up to the descent
 (length $D$), with one special symbol if the descent never
-occurs. For $H\to\infty,\ H\le C2^{.09046n}$, we have
+occurs. For $H\to\infty,\ H\le C2^{.09109n}$, we have
 $$
  \left\|\mathcal L(W,f(x)\mid P\ge H)
            -\mathcal L(W\mid P\ge H)\otimes\pi\right\|_{\rm TV}
@@ -47,7 +47,7 @@ There are two extensions.
 
 ### Proof
 
-Use $k=n,d=1$ in the original sample. Fix $.92<\theta<1$
+Use $k=n,d=1$ in the original sample. Fix $.93<\theta<1$
 and $h=\lfloor\theta k\rfloor$. Every individual length-$h$
 parity prefix gives exactly one residue class of $x$ modulo
 $2^h$. Since $d$ is odd, conditioning on it leaves a progression
@@ -114,7 +114,7 @@ completions of shorter prefixes. For the second, on the
 event of deciding before $(1-\delta)n$ the error contribution
 is at least $(\min(p,1-p)-o(1))$ times the probability
 of that decision. For the conditional experiment use a
-fixed $\theta>\max(1-\delta,.92)$ in the proof of (1).
+fixed $\theta>\max(1-\delta,.93)$ in the proof of (1).
 The joint law of the whole $\theta n$ prefix and the label
 on the high event is within $o(1)$ in total variation of
 the product with $\pi$. The same lower bound thus holds
