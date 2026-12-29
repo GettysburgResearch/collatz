@@ -38,6 +38,21 @@ modulus. This is a lower bound on selected families.
   ratios inside one basin. They are unbounded exactly when a
   slow tail above the typical clock has upper counting exponent
   one. The note keeps infinite times separate.
+* [Moderate](Moderate.md) obtains the fast-side first-visit
+  exponent and gives the leading quadratic coefficient on the
+  slow side. The slow estimate needs bounded first-visit ratios
+  for a fixed target. With a moving floor the estimates in §6
+  are unconditional under the earlier inverse-count inputs.
+* [Profile](Profile.md) obtains the corresponding empirical
+  parity frequencies and log heights. [Curvature](Curvature.md)
+  calculates the fixed-target count spectrum on the fast
+  side. It gives the quadratic term at the fair tilt under the
+  bounded-time hypothesis, with a different spectrum if that
+  hypothesis fails.
+* [Information](Information.md) bounds conditional information
+  fluctuations for independent additive digits. Its application
+  to geometric gaps still needs a variance estimate for the
+  block totals. No full-region absolute continuity is asserted.
 
 ## Two different questions
 
@@ -184,6 +199,7 @@ python -B check_rivals.py
 python -B check_lags.py
 python -B check_blocks.py
 python -B check_residues.py
+python -B check_profile.py
 ~~~
 
 The first compares raw paths, packed labels and affine lifts. The
@@ -194,8 +210,10 @@ a numerical quadrature of the unsimplified collision density.
 The fifth checks the finite lattice color identity by exact fractions.
 The sixth checks finite inverse trees and the 17-step scalar comparison.
 The seventh checks inverse gap words, trit laws and truncated heights.
-The last two check finite Fourier paths, legal source windows,
+The next two check finite Fourier paths, legal source windows,
 the coefficient intervals and the congruence construction.
+The last checks forward cuts, clipped gap weights, path reversal
+and the tail-rate identities.
 
 Priority review points are simultaneous order and movement in
 [Layers §3](Layers.md), the uniform block estimate in

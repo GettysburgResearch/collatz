@@ -240,3 +240,14 @@ $$
 Its absolute value is below the modulus for large $R$ since
 $k,k'=O(\log^3(2R))$. Therefore $j'-j=O(\log^3(2R))$ by
 nonvanishing of $P,Q'$. This is the required count.
+
+## 7. Local arithmetic checks
+
+Run `python -B check_postfix.py` here. On binary octaves
+zero through eleven it checks the affine equation and all
+parity codings. With deliberately short congruences it tests
+9,095 successful pairs, including 9,002 for which the recut
+at $l=M$ lies in the same word. It also tests 21,543 rational
+moment terms in [SmallRepresentatives](SmallRepresentatives.md)
+at $s=2$, $p=0,1,2$. These verify local identities and
+inequalities independently of the asymptotic probability bounds.
