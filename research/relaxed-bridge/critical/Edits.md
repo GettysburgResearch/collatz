@@ -7,6 +7,11 @@ one test in which the entire early schedule may be optimized
 after seeing the launches. It does not force a specified
 exceptional integer to admit any ordinary shortcut repair.
 
+**Strongest form.** Section 4 allows different schedules and
+budget pairs for each launch. Only the maximum product in
+(1) needs to be controlled. It also proves a sharp estimate
+before the almost sure passage.
+
 ## 1. Statement
 
 For almost every $u\in[1,2)$ use the $m$ nested launches
@@ -107,18 +112,106 @@ $K(h+K)\le\delta m/\log\log m$. Even these common bounds
 leave at least $(1-p)/2$ of all launches unrepairable for
 all sufficiently large $m$.
 
-A version allowing different budget pairs at each index holds
-under the stronger condition
+
+## 4. The product bound alone suffices
+
+Here the budget pair may vary **at each index** under the
+same product restriction. In fact measure the cost of a
+schedule by
 $$
-            \max_s K_s(h_s+K_s)
-                 =o\!\left(\frac{m}{(\log m)^2\log\log m}\right).
+                 b=k(d+k)
 $$
-In (2) use one flag for the union over all rounded pairs
-whose product is at most four times a **dyadic** threshold.
-For each dyadic $h$ only the largest permitted $K$ matters,
-by monotonicity, so the expectation bound loses a factor
-$O(\log m)$. The stronger condition absorbs this loss.
-There are only $O(a)$ thresholds up to $r$ to include in
-Borel–Cantelli. This proves the claim. These logarithmic
-losses are sufficient conditions for one nested sample. No
-claim of sharpness for this sample is made.
+where $k$ is its actual number of violations, $d$ the last
+edited slot, with cost zero for the ordinary path. For a fair
+$r$-bit launch let $P^*(r,B)$ be the probability that some
+schedule of cost at most $B$ is unmerged in grade or state
+at slot $r$. Consider edits only through $r$. For $B\ge2$,
+$$
+                   P^*(r,B)\asymp\min(1,\sqrt{B/r}).              \tag{3}
+$$
+The lower bound follows from Window (2) with one violation
+through $\min(r,\lfloor B\rfloor-1)$. For the upper bound
+assume $r>C_0B$ with $C_0$ sufficiently large.
+
+Group positive costs by rounding $k$ up to a power of two $K$,
+so $K\le2\sqrt B$ and $d\le h_K=\lceil 2B/K\rceil$.
+Use the whole family with budget $K$ through $h_K$. As in
+[Window §4](../exceptions/Window.md), put
+$$
+  u_K=\lceil h_K/K\rceil,\qquad W_K=\lceil\sqrt{u_K}\rceil,\qquad
+  H_K=Ku_K,\qquad t_K=H_K+\lceil C_1 K\rceil.
+$$
+Allow edits even through $H_K$ and then continue ordinarily
+for the remaining $\lceil C_1 K\rceil$ steps to $t_K$.
+Here $K W_K\asymp\sqrt B$ and $t_K\asymp B/K$ uniformly.
+Constants may depend on the absolute $C_1$ from Window.
+
+A label is the adjusted grade $p$ and the affine intercept
+on the remaining tape. Use the cost $M$ and grade span $D$
+from Window §2. At date $t_K$ add this entire family to one
+list which already contains the ordinary path. Between such
+additions continue every active label ordinarily. Always
+merge duplicates. Window §4 gives for the arriving list
+$$
+                 \mathbb E M_K\ll K W_K\ll\sqrt B .
+$$
+Also the expected maximum of $|p-t_K/2|$ **over all arriving
+lists** is $O(\sqrt B)$. Indeed at $H_K$ the expected
+exponential cell charge is at most $W_K e^{CK}$ by Window §4.
+A deviation larger than $z\sqrt B$ costs at least
+$W_K\exp(c zK-O(1))$ in this charge. For sufficiently large
+$z$ the probability bound $C e^{-c' z K}$ sums over dyadic
+$K$ with exponential decay in $z$. The extra ordinary steps
+change the deviation by at most $O(K)=O(\sqrt B)$.
+
+Run the list up to $U=\lceil C_2 B\rceil$ chosen to contain
+all arrival dates and with $U\le r/2$. Put
+$$
+        S=\max_{t\le U,\ p\ {\rm active}}|p-t/2|,\qquad
+                           L=\mathbb E S/\sqrt B.
+$$
+The ordinary contraction in Window (5) with unit weights
+gives, at every date,
+$$
+                  \mathbb E M_t\ll\sqrt B(1+L).
+$$
+Indeed at most $1+2S$ grades are occupied and only boundedly
+many families can arrive at one date, since $t_K\asymp B/K$
+for dyadic $K$. Iterate the contraction adding the expected
+arrival costs. No independence between lists is used.
+
+For each aligned dyadic interval $[s,s+l]\subset[0,U]$ with
+$s\ge l$ test ordinary increments only for labels which also
+had an active ordinary history on $[s-l,s]$. By Window (4)
+the expected number at $s$ is
+$O(1+\sqrt{B/l}(1+L))$. The candidate list is determined
+by the prefix through $s$, so the next $l$ increments on
+each candidate have a binomial total. Exactly the union
+bound of Window (7) with at most $U/l$ intervals of this
+length gives, outside probability $e^{-z}$, $z\ge0$, a
+simultaneous centered increment bound
+$$
+             C\sqrt{l(1+\log(1+L)+\log(U/l)+z)} .
+$$
+Along any active path from its list's arrival to any date,
+take maximal dyadic intervals with the preceding interval
+also inside this path segment, as in Window §3. They cover
+all but the first step, with boundedly many per length on
+this one ordinary segment. Summation over lengths costs
+$O(\sqrt{B(1+\log(1+L)+z)})$. Duplicate removal loses no
+continuation. Including the maximum deviation on arrival
+and taking expectations gives
+$$
+                  L\ll1+\sqrt{\log(1+L)},
+$$
+hence $L=O(1)$. We have $\mathbb E(D_U+M_U)\ll\sqrt B$.
+Apply Window (4) once to the remaining $r-U$ steps, keeping
+the ordinary path in the list. This proves (3).
+
+In §2 use the flag of (3) directly, with dyadic upper
+thresholds for $B$. This proves all the conclusions with
+**any** individual schedules satisfying
+$\max_s k_s(d_s+k_s)=o(m/\log\log m)$, and the corresponding
+small-fixed-constant obstruction of §3. The logarithm of
+the logarithm enters in the almost sure passage, with no
+claim it is necessary.

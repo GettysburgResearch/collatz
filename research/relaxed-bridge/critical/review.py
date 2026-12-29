@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 CHECKS = (
     "check_arc.py",
     "check_cells.py",
+    "check_edits.py",
     "check_experiment.py",
     "check_records.py",
     "check_sparse.py",
