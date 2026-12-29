@@ -148,7 +148,8 @@ def main():
     assert 2**1584962 < 3**1000000 < 2**1584963
     assert 2**459431 * 8**1000000 < 11**1000000 < 2**459432 * 8**1000000
     d, a, w = 2 * gamma - 3, 8 - 5 * gamma, v + gamma - 2
-    assert 0 < w + 2 * eps < a - 5 * eps and 2 * a < d
+    assert 0 < w < w + 2 * eps < a - 5 * eps and 2 * a < d
+    assert v + eps < gamma - 1
     frequencies = [d - 2 * a + 12 * eps, a - w, w + 2 * eps]
     total = F(0)
     for idx, freq in enumerate(frequencies):

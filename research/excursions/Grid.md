@@ -186,3 +186,12 @@ $\mathcal D_{h-1}(Lu-CG)$ tends to $\int(Lu-CG)_+$ for each $C$,
 which tends to zero as $C$ increases. This proves (4).
 
 [density]: https://github.com/GettysburgResearch/collatz/blob/735897e4fb16f4d3f71b384c94b79c97a8bb320c/research/pursuit-20261211/arithmetic/DENSITY.md
+
+## Finite arithmetic
+
+[Grid.lean](Grid.lean) proves the inverse formula of §1 with
+independent prescribed halving count. It also proves that
+the parity word on a fixed odd grid distinguishes residues
+and that the two alternating words identify precisely the
+numerators $b,2b$ below the modulus when both fit. The continuous
+input and the passage to limits are outside these Lean statements.

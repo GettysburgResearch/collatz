@@ -82,7 +82,7 @@ def main():
         coeffs = [(1 - tau) / 2, a / (2 * s)] + [b / 2 for b in coeffs[1:]]
     total = sum(w * c for w, c in zip(coeffs, costs))
     print(coeffs, total, float(total))
-    assert total < F(908, 1000)
+    assert total < F(90789, 100000)
 
 
 if __name__ == "__main__":

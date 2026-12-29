@@ -61,8 +61,9 @@ A bad start has at least $(k-1)/\log_2(3+1/C)$ odd departures
 in its first $k$ steps, by multiplying the step ratios.
 The first $k$ parities are a permutation on each full $k$-bit
 octave. Indeed the two lifts differing by $2^i$ have the
-same first $i$ departures and their outputs differ by an odd
-power of three or by one. This proof works for every odd $b$.
+same first $i$ departures and their outputs differ by $3^j$,
+where $j$ counts the odd departures among those $i$. This
+is odd for every $j$, and the proof works for every odd $b$.
 Thus a binomial tail bounds the number of bad starts on the
 octave by $O(2^{\theta k})$. Here $1/C=O(1/k)$ on this range
 and the entropy function has bounded derivative near $1/\eta$.
