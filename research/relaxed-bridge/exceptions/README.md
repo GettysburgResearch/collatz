@@ -115,6 +115,26 @@ implying positive failure density use the further renewal input.
   restrictions that a negative launch stays negative and a smaller
   odd-phase launch can be pulled back along two odd steps.
 
+## Counting launches on a hypothetical escape
+
+[Lags](Lags.md) extends the proposed [PR 248, Fourier (20)](https://github.com/GettysburgResearch/collatz/blob/b352f7e78bb61331ebe6f831968a3d899f47403c/research/complexity-20261220/strike/FOURIER.md)
+from small speeds to the full possible range and to simultaneous
+clock constraints. Write $\lambda$ for the lower growth in bits
+per odd phase of the least odd unit there. With
+$\gamma=\log_2 3$, $\sigma=\gamma-\lambda$ and $s$ solving
+$2^{\sigma s}=3(2^s-1)$, the proposed upper counting exponents are
+$s$ at fixed odd phase and $s\sigma/\gamma$ at fixed shortcut
+index. The matching limsup bounds use different inputs.
+
+* [Cone](Cone.md) proves the uniform inverse estimate used in
+  the upper bound, using the trit argument from PR 248.
+* [Supply](Supply.md) proves the needed absolute continuity by
+  a carry entropy estimate. The lower word counts additionally
+  use the supplied-state theorem of Weaver 127 v1.
+* If the fixed odd-phase exponent is below $0.8983392\ldots$,
+  the speed hypothesis in Both follows. An exponent of one is
+  possible in the formula and does not imply positive density.
+
 ## Checks and points for review
 
 Run the following commands in this directory. They use only Python's
@@ -127,6 +147,7 @@ python -B check_layers.py
 python -B check_count.py
 python -B check_half.py
 python -B check_rivals.py
+python -B check_lags.py
 ~~~
 
 The first compares raw paths, packed labels and affine lifts. The
@@ -135,7 +156,8 @@ the multilevel comparisons and their reflection inequalities under
 both per-division caps. The fourth checks the closed mean against
 a numerical quadrature of the unsimplified collision density.
 The fifth checks the finite lattice color identity by exact fractions.
-The last checks finite inverse trees and the 17-step scalar comparison.
+The sixth checks finite inverse trees and the 17-step scalar comparison.
+The last checks inverse gap words, trit laws and truncated heights.
 
 Priority review points are simultaneous order and movement in
 [Layers §3](Layers.md), the uniform block estimate in
