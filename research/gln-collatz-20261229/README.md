@@ -37,3 +37,14 @@ the entire first pass. The main mathematical questions are as follows.
 The Lean files cover transport and one carry lemma under explicit hypotheses.
 The computational tables and asymptotic proofs have separate evidence levels.
 All parts remain exploratory. No registry or reviewed result is changed.
+
+## Independent source routes
+
+* [Codes, orbits and positivity](geometry/SourceRoutes.md) traces the
+  separation and simultaneous power estimates behind the Weil bound.
+* [Arithmetic intersections](intersections/SourceMap.md) compares the
+  shtuka constructions and isolates the inequivalence requirement for
+  charging separate crossings.
+* [Compact digit machines](independent/CompactMachines.md) applies a
+  p-adic automata construction to finite-valued observables and records
+  the representation problem left open.
