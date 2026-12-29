@@ -91,6 +91,22 @@ the following alternatives.
   with the running minimum of the centered cost walk, up to
   $o(\sqrt n)$ in mean absolute error.
 
+In **both** cases [CriticalAverage](CriticalAverage.md)
+proves the almost sure identity under Haar
+$$
+  \frac1{\log N}\sum_{n=1}^N\frac{F_n}{\sqrt n}
+       \longrightarrow \frac{\sqrt{2/\pi}}{\sigma}D ,
+$$
+where $\sigma$ is the standard deviation of $-\log(3p_g)$
+under the critical gap probabilities $p_g$.
+[CriticalProfile](CriticalProfile.md) gives the corresponding
+terminal cost profiles after division by $\sigma\sqrt n$,
+Rayleigh for the additive masses and Maxwell for the derivative
+masses, multiplied by their respective limiting total masses.
+In the positive case recurrence also gives uniqueness up to
+scale among all nonnegative, finite almost everywhere solutions
+of the critical equation on the units.
+
 The finite conditioning test of [CriticalInformation §5](CriticalInformation.md)
 is equivalent to deciding between these two cases. Absolute
 continuity alone would still leave the size of the largest

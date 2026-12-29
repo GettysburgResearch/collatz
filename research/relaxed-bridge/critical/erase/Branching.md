@@ -169,4 +169,122 @@ $2^{O_\epsilon(n^\epsilon)}$ bit cost. Neither construction gives
 a certified bound at a particular finite date without
 quantifying the asymptotic inputs.
 
+
+For $L_n$ alone, direct randomized sampling with launch
+weights proportional to $1/x$ also works, by the bounded
+cap. For instance draw an octave uniformly among $n$
+octaves and then a uniform integer $x$ in the chosen
+octave, correcting by the ratio of its lower endpoint
+to $x$. A further result of §§1–3 is uniform
+control at **specified endpoints**, where sampling
+positive launches directly can be expensive. In particular
+$yH(y)$ on units is bounded below by a fixed positive
+constant. Thus §1 with the uniform convergence of Flux
+gives relative error $t^{-B}$ there too, using slack
+in the power, even for very large $y$.
+
+## 5. Counting and sampling first visits at a prescribed grade
+
+Fix $b>0$ prime to three and constants $B,D>0$. Consider
+the finite row
+$$
+   \mathcal A_{m,j}=\{x\ge1:\tau_b(x)=m,\ Q_m(x)=j\},
+   \qquad |j-m/2|\le D\sqrt m,\qquad R=2^m/3^j .
+$$
+For all sufficiently large $m$ there is a randomized
+polynomial bit cost algorithm estimating its size to
+relative error $m^{-B}$ except with probability at most
+$m^{-B}$. There is also a polynomial cost sampler with
+total variation distance at most $m^{-B}$ from the
+uniform law on the row, counting failure as an extra
+symbol. These are asymptotic claims with constants
+depending on $b,B,D$.
+
+First observe
+$$
+                |\mathcal A_{m,j}|/R\gg_{b,D} m^{-1/2}.           \tag{2}
+$$
+Use cutoff $L\ge\max(2,b)$ satisfying Flux (4). The
+preceding estimates on records ending above $L$ still
+apply. Choose the least $r$ with $y=2^r b>L$. Then $y$
+is a unit terminal, its first visit to $b$ takes $r$
+even steps, and any incoming strict record to $y$ at
+date $m-r$ and grade $j$ produces a member of the row.
+The sum of $1/x$ on these incoming records is
+$\gg_{b,D} m^{-1/2}$.
+
+Indeed unroll the grade recurrence of Flux (7) as in
+Centering §3. With $h=m-r$, an insertion at any fixed
+time $i$ is smoothed by $h-i$ fair bits. By the binomial
+local limit theorem each fixed inserted atom contributes
+its mass times
+$\sqrt{2/(\pi h)}\exp(-2(j-h/2)^2/h)+o(h^{-1/2})$
+uniformly in the specified range, with the atom's mass
+also multiplying the error. Insertions through $h/2$
+are dominated after multiplication by $\sqrt h$ by
+a constant times their summable total variation. Later
+ones are negligible by the superpolynomial decay.
+The resulting coefficient is $H(y)>0$. Each such $x$
+has $x/R\gg_b1$ by Flux (6), proving (2).
+
+
+Now sample uniformly from $[1,\lfloor Rb\rfloor]$ in
+the integers. Every member of the row is in this range
+by the ordinary product formula. Its test is exact and
+costs polynomial time by simple forward iteration.
+By (2) the acceptance probability is $\gg_{b,D} m^{-1/2}$.
+Repeat independently, stopping after a sufficiently
+large polynomial number of trials. The first accepted
+launch is exactly uniform conditional on acceptance.
+The empirical acceptance frequency times $\lfloor Rb\rfloor$
+gives the count estimate by Chebyshev's inequality, again
+with sufficiently many trials.
+
+### A direct alternative for strict records
+
+Even when the prescribed endpoint $y>2$ is arbitrarily
+large, we can sample **strict records** at central grades
+for a unit $y$ in time polynomial in $m+\log y$.
+The same relative counting and total variation errors
+apply, uniformly in these units. The local limit argument
+above applies with $h=m$ and $yH_m$ in place of the
+incoming weight, uniformly by Flux (7). Its coefficient
+$yH(y)$ is bounded below on units. By Flux (6) all
+launches satisfy
+$$
+          \max\{c_0 Ry,R(y-C_0)\}\le x\le Ry
+$$
+for fixed explicit positive constants, by bounding the
+finite geometric sum of reciprocal states. One may
+take $C_0=100$ and $c_0=2^{-100}$ at cutoff 2 by Flux
+(5)–(6), since $\kappa=(10/3)^{11/20}/2<0.98$.
+Thus there are $\gg_D R/\sqrt m$ launches at the grade
+in an interval with $O(R)$ integers. Use the same
+uniform proposal restricted to this interval.
+
+In fact this gives a short alternative to §§1–3 even
+away from central grades for **additive** error. Loop
+over the $O(m)$ grades with $11m-20j>0$, so $R\ge1$.
+On each proposal return zero for a failed record or
+grade test. Otherwise return the interval cardinality
+times $y/x$. The latter is uniformly bounded since
+$x\ge c_0 Ry$. Sum these unbiased estimates and average
+independent repetitions. This attains the same additive
+guarantee as §1 with no tree. In all these direct
+algorithms one can limit the work for unbiased uniform
+integer draws by a polynomial and charge any excess
+to the allowed failure probability. Thus the branching
+construction gives a second method that shares prefixes
+of inverse paths across different depths. Polynomial
+sampling of a single row does not require it.
+
+## 6. Finite checks
+
+[check_branching.py](check_branching.py) compares exact inverse
+trees with the direct interval proposals at six endpoints,
+including two above $3^{45}$, at depths 7 and 10. All
+142 strict records agree. An illustrative cutoff $K=2$
+would discard 38, each with the required gap from §2.
+These finite checks give no asymptotic error estimate.
+
 [flux]: https://github.com/GettysburgResearch/collatz/blob/cf9f7e5d031bddf0421be739c2875e351c571cb2/research/inverse-circuits-20261220/records/FLUX.md
