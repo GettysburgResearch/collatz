@@ -169,3 +169,23 @@ recovers densities. See Clocks for the precise comparison.
   every odd height is at most 5.64 M. The latter applies even with
   unbounded outliers. The cycle application needs a separate period
   lower bound. Each note specifies its arithmetic hypotheses.
+
+## Synchronized comparisons
+
+* [Peak](winners/Peak.md) shows that either the permanent winners
+  follow one another under the odd map or a largest loss forces
+  two edges reversing order. The halving counts can differ by only
+  0, 1 or 2 at such a maximum. [Envelope](winners/Envelope.md)
+  interpolates the prices. [Extensions](winners/Extensions.md)
+  realizes all three possibilities past any finite test depth,
+  changing the launch. [Floor](winners/check_floor.py) adapts
+  PR 228 and checks ordinary descent through $2^{22}$.
+* [Green](geometry/Green.md) and [Scalar](geometry/Scalar.md) answer
+  the unmarked question of OneTrit §5. One signed trit suffices,
+  retaining the clocks. The positive discrepancy exceeds .07/M
+  for any failing component with minimum M. This is a lower bound
+  under failure. The matching upper is open.
+* [Pair](independent/Pair.md) and [All](independent/All.md)
+  study algebraic independence of generating series under binary
+  dilations in characteristic three. The latter works with any
+  finite number of distinct dilation indices.

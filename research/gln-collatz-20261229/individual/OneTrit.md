@@ -211,10 +211,11 @@ height. Thus $D_C(2)<0$ at this class. No cancellation with
 a cycle can occur there. Compare the different positive total
 in [PR 246, Increments][inc], with the correction in the weight.
 
-On a cycle this height is infinite. I have no proof that the
-unmarked harmonic trit alone detects every nonstandard cycle.
-The extra binary question in (11) resolves that issue for
-the modified test. Merely replacing the total clock by a
+On a cycle this height is infinite. The minimum argument
+breaks down. [Green](../geometry/Green.md) and the stronger
+[Scalar](../geometry/Scalar.md) answer this question for cycles
+using a separate renewal estimate. The extra binary question
+in (11) gives an alternative with no need to keep endpoint rows. Merely replacing the total clock by a
 class modulo the period of a candidate cycle does not justify
 a positive minimum or absolute convergence of the harmonic
 mass in one such class.
