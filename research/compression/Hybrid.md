@@ -110,7 +110,7 @@ ranges are skipped with $r=0$.
 
 For fixed $b$ skip also any part on which
 $\int_I |F'-v|>\zeta/(Bb)$ with $\zeta=b^{-2}$.
-Their fraction tends to zero as $B\to\infty$ because the
+Set $r=0$ on these additional skips too. Their fraction tends to zero as $B\to\infty$ because the
 piecewise averages converge in $L^1$ to $F'$.
 On every other part each block of length $\ell$ has odd count
 $q$ and maximum suffix excess $P$ satisfying

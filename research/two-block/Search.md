@@ -9,6 +9,40 @@ coordinate $M-1$. We use the floor coordinate $M$ throughout.
 
 ## The finite result
 
+For $2\le M<2^{180}$ there is exactly **one** start surviving
+90 aligned pairs and **none** surviving 91. Its ordinary odd
+launch $2M-7$ is
+
+    2734692969769644183646309652001309860092561782096704633
+
+The [full run log](H180.txt) gives counts and least starts by
+**exact** duration from 78 onwards. These are the corresponding
+cumulative counts and minima, including the entries overlapping
+the comparison in the next section.
+
+| required pairs | starts in this box | least $M$ |
+|---:|---:|---:|
+| 85 | 1,033 | 390969783458548687577724344541100016875774565447801 |
+| 86 | 258 | 3612231423092690366171444289046368049025785586798649 |
+| 87 | 63 | 14698825847075149554772767831055523247385445018526152 |
+| 88 | 12 | 14698825847075149554772767831055523247385445018526152 |
+| 89 | 2 | 1157209155361804814959071635427460321790047123135568960 |
+| 90 | 1 | 1367346484884822091823154826000654930046280891048352320 |
+| 91 | 0 | — |
+
+Each reported minimum is below the search cap, hence is
+also the unrestricted minimum for that duration assuming
+the enumeration. The least start surviving 87 already
+survives 88. At 91 we obtain only a lower bound.
+The endpoints $2^{180}$ and $2^{180}+1$ last 61 and 60 pairs,
+so the same counts hold for the corresponding translated upper
+boundary. [witness.py](witness.py) independently replays all
+the printed minima in **ordinary** Collatz, including the odd
+endpoint requirement and the next failing triple. This checks
+the witnesses separately from the exhaustive claim.
+
+### First run
+
 For $2\le M<2^{160}$, there are exactly **six** starts with 79 good
 digits and **none** with 80 good digits. The least attaining 79 is
 
@@ -28,12 +62,13 @@ cannot exclude a later entrance into the pattern above the range.
 
 Plasma AI's independent [December 28 computation][p86] also uses
 a four-list search. Its depth-dependent ceiling-height box extends
-through depth 86, beyond our first run. Its $h$ equals $M-1$ here.
+through depth 86, beyond our first run. Our second run reproduces
+their minima at depths 85 and 86 and goes through depth 90. Its $h$ equals $M-1$ here.
 Thus its quoted minima at depths 85 and 86 predict floor heights
 390969783458548687577724344541100016875774565447801 and
 3612231423092690366171444289046368049025785586798649.
 
-[p86]: https://github.com/plasma-ai/collatz/blob/main/wiki/theory/models_computation/L16223_two_block_heights_through_depth_86/_index.md
+[p86]: https://github.com/plasma-ai/collatz/blob/71b53079bf1e9524b1e8b6272414136e5109a76c/wiki/theory/models_computation/L16223_two_block_heights_through_depth_86/_index.md
 
 At $H=110$ the code returns two starts with duration 54 and none
 longer. The least $M$ is 38633279397296859081032073729416.
@@ -131,7 +166,11 @@ is $O(2^{P+\lceil K/4\rceil})$. The number of matches and peak occupancy
 of a partition are data dependent. No distributional assumption goes
 into coverage. At $H=160$ both streams have $2^{32}$ items.
 1,047,519 candidates reached exact replay, of which 1,047,348 were
-nontrivial starts in the box.
+nontrivial starts in the box. At $H=180$, both streams have
+$2^{36}$ items and 16,824,815 projected matches reached exact
+replay, leaving 16,775,674 nontrivial starts with 78 good digits
+or more. The second run used 110 minutes of wall time in the
+shared environment.
 
 ## Replay
 
@@ -141,6 +180,8 @@ From this directory with GCC, OpenMP, GMP and 64-bit unsigned long
     g++ -O3 -std=c++20 -fopenmp binary.cpp -lgmpxx -lgmp -o /tmp/binary
     python -B check_search.py /tmp/binary
     OMP_NUM_THREADS=5 /tmp/binary 160 64 12 0
+    OMP_NUM_THREADS=5 /tmp/binary 180 72 15 2
+    python -B witness.py
 
 [The small cross-check](check_search.py) uses exact two-list interval
 search directly at $K+D$, without the 64-bit projection or extension
