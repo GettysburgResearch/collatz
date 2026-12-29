@@ -24,6 +24,10 @@ suffice to finish. We have no proof of that upper bound.
 
 [Split](counts/Split.md) separates cycles and escapes with the
 same trit weight on opposite sides of the exact line $3^k=2^t$.
+[Persistent](counts/Persistent.md) shows one infinite cutoff path
+works for all sufficiently long horizons. For a given nonstandard
+cycle slope the path may have eventually periodic increments.
+These refinements use the joint estimate in PR 237.
 [Routes](Routes.md) records approaches set aside and the elementary
 dynamic program for the remaining maximum. The three independent
 indices are [geometry](geometry/README.md),
