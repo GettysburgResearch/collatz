@@ -210,3 +210,9 @@ $\beta\kappa<1$. Then the adjustment costs $o(n)$ shortcuts
 and $O(\log^3(2n))$ odd departures. The rest of the proof
 is unchanged. The earlier ranges are retained to show the
 lighter hypotheses sufficient for each conclusion.
+
+The split in [Mixed](Mixed.md) and the randomized offsets of
+[Offsets](Offsets.md) raise this to every fixed $\kappa<3/2$,
+using exactly the same substitution with $2/3<\beta<1/\kappa$
+for positive $\kappa$. The offset choices can be fixed in the
+adjustment before the target and shortcut clock are given.
