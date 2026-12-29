@@ -6,6 +6,11 @@ ternary address. It does not assert singularity of either marginal.
 There is no transfer of a generic assertion to the distinguished
 integer starts.
 
+[PR 252, Solenoid][prior] already establishes the joint
+and projected singularity by tape decoding and disjointness
+under powers of three. Here we give a different proof using
+volume and the affine word pairs, without a decoding input.
+
 ## 1. Joint law
 
 Let $G=\mathbb R\times\mathbb Z_3$, with Haar measure $m$ given by
@@ -118,3 +123,5 @@ particular singularity alone gives no decay of the critical
 ordinary moment.
 
 [off]: UniversalOffsets.md
+
+[prior]: https://github.com/GettysburgResearch/collatz/blob/d391e10ff369ff9de9fcc2c48b39e9e8284f5221/research/survival-mixing-20261220/SOLENOID.md

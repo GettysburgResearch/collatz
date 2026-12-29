@@ -8,6 +8,12 @@ address ternary alone. Here the address is joint, and even its
 image in a compact quotient will recover the entire fair tape.
 No exceptional positive integer is excluded.
 
+[PR 252, Solenoid][prior] already proves joint and quotient
+tape decoding, separation (2) and the binomial mixture (3)
+via a fair-tape pair estimate. We give an arithmetic route to
+these results using (1), then develop the common infinite
+measure model and its translation and exactness properties.
+
 ## 1. Statement
 
 Write $G=\mathbb R\times\mathbb Z_3$ and embed dyadic rationals
@@ -268,3 +274,5 @@ critical moment.
 [off]: UniversalOffsets.md
 [sing]: Singular.md
 [green]: https://github.com/GettysburgResearch/collatz/blob/b352f7e78bb61331ebe6f831968a3d899f47403c/research/complexity-20261220/strike/GREEN.md
+
+[prior]: https://github.com/GettysburgResearch/collatz/blob/d391e10ff369ff9de9fcc2c48b39e9e8284f5221/research/survival-mixing-20261220/SOLENOID.md
