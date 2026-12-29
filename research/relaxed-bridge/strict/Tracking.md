@@ -181,3 +181,43 @@ site-restricted path, including at the sparse thresholds proposed in
 The result controls the rate of descent on the approach to the floor.
 Neither a universal landing at a fixed target nor ordinary convergence
 follows from this argument.
+
+## 5. A fixed divisibility restriction, with no budget at all
+
+Here is a stronger variant at a fixed modulus. Permit violations only
+at multiples of 128, in arbitrary number. For each fixed $D>0$ there
+is $C_D$ such that, except for $O_D(X/L^D)$ launches in $[X,2X)$,
+**every** such path reaches $[1,L^{C_D}]$ in at most $58L$ slots.
+Before first landing the peak is at most $X L^{O_D(1)}$.
+
+To prove this take $m=\lceil A\log_2 L\rceil$, with $A$ large
+depending on $D$. The proof of [Pressure §1](Pressure.md) gives a set
+of at most $100(1.998)^m$ residue classes modulo $2^m$ covering
+all starts of blocks with $\ge0.62m$ multiplications in $m$ slots.
+Indeed every candidate word determines one residue class; further
+conditions on higher bits for an allowed site only narrow that class.
+
+Inspect every possible record through $58L$ slots with
+$R=\log_2(XQ)>2m$. Here each slot uses at most three multiplications
+so there are $O(L^2)$ candidate clock pairs. By (1), for a fixed
+pair the record states are at most $3XQ$ and each accounts for
+$O(L/Q)$ launches **even when the schedules vary**. Since
+$XQ\ge2^m$, at most $O(XQ(0.999)^m)$ states are covered by the
+bad residues. Summing over pairs excludes $O(XL^3(0.999)^m)$
+launches. We used the residue bound for the union of all allowed
+continuations. There is no factor counting the earlier schedules.
+
+On a retained launch start at record zero. Whenever $R>2m$, take
+the boundary with minimum slope product among the next $m$ slots.
+This is a new record with log drop at least
+$(1-0.62\gamma)m>m/58$. Even at the last record the remaining log
+$R$ is positive, since each slot loses at most one bit of slope.
+Consequently all selected records occur within $58L$ slots.
+At the first with $R\le2m$, (1) bounds the state by
+$2^{2m+1}+29L$. Between records there are at most $m$ slots
+of bounded multiplier, proving the peak bound as well.
+
+In particular this also applies to a restriction requiring the
+same divisibility only above a fixed cutoff, by stopping on first
+entry below that cutoff. The argument gives no conclusion about
+recurrence after first entry into the moving floor.
