@@ -201,3 +201,30 @@ positive masses occur by component positivity, making
 $\sum p_C^2<(\sum p_C)^2$. Otherwise only the two-cycle
 contributes. The two limits here have no supplied effective
 convergence rate. A finite sample cannot certify their values.
+
+## 6. A finite replay
+
+Run from this directory with Python 3.10 or later.
+
+```sh
+python3 -B experiment.py 64 --time 640 --speed 0 1
+python3 -B experiment.py 64 --time 1200 --speed 0 1
+```
+
+At the common speed zero the default seed gives these values.
+
+| Date | Distinct outputs | Outputs outside 1,2 | Collision probability |
+|---:|---:|---:|---:|
+| 640 | 6 | 4 | 451/1024 |
+| 1200 | 2 | 0 | 1/2 |
+
+The four apparent outliers in this example disappear by
+the second observation. Estimating a limiting escape or
+cycle mass from either row would be unjustified.
+[check_experiment.py](check_experiment.py) replays both
+with the ordinary shortcut, including every step after
+arrival at 1. The main program skips complete turns on the
+two-cycle. Its seed selects reproducible pseudorandom bits.
+Use `--bits` with a fraction's binary digits to choose the
+input explicitly. The theorem is an almost-everywhere
+statement, with no claim for a specified seed.
