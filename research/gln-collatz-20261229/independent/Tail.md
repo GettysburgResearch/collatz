@@ -318,3 +318,21 @@ quarter probability of the one indicated word. Vanishing absolute
 error in (6) or (7) cannot decide how that cylinder is occupied.
 Neither formula supplies the uniform relative estimate along a
 single word that would be needed for this approach to escape.
+
+## 7. One-sided comparison of the two high sets
+
+A consequence of the full measure comparison (4), for all
+simultaneous $n,X\to\infty$, is
+$$
+ \begin{aligned}
+  X^2 m(h_n>X,\ h\le X)&=o(1),\\
+  X^2 m(h>X,\ h_n\le X)&=
+   a\Phi\left(\frac{\log X-n\nu}{s\sqrt n}\right)+o(1).
+ \end{aligned}
+$$
+For the first line restrict (4) to the event on the left. Both
+remaining measures are positive there. The other line follows
+by subtracting the two marginal probabilities in (1).
+This comparison uses **the same address** for both densities.
+In particular the norm of the difference in (4) would give more
+information than a comparison of the two tail probabilities alone.

@@ -85,6 +85,10 @@ All parts remain exploratory. No registry or reviewed result is changed.
 
 ## A simultaneous test for escape and cycles
 
+These are variants of [PR 237](https://github.com/GettysburgResearch/collatz/pull/237),
+which already separates cycle slopes, proves independence and
+recovers densities. See Clocks for the precise comparison.
+
 * [Clocks](diagonal/Clocks.md) weights the diagonal slopes from PR 246
   by the actual log increments. On sampling once per standard lap,
   escape lowers the mean. Every different cycle ratio has independent

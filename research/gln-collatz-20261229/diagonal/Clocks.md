@@ -8,6 +8,18 @@ ratio of shortcut length to odd count. We give exact no-cancellation
 and independence statements, including coincident ratios. The missing
 step is a lower bound for the scalar. None of the GL claims is used.
 
+**Priority and overlap.** In the archive, PR 237 already has
+[weighted traces](https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/poles/TRACE.md),
+[cycle-slope separation](https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/poles/LATTICES.md) and
+[recovery of densities and independence](https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/poles/INVERSION.md).
+In particular even the use of Gelfond–Schneider for the last point
+has a precedent there. Read those files first for the general theory.
+This note gives a variant sampled on the **fixed arithmetic progression**
+$kD$, where precise aliasing matters, and Fejér inversion using only
+this sampled, box-averaged sequence. The companion rational statistic
+adds a pointwise estimate before averaging. These are not claims of
+priority for the aggregate trace or for independence of its phases.
+
 ## 1. What is sampled
 
 Use the shortcut $T(2m)=m$, $T(2m+1)=3m+2$. Use natural logs and put

@@ -6,6 +6,13 @@ The arithmetic reduction and the per-input gap in §§1–2 are
 elementary. The asymptotic theorem uses the specified prior inputs.
 It does not prove the required lower bound.
 
+See [PR 237, Trace](https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/poles/TRACE.md)
+for the earlier use of the same $1/y$ weight at a single depth and a
+strict **averaged** deficit. [Clocks](Clocks.md) details the overlap
+with the earlier inversion. Here the rational kernel, averaging over
+depths through $N$, and the estimate before averaging in the source
+are the points of the variant.
+
 ## 1. The test
 
 Let $G_i$ be independent with $\Pr(G_i=g)=2^{-g}$ on positive integers.
