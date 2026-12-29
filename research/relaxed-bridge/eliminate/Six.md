@@ -1,7 +1,7 @@
 # A sharp six-step transition at the end of an odd run
 
-**Explore · PROPOSED.** The upper theorem is elementary. The lower
-theorem uses the finite offset calculation in [check_six.py](check_six.py)
+**Explore · PROPOSED.** The upper theorem has a [Lean proof](lean/Six.lean).
+The lower theorem uses the finite offset calculation in [check_six.py](check_six.py)
 and the counting arguments of [Kraft](Kraft.md) and
 [AllClocks](AllClocks.md).
 

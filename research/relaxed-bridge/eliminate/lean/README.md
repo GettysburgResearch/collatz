@@ -1,6 +1,6 @@
-# Lean verification of the bounded two-edit theorem
+# Lean verification of the two-edit and long-run meeting theorems
 
-The three main results are in [TwoData.lean](TwoData.lean) and
+The two-edit results are in [TwoData.lean](TwoData.lean) and
 [Two.lean](Two.lean), in namespace `RelaxedBridge`.
 
 * `two_edit_meeting` proves the uniform meeting with an ordinary
@@ -12,6 +12,13 @@ The three main results are in [TwoData.lean](TwoData.lean) and
   final segment has at most 55 halvings.
 * `collatz_iff_first_even` is the equivalence with the test
   $G(9n+4)\Rightarrow G(n)$ at odd $n$. The test itself is open.
+
+[Six.lean](Six.lean) separately proves `six_step_meeting` using only
+[TwoCore.lean](TwoCore.lean). For $n=2^B u-1$, odd $u$ and $B\ge57$,
+one edit among the first $B$ steps suffices to meet the ordinary orbit
+of $m=2^e u-1<n/2$ exactly six steps after this run. The theorem
+includes the exponent bound, the ordinary clock and the raw operations.
+This covers the upper theorem of [Six](../Six.md).
 
 The `Walk` relation uses shortcuts. Its constructors count both halvings
 and extra moves. `Walk.raw` proves the conversion to individual legal
@@ -27,7 +34,7 @@ python -B verify.py
 ```
 
 This builds into a temporary directory using only Lean's Init library.
-The script checks modules sequentially to limit memory. All three
+The script checks modules sequentially to limit memory. All four
 axiom audits printed only `propext`, `Classical.choice`, `Quot.sound`
 in the development run. The leaf proofs use `decide +kernel`. No
 native evaluation is needed for proof checking.
@@ -39,5 +46,6 @@ the explicit finite tree and all its affine moves, including the
 ordinary arm, positive comparator and bound on its odd inputs.
 No Python certificate needs to be accepted on trust.
 
-The verification concerns [Two](../Two.md). The analytic and
-signed arguments in other notes have separate evidence.
+The verification covers [Two](../Two.md) and the upper theorem of
+[Six](../Six.md). The analytic lower bounds and signed obstructions
+have separate evidence.
