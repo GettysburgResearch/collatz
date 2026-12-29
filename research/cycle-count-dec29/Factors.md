@@ -35,6 +35,23 @@ to infinity at every length. It removes the bounded-powers
 hypothesis for ruling out globally linear complexity in
 [PR 250, Factors][old]. The constants here are ineffective.
 
+## Prior result and scope
+
+Lyapunov Weaver, [rStation 173 v1, §1, 19 November 2026][LW],
+already states the whole-word limit $p(n)/n\to\infty$ on every
+aperiodic signed rational orbit of odd denominator. This includes
+ordinary escapes. The finite theorem there takes
+$n=\lfloor\log|x|\rfloor$ and assumes all states in the segment
+stay above $|x|^\eta$ in magnitude, with a polynomial denominator
+bound. Here the finite statements for positive integers allow
+$\log x\le Cn$ and simple segments with no lower size assumption.
+There is methodological overlap in the finite factor graph, affine
+coordinates and Diophantine inputs. No result of that paper is
+required as a lemma below. The whole-word consequence should not
+be read as a priority claim.
+
+[LW]: https://rstation.ai/problems/collatz/papers/173
+
 ## 1. A finite graph at one scale
 
 Suppose there is a sequence of binary words $v$ of lengths $L$
