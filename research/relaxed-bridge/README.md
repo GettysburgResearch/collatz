@@ -142,6 +142,12 @@ the argument to arbitrary repeated words on nonrepeating paths.
 See also [Patterns](eliminate/Patterns.md) for a different
 fixed-window conclusion. The bounds still allow escape.
 
+[Entropy](eliminate/Entropy.md) treats a uniform start in
+$[2^b,2^{b+1})$ conditioned to have $j=b/2+O(\sqrt b)$ odd
+departures in its first $b$ shortcuts. The next $m$ parities
+have Shannon entropy within $O(\log(2+a))$ bits of
+$a=\min(m,j\log_2 3)$. This allows dependence between the bits.
+
 [Calibration](eliminate/Calibration.md), [Moment](eliminate/Moment.md)
 and [Survival](grid/Survival.md) convert the global obstruction to
 a question about one distribution on the ternary integers. Sample
@@ -158,6 +164,9 @@ bounds lower moments. Proving the critical decay or controlling
 all cycle minima remains open. Survival §4 identifies a
 stronger single test that would imply full convergence with
 a sharp time coefficient.
+[Shadow](grid/Shadow.md) compares the critical moment with the
+real sampling law in PR 264 by two power inequalities, also at
+finite times.
 
 ### The inverse problem
 
@@ -194,6 +203,10 @@ Consequences conditional on that analytic argument include
   and [Orders](eliminate/Orders.md). One can prescribe both the
   exact number of odd steps and the exact shortcut first-visit time
   in the stated range, with residue and placement constraints.
+  [Mixed](grid/Mixed.md) and [Offsets](grid/Offsets.md) allow
+  every modulus $M\le n^\kappa$ for fixed $\kappa<3/2$ where
+  $n$ counts odd departures. The residue adjustment by itself
+  needs no analytic supply estimate.
 * [Spectrum](grid/Spectrum.md), [Local](grid/Local.md) and
   [Moments](grid/Moments.md) give level-set dimensions and
   moment exponents. The $q>1$ input in Moments is a proposal
@@ -203,8 +216,18 @@ Consequences conditional on that analytic argument include
   sharp slow-side expansion assumes a finite logarithmic bound
   in the specified basin, with the other case treated in
   [Dichotomy](exceptions/Dichotomy.md).
+* [Records](exceptions/Records.md) counts starts whose running
+  odd count falls far below half the elapsed time. A power saving
+  for a joint test with late arrival would imply universal
+  logarithmic convergence. The required saving remains open.
 
 ## Verification boundaries
+
+From this directory run `python3 -B review.py` for 34 bounded Python
+checks. The [runner](review.py) stops on the first failure.
+This includes path construction and arithmetic diagnostics.
+It omits the large certificate replays and cannot verify the
+asymptotic arguments.
 
 From this directory with Lean 4.29.0, Python 3 and a C++17 compiler
 on the path, the two Lean replays are

@@ -98,4 +98,3 @@ if __name__ == "__main__":
                     (8, 3, 3), (9, 1, 4), (9, 9, 1)]:
         count, maximum = row(n, h, k)
         print(f"n={n} h={h} K={k} unmerged {count}/{2**n}, max labels {maximum}")
-
