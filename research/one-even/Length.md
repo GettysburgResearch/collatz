@@ -121,22 +121,27 @@ steps, independently of all estimates.
 
 ## A lower bound and a limitation of the method
 
-Take $n=2^k-1$ with $k\ge2$. **Every** relaxed path to a smaller
-value needs at least $k$ divisions and must have peak at least
-$(2^k-1)k/(3\log_2 3)$.
+Suppose $n>0$ and $2^k\mid n+1$, for instance $n=2^k-1$.
+**Every** relaxed path to a smaller value needs more than $k$
+divisions and must have peak strictly above $nk/\log_2 3$.
+The integer version is checked in [Paths.lean](Paths.lean),
+theorem `descent`. The same file checks the decomposition
+and splice used in [One](One.md).
 
 Indeed shadow the same word from $-1$ up through $k$ divisions.
 After $a$ multiplications and $b\le k$ divisions the two values
-differ by $2^k R$, $R=3^a/2^b$. The shadow remains a negative
+differ by $(n+1)R$, $R=3^a/2^b$. The shadow remains a negative
 integer, since this difference is even before any such division.
-Write it as $-z$ with $z\ge1$. The ratio $z/R$ starts at one,
-is unchanged at a division and decreases by $1/(3R)$ at a
-multiplication, using the pre-step $R$. Thus $R\ge z\ge1$
-and the positive state $2^kR-z$ is at least $nR\ge n$ through
-this entire portion. There must be $k$ divisions, with
-$a\ge k/\log_2 3$ multiplications by that time. Since the total
-decrease of $z/R$ is less than one, some pre-step $R>a/3$.
-This proves the claimed bound on the peak.
+Write the states as $x,-z$ with $z\ge1$. Then $R\ge z$ by induction
+and $x\ge nz\ge n$. In particular the path must reach its $k$-th
+division and by then $a\ge k/\log_2 3$. Up to that point the
+ratio $z/x$ starts at $1/n$, is unchanged at divisions, and drops by
+$$
+       \frac zx-\frac{3z-1}{3x+1}=\frac{x+z}{x(3x+1)}
+                                      \ge\frac1P
+$$
+at a multiplication, where $P$ is the peak. The ratio stays
+positive so $a/P<1/n$.
 
 More generally, any single link using the window criterion
 has $\sum_U 1/(3R)=1/2+d<5/2$ for its own prefix slopes.

@@ -19,7 +19,7 @@ order two.
 
 ## 1. Statement
 
-Take any fixed $1<\beta<50/47$. There is an integer $d_0=d_0(\beta)$
+Take any fixed $1<\beta<125/117$. There is an integer $d_0=d_0(\beta)$
 such that for $d\ge d_0$, any $u_1,\ldots,u_d\in\mathbb R\setminus\{0\}$
 and $b\in\mathbb R$ satisfy
 $$
@@ -28,15 +28,15 @@ $$
                         \ll_\beta N^{d-\beta}.}                  \tag{1}
 $$
 The uniformity includes arbitrary positions and sizes of the
-orbit segment. The exponent $50/47$ is the reciprocal of
-the interval occupancy exponent $0.94$ in
-[Compression](../compression/Compression.md). More generally any
+orbit segment. The exponent $125/117$ is the reciprocal of
+the interval occupancy exponent $0.936$ in
+[Hybrid](../compression/Hybrid.md). More generally any
 such occupancy exponent $\rho<1$ gives the range $1<\beta<1/\rho$.
 
 **High segments.** If all states are at least $N^B$ with fixed
 $B>1$, one can instead take **every** $1<\beta<B$ with constants
 and threshold order depending on $B,\beta$. This version does
-not require Compression. For states in $[N^B,O(N^B)]$ the
+not require Hybrid. For states in $[N^B,O(N^B)]$ the
 limiting exponent is optimal for repeated unit weights,
 by the integer range of the sums.
 
@@ -58,7 +58,7 @@ $$
 In the odd-clock version $n=N$. The odd subsequence in the
 shortcut version still consists of consecutive odd states.
 Take $\eta>0$ small. The fraction below $n^{b_1+\eta}$
-is $O(n^{-2\eta})$ by Compression after shrinking $\eta$,
+is $O(n^{-2\eta})$ by Hybrid after shrinking $\eta$,
 or is zero under the high hypothesis. In particular
 [Rotation (1)–(2)](../bulk-digits/Rotation.md) apply for large
 $n$. For $a=(b_1-b_0)/2$ the probability on the mantissas
