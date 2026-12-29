@@ -128,3 +128,19 @@ recovers densities. See Clocks for the precise comparison.
 * [Reflections](intersections/Reflections.md) and [Trit supply](intersections/TritSupply.md)
   treat mixed-prime readings. [Pressure](intersections/Pressure.md)
   records a separate refinement of the balanced strip exponent.
+
+## Fixed probes and polynomial relations
+
+* [One trit](individual/OneTrit.md) gives a fixed source test for
+  both cycles and escape. The probes sum to zero on uniform trits
+  and geometric gaps separately. Exact pairing and a signed
+  reindexing prove a lower bound of one quarter of the inverse
+  cube mass of all odd failures. The required upper bound is open.
+  [Exact check](individual/check_trit.py) compares two enumerations.
+* [Contact](independent/Contact.md) bounds the precision of a
+  polynomial relation over characteristic three for a nonconstant
+  invariant label, including a version allowing finitely many defects.
+* [Quarter](geometry/Quarter.md) studies minimizers of shifted prices
+  and their switching. [Independent rows](intersections/IndependentRows.md)
+  and [any modulus](intersections/AnyModulus.md) discuss when
+  additional congruence data give independent information.
