@@ -70,6 +70,7 @@ def replay(r, b, edits, gaps):
     k = int(r == 1)
     require(0 < 50 * slope <= 49 * (1 << b))
     require(0 < 50 * (slope * k + constant) <= 49 * ((k << b) + r))
+    return slope, constant
 
 
 def main():
