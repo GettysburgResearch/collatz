@@ -75,7 +75,7 @@ by taking arbitrary bounded functions of the component in (1)
 and applying completeness. No mass disappears among components.
 
 For each individual component, take a unit $y\ge3$ in it, for
-example a large enough power-of-two multiple of an odd output
+example a large enough power-of-two multiple of the unit output
 after an odd departure. The argument of [Renewal §7][ren]
 after (14) gives lower logarithmic density $\gg1/y$ for the
 starts visiting $y$. This is a lower bound for the component's
