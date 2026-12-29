@@ -113,4 +113,3 @@ There are fewer than $t$ selections. Thus (1) follows.
 
 [grid]: https://github.com/GettysburgResearch/collatz/blob/a3f79072713e6dcb5db169632efe0a3376f75fdb/research/tate-20261220/scales/GRID.md
 [EF]: https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf#page=40
-

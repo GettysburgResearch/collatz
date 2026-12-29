@@ -193,4 +193,3 @@ $$
 More than half of the squared norm is on eigenspaces of eigenvalue
 at most $D^2$. By (2) these are in the proposed subspace.
 Averaging the projections now proves property 4.
-

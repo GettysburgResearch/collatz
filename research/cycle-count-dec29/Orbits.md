@@ -147,4 +147,3 @@ not been evaluated for practical enumeration.
 
 [orbit]: https://github.com/GettysburgResearch/collatz/blob/a3f79072713e6dcb5db169632efe0a3376f75fdb/research/tate-20261220/scales/ORBIT.md
 [rhin]: https://doi.org/10.4064/aa117-1-3
-

@@ -148,4 +148,3 @@ $[0,U]^A$ with $U=(4AH)^2$. Each value has at most $2AHU+1<(U+1)^2$
 possibilities. Two distinct vectors agree by pigeonholing. Their
 difference gives a nonzero polynomial with $\|P\|_1\le AUH$.
 This proves the claimed height bound.
-

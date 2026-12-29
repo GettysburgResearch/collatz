@@ -149,4 +149,3 @@ ranges of the exponents. This proves (2).
 
 [el]: https://github.com/GettysburgResearch/collatz/blob/a3f79072713e6dcb5db169632efe0a3376f75fdb/research/tate-20261220/scales/ELIMINATE.md
 [we]: https://github.com/GettysburgResearch/collatz/blob/a3f79072713e6dcb5db169632efe0a3376f75fdb/research/tate-20261220/scales/WEDGE.md
-
