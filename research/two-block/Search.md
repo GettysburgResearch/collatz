@@ -4,7 +4,7 @@
 This is one possible pattern of positive escape for ordinary Collatz.
 It is the two-block problem of [rStation 368][rs] and the W0 problem
 in [Plasma's open leads][pl]. Neither source is needed as a premise.
-The paper reports exclusion up to $2^{108}$ in the translated ceiling
+The [revised paper][rs] reports exclusion up to $2^{110}$ in the translated ceiling
 coordinate $M-1$. We use the floor coordinate $M$ throughout.
 
 ## The finite result
@@ -23,6 +23,33 @@ the minimum of the entries at **all** durations at least $j$.
 This is a computation over a fixed finite range of ordinary starts.
 It does not prove $E(L)\to\infty$ as $L\to\infty$. In particular it
 cannot exclude a later entrance into the pattern above the range.
+
+## Comparison with other computations
+
+Plasma AI's independent [December 28 computation][p86] also uses
+a four-list search. Its depth-dependent ceiling-height box extends
+through depth 86, beyond our first run. Its $h$ equals $M-1$ here.
+Thus its quoted minima at depths 85 and 86 predict floor heights
+390969783458548687577724344541100016875774565447801 and
+3612231423092690366171444289046368049025785586798649.
+
+[p86]: https://github.com/plasma-ai/collatz/blob/main/wiki/theory/models_computation/L16223_two_block_heights_through_depth_86/_index.md
+
+At $H=110$ the code returns two starts with duration 54 and none
+longer. The least $M$ is 38633279397296859081032073729416.
+Subtracting 1 gives the least maximizing parameter in §4.1 of the
+revised paper. At $H=108$ the cumulative counts from exact replay
+at durations 44, 48, 50, 52, 53, 54, 55 are respectively 1047567,
+4096, 249, 14, 3, 1, 0. The paper's table agrees at these thresholds.
+Its interval for $x=M-1$ also includes the two upper endpoints omitted
+by our box convention. For both $H$ the states $2^H$ and $2^H+1$
+fail before 44 steps. Indeed the common leading term after 36 steps
+is $2^{H-108}9^{36}$, with the extra 1 unchanged when present.
+At $H=110$ the resulting residues are 4 and 5. At $H=108$ direct
+iteration from $9^{36}$ and $9^{36}+1$ suffices.
+
+    OMP_NUM_THREADS=2 /tmp/binary 110 44 7 1
+    OMP_NUM_THREADS=2 /tmp/binary 108 38 5 2
 
 ## Reduction
 
