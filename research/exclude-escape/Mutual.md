@@ -52,11 +52,16 @@ This uses [Slopes](Slopes.md), [PR 230, Maxwell §§1–3][max],
 [Coalescence §§1–3][coal] and [PR 246, Gauge §1][gauge],
 including their dependencies. We use the component law
 and the exhaustion by single visits in
-[PR 246, Flux §§1–2][flux]. The joint real and ternary
+[PR 246, Flux §§1–3][flux]. The joint real and ternary
 problem of [Boundary][bound] and [Rational][rational]
 is related. In (1) only the real coordinate is observed,
 on prescribed individual ordinary targets, with arbitrary
-real comparison scale.
+real comparison scale. For prior coverage see also
+[Order §1][order], which already gives the exact common part
+for fixed shifts in the clock group, and [Curvature][curv]
+for other dilations at nonperiodic odd unit targets.
+Our approach through actual high meetings is also used for
+moving real shifts in [Shape](Shape.md).
 
 ## 1. Octave densities and common sources
 
@@ -303,3 +308,5 @@ proofs only.
 [flux]: https://github.com/GettysburgResearch/collatz/blob/4c6a5e16d1131f973b470e67a6a0a5f7a337b663/research/nine-escape-20261217/nine/FLUX.md
 [bound]: https://github.com/GettysburgResearch/collatz/blob/97f1d683d3b8cbb7b5221f49fa3802cd0525915c/research/ordinary-dec26/Boundary.md
 [rational]: https://github.com/GettysburgResearch/collatz/blob/97f1d683d3b8cbb7b5221f49fa3802cd0525915c/research/ordinary-dec26/Rational.md
+[order]: https://github.com/GettysburgResearch/collatz/blob/4c6a5e16d1131f973b470e67a6a0a5f7a337b663/research/nine-escape-20261217/nine/ORDER.md
+[curv]: https://github.com/GettysburgResearch/collatz/blob/5da085bc4e16c7541ffc8adb5929cce5f893b2e6/research/ordinary-rigidity-20261212/noether/CURVATURE.md
