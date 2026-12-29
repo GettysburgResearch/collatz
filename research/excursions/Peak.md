@@ -21,7 +21,7 @@ $$
  P=\sup_{0\le j<D} T^jx/x ,
 $$
 using infinity for an empty hitting time.
-Uniformly as $H\to\infty$ with $H\le C\,2^{.08958k}$ for
+Uniformly as $H\to\infty$ with $H\le C\,2^{.09046k}$ for
 any fixed $C>0$,
 $$
              \boxed{\Pr(A<D)=\Pr(P\ge H)
@@ -146,7 +146,7 @@ the opposite of a new fair walk to cross $z+O_z$, with
 $O_z$ bounded, giving the second normal independently.
 In particular
 $$
-             .08958(1/u+1/\alpha)<.92,
+             .09046(1/u+1/\alpha)<.92,
 $$
 so with conditional probability tending to one the experiment
 ends before $0.92 k$. The event of a high crossing on the fair

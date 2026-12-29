@@ -33,7 +33,7 @@ def walk(depth=1400):
            Q("1.55")*Q(".000014")-Q(".0702") < -Q(".0016"))
 
     # Beyond §2–3. Binary norm and strict endpoint comparisons.
-    vmax, target = Q(".08958"), Q(".08959")
+    vmax, target = Q(".09046"), Q(".09047")
     ensure((1/(3*g/4-1)+1/(1-G/2))*vmax < Q(".92"))
     for p, a, b, slope, lower, upper, binary in [
         (Q(".635"), Q(29,120), Q(".0499"), Q(".504"), 1, Q("1.62"), False),
