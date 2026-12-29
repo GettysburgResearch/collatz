@@ -258,3 +258,15 @@ rectangles on $[.05,.5]$ for all target units together. On $[.5,1.5]$
 there were 411 and 276 for target residues 1 and 2 modulo three.
 On the top tier there were 43 and 18. These figures are diagnostics,
 not acceptance criteria. All six checks must succeed.
+
+An [independent replay](../strict/replay_reverse.cpp) passed all six
+tests using exact powers of three for the evolving denominators and
+direct inverse operations on representatives. It builds its own
+prefix list. Its low tier used 977 rectangles and 4,057,130 visits.
+Like the first implementation, it assumes the underlying grid has
+already been validated.
+
+~~~sh
+c++ -std=c++17 -O3 -Wall -Wextra ../strict/replay_reverse.cpp -o /tmp/replay-reverse
+/tmp/replay-reverse /path/to/slots.bin
+~~~
