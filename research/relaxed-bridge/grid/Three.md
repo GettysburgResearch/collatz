@@ -158,7 +158,7 @@ comparisons throughout, with no input files or precomputed masks.
 The run produced 3,539 excluded triples, 59 sweeps including the
 unchanged sweep, and 255,339,717 retained states. The final entrance
 check passed. This is a computer-assisted argument with a supplied
-checker. It is not a Lean formalization.
+checker. The Lean development below supplies a third replay.
 
 [price]: https://github.com/Leeham06972452/relaxed-collatz-conjecture/tree/a6790f95a53b4ff213d022bc57b35788e68a719a
 [crnjak]: https://github.com/lefttosolve2/open-math-agents/pull/368327
@@ -183,3 +183,49 @@ inverse residues directly, and checks both source lifts individually
 when no final block suffices. It also checks entrance. This replay
 passed on all 255,339,717 retained states. The table need not be stored
 or credited as a separate assumption.
+
+## Lean 4.29.0 replay
+
+The following commands run in this directory with Lean 4.29.0 on PATH.
+We tested Linux with Lean's bundled C compiler, a C++17 compiler and
+Python 3. All build products and the generated data stay in a temporary
+directory. No external Lean packages are needed.
+
+```sh
+python3 -B verify.py --logic-only
+python3 -B verify.py
+```
+
+The full command includes all steps in the first one. The development
+run of the full command took about five minutes. The proof has two
+separate trust levels.
+
+* [Induction.lean](Induction.lean) proves `CapThree.sound` for every
+  byte array that passes [Table.lean](Table.lean). Its axiom report
+  lists only `propext`, `Classical.choice` and `Quot.sound`. It uses
+  [Slots](Slots.lean) for the path relation and base word test,
+  [Geometry](Geometry.lean) for the half-open boxes, [Base](Base.lean)
+  for the necessary congruences and entrance test, [Lift](Lift.lean)
+  for lifting every legal residue choice to the actual integers,
+  and [Entrance](Entrance.lean) with [Dense](../strict/Dense.lean)
+  for selecting and entering the grid. [Words](Words.lean) proves
+  the conversions to actual shortcut choices and raw operations.
+* [Finish.lean](Finish.lean) proves `CapThree.cap_three` and
+  `CapThree.two_choices`, with no hypotheses on any table. The extra
+  axiom in each audit is `accepted._native.native_decide.ax_1_1` from
+  **one native decision**, the evaluation of `checked witness.toUTF8`.
+  This trusts Lean's native compilation and execution for the finite
+  check. It is not a kernel reduction of 255 million states.
+
+For that decision [verify.py](verify.py) compiles just the executable
+specification and its imports as a shared library, using Lean's own
+C output. Separately, `slots.cpp --packed` generates a string of
+64,152,000 ASCII bytes. For each unit column in the same order as
+the binary export, eleven characters encode six low bits each, least
+significant first. Lean embeds the string as data and tests the table
+from scratch. No property of the C++ program or equality to any other
+table is needed in the proof.
+
+The Lean statements concern reachability and legality. Quantitative
+distance estimates, later word restrictions, and the analytic results
+in other sections of this packet have separate proofs.
