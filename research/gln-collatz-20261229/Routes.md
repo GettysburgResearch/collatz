@@ -104,3 +104,30 @@ later depths.
 [drift]: https://github.com/GettysburgResearch/collatz/blob/741b359c05b85b652cd5865d20c8f71968b1196f/research/trace-fibres-20261213/flow/DRIFT.md
 [hered]: https://github.com/GettysburgResearch/collatz/blob/beed887c472e693b61921034cf47f1406b1f575c/research/astra-closure-20261130/explorer_a/HEREDITARY_COMPONENT_BOUNDARIES.md
 [period]: https://github.com/GettysburgResearch/collatz/blob/40982e3712b42f081b0a94d6fc763b48c5deb10c/research/ordinary-20261202/creative/PERIODIC_ACCUMULATION.md
+
+## A direct cancellation attempt on the upper bound
+
+Fix one date and one cutoff in Path. Every selected y congruent
+to 2 modulo three has a smaller selected predecessor
+$x=(2y-1)/3$. Indeed $Q_t(x)=1+Q_{t-1}(y)\ge Q_t(y)$
+for $t\ge1$. Iterating stops at an integer a in residue zero
+or one. This partitions the selected set into initial segments
+of chains
+$$
+      y_j=(3/2)^j(a+1)-1,\quad
+        0\le j\le l(a)\le v_2(a+1).
+$$
+Each step departs from an odd integer. The formula follows by
+adding one before multiplying, and membership can only be lost
+as j grows. The cap $2^t$ also cuts out an initial segment.
+The exact contribution is
+$$
+               -1/a+2\sum_{j=1}^{l(a)}1/y_j .
+$$
+It is already positive at length one when $a>1$ because
+$y_1=(3a+1)/2<2a$. Thus the elementary injection fails to
+give a termwise upper. A proof by grouping these chains would
+need enough selected singletons, or a comparison across dates.
+For example at $t=4,h=3$, $a=7$ and $y_1=11$ are both
+selected, and the chain has positive contribution. The example
+only tests local cancellation.
