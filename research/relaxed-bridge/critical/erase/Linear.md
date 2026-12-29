@@ -460,3 +460,16 @@ to at most $2^{-R}$, proving (2). This gives $w/2^m>z$ as well,
 so no initial visit is possible during the first $m$ steps.
 All later odd states before arrival exceed $z$, and no even state
 equals $z$, proving (1).
+
+## 8. Arithmetic checks
+
+Run [check_linear.py](check_linear.py) with Python and assertions
+enabled. It checks 1,404 first-step and 37,908 second-step
+vanishing cases in (6) with the stated block parameters.
+At smaller path modulus it checks 134,136 frequency coordinates
+with variable signs, including recovery through the penultimate
+state. Using the full $b,u$ from §1 and two blocks, it constructs
+144 first visits by congruence search with both choices of the
+second total, all at $S=8704$ and with at least 8,676 bits in
+each starting integer. These are finite diagnostics. They do
+not certify the asymptotic estimates.
