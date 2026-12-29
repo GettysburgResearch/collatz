@@ -1,0 +1,157 @@
+Running collision_check.py
+exact
+depth, second moment, increment, diagonal mass, cross mass
+1 1.666666667 0.666666667 1.000000000 0.666666667
+2 2.142857143 0.476190476 1.666666667 0.476190476
+3 2.604431823 0.461574680 2.142857143 0.461574680
+4 3.068646232 0.464214408 2.604431823 0.464214408
+floating point
+depth, second moment, increment, diagonal mass, cross mass
+1 1.666666667 0.666666667 1.000000000 0.666666667
+2 2.142857143 0.476190476 1.666666667 0.476190476
+3 2.604431823 0.461574680 2.142857143 0.461574680
+4 3.068646232 0.464214408 2.604431823 0.464214408
+5 3.534161151 0.465514920 3.068646232 0.465514920
+6 4.000329912 0.466168761 3.534161151 0.466168761
+7 4.465821342 0.465491430 4.000329912 0.465491430
+8 4.931742463 0.465921120 4.465821342 0.465921120
+9 5.398401609 0.466659146 4.931742463 0.466659146
+10 5.865789026 0.467387418 5.398401609 0.467387418
+Running contact_check.py
+ord P(z,F), capped at 2048 for first-hit sign over F_3
+total D, monomials, maximum capped order
+1 3 2
+2 6 5
+3 10 9
+5 21 21
+8 45 44
+12 91 92
+16 153 152
+24 325 325
+32 561 561
+48 1225 1224
+60 1891 1890
+62 2016 2016
+prefix length, first total D with relation
+32 7
+64 10
+128 15
+256 22
+512 31
+1024 44
+checked local-limit relation through m = 2047
+Running discount_check.py
+Exhaustive first-hit checks 262136
+q, P, k, first hit 1 2 3 6
+q, P, k, first hit 2 6 11 17
+q, P, k, first hit 3 18 22 30
+q, P, k, first hit 4 54 74 85
+q, P, k, first hit 5 162 235 248
+q, P, k, first hit 6 486 719 735
+q, P, k, first hit 7 1458 2175 2194
+q, P, k, first hit 8 4374 6548 6569
+q, P, k, first hit 9 13122 19668 19692
+Running dyadic_check.py
+depth 0 center counts [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+depth 1 center counts [1, 0, 1, 0, 1, 0, 1, 0, 1, 0]
+depth 2 center counts [1, 0, 1, 0, 1, 1, 2, 1, 2, 1]
+depth 3 center counts [1, 0, 1, 0, 1, 1, 3, 2, 3, 3]
+depth 4 center counts [1, 0, 1, 0, 1, 1, 3, 2, 4, 5]
+depth 5 center counts [1, 0, 1, 0, 1, 1, 3, 2, 4, 7]
+depth 6 center counts [1, 0, 1, 0, 1, 1, 3, 2, 4, 7]
+depth 7 center counts [1, 0, 1, 0, 1, 1, 3, 2, 4, 7]
+depth 8 center counts [1, 0, 1, 0, 1, 1, 3, 2, 4, 7]
+depth 9 center counts [1, 0, 1, 0, 1, 1, 3, 2, 4, 7]
+support through 5000 684 codes 1587
+Running edges_check.py
+trit row, binary length, binary residue 0 3 1
+trit row, binary length, binary residue 1 9 277
+trit row, binary length, binary residue 2 11 1813
+reverse blocks and unit-series reads passed
+q, available offset classes at h=1,6,18,24 for m=1,5,7,13
+2 6 1 1 1
+3 18 3 1 3
+4 54 9 3 9
+5 162 27 9 27
+6 486 81 27 81
+7 1458 243 81 243
+Running order_check.py
+level 1 stabilization and cubic forcing checked, contacts D=1..7 [2, 3, 3, 3, 3, 3, 3]
+level 2 stabilization and cubic forcing checked, contacts D=1..7 [2, 6, 9, 9, 9, 9, 9]
+level 3 stabilization and cubic forcing checked, contacts D=1..7 [2, 6, 10, 14, 21, 27, 27]
+level 4 stabilization and cubic forcing checked, contacts D=1..7 [2, 6, 10, 14, 21, 27, 36]
+Running pair_check.py
+j, negative tree size, even degree, odd degree or zero
+1 1 2 0
+2 2 4 3
+3 2 8 0
+4 3 16 11
+5 4 32 15
+6 6 64 43
+7 8 128 59
+8 13 256 171
+12 66 4096 2731
+16 331 65536 43691
+20 1676 1048576 699051
+24 8435 16777216 11184811
+total degree, number of terms, max ord P(z,F,F(z^2)) for first-hit sign
+0 1 0
+1 4 3
+2 10 10
+3 20 20
+4 35 36
+5 56 60
+6 84 86
+7 120 123
+8 165 168
+9 220 219
+10 286 294
+11 364 364
+12 455 460
+13 560 561
+14 680 686
+15 816 816
+16 969 976
+17 1140 1140
+18 1330 1340
+19 1540 1541
+20 1771 1782
+21 2024 2026
+Running progressions_check.py
+M, order, trit depth, worst prime separation probability, odd-step budget
+5 4 1 7/8 742
+7 3 2 5/6 847
+13 12 2 11/12 1568
+19 18 3 7/9 1754
+25 20 1 7/8 1880
+37 36 3 67/72 2900
+49 21 2 5/6 3089
+73 9 3 17/18 3355
+91 12 2 5/6 4666
+109 36 3 71/72 4834
+163 162 5 79/81 5194
+199 99 3 1084/1089 5370
+217 15 2 5/6 5450
+checked 82 moduli plus five extended trit depths
+Running ramification_check.py
+depth 1 checked 3 trit words
+depth 2 checked 9 trit words
+depth 3 checked 27 trit words
+depth 4 checked 81 trit words
+depth 5 checked 243 trit words
+depth 6 checked 729 trit words
+depth 7 checked 2187 trit words
+depth 8 checked 6561 trit words
+checked simple zero in section 5
+Running ternary_check.py
+depth 2 trit counts [3, 3, 3]
+depth 3 trit counts [15, 6, 6]
+depth 4 trit counts [27, 27, 27]
+depth 5 trit counts [93, 75, 75]
+depth 6 trit counts [285, 222, 222]
+depth 7 trit counts [837, 675, 675]
+depth 8 trit counts [2523, 2019, 2019]
+depth 9 trit counts [7575, 6054, 6054]
+depth 10 trit counts [22707, 18171, 18171]
+Checked entries of (1) 88569
+Checked all carry sums through m = 8

@@ -189,3 +189,22 @@ recovers densities. See Clocks for the precise comparison.
   study algebraic independence of generating series under binary
   dilations in characteristic three. The latter works with any
   finite number of distinct dilation indices.
+
+## Counting odd departures without keeping the endpoint
+
+* **[Binary](counts/Binary.md)**. In a single binary period retain
+  just the number of odd departures and one ternary test on the
+  source. One failing input forces a positive Cesàro lower bound.
+  [First descent](counts/floor.cpp) through $2^{34}$ and
+  [rational estimates](counts/check_binary.py) supply the constants.
+  The converse and Fourier version use PR 237.
+* [Records](counts/Records.md) and [Raw](geometry/Raw.md) give two
+  proofs on the other clock. [Average](geometry/Average.md) uses a
+  smoothed label with a lower bound on the limit inferior before
+  averaging over depths. All three estimates include cycles.
+* [Progressions](independent/Progressions.md) transfers the
+  characteristic-three independence result to arithmetic slices,
+  subject to the written inputs there. [Lattice](intersections/Lattice.md)
+  and [Determinants](intersections/Determinants.md) bound affine
+  constraints and low rank at separated dates, conditional on the
+  stated prior arguments. A forced constraint is still missing.
