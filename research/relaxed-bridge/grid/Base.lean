@@ -49,7 +49,7 @@ private theorem congruences {x y a b c : Nat}
 theorem small {hit : Hit} {x y a b c i j : Nat} (h : base hit = true)
     (hc : 0 < c) (hb : c ≤ 288) (he : 2^(b+1)*y = 3^a*(2*x+1)+c)
     (hi : i < 200) (hj : j < 180) (cell : Cell 20 20 i j (3^a) (2^(b+1)) c)
-    (bit : hit i j (x%64) (y%243) = true) : Path x y := by
+    (bit : hit i j (x%64) (y%243) = true) : Timed x y a b := by
   have ha : a < 9 := by
     have hp : 20*3^a ≤ 640*c := Nat.le_trans
       (Nat.mul_le_mul_right _ (edge_mono (dx:=20) (by decide) (Nat.zero_le _))) cell.1

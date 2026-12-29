@@ -81,7 +81,7 @@ theorem solveCells {hit : Hit} (baseOK : base hit = true) (closure : closed hit 
     (x y a b c i j : Nat) (hx : 0 < x) (hy : 0 < y) (hy3 : y%3 ≠ 0)
     (hc : 0 < c) (he : 2^(b+1)*y = 3^a*(2*x+1)+c)
     (hi : i < 200) (hj : j < 180) (cell : Cell 20 20 i j (3^a) (2^(b+1)) c)
-    (bit : hit i j (x%64) (y%243) = true) : Path x y := by
+    (bit : hit i j (x%64) (y%243) = true) : Timed x y a b := by
   induction b generalizing x y a c i j with
   | zero =>
     by_cases sm : c ≤ 288
@@ -105,7 +105,7 @@ theorem solveCells {hit : Hit} (baseOK : base hit = true) (closure : closed hit 
       obtain ⟨w,hw,he'⟩ := frontOffset he step margin
       obtain ⟨hw',i',j',hi',hj',cell',bit'⟩ :=
         child (w:=w) h20 h20 hu hv hr hp hq cell insideOK hw
-      exact .step (k:=k) (by omega) step
+      exact .prefix (k:=k) (by omega) (by omega) step
         (ih X y (a-k) w i' j' hX hy hy3 hw' he' hi' hj' cell' bit')
     · obtain ⟨k,Y,hk,hY,hY3,step,insideOK⟩ := back
       have hp : 3^a = 3^k*3^(a-k) := by rw [← Nat.pow_add,Nat.add_sub_of_le (by omega)]
@@ -117,13 +117,16 @@ theorem solveCells {hit : Hit} (baseOK : base hit = true) (closure : closed hit 
       obtain ⟨w,hw,he'⟩ := backOffset hr he step margin
       obtain ⟨hw',i',j',hi',hj',cell',bit'⟩ :=
         child (w:=w) h20 h20 hu hv hr hp hq cell insideOK hw
-      exact (ih x Y (a-k) w i' j' hx hY hY3 hw' he' hi' hj' cell' bit').trans
-        (.single (k:=k) (by omega) step)
+      have r := (ih x Y (a-k) w i' j' hx hY hY3 hw' he' hi' hj' cell' bit').snoc
+        (k:=k) (by omega) step
+      simpa only [Nat.sub_add_cancel (show k ≤ a by omega)] using r
 
 theorem sound {t : ByteArray} (h : checked t = true) :
     ∀ x y : Nat, 0 < x → 0 < y → y%3 ≠ 0 → Path x y := by
   simp only [checked,Bool.and_eq_true] at h
-  exact enterGrid (readHit t) (entrance_sound h.1.1) (solveCells h.1.2 h.2)
+  exact enterGrid (readHit t) (entrance_sound h.1.1) (fun x y a b c i j hx hy hu hc he hi hj cell bit =>
+    (solveCells h.1.2 h.2 x y a b c i j hx hy hu hc he hi hj cell bit).forget)
 
+#print axioms CapThree.solveCells
 #print axioms CapThree.sound
 end CapThree

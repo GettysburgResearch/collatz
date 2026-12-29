@@ -22,6 +22,30 @@ theorem Path.trans {x y z} (h : Path x y) (g : Path y z) : Path x z := by
 theorem Path.single {x y k : Nat} (hk : k ≤ 3) (he : 4*y+1 = 3^k*(2*x+1)) :
     Path x y := .step hk he (.refl _)
 
+-- The two final indices count raw multiplications and divisions.
+inductive Timed : Nat → Nat → Nat → Nat → Prop where
+  | refl (x) : Timed x x 0 0
+  | step {x y z k a b : Nat} : k ≤ 3 → 4*y + 1 = 3^k * (2*x+1) →
+      Timed y z a b → Timed x z (a+k) (b+1)
+
+theorem Timed.forget {x y a b} (h : Timed x y a b) : Path x y := by
+  induction h with
+  | refl => exact .refl _
+  | step hk he _ ih => exact .step hk he ih
+
+theorem Timed.snoc {x y z k a b} (h : Timed x y a b) (hk : k ≤ 3)
+    (he : 4*z+1 = 3^k*(2*y+1)) : Timed x z (a+k) (b+1) := by
+  induction h with
+  | refl => exact .step hk he (.refl _)
+  | @step x w y i a b hi hw _ ih =>
+    rw [Nat.add_right_comm a i k]
+    exact .step hi hw (ih he)
+
+theorem Timed.prefix {x y z k a b : Nat} (hk : k ≤ 3) (hle : k ≤ a)
+    (he : 4*y + 1 = 3^k * (2*x+1)) (h : Timed y z (a-k) b) :
+    Timed x z a (b+1) := by
+  simpa only [Nat.sub_add_cancel hle] using Timed.step hk he h
+
 def every (f : Nat → Bool) : Nat → Bool
   | 0 => true
   | n+1 => f n && every f n
@@ -77,13 +101,14 @@ theorem fits_even {a b e : Nat} (h : fits a b e = true) : e%2=0 := by
     omega
 
 theorem fits_sound {a b e x y : Nat} (h : fits a b e = true)
-    (he : 2^(b+1)*y + 1 = 3^a*(2*x+1) + e) : Path x y := by
+    (he : 2^(b+1)*y + 1 = 3^a*(2*x+1) + e) : Timed x y a b := by
   induction b generalizing a e x with
   | zero =>
     simp [fits] at h
     rw [h.1, h.2] at he
     have : x=y := by simp at he; omega
-    exact this ▸ .refl _
+    rw [this, h.1]
+    exact .refl _
   | succ b ih =>
     rw [fits] at h
     obtain ⟨k,hk,hs⟩ := pick h
@@ -114,7 +139,7 @@ theorem fits_sound {a b e x y : Nat} (h : fits a b e = true)
       rw [Nat.pow_succ, Nat.mul_right_comm (2^b) 2 y] at H
       omega
     have hze : 2*(z/2)=z := by omega
-    exact .step (k:=k) (y:=z/2) (by omega) (by change 4*(z/2)+1 = R; omega)
+    exact .prefix (k:=k) (y:=z/2) (by omega) hs.1.1 (by change 4*(z/2)+1 = R; omega)
       (ih hs.2 (by
         change 2^(b+1)*y+1=p*(2*(z/2)+1)+w
         rw [hze, Nat.mul_add, Nat.mul_one]

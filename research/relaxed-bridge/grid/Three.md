@@ -197,7 +197,7 @@ python3 -B verify.py
 ```
 
 The full command includes all steps in the first one. The development
-run of the full command took about five minutes. The proof has two
+runs of the full command took about five to seven minutes. The proof has two
 separate trust levels.
 
 * [Induction.lean](Induction.lean) proves `CapThree.sound` for every
@@ -210,8 +210,19 @@ separate trust levels.
   and [Entrance](Entrance.lean) with [Dense](../strict/Dense.lean)
   for selecting and entering the grid. [Words](Words.lean) proves
   the conversions to actual shortcut choices and raw operations.
+* The stronger `CapThree.solveCells` in Induction keeps the two clock
+  indices in the relation `Timed x y a b`. [SignedGrid](SignedGrid.lean)
+  proves `CapThree.solveSigned` on **integer** endpoints for any
+  accepted table. A simultaneous shift by $2^b d$ and $3^a d$ puts
+  the endpoints in the positive range while preserving the offset
+  and, for suitable $d$, both residue indices. The translation
+  theorem lifts the timed path back to the original integers.
+  Both axiom reports contain just the three standard axioms.
 * [Finish.lean](Finish.lean) proves `CapThree.cap_three` and
-  `CapThree.two_choices`, with no hypotheses on any table. The extra
+  `CapThree.two_choices`, with no hypotheses on any table. It also
+  proves `CapThree.signed_prescribed`, the exact-clock statement for
+  any signed instance meeting the arithmetic, cell and membership
+  conditions with this specific table (`acceptedHit`). The extra
   axiom in each audit is `accepted._native.native_decide.ax_1_1` from
   **one native decision**, the evaluation of `checked witness.toUTF8`.
   This trusts Lean's native compilation and execution for the finite
@@ -226,6 +237,7 @@ significant first. Lean embeds the string as data and tests the table
 from scratch. No property of the C++ program or equality to any other
 table is needed in the proof.
 
-The Lean statements concern reachability and legality. Quantitative
+The Lean statements concern reachability, legality and prescribed
+counts within the grid. Quantitative
 distance estimates, later word restrictions, and the analytic results
 in other sections of this packet have separate proofs.

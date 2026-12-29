@@ -9,7 +9,7 @@ import time
 
 SOURCE = Path(__file__).resolve().parent
 CORE = ["Slots", "Geometry", "Table"]
-LOGIC = CORE + ["Dense", "Words", "Base", "Entrance", "Lift", "Induction"]
+LOGIC = CORE + ["Dense", "Words", "Base", "Entrance", "Lift", "Induction", "SignedGrid"]
 
 
 def verify(d, logic_only):
