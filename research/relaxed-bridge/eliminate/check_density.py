@@ -57,7 +57,11 @@ def small_union(data):
 
     for e, m in data:
         extend(e, m, 0)
-    require(sum(marked) == 255611)
+    return compress(marked)
+
+
+def compress(marked):
+    """Record every shorter cylinder contained in the marked set."""
     covered = [None] * D + [marked]
     for d in reversed(range(D)):
         a = covered[d + 1]
@@ -66,8 +70,9 @@ def small_union(data):
     return covered
 
 
-def residual(data, covered):
-    """Charge uncaptured subtrees in units of 4**(-H)."""
+def residual(data, covered, unit=4**H, terminal=None):
+    """Charge uncaptured subtrees in units of 1/unit."""
+    require(unit % 4**H == 0)
 
     def walk(j, c, d):
         r = (c * INV[d][j]) % POWER[d]
@@ -75,8 +80,10 @@ def residual(data, covered):
             return 0
         require(2**j >= POWER[d])
         if d == D:
-            return POWER[d] * 4 ** (H - j)
-        total = POWER[d]  # Sum over all h > H-j.
+            if terminal is not None:
+                return terminal(j, d)
+            return POWER[d] * (unit // 4**j)
+        total = POWER[d] * (unit // 4**H)  # Sum over all h > H-j.
         for h in range(1, H - j + 1):
             total += walk(j + h, (c << h) + POWER[d], d + 1)
         return total
@@ -87,6 +94,7 @@ def residual(data, covered):
 def main():
     data = markers()
     covered = small_union(data)
+    require(sum(covered[D]) == 255611)
     remainder = residual(data, covered)
     small = Fraction(sum(covered[D]), POWER[D])
     upper = small + Fraction(remainder, 4**H) + Fraction(1, 2**R)
