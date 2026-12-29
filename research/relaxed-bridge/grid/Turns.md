@@ -250,3 +250,13 @@ using 330,905 later visits including subdivision attempts. Node totals
 are diagnostics. Acceptance requires exhaustive branching on every
 accepted rectangle. This does not check the input file itself. Use
 the independent grid replay and the signed clock check first.
+
+A second implementation, [replay_turns.py](../strict/replay_turns.py),
+passed all ten residues. It retains exact binary denominators and
+reconstructs raw slot extensions on representatives. Its run is
+independent of the C++ turn calculation but uses the same verified
+grid input.
+
+~~~sh
+python3 -B ../strict/replay_turns.py /path/to/slots.bin
+~~~
