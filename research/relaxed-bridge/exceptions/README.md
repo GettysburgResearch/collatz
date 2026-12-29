@@ -5,6 +5,29 @@ probabilistic and arithmetic inputs identified where used. There
 is no proof here of ordinary Collatz or of a universal one-edit
 bound. The finite calculations below do not certify limit theorems.
 
+## Ordinary first hitting times
+
+[Coefficient](Coefficient.md) proposes polynomial families of
+terminating positive integers in every sufficiently large octave
+with shortcut stopping time greater than $c\log n$ for any
+$c<41.67764765565\ldots$. Logs in this claim are natural.
+For example, at $c=41.53$ the proposed count in $[X,2X)$ is at
+least $X^{0.0048}$ in each residue class modulo each fixed
+modulus. This is a lower bound on selected families.
+
+* [Blocks](Blocks.md) uses a law with constant gap total per
+  block. The Fourier proof depends on [Errors](Errors.md) and
+  [Packing](Packing.md), adapting [Cheng, Fang, Ma and Zhang](https://arxiv.org/html/2612.33422v1)
+  and invoking the Subspace Theorem.
+* [OptimalSupply](OptimalSupply.md) uses this law and
+  [Weaver 127 v1](https://rstation.ai/problems/collatz/papers/127/v1)
+  for counts from every supplied target. The matching upper
+  bound on the optimal odd fraction holds almost surely under
+  Haar. Its applicability to a fixed integer such as one is open.
+* [Residues](Residues.md) supplies the congruences separately.
+  Removing the congruences needs only the elementary lift by
+  doubling. Thresholds in these first-hit results are ineffective.
+
 ## Two different questions
 
 The ordinary shortcut is $T(x)=(3^e x+e)/2$ with $e=x\bmod2$.
@@ -148,6 +171,8 @@ python -B check_count.py
 python -B check_half.py
 python -B check_rivals.py
 python -B check_lags.py
+python -B check_blocks.py
+python -B check_residues.py
 ~~~
 
 The first compares raw paths, packed labels and affine lifts. The
@@ -157,7 +182,9 @@ both per-division caps. The fourth checks the closed mean against
 a numerical quadrature of the unsimplified collision density.
 The fifth checks the finite lattice color identity by exact fractions.
 The sixth checks finite inverse trees and the 17-step scalar comparison.
-The last checks inverse gap words, trit laws and truncated heights.
+The seventh checks inverse gap words, trit laws and truncated heights.
+The last two check finite Fourier paths, legal source windows,
+the coefficient intervals and the congruence construction.
 
 Priority review points are simultaneous order and movement in
 [Layers §3](Layers.md), the uniform block estimate in
