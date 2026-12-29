@@ -17,6 +17,13 @@ and is supported on K. We use [Envelope](Envelope.md),
 inputs stated there. All exceptional starts are included
 in forming K.
 
+For the ordinary phase modulo one, infinite packing
+measure at the base gauge $r\sqrt{\log(1/r)}$ on
+every positive-mass Borel set is already in
+[Palm (2)][palm] using [Track][track]. Our concern here
+is the transition across smaller gauges, including the
+upper bound on the full closed sets.
+
 For positive continuous nonincreasing $\psi$ on $[1,\infty)$
 use the gauge
 $$
@@ -85,3 +92,6 @@ gives the first. This statement does not establish whether
 any escaping set exists.
 
 [content]: https://github.com/GettysburgResearch/collatz/blob/0599976860d7e1038086a4d59bd1afc5650f3806/research/integer-fibres-20261212/spectrum/CONTENT.md
+
+[palm]: https://github.com/GettysburgResearch/collatz/blob/50806d37f93df04410d817a745c0e24e60eef156/research/trace-fibres-20261213/phase/PALM.md
+[track]: https://github.com/GettysburgResearch/collatz/blob/50806d37f93df04410d817a745c0e24e60eef156/research/trace-fibres-20261213/phase/TRACK.md

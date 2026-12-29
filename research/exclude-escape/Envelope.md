@@ -47,6 +47,12 @@ all small scales, beyond convergence in probability at
 one resolution or on one compact interval of rescaled
 times.
 
+For the ordinary phase modulo one, [Palm (2)][palm] and
+[Track][track] already give the zero lower limit at
+$\psi=1$. Here we resolve the lower limit for general
+decreasing factors on the real line and determine the
+local shape at almost every point over all small radii.
+
 We use [Content][content], [Maxwell][max], [Gauge][gauge],
 [Transfer][transfer], [Mixed families][mixed], and for
 escaping components [Flux][flux], with
@@ -584,3 +590,6 @@ controls do not verify the infinite estimates.
 [transfer]: https://github.com/GettysburgResearch/collatz/blob/4c6a5e16d1131f973b470e67a6a0a5f7a337b663/research/nine-escape-20261217/nine/TRANSFER.md
 [mixed]: https://github.com/GettysburgResearch/collatz/blob/df768cc753e902553a54333e65e9188cb275a91a/research/astra-global-pursuit-20261128/dynamics/MIXED_AFFINE_FAMILIES.md
 [pairs]: https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/marks/PAIRS.md
+
+[palm]: https://github.com/GettysburgResearch/collatz/blob/50806d37f93df04410d817a745c0e24e60eef156/research/trace-fibres-20261213/phase/PALM.md
+[track]: https://github.com/GettysburgResearch/collatz/blob/50806d37f93df04410d817a745c0e24e60eef156/research/trace-fibres-20261213/phase/TRACK.md

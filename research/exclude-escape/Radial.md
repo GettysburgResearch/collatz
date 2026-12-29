@@ -49,6 +49,12 @@ probability is allowed, by approximation in $L^1$ by bounded
 continuous weights. This is a functional limit in law, with
 no assertion of almost-sure convergence.
 
+For direct prior coverage, [Palm][palm] and [Track][track]
+already give the Bessel process for the ordinary phase at b
+modulo one, including tightness without high moments.
+Here we give an alternative proof on the real line,
+joint with the sampled point, and extend to escape laws.
+
 The single-scale limit at b is [Maxwell (1)][max].
 Compare [Bessel][bessel] and [Process][process] for the
 stationary random point. Here the target is an individual
@@ -552,3 +558,6 @@ not certify the asymptotic inputs.
 [flux]: https://github.com/GettysburgResearch/collatz/blob/4c6a5e16d1131f973b470e67a6a0a5f7a337b663/research/nine-escape-20261217/nine/FLUX.md
 [process]: https://github.com/GettysburgResearch/collatz/blob/87c37fdffa68e77a53d235422e71e8f6eff82ea5/research/delayed-parity-20261212/local/PROCESS.md
 [bessel]: https://github.com/GettysburgResearch/collatz/blob/87c37fdffa68e77a53d235422e71e8f6eff82ea5/research/delayed-parity-20261212/local/BESSEL.md
+
+[palm]: https://github.com/GettysburgResearch/collatz/blob/50806d37f93df04410d817a745c0e24e60eef156/research/trace-fibres-20261213/phase/PALM.md
+[track]: https://github.com/GettysburgResearch/collatz/blob/50806d37f93df04410d817a745c0e24e60eef156/research/trace-fibres-20261213/phase/TRACK.md
