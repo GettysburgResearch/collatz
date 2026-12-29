@@ -85,8 +85,14 @@ int expand(bool second,int limit) {
 
 // Force the first half to end in an ordinary digit by imposing
 // the external right guard. The second can then start freely.
-void markSeparated() {
-    goal.swap(table);
+void markSeparated(bool inner) {
+    if (inner) {
+        cut::goal.resize(cut::A);
+        cut::seed.resize(cut::A);
+    } else goal.swap(table);
+    // On the second pass parents still come from the enlarged
+    // table, but both child masks use the partial recovery.
+    const auto &children=inner?table:goal;
     cut::left.resize(cut::A);
     cut::right.resize(cut::A);
     for (int z=0;z<nx*ny;z++) {
@@ -96,10 +102,10 @@ void markSeparated() {
             auto &a=cut::left[z][y%81];
             auto &b=cut::right[z][y%27];
             if (y%3==0) { a=b=0; continue; }
-            const auto &v=goal[z][0];
+            const auto &v=children[z][0];
             a&=v[row(y,true)];
             b&=v[row(y,false)];
-            cut::goal[z][cut::pos(y)]=v[row(y,false)];
+            cut::goal[z][cut::pos(y)]=goal[z][0][row(y,false)];
         }
     }
     cut::permutations();
@@ -107,7 +113,7 @@ void markSeparated() {
         for (int j=55;j<90;j+=5) cut::Midpoint{i,j,0,15}.solve();
         std::cout<<"split row "<<i<<std::endl;
     }
-    table.resize(nx*ny);
+    table.assign(nx*ny,Cell{});
     for (int z=0;z<nx*ny;z++)
         std::copy_n(cut::seed[z].begin(),162,table[z][0].begin());
     cut::Array().swap(cut::seed);
@@ -139,9 +145,13 @@ int main(int argc,char **argv) {
     for (auto &line:universal) line.fill(all);
     expand(false,12);
     std::cout<<"enlarged "<<sizeOf(table)<<std::endl;
-    markSeparated();
+    markSeparated(false);
     std::cout<<"marked "<<sizeOf(table)<<std::endl;
-    int cost=expand(true,59);
-    require(table==goal);
+    expand(true,28);
+    std::cout<<"partial "<<sizeOf(table)<<std::endl;
+    markSeparated(true);
+    std::cout<<"inner marks "<<sizeOf(table)<<std::endl;
+    int cost=expand(true,100);
+    require(table==goal && cost<=61);
     std::cout<<"PASS "<<cost<<" sweeps"<<std::endl;
 }

@@ -189,3 +189,11 @@ Thus there are fewer than $L/k^3$ long groups. The $O(L/k)$
 short ones cost $O(L)$ each, the long ones $O(kL)$ each, and
 the final incomplete group $O(kL)$ altogether. Sum both sides
 of the route as in Determinant §4 to obtain (1).
+
+For a concrete choice in the [algorithm](Spaced.md), $c_0=1/100$
+works. Indeed $C'=4$ suffices for all sufficiently large $m$
+by the individual costs above, regardless of the implicit fixed
+constants. Then the log of the bound on $R$ after iteration is at
+most $(4/\log 2+o(1))\log^2 m+O(\log\log\log L)$. This is less
+than $(\log\log L)/2$ eventually. This choice does not provide a
+practical cutoff.
