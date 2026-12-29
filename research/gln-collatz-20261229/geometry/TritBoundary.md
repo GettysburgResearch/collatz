@@ -205,3 +205,21 @@ no upper bound forcing this energy to disappear. It would be
 incorrect to apply a bounded-density uniqueness principle to
 (19), whose permitted normalized cylinder densities are
 unbounded.
+
+## 6. Finite checks and unsuccessful shortcut
+
+Run `python3 -B check_boundary.py` using standard Python 3. It
+checks the integral, projection identity and $K1$ by exact rational
+sums through depth four, and enumerates exact ordinary source-class
+counts at three clocks. Only the highest instances of (20) are
+needed in a finite problem, since summing over the three lifts of
+$r$ visits all three lifts of $F_a r$ for each $a$.
+
+An optional `--lp 7` uses SciPy to try the single objective
+$B(K1-1)$ at $A=2$, $C=1$, $\zeta=1$. Each computed optimum
+through depth seven was about $3.2$, saturating the trivial bound
+at depth one. These are floating-point diagnostics with sums
+truncated after 60 powers if needed, not certified linear programs.
+The large polynomial allowance at small depths makes this particular
+experiment insensitive. This single objective is not needed for
+the all-coordinate compactness criterion in §1.

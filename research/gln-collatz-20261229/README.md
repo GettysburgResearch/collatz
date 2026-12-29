@@ -103,3 +103,24 @@ All parts remain exploratory. No registry or reviewed result is changed.
 * [Products](intersections/Products.md) and [odd products](intersections/OddProducts.md)
   give lower bounds on binary entropy after taking products of states.
   The degree is an obstacle to a height contradiction.
+
+## Recovering exact endpoints and clocks
+
+* [Individual columns](individual/Columns.md) and [exact checks](individual/check_columns.py)
+  give an ordinary-integer transfer estimate uniform in time. The
+  finite matrix keeps both the terminal value and elapsed steps.
+  Its Gram matrix converges in trace norm to a sum of rank-one blocks
+  on the failing inputs, in any relative growth of odd modulus and
+  time. The time-uniform improvement uses PR 237, Progressions.
+* [Boundary](geometry/TritBoundary.md) and [Mixing](geometry/TritMix.md)
+  classify unit eigenfunctionals under critical bounds on individual
+  residue classes. [Clock mass](geometry/ClockMass.md) treats exact
+  histograms on hypothetical escapes. [Same point](geometry/SamePoint.md)
+  deals with simultaneous digit observations along one strip.
+* [Collisions](independent/Collision.md) and [Tails](independent/Tail.md)
+  separate the earlier scalar results of PR 237 from finite-depth
+  and distributional refinements. These are Haar laws. The ordinary
+  weighted trace above has a different normalization.
+* [Reflections](intersections/Reflections.md) and [Trit supply](intersections/TritSupply.md)
+  treat mixed-prime readings. [Pressure](intersections/Pressure.md)
+  records a separate refinement of the balanced strip exponent.

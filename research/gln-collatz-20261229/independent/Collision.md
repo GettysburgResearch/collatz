@@ -15,6 +15,14 @@ exponential rate of the ordinary second moment is one, leaving its
 growth in n and the distribution of the collisions undetermined by
 that rate.
 
+**Priority.** The scalar limits in (1) already appear in
+[PR 237, Tail §7](https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/harmonic/TAIL.md).
+The constant there is written $4K/3$ for the geometric row.
+[PR 237, Poles](https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/harmonic/POLES.md)
+gives the square-weighted limit on growing trit projections.
+We give an alternative proof using single record layers and
+keep the entire address via the mixture in (2).
+
 ## 1. Results
 
 Use probability Haar measure $m$ on $\mathbb Z_3$ and iid positive
@@ -257,3 +265,8 @@ while a mass needed just to force $h_n(y_n)\asymp y_n$ is
 $\asymp y_n^2/3^n\ll_x (3/4)^n$ by the elementary all-ones bound.
 Thus an error $o(1)$ in total variation or an exact mean asymptotic
 cannot by itself establish the required pointwise upper estimate.
+
+[Finite replay](collision_check.py) checks the diagonal mass, cross
+integral, lift averages and square increments exactly through depth
+four and in floating point through depth ten. [Tail](Tail.md) gives
+the corresponding high-level sets and the moving-depth transition.
