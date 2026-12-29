@@ -1,4 +1,4 @@
-"""Exact tests of the two resolutions in Overlaps, including all-even prefixes."""
+"""Exact tests of the two resolutions and extended cutoffs in Overlaps, including all-even prefixes."""
 from random import Random
 from alternation import word
 
@@ -21,6 +21,12 @@ def check(x, j, r):
     for scale in (0, (r+7)//8):
         overlap = first and mark(x, j+r, 2*r, scale)
         cutoff = (d * 3**sum(bits[:r]) << scale) < (1 << (j+r))
+        assert overlap == (predicted and cutoff)
+    # Full allowed width and a non-dyadic cutoff, using cross-products.
+    residue = (x*3**sum(word(x, j+r)[1])) % (1 << (j+3*r))
+    for num, den in ((1 << r, 1), (1, 3), (3**(r//2), 1 << r)):
+        overlap = first and residue * den < num << (j+r)
+        cutoff = d * 3**sum(bits[:r]) * den < num << (j+r)
         assert overlap == (predicted and cutoff)
     return int(predicted)
 

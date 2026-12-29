@@ -107,4 +107,40 @@ theorem inverse {d : Nat} (hd : d % 2 = 1) (r n v : Nat) :
 #print axioms alternating
 #print axioms inverse
 
+/-!
+After the first phase mark, clearing the denominator at the second
+date gives a numerator p * (3^v * u) + n with n < p. Its modulus is
+p * 2^r. This proves the exact carry and cutoff test in Overlaps §2.
+-/
+
+theorem cancelThreePower (r v u : Nat) : 2^r ∣ 3^v*u ↔ 2^r ∣ u := by
+  induction v with
+  | zero => simp
+  | succ v ih => rw [Nat.pow_succ', Nat.mul_assoc, cancelThree, ih]
+
+theorem overlap {p n a : Nat} (hn : n < p) (ha : a ≤ p) (r v u : Nat) :
+    (p * (3^v * u) + n) % (p * 2^r) < a ↔ 2^r ∣ u ∧ n < a := by
+  have hp : 0 < p := by omega
+  rw [← cancelThreePower r v u]
+  constructor
+  · intro h
+    have e := Nat.mod_add_div (p * (3^v*u) + n) (p * 2^r)
+    rw [Nat.mul_assoc p (2^r)] at e
+    have ed := congrArg (fun z : Nat => z / p) e
+    dsimp only at ed
+    rw [Nat.add_mul_div_left _ _ hp, Nat.mul_add_div hp,
+        Nat.div_eq_of_lt (Nat.lt_of_lt_of_le h ha),
+        Nat.div_eq_of_lt hn, Nat.zero_add, Nat.add_zero] at ed
+    constructor
+    · exact ⟨_, ed.symm⟩
+    · rw [ed] at e
+      omega
+  · rintro ⟨⟨z,hz⟩, h⟩
+    have hl : p ≤ p * 2^r := Nat.le_mul_of_pos_right p (Nat.pow_pos (by decide))
+    rw [hz, ← Nat.mul_assoc, Nat.mul_add_mod,
+        Nat.mod_eq_of_lt (Nat.lt_of_lt_of_le hn hl)]
+    exact h
+
+#print axioms overlap
+
 end Collatz.Grid

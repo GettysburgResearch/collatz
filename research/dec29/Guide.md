@@ -55,7 +55,11 @@ of order $n^{-2.02}$ for the mass of any particular $n$.
 **Open step.** Prove that $Q$ attains its limiting upper bound
 one. A fair unconditioned parity word does not imply this.
 The first mark constrains the continuations being tested.
-Bounding $1-P$ alone would settle escape and leave cycles open.
+Bounding $1-P$ alone by a vanishing error would settle escape
+and leave cycles open. [Overlaps §5](../excursions/Overlaps.md)
+also isolates the basin mass at any specified rational cycle
+frequency and recovers the supremal upper exponential growth
+rate by varying the second threshold.
 
 There is a different test on a single progression, with no
 selection of dates. [Scan](../excursions/Scan.md) gives a

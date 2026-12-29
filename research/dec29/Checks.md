@@ -11,7 +11,7 @@ identifies which arguments rely on external mathematical inputs.
 
 | Item | Evidence |
 |---|---|
-| [Grid.lean](../excursions/Grid.lean) | Odd grid parity uniqueness, the two alternating words and the inverse at a specified wait. |
+| [Grid.lean](../excursions/Grid.lean) | Odd grid parity uniqueness, the two alternating words, the inverse at a specified wait and the overlap carry test. |
 | [Blocks.lean](../two-block/Blocks.lean) | Equivalence of the aligned pair restrictions and the floor recurrence, with divergence if maintained forever. |
 | [Closing.lean](../cycle-count-dec29/Closing.lean) | Residue bound at closing divisors. |
 | [Bits.lean](../bulk-digits/Bits.lean) | Finite permutation with a different odd affine map at each bit. |

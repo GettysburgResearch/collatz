@@ -162,9 +162,63 @@ finer resolution is the unresolved step. Treating the two
 overlapping marks as independent would lose their exact
 common word and give an incorrect estimate.
 
+## 5. Resolving cycle frequencies and growth rates
+
+The exact identity (2) remains valid for every real
+$0<a\le2^r$ in the **second** mark, since the nonzero residue
+of the first summand in §2 would already be at least $2^r$.
+The error estimate is uniform in the sense that any deterministic
+sequence of such thresholds is permitted.
+
+For a fixed rational $\alpha\in(0,1/\log 3)$ set
+$b_r=3^{\lfloor\alpha r\rfloor}2^{-r}$. Then
+$
+ P_r(r b_r)-P_r(b_r/r)\ \longrightarrow\
+  \nu\{y:\text{the eventual cycle has odd fraction }\alpha\}.
+                                                                    \tag{3}
+$
+Here and below convergence is in probability and in mean.
+For a point eventually on a cycle of odd fraction $\beta$,
+$J_r(y)=\beta r+O_y(1)$. Thus $A_r(y)/b_r$ stays bounded
+above and away from zero at $\beta=\alpha$, and tends to
+zero or infinity exponentially otherwise. For an escape it
+tends to infinity by §3. Apply the same compact truncation
+of §4. This gives the mass at a **specified rational frequency**
+without assuming that distinct cycles have distinct frequencies.
+The mass is positive exactly when such a cycle exists.
+
+There is also a test for unrestricted positive **upper**
+exponential growth. Put
+$
+   \lambda(y)=\limsup_{r\to\infty} r^{-1}\log_2 T^r y,\qquad
+   \Lambda=\sup_{y\ge1}\lambda(y).
+$
+Then
+$
+   \Lambda=\inf\{\eta\in(0,1):P_r(2^{\eta r})\to1\}.               \tag{4}
+$
+Indeed $\Lambda\le\log_2(3/2)<1$ by elementary growth.
+For $\eta>\Lambda$ the threshold exceeds every fixed
+$A_r(y)$ eventually since $y A_r(y)\le T^r y$. Truncate to a
+finite set of $y$ and use (2). For $0<\eta<\Lambda$, choose
+one $y$ with $\lambda(y)>\eta$. It is an escape. By the
+summability argument of §3, $A_r(y)2^{-\eta r}$ tends to
+infinity along a subsequence. Except at arbitrarily small
+$d_j$, that atom is missed along the subsequence and has
+positive limiting mass. Thus convergence to one fails.
+This proves (4) without a growth-limit hypothesis.
+The case $\Lambda=0$ still permits subexponential escape.
+
 ## Finite replay
 
 [overlaps.py](overlaps.py) checks (2) with both thresholds
 using integer arithmetic on 294,840 small-period inputs,
 then 540 prescribed matches and 540 final-bit perturbations
 with $r$ up to 256. It does not evaluate limiting masses.
+
+The theorem **overlap** in [Grid.lean](Grid.lean) proves the
+modular carry test used in §2. To match its notation, clear the
+denominator of $L_{j+r}$ by $2^{j+r}$. Use $p=2^{j+2r}$,
+$n=3^v2^j d_j$ and the integer cutoff $\lceil2^{j+r}a\rceil$.
+Then $n<p$, the cutoff is at most $p$, and the modulus
+is $p2^r$. The probabilistic and asymptotic steps are separate.
