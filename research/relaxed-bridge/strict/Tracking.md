@@ -1,195 +1,183 @@
-# Simultaneous tracking for every sparsely modified Collatz path
+# Simultaneous tracking to a small floor under sparse modifications
 
-Explore · PROPOSED. This is a pointwise-in-the-controls statement on
-a large set of launches. It has no dependence on the relaxed reachability
-theorem, PR 264 or analytic estimates for ordinary trajectories. It
-does **not** settle what happens below the shrinking scale, or control an
-exceptional fixed start.
+Explore · PROPOSED. The argument uses elementary counting. It does
+not require the relaxed reachability theorem, PR 264 or analytic
+estimates for ordinary trajectories. It concerns all choices on
+a large set of launches. It does **not** settle what happens below
+the floor or control an exceptional fixed launch.
 
 ## Theorem
 
-Write $L=\log_2 X$ and take integer launches $x\in[X,2X)$.
-Let $K$ be a nonnegative integer and $u\ge 0$. Put
-
-$$
- \gamma=\log_2 3,\qquad \lambda=1-\gamma/2,\qquad
- H=\lceil 5L\rceil,\qquad
- h=u+4K+\log_2\binom{H+K}{K}+30\log_2(2L).
-$$
-
-Use raw $U(s)=3s+1$ on any positive integer and $D(s)=s/2$ on
-even positive integers. A violation is a $U$ on an even input.
-A slot consists of all multiplications through the next division,
-as in [Pressure](Pressure.md). Write $Y_j$ for the state after $j$
+Use raw $U(s)=3s+1$ on any positive integer and $D(s)=s/2$ on even
+positive integers. A violation is a $U$ at an even input. A slot
+consists of all multiplications through the next division, as in
+[Pressure](Pressure.md). Write $Y_j$ for the state after $j$
 divisions and $A_j$ for the number of multiplications through them.
 
+Take integer launches $x\in[X,2X)$ and write $L=\log_2 X$.
+Let $K$ be a nonnegative integer and $u\ge0$. Put
+
+$$
+ \gamma=\log_2 3,\qquad \lambda=1-\gamma/2,\qquad H=\lceil5L\rceil,
+ \qquad h=u+4K+\log_2\binom{H+K}{K}+30\log_2(2L).
+$$
+
 Suppose $X\to\infty$ and $h=o(L)$, equivalently $u,K=o(L)$.
-There exists a **common deterministic clock**
+Put $W=2^{10000h}$. Apart from at most $X2^{-u}$ starts, **every**
+path with at most $K$ violations through $H$ slots reaches $[1,W]$
+before $H$. On each such path, letting $\tau(V)$ be the first slot
+time at or below $V$ (time zero allowed), we have simultaneously
 
 $$
- T=L/\lambda-O(L^{3/4}h^{1/4})
+\begin{aligned}
+ A_j&=j/2+O(\sqrt{Lh}),\qquad
+ \log_2 Y_j=\log_2 x-\lambda j+O(\sqrt{Lh})
+                  &&(0\le j\le\tau(W)),\\
+ \tau(V)&=\lambda^{-1}\log_2(x/V)+O(\sqrt{Lh})
+                  &&(W\le V\le X).
+\end{aligned}
 $$
 
-such that, apart from at most $X2^{-u}$ starts, **every** path with at
-most $K$ violations through that clock satisfies, uniformly for
-$0\le j\le T$,
+The constants are absolute. In particular, for fixed $K$ and
+$u=\log_2 L$, **every possible timing of the interventions** reaches a
+polylogarithmic floor on a density-one set. There is also a common
+clock $T=L/\lambda-O(\sqrt{Lh})$ at which all these paths have size
+at most $2^{O(\sqrt{Lh})}$, by taking the constant in the clock large
+enough that $T\le\tau(W)$ for every such path. The floor exponent and
+numerical constants here are deliberately loose.
 
-$$
- \log_2 Y_j=\log_2 x - \lambda j+
- O\left(\frac{L\sqrt h}{L-\lambda j}\right),
- \qquad
- \log_2 Y_T=O(L^{3/4}h^{1/4}).
- \tag{1}
-$$
+## 1. A local test
 
-The implicit constants are absolute. In particular all controlled paths
-reach $X^{o(1)}$ on this common schedule. At times where the nominal
-remaining log size is at least $\epsilon L$, the tracking error is
-$O_\epsilon(\sqrt{Lh})$. One may take $u=\log_2 L$ and $K=1$ to track
-**every** possible timing of a single violation with endpoint bound
-$2^{O(L^{3/4}(\log L)^{1/4})}$ on a density-one set.
-
-The proof also gives, for each fixed $0<\alpha<1$, constants
-$c_\alpha,\delta_\alpha>0$ such that all but
-$O(X^{1-\delta_\alpha})$ starts have **no** path avoiding $[1,X^\alpha]$
-through the stated clock with at most $c_\alpha L$ violations.
-
-## 1. Local tests
-
-Fix a sequence of nonnegative violation counts $t_i$ by slot, padded
-by zeros through $H$. There are $\binom{H+K}K$ such schedules by stars
-and bars. In a slot with incoming parity $e$ we must use $k=e+2t_i$
-multiplications and then divide by two. Every choice of $t_i$ is legal
-under the relaxed rules.
+Fix a sequence of nonnegative violation counts $t_i$ by slot through
+$H$, extended by zeros afterwards. There are $\binom{H+K}K$ schedules
+by stars and bars. In a slot with incoming parity $e$ we must use
+$k=e+2t_i$ multiplications and then divide by two. Every such choice
+is legal under the relaxed rules.
 
 For this fixed schedule on any block of $m$ slots, the incoming parity
 sequence is a bijective encoding of the block start modulo $2^m$.
 Indeed a prescribed parity prefix of length $j$ fixes one class modulo
 $2^j$ by induction. Raising a representative by $2^j$ changes the state
-there by an odd power-product $3^{A_j}$, so precisely one of the two
-lifts gives either next bit.
+there by an odd factor $3^{A_j}$ (using counts local to the block), so
+precisely one of the two lifts gives either next bit.
 
-Call the block good at parameter $E>0$ if **every contiguous interval**
-of length $n\ge1$ in it, writing $P$ for its odd departures, satisfies
+Call the block good if each prefix of length $1\le n\le m$, writing
+$P$ for its odd departures, satisfies $|P-n/2|\le\sqrt{nh}$.
+The fraction of bad residue classes is at most $2m2^{-h}$.
+Indeed under uniform residues the bits are independent fair bits.
+The bound for a fixed prefix is $2e^{-2h}$ by the binomial tail
+estimate (apply the exponential bound with
+$\cosh(t/2)\le e^{t^2/8}$). Sum over lengths.
 
-$$
- |P-n/2|\le\sqrt{nE},\qquad \gamma P-n\le E.
-$$
+## 2. Transport at records of the slope
 
-At most $3m^2 2^{-E}$ of the residue classes, as a fraction, are bad.
-Under uniform residues the bits are independent fair bits. The first
-failure costs at most $2e^{-2E}$ by the binomial tail estimate (apply
-the exponential bound with $\cosh(t/2)\le e^{t^2/8}$).
-For the second use $\mathbb E[3^P/2^n]=1$ and Markov's inequality,
-then sum over intervals.
-
-## 2. Blocks and deterministic transport
-
-Let $r=2^{-1/3}$, $L_i=r^i L$, $E_i=2^i h$.
-Set $j_i=\lfloor(L-L_i)/\lambda\rfloor$.
-Take $J$ maximal with $L_J\ge10^8 E_J$ and put $T=j_J$.
-The construction works whenever $L\ge10^8h$ and $L$ is sufficiently
-large. Maximality gives
+Set $Q_j=3^{A_j}/2^j$. Call $j$ a record if $Q_j\le Q_i$ for every
+$i\le j$. Include 0. At any record,
 
 $$
- (10^8 L^3 h)^{1/4}\le L_J< 2^{1/3}(10^8 L^3h)^{1/4}.
-$$
-
-Block $i<J$ goes from $j_i$ to $j_{i+1}$ with length
-$m_i\le0.995 L_i$ since $(1-r)/\lambda<0.9942$.
-We require goodness at $E_i$ on this block.
-
-Suppose the first $i$ blocks are good. Write $a=A_{j_i}$ and
-$Q=3^a/2^{j_i}$. Then
-
-$$
- |a-j_i/2|\le2K+\sum_{k<i}\sqrt{L_k E_k}
- \le 2K+4\sqrt{L_i E_i}.
-$$
-
-Here $\sqrt{2r}=2^{1/3}$, so the preceding geometric sum costs
-$1/(2^{1/3}-1)<4$. In particular $Q\le1$ (for $i\ge1$ the nominal
-log loss is at least $(1-r)L-1$) and
-
-$$
- XQ\ge 2^{0.999 L_i}\ge 2^{m_i}\quad(i<J).
- \tag{2}
-$$
-
-The actual state is $Y_{j_i}=Qx+B$ with
-
-$$
- 0\le B\le H 2^{S_i+4K},\qquad S_i=\sum_{k<i} E_k=E_i-h.
- \tag{3}
+              Y_j=Q_j x+B_j,\qquad 0\le B_j\le j/2.
+ \tag{1}
 $$
 
 In fact the slot $U^k D$ acts as $s\mapsto 3^ks/2+(3^k-1)/4$.
 Its translation is at most half its slope. Thus the total translation
-is bounded by the sum of suffix slope products. Each suffix intersects
-each previous block in one interval at most. The second goodness test
-bounds the base-two log of its ordinary parity contribution by $S_i$;
-the extra multiplications contribute at most $2\gamma K<4K$.
+is at most $\tfrac12\sum_{i<j}Q_j/Q_i$, giving (1).
+The record is essential. No small-translation assumption is made at an
+arbitrary time.
 
-Since $S_i+4K\le E_i$ and $L_i\ge 10^8 E_i$, (2) and (3) give
-$Y_{j_i}\le 3XQ$. For fixed $a$ and fixed $Y_{j_i}$ the compatible starts
-therefore lie in an interval containing at most
-$2H2^{S_i+4K}/Q$ integers. This estimate allows **all** different previous
-offsets. No injectivity or randomness is assumed after the first block.
+Fix a schedule and a possible pair $(j,A_j)$ with $0\le j\le H$.
+Write $Q=Q_j\le1$, $R=\log_2(XQ)$, and consider records with
+$R>10000h-2$. Put $m=\lfloor R/2\rfloor$.
+Then $XQ\ge2^m$ and $XQ\gg H$. By (1) possible states are at most
+$3XQ$, and for each fixed state the compatible launches lie in an
+interval containing at most $2H/Q$ integers. This counts all possible
+offsets and parity histories at that pair of clocks.
 
-## 3. Count the first bad block
+At most $8XQm2^{-h}$ positive integers up to $3XQ$ fail the local
+test on the next $m$ slots, by covering with periods of length $2^m$.
+Multiplying by the preceding interval bound cancels $Q$. Sum over
+the schedules and at most $(H+1)(H+2K+1)$ pairs of clocks. The
+$30\log_2(2L)$ term in $h$ absorbs all polynomial factors, leaving
+at most $X2^{-u}$ exceptional launches.
 
-Fix the full schedule, the index $i$ of the first bad block and $a$.
-By (2), among possible block starts up to $3XQ$, at most
-$12XQ H^2 2^{-E_i}$ have a bad next block. Multiply by the previous
-interval bound. The $Q$ factors cancel, leaving at most
+Consequently on every remaining launch, **all** such records on
+**all** the schedules have good next blocks. This includes adaptive
+choices made with the entire integer available since each realized
+schedule was counted. No conditional randomness after a record has
+been used.
+
+## 3. Chaining the tests
+
+Start at record 0. From a chosen record $j\le H$ with
+$R>10000h-2$, the next block is good. At its end,
 
 $$
- 24 X H^3 2^{S_i+4K-E_i}=24 X H^3 2^{4K-h}
+ \log_2(Q_{j+m}/Q_j)
+ \le -\lambda m+\gamma\sqrt{mh}+2\gamma K
+ \le -\lambda m/2 .
 $$
 
-launches. This cancellation is the reason for testing every suffix and
-doubling the error budget from block to block. There are at most $H$
-block indices and $H+2K+1$ choices of $a$. After summing over the
-schedules, $30\log_2(2L)$ absorbs the polynomial factors, proving the
-claimed exception bound. Adaptive controls on particular starts are
-included since each realized schedule was counted.
+The last inequality follows from $m\ge4998h$ and $4K\le h$.
+Choose a new record $j'$ where the slope is smallest in the block.
+Then $j<j'\le j+m$, and the next value of $R$ is at most
+$(1-\lambda/5)R$. Since every slot has slope at least $1/2$,
+every time in this block has $\log_2(XQ_i)\ge R-m\ge R/2$.
 
-On a surviving path the same bounds apply to any partial final block.
-At $j_i\le j\le j_{i+1}$ the cumulative error in $A_j$ is at most
-$2K+5\sqrt{L_i E_i}$. The translation bound (3) holds with $S_{i+1}$
-in place of $S_i$, so the translation divided by $3^{A_j}x/2^j$
-is exponentially small in $L_i$. Indeed the nominal remaining log is
-at least $r L_i$, and $E_i\le10^{-8}L_i$. Finally
-$\sqrt{L_i E_i}=L\sqrt h/L_i$ and $L-\lambda j\le L_i+1$ in this
-block. This proves (1), including its endpoint.
+Up to the chosen record, or any partial final block, the accumulated
+error in $A_i$ from $i/2$ is at most
 
-For the fixed-power conclusion, take $u=\delta L$, $K=\lfloor cL\rfloor$.
-The ratio $h/L$ can be made arbitrarily small with positive constants
-$\delta,c$ by the elementary binomial bound. The same proof under
-$L\ge10^8h$ bounds the final log by $O((h/L)^{1/4}L)$, proving the claim.
+$$
+ 2K+\sqrt h\sum_{\text{chosen blocks}}\sqrt m
+     =O(\sqrt{Lh}),
+$$
 
-## 4. Restrictions by divisibility
+since the block scales decrease geometrically. Hence
+$\log_2(XQ_i)=L-\lambda i+O(\sqrt{Lh})$. In particular the newly
+chosen record always has index less than $H$ for sufficiently large
+$X$: its remaining log scale is positive, and $1/\lambda<5$.
+Using zero extension to test a block was therefore legitimate even
+when the planned end of the block lay beyond $H$.
 
-Suppose a violation is allowed only if $2^{B(s)}\mid s$, with
-$B(s)\to\infty$. There need be **no explicit budget** on the controls.
-Set $b=\min_{s\ge2^{L^{3/4}}} B(s)$, taking $B$ integer valued.
-A violation at $s$ leaves the slot at $9(s/2)+2\equiv 2\pmod{2^{b-1}}$
-for large $b$, since $9s+4$ cannot also be an allowed site. If further
-violations also require divisibility by $2^b$, none is possible in the
-next $b-3$ slots: the tested arguments agree with 2 or 4 modulo at
-least 8, by the ordinary $2,1$ alternation. Thus before dropping below
-$2^{L^{3/4}}$ the first $H$ slots cost at most
-$K=1+\lceil H/(b-2)\rceil=o(L)$.
+Stop at the first chosen record with $R\le10000h-2$.
+By (1) its height is at most $2XQ+H/2\le W$.
+Until this point $XQ_i\ge2^{5000h-1}$, so even away from records
+the cumulative translation relative to $Q_jx$ is at most
+$\tfrac12\sum_{i<j}1/(XQ_i)=o(1)$. This proves the tracking
+estimate up to the claimed floor. Every first downward crossing lands
+in $(V/2,V]$ since a slot can shrink by at most a factor of two.
+The first-passage formula follows.
 
-Use the theorem with this $K$ and $u=\log_2 L$. On every good launch,
-all budgeted paths stay above $2^{L^{3/4}}$ up to $T$ by the lower
-bounds in the proof. If a site-restricted path first fell lower, keep
-its prefix to that point and continue ordinarily, contradicting this
-bound. The first downward crossing must be a division. Hence (1)
-applies to **every** site-restricted path, including at the sparse
-thresholds proposed in
+## 4. Two consequences
+
+**Small linear budget.** Given $0<\alpha<1$, there are
+$c_\alpha,\delta_\alpha>0$ such that all but
+$O(X^{1-\delta_\alpha})$ starts have no path avoiding $[1,X^\alpha]$
+through $H$ with at most $c_\alpha L$ violations.
+Take $K=\lfloor c L\rfloor$ and $u=\delta L$. By the elementary
+binomial bound, $h/L$ can be made arbitrarily small with positive
+constants $c,\delta$. The proof needs only that this ratio be
+sufficiently small to give $W\le X^\alpha$ and to keep the accumulated
+clock error below $(5\lambda-1)L$ in the estimate of $\log_2(XQ_i)$.
+
+**Restrictions by divisibility.** Suppose a violation is allowed only
+if $2^{B(s)}\mid s$, with $B(s)\to\infty$. Then on a density-one
+set, every path under that restriction reaches $X^{o(1)}$ after
+$L/\lambda+o(L)$ divisions. There need be no explicit budget.
+To see this let $b=\min_{s\ge2^{\sqrt L}} B(s)$, taking $B$ integer
+valued. A violation at $s$ leaves the slot at
+$9(s/2)+2\equiv2\pmod{2^{b-1}}$ for large $b$, since $9s+4$ cannot
+also be an allowed site. If further violations also require divisibility
+by $2^b$, none is possible in the next $b-3$ slots. The tested arguments
+agree with 2 or 4 modulo at least 8 by the ordinary $2,1$ alternation.
+
+Apply the theorem with $K=1+\lceil H/(b-2)\rceil=o(L)$ and
+$u=\log_2 L$ down to $V=\max(W,2^{\sqrt L})$. Up to the earlier
+of $H$ and this first crossing, the path costs at most $K$, by the
+spacing just proved. Keep its prefix to that point and continue
+ordinarily to apply the theorem. This proves the assertion for every
+site-restricted path, including at the sparse thresholds proposed in
 [PR 264](https://github.com/GettysburgResearch/collatz/blob/235a7b73846d6fdca3ba929559686683e9d99e62/research/one-even/Threshold.md).
 
-The clock here still ends above any fixed floor as $X\to\infty$.
-Neither a universal landing theorem nor an ordinary termination result
+The result controls the rate of descent on the approach to the floor.
+Neither a universal landing at a fixed target nor ordinary convergence
 follows from this argument.
