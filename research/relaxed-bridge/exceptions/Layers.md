@@ -313,5 +313,12 @@ over fixed-budget schedules. The two attaining comparisons suffice,
 choosing the larger absolute gap at the deadline. This does not
 address selection after reading the remaining bits.
 
+Run `python -B check_layers.py` for exact finite checks of the
+attaining rules under both caps. For instance at launch 1,154,953
+the lower choices through division 20 attain grades
+15, 13, 11, 10 and 9 over levels zero through four. The script
+checks admissibility and the reflection inequalities, independently
+of any asymptotic law.
+
 [pair]: https://github.com/GettysburgResearch/collatz/blob/b352f7e78bb61331ebe6f831968a3d899f47403c/research/complexity-20261220/logspace_audit/PAIR.md
 [coll]: https://github.com/GettysburgResearch/collatz/blob/d391e10ff369ff9de9fcc2c48b39e9e8284f5221/research/survival-mixing-20261220/COLLISIONS.md

@@ -172,7 +172,7 @@ gap stays strictly positive and below the insertion distance
 during this last interval and the upper gap to the base remains
 larger than that distance. A grid date of insertion occurs there,
 giving success. More precisely one may stop the walks on first
-crossing $\delta/2$, with rounding error at most $2e$; the above
+crossing $\delta/2$, with rounding error at most $2e$. The above
 strict Brownian conditions give the walk lower bound in the limit
 by path convergence and first passage. The probability lost in the
 movement test is at most $C\exp(-c\delta^2/\Delta)$ by the strong
