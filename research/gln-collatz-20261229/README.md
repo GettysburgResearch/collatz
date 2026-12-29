@@ -159,3 +159,13 @@ recovers densities. See Clocks for the precise comparison.
   bound prediction of a previous gap on a narrow cycle of specified
   length. [Escape potentials](intersections/EscapePotentials.md)
   records a barrier to comparison by a supremum over negative centers.
+
+## Sections and long stretches
+
+* [Sections](independent/Sections.md) proves linear independence of the
+  unit sections over algebraic functions in the series model of Order.
+  [Calendar](intersections/Calendar.md) and [Excursions](intersections/Excursions.md)
+  bound the length of distinct segments near a minimum M when almost
+  every odd height is at most 5.64 M. The latter applies even with
+  unbounded outliers. The cycle application needs a separate period
+  lower bound. Each note specifies its arithmetic hypotheses.

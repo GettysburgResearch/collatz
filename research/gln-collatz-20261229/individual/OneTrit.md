@@ -6,6 +6,12 @@ bound on a counterexample or a conjecture on L-functions. The version
 with an unmodified total clock in §4 does use [Columns](Columns.md).
 The sharp upper required to finish remains open.
 
+[PR 253, Pressure](https://github.com/GettysburgResearch/collatz/blob/770dc7a3deeadf5bb3620dec50860d8a7e45462f/research/hankel-disagreement-20261221/PRESSURE.md)
+already gives a signed one-trit test, with exponent $3/2$ on the
+shortcut map. Here a harmonic difference on odds permits an exact
+coboundary calculation with a positive remainder and a finite
+word limit. Its sign, too, is sensitive to isolated small inputs.
+
 On positive odd integers put $g(x)=v_2(3x+1)$,
 $Sx=(3x+1)/2^{g(x)}$ and $B_n(x)=\sum_{i<n}g(S^i x)$.
 Let $F$ be the odd starts that never visit 1, including both possible
