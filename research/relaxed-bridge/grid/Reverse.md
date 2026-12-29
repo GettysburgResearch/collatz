@@ -3,8 +3,9 @@
 **Explore · PROPOSED, computer-assisted.** Use the two choices $T$
 and $9T+2$ per slot, as in [Three](Three.md). A unit here is a
 positive integer coprime to three. The short paths in this note may
-use consecutive edits. The separate [no-adjacency](../strict/Separated.md)
-theorem has no comparable length conclusion.
+use consecutive edits. The [separated extension](../strict/SeparatedReverse.md)
+proves the same length bound with no consecutive edits, and a
+different inverse resistance exponent.
 
 ## Results
 
