@@ -156,7 +156,9 @@ This follows by termwise integration. The tail above $x=X$
 is $O_s(X^{1-s})$ uniformly in $k$. At a single periodic or
 preperiodic launch the summand tends to zero. At **every**
 escaping launch it stays positive in the limit. By contrast,
-averaging the same inverse operator over a full trit period
+averaging the formal inverse operator over a full trit period
+(allowing signed preimages, or taking a period sufficiently
+far above zero at each fixed $k$)
 for $3\nmid c$ gives mean $((1+3^{s-1})/2^s)^k$, strictly
 decaying when $1<s<2$. Indeed the all-ones initial function
 transforms by the two inverse branches of weights $2^{-s}$
