@@ -154,3 +154,20 @@ unbiased temporal parity at the low end.
 
 [292]: https://rstation.ai/problems/collatz/papers/292
 [170]: https://rstation.ai/problems/collatz/papers/170
+
+## Finite controls
+
+[Bits.lean](Bits.lean) proves that a separate odd multiplier and
+integer offset at each position give a permutation when reading
+the corresponding bit. In (3) the offset is the integer part of
+the multiplied fractional tail. Complete untested positions by
+the identity. This gives the finite uniform count, independently
+of any equidistribution theorem. The [Python tests](check.py)
+exercise 112 conditional laws on 28 angular cells and 501 masks.
+The estimates for exponential sums are written arguments only.
+
+    lean Bits.lean
+    python -B check.py
+
+[Patterns](Patterns.md) treats arithmetic progressions and Gowers
+cubes of dates on the same trajectory.
