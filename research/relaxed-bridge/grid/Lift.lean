@@ -28,7 +28,7 @@ private theorem takeFour {f : Nat → Bool} (h : four f = true) :
   · exact ⟨3,by decide,h⟩
 
 private theorem uncached (f : Nat → Option Box) {k : Nat} (hk : k < 4) :
-    cache f k = f k := by
+    lookup (cache f) k = f k := by
   have : k=0 ∨ k=1 ∨ k=2 ∨ k=3 := by omega
   rcases this with rfl|rfl|rfl|rfl <;> rfl
 
@@ -42,7 +42,7 @@ def Back (hit : Hit) (i j x y : Nat) : Prop :=
 
 private theorem liftFront {hit : Hit} {i j x y : Nat} (hx : 0 < x)
     (h : four (fun k =>
-      firstOK hit (cache (fun k => arc 20 20 i j (3^k) false) k)
+      firstOK hit (lookup (cache (fun k => arc 20 20 i j (3^k) false)) k)
         (3^k) (x%128) (y%243)) = true) : Front hit i j x y := by
   obtain ⟨k,hk,ok⟩ := takeFour h
   rw [uncached _ hk, firstOK] at ok
@@ -66,7 +66,7 @@ private theorem liftFront {hit : Hit} {i j x y : Nat} (hx : 0 < x)
 
 private theorem liftBack {hit : Hit} {i j x y : Nat}
     (h : four (fun k =>
-      lastOK hit (cache (fun k => arc 20 20 i j (3^k) true) k)
+      lastOK hit (lookup (cache (fun k => arc 20 20 i j (3^k) true)) k)
         (3^k) (x%64) (y%243)) = true) : Back hit i j x y := by
   obtain ⟨k,hk,ok⟩ := takeFour h
   rw [uncached _ hk, lastOK,Bool.and_eq_true] at ok

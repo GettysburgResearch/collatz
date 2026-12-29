@@ -196,6 +196,16 @@ int main(int argc,char** argv) {
     arithmetic();
     solve();
     finish();
+    if (argc==2 && std::string(argv[1])=="--packed") {
+        // Low six bits per character, least significant first. Use only
+        // unit target residues. This file is checked from scratch by Lean.
+        std::ofstream out("slots.txt",std::ios::binary);
+        for (const auto &cell:table) for (int y=0;y<Y;++y) if (y%3)
+            for (int b=0;b<11;++b)
+                out.put(char(64+((cell[y]>>(6*b))&63)));
+        out.close();
+        require(bool(out));
+    }
     if (argc==2 && std::string(argv[1])=="--export") {
         std::ofstream out("slots.bin",std::ios::binary);
         for (const auto &cell:table) for (Bits v:cell)

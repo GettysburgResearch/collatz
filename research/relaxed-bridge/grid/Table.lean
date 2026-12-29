@@ -64,18 +64,23 @@ def base (hit : Hit) : Bool :=
     n == r*(2*v+1) && v%3 != 0 && inside hit box x (v%243)) r
 
 -- Cache the eight rectangles for the duration of a cell scan.
-@[inline] def cache (f : Nat → Option Box) : Nat → Option Box :=
-  let a := f 0
-  let b := f 1
-  let c := f 2
-  let d := f 3
-  fun k => match k with
-    | 0 => a
-    | 1 => b
-    | 2 => c
-    | _ => d
+structure FourBoxes where
+  a : Option Box
+  b : Option Box
+  c : Option Box
+  d : Option Box
 
-def four (f : Nat → Bool) : Bool := f 0 || f 1 || f 2 || f 3
+@[noinline] def cache (f : Nat → Option Box) : FourBoxes :=
+  ⟨f 0,f 1,f 2,f 3⟩
+
+@[inline] def lookup (z : FourBoxes) (k : Nat) : Option Box :=
+  match k with
+  | 0 => z.a
+  | 1 => z.b
+  | 2 => z.c
+  | _ => z.d
+
+@[inline] def four (f : Nat → Bool) : Bool := f 0 || f 1 || f 2 || f 3
 
 def closedCell (hit : Hit) (i j : Nat) : Bool :=
   let pre := cache fun k => arc 20 20 i j (3^k) false
@@ -83,9 +88,9 @@ def closedCell (hit : Hit) (i j : Nat) : Bool :=
   every (fun y =>
     y%3 == 0 || every (fun x =>
       !(hit i j x y) ||
-      four (fun k => lastOK hit (post k) (3^k) x y) ||
-      (four (fun k => firstOK hit (pre k) (3^k) x y) &&
-       four (fun k => firstOK hit (pre k) (3^k) (x+64) y))) 64) 243
+      four (fun k => lastOK hit (lookup post k) (3^k) x y) ||
+      (four (fun k => firstOK hit (lookup pre k) (3^k) x y) &&
+       four (fun k => firstOK hit (lookup pre k) (3^k) (x+64) y))) 64) 243
 
 def closed (hit : Hit) : Bool :=
   every (fun i => every (fun j => closedCell hit i j) 180) 200
