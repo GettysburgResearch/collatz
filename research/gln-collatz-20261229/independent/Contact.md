@@ -249,3 +249,32 @@ $s\ge2$ is impossible because $3s-1>2s$. Thus the normalized
 support series reduced modulo three is transcendental over $k(z)$.
 This conclusion concerns the auxiliary series on negative integers.
 No property of it was assumed of a component label in §§1–5.
+
+## 7. An unconditional example and finite replay
+
+Let $f_n=(-1)^{\tau(n)}\bmod 3$ for first hitting time $\tau(n)$
+of 1, with zero for a nonhit. Take $f_0=0$. This satisfies (1)
+with $a=b=-1$ everywhere, including at 1 by the two-step standard
+cycle. Since $f_1=1$ and $f_2=-1$, (2) and (3) apply with $J=0$
+and $r=2$ unconditionally. In particular even the parity of the
+hitting time with a separate nonhit symbol prevents a uniformly
+small relation.
+
+[Replay](contact_check.py) computes these concrete signs on a
+bounded interval and performs elimination over $\mathbb F_3$ on
+the coefficient vectors of $z^iF(z)^j$. The highest pivot order
+is the maximum possible contact for a nonzero coefficient vector
+when the columns are independent. A dependence is reported at the
+precision cap. Selected results at cap 2,048 follow.
+
+| Total degree | Monomials | Maximum order |
+|---:|---:|---:|
+| 3 | 10 | 9 |
+| 5 | 21 | 21 |
+| 12 | 91 | 92 |
+| 24 | 325 | 325 |
+| 48 | 1,225 | 1,224 |
+| 62 | 2,016 | 2,016 |
+
+The observed orders here are close to the elementary dimension
+lower bound. This is a bounded observation only.

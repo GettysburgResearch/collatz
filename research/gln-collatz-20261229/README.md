@@ -144,3 +144,18 @@ recovers densities. See Clocks for the precise comparison.
   and their switching. [Independent rows](intersections/IndependentRows.md)
   and [any modulus](intersections/AnyModulus.md) discuss when
   additional congruence data give independent information.
+
+## Results at the two finite primes
+
+* [Cubing](spectrum/Cubing.md) uses Frobenius and a bound on repeated
+  cancellations to get linear deadline rank over the field of three
+  elements. Together with Deadline this forces a linear number of
+  Smith factors prime to six. [Example](spectrum/check_cubing.py)
+  checks a genuine double cancellation by finite-field arithmetic.
+* [Ramification](independent/Ramification.md) and
+  [Order](independent/Order.md) use the stable last trit to obstruct
+  a compact digit representation of the 3-adic incoming limit itself.
+* [Reverse gaps](geometry/ReverseGaps.md) and [Forecast](geometry/Forecast.md)
+  bound prediction of a previous gap on a narrow cycle of specified
+  length. [Escape potentials](intersections/EscapePotentials.md)
+  records a barrier to comparison by a supremum over negative centers.
