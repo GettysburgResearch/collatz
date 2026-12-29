@@ -152,9 +152,9 @@ many 2-adic limit points and
 $u_{j+1}=r_j u_j+O(1)$ for $r_j$ in a fixed finite set of
 rationals greater than one with a common prime dividing all the
 reduced denominators. Pick nearest limit points $\alpha_j$.
-Then $u_j-\alpha_j\to0$ dyadically. The bounded errors are
-rational in a finite set, and so are the possible expressions
-$\alpha_{j+1}-r_j\alpha_j$ in a finite set of 2-adic numbers.
+Then $u_j-\alpha_j\to0$ dyadically. The bounded errors range over a finite set of rationals. The
+expressions
+$\alpha_{j+1}-r_j\alpha_j$ range over a finite set of 2-adic numbers.
 Their difference tends to zero dyadically, so eventually
 $$
                  u_{j+1}-\alpha_{j+1}=r_j(u_j-\alpha_j).

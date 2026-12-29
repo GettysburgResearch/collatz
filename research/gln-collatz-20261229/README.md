@@ -7,6 +7,40 @@ all positive integers remains open. No theorem announced by
 is assumed here. The source reading uses that exact revision. Our
 starting Collatz revision is `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`.
 
+## Start here for the direct attack
+
+[One cutoff path](counts/Path.md) and [Binary](counts/Binary.md)
+give the shortest route from a single possible failure to a
+signed estimate on finite binary words. Positive input x has
+weight $(3\mathbf1_{x\equiv2\pmod3}-1)/x$. At date t use the
+first $2^t$ inputs and include the ones with at least $h_t$
+odd departures among the first t shortcut steps. Start the
+cutoff at zero, increase by zero or one per step and keep
+$h_t\ge.63t$. Maximize the **time average** of these signed
+sums over cutoff paths. If M is the least failure, the limit
+inferior of the maxima exceeds $.018/M$. The proof is elementary
+with explicit bounded checks. A vanishing subsequence would
+suffice to finish. We have no proof of that upper bound.
+
+[Arcs](counts/Arcs.md) transforms the problem into a question
+about intervals of limit values of real trigonometric sums.
+It also uses the progression estimate in PR 237.
+[Peak](winners/Peak.md) offers a different approach through
+actual collisions. [Coherent paths](intersections/Coherent.md)
+bounds the size of one exceptional family, and
+[Extensions](winners/Extensions.md) shows why merely checking
+the other case to large fixed depth does not work.
+
+For the other explorations see the [arithmetic and lattice index](intersections/README.md),
+[characteristic-three index](independent/README.md),
+[two gap values](intersections/TwoGaps.md),
+[cycle columns](geometry/Phases.md), [separate clock bands](geometry/Bands.md)
+and [geometric approaches tried](geometry/Attempts.md).
+Run `sh replay.sh` for the bounded replays including the earlier
+two Lean files, using Lean 4.24.0, Python 3.10+ with NumPy,
+GNU C++17 and GMP. This does not build the external GL project
+or verify written proofs. Source inspection is separate.
+
 ## First pass
 
 The [source map](first-pass/Source.md) traces the exported Riemann hypothesis,

@@ -121,11 +121,7 @@ finite-error labels would run into unconditional obstructions.
 For example, first hitting a specific transient vertex gives
 finite errors, and the odd part of that indicator need not be
 eventually constant. For a concrete instance use the vertex 5.
-The points $8n+5$ follow the common successor of $2n+1$ after
-two extra halvings. Alternatively the odd sister $x\mapsto4x+1$
-takes 5 to 21, whose path skips 5, so this operation starting at
-5 alone does not give an infinite family of hits. To get such a
-family, the odd inputs $(2^{2r+1}\cdot5-1)/3$ for $r\ge0$
+The odd inputs $(2^{2r+1}\cdot5-1)/3$ for $r\ge0$
 all reach 5. The infinite family $(2^{2r}-1)/3$ for $r\ge1$
 goes straight to a power of two and avoids 5 except for the
 possible starting index 5. This illustrates the need for an

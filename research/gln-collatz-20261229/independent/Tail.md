@@ -283,7 +283,7 @@ of the first k maps with weights $R_h(t-S_k)$, differing in total
 variation by $o(1)$ from $a\mu_{\pi,k}$.
 
 For the finite-n projection one must take account of a correlation.
-For $k\le n$, (4) and (6) give instead
+For $k\le\min(n,(1-\epsilon)t/\nu)$, (4) and (6) give instead
 $$
  \boxed{\quad
  (M_{h_n}(t)\bmod 3^k)

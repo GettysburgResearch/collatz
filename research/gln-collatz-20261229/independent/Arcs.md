@@ -73,9 +73,8 @@ Three properties of G replace the label inputs in PR 238.
   over the positive odd terms in that trit class. The B steps
   give the scalar by the label rules outside finitely many x.
 
-In particular $G\notin M[1]$. Otherwise the same would hold
-for $G_1$ in the sense that $G_1\in M[1]$, by stability
-under $\sigma$. Take finite witnesses for both expressions over
+In particular $G\notin M[1]$. Otherwise $G_1\in M[1]$ as well,
+by stability under $\sigma$. Take finite witnesses for both expressions over
 the rotations of $G_0,G_1$, possible by the first property.
 Include the entire finite rotation group used by the witnesses.
 The finitely generated field J on this list would have $J=J[1]$,
