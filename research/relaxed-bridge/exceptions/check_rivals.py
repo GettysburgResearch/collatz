@@ -1,4 +1,4 @@
-"""Finite checks of Rivals and the scalar comparisons in Coincidence.
+"""Finite checks of Rivals and the scalar comparisons in Coincidence and Both.
 
 No dependencies beyond the standard library. Run with assertions enabled.
 The search is over finite endpoints. It makes no assumption on actual
@@ -75,6 +75,65 @@ def scalar_checks():
                 assert (m - 1) % 3 != 0 and step(step(step(m - 1))) == new_m
         elif step(step(step(m))) % 2:
             assert m % 16 == 11 and p % 16 == 15
+
+
+def phase_checks():
+    """Both §4, all endpoint inequalities, with exact margins."""
+    columns = [(2, 1), (3, 1), (3, 7), (4, 19), (4, 25), (5, 81)]
+    rows = [
+        (3, [], [F(3, 4), F(25, 4), F(1, 4), F(43, 4), F(19, 4), F(161, 4)]),
+        (F(13, 3), [0], [F(k, 2) for k in (7, 39, 21, 53, 255, 223)]),
+        (F(55, 9), [0, 2], [52, 60, 412, 52, 348, 284]),
+        (F(1343, 243), [0, 1, 3, 4], [0, 256, 512, 768, 5120, 4864]),
+    ]
+    for t, (x, earlier, margins) in zip((0, 2, 4, 6), rows):
+        X = x
+        for u in earlier:
+            X = 3 * X - 2**u
+        for (j, c), expected in zip(columns, margins):
+            Z = 3**j * X - c * 2**t
+            e = 1 if t and c in (1, 7, 25) and (j, c) != (3, 1) else 0
+            if t == 4 and e and j in (2, 3):
+                e = 2
+            if e:
+                assert (3**j + c) % 4 == 2
+            if e == 2:
+                assert (3**j * 5 + c) % 8 == 6
+            for u in range(1, e + 1):
+                Z = 3 * Z - 2 ** (t + u)
+            y = x
+            for _ in range(len(earlier) + j + e):
+                y = G(y)
+            assert Z - y == expected >= 0
+    for m in range(7, 7 + 32 * 9, 2):
+        for b, r in [(2, 3), (4, 1)]:
+            p = b * m - r
+            if not p % 3 or not m % 3 or p % 8 != 3 or m % 4 != 3:
+                continue
+            v = step(step(step(p)))
+            assert v % 9 == 4
+            if v % 2 == 0:
+                assert step((v - 1) // 3) == v // 2
+                continue
+            for bp, rp in [(2, 1), (2, 3), (4, 1)]:
+                w, rem = divmod(v + rp, bp)
+                if rem or w % 2 == 0:
+                    continue
+                if (bp, rp) == (2, 1):
+                    if b == 4:
+                        assert step(step(m)) == w + 1
+                    else:
+                        assert m % 16 == 7
+                        if w % 4 == 1:
+                            assert step(step(step(m))) == 4 * ((3 * w + 1) // 4 + 1)
+                else:
+                    assert w % 9 == 8
+                    z = 4 * (w + 1) // 9 - 1
+                    assert step(step(z)) == w and z % 2
+                    if bp == 4:
+                        assert z < m and z % 3
+                    elif b == 2:
+                        assert z < m and (m % 3 == 1 or z % 3)
 
 
 def levels(y, depth):
@@ -171,4 +230,5 @@ def finite_checks():
 
 if __name__ == "__main__":
     scalar_checks()
+    phase_checks()
     finite_checks()

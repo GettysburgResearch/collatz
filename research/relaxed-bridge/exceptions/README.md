@@ -109,6 +109,11 @@ implying positive failure density use the further renewal input.
   for the least unit launch and the permanent optimum to coincide
   at positive lower density. The threshold concerns the least unit
   launches in the successive classes. No such speed bound is known.
+* [Both](Both.md) imposes the same speed threshold and obtains
+  simultaneous integer and score minima on **both** clocks, at
+  equal shortcut time and at equal odd depth. It uses the extra
+  restrictions that a negative launch stays negative and a smaller
+  odd-phase launch can be pulled back along two odd steps.
 
 ## Checks and points for review
 
