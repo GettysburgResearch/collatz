@@ -53,7 +53,7 @@ def check(solver, x, y):
 
 
 def main():
-    solver = Router(sys.argv[1])
+    solver = Router(sys.argv[1], low='--balanced' in sys.argv[2:])
     for x in range(1, 4097):
         audit(x, 1, solver.to_one(x))
         if x > 1 and x % 3:

@@ -12,6 +12,7 @@ from pathlib import Path
 import sys
 
 from check_route import audit
+from balanced import balanced
 
 EDGE = tuple((20 + i % 20) << (i // 20) for i in range(201))
 POW = (1, 3, 9, 27)
@@ -62,7 +63,8 @@ def grade(word):
 
 
 class Router:
-    def __init__(self, path):
+    def __init__(self, path, low=False):
+        self.low = low
         self.table = Path(path).read_bytes()
         if len(self.table) != 200*180*243*8:
             raise ValueError('expected the binary export of slots.cpp')
@@ -85,6 +87,8 @@ class Router:
     def decode(self, x, y, a, b):
         """Only decode the selected word. No backtracking above the base."""
         self.grid_paths += 1
+        if self.low:
+            return balanced(x, y, a, b)
         head, tail = [], []
         p = 3**a
         while True:
@@ -308,8 +312,10 @@ def main():
     parser.add_argument('table')
     parser.add_argument('x', type=int)
     parser.add_argument('y', type=int)
+    parser.add_argument('--balanced', action='store_true',
+                        help='search grid words with bounded prefix multipliers')
     args = parser.parse_args()
-    solver = Router(args.table)
+    solver = Router(args.table, low=args.balanced)
     word = solver.route(args.x, args.y)
     counts = audit(args.x, args.y, word)
     print(word)

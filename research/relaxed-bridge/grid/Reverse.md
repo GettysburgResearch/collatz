@@ -30,6 +30,10 @@ can stop partway through any slot. Reversing it gives an ordinary
 sequence of legal **relaxed** slots from its endpoint to its start.
 The words in this note are selected with knowledge of the target.
 
+[Balance](Balance.md) strengthens the peak bound in 1 to
+$O(N(1+\log N)^{80})$ for $N=\max(x,y)$, with the same length bound.
+[Low](Low.md) gives the corresponding polynomial-time algorithm.
+
 The new work needed here is a uniform bound on the number of
 changes of certain dyadic rationals. The finite implications use
 [Reverse.cpp](Reverse.cpp) and the prescribed-clock table in Three.

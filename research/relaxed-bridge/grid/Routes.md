@@ -8,6 +8,9 @@ and $9T+2$. There is no bound here on the length of the ordinary
 trajectory of a general start. The code does not minimize edits or
 path length.
 
+Use [the balanced option](Low.md) for a simultaneous near-linear peak bound.
+The examples below use the direct decoder.
+
 ## Reproduce
 
 From this directory, generate and validate the binary table from
