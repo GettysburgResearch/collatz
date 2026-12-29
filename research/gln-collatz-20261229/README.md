@@ -82,3 +82,24 @@ All parts remain exploratory. No registry or reviewed result is changed.
 * [Small doubling](intersections/SmallDoubling.md) gives an entropy
   cost of a biased parity count on a structured set of starts. Its
   constructions are finite and do not assert occurrence on one orbit.
+
+## A simultaneous test for escape and cycles
+
+* [Clocks](diagonal/Clocks.md) weights the diagonal slopes from PR 246
+  by the actual log increments. On sampling once per standard lap,
+  escape lowers the mean. Every different cycle ratio has independent
+  phase in the limiting law. The nonconstant frequencies recover the
+  total basin density at **each** such ratio, even if multiple cycles
+  share it. This uses the singularity in the earlier Gauge argument.
+* [Finite](diagonal/Finite.md) proves a simultaneous limit with rational
+  weights and a strict per-input gap on every different cycle.
+  The remaining lower bound is open. [Check](diagonal/check_finite.py)
+  uses small caps to compare the two enumerations with exact fractions.
+* [Shifts](diagonal/Shifts.md) and [integer checks](diagonal/shifts.py)
+  disprove two local minimum tests for a scalar trit comparison.
+* [Ternary](independent/Ternary.md) computes the first varying trit of
+  the rational incoming tables in the 3-adic metric on **values**.
+  [Check](independent/ternary_check.py) covers depths through 10.
+* [Products](intersections/Products.md) and [odd products](intersections/OddProducts.md)
+  give lower bounds on binary entropy after taking products of states.
+  The degree is an obstacle to a height contradiction.
