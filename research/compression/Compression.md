@@ -1,6 +1,13 @@
 # An explicit exponent for uniform interval compression
 
-**Explore · PROPOSED · written proof for review.** Use the ordinary
+**Explore · PROPOSED · written proof for review.** For the stronger
+$.936$ estimate on this branch see [Hybrid](Hybrid.md).
+[PR 229](https://github.com/GettysburgResearch/collatz/pull/229)
+already obtained $.939$ for the quadratic clock and an earlier
+halving deadline by a different argument. This note records the
+binary method with a linear common clock.
+
+ Use the ordinary
 shortcut $T(2u)=u,\ T(2u+1)=3u+2$ on nonnegative integers. Write
 $J_j(x)$ for the number of odd departures in the first $j$ steps.
 Logs are binary. For an arbitrary interval $I$ of $m$ consecutive
