@@ -382,8 +382,8 @@ is dominated by $O(1/y)$ and tends to zero at every fixed
 $y$ for the deletion test, as in Exceptional §4. Larger
 dates cannot contribute. Necessity follows from the individual
 trajectory lower bounds of Exceptional §§1,5, giving
-$W_q(\tau(x))/x\to0$ on hits. The sufficient and necessary
-conditions can differ. Neither their equality nor the decay
+$W_q(\tau(x))/x\to0$ on hits. We have separate
+conditions. Neither their equality nor the decay
 of the observed late mass at any specified rate is asserted.
 
 ## 7. Arithmetic checks
@@ -392,3 +392,13 @@ Run [check_spikes.py](check_spikes.py) with Python and assertions
 enabled. With $b=1,L=2$ it checks 32,760 launches, including
 3,088 visits in the late window and 145 distinct large nonunit
 terminals for the reduction (5).
+
+It also checks the repeated
+block identity of [Copies](Copies.md) and the integer split
+of [Heights](Heights.md) on 672 starts. Even the last window
+has 39 samples in this small test. All these examples have
+successful constituent blocks, illustrating that the windows
+classify populations only in the stated limits.
+
+[flux]: https://github.com/GettysburgResearch/collatz/blob/cf9f7e5d031bddf0421be739c2875e351c571cb2/research/inverse-circuits-20261220/records/FLUX.md
+[oct]: https://github.com/GettysburgResearch/collatz/blob/cf9f7e5d031bddf0421be739c2875e351c571cb2/research/inverse-circuits-20261220/records/OCTAVES.md
