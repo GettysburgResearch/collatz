@@ -70,7 +70,7 @@ bool fits(int p,int q,int c,bool left,bool right) {
     }
     return false;
 }
-void initialize() {
+[[maybe_unused]] void initialize() {
     for (auto &m:table) for (auto &v:m) v.fill(all);
     for (int p=1;p<=32*base;p*=3) for (int q=2;q<=16*base;q*=2) {
         for (int c=1;c<=base;c+=2) {
@@ -215,7 +215,7 @@ bool prune(int z) {
     }
     return changed;
 }
-void solve() {
+[[maybe_unused]] void solve() {
     std::vector<unsigned char> dirty(nx*ny,1);
     for (int r=0;;++r) {
         bool changed=false;
@@ -234,7 +234,7 @@ void solve() {
     for (int z=0;z<nx*ny;++z) require(!prune(z));
 }
 int ordinary(int x) { return x%2 ? (3*x+1)/2 : x/2; }
-void finish() {
+[[maybe_unused]] void finish() {
     Bits reached=0;
     for (int i=0;i<nx;++i) {
         Bits mask=all;
@@ -252,6 +252,7 @@ void finish() {
     std::cout<<"States: "<<count<<", entrance: "<<std::hex<<reached<<". PASS\n";
 }
 } // namespace
+#ifndef SEPARATED_TABLE_ONLY
 int main(int argc,char** argv) {
     initialize();
     prefixes();
@@ -267,3 +268,4 @@ int main(int argc,char** argv) {
         require(bool(out));
     }
 }
+#endif

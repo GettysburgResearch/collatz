@@ -76,14 +76,15 @@ template<class R> R common(const std::vector<R> &grid,Box b) {
 // One still-possible seed per record. q[l] gives the unsolved
 // residues C mod 64 at C=l mod Z, where F=2^r C+s.
 struct Record { int x,y; M q[81]; };
-std::array<Record,64*18> bank[11];
-constexpr int first[]={1,1,1,3,3,9,27,27,81,243,243};
-constexpr int mod[]={81,81,81,27,27,9,3,3,1,1,1};
+std::array<Record,64*18> bank[16];
+constexpr int first[]={1,1,1,3,3,9,27,27,81,243,243,729,729,2187,6561,6561};
+constexpr int mod[]={81,81,81,27,27,9,3,3,1,1,1,1,1,1,1,1};
 
 // The factor list is first[r] times powers of three. At r=0
 // also allow powers of two. For all of them 81 divides k*mod[r].
 struct Midpoint {
     int i,j,t;
+    int depth=10;
     Right good{};
 
     void erase(int r,int &n,int k,int w,Box a,Box b) {
@@ -120,12 +121,12 @@ struct Midpoint {
     void descend(int r,int s,int n) {
         // V in [p,q]/B and H in [f,g]/B.
         int E=1<<r;
-        I B=720000*E;
+        I B=720000LL*E;
         check(0<=s && s<E);
         for (int k0=first[r];n && 7*k0<68*E;k0*=3) {
             for (int k=k0;n && 7*k<68*E;k*=2) {
                 if (r && k!=k0) break;
-                check((k*mod[r])%81==0 && k<=10000);
+                check((k*mod[r])%81==0 && k<=330000);
                 // D in [3.5,3.5001], theta in [t,t+1]/72.
                 I f=2520000LL*k, g=f+72*k;
                 I L=10000LL*k*(72*s+t), D=10000LL*k;
@@ -144,7 +145,7 @@ struct Midpoint {
             }
         }
         auto &records=bank[r];
-        if (r==10) {
+        if (r==depth) {
             for (int z=0;z<n;z++) good[records[z].y]&=~(M(1)<<records[z].x);
             return;
         }
@@ -172,6 +173,7 @@ struct Midpoint {
     }
 
     void solve() {
+        check(depth>=0 && depth<=15);
         for (int x=i;x<i+5;x++) for (int y=j;y<j+5;y++)
             for (int h=0;h<T;h++) good[unit(h)%27]|=goal[x*V+y][h];
         // Failure on any theta interval removes the candidate.
