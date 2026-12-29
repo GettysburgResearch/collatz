@@ -7,6 +7,13 @@ in advance. It uses only integer arithmetic. A consequence in
 ternary offset law. This does **not** provide a meeting on every
 launch or a descent for an arbitrary positive integer.
 
+The existence in (1) also follows from the stronger almost sure
+fair-tape coalescence estimate [PR 250, Ties (1)][ties]. Apply
+the first $d$ shortcuts to the longer arm, then use the chart
+comparison there, conditioning the common input to be odd. The
+construction below is deterministic and gives a linear upper
+bound in the bit length and clock separation in §5.
+
 ## 1. Statement
 
 Let $T(2v)=v,\ T(2v+1)=3v+2$, and let $Q_m(x)$ count odd
@@ -147,7 +154,70 @@ Take the next exponent to be $d$. Its offset is negative, hence
 not exceptional, a case just resolved at exponent $d$.
 This proves (2) and therefore (1).
 
-## 5. Scope and bounded checks
+## 5. A linear bound on total clock length
+
+In (1)–(2) we may take
+$$
+                      u+d=O(1+d+\log(1+|c|)).
+$$
+First consider $d=1$. Each group in §3 decreases $|c|$, by
+a factor at most $29/32$ when $|c|\ge32$. Thus the number of
+letters is $O(1+\log(1+|c|))$. Throughout that algorithm any
+current pair $(j,a)$ has $2^j\le4|a|$ by the choices of exponents.
+At every nonterminal step with new offset $b$ we have
+$2^r|b|=|3a+1-2^j|\le8|a|$. Taking binary logs and summing bounds
+the total of the appended gaps $r$ on the longer side by three
+times the number of steps plus $\log_2|c|-\log_2|a_{\rm end}|$.
+The terminal pair costs $O(1)+\log_2|a_{\rm end}|$ by §2.
+The case $d=0$ with even offset follows by its one transition
+in §3, using $v_2(c)\le\log_2|c|$ when $c\ne0$.
+
+We give a faster alternative to §4 for $d\ge2$, using the chart
+from [Ties][ties]. After the first $d$ shortcuts of $2^d x+c$,
+the two arms have form
+$$
+                    X,\quad 3^h X+D
+$$
+with $X=x$, $1\le h\le d$ the excess of odd counts on the second
+arm, and $D=T^d c$, since those $d$ parities were fixed. One
+simultaneous step with parities $a,b$ replaces the data by
+$$
+ X'=T X,\quad h'=h+b-a,\quad D'=(3^b D+b-3^{h'}a)/2.
+$$
+First take one such step with $X$ odd. Now $0\le h'\le d$, and
+the remaining binary digits of $X'$ are free. More precisely
+on a prescribed parity the image under $T$ can be assigned
+any prescribed number of low bits by lifting the input by
+the same number of further bits, because its numerator slope
+is odd.
+
+At a positive $h$ we can make the grade drop to $h-1$ in at
+most $1+\nu$ steps, where $\nu=v_2(3^h-1)$. If $D$ is odd, take
+$X$ odd immediately. Otherwise choose the parity of $X$ so that
+$$
+       v_2((3^h-1)X+D)=\min\{\nu,v_2(D)\}=l\ge1
+$$
+using $v_2(0)=+\infty$. This only uses one of the $l$ free
+input bits. The arms have equal parities for $l$ steps and
+then opposite parities, since their difference loses exactly
+one power of two at each agreement. The next low-arm parity
+is free, so take it odd and drop the grade. The remaining bits
+are again free. We have $\nu=1$ for odd $h$ and
+$\nu=2+v_2(h)$ for even $h$, by factoring successive differences
+of squares starting at $3^2-1$. Thus the number of simultaneous
+steps to reach grade zero is $O(d)$.
+
+At this tie the displacement $D$ has
+$\log(1+|D|)=O(1+d+\log(1+|c|))$ by the displayed update,
+$h'\le d$, and $|T^d c|+1\le(3/2)^d(|c|+1)$. If $D$ is even
+apply the $d=0$ result to the current $X$ chosen odd. If $D$
+is odd write $X=2v$, choose $v$ odd, and use the $d=1$ result
+on $v$ and $2v+D$. The initial halving of $X$ makes the two
+total clocks from the tie equal, and contributes no odd count.
+These choices use only free bits. The final common state is odd,
+so recording the complete exact odd-return gaps proves (2) as well.
+
+## 6. Scope and bounded checks
 
 The word pairs and their dyadic cylinders depend on $d,c$.
 For a given $x$ the selected cylinder may miss $x$ entirely.
@@ -161,3 +231,4 @@ rational coefficients in (2) and the exact forward valuations
 on positive members of the selected classes.
 
 [sing]: Singular.md
+[ties]: https://github.com/GettysburgResearch/collatz/blob/a3f79072713e6dcb5db169632efe0a3376f75fdb/research/tate-20261220/adjacent/TIES.md
