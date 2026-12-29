@@ -4,8 +4,8 @@
 [OptimalSupply §1](../exceptions/OptimalSupply.md) with
 [ExactAdjustment §1](../eliminate/ExactAdjustment.md). The
 analytic and external dependencies of OptimalSupply are inherited,
-in particular [Blocks](../exceptions/Blocks.md) and Weaver's
-stationarity theorems. This argument does not use relaxed moves.
+in particular [Blocks](../exceptions/Blocks.md) and the
+[return rule](../exceptions/Returns.md). This argument uses no relaxed moves.
 
 ## 1. A uniform lower bound
 
@@ -191,3 +191,13 @@ Run `python3 -B check_exact.py` in this directory. The replay checks
 88,035 first visits on both clocks (including even targets)
 and 5,000 rotation placements. These are consistency checks.
 No finite part of that script proves the uniform lower bound.
+
+## 7. Improved congruence range
+
+[ShortAdjustment](../eliminate/ShortAdjustment.md) leaves
+$J=O(\log^3(2M))$ and suffices for the proof in §3 whenever
+$M\le c n/\log^3(2n)$ for small fixed $c>0$. Indeed the remaining
+budget is then at least the improved threshold. The normalization
+bound in §3 did not require a special size guarantee on the
+adjustment. The schedule identity alone bounds its contribution.
+Accordingly §5 permits $M\le c'\log X/(\log\log X)^3$ as well.

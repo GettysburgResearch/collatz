@@ -20,13 +20,20 @@ modulus. This is a lower bound on selected families.
   [Packing](Packing.md), adapting [Cheng, Fang, Ma and Zhang](https://arxiv.org/html/2612.33422v1)
   and invoking the Subspace Theorem.
 * [OptimalSupply](OptimalSupply.md) uses this law and
-  [Weaver 127 v1](https://rstation.ai/problems/collatz/papers/127/v1)
-  for counts from every supplied target. The matching upper
+  [Returns](Returns.md) for counts from every supplied target.
+  Returns provides a separate proof of the needed part of
+  [Weaver 128 v1](https://rstation.ai/problems/collatz/papers/128).
+  The matching upper
   bound on the optimal odd fraction holds almost surely under
   Haar. Its applicability to a fixed integer such as one is open.
 * [Residues](Residues.md) supplies the congruences separately.
   Removing the congruences needs only the elementary lift by
   doubling. Thresholds in these first-hit results are ineffective.
+* [Ergodic](Ergodic.md) bounds counts under empirical constraints
+  and identifies the conditional entropy of stationary gap
+  processes. [Generic](Generic.md) gives matching dimension
+  bounds and one nested path of ordinary ancestors attaining
+  the limiting ratio.
 
 ## Two different questions
 

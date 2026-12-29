@@ -233,3 +233,15 @@ successful record does not increase the peak. The inputs to successive
 contractions decrease on each side, so their peaks take a maximum
 rather than a sum. The fixed endgame is absorbed into the constant.
 The raw length bound is unchanged.
+
+## Independent midpoint check
+
+From this directory the second implementation can be run as
+
+    c++ -O3 -std=c++17 ../strict/replay_balance.cpp -o /tmp/check-balance
+    /tmp/check-balance /path/to/slots.bin
+
+It uses [separate residue masks](../strict/midpoint.hpp) and
+direct modular pullbacks. It reproduced 11,593,116 marked bits
+and covered the retained table at cost 73. Both checks use
+the same input table and written reduction.

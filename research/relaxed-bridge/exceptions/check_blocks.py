@@ -149,9 +149,53 @@ def regeneration():
     return checks
 
 
+def controller():
+    # Two gaps per round from C back to C, action labels specify their
+    # entire source cell. Check the positive exponential tilt identity
+    # with weights proportional to 1+t rather than exp(t).
+    def step(y, g):
+        z, rem = divmod((y << g) - 1, 3)
+        if rem or z % 3 == 0:
+            return None
+        return z
+
+    def apply(y, w):
+        for g in w:
+            y = step(y, g)
+            if y is None:
+                return None
+        return y
+
+    cells = {}
+    label = {}
+    for b in range(2, 27, 3):
+        cells[b] = []
+        for w in product(range(1, 7), repeat=2):
+            x = apply(b, w)
+            if x is not None and x % 3 == 2:
+                assert w not in label
+                label[w] = b
+                cells[b].append(w)
+        assert len(cells[b]) == 2
+    raw = {w: F(11, 10) if b == 2 else F(1) for w, b in label.items()}
+    Z = sum(raw.values()) / len(label)
+    q = {w: value/(len(label)*Z) for w, value in raw.items()}
+    assert sum(q.values()) == 1 and max(q.values()) < F(1, 9)
+    for y in range(2, 3**6, 3):
+        paths = []
+        for w in cells[y % 27]:
+            x = apply(y, w)
+            for v in cells[x % 27]:
+                paths.append((w, v))
+        assert sum(raw[w]*raw[v] for w, v in paths)/4 == (
+            Z*Z * sum(81*q[w]*q[v] for w, v in paths)
+        )
+    return len(label)
+
+
 if __name__ == "__main__":
     masks = sum(frequency_check(*t) for t in [(2, 11, 3), (3, 9, 2), (4, 10, 1)])
     rows = sum(paths(*t) for t in [(3, 4, 8, 1, 2), (3, 4, 8, 5, 9),
                                     (9, 16, 4, 3, 5), (9, 2048, 3, 1, 2)])
     print(f"{masks} masked digit words, {rows} Fourier paths, "
-          f"{regeneration()} legal source windows")
+          f"{regeneration()} legal source windows, {controller()} return labels")

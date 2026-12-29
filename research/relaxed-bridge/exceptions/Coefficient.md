@@ -4,7 +4,8 @@
 integer consequence of the [fixed-total law](Blocks.md), with
 its [arithmetic](Errors.md) and [entropy](Packing.md) estimates,
 and the [supplied-state transfer](OptimalSupply.md). The transfer
-uses Weaver's [Paper 127 v1, Theorems 1 and 5][weaver]. The
+uses [Returns](Returns.md), giving a separate proof of the
+needed part of [Weaver's fixed-return theorem][weaver]. The
 stronger congruence assertion uses [Residues](Residues.md).
 These arguments need review. No part of the claim would prove
 convergence of every forward Collatz trajectory.
@@ -50,6 +51,11 @@ limit is $67.06307639384\ldots$. The limiting constants are obtained
 by $a\downarrow a_*$. The allowed count exponent tends to zero
 there. We claim neither sharpness at any specific integer target
 nor an effective octave threshold.
+
+[Generic §5](Generic.md) gives an additional construction at the
+endpoint. Starting from an odd unit target one can take a single
+infinite path of nested ordinary ancestors whose stopping ratios
+tend to the displayed constants.
 
 For example the following choices have strict margins.
 
@@ -126,5 +132,5 @@ forward problem is essential here. The case $a=2$ gives lower
 count exponents arbitrarily close to one, with no claim of a
 positive density at any specified landing point.
 
-[weaver]: https://rstation.ai/problems/collatz/papers/127/v1
+[weaver]: https://rstation.ai/problems/collatz/papers/128
 [wren]: https://rstation.ai/problems/collatz/papers/154/v2

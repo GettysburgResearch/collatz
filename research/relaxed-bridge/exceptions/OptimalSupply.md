@@ -3,11 +3,12 @@
 **Explore · PROPOSED, source-qualified.** The new ingredients are
 the square-integrable law in [Blocks](Blocks.md) and a finite
 search before each selected word. The search allows the coding
-density to vanish on part of the space. The supplied-state
-step uses [Weaver, Paper 127 v1, Theorems 1 and 5][weaver].
-The method of passing from conditional code entropy to a finite
-controller comes from [Tilted entropy transfer][tilt] and
-[Weaver §12][weaver]. No effective thresholds are obtained.
+density to vanish on part of the space. We give a separate
+proof of the supplied-state step in [Returns](Returns.md) using
+the fixed-return rule of [Weaver, Paper 128 v1][returns]. Compare
+[Tilted entropy transfer][tilt] and [Weaver 127 v1 §12][weaver].
+No stationary-law theorem is needed for (1), and no effective
+thresholds are obtained.
 
 ## 1. Scope and formulas
 
@@ -92,106 +93,71 @@ $$
 For example, restrict first to $\rho\ge\epsilon$ and then send
 $\epsilon\downarrow0$. Nothing here gives $h(G_N)\to1$.
 
-## 3. Searching for a good source
+## 3. Entering the good set
 
-Let $P_6$ choose uniformly among legal letters through six.
-It has exactly two choices at each unit. By Weaver Theorem 1
-the unique stationary law is $h$. In particular, from $h$ the
-probability of avoiding $A$ throughout times $0,\ldots,L$ tends
-to zero as $L\to\infty$. Here is one proof. The probability
-$f$ of avoiding it forever satisfies $0\le f\le\mathbf1_{U\setminus A}$
-and $f\le P_6 f$. Stationarity gives equality almost everywhere,
-and equality in the integrated quadratic Jensen inequality gives
-$f(Y_1)=f(Y_0)$ almost surely under stationarity. A nontrivial
-level set would support another stationary probability by
-conditioning $h$ there, so $f$ is constant almost everywhere.
-It must vanish because $h(A)>0$.
+Use the class $C=2+3\mathbb Z_3$ of units with first trit two.
+Doubling is Haar-ergodic on $U$, since it acts transitively at
+every finite precision. Indeed two generates the units modulo
+$3^r$ by $v_3(4^l-1)=1+v_3(l)$, and the conditional expectations
+of any invariant indicator on the finite partitions are constant.
+The set $1+3A$ has positive Haar measure by (4). Consequently for
+Haar-almost every $y\in C$ some positive $g$ has $2^g y\in1+3A$.
 
-Write $h_i$ for Haar on first-trit class $i=1,2$. Choose $L$
-large enough and then $N$ a sufficiently large multiple of $b$.
-From either $h_i$, stop the $P_6$ chain at the first time
-$t\le L$ in $G_N$. With probability at least $1-\delta$ this
-search succeeds. Indeed $h_i\le2h$ and a missed hit costs at
-most $2(L+1)h(A\setminus G_N)$ by (4). Require also $L/N<\delta$.
+Choose a fixed $L$ such that the first $L$ attempts fail on
+less than $\delta/2$ of $C$ under its normalized Haar law.
+For $N$ sufficiently large, (4) and invariance under doubling
+then show that at least a $1-\delta$ proportion of $C$ has
+$$
+                  I_g y\in G_N\quad\text{for some }1\le g\le L.
+$$
+The loss from replacing $A$ by $G_N$ is bounded by
+$2L h(A\setminus G_N)$, and no uniformity in $L$ is required.
+Hold $L$ fixed while increasing $N$, requiring $L/N<\delta$.
 
-On success choose uniformly among the counted words in (3) and
-execute it. On failure take $t=L$ and for $N$ more steps choose
-the least legal letter through six, reading only two trits. One round
-has length $t+N$. The search is sequential. At each attempt it
-queries the current window of $N+1$ trits and no later digit.
-Each search step and each committed action uses only the observed
-windows and independent randomness.
+## 4. A finite return rule from all supplied states
 
-Given the complete entry information through trit $t+N+1$
-and all choices, the round exit has a fresh Haar tail beyond
-its first trit. To see this, condition separately on the
-observed value of $t$, the entry cylinder and the word of
-length $t+N$. That event requires no further trits because
-even the last search test stopped at that precision. The exit
-map has slope $2^{S}/3^{t+N}$ and maps a whole entry cylinder
-onto one first-trit class. Thus the transition between first
-trits has a stationary mixture of $h_1,h_2$ for the rounds.
+Use [Returns §2](Returns.md), with $\ell=N+2$. Divide $C$ into
+its $3^\ell$ cells modulo $3^{\ell+1}$. At a successful cell
+choose the least successful $g$, take one of the counted words
+uniformly at its new source, then add a final letter through six
+returning to $C$. Such a final choice always exists, by solving
+$2^g x\equiv7\bmod9$ at the terminal unit $x$. All these choices
+are functions of the cell and the uniform word selection. The
+search test after one gap uses $N+1$ trits of the new source, and
+the final return needs two trits after $N+1$ gaps. Hence the
+cell precision suffices. For small $\delta$ and large $N$ the
+number of distinct selected words is at least two by (3).
 
-## 4. A finite policy and all supplied states
+At an unsuccessful cell choose uniformly between two fixed
+legal $\ell$-gap words through six, with last letter chosen to
+return to $C$. To obtain them use both legal choices through six
+at the first step, any legal choices thereafter up to the final
+step, and the specified return. Each word is legal throughout
+the cell and maps the whole cell onto $C$ by the affine equation.
 
-Start a round from this stationary boundary mixture. Let $R$ be a
-fixed cap at least $\max(6,u)$, let $V$ be the current $N+1$
-trit window, and let $g$ denote the next action. Form a flow on
-pairs $(V,g)$ by summing their expected visits within a round
-and dividing by expected round length.
+For this fixed rule the Haar means in [Returns (3)](Returns.md),
+per gap, satisfy
+$$
+ \text{mean cost}=a+O_a(\delta),\qquad
+ \text{mean negative log action probability}
+                  \ \ge H(a)-\log3-O_a(\delta).
+$$
+For the cost use the fixed total $ku$ of the middle part on
+success, the two boundary costs at most $L+6$ and a bound of
+six per gap on failure. The second estimate uses (3) and the
+successful fraction. Returns gives simultaneous concentration
+of both averages over many rounds uniformly from every supplied
+source in $C$.
 
-This flow is stationary for the finite window transition with
-one uniform fresh trit at each step. Indeed at within-round time
-$l$, the observation and choice history requires at most $l+N+1$
-entry trits. On the event the round is still active, the next
-unused trit is independent uniform. The state map after $l$
-steps has slope a unit divided by $3^l$, so this gives the
-correct next-window transition. Averaging the change of every
-window indicator gives zero by stationarity at round boundaries.
-
-The flow has mean cost $a+O_a(\delta)$ and conditional entropy
-of $g$ given $V$ at least $H(a)-\log3-O_a(\delta)$. For the cost
-use the fixed total on success, the cost bound six on a failed
-round and the negligible search length. For entropy, averaging
-over visits and conditioning only on $V$ dominates the average
-of the conditional entropies obtained by also revealing the
-stage of the round and its previous observations and letters.
-For a successful round, at the moment of selection the word is
-uniform on the counted set. While it is executed, each subsequent
-window reveals only a function of the selection window, the
-already executed letters and further fresh trits independent of
-that word. Thus the chain rule adds up at least the logarithm in
-(3) over the committed part. The success probability and division
-by the expected round length give the stated entropy bound.
-
-Mix this flow with an arbitrarily small positive amount of
-stationary flow of the uniform rule over all legal letters
-through $R$. The latter charges every legal pair by [Weaver
-Theorem 5][weaver]. Choose its weight after $R$ so both mean
-bounds still hold. Divide by each window marginal to get a
-strictly positive finite-precision policy. Its stationary flow
-lifts to a stationary law on $U$ by giving each window a Haar
-tail, since the action looks no further and the affine image
-after one step again has a fresh tail.
-
-Here we use uniqueness from Weaver Theorem 5 at cap $R\ge6$.
-The empirical averages of cost and negative log action
-probability converge in probability to their stationary means
-uniformly from all supplied $y\in U$. For detail, the
-one-step conditional expectations are continuous and bounded.
-For a Feller kernel on compact $U$ with a unique stationary law,
-Cesàro expectations converge uniformly, since every weak limit
-of empirical laws in expectation is stationary even with
-varying starts. Use long fixed blocks with uniformly close
-expected means. Subtracting conditional expectations from block
-totals gives bounded martingale differences and hence uniform
-concentration on division by the number of blocks. The partial
-last block is negligible.
-
-Take $\delta$ sufficiently small compared with $\varepsilon$
-and then $n$ large. From every supplied state at least half the
-probability is on words of the indicated costs having individual
-probability at most $\exp(-n(H(a)-\log3-\varepsilon/2))$.
+For an arbitrary $y\in U$, start with one letter through six to
+reach $C$. Use as many complete rounds as possible, padding at
+the end with fewer than $\ell$ legal letters through six. These
+two deterministic additions are negligible at fixed rule as
+$n\to\infty$. Take $\delta$ sufficiently small compared with
+$\varepsilon$ and then $n$ large. At least half the probability
+is on words of the indicated costs, each of individual probability
+at most $\exp(-n(H(a)-\log3-\varepsilon/2))$. Different sequences
+of round labels give distinct words since their lengths are fixed.
 This proves (1).
 
 ## 5. Optimality for Haar sources
@@ -247,6 +213,7 @@ These are Haar upper bounds. We have no such optimality statement
 at the specific integer $1$. The all-target conclusion at $1$ is
 the lower count, alongside the existence assertions above.
 
+[returns]: https://rstation.ai/problems/collatz/papers/128
 [weaver]: https://rstation.ai/problems/collatz/papers/127/v1
 [leen]: https://doi.org/10.5281/zenodo.23268829
 [tilt]: https://github.com/GettysburgResearch/collatz/blob/4f33ecc2de6f0ccf605a68c28da5abea0348e47b/research/astra-nine-hour-20261128/machinery/phase4/TILTED_ENTROPY_TRANSFER.md
