@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 
 root = Path(__file__).resolve().parent
-modules = ["TwoCore", "Six", *sorted(p.stem for p in root.glob("TwoRows*.lean")), "TwoData", "Two"]
+modules = ["TwoCore", "Six", "Weights", *sorted(p.stem for p in root.glob("TwoRows*.lean")), "TwoData", "Two"]
 with tempfile.TemporaryDirectory(prefix="collatz-two-") as target:
     env = {**os.environ, "LEAN_PATH": target}
     for module in modules:

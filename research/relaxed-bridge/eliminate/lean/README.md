@@ -1,4 +1,4 @@
-# Lean verification of the two-edit and long-run meeting theorems
+# Lean verification of meeting and rank theorems
 
 The two-edit results are in [TwoData.lean](TwoData.lean) and
 [Two.lean](Two.lean), in namespace `RelaxedBridge`.
@@ -20,6 +20,15 @@ of $m=2^e u-1<n/2$ exactly six steps after this run. The theorem
 includes the exponent bound, the ordinary clock and the raw operations.
 This covers the upper theorem of [Six](../Six.md).
 
+[Weights.lean](Weights.lean) uses the ordinary shortcut and the
+`Six.run` formula to prove `RelaxedBridge.Weights.clock_equivalence`.
+At every forward date $b$ there exists an ordinary merger with a
+smaller source exactly when there exists one with a lower value of
+$\min(81n^2,\max(144P(n),256R_*(n)))$. The comparison clocks may
+differ. The proof defines the moving rank by the full minimum over
+all indices and constructs a cheaper ancestor at every ternary depth
+at least two. This covers one corner of [Weights](../Weights.md).
+
 The `Walk` relation uses shortcuts. Its constructors count both halvings
 and extra moves. `Walk.raw` proves the conversion to individual legal
 multiplications and divisions. The definition of `Good` uses the
@@ -34,7 +43,7 @@ python -B verify.py
 ```
 
 This builds into a temporary directory using only Lean's Init library.
-The script checks modules sequentially to limit memory. All four
+The script checks modules sequentially to limit memory. All five
 axiom audits printed only `propext`, `Classical.choice`, `Quot.sound`
 in the development run. The leaf proofs use `decide +kernel`. No
 native evaluation is needed for proof checking.
@@ -46,6 +55,7 @@ the explicit finite tree and all its affine moves, including the
 ordinary arm, positive comparator and bound on its odd inputs.
 No Python certificate needs to be accepted on trust.
 
-The verification covers [Two](../Two.md) and the upper theorem of
-[Six](../Six.md). The analytic lower bounds and signed obstructions
+The verification covers [Two](../Two.md), the upper theorem of
+[Six](../Six.md), and the indicated positive case of
+[Weights](../Weights.md). The analytic lower bounds and signed obstructions
 have separate evidence.

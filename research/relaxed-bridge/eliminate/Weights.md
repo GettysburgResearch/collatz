@@ -261,6 +261,12 @@ proving $2\Rightarrow3$.
 
 ## Replay and unresolved cases
 
+The positive theorem at $(16/9,256/81)$ is also kernel-checked in
+[Weights.lean](lean/Weights.lean). Its `clock_equivalence` proves equality
+of merger existence at **each** prescribed forward date for the scaled
+integer rank. See the [Lean replay](lean/README.md). The classification
+for other weights and the necessity proof are separate paper arguments.
+
 Run `python -B check_weights.py`. The finite paths above are the only
 computer-assisted part specific to this theorem. All positive reductions
 are proved symbolically. The counterfamilies use the independent

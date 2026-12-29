@@ -191,6 +191,7 @@ void finish() {
     std::cout<<"All "<<X<<" start residues covered for all unit target residues. PASS\n";
 }
 } // namespace
+#ifndef CAP_THREE_TABLE_ONLY
 int main(int argc,char** argv) {
     initialize();
     arithmetic();
@@ -214,3 +215,4 @@ int main(int argc,char** argv) {
         require(bool(out));
     }
 }
+#endif
