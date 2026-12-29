@@ -353,3 +353,32 @@ cutoff to include all finite hit values from these $N_j$ inputs.
 Color the new interval with alternating colors as $j$ increases.
 The binary label of the first hit, with either value on a miss,
 has no mean. This proves (1).
+
+## 7. A consequence for moving thresholds on ordinary excursions
+
+Take any $R_k\ge 2$. Mark a record $x\in I_k$ when, before the
+next record and within $\lceil C_1\log(k+2)\rceil$ steps,
+the multiplier from it reaches at least $R_k$. No assumption
+is made that there is a next record. If $\sum 1/R_k<\infty$,
+the probability of any such mark above $2^K$ tends uniformly
+to zero as $K\to\infty$ for initial-interval samples. If the sum
+diverges, then for **each fixed** $K$ that probability tends to
+one as the sample size tends to infinity.
+
+For the upper statement use (3) and count starting parity
+prefixes as in (6). For the lower statement discard $R_k>k^2$,
+use the same tilted-word proof with the real threshold $R_k$,
+and apply §§5–6 directly, with no need to construct $E$.
+The result allows the thresholds to depend arbitrarily on
+the octave. For related Poisson and maximum results with
+clock-based normalization and slope minima, see [PR 237,
+Ascents][asc]. This conclusion does not concern the future
+excursions of one prescribed positive start.
+
+[asc]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/meetings/ASCENTS.md
+
+Run [check_sparse.py](check_sparse.py) with assertions enabled
+to replay small crossing trees, legal residue classes, the
+tilted probability bound and exact counts on $J_{18}$ for six
+thresholds. It also checks strict record contraction on 28,581
+records above two. It does not test the limiting law.
