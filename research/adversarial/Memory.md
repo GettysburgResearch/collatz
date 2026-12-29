@@ -140,4 +140,3 @@ This is a quantitative version of the obstruction in Silva
 Proposition 6.5. It allows a different selector at each horizon.
 It gives no corresponding lower bound for algorithms that have
 access to the length as a free clock or can reread the input.
-

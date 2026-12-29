@@ -145,4 +145,3 @@ old fibers can choose the same new one. In reverse the bounds
 interchange. Use continuity on the interior of (3), or the elementary
 comparison of the power of a bounded sum with the sum of powers for
 (1).
-

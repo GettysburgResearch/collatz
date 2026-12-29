@@ -266,4 +266,3 @@ These estimates sample all starting residues. To apply them on
 one orbit would require control of its choice of the next input
 bits. In particular the large fibers do not rule out a single
 exceptional starting value.
-
