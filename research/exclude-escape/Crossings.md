@@ -195,7 +195,7 @@ after a union bound over $w$.
 
 For an ordinary positive target $y$ all offsets are below $y$.
 In particular all its cylinders qualify in (3) with $t=2y$
-even though $L(y)\le y$. For an odd trajectory with distinct
+even though $L(y)\le y$. For an orbit of the odd return map with distinct
 states $y_n$, starting from a fixed $x$, the actual inverse
 prefix arriving at $y_n$ contributes $a_n^2$ to $Q_n(y_n)$.
 If its slope is comparable to $y_n$, the cylinder of depth $n$
