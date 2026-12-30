@@ -50,3 +50,101 @@ Projection cannot increase the squared distance, which for the original binary r
 Choose a successful \(z\) as advice for each input length. No algorithm to find that string from a hypothetical counterexample is claimed. The launch has only \(K+L+1\) bits, polynomial in the original input length. Its high string is fixed advice. Its low \(K\) bits are a modular sum of polynomially many fixed coefficients gated by literals, computable by nonuniform TC⁰. Finitely many initial lengths can be hardwired with any two opposite labels. The reduction follows.
 
 The result needs the large gap between the two output exponents. Merely matching a finite parity computation on low bits would not suffice. A typical long continuation can erase the output, as discussed in [RESET](https://github.com/GettysburgResearch/collatz/blob/4968953493a9005fb31779d90ebee0fc37fb428e/research/complexity-20261220/programs/RESET.md). Here \((K+g)(g+1)\ll D^2\) lets a common continuation erase the setting-dependent intercepts while retaining a positive chance of separating the two output slots.
+
+## 5. Free high bits and error tolerance
+
+Let $L$ now be an arbitrarily large fixed polynomial power of $U$, with $L/D^2\to\infty$. Use [UniformBranchWitnesses](UniformBranchWitnesses.md) with depth parameter $L$ and the two reference forms $3^{A_l}z$. Those forms need not be actual depth-$L$ images. The proof uses only nonnegative grades $O(L)$ and intercepts bounded by twice the slope. These size bounds persist after further exposure, or the same argument works with any fixed multiple of the slope. Thus the favorable order of the reference labels has probability
+$$
+                       \gg D/\sqrt L .
+$$
+The simultaneous-merger failure of §2 is still $O(U^8/\sqrt L)=o(D/\sqrt L)$. This gives at least $c2^L D/\sqrt L$ choices of the *same* upper string for all switch settings together.
+
+In particular suppose a nonuniform TC⁰ predictor for $f$ errs on at most a $2^{-N^\epsilon}$ fraction of all $N$-bit positive launches for every sufficiently large $N$, for some fixed $\epsilon>0$. Then $\mathrm L\subseteq\text{nonuniform TC}^0$. In fact we may charge errors only on the promised instances in §6 below when $f$ is the corresponding language. For an $s$-bit source problem choose $U\ge s$ and $L=U^d$ with $d>\max(22,15/\epsilon)$. Here $N=K+L+1$. For a fixed source input, distinct high strings give distinct launches. Hence over all source inputs the number of spoiled choices is at most
+$$
+               2^{s+N-1-N^\epsilon}=o(2^L D/\sqrt L).
+$$
+Use an unspoiled choice as advice. This argument is adapted from the error transfer in [READOUTS §2](https://github.com/GettysburgResearch/collatz/blob/4968953493a9005fb31779d90ebee0fc37fb428e/research/complexity-20261220/programs/READOUTS.md). The assumption on the predictor is very strong. The conclusion gives no obstacle to prediction with inverse-polynomial error.
+
+## 6. A central deadline with both answers ultimately successful
+
+The preceding result has a stronger version for actual visits, using the following additional inputs.
+
+* [RENEWAL (2), (7a)](https://github.com/GettysburgResearch/collatz/blob/b352f7e78bb61331ebe6f831968a3d899f47403c/research/complexity-20261220/flip_audit/RENEWAL.md) supplies the natural mean of each fixed-target visit indicator, and tightness of the first visit time on visits about $N/\mu$ at scale $\sqrt N$ in ordinary integer octaves. Here and below this is an unconditional bound on the probability of a bad **finite** visit time.
+* [The fixed-target density input of Lu](https://rstation.ai/problems/collatz/papers/212) gives positive lower densities for fixed targets prime to three. Use the two different targets $y_0=5,y_1=85$. Their visit sets are disjoint since each next step reaches a power of two and neither is a power of two. Write $p_i>0$ for the two means.
+* For bin projections and comparisons on a progression we use [UniformBranchWitnesses](UniformBranchWitnesses.md) and its cited PAIR, FLOW and WALSH inputs, as in [FinitePatterns §3](FinitePatterns.md).
+
+**Claim.** Fix any $R_0>0$. With the choice of $L$ in §5 there are still at least $c2^L D/\sqrt L$ high strings, each implementing the following simultaneously for every setting of the program. Every launch reaches 1. All accepted inputs have one common first arrival at 1, all rejected inputs another, and their dates satisfy
+$$
+    \tau_{\rm accept}<N/\mu-R_0\sqrt N,
+    \qquad
+    \tau_{\rm reject}>N/\mu+R_0\sqrt N .
+$$
+Moreover the two final odd inputs before 1 are respectively 5 and 85. Thus either of the following **single bits** is L-hard under the same nonuniform reductions, including the error transfer of §5 charged only to this promise.
+
+1. Does a positive $N$-bit launch reach 1 by $\lfloor N/\mu\rfloor$ shortcuts?
+2. Does it ever visit 5?
+
+No failure of Collatz is assumed here. If one exists, we can also use $y_1$ equal to any fixed nonvisitor to 1 prime to three, keeping $y_0=5$. Such a target occurs on a failing orbit after the first odd departure. The same proof gives the early acceptance time and the late first visit to $y_1$ on rejection. The rejection trajectories then miss 1 forever, so **both** the central deadline and the eventual basin carry the same logspace answer.
+
+### 6.1. Reaching a large directed gap with centered sum
+
+Expose $h=\lfloor\eta L\rfloor$ low bits of $z$ in the two references of §2, where $\eta>0$ is small and fixed. Let $A_i'$ denote the resulting grades, the initial grades plus the new odd counts. We claim that some fixed $C_0$ depending on $\eta$ suffices for the following. For any sufficiently large *fixed* $J$, with probability at least $c_{\eta,J}D/\sqrt L$,
+$$
+ \left|A_0'+A_1'-(K+h)\right|\le C_0\sqrt L,
+ \qquad
+ J\sqrt L\le A_1'-A_0'\le 3J\sqrt L.                 \tag{4}
+$$
+In particular $C_0$ need not grow with $J$.
+
+Use the positive-level jump walk in UniformBranchWitnesses. Before level zero, feed it two independent fair sign streams, for jumps and holds. Which stream is read is determined before the next bit. Jumps change the gap by a fair sign and increase the grade sum by one. Holds leave the gap fixed and add a fair sign to the centered sum. The initial gap $s=D+O(U)$ satisfies $1\ll s\ll\sqrt L$. Stop at zero or $Q=\lceil\alpha\sqrt L\rceil$, taking $\alpha>0$ small enough. The stopped-clock estimate gives probability at least $s/(2Q)$ of reaching $Q$ before zero by $h/4$. The unrestricted event of reaching $Q$ first depends only on the jump signs and has probability $s/Q$. By independence the cost of also excluding a centered hold displacement beyond $C\sqrt L$ at any time up to this stop is bounded by
+$$
+         \frac{s}{Q}\Pr\big(\max_{i\le h}|S_i|>C\sqrt L\big)
+$$
+for a fair sign walk $S$. Choose $C$ large so at least $s/(4Q)$ remains.
+
+From any such successful stopped prefix, temporarily bias the next $M=\lfloor cL\rfloor$ jump signs to have mean $B/\sqrt L$ each, with $c>0$ small depending only on $\eta$, and $B=2J/c$. All subsequent signs and all holds stay fair. Stop the first $M$ jumps at zero if necessary. Their expected physical time is
+$$
+               O(M+\sqrt M\log L)
+$$
+with an absolute constant independent of $J$ for sufficiently large $L$ at each fixed $J$. Indeed the holding estimate $2+v_2(3^q-1)$ at level $q>0$ is unchanged. The biased binomial masses are still unimodal and their maximum at jump index $i$ is $O(1/\sqrt{i+1})$ with a uniform constant since the sign probabilities are eventually in $[1/4,3/4]$. The congruence sum of UniformBranchWitnesses applies up to levels $Q+M$. Thus $c$ can be taken so small that exceeding $h/2$ has probability below $1/10$.
+
+The chance of hitting zero in these jumps is at most
+$$
+                ((1-B/\sqrt L)/(1+B/\sqrt L))^Q ,
+$$
+small for large $J$. At jump $M$ the unrestricted expected gap is $Q+(2J+o(1))\sqrt L$. By the variance bound and the maximal inequality on the next at most $h$ fair jump signs, with high probability the gap from jump $M$ through physical time $h$ stays in the interval in (4). The sign streams can be supplied beyond the time required for the construction. The fresh hold signs have maximum partial sum at most $C'\sqrt L$ through $h$ signs except with probability below $1/10$, for a fixed $C'$ independent of $J$. A union bound gives a positive lower bound for the simultaneous event under the bias. Returning to the fair law preserves a positive constant depending on $J,c$. Indeed the likelihood ratio for the first $M$ signs has second moment $(1+B^2/L)^M\le e^{cB^2}$ in the fair law, so Cauchy–Schwarz gives the assertion. Since $D=o(\sqrt L)$, this proves (4).
+
+### 6.2. Transferring the two visit times
+
+Fix a successful prefix from (4). The remaining $w$ is uniform on an octave of length $2^m$, $m=L-h$, and the reference endpoints are
+$$
+            Y_i=3^{A_i'}w+b_i,\qquad |b_i|\le 2\cdot3^{A_i'}.
+$$
+The intercept bound follows by the normalized affine word since the references began with zero intercept. Put $H_i=m+\gamma A_i'$ with $\gamma=\log_2 3$. For fixed $J$ we have $H_i/L\to H=1-\mu\eta$, independently of the particular successful prefixes.
+
+Each visit indicator on this progression has mean $p_i+o(1)$. Moreover for every $\varepsilon>0$ a constant $C_1$ can be chosen independently of $J$ such that
+$$
+   \limsup_{L\to\infty}\Pr\big(\tau_{y_i}(Y_i)<\infty,         |\tau_{y_i}(Y_i)-H_i/\mu|>C_1\sqrt L\big)<\varepsilon.       \tag{5}
+$$
+For clarity, apply PAIR to this progression and the matching full interval at a deterministic time strictly between $\gamma A_i'/\mu$ and $H_i/\mu$, separated from both endpoints by a fixed multiple of $L$. Both inputs avoid any fixed target up to that time with probability tending to one by FLOW and a fixed fine time mesh, as in the bin projection proof of UniformBranchWitnesses. The terminal laws then agree in total variation up to $o(1)$. Test the remaining first visit time from that date, including a possible infinity. On the matching full interval use (7a) of RENEWAL and its two-sided clock consequence. This interval is covered by a bounded number of ordinary octaves of comparable length with bit lengths $H_i+O(1)$. This proves (5), with the same limiting bound for each fixed $J$ as claimed.
+
+To see that **both** targets are visited with positive probability, project the centered visit indicators onto $2^j$ equal high bins of $w$, with $j=\lfloor(1-\lambda)m\rfloor$ for small fixed $\lambda>0$. Write $r=(1-\lambda)(1-\eta)$. By UniformBranchWitnesses their limiting squared projected norms are
+$$
+             p_i(1-p_i)\,\frac2\pi\arcsin\sqrt{r/H}.
+$$
+Choose $\eta,\lambda$ sufficiently small that the product of the two complementary norms is less than $p_0p_1/8$ in the limit. For a subsequential limit $g=(A_1'-A_0')/\sqrt L\in[J,3J]$, the limiting inner product of the projections is
+$$
+      -p_0p_1\int_{H-r}^{H}
+                \frac{\exp(-\mu g^2/t)}{\pi\sqrt{t(H-t)}}\,dt.
+$$
+Indeed WALSH (3) holds for a complex eventually invariant label. Apply it to complex linear combinations of the two indicators, rescaling to norm at most one, and polarize the sesquilinear form between the two heights. Zero limiting variance is covered directly by contraction. The ordinary covariance of the two indicators is $-p_0p_1$ by disjointness. Taking $J$ sufficiently large makes the absolute value less than $p_0p_1/8$. This gives a lower bound $p_0p_1/2$ for simultaneous visits for all large $L$, uniformly by the subsequence argument.
+
+Choose (5) with $\varepsilon<p_0p_1/10$. With positive conditional probability both targets are visited within their indicated errors. On these visits the predicted dates from the original launch are
+$$
+       K+h+H_i/\mu
+          =\frac{K+L}{\mu}+\frac\gamma\mu
+                    \left(A_i'-\frac{K+h}{2}\right).
+$$
+The first is early and the second late by at least $\gamma(J-C_0)\sqrt L/(2\mu)$ relative to $(K+L)/\mu$. Take $J$ large enough to dominate the errors, $R_0\sqrt N$ and the fixed time from each successful target to 1. Neither target can have been visited before the exposed clock since the high part is still exponentially large. The visits to 5 and 85 give first visits to 1 exactly four and eight shortcuts later.
+
+Finally intersect with the simultaneous mergers of §2. Their total failure probability is $o(D/\sqrt L)$ **before conditioning**, which is enough by (4) and the positive conditional bound. No target occurs before those mergers, by the halving bound. Hence the dates and the final odd inputs of each reference apply to every setting ending in that slot. This proves the claim. All lower bounds are asymptotic. The argument does not supply a practical search for the common high strings.
