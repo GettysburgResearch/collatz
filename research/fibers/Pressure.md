@@ -52,6 +52,10 @@ tail were previously obtained for ordinary endpoint counts with
 or without the grade in [the December 20 multiplicity note][dec20].
 See also the all-multiplier formulation in PR 266. Here the
 grade can be arbitrarily far from any saddle grade in those sums.
+At 3 the analogous fixed-grade maximum for histories starting odd
+already appears in [Sharp excess][dec16], in the variables
+$(n,k_{\rm excess})=(h,k-h)$. The new calculation gives the finite
+orders and their interpolation at a prescribed grade.
 
 The largest fiber grows at rate
 $$
@@ -179,3 +183,4 @@ the construction supplying the common tangent.
 [base]: https://github.com/GettysburgResearch/collatz/tree/6b9e38d5092406737c7c5af83363c7b00fed3756/research/adversarial
 [si]: https://hexagonmath.org/pdf/2612.10637v1
 [dec20]: https://github.com/GettysburgResearch/collatz/blob/93ba3c5b1803b115e5d0465ba640a408cf9afe76/research/complexity-20261220/opposed/MULTIPLICITY.md
+[dec16]: https://github.com/GettysburgResearch/collatz/blob/d5fe7921ca4e168151f123fcb754c5295c669633/research/adelic-synthesis-20261216/sustain/audit/SHARP_EXCESS.md
