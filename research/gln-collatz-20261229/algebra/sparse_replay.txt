@@ -1,0 +1,5 @@
+B 1 uniform buffer largest ratio 1
+B 2 uniform buffer largest ratio 1
+B 3 uniform buffer largest ratio 3668246047/4410806400
+pointwise buffer comparisons 312
+one-trit comparisons including degenerate laws 1296

@@ -129,3 +129,89 @@ on each side and leaves a boundary flux. The value of that flux
 has not been shown to vanish.
 
 [A]: https://github.com/GettysburgResearch/collatz/blob/6c6e77bf4f6684c68522f4e0663f68bf7951c79e/research/closure-20261214/algebra/ADJACENT.md
+
+## 5. A positive-weight attempt and its uniform obstruction
+
+Write $(Lw)(y)=\sum_{Tx=y}w(x)$ on positive integers. A strictly
+positive summable weight with $Lw<w$ off $\{1,2\}$ would settle
+the problem by summing over any other component. A simple approach
+tries $w(y)=y^{-s}r(y)$ for $s>1$ and a bounded correction depending
+on low trits. Such a weight cannot even satisfy $Lw\le w$ on a
+tail if $0<c\le r(y)\le C$. Indeed the first k steps of
+$2^{k+1}-1$ are odd and end at $2\cdot3^k-1$. The weight cannot
+decrease on any of those steps, contradicting the bounds on r.
+Allowing corrections with large values near the trit string of
+$-1$ leaves a summability problem on the positive integers.
+
+We also tried a positive kernel $p_u(y)$ from real scales $u>0$,
+with
+$$
+           L p_u\le (p_{u/2}+p_{3u/2})/2
+                        \quad\text{for }y\notin\{1,2\}.
+$$
+If $w(y)=\int_0^\infty p_u(y) u^{-1-s}du$ is positive and summable
+for $0<s<1$, it gives the same sufficient test since
+$(2^{-s}+(3/2)^s)/2<1$. A bounded correction to a power weight
+thus cannot give these properties either. No kernel with the
+needed tail behavior was obtained.
+
+## 6. Multiplicity at the inverse entropy threshold
+
+We looked for a zero exponent in [Bridge envelope][B] at the
+slope $a_*$ of trit entropy balance. By [Ergodic §2][E] positive
+multiplicity requires an empirical mixture with some components
+of entropy above $\log3$. Since their mean costs exceed $a_*$,
+other components must have lower costs. Total cost alone cannot
+exclude such a mixture. The decomposition counts the positive part
+of the componentwise entropy excess. There is no negative payment
+for a cheap component. A possible further test would quantify the
+entropy of the carries from the costly components when feeding
+the cheaper ones.
+
+An attempted improvement to the random split of [Omission §3][O]
+was to select more than half the pieces while using a smaller
+channel divergence coefficient. At a split $A=J\sqcup K$ the
+charge with coefficient b is
+$$
+ I(W_J;W_K)+bD(W_J\Vert Q_J)
+    =D(W_A\Vert Q_A)+(b-1)D(W_J\Vert Q_J)-D(W_K\Vert Q_K)
+$$
+for product Q. Selecting each piece of J with probability $1/b$
+makes the extra term have mean zero under independent pieces.
+It can be positive when $1<b<2$ under dependence. For example
+two identical fair bits in W against the independent fair
+reference give mean excess
+$((b-1)-(b-1)^2)/b^2$ in bits. The symmetric split avoids this.
+Even a zero count exponent in this problem would still allow
+one exceptional word.
+
+## 7. Bounds left by the conditional trit argument
+
+The estimate in [Sparse](Sparse.md) is too weak at the exceptional
+dates for a direct absolute continuity proof. In an attempted
+alternative we applied the Fourier packing argument of [Blocks][Bl]
+and [Packing][Pa] after fixing all b-gap totals. The constraint
+for the Fourier paths has the form
+$3^b z_{i+1}=2^{u_i} z_i\bmod1$ with the successive totals
+$u_i$ in reverse order. Adding independently shifted paths only
+preserves the constraint when the corresponding multipliers match.
+Using several paths with the same totals removes the freedom to
+shift them independently. Their high-probability error locations
+could then coincide.
+
+Another attempt is to separate independent additive noise after
+conditioning, while keeping strict entropy surplus in the other
+part. Even comparison with a measure having exactly uniform
+conditional trits outside m deleted positions allows a factor
+$3^m$ in normalized squared density through the finite level.
+For a polynomial number of deletions this charge need not be
+absorbed by decay faster than every inverse power. A new argument
+would need to use the location of the deletions or stronger
+smoothing, and the marked estimate of [Colours](Colours.md)
+itself is for the full fair law.
+
+[B]: https://github.com/GettysburgResearch/collatz/blob/15bc27caf32e4182efb9b504add567d8523cf59c/research/relaxed-bridge/critical/supply/BridgeEnvelope.md
+[E]: https://github.com/GettysburgResearch/collatz/blob/15bc27caf32e4182efb9b504add567d8523cf59c/research/relaxed-bridge/exceptions/Ergodic.md
+[O]: https://github.com/GettysburgResearch/collatz/blob/6b9e38d5092406737c7c5af83363c7b00fed3756/research/tilted-compression/Omission.md
+[Bl]: https://github.com/GettysburgResearch/collatz/blob/15bc27caf32e4182efb9b504add567d8523cf59c/research/relaxed-bridge/exceptions/Blocks.md
+[Pa]: https://github.com/GettysburgResearch/collatz/blob/15bc27caf32e4182efb9b504add567d8523cf59c/research/relaxed-bridge/exceptions/Packing.md

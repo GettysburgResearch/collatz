@@ -116,3 +116,16 @@ positive values arbitrarily close to zero, so the approximation
 does not decide its zero set. Run `python -B check_height.py` for
 [height_replay.txt](height_replay.txt), testing input values
 through 16383 and state distinctions through grade six.
+
+## A result for random inverse words
+
+[Sparse](Sparse.md) pursues the trit entropy question of PR 265
+through the whole strict entropy-surplus range of geometric gaps.
+Conditioning on every b-gap total for fixed sufficiently large b,
+the next-trit entropy deficit is smaller than any prescribed
+inverse power at date N except on a set of total sequences of
+probability $O(N^{-\kappa})$ with $\kappa>0$ independent of that
+power. Almost surely in these totals, deleting a set of trits
+of size $O(L^{1-\kappa/2})$ through L gives absolute continuity
+on the remaining trits. Absolute continuity without deletions
+is left open by this argument.
