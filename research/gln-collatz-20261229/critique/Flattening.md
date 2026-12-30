@@ -81,7 +81,12 @@ probability $O(1/d)$. The d sampled frequencies are
 distinct. By Parseval the conditional second moment over
 J is at most $C(2^k/d)\sum_v p(v)^2$. Average over the
 conditioned digits and apply Cauchy–Schwarz to get (C102)
-at this order.
+at this order. In fact, when $L>k$ this proof shows
+that the expectation over all exterior bits of the squared
+modulus of the Fourier coefficient **conditional on those
+bits** is $O(D_k)$, by Jensen over the conditioned W digits.
+This variant allows an arbitrary multiplier of modulus
+one depending on the exterior word before averaging.
 
 For $2\le L\le k$ take the last $l-L$ bits separately.
 Their translations vanish modulo $2^L$, so

@@ -77,8 +77,36 @@ def negative():
     print("negative chain", rows, "first three outputs", outputs)
 
 
+def array(depth=9):
+    # Unnormalized parity law from weights 3,2.  Divide by 5^level.
+    last = [1]
+    for level in range(1, depth+1):
+        size, half = 2**level, 2**(level-1)
+        grades = []
+        for x in range(size):
+            y, grade = x, 0
+            for _ in range(level):
+                if y & 1:
+                    grade += 1
+                    y = 3*y+1
+                y //= 2
+            grades.append(grade)
+        mass = [3**g * 2**(level-g) for g in grades]
+        out = [0]*size
+        for x, g in enumerate(grades):
+            for y, value in enumerate(mass):
+                out[(3**g*(y-x))%size] += value
+        assert sum(out) == size * 5**level
+        for a in range(half):
+            assert out[2*a] == 5*last[a]
+            assert out[a]+out[a+half] == 5*(last[a]+last[a*pow(3,-1,half)%half])
+        last = out
+    print("two refinement formulas through", depth)
+
+
 if __name__ == "__main__":
     negative()
+    array()
     for level in (8, 12, 16, 18):
         print("column log", level, log2(column(level)), flush=True)
     for level in (8, 12, 16, 20):

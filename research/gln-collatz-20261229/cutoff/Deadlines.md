@@ -69,7 +69,7 @@ in the fresh interval at left endpoint $3B/2$, again up
 to $O(1/H)$. The lower branch is unrestricted at $B/2$.
 In the new interval of width $H'$ the first visit
 event with any remaining deadline is determined by the
-state after $\lfloor(\log_2 H')/4\rfloor$ steps. Indeed
+state after $\lceil(\log_2 H')/4\rceil+1$ steps. Indeed
 all these steps remain far above the fixed target since
 a positive input loses at most half per step. A deadline
 shorter than this gives the empty event. Hence the class

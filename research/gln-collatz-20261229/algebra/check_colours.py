@@ -43,7 +43,6 @@ def crossing():
         xi = rng.randrange(1, 1000, 6) << v
         a0 = xi
         b = None
-        steps = []
         for _ in range(length):
             gap = rng.randrange(2, 11)
             r, c = one_trial(m, s, xi, gap)

@@ -248,3 +248,25 @@ removes both exponent losses by stopping the pair at a
 prescribed grade separation. The probability of seeing both
 has order $\min(1,\log M/\sqrt n)$ for all $M\ge2$ and
 large n.
+
+## Patterns of actual successes and failures
+
+[Language](Language.md) uses a special feature of the success
+indicator. If a nonconstant Boolean pattern on any fixed list
+of affine positions occurs **even once**, there is a finite
+binary prefix merging the positions into precisely two counted
+classes according to this pattern. Under failure, every such
+certificate gives the pattern and its complement with probability
+of order $n^{-1/2}$ on large octaves. This latter direction uses
+the **SOURCE-QUALIFIED** ordinary two-color law. On fixed lists of
+translates constructed for each r, failure would force *every*
+Boolean pattern to occur. Hence all multilinear monomials on
+these lists would be independent over every field. Obtaining a
+contradiction for the exact success indicator remains open.
+
+Run `python -B check_chambers.py` for
+[chambers_replay.txt](chambers_replay.txt), checking finite
+class histograms and binary and real chart identities. Run
+`python -B check_colours.py` for
+[colours_replay.txt](colours_replay.txt), checking the change
+record and exit congruences with a fixed random seed.

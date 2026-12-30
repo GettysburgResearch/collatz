@@ -96,3 +96,65 @@ also checks out at the stated moving parameters.
   at least as a positive constant times
   $n^{.0002}/\log n$. The discarded sublevel saving is
   of order $n^{-.0017}$, again sufficient.
+
+## Deadlines and individual bit probes
+
+For [Deadlines (D12)](../cutoff/Deadlines.md) I checked the use
+of the shrinking real interval against [PR 237, Tao (1)][tao]
+and [Target (4)][target]. The one-step comparisons can be
+telescoped over synthetic steps: at each given synthetic history
+still active compare stopping the replacement there with taking
+one further synthetic step. A fresh uniform interval at the new
+height has unrestricted lower-branch integers or class two modulo
+three for the upper branch up to endpoint loss. When applying
+Tao (1) use the number of integers in the rounded interval, or
+take $\lceil(\log_2 H')/4\rceil+1$ dates with real width $H'$.
+This avoids a floor ambiguity if rounding crosses a power of
+sixteen. All these dates are too early to visit a fixed target.
+The error sum is $O_A(anK^{-A})$ by the expectation bound at
+the stopping time. Conditional on the synthetic history,
+the terminal log width divided by the minimum log scale is
+$O(\sqrt\epsilon)$. Hence (M6) applies uniformly. The
+unconditional error over U on hits follows by enlarging each
+octave to the initial interval in Target (4): there are
+$O(a)$ octaves, and each has at most $O(1/a)$ times its
+uniform law. The remaining time uncertainty is tight at
+scale $\sqrt{K+O(a+1)}=o(\sqrt{an})$, as required. The
+Gaussian comparison follows by stopping the centered sum
+near deterministic time and using the maximal inequality.
+
+For [Probes (P9)–(P10)](../cutoff/Probes.md), assuming the
+cited projection input, the squared replacement estimate
+in [FiveGroups (G7)](../cutoff/FiveGroups.md) controls the
+$L^2$ norm of every telescope term directly. Its squared
+integrand is bounded by the earlier squared polynomial factors
+times the one squared difference, after dropping the bounded
+exact indicators. Taking the root loses only an absolute factor
+in the exponent constant. The step between group exponents
+is $.015>.004+.008$ and the first saving power
+$.016$ exceeds the sequence count power $.009$.
+The sampled-law transfer of this second moment uses at most
+one distinct exact indicator, even after squaring. On discarded
+paths the exact test remains bounded. Thus the stated norm
+approximation suffices for an arbitrary weight of unit
+$L^2$ norm, with no uniform bound on that weight.
+
+In (P9) the linear twist for a fixed degree $a\ge2$ persists
+only in the first derivative case of the power-sum bound.
+There the nonconstant coefficient of the scaled derivative
+keeps interpolation valid regardless of the additive constant.
+The resulting exponent $c_a n\epsilon$ dominates $n^{.9976}$
+since $n\epsilon\ge n^{.9986}$. One may choose $\epsilon$
+slowly enough to absorb the given subexponential Fourier
+cost as well. The conditional mean error of (D12) also tends
+to zero in mean square by boundedness. This is the needed
+comparison with a weight measurable in $\lfloor U\rfloor$.
+Finally the cyclic cost of each Walsh sign follows by
+conditioning on preimages of the doubling map and bounding
+each unmarked run by its normalized Dirichlet kernel. The
+binomial count and that cost are both $\exp(o(n))$ uniformly
+through weight $o(n)$. This justifies using the normalized
+conjugate projection in (P9).
+
+[tao]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/harmonic/TAO.md
+[target]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/trace/TARGET.md

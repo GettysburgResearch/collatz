@@ -139,8 +139,11 @@ $o(1)$. Indeed $H\le a\log2$ by binary entropy, so $a\log2>D$.
 By the strong law the positive real series for X converges almost
 surely and $2^{S_r}X_r<3^{\lfloor cr\rfloor}$ with probability
 tending to one. On this event the first trits and total recover
-that integer numerator. Successive binary valuations, subtracting
-the lowest term and dividing by three, give the word. Charging
+that integer numerator. Its terms
+$3^{i-1}2^{S_r-S_i}$ have distinct binary valuations in
+decreasing order. Read off each lowest valuation and subtract
+its known term, from $i=r$ down to one. Together with $S_r$
+this gives the word. Charging
 one bit for the event and $S_r\log2$ on the exception costs
 $o(r)$ by Cauchy–Schwarz. The full word entropy given E is
 $r(H-H(S_b)/b)$, where $H(S_b)=O(\log b)$ by comparison with
