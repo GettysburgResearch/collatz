@@ -198,4 +198,40 @@ ones since $(3/4)^2<.6676$. By contrast the nonstandard
 lap can be arbitrarily close to one as far as the proved
 inequalities go.
 
+## 4. Comparison with the larger floor in PR 237
+
+[PR 237, Ceiling][ceil] has a related correction argument.
+There the large height is $4374\cdot2^{53}>2^{65}$ and the
+high log bound is $.058$. Its extension below that floor
+to give a total below $.284$ assumes an **external bound on
+unshortened delay**. Neither that input nor the existence of
+a verified floor far above $2^{34}$ is needed for (C60)–(C64).
+
+For direct comparison, the same elementary integration here
+gives a high log correction
+$$
+                    <.039774\qquad (x\ge2^{65}) .
+$$
+Use the octaves of §1 from $H=61$ onwards and $B=2^{65}$
+in (C55). A terminal omission with $s$ remaining steps
+has weight $u\le\min(2^{-65},2^{-s-4})$. The first and
+terminal allowances together fit inside $8\cdot80/2^{65}$.
+The extra calculation in `check_third.py` uses the same
+$q=1024$ grid and 150 dates. This bound on a simple segment
+or a union of disjoint high cycles has no external assumption.
+
+**Conditionally**, if every start below $2^{65}$ reaches 1
+in at most 2480 unshortened steps, then every first arrival
+at 1 from above has total log correction less than $.266$.
+After first entry below $2^{65}$ there are at most 2480
+shortcut steps. Those until first falling below $2^{24}$
+cost at most $2480/(3\cdot2^{24})$. Then use the $.7979$
+low product from §2. To compare to $e^{-.266}$ the checker
+uses a cubic lower for the exponential at the positive
+remaining gap. The assumption follows from the delay input
+used in Ceiling but is **not checked here**. In particular
+the conclusions of §§1–3 do not claim the stronger global
+separation $U>3/4$ of this conditional calculation.
+
+[ceil]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/poles/CEILING.md
 [diag]: https://github.com/GettysburgResearch/collatz/blob/4c6a5e16d1131f973b470e67a6a0a5f7a337b663/research/nine-escape-20261217/nine/DIAGONAL.md
