@@ -17,8 +17,9 @@ to the reconstruction.
   the array that change under a half-period translate. This uses
   only the positive law and the odd-frequency bias.
 * No estimate proving summability or vanishing is established.
-  The statement about periodic masses does not assert recovery
-  of a general signed nonatomic law.
+  The atomic argument alone does not assert recovery
+  of a general signed nonatomic law. [Signed](Signed.md) now proves
+  full uniqueness by a separate six-step merger.
 
 ## 1. What the array measures
 
