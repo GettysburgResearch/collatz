@@ -207,3 +207,51 @@ above cannot add a further fixed advantage.
 on every prefix cell for small squares and cubes, independently
 counting edges and computing Walsh coefficients. They make
 no test of the limiting claim.
+
+## 6. Consecutive squares and arbitrary short strides
+
+The same proof forces many changes even **without** random
+bit flips. Put $H=2^b$, take any positive integer
+$h=h_n$ with $\log_2 h=o(b)$ and keep $w=v(1-A(1/a))$.
+Then
+$$
+ \#\{X\le V<2X-h:B(V)\ne B(V+h)\}
+                  \ \ge\ (4w-o(1))\,hX/H .                     \tag{E6}
+$$
+For example under any failure, with $a=2$, $h=1$,
+$b=\lceil n^{.999}\rceil$, there are at least
+$(2d_1(1-d_1)-o(1))2^{n-b}$ changes between **consecutive
+squares** on each sufficiently large octave of bases.
+This applies to actual eventual outcomes and separately
+to the finite deadlines. For the former outcomes even
+a bound $o(2^{n-b})$ on a subsequence would prove Collatz.
+For the latter we have no corresponding necessity at this
+scale under convergence.
+
+To prove (E6) put $Z=V\bmod h$. Then
+$$
+ \mathbb E\left|\mathbb E(B\mid R,Z)-\mathbb E(B\mid R)\right|^2
+                                                       =o(1).
+$$
+Indeed take the difference of conditional means as L in
+§§2–4. It is bounded by one and has conditional mean zero
+given R. For each prefix expand it on the h residues by
+the discrete Fourier formula. Every coefficient has modulus
+at most one, so this costs at most h terms of the form in
+(E4), with arbitrary linear twists $j/h$. Use $C=h$
+in the choice of M. The rest of the proof through (E5)
+is unchanged. Pairing with B gives the displayed identity.
+Hence $\mathbb E\operatorname{Var}(B\mid R,Z)=w+o(1)$.
+
+Each $(R,Z)$ cell is a chain of at most $\lceil H/h\rceil$
+bases spaced by h. A constant cell has zero variance and
+a nonconstant one has variance at most $1/4$ and contributes
+at least one distinct changing edge. Consequently the
+number of changing edges is at least
+$$
+        (4w-o(1)) X/\lceil H/h\rceil .
+$$
+Since $h/H=o(1)$ this proves (E6).
+It even counts only edges wholly within one prefix cell.
+The argument leaves open whether the fraction of changing
+edges for a fixed stride stays positive under failure.
