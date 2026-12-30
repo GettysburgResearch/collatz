@@ -7,6 +7,65 @@ all positive integers remains open. No theorem announced by
 is assumed here. The source reading uses that exact revision. Our
 starting Collatz revision is `ab7a62cbbb83860ea9436c5d3cf6cf7ce501066a`.
 
+## Continuation · 30 December 2026
+
+**Open.** No proof of convergence for all integers and no
+counterexample. All new asymptotic arguments are proposed
+paper proofs. Where they use earlier written results, those
+dependencies remain to be reviewed. The external source
+inspired the search for measurements separating invariant
+objects, including [signed laws](cutoff/Signed.md) and
+[component covariance](analytic/Labels.md). None of its
+claimed GL theorems is an input.
+
+### A test using one low bit
+
+Pick a uniform integer V with n free binary digits and a
+leading one. Flip a single uniformly chosen digit among the
+lowest ⌈n^0.999⌉ positions to get V′. Run the two ordinary
+squares V² and (V′)² for 10n shortcut steps. Record whether
+exactly one has visited 1 by then. Under the density and
+comparison inputs in [One bit (E1)](cutoff/OneBit.md),
+**the probability of this disagreement has lower limit zero
+if and only if Collatz holds**. The proof uses the conditional
+Walsh spectrum within the low digits. The needed upper
+bound on disagreement remains open. The exponent is
+asymptotic and gives no practical threshold.
+
+### Where to enter the arguments
+
+| Index | Main results and the missing step |
+|---|---|
+| [Ordinary integers and powers](cutoff/README.md) | [Annulus](cutoff/Annulus.md) isolates a signed middle-frequency sum with limit minus the failure density times ln(2/√3). No lower estimate forcing zero is known. [Vector powers](cutoff/VectorPowers.md) compares entire families of ordinary powers. [Probes](cutoff/Probes.md) gives classical and quantum bit-query lower bounds for a bounded first-hit problem. |
+| [Analytic work](analytic/README.md) | [Sparse projection](analytic/Sparse.md) supplies the comparison on thin samples. [Flat](analytic/Flat.md) and [Labels](analytic/Labels.md) compute the spectral mass of invariant labels. An independent estimate forcing zero variance is missing. |
+| [Affine patterns](algebra/README.md) | [Complexity §5](algebra/Complexity.md) characterizes nonconstant success words under failure by rational translates that land at zero. The lower and upper bounds on the number of words do not contradict each other. |
+| [Independent checks and further results](critique/README.md) | [Gap](critique/Gap.md) supplies an explicit correction bound. [Central](critique/Central.md) separates extra cycles from escape. [Normal](critique/Normal.md) proves binary normality for ergodic positive-entropy laws. An individual escaping integer need not have been sampled from such a law. |
+
+Before restarting a route see [obstructions](cutoff/Attempts.md),
+[analytic directions](analytic/Directions.md), [affine routes](algebra/Routes.md)
+and [alternative arguments](critique/Routes.md).
+The source guide and the older checks remain below.
+
+### Replays
+
+Run `sh replay-continuation.sh quick` in this directory for
+the Python checks and two shorter C++ programs. Use
+`sh replay-continuation.sh full` to add the long middle-range
+certificate for [Gap (C78)](critique/Gap.md). The latter needs
+OpenMP. Use Python 3.11+ and GNU C++17. See the
+[replay guide](critique/README.md) for scope. The checks
+can take substantial CPU time.
+
+The continuation replays passed, including a separate repeat
+of the long program with six OpenMP threads covering
+465,444,452 retained residues and 376,958,290,115 retained
+launches. These are counts in a compressed descent certificate,
+not a new exhaustive Collatz verification record. The earlier
+Python and C++ replays also ran. The earlier Lean files were
+not recompiled during this continuation. No finite run verifies
+the limiting estimates.
+
+
 ## Start here for the direct attack
 
 [One cutoff path](counts/Path.md) and [Binary](counts/Binary.md)
