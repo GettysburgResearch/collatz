@@ -78,18 +78,27 @@ so $a\le 2^{-.04d}$. Thus the grade test on nonfinal
 stages costs $O(\exp(-c n^{.988}))$ per state by the
 binomial bound. Let $M_j=\exp(n^{.002}1.001^j)$ at the
 start of stage j, starting with zero. Then $\log M_j\le
-n^{.0045}$ for large n. Require the next offset, **also
-at every intermediate time**, to be at most $M_{j+1}$.
+n^{.0045}$ for large n. Require the next offset at a **nonfinal stage
+end** to be at most $M_{j+1}$. At intermediate times and
+at the last time require just the larger cap in (G4).
+
 For the actual parities the offset is bounded by one plus
 the branch output starting from $z+1$, by (O5). Under fair
-parities the latter output has moment of order $\tau=.9999$
-at most $C_\tau+(1+z)^\tau$, by the strict contraction
-$(1+3^\tau)/2^{1+\tau}<1$. Thus failure at any specified
-time costs $O((1+M_j)^\tau/M_{j+1}^\tau)$ plus the binary
-error. After summing over the at most $1+M_j$ integers z
-this still costs $O(\exp(-c n^{.002}))$ since $1.001\tau>1$.
-All time and grade ranges are polynomial. This gives (G4)
-up to that error for the true trajectory throughout.
+parities the output after h steps has moment of order
+$\tau=.9999$ at most $C_\tau+\chi^h(1+z)^\tau$, by
+subadditivity with $\chi=(1+3^\tau)/2^{1+\tau}<1$.
+At a nonfinal stage end, $h=l\gg n^{.996}$ so the
+moment is bounded **independently of z**. Charging all
+$1+\lfloor M_j\rfloor$ offsets costs
+$O(M_j/M_{j+1}^\tau)$ plus the summed binary errors,
+hence $O(\exp(-c n^{.002}))$ since $1.001\tau>1$.
+At any other specified time use the weaker moment bound
+$O((1+M_j)^\tau)$, which after the union costs at most
+$O((1+M_j)^{1+\tau}\exp(-\tau n^{.005}))$ plus the
+summed binary errors. This is negligible as
+$\log M_j\le n^{.0045}$. All time and grade ranges are
+polynomial. This gives (G4) for the true trajectory
+throughout at the required cost.
 
 Now apply (O3) at the desired cut schedule. At each such
 prescribed state preceded by allowed grade increases the
