@@ -16,7 +16,11 @@ where $H_2$ is binary entropy in bits. We give elementary
 arguments. Compare the record-cone methods of
 [PR 237, Floor][floor] on moments of ordinary minima, and
 [PR 224, Ordinary Hardy][hardy] on powers of the survival
-product. These notes also have stronger arithmetic inputs.
+product. See also [PR 224, Thermal Pressure][thermal] for
+the component-wise abscissa dual to (P2) and
+[Conductors](Conductors.md) for an application to its
+critical laws. These sources give stronger arithmetic
+inputs in several estimates.
 
 ## 1. Three choices of weight
 
@@ -161,6 +165,9 @@ $Q_j(x)\ge\lambda j-O(d L+1)$ by the preceding argument.
 Take d small enough for that source's barrier. This permits
 $0.08873$ in place of $\kappa$ in (P4)–(P5) and the flat
 initial interval, independently of the packing argument below.
+Using instead the parameters of [PR 237, Layer][layer]
+with its inputs and finite certificate gives $0.08947$
+by the same argument with $300L$ in place of $170L$.
 
 ## 4. Why the transition must occur by exponent one
 
@@ -251,3 +258,5 @@ the log by a limsup before differentiating would miss this issue.
 
 [floor]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/slopes/FLOOR.md
 [hardy]: https://github.com/GettysburgResearch/collatz/blob/897d387afab16df2479220f5c77ec4cd2d6c1cd8/research/astra-open-horizon-20261129/explorer_c/ORDINARY_HARDY_AND_TERNARY_RIESZ.md
+[layer]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/tensor/LAYER.md
+[thermal]: https://github.com/GettysburgResearch/collatz/blob/897d387afab16df2479220f5c77ec4cd2d6c1cd8/research/astra-open-horizon-20261129/explorer_c/THERMAL_PRESSURE_AND_SPINE_SPEED.md

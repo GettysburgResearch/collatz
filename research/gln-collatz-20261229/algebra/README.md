@@ -100,3 +100,19 @@ problem at large dates and a finite congruence-closure test. Run
 `python -B check_congruence.py` for the exact finite class counts
 in [congruence_replay.txt](congruence_replay.txt). Its initial
 extra equalities are hypotheses, never conclusions from samples.
+
+## A real approximation and its zero problem
+
+[Height](Height.md) gives a different machine test motivated by
+[compact digit machines](../independent/CompactMachines.md).
+The effective readout $A(n)\in[0,1]$ is positive exactly when
+n reaches 1. For uniform absolute error $\epsilon$ its minimum
+state count, reading canonical binary digits from the low end,
+is of order $\epsilon^{-\log 3/\log(4/3)}$. This unconditional
+result includes the lower bound even if all inputs reach 1.
+Section 3 identifies all left and right limits superior of
+the underlying height on the dyadic rationals. The readout has
+positive values arbitrarily close to zero, so the approximation
+does not decide its zero set. Run `python -B check_height.py` for
+[height_replay.txt](height_replay.txt), testing input values
+through 16383 and state distinctions through grade six.

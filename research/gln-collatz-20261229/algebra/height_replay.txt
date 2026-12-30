@@ -1,0 +1,11 @@
+through 16383 accuracy 1/2 r 3 j 4 max error 1/4 at 16179
+through 16383 accuracy 1/4 r 5 j 8 max error 1/8 at 15290
+through 16383 accuracy 1/8 r 8 j 12 max error 1/16 at 13579
+through 16383 accuracy 1/16 r 10 j 16 max error 1/64 at 13127
+through 16383 accuracy 1/32 r 13 j 20 max error 501/524288 at 14746
+q 1 states 2 distinct pairs 1 longest test suffix 11
+q 2 states 6 distinct pairs 15 longest test suffix 22
+q 3 states 18 distinct pairs 153 longest test suffix 58
+q 4 states 54 distinct pairs 1431 longest test suffix 169
+q 5 states 162 distinct pairs 13041 longest test suffix 493
+q 6 states 486 distinct pairs 117855 longest test suffix 1463
