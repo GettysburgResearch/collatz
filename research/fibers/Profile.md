@@ -146,3 +146,26 @@ with high probability. This conclusion about two very
 different multiplicities uses the same sampled integers.
 
 [ballot]: https://github.com/GettysburgResearch/collatz/blob/9effe1e0aacad5297cbeed8cc3c8c730f4c9a31f/research/ordinary-descent-20261212/path/BALLOT.md
+
+## 4. Finite example, empirical only
+
+[The census](sample_profile.py) takes $B=0$ and enumerates
+all $108950$ inputs with $m=24$, $k=16$ and multiplier
+survival through 24. Classes count **only** these inputs and
+use both the grade and the state at the displayed date.
+The median is the lower median over inputs, so a class of
+size $s$ occurs $s$ times.
+
+| Shortcut date | Classes | Singleton inputs | Median class size | Largest |
+| ---: | ---: | ---: | ---: | ---: |
+| 24 | 108950 | 108950 | 1 | 1 |
+| 54 | 95747 | 86647 | 1 | 12 |
+| 85 | 41667 | 32057 | 7 | 1702 |
+| 115 | 16579 | 12072 | 243 | 4114 |
+| 146 | 6441 | 4500 | 2844 | 4121 |
+
+The census generates residues from parity words. A separate
+forward scan of $1\le X<2^{24}$ reproduced all five rows.
+The remaining 4500 singletons at the final date illustrate
+why the estimate does not give a partner for every input.
+Initial uniqueness in this example makes no universal claim.
