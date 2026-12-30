@@ -58,3 +58,41 @@ margins and conditioning details used to check it.
   per-coordinate error. No growing-dimensional total
   variation rate against the limiting independent labels
   is inferred from those marginals.
+
+## A power of the bit length
+
+The elementary iteration in [Moments](../cutoff/Moments.md)
+also checks out at the stated moving parameters.
+
+* In (V1) a nontrivial block of equal coordinates costs H
+  in place of at least $|F|^2\ge H^{3/2}$. This absorbs the
+  full inclusion–exclusion cost for the required large H.
+  The product of the candidate primes exceeds
+  $H^{R/k}=H^{2k^2}$, so one avoids every pair difference
+  of each distinct tuple. In (V2) assigning each tuple to one
+  prime suffices. The remaining $|F_a|^{2s}$ integral can be
+  bounded after imposing the necessary translated congruences.
+  For each lift of the prescribed power sums to a common
+  modulus $p^k$ the ordered solution count is at most $k!$.
+  Indeed the first residue multiset is determined by Newton
+  identities and distinct, and its Jacobian determinant is
+  a signed product of $k!$ and a Vandermonde unit modulo p.
+  Each mod-p solution has at most one lift. The remaining
+  power of p is exactly $k^2-\Delta$, nonnegative, and
+  $(R+1)k^2=O(k^5)$ leaves the stated margin in the constants.
+* For (V3) the four terms after expanding the bound on the
+  preimage of a circle interval have exponents at most
+  $0,1-15\theta/16,1/2+9\theta/8,1/2+\theta/8$ in X,
+  up to constants and the prefactor $Ck$. Each fits the
+  claimed $1-\theta/2$. The ranges for the derivative on
+  good intervals and the factorial bound are sufficient.
+* The multiplier of $2K_{2M}-K_M$ is one even at frequencies
+  of absolute value M. The absolute kernel envelope has
+  sum of translated suprema $O(M)$ over M intervals,
+  since only a bounded number lie in each distance range
+  $[j/M,(j+1)/M)$ from the singularity. This gives (V5)
+  with all $k$ factors explicit. After Hölder the saving
+  $\theta/(6s)$ exceeds $2n^{-.0022}$ by a factor growing
+  at least as a positive constant times
+  $n^{.0002}/\log n$. The discarded sublevel saving is
+  of order $n^{-.0017}$, again sufficient.

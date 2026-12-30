@@ -157,3 +157,41 @@ pair has a terminating ordinary realization. The replay above
 also checks the finite conditional trit averages and positive
 lifts for this control. A contradiction would need more than
 these tests on uncoupled local coordinates.
+
+[Aperiodic](Aperiodic.md) gives uncountably many **irrational**
+binary controls passing the same tests, using isolated gap-two
+steps among gap-one steps. The spacings may grow by any fixed
+factor greater than one, subject to the stated bounds. The
+arithmetic check in §6 proves transcendence of these binary
+points by the p-adic Subspace Theorem. Section 7 gives another
+uncountable family with spacing of order $\sqrt i$ at date i.
+It passes the low-period restrictions below and the local tests
+simultaneously.
+
+## Restrictions on ordinary itineraries
+
+[Windows](Windows.md) proves a length bound on disjoint stretches
+of sublinear period along any simple ordinary shortcut path. The
+charge between stretches is the rise in the logarithm of the
+path multiplier from its intervening minimum. Thus on an escape,
+any fixed number of such stretches cover at most
+$1-1/\log_2 3+o(1)$ of the first n departures.
+[WindowScales](WindowScales.md) bounds the number of exceptional
+dyadic lengths simultaneously for all paths, with a quantitative
+period allowance. On any escape it takes at least order
+$\log n\log\log n$ disjoint stretches of period at most
+$n^\alpha$ to cover all but $n^\alpha$ of the first n departures,
+for every fixed $0<\alpha<1$. Both estimates are
+**SOURCE-QUALIFIED** by Subspace Theorem inputs. They leave open
+the possibility of an escaping orbit with more irregular binary
+parity lists.
+
+[Audit](Audit.md) records independent checks of selected estimates
+in the accompanying ordinary transfer argument.
+
+Run `python -B check_windows.py` for
+[windows_replay.txt](windows_replay.txt). It checks rational
+template cuts through twelve raw letters, trit shortening and
+retracing identities through depth five, and the valuation and
+sum-form identities on finite ordinary paths. It does not test
+the imported Subspace Theorems.

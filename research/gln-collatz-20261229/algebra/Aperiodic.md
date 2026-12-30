@@ -222,8 +222,150 @@ summation, the almost sure maximum and the finite lifts in
 that note require only these bounds, simplicity and
 $L_i\to\infty$. This proves the statement.
 
-These examples have long runs which by themselves rule out
-ordinary positive starts. The result rules out obtaining a
-contradiction from the competing-row and all-clock tests plus
-aperiodicity alone. An argument using bounds on each binary
-run in terms of the previous realized gain is still possible.
+## 6. Slower spacing and a separate arithmetic check
+
+More generally fix $\lambda>1$ and $K\ge\lambda$. Take any
+increasing integer sequence with $\lambda d_j\le d_{j+1}\le Kd_j$,
+starting at any positive $d_1$. All the row estimates hold as
+before. Indeed in §4 put $\rho=1-1/\lambda$, replace the two
+fractions $1/100$ there by $\rho/100$, and use
+$$
+ d'\ge i/K^2,\qquad d-d'\ge\rho d,\qquad
+ d'-d''\ge\rho d',\qquad 2^j\ll i^{\log_\lambda 2}.
+$$
+The exponential savings are still strict since
+$(\log 27)/100<\log A$. The gap-one runs can now be chosen
+much shorter than the binary log of the previous gain.
+
+**SOURCE-QUALIFIED arithmetic exclusion.** In this generality
+the binary point is even transcendental over $\mathbb Q$,
+using the [p-adic Subspace Theorem, Theorem 11.1.2][st].
+To see this, write $u=x_0+1$ for the shifted binary point and
+$$
+                       t_j=2^{d_j+j-1}3^{-d_j}.
+$$
+The gap-two update adds $1/2$ in the shifted variable after
+the multiplicative update, while the gap-one update adds zero.
+Multiplying each by $L_i^{-1}$ and telescoping in
+$\mathbb Q_2$ gives
+$$
+                    u+\sum_{j\ge1}t_j=0 ,
+$$
+since $L_i^{-1}(x_i+1)$ tends to zero there. The positive
+series also converges over the reals because $d_j$ grows
+at least geometrically and $t_{j+1}/t_j\to0$.
+
+Suppose u is algebraic. Choose a fixed integer $l\ge1$ with
+$\lambda^{l+1}>\gamma$. For each $j>l$ form the integer vector
+$$
+          3^{d_j}\big(1,\ \sum_{k\le j-l}t_k,\
+                                 t_{j-l+1},\ldots,t_j\big).
+$$
+Use the coordinate forms at infinity, two and three, except
+at two replace the second coordinate by u times the first
+plus the sum of all the others. Each system is independent
+and the two-adic coefficient is algebraic under the assumption.
+The first and last l coordinates each have product one over
+these places. For the second form the real size is
+$O(3^{d_j})$, the three-adic size is at most
+$3^{-(d_j-d_{j-l})}$, and the two-adic size of the replacement
+is at most $2^{-d_{j+1}-j}$. Thus the full product is at most
+$$
+                       C3^{d_{j-l}}2^{-d_{j+1}-j},
+$$
+a negative power of the vector norm by choice of l.
+The theorem forces a fixed nonzero rational relation on an
+infinite subsequence.
+
+Divide out $3^{d_j}$ and take the real limit in that relation.
+Subtracting the limit gives a fixed linear combination of
+$t_{j-l+1},\ldots,t_j$ equal to a fixed multiple of
+$\sum_{k>j-l}t_k$. Absorb the displayed l terms from this
+tail into the combination. If any coefficient remains nonzero,
+the earliest such term dominates all later terms since
+$t_{k+1}/t_k\to0$. Otherwise positivity of the tail beyond j
+forces its multiplier to vanish. In either case a nontrivial
+relation is impossible. This proves the exclusion, preserved
+under any finite change of initial segment since the relation
+between initial points is affine rational with nonzero slope.
+
+Thus a contradiction from competing rows, all-clock tests
+and aperiodicity alone is unavailable. The separate arithmetic
+restriction is powerful on these particular controls. For
+ordinary paths the related [length budget](Windows.md)
+also applies to many patterns beyond sparse changes of ones.
+
+[st]: https://pub.math.leidenuniv.nl/~evertsejh/Padicsubspace.pdf#page=2
+
+## 7. Controls obeying the ordinary window restrictions
+
+One can remove all **macroscopic** runs from the examples.
+Choose
+$$
+       d_j-d_{j-1}=1000j+e_j,\qquad
+       d_0=0,\qquad e_j\in\{0,1\}
+$$
+with arbitrary choices at every j. All but countably many of the
+resulting binary points are transcendental, simply because the
+sequences determine distinct points. We do not identify which
+ones are exceptional. The following estimates hold for every
+one of these itineraries, including any exceptional choices.
+
+The argument of §§2–5 applies with the through-depth bound (5)
+replaced by
+$$
+       \max_{0\le r\le i} C_r(Y_i;g_i)/L_i\ll e^{-c\sqrt i}
+                                       \qquad(i\ge1).           \tag{6}
+$$
+To check it write $d,d',d'',m$ as there, $\Delta=d-d'$ and
+$\Delta'=d'-d''$. Keep $L_i^{-1}=2^j A^{-i}$ exactly.
+Now $i\asymp j^2$, $\Delta\ge1000j$ and
+$\Delta'\ge1000(j-1)$. Up to polynomial factors in i the
+costs in the four cases of §4 become as follows.
+
+* For $m>\Delta/100$ the bound is $2^j A^{-m}$.
+* For $2\le m\le\Delta/100$ it is
+  $2^j27^{m+1}A^{-\Delta-m}$.
+* For $m=0$ it is $2^j A^{-\Delta}$.
+* For $m=1$ use $n=\lfloor\Delta'/100\rfloor$ in the
+  expansion at $F_t$. The bound is
+  $2^j(A^{-n}+27^{n+1}A^{-\Delta'-1-n})$.
+
+Each is exponentially small in j, using $A^{10}>2$ and
+$27<A^{100}$. This proves (6). Its p-th powers against
+any polynomial in i are summable for every positive p,
+as needed in §5. All the local conclusions follow again,
+including the finite change needed for the all-clock
+maximum and the finite terminating lifts.
+
+On the **raw** clock through N shortcuts the zeros of the
+parity sequence occur once per gap-two event. Their successive
+spacings are strictly increasing, with maximum spacing and
+maximum initial or terminal wait $O(\sqrt N)$ for large N.
+A window of period p therefore has length
+$$
+                            \le p+O(\sqrt N).
+$$
+Indeed a longer overlap of the window with its translate by
+p would contain two successive zeros and duplicate their
+spacing, which is impossible. A fixed change at the start
+only enlarges the implied constant. Consequently these
+binary itineraries pass the length restrictions of
+[Windows](Windows.md), even in the stronger sense that
+any fixed number of windows of sublinear period covers
+$o(N)$ departure dates. For the budgets of
+[WindowScales](WindowScales.md) with $k=o(\sqrt N)$ the
+total length is at most $\eta N/(10^5 k)+o(N)$. To cover
+all but $n^\alpha$ dates with periods at most $n^\alpha$
+takes at least order $\min(\sqrt n,n^{1-\alpha})$ windows.
+The number of parity changes is of order $\sqrt N$.
+
+Thus these controls simultaneously pass the row bound at
+every positive exponent, the all-clock comparison after
+a finite change, the stated low-period window tests and
+the lower bound of [PR 265, Scales][scales] on the number
+of parity changes. For the transcendental binary examples
+the failure of ordinary realizability is already known
+independently. None is evidence for an ordinary escape.
+
+[scales]: https://github.com/GettysburgResearch/collatz/blob/15bc27caf32e4182efb9b504add567d8523cf59c/research/relaxed-bridge/grid/Scales.md

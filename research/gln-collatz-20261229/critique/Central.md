@@ -2,9 +2,10 @@
 
 **Explore · PROPOSED · source-qualified.** The test below uses a
 single central grade at a single date. Its normalized count tends
-to zero, a finite positive number or infinity, according as there
-are zero, a positive finite number of, or infinitely many nonstandard
-cycles. Even **boundedness along a subsequence** would imply
+to zero if no nonstandard cycle exists, to a positive real
+number if there are finitely many and at least one, and to
+infinity if there are infinitely many. Even **boundedness along
+a subsequence** would imply
 finiteness of the cycles. We have no such bound.
 
 The inputs are [Third](Third.md), [PR 246, Transfer (6)][tr],
@@ -27,6 +28,8 @@ $$
 $$
 The interval parameter h can be any fixed number in $[2,3]$.
 In particular use $h=2$ for a single octave.
+With the additional calculation in [Gap](Gap.md)
+one may take $h\in[2,4]$ throughout, as explained in §2.
 
 ## 1. The result
 
@@ -95,6 +98,15 @@ $\lfloor\log h/P_C\rfloor$ of these visits count.
 For $h=2$, the test is simply
 $L_n(x)=\lfloor\log_2(3^n x)\rfloor$ because $3^n x$
 is odd and exceeds one.
+
+With (C78) of Gap, the same argument works up to $h=4$.
+Indeed for a simple path ending at $y\ge7$ we have
+$R_n(x)>.7509y>4$. At $y=5$ the next odd step reaches 1
+and adds a factor $15/16$ to the correction product. Thus
+$R_n(x)>.7509\cdot(16/15)\cdot5>4$ by applying (C78)
+through the first arrival at 1. In §5 replace $3\cdot 2^{8n}$
+by $4\cdot 2^{8n}$ in the size cutoff. In §6 one still has
+$h2^s/3^n<2^{s+1}$.
 
 ## 3. A fixed endpoint at fixed time
 
