@@ -208,3 +208,43 @@ interval theorem of Evertse and Ferretti. The resulting bound
 $\exp(-c(\log n)^2)$ passes to the trit smoothing, ordinary
 one-trit error and restricted cone differences. These estimates
 do not give a rate along a fixed unrestricted forward orbit.
+
+## Several surviving classes and several actual colors
+
+[Chambers](Chambers.md) strengthens the triple estimate in
+[Ties](Ties.md) to all fixed orders and sharp exponents.
+[Families](Families.md) treats whole intervals of M translates.
+After n fair bits, the probability of at least r counted classes
+lies between positive constants times
+$$
+      z^{r(r-1)/4+\epsilon}
+       \quad\text{and}\quad
+      z^{r(r-1)/4-\epsilon},\qquad z=\min(1,(\log M)^2/n)
+$$
+for sufficiently large M and every fixed small $\epsilon>0$.
+A uniform upper bound also holds for centered affine lists
+using the size parameter in Families. In particular the
+expected time to at most two classes is $O((1+\log M)^2)$
+for the M translates.
+
+[OrdinaryWindows](OrdinaryWindows.md) transfers both exponents
+to **actual ordinary colors**, using [PR 230, Arcsine (2)][ar]
+for each color separately. For a uniform integer X in
+$[2^n,2^{n+1})$, the probability of seeing any r specified
+positive-density colors in the interval of M integers beginning
+at X has the same two bounds with coloring-dependent constants.
+It tends to one when $\log M/\sqrt n\to\infty$.
+Even fixed shifts chosen only in terms of r realize every
+prescribed assignment of r distinct such colors with probability
+$n^{-r(r-1)/4+o(1)}$. The coloring need only be invariant
+above a fixed height. This is a **SOURCE-QUALIFIED** result.
+It applies conditionally to distinct ordinary components and
+does not prove their existence or uniqueness.
+
+[ar]: https://github.com/GettysburgResearch/collatz/blob/f5fd2bf15543c05146dcfd4d0561eea82cfcb07b/research/ordinary-rigidity-20261212/marks/ARCSINE.md
+
+For two colors [OrdinaryWindows §8](OrdinaryWindows.md)
+removes both exponent losses by stopping the pair at a
+prescribed grade separation. The probability of seeing both
+has order $\min(1,\log M/\sqrt n)$ for all $M\ge2$ and
+large n.

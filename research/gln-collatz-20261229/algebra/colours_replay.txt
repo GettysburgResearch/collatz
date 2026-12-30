@@ -1,0 +1,2 @@
+Local colour differences checked 27486
+Coded crossing congruences checked 6357
