@@ -177,7 +177,8 @@ since the monomials in a nonzero linear form have distinct dates.
 
 ## 4. Extracting simultaneous polynomial separation
 
-For every progression starting at date 0 we can choose a
+For every allowed step $s$ and the progression starting at date
+0 we can choose a
 sublist of positive dates of size $\gg_d H^{(1-\epsilon)/d}$
 on which **every** nonzero polynomial as above in the ratios
 $y_i/y_0$ has magnitude $>H^{-C}$. The sublist can be chosen
@@ -208,7 +209,9 @@ exponents. For $d=1$ the full positive progression works.
   at most $(2H^a)^d$. Multiplying any algebraic coefficient
   by such an integer preserves a fixed polynomial height bound
   by rescaling its minimal polynomial. Use the correspondingly
-  increased $A$. For (1) this excludes even an exact bounded
+  increased $A$. In (2) for these physical states the formal
+  substitution becomes $2^{-\sum_{j<i}g_j}z^i$, with a common
+  scalar omitted by homogeneity. For (1) this excludes even an exact bounded
   length rational dependence of the states with coefficients
   of polynomial height on the progression. The same argument
   with a common denominator handles the ratios $x_i/x_0$
