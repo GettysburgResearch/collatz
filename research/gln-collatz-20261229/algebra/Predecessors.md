@@ -189,3 +189,37 @@ x is at most $2^{16m}y$, and $1/x\ge 1/(Ry)$. Summing the disjoint
 positive lower bounds through $m\le(\log_2(X/y))/16$ proves (1).
 
 [P]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/harmonic/TAO.md
+
+## 5. The signed tails in Binary
+
+The same input proves the specific [Binary (12)](../counts/Binary.md)
+with the pair $(Q_t(x),T^t x)$ retained. Indeed (3) holds for any
+mean-zero trit test bounded by two. In the proof there one subtracts
+the lift average in each of the three terms and sums their absolute
+bounds.
+
+Let $d_0(x)=3\mathbf1_{x\equiv2\ (3)}-1$. On any interval I of
+length H among positive integers, put $m=\lfloor(\log_2 H)/32\rfloor$.
+Separate $x=2^a u$ with u odd, discarding $a>m$ at cost
+$O(H2^{-m}+1)$. For $a\le m$ use (3) at length $H/2^a$
+with test $d_0(2^a u)$. Apart from an exponentially small error
+in m relative to H after summation over a, the total shortcut
+time $a+s(u)$ through the first m odd steps is at most $5m$.
+This uses the same binary period estimate as §2. For every
+$t\ge5m$ the pair $(Q_t(x),T^t x)$ is then determined from
+$a,s(u),y(u)$ and m. The count contributed before $y(u)$ is
+exactly m. Therefore
+$$
+             \sup_{|F|\le1}\left|\sum_{x\in I}d_0(x)
+                       F(Q_t(x),T^t x)\right|\ll_A H(\log H)^{-A}
+$$
+for large H, uniformly in the interval and t in that range.
+For $U\le2^t$, each subinterval of $[U,2U)$ of length above
+$\sqrt U$ satisfies the time condition, and shorter intervals
+admit the trivial bound. Partial summation against $1/x$ and
+summation over octaves, increasing A first, give the claimed
+signed tail through $2^t$ uniformly in t. This recovers just the
+fixed-trit test needed there. See [PR 237, Progressions][G] for
+stronger and more general source statements.
+
+[G]: https://github.com/GettysburgResearch/collatz/blob/efcae98dabea40e84f4e789d51dfd77a0c828f80/research/delayed-parity-20261212/local/PROGRESSIONS.md

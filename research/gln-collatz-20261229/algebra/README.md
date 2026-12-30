@@ -81,3 +81,22 @@ library.
 
 The replays do not establish any of the asymptotic bounds or check
 the mark of an ordinary component on an infinite orbit.
+
+## Size of a failed relation
+
+[Scales](Scales.md) strengthens the main proof quantitatively.
+For a fixed affine filter as above with a nonzero coefficient,
+the exception count to any prescribed constant on the first
+X inputs exceeds
+$X/(\sqrt{\log X}(\log\log X)^A)$ by an unbounded factor on a
+subsequence, for some fixed A. No angular asymptotic is assumed.
+The adjacent case uses approximation along the real scale lattice
+of step $2-\log_2 3$, followed by summation over geometric blocks.
+[Predecessors §5](Predecessors.md) also gives the specific signed
+tail estimate used by [Binary](../counts/Binary.md).
+
+[Routes](Routes.md) records missing upper steps, the alignment
+problem at large dates and a finite congruence-closure test. Run
+`python -B check_congruence.py` for the exact finite class counts
+in [congruence_replay.txt](congruence_replay.txt). Its initial
+extra equalities are hypotheses, never conclusions from samples.
