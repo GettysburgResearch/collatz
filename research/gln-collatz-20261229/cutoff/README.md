@@ -18,7 +18,17 @@ records failed steps, obstructions and qualifications.
 [Parent index](../README.md) gives the replays, external
 background and three parallel lines of work.
 
-## 1. Two finite experiments with the same input
+## 1. One bit and two redraw experiments
+
+[One bit (E1)](OneBit.md) sharpens the late test below.
+Use the same uniform base V. Flip **one** uniformly selected
+bit among its lowest $b=\lceil n^{.999}\rceil$ bits.
+Square before and after, and compare visits to 1 by $10n$
+shortcuts. A vanishing fraction of changed answers on even
+one subsequence would prove Collatz. Under any failure the
+fraction has strictly positive lower limit. This uses the
+Walsh degrees **within** the low bits conditional on the
+entire prefix. The asymptotic vanishing remains unproved.
 
 Pick V uniformly from $[2^n,2^{n+1})$ in integers. Redraw
 $\lceil\log\log(n+3)\rceil$ uniformly chosen distinct free bit

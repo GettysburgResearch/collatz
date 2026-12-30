@@ -209,3 +209,27 @@ sign control needed for an exclusion.
 [curv]: https://github.com/GettysburgResearch/collatz/blob/4c6a5e16d1131f973b470e67a6a0a5f7a337b663/research/further-20261216/sieve/CURVATURE.md
 [gauge]: https://github.com/GettysburgResearch/collatz/blob/4c6a5e16d1131f973b470e67a6a0a5f7a337b663/research/nine-escape-20261217/nine/GAUGE.md
 [flux]: https://github.com/GettysburgResearch/collatz/blob/4c6a5e16d1131f973b470e67a6a0a5f7a337b663/research/nine-escape-20261217/nine/FLUX.md
+
+## Two questions left by the spatial estimates
+
+The [Circle](Circle.md) argument with extra integer bits
+uses $r=o(\sqrt l)$. At $r\asymp\sqrt l$, try adjoining
+the normalized binomial count to the limiting phase.
+Tripling shifts this count by a vanishing amount after
+normalization. Adjusting the level by r can now tilt
+the count by order one. For an ergodic input one could
+use the actual count of odd steps in r iterates to try
+to express that tilt in terms of its odd frequency.
+The joint law need not factor by the estimates given.
+
+Another question is whether the uniform component bound
+in [Moving](Moving.md) can be upgraded on every ergodic
+part without losing entropy. Weak convergence controls
+a block of each fixed length. It does not control the
+probability of its realization conditioned on a growing
+lower suffix. The ratio in (C120) expresses precisely
+where the present proof pays for that conditioning.
+One can also try a varying spatial truncation in the
+signed difference (C111) to compare averages over levels
+with a moving binomial boundary. The endpoint at the
+largest level would require a separate bound.

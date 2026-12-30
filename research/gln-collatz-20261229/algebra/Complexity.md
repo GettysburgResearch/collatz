@@ -10,10 +10,10 @@ $$
                       (f(X),\ldots,f(X+M-1))
 $$
 occurring for arbitrarily large positive integers X. These
-are consecutive labels on ordinary integers, not a single
-orbit's successive parity bits.
+are consecutive labels on ordinary integers. The positions
+refer to different starts.
 
-For an absolute $\delta>0$ we obtain
+For $\delta=2^{-45}$ we obtain
 $$
                   M^{1+\delta}\le p_f(M)
                           \le 2^{M^{\theta+o(1)}},                \tag{1}
@@ -100,8 +100,12 @@ proves (2).
 
 ## 3. Many distinct signed distances
 
-Take a large fixed integer k. Later take a much larger
-fixed integer l. Put $t=jl$ and $g=jk$ with $j\to\infty$.
+Take the fixed integers
+$$
+     k=19,\quad r=4096,\quad P=2\cdot3^{k-1},\quad
+                    l=r(P+2)=3173748654080 .
+$$
+Put $t=jl$ and $g=jk$ with $j\to\infty$.
 We count ordered pairs $b,b'\in\mathcal B_g$ with
 $$
  b\equiv b'\pmod{3^g},\qquad
@@ -132,29 +136,28 @@ all previous choices.
 In a block of length l the number of legal ordered choices
 for **any** such prescribed residue is at least
 $$
-                      N=\tfrac14\,3^{-k}{l\choose k}^{2}         \tag{3}
+                  N=\tfrac34\,3^{-k}{r\choose 2k}
+                              {2k\choose k}P^{2k}.                 \tag{3}
 $$
-for l sufficiently large depending on k. Here are details.
-The k exponents in one uniformly chosen increasing list
-have residues modulo $P=2\cdot3^{k-1}$ tending jointly to
-independent uniforms as $l\to\infty$, uniformly in the
-block start. Split the interval into periods of length P.
-Ignoring incomplete periods and repeated periods among
-the k choices costs $O_k(1/l)$. Given distinct whole
-periods the assertion is exact. Since two generates the
-units modulo $3^k$ by [Labels §3](Labels.md), the largest
-exponent supplies an independent uniform unit, and all
-the other summands are multiples of three. The resulting
-sum after removing the common power of three is therefore
-asymptotically uniform on the units. For two independent
-uniform units the probability of any prescribed difference
-is at least $\tfrac34\,3^{-k}$, since at least $3^{k-1}$
-choices of the first leave the second a unit. The cost of
-discarding pairs with any two exponents at distance below
-three or within two places of either block boundary is
-$O_k(1/l)$. This proves (3), ensuring the required separation
-also across boundaries. The fixed choice of k before l is
-important for this use of residue equidistribution.
+Indeed split the interval into r consecutive subintervals
+of length $P+2$. Choose $2k$ of them, assigning k to each
+word. In a selected subinterval use the P interior sites
+as choices for one exponent. This ensures separation by
+at least three even across block boundaries, and all
+exponents in this block have independent uniform residues
+modulo P when these choices are made independently.
+The increasing order is already fixed by the subintervals.
+
+Since two generates the units modulo $3^k$ by
+[Labels §3](Labels.md), the largest exponent of either
+word in this block supplies an independent uniform unit.
+All the other summands in that word are multiples of three,
+after dividing out the common power of three. Thus each
+block sum so normalized is uniform on the units.
+For two independent uniform units the probability of any
+prescribed difference is at least $\tfrac34\,3^{-k}$, since
+at least $3^{k-1}$ choices of the first leave the second
+a unit. This proves (3).
 
 Thus there are at least $N^j$ distinct signed differences.
 Both numbers in each pair are less than $3^g M/4$, by the
@@ -178,23 +181,21 @@ $$
 
 To check the gain explicitly, the binomial in (4) is
 bounded by $(e(l+4k)/(2k))^{jk}$, using $\log_2 3<2$.
-This is less than M for fixed k and l sufficiently large.
+This is less than M since $e(l+4k)/(2k)<2^{40}$ and $40k<l$.
 The factor per block after division is bounded below by
 $$
-                R=N\left(\frac{2k}{e(l+4k)}\right)^{2k}.
+           R=N\left(\frac{2k}{e(l+4k)}\right)^{2k}
+              \ \ge\ N\left(\frac{50k}{68(l+4k)}\right)^{2k}
+                 >\frac98 .
 $$
-As l tends to infinity with k fixed this tends to
-$$
-              \tfrac14(4/3)^k
-                   \left(\frac{k^k}{e^k k!}\right)^2 ,
-$$
-which tends to infinity with k by Stirling's formula.
-First choose k so that this limit exceeds two. Fix l
-large enough for (3) and $R>1$. Equation (4) gives
-$p_f(M)\ge M^{1+(\log_2 R)/l}/4$ on these scales.
-Monotonicity of word complexity and the bounded scale
-ratio $2^l$ give the lower bound of (1) on all large
-lengths after decreasing the positive exponent gain.
+Here $e<68/25$ by its factorial series. The last inequality
+is an integer comparison after clearing denominators, replayed
+in [check_complexity.py](check_complexity.py). Since
+$(9/8)^8>2$ and $8l<2^{45}$, we have $(\log_2 R)/l>2^{-45}$.
+Equation (4) gives $p_f(M)\ge M^{1+(\log_2 R)/l}/4$ on
+these scales. Monotonicity of word complexity and the fixed
+scale ratio $2^l$ give the lower bound of (1) on all large
+lengths.
 
 For the upper bound, on a block of length $2^t$ first fix
 the starting residue modulo $2^t$. Each label is then
@@ -209,3 +210,28 @@ word frequencies. The order of limits holds M fixed
 when producing ordinary occurrences. In particular
 the lower bound counts rare configurations as well
 as any frequent ones.
+
+## 5. A converse for consecutive success labels
+
+For F under failure the support description in §1 is exact
+if the rational center is allowed to vary freely. Every
+nonconstant word of F has its ones exactly at the positions
+landing on zero from $X+x$ for some $X\in\mathbb Z[1/3]$.
+Indeed take its certificate by Language §2, and append
+the prefix in Extensions §2 to put the two output charts
+at the same grade g with distinct intercepts c and d,
+where c belongs to the ones. In the unread input choose
+$U=-c/3^g$. The full input is $X=2^h U+z$, where h and z
+encode the extended prefix. This choice preserves all
+prescribed parities. The outputs are zero and $d-c$
+respectively. The latter is a nonzero integer and cannot
+ever reach zero.
+
+Conversely a reduced nonintegral center has the form
+$-m/3^g$ used in §1. For an integral center only a single
+zero position is possible, and [Isolation](Isolation.md)
+certifies every singleton among translates. Thus under
+failure this describes precisely all nonconstant words.
+Neither h nor g is bounded by this converse as a function
+of the word length. Finding strong effective restrictions
+on the resulting set of centers remains open.

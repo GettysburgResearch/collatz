@@ -79,3 +79,13 @@ if __name__ == "__main__":
     all_zero(10)
     differences(2, 20)
     differences(3, 24)
+
+    # Exact coefficient check in Complexity §4.
+    k, r = 19, 4096
+    period = 2 * 3**(k-1)
+    length = r * (period+2)
+    assert length == 3173748654080 and 8*length < 2**45
+    left = 3*comb(r, 2*k)*comb(2*k, k)*(period*50*k)**(2*k)
+    right = 4*3**k*(68*(length+4*k))**(2*k)
+    assert 8*left > 9*right and 9**8 > 2*8**8
+    print("k", k, "r", r, "length", length, "gain > 9/8")

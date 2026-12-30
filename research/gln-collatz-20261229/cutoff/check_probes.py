@@ -1,4 +1,4 @@
-"""Finite checks for Probes, Prefixes, Deadlines and Meetings. No limit test."""
+"""Finite checks for Probes, Prefixes, OneBit, Deadlines and Meetings. No limit test."""
 from math import comb
 from itertools import product
 from collections import Counter
@@ -46,6 +46,17 @@ def spectral():
                                 for i in range(0, size, block))
                     # Conditional second moment after hiding b low bits
                     assert count * size == block*sum(u*u for u in w[::block])
+                    if b:
+                        # Conditional Walsh edge and redraw identities
+                        for start in range(0, size, block):
+                            cell = bits[start:start+block]
+                            q = walsh(cell)
+                            flips = sum(cell[i] != cell[i ^ (1 << j)]
+                                        for i in range(block) for j in range(b))
+                            assert flips*block == 4*sum(
+                                j.bit_count()*v*v for j, v in enumerate(q))
+                            count1 = sum(cell)
+                            assert count1*(block-count1) == sum(v*v for v in q[1:])
                     if n > 8:
                         continue
                     # Random set of b bits redrawn, actual number of ordered
@@ -60,7 +71,7 @@ def spectral():
                     rhs = 2*block*sum(u*u*(comb(n, b)-comb(n-i.bit_count(), b))
                                       for i, u in enumerate(w))
                     assert size*miss == rhs
-    print("Walsh, integer deadlines, prefix variances and redraw masks passed")
+    print("Walsh, integer deadlines, prefix variances, conditional edges and redraw masks passed")
 
 
 def orbit(x):
