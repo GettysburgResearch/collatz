@@ -50,7 +50,9 @@ finite bound is exponential uniformly in the translation,
 by clearing the denominators in the congruence.
 
 [Earlier ternary rigidity][tr] gives a fixed affine classification
-including translations at $p\ge\log_3 2$. [Singular][sing] concerns
+including translations at $p\ge\log_3 2$. [Lift][lift] gives
+exponential separation for fixed rational maps above that threshold
+unless there is a matching prefix. [Singular][sing] concerns
 the joint real and ternary measure below the threshold. Here only
 the ternary marginal is tested. We classify the best offset at
 each slope, leaving the full fixed-offset problem open in the new
@@ -383,3 +385,4 @@ large mass under these tilted laws.
 
 [tr]: https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/measure/TERNARY_RIGIDITY.md
 [sing]: https://github.com/GettysburgResearch/collatz/blob/6c6e77bf4f6684c68522f4e0663f68bf7951c79e/research/closure-20261214/weights/SINGULAR.md
+[lift]: https://github.com/GettysburgResearch/collatz/blob/b352f7e78bb61331ebe6f831968a3d899f47403c/research/complexity-20261220/strike/LIFT.md
