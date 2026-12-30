@@ -1,0 +1,14 @@
+N 8 terminal tests with witness 13 min binary rank 7 exhaustive small label witnesses 352 last miss 9
+N 16 terminal tests with witness 20 min binary rank 11 exhaustive small label witnesses 42496 last miss 11
+N 31 terminal tests with witness 134 min binary rank 23 exhaustive small label witnesses 0 last miss 68
+N 32 terminal tests with witness 134 min binary rank 23 exhaustive small label witnesses 0 last miss 68
+N 64 terminal tests with witness 171 min binary rank 43 exhaustive small label witnesses 0 last miss 69
+N 128 terminal tests with witness 195 min binary rank 110 exhaustive small label witnesses 0 last miss 73
+N 256 terminal tests with witness 211 min binary rank 235 exhaustive small label witnesses 0 last miss 79
+N 256 t 8 misses 225 binary rank 256 (-,+) at 1/(2N) (128, 128) min counts over 17 phases [126 128]
+N 256 t 40 misses 70 binary rank 255 (-,+) at 1/(2N) (127, 129) min counts over 17 phases [127 128]
+N 256 t 72 misses 12 binary rank 256 (-,+) at 1/(2N) (127, 129) min counts over 17 phases [127 128]
+N 256 t 79 misses 2 binary rank 253 (-,+) at 1/(2N) (127, 129) min counts over 17 phases [92 93]
+N 512 terminal tests with witness 235 min binary rank 471 exhaustive small label witnesses 0 last miss 89
+N 1024 terminal tests with witness 289 min binary rank 871 exhaustive small label witnesses 0 last miss 111
+N 2048 terminal tests with witness 306 min binary rank 1744 exhaustive small label witnesses 0 last miss 113

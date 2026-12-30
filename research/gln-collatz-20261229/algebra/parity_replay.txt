@@ -1,0 +1,11 @@
+depth 0, dates 3..3, rank 5 by row 6
+depth 1, dates 7..8, rank 10 by row 10
+depth 2, dates 11..13, rank 15 by row 20
+depth 3, dates 16..19, rank 20 by row 20
+Fourier identity and signs through date 10
+distance identity and first absolute moment through date 10
+depth 0, pairs 1, residues 1, upper 1
+depth 4, pairs 12, residues 12, upper 14
+depth 8, pairs 127, residues 127, upper 174
+depth 12, pairs 1535, residues 1535, upper 2315
+depth 16, pairs 19275, residues 19275, upper 32894

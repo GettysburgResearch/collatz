@@ -1,0 +1,28 @@
+Rerouted forced last moves 85
+Rows [(0, 0), (1, 1), (2, 4)] date 10 certificates 2
+001 prefix (1, 1) mass 607/512
+011 prefix (1, 0) mass 607/512
+Rows [(0, 0), (0, 1), (0, 2), (0, 3), (0, 4)] date 14 certificates 15
+00001 prefix (8, 99) mass 395/8192
+00010 prefix (9, 196) mass 423/16384
+00011 prefix (7, 49) mass 873/16384
+00100 prefix (10, 473) mass 107/16384
+00101 prefix (9, 406) mass 11/1024
+00110 prefix (7, 20) mass 757/16384
+00111 prefix (5, 2) mass 449/8192
+01000 prefix (10, 584) mass 211/16384
+01001 prefix (11, 10) mass 19/8192
+01010 prefix (11, 1224) mass 17/4096
+01011 prefix (11, 1225) mass 59/16384
+01100 prefix (9, 369) mass 281/16384
+01101 prefix (9, 405) mass 133/16384
+01110 prefix (7, 48) mass 171/4096
+01111 prefix (8, 97) mass 73/2048
+Rows [(0, 0), (0, 1), (0, 2), (0, 31)] date 14 certificates 7
+0001 prefix (5, 4) mass 3595/16384
+0010 prefix (11, 1762) mass 1/128
+0011 prefix (9, 82) mass 383/16384
+0100 prefix (11, 1384) mass 41/8192
+0101 prefix (13, 1735) mass 17/8192
+0110 prefix (11, 789) mass 181/16384
+0111 prefix (11, 1475) mass 21/2048

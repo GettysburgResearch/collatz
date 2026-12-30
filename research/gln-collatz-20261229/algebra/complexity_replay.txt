@@ -1,0 +1,7 @@
+grade 1 counts 12 largest residue class 6 bound 6
+grade 2 counts 86 largest residue class 16 bound 28
+grade 3 counts 427 largest residue class 33 bound 84
+grade 4 counts 1985 largest residue class 57 bound 210
+block (2, 20) distinct signed distances 6006 residue minimum 542
+block (3, 24) distinct signed distances 60060 residue minimum 1841
+k 19 r 4096 length 3173748654080 gain > 9/8

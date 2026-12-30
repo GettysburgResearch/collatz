@@ -1,0 +1,10 @@
+launch 1: minimum through odd date 16 of b_i(5) = 0.358107917
+launch 7: minimum through odd date 16 of b_i(5) = 0.0256737552
+launch 27: minimum through odd date 16 of b_i(5) = 0.00309365553
+launch 97: minimum through odd date 16 of b_i(5) = 0.0185619332
+launch 871: minimum through odd date 16 of b_i(5) = 0.000684817981
+Exact geometric rows checked: 480
+Words in bounded trees checked against the record split: 3885
+Periodic templates checked: [(1,), (1, 2), (1, 1, 2), (1, 2, 1, 1, 2), (1, 1, 1, 2, 1, 1, 4)]
+Conditional first-gap control rows checked: 848
+Terminating positive lifts checked: 585

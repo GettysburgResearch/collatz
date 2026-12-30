@@ -1,0 +1,72 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+'Carry.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packets.cells' depends on axioms: [propext]
+'Packets.unbounded_lift' depends on axioms: [propext, Quot.sound]
+'Packets.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Packets.natural_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+tile 16 10 words 8008 max 3713600
+sum C 694938 required radius 239439 min 26 verified radius 273828 extra 34389
+odd difference C 0 required radius 298488 min 10 verified radius 350229 extra 51741
+tile 17 11 words 12376 max 11206336
+sum C 2020922 required radius 685550 min 2 verified radius 686586 extra 1036
+odd difference C 0 required radius 862697 min 3 verified radius 956339 extra 93642
+tile 13 8 words 1287 max 201760
+sum C 64904 required radius 27059 min 6 verified radius 29946 extra 2887
+odd difference C 0 required radius 33620 min 2 verified radius 41573 extra 7953
+tile 13 5 words 1287 max 54016
+sum C 9130 required radius 850 min 6 verified radius 6488 extra 5638
+odd difference C 0 required radius 1093 min 56 verified radius 11789 extra 10696
+length 1 allowed 2
+length 2 allowed 4
+length 3 allowed 8
+length 4 allowed 16
+length 5 allowed 31
+length 6 allowed 56
+length 7 allowed 94
+length 8 allowed 148
+length 9 allowed 220
+length 10 allowed 316
+length 11 allowed 443
+length 12 allowed 610
+length 13 allowed 829
+length 14 allowed 1118
+length 15 allowed 1501
+length 16 allowed 2005
+length 17 allowed 2673
+length 18 allowed 3566
+length 19 allowed 4752
+vertices 3566 edges 4752 extensions 1024 maximum bit length 507
+(2,1), all positive odd differences through 1
+(3,1), all positive odd differences through 3
+(4,2), all positive odd differences through 7
+(5,2), all positive odd differences through 15
+(6,3), all positive odd differences through 31
+(7,3), all positive odd differences through 63
+(8,4), all positive odd differences through 127
+(9,4), all positive odd differences through 364
+(10,5), all positive odd differences through 1093
+(11,5), all positive odd differences through 1093
+(12,6), all positive odd differences through 3280
+(13,7), all positive odd differences through 9841
+(14,7), all positive odd differences through 9841
+(15,8), all positive odd differences through 29524
+(16,9), all positive odd differences through 88573
+(17,9), all positive odd differences through 88573
+(18,10), all positive odd differences through 265720
+(19,10), all positive odd differences through 265720
+(20,11), all positive odd differences through 797161
+(21,12), all positive odd differences through 2391484
+(11,6), all positive odd differences through 3280
+potential verified at 518 vertices and 727 edges, range 0..13
+L=31, n=867, k=547, period=4335, Q bits=862, full determinant bits=4332, height in (1266,315429)
+  independent swaps, 490/512 give exact denominator
+L=101, n=2826, k=1783, period=14130, Q bits=2820, full determinant bits=14126, height in (8869,2212448)
+L=281, n=7863, k=4961, period=39315, Q bits=7853, full determinant bits=39307, height in (283033,70637523)
+steps per block 493 odd steps per arm per block 311
+gaps verified [1, -2, 3, 1, -1, 0]
+launch bit length 2464
+x = 0xd2a946c444740c5a9c908956a26a352029a7b01549e738f2e50110357ddb7e775d1b7deb0e499df3fa698fc5f489604602882f19037fc5ff35095d4982e971ac3ac203b33d4c9457a9f7ff7e2080b4e8de2674e73128c5459c21cbf0b4e9db2242dad0fa85a2b07eefbc7e81b147b8e80b9a48b30add85f84bf6b94788a7989adac80c97bdde10a7c5a0eb2e49c821a81f9c5c5254b7069068fe394587ad16bcfbb092ba52228f4f6732ba6a8c3fa81471b212fb455892075be9c5d7cc25e95da7066528f5c6385ed958fb62d45320c77fb72bbdb2b723119d693ce77bc9c409735f7a9b8cf650f8fa7635bdf6f17dad55515c8e55949150c56833d6223ba7ef73496f9c66b9a630b3eb8d5662554ca1e955058d976f9a92a0276cd350f27040d2490389f2278b236f8ab2e7a6cfbac790dc3c7e
+gaps [1, -1] block length 1440 per-arm grade 908 period 2880 exact denominator bits 1439 trial 1
+gaps [1, -2, 3, 1, -1] block length 1440 per-arm grade 908 period 11520 exact denominator bits 5760 trial 2
+gaps [2, -1, 2, 3, -2, 1, -2] block length 1440 per-arm grade 908 period 17280 exact denominator bits 8640 trial 1
+Fourier recursion, norm and quadratic pairing checked at times 0 through 12

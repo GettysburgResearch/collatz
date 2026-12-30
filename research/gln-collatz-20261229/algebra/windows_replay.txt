@@ -1,0 +1,3 @@
+Template cuts, tested 10236, legal 357
+Shortenings and retrace splits checked 657
+Three-window valuation and sum-form tests 27539
