@@ -126,7 +126,7 @@ of exponents.
 
 I checked [Vector powers](../cutoff/VectorPowers.md) at
 SHA-256
-130d63aa5bd3badd0fffa2a571848f73653f34767cc3953ff08c903f8096f765.
+906cc898ecba9a578514d16e90368a97cf78b31733fcf312e71161a7990382c5.
 Accepting (V3) of [Moments](../cutoff/Moments.md) for the
 first comparison, I find the two comparisons and the grouped
 argument consistent.
@@ -172,3 +172,45 @@ argument consistent.
 This argument does not assume conditional independence of the
 true power vector and does not claim a total variation rate
 to the limiting iid label law.
+
+## 5. Hidden prefix
+
+I also checked [Hidden](../cutoff/Hidden.md) at SHA-256
+`bb1b0ee6d6c1edbbb805ee95dc1034dd379f9df685d53bdf03d8a08c5f23d537`
+against
+Prefixes §2, Moments §2 and Vector powers §§2–4.
+I found no additional gap in the use of (H2).
+
+* The two prefix functions agree under $V=\lfloor U\rfloor$
+  because all boundaries are integral. The largest-frequency
+  case gets cancellation on the Y side from an interval
+  of length at least $X^2/X=X$. The restriction to exponents
+  at least two is important here and again after differencing.
+* The loss from each of the two outer ends and the internal
+  prefix boundaries together is $O(J/H)$ before squaring.
+  The weight then disappears by Cauchy–Schwarz. At each
+  maximizing a, the term at degree $a-1$ from a higher
+  power l is bounded after scaling by
+  $2^D T(l-a+1)(J/X)^{l-a}|j-k|/X$. Thus the displayed
+  lower bound survives all higher powers, even with ties
+  among the maximizers. Since $|j-k|>2^{2B}$ the leading
+  term is at least $2\cdot2^B$ before this loss.
+* The new log coefficient cost $3BD+O(D+\log D)$ is
+  $o(n^{.99875})$, leaving the needed margin at $B/2$.
+  With $\epsilon'=B/n$ the bound in the last display of
+  Moments §2 before the concluding discussion saves
+  $\gg B/(D^2\log n)$ in the log. Its power $.99775$
+  exceeds $.9975$ with room for the logarithm and the
+  square root. On the real side the normalized derivative
+  exceeds $2^{-B/2}$ off the discarded pieces, giving
+  $2^{-3B/2}$ in the actual variable by the threshold
+  on T. The log cell length b dominates $3B$.
+* The prefix weight is needed on the final rectangles
+  only. Cauchy–Schwarz on the intermediate squared products
+  continues to use the unconditional bounds. The two
+  comparison margins there and at the final table remain
+  positive. Shift removal costs
+  $D^2\sqrt\epsilon\le n^{.0006-.000625}$ to leading
+  order. The log-frequency fraction in (M6) tends to zero
+  uniformly only after restricting to growing exponents,
+  as required for the iid conclusion.

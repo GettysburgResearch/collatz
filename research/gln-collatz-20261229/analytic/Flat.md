@@ -302,3 +302,75 @@ small fixed $\delta$, proving (F6).
 
 [density]: https://github.com/GettysburgResearch/collatz/blob/5b8a18d5af76c266a52251877620e2b554e6d0d7/research/pursuit-20261211/arithmetic/DENSITY.md
 [wider]: https://github.com/GettysburgResearch/collatz/blob/741b359c05b85b652cd5865d20c8f71968b1196f/research/trace-fibres-20261213/sampling/WIDER.md
+
+## 5. A finite deadline version of the physical test
+
+For the success indicator one can test the same constant
+without evaluating any infinite-time label or nominal
+profile. This uses the finite deadline comparison in
+[PR 251, Local law §6][local]. The resulting criterion
+has successive limits. Local law itself already gives a
+simpler finite criterion using one displacement. The
+following records how to transfer its deadline estimate
+to our stationary interpolation, where the displacements
+include **different slopes**.
+
+At integer l use the computable mark
+$$
+      F_l(x)=\frac1l\sum_{t=5l}^{6l-1}
+                   {\bf1}_{x\text{ hits }1\text{ by }t}.
+$$
+At $s=2^{l+v}$ define $\mathcal R_{l,J}(s)$ as in
+[Dilation (D8)](Dilation.md) for the nominal residual,
+with $x=s/2$, labels $F_l$ and offsets restricted to
+$-1\le c\le J$. The coefficients are those for an
+exactly invariant mark. Use this same rule at $2^h s$
+with **unchanged** l. Then
+$$
+ \lim_{H\to\infty}\lim_{J\to\infty}\lim_{l\to\infty}
+ \sqrt l\sum_{|h|\le H}\int_0^1
+       \mathcal R_{l,J}(s)\mathcal R_{l,J}(2^h s)\,dv
+                          =\tfrac12 Kp(1-p).                    \tag{F13}
+$$
+The word finite applies to the trajectory tests. As
+before the real coefficients use the stationary density,
+and (F13) provides no certified error for a quadrature.
+
+To see this, set $D_l=F_l-F$ for the true success mark F.
+For m uniform on any interval of size comparable to
+$2^l$ and at distance comparable to $2^l$ from zero,
+at every fixed displacement c,
+$$
+          \mathbb E|D_l(m+c)-D_l(m)|^2=o(l^{-1/2}).
+$$
+Indeed for a single deadline the absolute difference of
+the two label errors is precisely the indicator that the
+disagreement status changes, because an actual miss of
+the target cannot be reported as a hit. Use the probability
+estimate in Local law §6, covering the interval by a
+bounded number of whole octaves. Its bound is uniform
+for these deadlines by the sequence criterion. Average
+over deadlines and use convexity. The same upper bound
+applies after restriction to either parity or a fixed
+residue modulo three, by positivity and bounded density
+loss.
+
+Moreover $|D_l(x)-D_l(Tx)|\le1/l$ by telescoping the
+deadlines. Hence the same squared estimate holds for
+$D_l(3m+c)-D_l(m)$ by using successively
+$$
+            3m+c,\quad 3m+2,\quad 2m+1,\quad 2m,\quad m .
+$$
+The first and third links are fixed displacements, and
+the others are one T step in one direction. This proves
+the replacement in (D8) at every fixed J and h, with
+norm cost $o(l^{-1/4})$. The true truncated expressions
+have norm $O_{J,h}(l^{-1/4})$ by Pair (P), so products
+are admissible. Their scaled limits exist by the same
+fixed-chart argument as (F11). Sending J to infinity
+removes the tails by the inverse-square bound and
+(N5) with the grade-one version in Dilation §2.
+Finally apply (S7) and $\sum_h b(h,0)=1/2$ proved above.
+This proves (F13).
+
+[local]: https://github.com/GettysburgResearch/collatz/blob/cf9f7e5d031bddf0421be739c2875e351c571cb2/research/inverse-circuits-20261220/LOCAL_LAW.md

@@ -20,6 +20,8 @@ for d in algebra analytic critique cutoff; do
   )
 done
 cd critique
+echo "Running critique/probe.py"
+python3 -B probe.py
 for p in half adaptive; do
   echo "Building $p"
   c++ -std=c++17 -O3 -Wall -Wextra "$p.cpp" -o "$tmp/test"

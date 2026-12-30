@@ -5,7 +5,39 @@ positive integers, including zero only for finite table recursions.
 Collatz remains open. The arguments below are paper proofs for
 review, with bounded arithmetic checks.
 
-## Main result and proof route
+## Patterns and word complexity
+
+Suppose just one positive integer fails to reach one. Write
+$F(x)$ for the indicator of reaching one. The following
+conditional consequences use only the proofs in this
+directory, without the ordinary pair asymptotic.
+
+* [Language §2](Language.md) turns even a single occurrence of
+  a nonconstant pattern on fixed affine inputs $3^{a_i}X+b_i$
+  into a finite binary certificate for the split by labels.
+* [Extensions](Extensions.md) proves the converse for both
+  orientations. Every realized pattern extends **either way**
+  at every sufficiently large additional translate. Every
+  unbounded set of positive shifts would contain an infinite
+  subsequence supporting all finite assignments.
+* [Complexity](Complexity.md) shows that, for some absolute
+  $\delta>0$, at least $M^{1+\delta}$ distinct words of M
+  **consecutive** bits of F occur arbitrarily far out, for
+  every sufficiently large M. The proof counts differences
+  of two rational paths to zero via residues modulo eight
+  and blocks with a prescribed ternary difference.
+
+The true success indicator has no known upper word bound
+here that conflicts with this growth. These arguments do
+not decide whether a failure exists.
+
+[Cuts](Cuts.md) additionally uses the **SOURCE-QUALIFIED**
+pair law of PR 251 to compute the leading coefficient
+separately for every nonconstant pattern in large octaves.
+The coefficient factors into a common density term and
+a binary quantity approximated by finite tables.
+
+## Linear independence and proof route
 
 Suppose f is a nonconstant Boolean label satisfying $f(Tx)=f(x)$
 for all positive x. For every field, the sequences
@@ -270,3 +302,23 @@ class histograms and binary and real chart identities. Run
 `python -B check_colours.py` for
 [colours_replay.txt](colours_replay.txt), checking the change
 record and exit congruences with a fixed random seed.
+
+## Finite pattern replays
+
+Run these in the same directory as above.
+
+* `python -B check_cuts.py` gives [cuts_replay.txt](cuts_replay.txt).
+  It checks the tie rerouting, the monotonicity of the finite
+  masses, the finite decomposition with residual terms and
+  explicit certificate prefixes. All fifteen nonconstant
+  unordered splits of five consecutive positions already
+  occur through date eleven. Thus under failure **all 32**
+  five-bit words would occur arbitrarily far out. An example
+  of a forbidden split for more general affine inputs is
+  $X,3X+1,9X+4$ with the middle arm alone. The first bit
+  always fuses it with a neighbor.
+* `python -B check_complexity.py` gives
+  [complexity_replay.txt](complexity_replay.txt). It checks
+  the zero itineraries, the upper bound on residue counts
+  and distinct decodings of signed differences in two
+  bounded blocks. No counting asymptotic is tested.

@@ -4,7 +4,9 @@
 ordinary shortcut $T(2u)=u$, $T(2u+1)=3u+2$, including $T(0)=0$.
 It needs no hypothesis on convergence or on the distribution of
 ordinary labels. The connection to the **rank** of section sequences
-uses the additional input in [Labels §2](Labels.md).
+follows for nonconstant component labels from
+[Drift](Drift.md) and [Isolation](Isolation.md), or under
+the additional pair-law input in [Labels §2](Labels.md).
 The entropy argument takes inspiration from [PR 230, PADIC][P]
 but uses fixed blocks, a common multiplier, and only Shannon
 entropy. We include the argument.

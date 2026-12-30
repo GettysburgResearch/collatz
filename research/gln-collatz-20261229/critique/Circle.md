@@ -174,3 +174,98 @@ also contribute to its Lebesgue part.
 
 [col]: https://github.com/GettysburgResearch/collatz/blob/6b9e38d5092406737c7c5af83363c7b00fed3756/research/orbit-sums/Columns.md
 [rud]: https://doi.org/10.1017/S0143385700005629
+
+## 5. Which rational points give the sign loss?
+
+For each periodic orbit of the binary map T, write one
+vertex as $a/b$ in lowest terms, $b>0$. Then
+$\gcd(b,6)=1$. For its uniform probability measure one has
+a full-sequence limit
+$$
+         \boxed{\lambda_l\Longrightarrow
+             \operatorname{Unif}\{-2^i3^j a/b\bmod1:
+                                     i,j\ge0\}.}                 \tag{C107}
+$$
+This is uniform on a finite set without counting
+multiplicities. To see this, write p for the period and
+q for its count of odd steps. For $q=0$ the only orbit
+is zero. Otherwise $b\mid 2^p-3^q$, so b is coprime to
+both multipliers and all vertices have the same denominator.
+The numerators at consecutive steps satisfy
+$a_{s+1}\equiv 3^{e_s} a_s/2\bmod b$ with parity $e_s$.
+Take an integer t such that $2^l t\equiv a_s\bmod b$.
+For that vertex the real phase is represented by
+$$
+             \frac{3^{J_l} a_s}{2^l b} - \frac{3^{J_l}t}{b}.
+$$
+The first term goes to zero in probability, and in the
+second the exponent becomes uniform modulo the order of
+three modulo b, with the trivial interpretation at $b=1$.
+In the quotient of the unit group modulo b by powers of
+three, the order of two divides p. Averaging over s thus
+gives every coset in the displayed orbit equally often.
+This also removes the shift by $2^{-l}$.
+
+For a mixture of periodic laws and ergodic positive-entropy
+laws, dominated convergence now gives convergence in (C103)
+and (C104) on all levels. Exactly the periodic mass with
+denominator b gives the weight on reduced rationals of
+denominator b in this limit. In particular (C105) recovers
+exactly $c=\mu(\mathbb Z)$ in this case. Use a fixed closed
+arc shrinking to zero for the upper bound. Ordinary
+integers here include negative points, and no such
+decomposition has been shown for actual escape measures.
+
+The sign loss in (C106) already occurs for invariant
+binary inputs. The cycle $1/5,4/5,2/5$ has the nonzero
+fifths as its limiting orbit. Even the numerical constraint
+on odd density in Torsion (7) allows this loss. For example
+iterate T from $187/5$. The successive numerators are
+$$
+ \begin{gathered}
+ 187,283,427,643,967,1453,2182,1091,1639,2461,3694,1847,2773,4162,\\
+ 2081,3124,1562,781,1174,587,883,1327,1993,2992,1496,748,374 .
+ \end{gathered}
+$$
+There are 17 odd numerators in 27 steps, and
+$17/27>1/\log_2(28/9)$. This is a test of (7) alone.
+The stronger asymptotic odd-frequency bound for a simple
+ordinary escape is $1/\log_2 3$, which exceeds $17/27$.
+
+## 6. Retaining the binary point
+
+Consider a joint subsequential limit of
+$(W,3^{J_l}W/2^l\bmod 1)$. Write $\lambda_x$ for the
+conditional circle law given $W=x$, defined almost
+everywhere. Then
+$$
+      (\times3)_*\lambda_x=\lambda_x,\qquad
+      (\times2)_*\lambda_{Tx}=\lambda_x.                         \tag{C108}
+$$
+The proof of tripling invariance was uniform conditional
+on W. For the second identity use continuous tests of x
+and the phase. Replacing $3^{J_l}W/2^l$ by
+$2\cdot3^{J_l}TW/2^l$ again costs a bounded shift of
+the exponent and an asymptotically negligible offset,
+conditional on W. To identify the limit of the latter
+pair, integrate a test g of W against its conditional
+expectation given TW. This conditional expectation, as
+a function of TW, can be approximated in $L^1(\mu)$ by
+continuous functions, with the same error for every l
+by invariance. Hence the conditional phase in the
+second pair has limit $(\times2)_*\lambda_{Tx}$ as
+asserted.
+
+In particular $x\mapsto\widehat\lambda_x(n)$ belongs to
+the completed tail $\bigcap_{r\ge1}T^{-r}\mathcal B$,
+since it equals $\widehat\lambda_{T^r x}(2^r n)$
+almost everywhere for every r. For any ergodic input
+and any finite orbit Q of rational points with denominators
+coprime to six under doubling and tripling,
+$\lambda_x(Q)$ is constant almost everywhere. Indeed
+$\lambda$ has no mass on $2^{-1}Q\setminus Q$ since
+$Q\subset 2^{-1}Q$ and doubling preserves the marginal.
+This holds for almost every conditional law too. Now
+use (C108) and ergodicity. A rational atom in the
+marginal of an ergodic input cannot in this sense come
+from just a proper positive-mass subset of inputs.

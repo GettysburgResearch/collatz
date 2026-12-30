@@ -50,8 +50,9 @@ exact binary-rank statement of Labels extend to **any field**. In
 particular the arithmetic sections of the ordinary label generating
 function in characteristic three are independent over the rational
 function field modulo rational functions. The shift argument in
-Labels §2 works unchanged. We have not proved property 1 for an
-ordinary nonconstant component label without further input.
+Labels §2 works unchanged. For a nonconstant component
+label, [Drift](Drift.md) proves property 1 directly with
+[Predecessors](Predecessors.md), without the pair-law input.
 
 ## 2. Producing a large gap next to one arm
 

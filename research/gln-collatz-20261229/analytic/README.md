@@ -58,7 +58,7 @@ Read the following in order for this formula.
    nonconstant Fourier coefficients. Section 4 evaluates
    the remaining mass by a test on the integer plane.
 
-The weak limit above does not need the next three notes.
+The weak limit above does not need the next four notes.
 
 5. [Dilation](Dilation.md) takes the two-pair block
    estimate of PR 230 as an additional input and proves
@@ -78,6 +78,14 @@ The weak limit above does not need the next three notes.
    limiting smallest eigenvalue for a growing list and
    separates the contribution of individual harmonics
    in operator norm at the critical size.
+8. [Labels](Labels.md) extends the weak limit uniformly
+   to **all** pairs of bounded complex invariant marks.
+   The matrix of covariances on the countable set of
+   components converges in trace norm on every arc.
+   This uses the first four notes and the three-class
+   bound of Local law. Section 5 adds the inputs of
+   Rotation arcs to allow a different label at every
+   date in the translation estimate above.
 
 ## 2. Comparing actual future laws
 
@@ -96,7 +104,7 @@ of the parent packet. No automorphy theorem is used.
 | [Tall](Tall.md) | Center the prescribed drift to remove the size restriction on each fixed nonnegative integer offset |
 | [Averages](Averages.md) | Transfer the weighted stationary average with an error saving all fixed powers of the log |
 | [Power checks](PowerChecks.md) and [Block checks](BlockChecks.md) | Source and proof checks for the alternative short-orbit and alternating-block arguments |
-| [Growth checks](GrowthChecks.md) | Joint laws, growing exponents and the corrected grouped height estimate, including the two-jitter calculation |
+| [Growth checks](GrowthChecks.md) | Joint laws, growing exponents and the corrected grouped height estimate, including the two-jitter calculation and the hidden prefix |
 
 [Curvature](Curvature.md) uses the ordinary projection with
 a launch-dependent endpoint test. It extends the rapid
@@ -133,7 +141,7 @@ done
 |---|---|
 | [check_aliases.py](check_aliases.py) | 45,900 exterior counts including signed and zero arguments |
 | [check_conductors.py](check_conductors.py) | 81 weighted transports, 81 clipping identities and 1,364 intercept and defect checks |
-| [check_segments.py](check_segments.py) | Four parameter grids and three finite maximum total variation rows |
+| [check_segments.py](check_segments.py) | Five parameter grids and three finite maximum total variation rows |
 | [check_sparse.py](check_sparse.py) | 3,192 projected frequencies, 96 good edges and 22,585 chart updates, including floating Fourier checks |
 | [check_spectrum.py](check_spectrum.py) | 144 signed windows, 30,613 chart cells, 39 binomial masses, 78 tangent tests and 84 auxiliary block sums |
 | [check_zeros.py](check_zeros.py) | Strict valley at $t=9,k=6$ and two trit identities through cutoff 120 |

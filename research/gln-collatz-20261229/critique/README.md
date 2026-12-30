@@ -11,6 +11,15 @@ this directory names a formula here only.
 
 ## Start here
 
+* **Binary normality.** [Normal, C109–115](Normal.md)
+  proves that almost every sample of an ergodic T-invariant
+  binary law with positive entropy is normal in base two.
+  In fact its spatial digit patterns and parity patterns at
+  the same positions have product frequencies.
+  [Moving, C116–120](Moving.md) gives a finite-trajectory
+  version under an ergodic limit, with a possible entropy
+  loss. Neither result rules out any ordinary trajectory
+  by itself.
 * **Explicit arithmetic.** [Gap, C78–80](Gap.md) proves
   $U=\prod_{v\ {\rm odd}}3v/(3v+1)>.750988448$ through
   every simple path avoiding 1, including through first arrival
@@ -24,9 +33,10 @@ this directory names a formula here only.
   [Central, C81–86](Central.md) counts odd $x$ in
   $((4/3)^n,2(4/3)^n]$ for which the $2n$-step grade is n
   and the endpoint is odd. The count divided by
-  $\binom{2n}n/(2\cdot3^n)$ tends to zero, a finite positive
-  number or infinity according as there are no, finitely
-  many but at least one, or infinitely many nonstandard cycles.
+  $\binom{2n}n/(2\cdot3^n)$ tends to zero if there are no
+  nonstandard cycles, to a finite positive number if the
+  number of such cycles is positive and finite, and to
+  infinity if there are infinitely many.
   The central band by itself does not detect escapes.
   The companion harmonic statistic in §5 does. Its needed
   lower bound remains open. These results are source-qualified.
@@ -46,9 +56,9 @@ this directory names a formula here only.
   [Flattening, C101–102](Flattening.md) proves that every
   nontrivial normalized Fourier coefficient of the exterior
   array tends to zero, uniformly, for any ergodic binary
-  law of positive entropy. [Circle, C103–106](Circle.md)
+  law of positive entropy. [Circle, C103–108](Circle.md)
   identifies a simultaneous doubling and tripling invariant
-  factor at individual levels. Its atom at zero can include
+  factor at individual levels. Its atom at zero includes
   all the cycle mass. We do not know that an actual escaping
   law must have positive entropy.
 
