@@ -1,0 +1,221 @@
+# Counting the lags even when the coefficients can vary
+
+**Explore · PROPOSED, source-qualified.** The conclusion is on
+the **projection to the integer exponents**. Counting the full
+tuples, including the coefficients, would be false. The application
+to ordinary Collatz is in [Progressions](Progressions.md).
+
+We adapt [Quantitative counting][q], in the setting of [Few sums][f].
+Those statements take arbitrary fixed real weights. Here we allow
+an independent choice of small integer or rational multipliers at
+every point, including adversarial choices based on all its
+exponents, without paying for their number. We need only fixed
+precision exponents, so Noetherianity will suffice in place of
+a quantitative vanishing order. Keep the same external inputs as
+Quantitative counting, in particular [Binyamini–Novikov–Zak,
+Lemma 2][bnz] on smooth approximation, and [Jeronimo–Perrucci,
+Theorem 1][jp] on polynomial minima. We give the details because
+the change in quantifiers is important here.
+
+## 1. Projected count
+
+Fix $r\ge1$, $F,A,D>0$ and $\epsilon>0$. Use
+$\lambda=(\log 3,-\log 2)$ with natural logs, or any fixed real
+pair satisfying, for some fixed $c,B>0$,
+$$
+             |\lambda\cdot v|\ge c\|v\|_\infty^{-B}
+                      \qquad(0\ne v\in\mathbb Z^2).              \tag{1}
+$$
+For the indicated pair this follows from the classical theorem
+on linear forms in logarithms as in Few sums.
+
+There is $C>0$ with the following property. Given $H\ge2$,
+fix arbitrary reals $b_0,\ldots,b_r$ of absolute value at most
+$H^A$. There are $O(H^\epsilon)$ tuples
+$(v_1,\ldots,v_r)$ of integer pairs of norm at most $H^A$,
+with $|\lambda\cdot v_i|\le F$, for which the following is
+possible. Put $v_0=0$.
+
+Choose integers $a_i$ with $0<|a_i|\le H^A$ and put
+$w_i=a_ib_i\exp(\lambda\cdot v_i)$. Require
+$$
+ \left|\sum_{i=0}^r w_i\right|\le H^{-C},\qquad
+ \left|\sum_{i\in J} w_i\right|\ge H^{-D}
+                 \quad(\varnothing\ne J\subsetneq\{0,\ldots,r\}).
+                                                                    \tag{2}
+$$
+The constants are uniform in the $b_i$. Rational $a_i$ with
+numerator and denominator bounded by $H^A$ are allowed as well
+by clearing all denominators, increasing $A,C$ as necessary.
+The lower bounds do not deteriorate on multiplying by a
+positive integer.
+
+## 2. Components and jets
+
+Select **one** witnessing coefficient tuple per exponent tuple.
+Use all $n=2r+r+1$ coordinates of $z=(v_1,\ldots,v_r,a_0,\ldots,a_r)$.
+We count the selected integral points. Put $T=\lceil H^{A+1}\rceil$.
+In the following all degrees, numbers of variables, and powers
+implicit in $T^{O(1)}$ can depend on the fixed data and the
+stage of a bounded induction. We will choose $C$ last.
+
+At dimension $d$ work on a smooth locus in $(-2T,2T)^n$
+given by $n-d$ integral polynomial equations and a specified
+nonvanishing Jacobian minor $J$ in pivot coordinates. The
+degrees are bounded and coefficient heights are $T^{O(1)}$.
+The remaining $d$ coordinates $y$ are local parameters.
+Initially there are no equations. The number of connected
+components is bounded in terms of these degrees and dimension
+by the usual semialgebraic component bound. Components with at
+most one selected point cost $O(1)$. This handles $d=0$.
+At an integral point $z_*$ on any other component used in the
+count, write $z=Z(u)$ for the chart in $u=y-y_*$.
+
+The chart extends holomorphically to a polydisc of radius
+$T^{-O(1)}$ on which $Z$ changes by at most 1. Indeed the
+Jacobian determinant at the integral point has magnitude at
+least one. The inverse pivot matrix and the first two derivatives
+of the equations on the unit polydisc are bounded by
+$T^{O(1)}$. The iteration subtracting the equations multiplied
+by the inverse pivot matrix at the center is a contraction on
+a sufficiently small pivot ball of inverse polynomial radius,
+for parameter variation of a sufficiently smaller inverse
+polynomial radius. This gives the chart, as in [Quantitative
+counting §2][q].
+
+Write $v_i(u),a_i(u)$ for the coordinate functions and put
+$$
+ \Phi_{\xi,w}(u)=\sum_{i=0}^r
+       w_i\frac{a_i(u)}{a_i(0)}
+                  \exp\big(\xi\cdot(v_i(u)-v_i(0))\big).
+$$
+At the actual parameters $\xi=\lambda$ and weights from (2)
+this is the original sum on the chart. For any fixed order
+the Taylor coefficients are polynomials in $\xi,w$ of
+bounded degree with rational coefficients having $O(\log T)$
+bits, by implicit differentiation.
+
+A fixed order $m$ suffices to detect identical vanishing,
+uniformly over all charts of these degrees. To see this,
+regard the coefficients of the chart equations, the coordinates
+of the center, $\xi,w$, the inverse determinant, and $1/a_i(0)$
+as formal parameters. Each Taylor coefficient is polynomial
+in these finitely many parameters. In the recursion, solve each
+degree of the chart by the adjugate formula and use the centered
+exponentials, whose exponents vanish at the center. The ideal
+generated by the Taylor coefficients through order $m$
+stabilizes by the Hilbert basis theorem. At any actual chart,
+vanishing through that order implies all orders vanish, hence
+the analytic germ is zero.
+
+Take a closed dyadic parameter box containing the true
+$(\lambda,w)$, of bit complexity $O(\log T)$, small enough
+that every proper nonempty subsum of the new weights stays
+of magnitude at least $H^{-D}/2$ and no new $\xi$ annihilates
+a nonzero integer pair of norm at most $2T$. This is possible
+by (1)–(2).
+
+There is no identical vanishing in this box. Group the terms
+with identical centered exponents on the chart. The coefficients
+of the exponentials are now **algebraic functions**, not just
+constants. On a generic complex line in parameter space through
+the center the distinct exponent differences remain nonconstant.
+One may exclude the zero sets of their first nonzero homogeneous
+terms in picking the direction. The chart restricted to this
+line is algebraic by the nonsingular implicit equations or by
+intersecting with the corresponding linear constraints on $y$.
+
+On this curve exponentials of algebraic functions with nonconstant
+pairwise differences are independent over the algebraic functions.
+Indeed in a shortest relation divide by one term and differentiate.
+By minimality every remaining product $g\exp(f)$ has derivative
+zero. This would give $dg/g=-df$ for nonzero algebraic $g$
+and nonconstant algebraic $f$. On a common smooth projective
+model $f$ has a pole, at which $df$ has pole order at least two
+and $dg/g$ at most one.
+
+So every group's coefficient would vanish, and evaluating at
+the center gives a vanishing subsum. There must be just one
+group. Since $v_0=0$, each $\xi\cdot v_i$ is constant on the
+chart and hence on its entire real connected component by
+analytic continuation. At a second selected point this forces
+the same integer exponent tuple by the box condition. The
+one-witness selection excludes this, which is why the result
+is a projected count.
+
+Consequently the sum of squares of all Taylor coefficients
+through $m$ is positive on the box. Its minimum is at least
+$T^{-O(1)}$ by [Jeronimo–Perrucci, Theorem 1][jp], subdividing
+into simplices, pulling back to the standard simplex and clearing
+denominators. The dimension and degree are fixed and bit size
+is $O(\log T)$. Constants can be treated directly. Thus some
+Taylor coefficient through $m$ has magnitude at least $T^{-O(1)}$
+at the true parameters.
+
+## 3. Decreasing dimension
+
+For completeness we detail the fixed-parameter use of
+[Quantitative counting §§3–4][q]. For any prescribed large
+constant $E$, the selected points on these components project
+in the free coordinates within $T^{-E}$ of two sets of dimension
+at most $d-1$ and bounded restricted sub-Pfaffian complexity.
+
+Indeed on a cube of radius $\rho=T^{-E'}$ with sufficiently
+large fixed $E'>E$, the maximum of the degree $m$ Taylor
+polynomial in absolute value is at least
+$c_m T^{-O(1)}\rho^m$ by rescaling and norm equivalence.
+The remainder is bounded by $T^{O(1)}\rho^{m+1}$ by the chart
+bound and Cauchy estimates, so the true maximum is at least
+$T^{-E''}$ for some fixed $E''$. Restrict to
+$|\lambda\cdot v_i|\le F+1$, which still contains the cubes
+in their charts. At the centers (2) is smaller than
+$T^{-E''}/8$ when $C$ is sufficiently large. Choose common
+positive and negative regular values on the smooth locus
+between $T^{-E''}/4$ and $T^{-E''}/2$ in absolute value,
+using Sard's theorem. One of the two level sets meets each
+cube. Projecting to free coordinates does not increase dimension.
+The format bound follows by adjoining bounded argument variables
+for the restricted exponentials. The factors $a_i$ merely add
+linear coordinates.
+
+Rescale to the unit cube by $y\mapsto1/2+y/(4T)$.
+Fix $\eta>0$ small compared with $\epsilon/((A+2)n^2)$.
+Take an integer degree $P$ large in terms of $\eta,n$ and
+an order $s=\lceil 100 n P/\eta\rceil$. For each dimension
+$\mu<d$ have
+$\binom{s-1+\mu}\mu\le M/2$ with $M=\binom{P+d}d$ by taking
+$P$ large enough. By [Binyamini–Novikov–Zak, Lemma 2][bnz]
+each projected set of dimension $\mu$ is approximated to
+$T^{-E}$ by $O((\log T)^{O(1)})$ charts of $C^s$ norm at
+most one. Dimension zero uses just points. Split the parameter
+cubes into $O(T^{n\eta})$ cubes per chart of side at most
+$T^{-\eta}$.
+
+On each small cube the evaluations of the $M$ monomials through
+degree $P$ are within $O_{P,s,n}(T^{-s\eta}+T^{-E})$ of one
+linear subspace of dimension at most $M/2$, by Taylor expansion
+in the parameters. This includes the nearby rescaled integral
+points by the derivative bounds for the monomials. Take $E>s\eta$.
+In every $M$-row determinant at least $M/2$ error rows are needed,
+so its magnitude is less than $(4T)^{-PM}$ for large $T$.
+On this rational grid the determinant must vanish.
+A nonzero integral polynomial of degree at most $P$ and height
+$T^{O(1)}$ vanishes on the original free tuples, by minors of
+a full rank set of rows, also when there are fewer than $M$
+of them.
+
+At each covered point a partial derivative of this polynomial,
+possibly the polynomial itself, vanishes and has nonzero gradient
+in the free variables. Use one order below the order of vanishing.
+Branch over the boundedly many derivatives and choices of a new
+pivot. Adjoining its equation decreases dimension by one since
+it involves only free coordinates. All new complexity bounds
+are independent of the regular values and of $C$, so choose
+$C$ large enough for every induction stage. There are at most
+$n$ stages, each with $O(T^{n\eta}(\log T)^{O(1)})$ branches.
+This proves §1.
+
+[q]: https://github.com/GettysburgResearch/collatz/blob/85e0e791ee2021a2570f1882660a49d38cb4b568/research/integer-fibres-20261212/waves/QUANTITATIVE.md
+[f]: https://github.com/GettysburgResearch/collatz/blob/85e0e791ee2021a2570f1882660a49d38cb4b568/research/integer-fibres-20261212/waves/FEW_SUMS.md
+[bnz]: https://www.wisdom.weizmann.ac.il/~dnovikov/Papers/Pfaff_Wilkie.pdf#page=3
+[jp]: https://arxiv.org/pdf/0906.4377#page=2
