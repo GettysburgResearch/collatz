@@ -6,7 +6,40 @@ for eventually hitting 1, $\tau(x)$ for first hit time, possibly
 infinite, and $H(x,t)$ for $\tau(x)\le t$. Where natural numbers
 include zero take these predicates false at the zero launch.
 
-## The main comparison
+## A test at one fixed starting value
+
+[VisitorRate §§4–6](VisitorRate.md) is the shortest route to the
+pointwise result. For a fixed positive integer $x$ form
+$A_t=(1+18^t)x$. Let $m_t$ be the smallest positive start reaching
+$T^t A_t$ within $2t$ steps, including zero. We obtain the proposed
+elementary formula
+$
+ \log_2(A_t/m_t)=\lambda(x)t+O_x(1).
+$
+
+| Behavior of the original $x$ | Rate $\lambda(x)$ |
+|---|---:|
+| Reaches 1 | $1-\frac12\log_2 3=0.207518\ldots$ |
+| Enters a different cycle | $1-(k/p)\log_2 3\in(0,0.08752)$ for $k$ odd steps in period $p$ |
+| Escapes | 0 |
+
+The lift exactly preserves the relevant incoming words and orders
+them first by gain and then by their original source. Each $m_t$
+is computable in polynomial time in $t+\log(2x)$. This is a
+classification of the possible limits. No bound forces the top
+row for all $x$. In particular there is no general stabilization
+deadline here.
+
+[OneComponent](OneComponent.md) also treats unlimited incoming
+times on random lifts. Every escaping component would have
+exactly one representative whose survival probabilities tend
+uniformly to one as the ternary precision increases. The key is
+a single summable bound on the union over all future native
+dates. The two pointwise arguments use [Roots §1](Roots.md)
+and elementary inverse-word estimates. Only the additional
+timing conclusions of OneComponent §5 use analytic hypotheses.
+
+## The finite pattern comparison
 
 A finite deadline can produce much more of the proposed structure
 of a hypothetical nonconstant basin than one might expect.
@@ -109,10 +142,32 @@ exclude every component minimum besides 1. The edited-edge examples
 explain why any such upper bound must use more than the preserved
 data.
 
+## Further proofs and checks
+
+* [Mass](Mass.md) gives decreasing finite rational upper bounds
+  converging to the sum of reciprocal component minima, with a
+  separate formula for escapes. The part from minima at least
+  $2^{71}$ is below 0.007998. [GrowthVisitors](GrowthVisitors.md)
+  uses the PR 255 digit input for a conditional version of the
+  visitor law on starts staying above their initial value for
+  their entire bit horizon.
+* [SparseDeadline](SparseDeadline.md) counts the very fast
+  arrivals and examines how the unary test can encode its schedule.
+  [ExtraMargin](ExtraMargin.md) extends the fast/late construction
+  by an elementary digit argument. [ExtraSlack](ExtraSlack.md)
+  gives an independent almost-all result on each fixed progression
+  of exponents, with a separate source-qualified improvement.
+* [Forbidden](Forbidden.md) classifies the three-arm restrictions
+  and lists the counts of attainable consecutive words up to
+  length 16. [IntegralBases](IntegralBases.md) produces determinant
+  one in absolute value for general finite clock labels on actual
+  rows. [ProfileFibres](ProfileFibres.md) estimates the typical
+  multiplicity of a fixed-weight branch.
+
 ## Replays
 
-Run in this directory under Python 3.11 or newer with the standard
-library. The searches and rational bounds are finite checks, with
+Run in this directory with Python 3.11 or newer and a C++17 compiler
+supporting 128-bit unsigned integers. Keep assertions enabled. The searches and rational bounds are finite checks, with
 their infinite tails justified in the accompanying arguments.
 
 ~~~sh
@@ -123,6 +178,14 @@ python3 -B check_mergers.py
 python3 -B check_roots.py
 python3 -B check_edges.py
 python3 -B check_ties_late.py
+python3 -B check_visitor_rate.py
+python3 -B check_mass.py
+python3 -B check_controls.py
+python3 -B check_sparse_deadline.py
+python3 -B check_extra_margin.py
+python3 -B check_extra.py
+g++ -std=c++17 -O3 check_patterns.cpp -o check_patterns
+./check_patterns
 ~~~
 
 These are proposed written proofs and computations. They have no

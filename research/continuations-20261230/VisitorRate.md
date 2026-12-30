@@ -184,8 +184,70 @@ gain then wins by (5), and an equal gain with smaller $s$
 always wins. Such a competing path exists for every other
 start by OneComponent §2.
 
-This particular deterministic test concerns the **bounded**
-incoming time. The unlimited-time result above uses sampling.
-Testing a single $t$ can require a large reverse tree. The exact
-identity supplies no uniform last date at which a counterexample
-could still be hiding.
+## 5. Exact minimization and stabilization
+
+Let $G_t$ be the greatest gain of any actual path arriving at
+$y=T^t x$ through clock $2t$. Among maximizers let $s_t$ be the
+smallest source. Then
+$$
+       m_t=s_t+(A_t-x)r_t,\qquad r_t=g/G_t\le1 .
+$$
+Indeed $G_t\ge\max(1,g)$ by the empty and native paths.
+Consequently $s_t\le\min(y,y/g)$. All the displacement terms
+in (5) are multiples of $3^q x\ge y$ because each odd step
+increases height by at most a factor of three. A strictly
+worse gain loses at least this much on displacement and cannot
+make it up by a smaller positive source. Thus gain and then
+source order give the exact minimum. In particular one recovers
+$s_t$ as the least **positive** residue of $m_t$ modulo $3^q x$.
+
+The sequence $r_t$ is nonincreasing because every competing
+arrival extends by one step along the native path, keeping its
+relative gain. Its eventual behavior is exact.
+
+* On escape, $r_t$ is eventually constant, equal to
+  $W(x_*)/W(x)$ for the chosen representative $x_*$ of that
+  component. Also $s_t=x_*$ eventually. This follows from (2)
+  of OneComponent applied at the common site, since the path
+  from $x_*$ eventually fits the clock.
+* On a cycle tail, the best incoming gain and first source
+  stabilize separately for each phase. Only sources $s\le y$
+  matter at each of the finitely many periodic targets $y$, and
+  repeating a cycle strictly decreases the gain. Consequently
+  $s_{t+p}=s_t$ and $r_{t+p}=(3^k/2^p)r_t$ eventually.
+
+## 6. A polynomial-time minimum for any bounded incoming clock
+
+For any target $Y>0$ one can compute $u_J(Y)$ in
+$O((J+1)^4)$ integer operations on $O(J+\log(2Y))$-bit numbers.
+No dynamical or density hypothesis is needed.
+
+Indeed, suppose $z=u_J(Y)$ arrives at date $l\le J$.
+Its entire path to $Y$ stays at or above $z$, because any
+smaller intermediate value would arrive on a shorter clock.
+Try every $z\le J$ explicitly. For $z>J$ the linear gain
+$g_i=3^{Q_i(z)}2^{-i}$ through each prefix satisfies
+$$
+ 1\le T^i(z)/z\le g_i\exp(i/(3z)),\qquad g_i>1/3 .
+$$
+The normalized additive correction in the length-$l$ formula
+is $\sum_{0\le i<l,\ T^i z\ {\rm odd}}1/(3g_i)\le J$ by
+telescoping $T^i(z)/g_i$. Therefore for some $0\le r\le l\le J$,
+$$
+             2^l3^{-r}Y-J\le z\le 2^l3^{-r}Y .
+$$
+Try the at most $J+1$ positive integer candidates in each such
+interval by forward simulation and keep the smallest valid
+answer. The empty word ensures existence. This proves the
+operation bound including the small-source trials.
+
+In particular the finite test in (1) can be evaluated in
+polynomial time per sampled lift, and the entire deterministic
+quantity (4) in polynomial time in $t+\log(2x)$. This provides no
+stabilization time for arbitrary $x$. The deterministic lift
+uses bounded incoming time. The unlimited-time theorem uses
+sampling.
+
+[check_visitor_rate.py](check_visitor_rate.py) compares the full
+inverse trees at the two scales and also uses direct forward
+search on the smallest examples.
