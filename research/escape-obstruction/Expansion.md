@@ -30,7 +30,7 @@ $$
 $$
 Logs are natural except where marked. Put
 $$
- s=1+\lambda,\qquad p=1-2^{-s},\qquad
+ s=1+\lambda>0,\qquad p=1-2^{-s},\qquad
  R=R(\lambda)=\frac{3(2^s-1)}{3^s}.
 $$
 Take independent gaps of law $p(1-p)^{g-1}$, totals $S_j$ in
