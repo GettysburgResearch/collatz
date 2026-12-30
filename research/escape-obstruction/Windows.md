@@ -8,6 +8,21 @@ $\theta=H_2(1/\gamma)<1$, with $H_2$ binary entropy.
 We use the arithmetic observation of [Observation][obs] and its
 finite-place Subspace Theorem input, and adapt the replacement
 argument of [Replacement §§2–4][rep] and [Channel §§1–4][channel].
+The strict gain (1) is an alternate proof of a consequence
+of [Curvature §1][curv]. That source already obtains a half-length
+gain from three readings and pair energy for odd states even in
+a subpower strip. In a fixed strip, passing from odd to shortcut
+sampling costs $o(m)$ entropy by recording the bounded delay from
+the preceding odd state and adjusting the sampling weights. More precisely,
+the delay gaps have bounded discrepancy on every $O(\log M)$
+interval. Averaging their weights over a slowly growing number
+$o(m)$ of odd dates changes the normalized word entropies by
+$o(1)$ and makes the weights uniformly constant up to $o(1)$.
+To see the first assertion, moving a word by $o(m)$ positions
+only requires its shift and $o(m)$ boundary letters. The second
+uses the telescoping log ratios on each interval. The claim
+at proportional lengths below half then follows by concavity.
+
 The new feature here is the use of **arbitrary block marginals**
 as the references, with a predictable rule for grouping digits.
 No product approximation by independent bits, entropy close to
@@ -308,3 +323,4 @@ grouping and numerator identities on small words.
 [obs]: https://github.com/GettysburgResearch/collatz/blob/6b9e38d5092406737c7c5af83363c7b00fed3756/research/compression/Observation.md
 [rep]: https://github.com/GettysburgResearch/collatz/blob/6b9e38d5092406737c7c5af83363c7b00fed3756/research/compression/Replacement.md
 [channel]: https://github.com/GettysburgResearch/collatz/blob/6b9e38d5092406737c7c5af83363c7b00fed3756/research/cycle-pressure/Channel.md
+[curv]: https://github.com/GettysburgResearch/collatz/blob/6b9e38d5092406737c7c5af83363c7b00fed3756/research/exclude-cycles/Curvature.md
