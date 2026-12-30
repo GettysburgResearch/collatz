@@ -147,10 +147,12 @@ finite-depth trit rows exactly and tests the record split in
 bounded trees with finite path weights, without assuming an
 escaping sample.
 
-[Local](Local.md) tests the missing implication. A pair with
-independent binary and ternary coordinates can pass the same
-summability tests at **every** positive exponent and attain the
-inverse gain maximum at every date. Every finite table on the
+[Local](Local.md) tests the missing implication. For every periodic
+list of gaps with mean below $\log_2 3$, start with that binary
+itinerary and a Haar ternary coordinate. Almost surely this pair
+passes the summability tests at **every** positive exponent. By
+allowing a finite change of initial itinerary it can also attain
+the inverse gain maximum at every date. Every finite table on the
 pair has a terminating ordinary realization. The replay above
 also checks the finite conditional trit averages and positive
 lifts for this control. A contradiction would need more than

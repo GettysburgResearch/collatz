@@ -5,7 +5,7 @@ these local data.** In [Branches](Branches.md) a fixed escaping
 positive integer would force summability of the normalized
 competing inverse rows over an entire simple forward path. Here we
 test whether the trit calculation and binary branch choices alone
-exclude that phenomenon. We use the model of
+exclude that phenomenon. We extend the all-one example of
 [PR 223, Real scaled conformal component][model] and its terminating
 lifts, together with the all-clock comparison of
 [PR 223, Mixed gain rays][gain]. The estimates here address the
@@ -39,10 +39,12 @@ Thus $b_i$ sums the relative weights of competing words, excluding
 those beginning with the previous gap, and
 $V_i(d)-V_{i-1}(d)=b_i(i+d)$ with $V_{-1}=0$.
 
-There is such a pair with all the following properties.
+Fix **any** periodic list of positive gaps with mean
+$1\le v<\gamma=\log_2 3$. There is a pair with the following
+properties.
 
-* The binary gaps are eventually all one. The path of pairs is
-  simple and $L_i\asymp(3/2)^i$.
+* The binary gaps have the given periodic tail. The path of pairs
+  is simple and $L_i\asymp (3/2^v)^i$.
 * For **every** $p>0$,
   $$
        \sum_{i,r\ge0}|b_i(r)-b_i(r-1)|^p
@@ -61,9 +63,13 @@ There is such a pair with all the following properties.
   exactly by an ordinary positive start that reaches one.
 
 The same conclusions other than the all-clock maximum hold with
-the binary coordinate fixed at $-1$ and almost every ternary unit.
+the binary coordinate having that period from the start, for
+almost every ternary unit.
 These pairs are not ordinary starts. The last assertion in the
 list permits a change of start with the finite observation.
+For example, the periods can use only gaps one and two, with
+mean arbitrarily close to $\gamma$ from below. The control is
+therefore not confined to maximal growth.
 
 ## 2. Two estimates for the inverse sums
 
@@ -75,7 +81,7 @@ $$
 This is the Haar part of [PR 266, Representatives §5][rep].
 To verify directly, cut any word at the first minimum of
 $s_j-\beta j$ including zero, at a fixed
-$\gamma=\log_2 3<\beta<2$. At cut j the prefix satisfies
+$\gamma<\beta<2$. At cut j the prefix satisfies
 strict minimality at j, and the remaining suffix is a cone word
 in [Branches (5)](Branches.md) starting at the decoded address.
 When comparing $r+1$ and r use the signed difference of the cone
@@ -91,46 +97,73 @@ new last cut. This proves (2). The estimates for cone rows on
 trit inputs hold since the finite rows are periodic and can be
 checked on positive odd lifts.
 
-Second, set
+Second, let the prescribed gap list have period l and total s
+in a period. There is a periodic **negative rational** orbit
+$q_i$ realizing the list, with all denominators dividing the
+positive integer $D=3^l-2^s$ coprime to six. Indeed the formal
+composition of the l odd maps is $(3^l x+B)/2^s$ with B positive
+odd. Use $q_0=-B/D$ and its cyclic rotations to obtain the
+orbit. Each cyclic starting value is the unique fixed point
+of its rotated word, so applying one formal step gives the
+next one. All $Dq_i$ are odd, proving the exact gaps. Also
+$q_i\le-1$, since all inverse maps send $(-\infty,-1]$ into
+itself and a whole period of inverse maps is a contraction.
+Every $Dq_i$ is a ternary unit by the odd recurrence.
+
+At any cyclic position i, read $q_{i-1}$ and $a_i$ cyclically.
+Then
 $$
-             c_r=h_r(-1)-(3/2)h_{r-1}(-1) .
+   c_{i,r}=h_r(q_i)-a_i h_{r-1}(q_{i-1}),\qquad
+                   0\le c_{i,r}\ll_{\rm period}1+r.             \tag{3}
 $$
-Then $c_0=1$ and $0\le c_r\ll1+r$. Indeed the difference counts
-negative odd starts hitting $-1$ for the first time at odd
-depth r. The excluded gap one is the loop through $-1$.
-Every legal inverse from a negative odd integer remains negative,
-and different words yield different starts by determinism.
-On reflection to positive magnitudes the map uses $3v-1$.
-The path up to the first hit of magnitude one is simple.
-The elementary reciprocal packing bound from Branches §1 holds
-for these reflected paths: use the parity bijection and work on
-negative intervals in (3)–(4) before reflection, with the same
-nonnegative additive intercept in (4). The image interval
-count and the simple-path induction are unchanged on the
-negative half-line. In particular the product of
-$1-1/(3v)$ over odd source magnitudes before the hit is bounded
-below by an absolute positive constant. Thus the weight of a
-path from magnitude x is $O(1/x)$. For total $s\le16r$
-we have $x\ll 2^{16r}$ by this product formula, giving
-$O(1+r)$ on summation. The remaining totals cost at most
-$3^r\Pr(s>16r)$ for fair geometric gaps, exponentially small
-as in [Predecessors §3](Predecessors.md).
+For $r=0$ the value is one. For positive r the difference counts
+inverse paths leading to the first visit to the cycle, arriving
+at $q_i$. Indeed any earlier cycle visit would give the excluded
+last forward gap, since a vertex on a periodic orbit has just
+one predecessor on that orbit. Every legal inverse has negative
+value of magnitude at least one with denominator dividing D,
+and distinct words give different starts by determinism.
+
+Multiply the negative states by D. The raw shortcut rule on
+these negative integers is $x\mapsto(3^b x+Db)/2$ with
+$b=x\bmod 2$. The elementary simple-path packing bound of
+Branches §1 still holds. The parity bijection uses that D is odd,
+and in (4) of that note the additive intercept bound is multiplied
+by D. Working on signed intervals, the image interval count
+and the induction are unchanged for this fixed D. All states
+on the paths in question remain negative because between the
+odd states the intermediate values are multiples of the next one.
+
+The first-hit paths are simple up to their odd endpoint. Thus
+the product of $1-D/(3m)$ over scaled odd source magnitudes
+$m\ge D$ on any such path is bounded below by a positive constant
+depending only on the period, by the reciprocal packing bound.
+The weight of a path from scaled magnitude x is consequently
+$O_{\rm period}(1/x)$. For total cost at most $16r$ the same
+formula gives $x\ll_{\rm period}2^{16r}$, giving $O_{\rm period}(1+r)$
+on summation. The remaining totals cost at most
+$3^r\Pr(s_r>16r)$ for fair geometric gaps, exponentially small
+as in [Predecessors §3](Predecessors.md). This proves (3).
 
 ## 3. The random trit parameter
 
-Start at $u=(-1,Z)$ with Z Haar on the ternary integers. Then
-all gaps are one and the trit coordinate at i is
+Start at $u=(q_0,Z)$ with Z Haar on the ternary integers. Then
+the prescribed binary gaps hold from the start and the trit
+coordinate at i is
 $$
-      Y_i=-1+(3/2)^i(Z+1),\qquad L_i=(3/2)^i .
+                Y_i=q_i+L_i(Z-q_0).
 $$
-For $Z\ne-1$ the states are distinct. At $i\ge1$ and
-$0\le r\le i$ the numerator of $b_i(r)$ equals $c_r$
-because $Y_i\equiv-1\pmod{3^i}$. This costs only polynomial
-growth in i before division by $L_i$.
+For $Z\ne q_0$ the states are distinct. Indeed equality requires
+equal rational binary coordinates, after which unequal $L_i$
+at the two dates is forced by their distinct three-adic orders.
+At $i\ge1$ and $0\le r\le i$ the numerator of $b_i(r)$ equals
+$c_{i,r}$ because $Y_i\equiv q_i\pmod{3^i}$.
+This costs only polynomial growth in i before division by
+the exponentially growing $L_i$.
 
 For $r=i+t$, $t\ge0$, split each competing word after i
 inverse gaps. The retained prefixes w and their weights $A_w$
-are fixed, with $\sum_w A_w=c_i$. The address after such a
+are fixed, with $\sum_w A_w=c_{i,i}$, taking $c_{0,0}=1$. The address after such a
 prefix is $Y_{i,w}=I_w(Y_i)$, where the affine inverse is
 applied in the specified order. It is Haar since its linear
 coefficient on Z is a power of two. The exact formula is
@@ -166,7 +199,8 @@ zero. To see this, first remove as many retraced previous gaps
 as possible, reducing i and preserving relative gain. Among the
 remaining words a gain at least one is possible at only finitely
 many i by (1). At each fixed i the address $Y_i$ is Haar in
-one class modulo $3^i$. The probability that any length-r legal
+one class modulo $3^i$. When $L_i\ge1$ the probability that
+any length-r legal
 word has gain at least one relative to $L_i$ is bounded by
 $$
    3^i3^{-r}\#\{g_1,\ldots,g_r\ge1:\ s_r\le\gamma r\}
@@ -174,7 +208,10 @@ $$
 $$
 Indeed the count is $\binom{\lfloor\gamma r\rfloor}{r}$
 by summing the composition counts. The exponent in r is
-strictly negative after the factor $3^{-r}$. Borel–Cantelli
+strictly negative after the factor $3^{-r}$. At the finitely many
+i with $L_i<1$, use $s_r\le\gamma r-\log_2 L_i$ instead.
+The count changes by at most a fixed factor for each such i,
+by comparing binomial coefficients. Borel–Cantelli
 and then a countable intersection over i suffice. Each bounded
 length has only finitely many such words. The empty word at zero
 supplies relative gain one.
@@ -207,26 +244,25 @@ a shifted index, so (1) holds for the new initial segment too.
 
 ## 5. Finite terminating realizations
 
-For a prescribed number n of initial all-one gaps and trit
-precision l use [PR 223's construction][model]. Choose a large
-even E so that
+For a prescribed number n of initial gaps and trit precision k
+use the terminal move of [PR 223's construction][model]. Choose
+a large E with
 $$
- 2^{E-1}\equiv -1+3^{n+1}2^{-(n+1)}(Z+1)\pmod{3^{n+1+l}} .
+          2^E\equiv 3Y_n+1\pmod{3^{n+k+1}} .
 $$
-This is possible since two generates the units, and the target
-is $-1$ modulo three. Its exponent can be made arbitrarily large.
-Then
-$$
-       x=2^{n+1}(2^{E-1}+1)/3^{n+1}-1
-$$
-is odd and positive, agrees with Z modulo $3^l$, and after
-n gaps equal to one reaches $(2^E-1)/3$. The next odd return is 1. This follows by
-iterating $v+1\mapsto(3/2)(v+1)$ through the initial gaps.
-If restarting at w, take n beyond the chosen i and l large
+This is possible since two generates the units. The exponent
+is even and can be made arbitrarily large. The positive odd
+integer $(2^E-1)/3$ reaches 1 on the next odd return and has
+the required residue $Y_n$ modulo $3^{n+k}$. Apply the n
+inverse gaps in reverse chronological order. They are legal
+on the trit coordinates, and integral inverses of positive odd
+integers are positive odd. This gives the prescribed n gaps
+and starting residue Z modulo $3^k$.
+If restarting at w, take n beyond the chosen i and k large
 enough to absorb the finite loss of trits in the inverse
 prefix. Applying those same legal inverses gives positive odd
 starts reaching the constructed path and hence one. Increasing
-n and l meets every fixed finite specification in §1.
+n and k meets every fixed finite specification in §1.
 
 Thus even very strong summability at the trit tests can coexist
 with all finite ordinary approximations reaching one. A lower

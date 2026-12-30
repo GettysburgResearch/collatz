@@ -114,33 +114,60 @@ def check_cut(y, gap, r):
     return len(direct)
 
 
+def trit(rational, q):
+    return rational.numerator * pow(rational.denominator, -1, q) % q
+
+
 def check_controls():
     # Average the excluded row over each initial trit cylinder.
-    checks = 0
-    for i in range(1, 5):
-        for r in range(1, 6):
-            expected = competitor(min(i, r), -1, 1)
-            q = 3 ** max(0, r-i)
-            values = [competitor(r, -1+2*3**i*j, 1) for j in range(q)]
-            assert sum(values, Fraction(0)) == q*expected
-            checks += q
+    checks = lifts = 0
+    periods = [(1,), (1, 2), (1, 1, 2), (1, 2, 1, 1, 2),
+               (1, 1, 1, 2, 1, 1, 4)]
+    for word in periods:
+        d = 3**len(word) - 2**sum(word)
+        assert d > 0 and d % 2 == 1 and d % 3 != 0
+        b = s = 0
+        for g in word:
+            b = 3*b + (1 << s)
+            s += g
+        y = start = Fraction(-b, d)
+        for i, g in enumerate(word, 1):
+            y = (3*y+1)/(1 << g)
+            assert y <= -1 and d % y.denominator == 0
+            assert y.numerator % 2 and y.numerator % 3
+            for r in range(1, 6):
+                q = 3**max(0, r-i)
+                c = trit(y, 3**i)
+                c += 3**i * (1-c % 2)
+                expected = competitor(min(i, r), c, g)
+                values = [competitor(r, c+2*3**i*j, g) for j in range(q)]
+                assert sum(values, Fraction(0)) == q*expected
+                checks += q
+        assert y == start
+        for n in (1, 2, 3):
+            prefix = (word*n)[:n]
+            for prec in (1, 2, 3):
+                q = 3**(n+1+prec)
+                for z in range(3**prec):
+                    val = z
+                    for g in prefix:
+                        val = (3*val+1)*pow(2, -g, q) % q
+                    residue = (3*val+1) % q
+                    e = next(t for t in range(2, 2*q+2, 2)
+                             if pow(2, t, q) == residue)
+                    e += 2*q
+                    x = ((1 << e)-1)//3
+                    for g in reversed(prefix):
+                        x = parent(x, g)
+                    assert x > 0 and x % 2 and x % 3**prec == z
+                    for g in prefix:
+                        x, gap = odd_step(x)
+                        assert gap == g
+                    assert 3*x+1 == (1 << e)
+                    assert odd_step(x) == (1, e)
+                    lifts += 1
+    print(f"Periodic templates checked: {periods}")
     print(f"Conditional first-gap control rows checked: {checks}")
-    lifts = 0
-    for n in [1, 2, 3]:
-        for prec in [1, 2, 3]:
-            q = 3**(n+1+prec)
-            for z in range(3**prec):
-                residue = (-1 + 3**(n+1)*pow(2, -(n+1), q)*(z+1)) % q
-                e = next(t+1 for t in range(1, 2*q, 2) if pow(2, t, q) == residue)
-                e += 2*q
-                x = ((1 << (n+1))*((1 << (e-1))+1)) // 3**(n+1) - 1
-                assert x > 0 and x % 2 and x % 3**prec == z
-                for i in range(n):
-                    x, gap = odd_step(x)
-                    assert gap == 1
-                assert 3*x+1 == (1 << e)
-                assert odd_step(x) == (1, e)
-                lifts += 1
     print(f"Terminating positive lifts checked: {lifts}")
 
 
