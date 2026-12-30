@@ -121,3 +121,54 @@ are at most two coordinates per comparison. Pairwise
 comparison suffices for the variance estimate (L6).
 There is no implication for every outcome-dependent set
 of exponents.
+
+## 4. The full power vector with two jitters
+
+I checked [Vector powers](../cutoff/VectorPowers.md) at
+SHA-256
+130d63aa5bd3badd0fffa2a571848f73653f34767cc3953ff08c903f8096f765.
+Accepting (V3) of [Moments](../cutoff/Moments.md) for the
+first comparison, I find the two comparisons and the grouped
+argument consistent.
+
+* In (V6) the first bound uses the three ranges of (M5).
+  On any large frequency it suffices to apply the interval
+  sum in **one** coordinate conditionally on the common
+  base. The other factors have modulus at most one. In
+  the small-frequency cases (V3) allows the entire D-term
+  polynomial and the floor and derivative losses already
+  include D.
+* For Y versus Z, at high frequency use length at least
+  $X^{1-\epsilon}$ for both conditional intervals. At
+  small frequencies the rounding cost is
+  $O(D2^{-n^{.995}/2})$. Below the stated threshold in
+  $T_0$ either jitter costs at most
+  $O(D2^D T_0\,2^{-n^{.995}})$ in phase. Above it the
+  rescaled first derivative in (M4) has a coefficient
+  of modulus at least one for **every** fixed set of
+  jitter multipliers in $[1,2]$. The interpolation
+  sublevel loss $2^{-n^{.995}/(512 D)}$ and the
+  good-interval integral bound both clear $2^{-n^{.9945}}$
+  with room for constants.
+* The new lengths $n^{.994}(1+o(1))$ are eventually
+  $o(\kappa d_a)$ on all arms, so the grade and endpoint
+  bounds used in Five groups apply. For Z the conditional
+  length times prescribed slope is at least
+  $2^{.07n^{.996}}$. Rounding can use the upper density
+  $1/L_a$ on an enclosing integer interval of length
+  at most $L_a+2$. The conditional arm bounds multiply
+  with negligible rounding error and a negligible sum
+  of the boundary costs. No such conditional claim is
+  needed on Y or W.
+* In the comparison of squared products with one exact
+  block the log Fourier cost $O(n^{.994})$ clears
+  $n^{.9945}$. The group error exponent starts at
+  $.030-.014=.016>.0116$, and the gap $.024$ exceeds
+  $.014+.0066$. The terminal log cost $O(n^{.9966})$
+  is covered only by the first part of (V6), as used.
+  Finally the leading merger loss is at most
+  $D^2\sqrt\epsilon\le n^{-.0001}$.
+
+This argument does not assume conditional independence of the
+true power vector and does not claim a total variation rate
+to the limiting iid label law.
