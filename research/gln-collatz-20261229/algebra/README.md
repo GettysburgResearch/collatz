@@ -28,3 +28,26 @@ martingale and distance test through date 10, and direct endpoint
 enumeration through depth 16 checked against the independent formal
 translation recursion. They do not test the ordinary asymptotic law
 or the entropy limit.
+
+## Removing the restriction on the coefficient field
+
+[Ties](Ties.md) proves a binary estimate of $O(1/N)$ for three
+fixed affine inputs remaining in distinct grade/intercept classes
+at date N. [Isolation](Isolation.md) uses it to obtain a finite
+binary prefix which merges every member of a fixed list except one
+specified least-grade arm. These are **PROPOSED** paper results,
+independent of the ordinary pair law.
+
+Thus any actual nontrivial linear dependence of the affine sections
+in **any** characteristic forces eventual equality on two distinct
+affine inputs. Ruling out pair equality under the fixed-affine
+comparison in Labels gives the all-fields rank result with that same
+**SOURCE-QUALIFIED** input. The first ordinary step still needed for
+Collatz by this method is to force some extra relation specifically
+for the exact reach-1 label.
+
+Run `python -B check_isolation.py` for [isolation_replay.txt](isolation_replay.txt).
+This checks finite residual identities, the one-step product drift
+for three small examples through date 16, and four explicit isolating
+prefixes found by a bounded search. The probability bound for large
+N and the universal existence of a prefix require the proofs.

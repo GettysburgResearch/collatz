@@ -1,7 +1,8 @@
 # Independent review of the quarter test
 
-**Review pin.** PR 267, **53eece70d7b287853bfd03a23b5750563c606373**,
+**Review pin.** PR 267, **6d0db1bb1c3b8db2a51d13fdadf0c7678dc1c70c**,
 `research/gln-collatz-20261229/cutoff/Quarters.md`,
+blob `295cbadeade04bd9bbbbcb3a900518e3da55a91d`,
 (1)–(5) and the two Pareto criteria. Verdict **VERIFIED** for
 these statements. For the stationary-law extension the same
 calculation works conditional on the stated density properties
@@ -78,6 +79,7 @@ uniform control as $M/d_m$ grows.
 
 At the same PR and head,
 `research/gln-collatz-20261229/cutoff/check_quarters.py`,
+blob `5df7ad0fdf67c97387748d7e01b47e9c4a8c35fe`,
 functions `direct`, `split`, `check`, ran with `python3 -B`.
 The comparison reported 313 quarter word matches through bit
 15, together with the full-count and Pareto factor checks.
