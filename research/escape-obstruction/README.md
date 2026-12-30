@@ -136,8 +136,15 @@ done
 python -X utf8 -B tools/validate.py --regressions
 ~~~
 
-The six scripts check finite identities and constructions.
-They do not verify the cited research inputs, asymptotic entropy
+The seven scripts check finite identities and constructions.
+In particular [check_coalescence.py](check_coalescence.py)
+computes the exact date of Height §3, filters by an integer
+suffix condition, checks the endpoint diameter at each added
+grade, and verifies the same-grade collision classes after
+reducing or lifting the upper integer by multiples of the
+relevant power of two. Its finite sample need not have a
+small exceptional fraction.
+These checks do not verify the cited research inputs, asymptotic entropy
 arguments, transfer estimates, Subspace Theorem or ordinary
 Collatz conjecture. The repository validator is a separate
 integrity and regression check.
