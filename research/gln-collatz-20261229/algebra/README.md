@@ -129,3 +129,29 @@ power. Almost surely in these totals, deleting a set of trits
 of size $O(L^{1-\kappa/2})$ through L gives absolute continuity
 on the remaining trits. Absolute continuity without deletions
 is left open by this argument.
+
+## First entries on a simple path
+
+[Branches](Branches.md) bounds the total over first-entry sites
+of the p-th powers of the maximum harmonic entry mass, with an
+independent choice of odd depth at each site. This holds uniformly
+over every simple path at $H_2(\log_3 2)<p<1$, improved to
+$.91041<p<1$ **SOURCE-QUALIFIED** by PR 266. On an escaping
+component it gives a uniformly convergent array of incoming trit
+densities indexed by all signed grade offsets. In particular
+all the competing inverse rows in (6) must be small relative
+to the realized path gain, with summable p-th powers. Forcing a
+violation remains open. Run `python -B check_branches.py` for
+[branches_replay.txt](branches_replay.txt). It computes full
+finite-depth trit rows exactly and tests the record split in
+bounded trees with finite path weights, without assuming an
+escaping sample.
+
+[Local](Local.md) tests the missing implication. A pair with
+independent binary and ternary coordinates can pass the same
+summability tests at **every** positive exponent and attain the
+inverse gain maximum at every date. Every finite table on the
+pair has a terminating ordinary realization. The replay above
+also checks the finite conditional trit averages and positive
+lifts for this control. A contradiction would need more than
+these tests on uncoupled local coordinates.
