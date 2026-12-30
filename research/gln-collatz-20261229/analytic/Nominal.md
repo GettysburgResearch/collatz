@@ -243,3 +243,75 @@ was used in (S13). Thus the assertion (S1) holds for
 $C'(n)=\int R'(t)e(nt)\,dt$ with a universal positive
 finite circle measure $\mathcal D$ having strictly positive
 total mass. The individual band bound (W2) holds as well.
+
+## 5. Matching the nominal samples
+
+Return to F invariant everywhere. In the notation of
+Rigid (3) let
+$$
+   b=2\sum_{y>0\ \mathrm{odd}} F(y)f(y),\qquad
+   A(t)=2\sum_{y>0\ \mathrm{odd}}F(y)f(y-2^t)
+                      -b{\bf1}_{t<0}-p{\bf1}_{t\ge0}.
+$$
+For each $n\ne0$ its transform converges at the ordinary
+cutoff and
+$$
+   \widehat A(n)=\frac{2(1-z_n)}{3^{z_n}-1}\widehat P_F(n)
+                                -\frac{b-p}{z_n\ln2}.
+$$
+The multiplier of the residual at n is
+$D(n)=(1-3^{-z_n})/2$. We claim
+$$
+                   C'(n)=D(n)\widehat A(n)+E_n
+               \qquad(n\ne0),\qquad
+         \sum_{n\in I_m}|E_n|^2\ll_A(1+m)^{-A}\quad(m\ge1).    \tag{N9}
+$$
+For A itself this multiplier identity holds without an
+error by cutting each translated integral separately.
+Deleting its negative tail gives a rapidly decreasing band
+error by Packets (7). Indeed on the negative unit intervals
+A is the function denoted E in Packets. That estimate
+bounds the transform and its first derivative after
+centering by $O_C((1+|l-m|)^{-C})$ in band norm, with an
+enlarged band. Apply the unit-cell Sobolev estimate of
+Packets §3 to the centered transform for the integer samples,
+then sum over $l<0$. Adding $p{\bf1}_{t\ge0}$ to the
+truncated A gives a compact step residual, costing
+$O(2^{-m})$ in squared band norm.
+
+Finally $\Delta H(2^t)$ and $\Delta f_0(2^t)$ vanish below
+zero and have zero improper transform at integer $n\ne0$.
+Their integrals up to L telescope to integrals over one
+top unit interval. For H use the zero integral over each
+complete s unit of $H(s)$, with partial summation against
+$e(n\log_2 s)/s$. For $f_0$ use natural density and
+partial summation, since the constant p contributes zero
+at such n. Shifting the top endpoint by a fixed constant
+does not change either argument, so these residuals also
+have zero samples. This proves (N9). Since
+$D(n)\widehat A(n)=c_n+O(1/|n|)$, the difference
+$C'(n)-c_n$ is square summable and has rapidly decreasing
+band norm. This proves (N1) by Cauchy–Schwarz and gives
+(N2) by the individual band bound in §4.
+
+[res]: https://github.com/GettysburgResearch/collatz/blob/741b359c05b85b652cd5865d20c8f71968b1196f/research/trace-fibres-20261213/sampling/RESIDUAL.md
+[der]: https://github.com/GettysburgResearch/collatz/blob/741b359c05b85b652cd5865d20c8f71968b1196f/research/trace-fibres-20261213/sampling/DERIVATIVE.md
+[rig]: https://github.com/GettysburgResearch/collatz/blob/741b359c05b85b652cd5865d20c8f71968b1196f/research/trace-fibres-20261213/sampling/RIGID.md
+[packets]: https://github.com/GettysburgResearch/collatz/blob/741b359c05b85b652cd5865d20c8f71968b1196f/research/trace-fibres-20261213/sampling/PACKETS.md
+[nominal]: https://github.com/GettysburgResearch/collatz/blob/741b359c05b85b652cd5865d20c8f71968b1196f/research/trace-fibres-20261213/sampling/NOMINAL.md
+[wider]: https://github.com/GettysburgResearch/collatz/blob/741b359c05b85b652cd5865d20c8f71968b1196f/research/trace-fibres-20261213/sampling/WIDER.md
+[pair]: https://github.com/GettysburgResearch/collatz/blob/b352f7e78bb61331ebe6f831968a3d899f47403c/research/complexity-20261220/logspace_audit/PAIR.md
+
+## 6. Finite checks
+
+[check_spectrum.py](check_spectrum.py) checks (W4) on
+144 signed windows, both charts of Spectrum §2 on 30,613
+fractional cells, (S6) on 39 binomial sums with exact
+tails, and the operation in (S13) on 78 quadratic and
+absolute-value tests. It also checks the complete-block
+calculation in §3 on 84 examples with the auxiliary
+density one half on $[0,2)$ and zero elsewhere, for
+which $k=0$ in (N3). This last part checks only the
+interpolation algebra, with no stationary density input.
+All the finite checks are exact. They give no numerical
+bound on the constants in the limiting assertions.

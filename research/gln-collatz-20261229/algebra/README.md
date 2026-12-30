@@ -195,3 +195,16 @@ template cuts through twelve raw letters, trit shortening and
 retracing identities through depth five, and the valuation and
 sum-form identities on finite ordinary paths. It does not test
 the imported Subspace Theorems.
+
+## Rates for inverse smoothing
+
+[ColourRate](ColourRate.md) counts changes of the integer phases
+between two black runs. This gives an elementary primitive
+character bound with decay
+$\exp(-c(\log n)^2/\log\log n)$ even with an arbitrary mark
+on total gap length. [ColourScales](ColourScales.md) removes
+the $\log\log n$ denominator using the **SOURCE-QUALIFIED**
+interval theorem of Evertse and Ferretti. The resulting bound
+$\exp(-c(\log n)^2)$ passes to the trit smoothing, ordinary
+one-trit error and restricted cone differences. These estimates
+do not give a rate along a fixed unrestricted forward orbit.
