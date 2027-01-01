@@ -1,6 +1,6 @@
 # A single unshifted trit on the raw odd clock
 
-**Explore · PROPOSED.** The forward implication below is elementary, with a finite first-drop check. The converse uses a stated arithmetic mixing input. The upper estimate needed for Collatz remains **OPEN**. We use the positivity idea of recovering a loss from a nonnegative difference, inspired by [Paper I, Determination by the limiting loss][price]. Here the loss comes from an ordinary random walk. We assume no arithmetic tensor curve theorem.
+**Explore · PROPOSED.** The forward implication below is elementary, with a finite first-drop check. The converse uses the elementary estimate in [Towers](Towers.md). The upper estimate needed for Collatz remains **OPEN**. We use the positivity idea of recovering a loss from a nonnegative difference, inspired by [Paper I, Determination by the limiting loss][price]. Here the loss comes from an ordinary random walk. We assume no arithmetic tensor curve theorem.
 
 [PR 267, Attempts §3][attempts] asks for the unshifted sign $\chi(x)=(x\bmod 3)-1$ with just the ordinary raw clock and original weight $1/x$, including on irregular escapes. [Raw][raw] and [Records][records] pair two adjacent columns. [Bands][bands] changes the weight on escapes. [Path][path] uses a different sign and the shortcut clock. We use the monotone hitting test of Path with the actual clock as boundary. **Telescoping the future minima of a walk gives a uniform lower bound on its loss at that boundary**, even with arbitrarily long gaps. This answers the raw-clock question with a cumulative sum. In particular it gives a lower bound on the sum of positive parts of the individual columns.
 
@@ -26,7 +26,7 @@ $$
 $$
 Only the first trit of the launch and its unmodified total gap occur. We can even replace the maximum by the expectation of a single random cutoff defined in §3 from the clocks of $M$ through date $N$.
 
-If all starts succeed then $D_n\to0$ on the input of §5. By that input the test can also split at $2^s=3^n$ with the same weight on both sides. The upper estimate needed for a proof is a subsequence of the averages tending to zero.
+If all starts succeed then $D_n\to0$ by §5. The test can also split at $2^s=3^n$ with the same weight on both sides. The upper estimate needed for a proof is a subsequence of the averages tending to zero.
 
 ## 2. A one-sided comparison
 
@@ -108,18 +108,18 @@ The mean is over uniform words with first bit one. Rational recursion gives $\ma
 
 ## 5. Converse and the exact split
 
-Use the **source-qualified** uniform trit estimate in [PR 267, Green (59)][green] with its [TritMix][mix] and earlier dependencies. For clarity, on a dyadic octave $[X,2X)$ its fixed-trit sum norm with marks $(S^k x,B_k(x))$, $k=\lfloor(\log_2 X)/10\rfloor$, is $O_A((\log X)^{-A})$ with harmonic weights on any subinterval. This is the estimate before pushing the retained marks to the synchronized classes. For the rows here any contributing octave has $X\le2^{1.6n+1}$, so $k\le n$. The marks determine $B_n(x)$ and membership in every fully invariant union of components. The cutoff $x\le2^{s+1}$ on octave $[2^l,2^{l+1})$ is precisely $s\ge l$ for odd $x>1$. Therefore the sum norm of the tail from $X$ onwards is uniformly small as $X\to\infty$. Under universal convergence the bounded starts leave the low region, which proves the converse.
+Use the elementary version of [Towers (5)](Towers.md), which strengthens the uniform trit estimate used in [PR 267, Green (59)][green] and [TritMix][mix]. For clarity, on a dyadic octave $[X,2X)$ its fixed-trit sum norm with marks $(S^k x,B_k(x))$, $k=\lfloor(\log_2 X)/10\rfloor$, is $O_A((\log X)^{-A})$ with harmonic weights on any subinterval. This is the estimate before pushing the retained marks to the synchronized classes. For the rows here any contributing octave has $X\le2^{1.6n+1}$, so $k\le n$. The marks determine $B_n(x)$ and membership in every fully invariant union of components. The cutoff $x\le2^{s+1}$ on octave $[2^l,2^{l+1})$ is precisely $s\ge l$ for odd $x>1$. Therefore the sum norm of the tail from $X$ onwards is uniformly small as $X\to\infty$. Under universal convergence the bounded starts leave the low region, which proves the converse.
 
 One can restrict the prefixes to either $2^s<3^n$ (escapes) or $3^n<2^s\le2^{1.6n}$ (nonstandard cycles). For the former use $n>0$. For each test (1) still holds with $M$ the minimum of the corresponding nonempty family, and it tends to zero when that family is empty. Indeed restrict the proof of (2)–(4) to the family, which is closed under $S$ and all its preimages. The same border bound holds by positivity. Replace membership by the stated region for fixed starts and use the uniform signed tail twice. For a cyclic trajectory the average gap over its cycle is strictly greater than $\log_2 3$ by multiplying the positive affine corrections. On a simple escape,
 $$
    B_n(x)-n\log_2 3=\log_2(x/S^n x)+
             \sum_{i<n}\log_2(1+1/(3S^ix))\longrightarrow-\infty .
 $$
-Here the correction sum is finite by [TritBoundary §3][simple]. This split requires the mixing input even for the lower. The unrestricted (1) does not.
+Here is the short reason for convergence of the correction sum, following [TritBoundary §3][simple]. Count distinct states of a simple shortcut orbit up to $Y$, calling their number $A(Y)$. Apply $j=\lfloor\log_2Y\rfloor$ shortcuts. At most $O(Y^{1-\delta})$ starts up to $Y$ have over $.55j$ odd departures, by parity lifting and a binomial tail estimate. Every other such start maps below $Y/2$ for large $Y$, since the multiplicative term is at most $Y(3^{.55}/2)^j$ and the additive term at most $(3/2)^j$. The orbit is simple, so these images are distinct. Thus $A(Y)\le A(Y/2)+O(Y^{1-\delta})$, giving a convergent reciprocal sum by dyadic summation. This split requires the mixing estimate even for the lower. The unrestricted (1) does not.
 
 ## 6. A fixed launch can select a single column
 
-On the same mixing input define
+Write
 $$
  C_n(x)=
  \mathbf 1_{B_n(x)\le1.6n}\,[d_n(B_n(x))]_+ ,
