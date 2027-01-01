@@ -1,6 +1,6 @@
 # Sharp cancellation on a tower and a stronger marked trit estimate
 
-**Explore · PROPOSED.** Sections 1–3 are elementary. Section 4 uses the [Evertse–Ferretti interval theorem][ef]. Section 5 adds two stronger bounds conditional on the companion notes Columns and Aligned. The application is to the signed launches in [Clock](Clock.md). The critical small launches remain **OPEN**.
+**Explore · PROPOSED.** Sections 1–3 are elementary. Section 4 uses the [Evertse–Ferretti interval theorem][ef]. Section 5 adds two stronger bounds conditional on the companion notes Columns and Rows. The application is to the signed launches in [Clock](Clock.md). The critical small launches remain **OPEN**.
 
 Let $G_i$ be independent positive gaps of law $\Pr(G_i=a)=2^{-a}$, $S_j=\sum_{i=1}^jG_i$ and $Z_n=\sum_{j=1}^n3^{j-1}2^{-S_j}$. Reduce powers of two by modular inversion. Write $e(u)=\exp(2\pi i u)$ and
 $$
@@ -170,13 +170,7 @@ $$
 Indeed for $j<t$ the two-constant difference estimate gives $\log_2|z_j|\le a_{j+1}-b_j$, and at $t$ the bound is $a_t-b_t+\gamma(m+R_{b_t})$. Thus Columns applies with $\delta=.03$ and dimension bound $k+1$ (increased by an absolute constant if necessary). Now set $k=\lfloor c_1(\log n/\log\log n)^{1/8}\rfloor$ with $c_1$ sufficiently small depending on $\rho$. At least half the scales remain and the same selection as in §4 proves the claim.
 
 
-**Aligned version.** If the [Aligned](../reciprocity/Aligned.md) sharpening of Columns is used, in this application the number of exceptional scales is $O(k^7\log(2k))$. We restrict to $|p-1/2|\le 1/(k+1)$, which holds throughout the conditional range for the $k$ below and all sufficiently large $n$. In the notation $U_j=2^{t_j}3^{e_j}$ take $e_*=m+L/2$ as the reference level (not the exponent of $U_*$). Then
-$$
- \sum_{j<t}|e_j+t_j/2-e_*|
- \le\frac12\sum_{j<t}(a_{j+1}-b_j)
-             +kL^{2/3}+kL|p-1/2|=O(L).
-$$
-The term $j=t$ is also $O(L)$, and the marked term $x_*$ has ternary divisor exponent zero since $U_*=2^{L-a_1}$. This is the required alignment for the terms other than $x_*$. The discarded range $L\le C(k+1)^{10}$ still costs only $O(1+\log k)$ scales. Using $k=\lfloor c_1(\log n/\log\log n)^{1/7}\rfloor$ in the same selection then yields the further conditional rate
+**Refinement via Rows.** If the [Rows §1](../reciprocity/Rows.md) sharpening of Columns is used, the same zero sum and the same divisors bound the number of exceptional scales by $O(k^7\log(2k))$. The discarded range $L\le C(k+1)^{10}$ still costs only $O(1+\log k)$ scales. Using $k=\lfloor c_1(\log n/\log\log n)^{1/7}\rfloor$ in the same selection then yields the further conditional rate
 $$
                     D_3(n)=\frac{(\log n)^{15/7}}{(\log\log n)^{1/7}}.
 $$
