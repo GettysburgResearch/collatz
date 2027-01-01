@@ -34,7 +34,7 @@ Let $m_n(s)$ have the same definition as $d_n(s)$ with $1$ in place of $\chi$. L
 $$
                   m_n+d_n=m_{n,1}+2m_{n,2}.
 $$
-For every n the array is locally finite, with $m_n(s)\ll 1+s$ for $s\ge0$. All unspecified negative entries vanish. Let $Y=1+2J$, where $\Pr(J=j)=3\cdot4^{-j-1}$ for $j\ge0$. Thus $\mathbb EY=5/3$. Write $P^*h(s)=\mathbb E h(s+Y)$.
+For every $n$ the array is locally finite, with $m_n(s)\ll 1+s$ for $s\ge0$. All unspecified negative entries vanish. Let $Y=1+2J$, where $\Pr(J=j)=3\cdot4^{-j-1}$ for $j\ge0$. Thus $\mathbb EY=5/3$. Write $P^*h(s)=\mathbb E h(s+Y)$.
 
 For every nonnegative nonincreasing test $h$ of finite support on the nonnegative integers,
 $$
@@ -117,7 +117,25 @@ $$
 $$
 Here the correction sum is finite by [TritBoundary §3][simple]. This split requires the mixing input even for the lower. The unrestricted (1) does not.
 
-## 6. Evidence and boundary
+## 6. A fixed launch can select a single column
+
+On the same mixing input define
+$$
+ C_n(x)=
+ \mathbf 1_{B_n(x)\le1.6n}\,[d_n(B_n(x))]_+ ,
+ \qquad [v]_+=\max(v,0).
+$$
+In either split test insert also the appropriate side condition on $B_n(x)$.
+If the corresponding family is nonempty, some finite set $F$ of **fixed ordinary odd failures** in that family satisfies
+$$
+ \liminf_{N\to\infty}\frac1N\sum_{n<N}\max_{x\in F} C_n(x)>0 .
+$$
+Consequently a single fixed $x$ has $\limsup_N N^{-1}\sum_{n<N}C_n(x)>0$.
+No effective lower bound independent of $F$ is asserted for these single columns. We need the positive part here.
+
+Indeed fix a launch cutoff large enough that the uniform sum norm of the tail in §5 is below $.001/M$. Below the cutoff, remove the starts outside the family, which eventually leave the tested region. Take $F$ to be the remaining finite set. At large dates any prefix sum is at most $|F|\max_{x\in F} C_n(x)+.001/M$. Columns missed by the starts in $F$ are paid for by the tail. Now use (1), and for the last claim bound the maximum by the sum. Conversely, under emptiness even the maximum over all columns tends to zero by §5.
+
+## 7. Evidence and boundary
 
 Run from this folder using Python 3 and a C++17 compiler.
 
