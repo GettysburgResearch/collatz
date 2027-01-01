@@ -223,7 +223,7 @@ $$
                    O_{\epsilon,A}(n^{-A})\qquad
                          (0\le m\le(\beta-\epsilon)n).            \tag{6}
 $$
-This includes the conditional version in the introduction with constants also depending on $\eta$. The exponent $\beta$ is sharp for such a uniform statement. This threshold concerns **characters**. The argument gives a smaller linear range for the sum norm.
+This includes the conditional version in the introduction with constants also depending on $\eta$. The exponent $\beta$ is sharp for such a uniform statement. This threshold concerns **characters**. The argument gives a smaller linear range for the sum norm. Compare [PR 248, Sharp][sharp], which attains the corresponding fixed-margin location for full-pair total variation in shortcut time, with a qualitative error. See also [Window](../Window.md) for a shrinking margin on most scales. Here (6) quantifies the individual character with its exact or marked total.
 
 **Proof.** Work on the full bit length $L=s=2n+O(n^{1-\eta})$, searching in $[1,L)$ with blocks of length $\lfloor L^{4/5}\rfloor$. Fix any $k$. If the search fails to find $k$ blocks on a typical word, the argument at the end of §4 gives at most $k$ maximal quiet intervals of length at least $L^{9/10}$ covering $L-o_k(L)$ indices. Since $pL=n+O(1)$,
 $$
@@ -260,3 +260,5 @@ Run `python3 -B check_towers.py` here. This tests the exact dyadic formula for t
 [mix]: https://github.com/GettysburgResearch/collatz/blob/88472494c5b017a54eb5ae72f1de1162deead7ed/research/gln-collatz-20261229/geometry/TritMix.md
 [ef]: https://annals.math.princeton.edu/wp-content/uploads/annals-v177-n2-p04-p.pdf
 
+
+[sharp]: https://github.com/GettysburgResearch/collatz/blob/b352f7e78bb61331ebe6f831968a3d899f47403c/research/complexity-20261220/last/SHARP.md
