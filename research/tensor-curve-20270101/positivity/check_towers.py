@@ -51,9 +51,12 @@ def composition_checks():
             for m in range(4):
                 modulus = 3**(m+n)
                 z = sum(3**j * pow(2, -u, modulus) for j, u in enumerate(sums))
-                for h in (1, 2, -17):
+                for h in (1, 2, -17, 2**s):
                     theta = [tower(h, s, m+q) for q in range(n+1)]
                     assert phase(bits, theta) == F(h*z % modulus, modulus)
+                    if h == 2**s:
+                        real = sum(F(3**j, 2**u) for j, u in enumerate(sums))
+                        assert phase(bits, theta) == (h*real/modulus) % 1
                     checks += 1
     return checks
 
@@ -123,6 +126,9 @@ def quiet_checks():
 
 
 if __name__ == "__main__":
+    # Linear source range beta²/(1+2 beta) exceeds 0.044.
+    lower = F(400, 317)-1
+    assert lower**2/(1+2*lower) > F(44, 1000)
     assert 3**200 < 2**317  # log_2(3) < 1.585
     assert F(9, 10)-F(317, 200)*F(52, 100) > F(75, 1000)
     assert F(9, 10)-F(1, 16) > F(317, 200)*F(51, 100)*F(9, 10)

@@ -1,6 +1,6 @@
 # Sharp cancellation on a tower and a stronger marked trit estimate
 
-**Explore · PROPOSED.** Sections 1–3 are elementary. Section 4 uses the [Evertse–Ferretti interval theorem][ef]. The application is to the signed launches in [Clock](Clock.md). The critical small launches remain **OPEN**.
+**Explore · PROPOSED.** Sections 1–3 are elementary. Section 4 uses the [Evertse–Ferretti interval theorem][ef]. Section 5 adds two stronger bounds conditional on the companion notes Columns and Aligned. The application is to the signed launches in [Clock](Clock.md). The critical small launches remain **OPEN**.
 
 Let $G_i$ be independent positive gaps of law $\Pr(G_i=a)=2^{-a}$, $S_j=\sum_{i=1}^jG_i$ and $Z_n=\sum_{j=1}^n3^{j-1}2^{-S_j}$. Reduce powers of two by modular inversion. Write $e(u)=\exp(2\pi i u)$ and
 $$
@@ -13,6 +13,8 @@ $$
        \ll_\rho \exp(-c_\rho D_i(n)) .}                           \tag{1}
 $$
 Here $i=0$ without a Subspace Theorem and $i=1$ with the input in §4. Both bounds also hold conditionally on $S_n=s$ throughout $|s-2n|\le n^{1-\eta}$ for any fixed $0<\eta<1$, with constants allowed to depend on $\eta$.
+
+Section 7 gives a sharp linear threshold for arbitrary polynomial savings in the marked characters.
 
 [PR 246, Towers][towers] proves cancellation of arbitrary inverse powers by compactness. [PR 267, ColourRate][rate] and [ColourScales][scales] give respectively $D_0(n)/\log\log n$ and $D_0(n)$ in the exponent for the extra trit, the latter using Evertse–Ferretti. Here a long interval of small phases yields a **single sign bit**. The following estimate on full towers replaces compactness and the need to count short transitions after each exit.
 
@@ -139,7 +141,47 @@ $$
 $$
 This contradicts the choice of scale. Each selected block again costs $O(n^{-c_\eta})$ by (2). The number of requested blocks is now $\gg_\rho(\log n)\log\log n$. Section 2 gives (1) with $D_1$.
 
-## 5. Signed ordinary launches
+
+## 5. Combining the estimate with Columns
+
+**Additional input.** Assume the proposed bound (1) of [Columns](../reciprocity/Columns.md). Then the exceptional scales of §4 number at most $O(k^8\log(2k))$, so (1) of this note and its smoothing consequence below hold also with
+$$
+                    D_2(n)=\frac{(\log n)^{17/8}}{(\log\log n)^{1/8}}.
+$$
+This uses the argument inspired by Paper VII through that input. It does not rely on the conclusions of Paper VII.
+
+Indeed, take the nondegenerate zero sum with terms
+$$
+                x_*=-2^L C_1,\qquad x_j=2^L Y_j\quad(1\le j\le t).
+$$
+Every proper nonempty vanishing subsum would give one among the $Y_j$ by complementation if needed. Use divisors
+$$
+  U_*=2^{L-a_1},\qquad
+  U_j=2^{L-a_{j+1}}3^{m+R_{b_j}}\ (j<t),\qquad U_t=2^{L-a_t}.
+$$
+They divide by the valuation and congruence bounds above. Write $z_i=x_i/U_i$. All terms have magnitude at most $2^{2L}$ for large $L$ by the real bounds. The excess for $*,t$ in Columns at height parameter $2L$ is
+$$
+ \begin{aligned}
+  \log_2\frac{|x_*|}{\gcd(U_*,U_t)}-\sum_{i=*,1,\ldots,t}\log_2|z_i|
+    &=a_t-a_1-\sum_{j=1}^t\log_2|z_j|\\
+    &\ge\sum_j(b_j-a_j)-\gamma(m+R_{b_t})>.07L .
+ \end{aligned}
+$$
+Indeed for $j<t$ the two-constant difference estimate gives $\log_2|z_j|\le a_{j+1}-b_j$, and at $t$ the bound is $a_t-b_t+\gamma(m+R_{b_t})$. Thus Columns applies with $\delta=.03$ and dimension bound $k+1$ (increased by an absolute constant if necessary). Now set $k=\lfloor c_1(\log n/\log\log n)^{1/8}\rfloor$ with $c_1$ sufficiently small depending on $\rho$. At least half the scales remain and the same selection as in §4 proves the claim.
+
+
+**Aligned version.** If the [Aligned](../reciprocity/Aligned.md) sharpening of Columns is used, in this application the number of exceptional scales is $O(k^7\log(2k))$. We restrict to $|p-1/2|\le 1/(k+1)$, which holds throughout the conditional range for the $k$ below and all sufficiently large $n$. In the notation $U_j=2^{t_j}3^{e_j}$ take $e_*=m+L/2$ as the reference level (not the exponent of $U_*$). Then
+$$
+ \sum_{j<t}|e_j+t_j/2-e_*|
+ \le\frac12\sum_{j<t}(a_{j+1}-b_j)
+             +kL^{2/3}+kL|p-1/2|=O(L).
+$$
+The term $j=t$ is also $O(L)$, and the marked term $x_*$ has ternary divisor exponent zero since $U_*=2^{L-a_1}$. This is the required alignment for the terms other than $x_*$. The discarded range $L\le C(k+1)^{10}$ still costs only $O(1+\log k)$ scales. Using $k=\lfloor c_1(\log n/\log\log n)^{1/7}\rfloor$ in the same selection then yields the further conditional rate
+$$
+                    D_3(n)=\frac{(\log n)^{15/7}}{(\log\log n)^{1/7}}.
+$$
+
+## 6. Signed ordinary launches
 
 Here is a self-contained passage to the needed estimate, following [TritMix §§2–3][mix]. Write $Sx=(3x+1)/2^{v_2(3x+1)}$ for the map on positive odd starts and $B_n(x)$ for its total gap in $n$ steps. For an arbitrary interval $J\subset[X,2X)$, put $n=\lfloor(\log_2 X)/10\rfloor$. For $1\le m\le(\log X)^{1-\rho}$ and any residue $r$ modulo $3^m$, we obtain
 $$
@@ -179,7 +221,41 @@ At each $(s,y)$ the resulting centered count before weighting is $2^s(P-UP)(s,y-
 
 The signed row in Clock uses the difference of the two centered trit indicators for residues 2 and 0. At a later date the label $(S^n x,B_n(x))$ determines the later clock, so (5) still bounds its sum norm. For dyadic $X>1$ and odd $x\in[X,2X)$, the cutoff $x\le2^{s+1}$ in that row is exactly $s\ge\log_2 X$. Summing over octaves from $X$ onwards costs at most $O(\exp(-c D_i(\log X)))$ after decreasing $c$, uniformly over dates in the low region of Clock. Even the stronger estimate is much larger than $1/X$ as $X\to\infty$. It cannot by itself eliminate the atom at a least failure of size $X$.
 
-## 6. Bounded checks
+
+## 7. Sharp linear threshold for the primitive characters
+
+Set $\beta=2/\log_2 3-1=0.261859\ldots$. With the interval theorem in §4, for any fixed $0<\epsilon<\beta$ and $A>0$ the left side of (1) is
+$$
+                   O_{\epsilon,A}(n^{-A})\qquad
+                         (0\le m\le(\beta-\epsilon)n).            \tag{6}
+$$
+This includes the conditional version in the introduction with constants also depending on $\eta$. The exponent $\beta$ is sharp for such a uniform statement. This threshold concerns **characters**. The argument gives a smaller linear range for the sum norm.
+
+**Proof.** Work on the full bit length $L=s=2n+O(n^{1-\eta})$, searching in $[1,L)$ with blocks of length $\lfloor L^{4/5}\rfloor$. Fix any $k$. If the search fails to find $k$ blocks on a typical word, the argument at the end of §4 gives at most $k$ maximal quiet intervals of length at least $L^{9/10}$ covering $L-o_k(L)$ indices. Since $pL=n+O(1)$,
+$$
+             \gamma(m+p b_t)\le 2n-\gamma\epsilon n+O(1).
+$$
+The same constants $C_j$ and table therefore give total at most $-c_\epsilon L$ before the $O_k(L^{2/3})$ errors. The construction needs no restriction on $m$ other than this budget and $m=O(L)$. All entries are $O(L)$. For clarity, repeat the rounding with $B$ the smallest power of two at least $L$. Divide by $B$ and round upward to a fixed mesh below $c_\epsilon/(16k)$, giving finitely many arrays with total $\le-c_\epsilon/4$. Center the columns and divide by a sufficiently large fixed $K$ as in §4. Use $Q=2^{KB}$ and $\delta=c_\epsilon/(8Kt)$. The same twisted height inequality holds for all sufficiently large $B$. Thus at fixed $k$ only finitely many $B$ are possible, which excludes the failed search for large $n$.
+
+By (2) each successful block costs $O(n^{-\min(\eta,2/5)})$. Take $k$ large enough to cover $n^{-A}$ and the conditioning cost. This proves (6).
+
+**Sharpness.** For $m\ge\beta n-O(1)$ set $s_*=2n-\lfloor\sqrt n\rfloor$, $h=2^{s_*}$ and $w=1_{S_n=s_*}$. This slice has probability $\asymp n^{-1/2}$ by the binomial formula and Stirling's bounds. On it the modular phase is exactly the real phase
+$$
+                e\big(2^{s_*}Z_n/3^{n+m}\big)
+$$
+since every denominator divides $2^{s_*}$. The conditional expectation tends to one. Indeed $\mathbb E\sqrt{Z_n}=O(1)$ in real size, so $\Pr(Z_n>n^2\mid S_n=s_*)=O(n^{-1/2})$, and below that cutoff the phase tends to one uniformly. This gives a marked lower bound $\gg n^{-1/2}$. If $m\ge(\beta+\epsilon)n$, instead take $s_*=\lceil2n+n^{3/4}\rceil$, $h=2^{s_*}$ and no mark. With probability tending to one $S_n\le s_*$ and $Z_n\le n^2$, giving an expectation tending to one.
+
+**A linear range for the sum norm.** For fixed
+$$
+                0<\lambda<\frac{\beta^2}{1+2\beta}
+$$
+the smoothing estimate of §6 holds with $O_{\lambda,A}(n^{-A})$ for $m\le\lambda n$, and (5) holds with $O_{\lambda,A}(3^{-m}n^{-A})$ in that range. To see this choose
+$$
+             \frac{1+\lambda}{1+\beta}<v<1-\lambda/\beta,\qquad d=\lfloor vn\rfloor.
+$$
+The retained prefix can impose $u\ge\gamma(1+\lambda)n$ at exponentially small cost since $2v>\gamma(1+\lambda)$. Use a large fixed power of $n$ for the real cutoff on $Z_d$, then (6) with a sufficiently large saving on the tail since $\lambda<\beta(1-v)$. The remaining proof is unchanged. In the launch argument $3^m\le 2^{.1n}$, so even the parity tail at $4n$ leaves an exponential margin after this factor. For example the binomial lower tail at one quarter is at most $e^{-n/2}$ by Hoeffding's inequality.
+
+## 8. Bounded checks
 
 Run `python3 -B check_towers.py` here. This tests the exact dyadic formula for the sign bit, the recovery of a dyadic tower from a quiet interval, the rational tower formula on small compositions, and the arithmetic of the constants on quiet runs. The asymptotic bounds are proved above and do not follow from these tests.
 
