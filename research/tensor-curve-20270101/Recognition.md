@@ -1,8 +1,8 @@
 # A first-disagreement test for several jets at once
 
-**Explore · PROPOSED, unconditional.** The full joint differential
-independence of all the moment series in [Moments](reciprocity/Moments.md)
-is **OPEN**. This gives a local step for that problem, including
+**Explore · PROPOSED, unconditional.** This is the local argument for the proposed
+joint differential independence in [PrimePositions](PrimePositions.md).
+It includes
 different derivative orders in the same equation. It identifies
 what must be compared when only certain linear combinations of
 the jets can be detected.

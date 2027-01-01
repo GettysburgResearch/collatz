@@ -103,7 +103,7 @@ diameter with pairwise distances at least $g$. Such groups with
 all primes in $[M,2M+O(1)]$ occur at $\gg M/(\log M)^k$
 starting points for some fixed $k$. Indeed take Theorem 3.4
 of [Maynard][maynard] with target $2m$, $y=x=M$,
-$\epsilon=1/10$, and the admissible forms $n+i g k!$,
+$\epsilon=1/100$, and the admissible forms $n+i g k!$,
 $1\le i\le k$. At primes at most $k$ the shifts coincide, and
 at larger primes their number is smaller than the modulus.
 Choose one group at each starting point. A given largest prime

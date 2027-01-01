@@ -4,11 +4,10 @@
 [Recognition](Recognition.md), the shift-module idea of
 [PolynomialGrowth](PolynomialGrowth.md), [Maynard's cluster
 estimate][maynard], [Shadows](reciprocity/Shadows.md) and the
-shift-disagreement lower bound in [Rows](reciprocity/Rows.md),
-with its prior inputs. This last lower bound remains a proposed
-result. No theorem of the arithmetic tensor curve preprints is
+classical Subspace Theorem as applied in [Octave](Octave.md).
+No theorem of the arithmetic tensor curve preprints is
 required. The simpler [E1](Exponential.md) needs neither Shadows
-nor Rows and stands separately.
+nor the Subspace Theorem and stands separately.
 
 Use $T(2u)=u,\ T(2u+1)=3u+2$, $X_n=T^n(x)$ for an ordinary
 positive integer $x$, $e_n=X_n\bmod2$. Put
@@ -212,7 +211,7 @@ for a given input and shift $a-c$ the falling factorials in
 Application of $Q(S)$ then preserves the nonzero coefficient
 at the largest used shift for that input, shifted by $\deg Q$.
 
-Select one such component. Choose a fixed left shift $-u$
+Select one such component. Choose a fixed negative left shift $-u$
 earlier than all terms of (4) by at least two. With $r$ the
 latest of the offsets $j$ for bit terms and $j-1$ for state
 terms, (4) becomes
@@ -361,14 +360,9 @@ primes. This takes only a bounded number of intervals. Hence
 the parity word in **every sufficiently late octave** $[N/2,N]$
 is covered by a bounded number of bounded-period pieces.
 
-Let $a$ be the least common multiple of the finitely many
-possible periods. There are now only $O(\log N)$ disagreements
-at shift $a$ through date $N$, by summing over dyadic octaves
-and allowing $a$ dates per cut. On a fixed ordinary escape
-[Rows §1](reciprocity/Rows.md) gives instead a lower bound
-$\gg(\log N)^{8/7}/(\log\log N)^{1/7}$ at this fixed shift.
-This contradiction proves E7, subject to the stated proof
-inputs. On an eventual repetition the reverse assertion is
+Take even $N$ tending to infinity. The conclusion on
+$[N/2,N)$ contradicts [Octave O](Octave.md) with $A=N/2$.
+This proves E7. On an eventual repetition the reverse assertion is
 immediate by applying a shift difference after the preperiod.
 
 ## 7. What the result cannot decide

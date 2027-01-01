@@ -148,7 +148,7 @@ by [Maynard, Theorem 3.4][maynard]. An alternative using an
 upper-bound sieve is in [Sieve](positivity/Sieve.md).
 
 Take $m=|\mathcal W|+1$ and choose the fixed $k$ of that theorem
-with, for example, $\epsilon=1/10$. Use $y=x=M$ in its notation
+with, for example, $\epsilon=1/100$. Use $y=x=M$ in its notation
 and the admissible forms $n+i k!$ for $1\le i\le k$. For primes
 at most $k$ the shifts coincide modulo the prime, and for larger
 primes there are fewer shifts than residues. There are
