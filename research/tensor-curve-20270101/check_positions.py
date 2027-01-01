@@ -110,8 +110,30 @@ def cuts():
     return tested
 
 
+def weighted():
+    # The (n!)^r normalization gives binomial^r convolution.
+    # The prime derivation need only hold through relative row p-1.
+    tested = 0
+    for p in (3,5,7,11,13,17,19,23):
+        f = [rng.randrange(p) for _ in range(2*p)]
+        g = [rng.randrange(p) for _ in range(2*p)]
+        for r in range(1,6):
+            def conv(a,b,n):
+                return sum(comb(n,k)**r*a[k]*b[n-k] for k in range(n+1))
+            for j in range(p):
+                assert (conv(f,g,p+j)-conv(f[p:],g,j)-conv(f,g[p:],j)) % p == 0
+                for b in range(p):
+                    for a in (0,1,3):
+                        u = ff(p+j,b)**r*(p+j-b)**a*f[p+j-b]
+                        v = 0 if j<b else ff(j,b)**r*(j-b)**a*f[p+j-b]
+                        assert (u-v) % p == 0
+                        tested += 1
+    return tested
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Enable assertions.')
     print('first-difference symbols', polynomial_degrees(), 'window rank', alignment(),
           'periodic recurrences', periodic(), 'cut expansions', cuts())
+    print('weighted shift comparisons',weighted())

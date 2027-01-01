@@ -2,8 +2,7 @@
 
 **Explore · PROPOSED, unconditional.** This is the local argument for the proposed
 joint differential independence in [PrimePositions](PrimePositions.md).
-It includes
-different derivative orders in the same equation. It identifies
+It allows different derivative orders in the same equation and identifies
 what must be compared when only certain linear combinations of
 the jets can be detected.
 

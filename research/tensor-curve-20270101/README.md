@@ -47,6 +47,12 @@ positive powers. Any eventual repetition gives linear equations
 for every member. For just $F_1$, [Exponential E1](Exponential.md)
 has a much shorter proof with an elementary option.
 
+[Weighted L4](positivity/Weighted.md) extends E7 to all positive
+integer factorial weights $1/(n!)^r$ simultaneously. It restricts
+each prime comparison to fewer than $p$ rows, where the weighted
+binomial identity still holds. The unweighted case $r=0$ for
+positive integer powers remains a separate problem.
+
 The same prime-shift idea gives a statement beyond Collatz.
 [PolynomialGrowth E2](PolynomialGrowth.md) proposes that if
 $a_n$ are polynomially bounded integers and $\sum a_n t^n/n!$
@@ -92,7 +98,7 @@ For a detailed review of the strongest version use this order.
 |---|---|
 | [Recognition E6](Recognition.md) | The first disagreement of the selected linear forms must be a root of a fixed polynomial modulo the prime. Test the finite row spanning argument at the largest degree in the moving date. |
 | [PrimePositions §§1–3](PrimePositions.md) | The linear forms have independent evaluated gradients. Lifts are in characteristic zero. The aligned dimension bound only uses fixed prefixes, including the terms with negative shifts. |
-| [Shadows](reciprocity/Shadows.md) | The small resultant compared with a product of primes supplies one exact algebraic state. Specialization at the actual date must be handled before deducing a polynomial identity. |
+| [Shadows](reciprocity/Shadows.md) | A coefficient matrix minor smaller than the product of the primes forces a common algebraic state. Specialization at the actual date must be handled before deducing a polynomial identity. |
 | [PrimePositions §§4–6](PrimePositions.md) | A comparison can be lost only a bounded number of times per periodic piece. The second group of primes uses the original recurrence. This is the main propagation step to audit. |
 | [Octave](Octave.md) or [SparseEGF](positivity/SparseEGF.md) | The first is a short qualitative argument. The second uses the first-denominator lemma in [Joint](Joint.md) as an alternative to the Subspace Theorem. |
 
