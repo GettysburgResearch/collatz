@@ -8,6 +8,8 @@ classical Subspace Theorem as applied in [Octave](Octave.md).
 No theorem of the arithmetic tensor curve preprints is
 required. The simpler [E1](Exponential.md) needs neither Shadows
 nor the Subspace Theorem and stands separately.
+[An alternative last step](positivity/SparseEGF.md) uses only
+the denominator lemma in Joint in place of the Subspace Theorem.
 
 Use $T(2u)=u,\ T(2u+1)=3u+2$, $X_n=T^n(x)$ for an ordinary
 positive integer $x$, $e_n=X_n\bmod2$. Put
@@ -362,7 +364,9 @@ is covered by a bounded number of bounded-period pieces.
 
 Take even $N$ tending to infinity. The conclusion on
 $[N/2,N)$ contradicts [Octave O](Octave.md) with $A=N/2$.
-This proves E7. On an eventual repetition the reverse assertion is
+This proves E7. Alternatively, the same piece bound together
+with [SparseEGF §3](positivity/SparseEGF.md) directly contradicts
+differential dependence. On an eventual repetition the reverse assertion is
 immediate by applying a shift difference after the preperiod.
 
 ## 7. What the result cannot decide
@@ -378,3 +382,42 @@ incorrectly supply such an equation. Any additional cycle
 still gives differential equations.
 
 [maynard]: https://arxiv.org/pdf/1405.2593#page=3
+
+## 8. All equations for polynomial observations of state and parity
+
+Here is a consequence of E7 with coefficient field $\mathbb C(t)$.
+Take the exponential series of any polynomials in $X_n,e_n$.
+There is an explicit test for whether a given polynomial in these
+series and their derivatives vanishes **on an escape**.
+
+First use $e_n^2=e_n$. In addition to the $F_k$ we need only
+$E=\exp(t)$ and the series $M_k$ of $e_n X_n^k$, with $M_0=F_0$.
+For $k\ge1$ use
+$$
+     (3^k-1)M_k=2^k D F_k-F_k-
+                 \sum_{j=0}^{k-1}\binom{k}{j}3^j M_j .
+$$
+This follows by taking the $k$th power of the two possible
+updates separately. Substitute recursively, differentiate by
+the ordinary product rule, and replace all derivatives of $E$
+by $E$. The original identity holds exactly when the resulting
+polynomial in $E$ and the formal independent jets of the $F_k$
+is identically zero over $\mathbb C(t)$. Indeed $E$ is
+transcendental over $\mathbb C(t)$ by exponential growth along
+the positive real axis after clearing denominators. It is
+differentially algebraic, so adjoining it preserves differential
+independence: a relation would make one of the participating
+series differentially algebraic over the others and $E$, and
+then over the others alone by transitivity.
+
+In particular a single such observation is differentially
+algebraic on an escape only if it is constant as a polynomial
+function on both parity classes with the same constant.
+To see this, write the observation as $A(X)+e B(X)$. At the
+largest positive degree $k$ used, a nonzero coefficient of
+$X^k$ in $B$ gives a nonzero coefficient of $D F_k$. Otherwise
+the leading term of $A$ gives a nonzero coefficient of $F_k$.
+Either would solve for $F_k$ by a linear differential equation
+over the remaining series, $E$ and the observed series,
+contradicting E7 if the observation were differentially algebraic.
+The constant-degree case uses $F_0$ directly.

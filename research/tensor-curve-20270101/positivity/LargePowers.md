@@ -164,3 +164,15 @@ equations hold at this precision for any sufficiently large real
 exponent.
 
 [ess]: https://annals.math.princeton.edu/2002/155-3/p04
+
+## 4. A finite example
+
+Run `python -B check_powers.py` in this directory. For $x=837799$ and
+each $k=1,12,100,10^6$, take the four labels $a=\pm k$, $r=0,1$.
+The table through degree 111 with derivative order at most one, total
+jet degree at most two and $t$-degree at most one has rank 90, the
+full number of columns, by reduction modulo $2147483647$. This is a
+finite exclusion for a specific launch. It uses neither the assumption
+of escape nor the asymptotic conclusions of L1 or L2. The same
+[script](check_powers.py) checks 11,268 periodic residue calculations
+for [SparseEGF §2](SparseEGF.md).

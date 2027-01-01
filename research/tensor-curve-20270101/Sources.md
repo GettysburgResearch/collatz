@@ -65,3 +65,36 @@ The work in [PR 267](https://github.com/GettysburgResearch/collatz/tree/88472494
 concerns a separate source, constantterm/gln. Its proposed Collatz
 arguments have their own dependencies. A similar theorem name in
 the two releases does not transfer a proof between them.
+
+## What made it into the proofs
+
+| Input or design choice | Where the argument uses it | What is still needed |
+|---|---|---|
+| VII and VIII on the tensor products in C2 | [Signs](Signs.md) controls correlations including repeated states. [TimeAverage](TimeAverage.md) combines this with the local limits of PR 237 to distinguish three possible fates by a single random prime. | A bound on the actual orbit sums that beats the diagonal contribution. |
+| XXIX, Theorem 9.2, Theorem 131.1 and Corollary 131.2 | [Jets](Jets.md) takes a good Euler product for each state and uses its logarithmic derivative in the domain of absolute convergence. | The exact period identifications in the source are assumed. Any fixed finite list of primes loses the required independence. |
+| XX, integral quartic graphs, and the earlier single-fold representation preprint | [Quartic](positivity/Quartic.md) encodes two finite witness counts. The positive-frequency kernel forces a natural boundary at a line determined by the least failed input. | Continuation does not follow merely from the graph being smooth or isomorphic to affine space. |
+| I, the limiting loss, and VIII and XIX on positive tests and boundary terms | [Clock](positivity/Clock.md) uses loss of a monotone test at future minima. [Slice](reciprocity/Slice.md) recovers the ordered reciprocal squares of failed inputs from one side of a Fourier spectrum. | Bounds on the full signed test at fixed starts. Neither proof assumes an OpenAI theorem. |
+| VII, separate slots of an alternating tensor | [Columns](reciprocity/Columns.md) and [Rows](reciprocity/Rows.md) control simultaneous determinant estimates in the arithmetic of PR 268. | Their quantitative consequences require the earlier estimates cited there. The qualitative conclusion in [Octave](Octave.md) has a separate proof. |
+| One equation visible at many places | [Exponential](Exponential.md) uses the prime derivative in the divided power ring. [PrimePositions](PrimePositions.md) combines overlaps of many prime shifts with a finite-dimensional linearization. | These are independent arguments. No functor from ordinary Collatz trajectories to the objects of VII or VIII has been constructed. |
+
+The earlier OpenAI Schanuel and abc sources used in
+[Powers](positivity/Powers.md) and [Twists](Twists.md) are
+separate from the December 31 update. The precise additional
+hypotheses are stated at their uses. In particular the moving
+binary-form estimate in Twists needs its own justification.
+
+## Why the two different kinds of prime matter
+
+In the elliptic tests the trajectory is held fixed while one
+samples a large prime. The term that remains in a second moment
+is the probability of encountering the same state twice in
+the chosen experiment. An additional cancellation theorem about
+primes alone cannot remove this term.
+
+In the differential argument the prime also chooses the **date**.
+The relation at the launch is differentiated $p$ times and then
+reduced modulo $p$. The same equation controls the tail at date
+$p$ at all sufficiently large primes. This makes the overlap of
+two or more such tails meaningful without any conjecture about
+random parities. It also explains the limitation: this second
+argument needs an equation on an individual trajectory to start.

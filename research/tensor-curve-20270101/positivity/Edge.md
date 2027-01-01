@@ -175,4 +175,3 @@ Run `python3 -B check_edge.py` here. It checks the launch formula, the mixed-pai
 
 [trace]: https://github.com/GettysburgResearch/collatz/blob/d78dda3d0145b3c4ed37572f47dfcb0df11d27d3/research/inverse-circuits-20261220/mixing/TRACE.md
 [fourier]: https://github.com/GettysburgResearch/collatz/blob/d78dda3d0145b3c4ed37572f47dfcb0df11d27d3/research/inverse-circuits-20261220/mixing/FOURIER.md
-

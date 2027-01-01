@@ -161,3 +161,13 @@ $C$ accordingly.
 
 This lemma assumes the simultaneous congruences on the indicated
 interval. It does not itself propagate them.
+
+## 5. Finite checks
+
+Run `python -B check_shadows.py` here with SymPy. The
+[script](check_shadows.py) tests the centered transport on 3,060
+powers of words and checks 186 exact or inexact polynomial
+transports by resultants. It also clears eight coefficient
+matrices for lists of polynomials with a common root in every
+proper sublist but no common root in the full list. These checks
+cover finite algebra, without testing the asymptotic thresholds.
