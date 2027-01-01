@@ -160,7 +160,7 @@ $$
 $$
 where $\log^- u=\max(0,-\log u)$. Indeed
 $f(z)e^{i\tau z}/(z+i)^3$ is bounded in the upper half-plane.
-Map the disk to it with the center going to a nonzero value.
+Map the disk to it with the center going to a point where $f$ is nonzero.
 The mean inequality for log modulus on concentric circles bounds
 the averages of the negative part since the positive part is
 bounded. Fatou's lemma and the boundary change of variables give

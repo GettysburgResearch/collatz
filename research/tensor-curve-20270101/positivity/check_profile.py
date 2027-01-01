@@ -37,6 +37,31 @@ def phase_checks():
     return words, identities
 
 
+def levels_checks():
+    identities = 0
+    levels = [0, 5, 11]
+    for n in range(4, 41):
+        for numerator in (1, 2**(n+7), 3**n+2**(2*n)):
+            for coefficients in ((-27, 0, 0), (2, 9, 0), (6, -3, 1), (0, -2, -9)):
+                j = max(i for i, x in enumerate(coefficients) if x)
+                common = 3**(n+levels[-1])
+                residue = sum(
+                    x*(numerator % 3**(n+m))*3**(levels[-1]-m)
+                    for x, m in zip(coefficients, levels)
+                ) % common
+                multiplier = sum(coefficients[i]*3**(levels[j]-levels[i])
+                                 for i in range(j+1))
+                reduced = n+levels[j]
+                while multiplier % 3 == 0:
+                    multiplier //= 3
+                    reduced -= 1
+                assert coefficients[j] % 3**(n+levels[j]-reduced) == 0
+                assert coefficients[j] % 3**(n+levels[j]-reduced+1) != 0
+                assert residue == (multiplier*numerator % 3**reduced)*(common//3**reduced)
+                identities += 1
+    return identities
+
+
 def center(h, a, q):
     modulus = 3**q
     odd = h*pow(2, -a, modulus) % modulus
@@ -108,6 +133,8 @@ def trace_checks():
 if __name__ == "__main__":
     words, identities = phase_checks()
     cuts, middles, interior, rounded = trace_checks()
+    levels = levels_checks()
     print(f"Words {words}, phase identities {identities}")
+    print(f"Multi-level reductions {levels}")
     print(f"Cuts {cuts}, forced middle transitions {middles}")
     print(f"Interior longest gaps {interior}, including rounded {rounded}")
