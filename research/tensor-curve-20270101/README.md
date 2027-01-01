@@ -52,6 +52,8 @@ integer factorial weights $1/(n!)^r$ simultaneously. It restricts
 each prime comparison to fewer than $p$ rows, where the weighted
 binomial identity still holds. The unweighted case $r=0$ for
 positive integer powers remains a separate problem.
+[Sampling](reciprocity/Sampling.md) treats the exponential series
+for state powers observed on one fixed arithmetic progression of dates.
 
 The same prime-shift idea gives a statement beyond Collatz.
 [PolynomialGrowth E2](PolynomialGrowth.md) proposes that if
