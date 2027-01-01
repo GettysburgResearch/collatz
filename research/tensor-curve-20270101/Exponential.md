@@ -248,6 +248,23 @@ formulas to see that $2^l$ divides their difference. Thus a
 state repeats. Conversely an eventual repetition with preperiod
 $a$ and period $b$ gives $D^a(D^b-1)F=0$. This proves E1.
 
+### Elementary alternative to the prime number theorem
+
+One may use [Sieve](positivity/Sieve.md) instead of Maynard and
+the following final estimate. Once $v$ is fixed, summing (3)
+over dyadic intervals gives $o(N/\log N)$ defects between
+$\sqrt N$ and $N$. Indeed the ratios in (3) tend to zero
+uniformly for targets above $\sqrt N$, and the geometric sum
+of the numerators is $O(N)$. Use all primes from $\sqrt N$
+through $N-R$ in §5. Each nonzero $P(n+1)$ still costs only a
+bounded number since $\log p\ge(\log N)/2$. Their original
+total log weight is at least $N\log2-o(N)$: the central binomial
+coefficient at $2\lfloor N/2\rfloor$ has that lower bound in
+log size, each prime above $\sqrt N$ occurs at most once, and
+the smaller primes contribute $O(\sqrt N\log N)$ by the factorial
+valuation formula. Dropping the final $R$ positions costs
+$O_R(\log N)$. This also beats $N\log(3/2)$.
+
 ## 6. Scope
 
 The proof uses both ordinary height and the exact possible
