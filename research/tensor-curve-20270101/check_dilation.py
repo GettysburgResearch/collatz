@@ -84,6 +84,39 @@ def spectral():
     return count
 
 
+def coordinates(n, k):
+    # Product prime-power bases. Each CRT component root is chosen so
+    # their product is the original primitive root.
+    out = {0: 1}
+    for p in range(2, n+1):
+        if not prime(p) or n % p:
+            continue
+        m = p
+        while n % (m*p) == 0:
+            m *= p
+        unit = (n//m)*pow(n//m, -1, m)
+        t, b = k % m, m//p
+        group = {t: 1} if t < m-b else {t-j*b: -1 for j in range(1, p)}
+        out = {(u+unit*v) % n: a*c for u, a in out.items() for v, c in group.items()}
+    return out
+
+
+def product_bases():
+    total = 0
+    for n in range(1, 91):
+        p, z = primitive(n)
+        basis = set()
+        for k in range(n):
+            c = coordinates(n, k)
+            assert all(abs(a) == 1 for a in c.values())
+            assert sum(a*pow(z, j, p) for j, a in c.items()) % p == pow(z, k, p)
+            basis.update(c)
+            total += 1
+        assert len(basis) == sum(gcd(n, k) == 1 for k in range(n))
+    return total
+
+
 if __name__ == "__main__":
     print("positive rational laps, intervals:", *lap_checks())
     print("exact frequency selectors and reduced residue laws:", spectral())
+    print("prime-power basis expansions:", product_bases())
