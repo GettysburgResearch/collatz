@@ -166,9 +166,9 @@ The intermediate strip has limiting upper probability tending to zero with $\del
 ## 6. Several separated trit levels on the same path
 
 Take finitely many nonnegative trit levels $m_j$ with distinct limits $a_j=\lim\gamma m_j/\sqrt s$, under the fixed-clock assumptions of (2). On a single word define the circle coordinates
-$
+$$
                    U_j=\frac{2^s Z_n}{3^{n+m_j}}\pmod1 .
-$
+$$
 The law of the whole interpolated path in §5 together with these coordinates converges to the following law. First draw $Y$ as in §5 and put $M=\max Y$. Conditional on $Y$,
 
 * the coordinates with $a_j>M$ equal zero,
@@ -179,15 +179,15 @@ The equalities $a_j=M$ have probability zero. Thus the limit describes which of 
 To prove the assertion, test with a bounded continuous function of the path times a character $e(\sum_j l_j U_j)$ for fixed integers $l_j$. One may replace the path by its interpolation at pair cuts and endpoints. Their sup distance is $O(1/\sqrt s)$ and tightness gives convergence of the expected difference to zero. Partition according to the position of $M_s/\sqrt s$ between the $a_j$, omitting strips of fixed width $\delta$ about those levels. On each remaining event replace all coordinates with $a_j>M_s/\sqrt s$ by zero, at a uniform error tending to zero as in §5. With no remaining nonzero $l_j$, use weak convergence of the path.
 
 Otherwise let $j_*$ be the highest remaining level with nonzero coefficient. The character has denominator $3^{n+m_{j_*}}$ and numerator multiplier
-$
+$$
                   2^s\sum_{a_j\le a_{j_*}} l_j3^{m_{j_*}-m_j}.
-$
+$$
 Its order at three equals the fixed $v_3(l_{j_*})$ for large $s$, since the level differences diverge. After cancellation the effective extra level is $m_{j_*}-v_3(l_{j_*})$. If this is negative, use the same estimates starting at a later first cut $u_0$ after at least $1+v_3(l_{j_*})$ ones, so all ternary exponents are positive there. More precisely, choose a fixed odd first cut $u_0$ large enough that having fewer ones before this cut has arbitrarily small limiting probability, by the binomial limit on initial segments. Condition on these first bits. The proof of (4)–(7) from this cut is unchanged except for $O(u_0)$ in the early log-size bound. The omitted initial phase is fixed, and the pair cuts after $u_0$ have the original alignment. For the high excursion the margin is at least a fixed multiple of $\delta\sqrt s$, so this bounded cost has no effect. Let the negligible initial probability tend to zero. Thus (7) and the grid argument in §5 give cancellation even with the path test and partition as marks. Sending $\delta\downarrow0$ and using density of the characters proves the claimed joint limit.
 
 There is also a random-clock version. Suppose the levels satisfy
-$
+$$
        \frac{\gamma(n+m_j)-2n}{\sqrt{2n}}\longrightarrow\tau_j
-$
+$$
 for distinct finite $\tau_j$. Take the same circle coordinates with $s=S_n$ in their numerators. Jointly with $(S_n-2n)/\sqrt{2n}$ they converge to a standard normal $G$ with coordinates conditionally zero when $\tau_j>G$ and independent uniform when $\tau_j<G$. Indeed partition according to the clock, again omitting fixed strips. On the low side the half-moment estimate of §4 gives the replacement by zero. For the highest surviving nonzero character the effective extra level is now positive, and (3) on each clock slice gives cancellation. Remove the strips by the normal limit. In both versions the coordinates are tested on the circle, so no point-mass assertion at a specific finite residue is intended.
 
 ## 7. Bounded checks
