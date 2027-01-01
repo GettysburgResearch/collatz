@@ -317,3 +317,19 @@ This proves E3. It does not prove simultaneous differential
 independence of several observables or supply an equation for an
 arbitrary ordinary launch. A nonstandard periodic orbit also
 satisfies the differential equation criterion.
+
+## 6. Alternative last step and checks
+
+For the field $\mathbb C(t)$ in E3, one may replace the final use
+of Rows by [Lacunary §3](../positivity/Lacunary.md), directly
+from the uniform bound on defects in $[N/4,N]$ and stabilization
+of the prediction.
+
+Run `python -B check_polynomial.py` in this directory with SymPy.
+The [script](check_polynomial.py) tests (1)–(2) on 4,080 path
+pairs for three quadratic observations. It uses square-free
+resultants and checks 10,796 modular intersections at nine primes.
+It also tests the finite rank restart for 42 periodic words with
+specified observations and the binomial comparison used in
+[Moments](Moments.md). These finite checks do not certify the
+asymptotic arguments.
