@@ -57,61 +57,85 @@ def launch_checks():
     return words, orientations
 
 
-def centered(x):
-    return (x+F(1, 2)) % 1 - F(1, 2)
+def valuation(x, p):
+    assert x
+    exponent = 0
+    while x % p == 0:
+        x //= p
+        exponent += 1
+    return exponent
 
 
-def jump_checks():
+def center(h, a, q):
+    modulus = 2**a
+    odd = 3**q
+    g = (-h*pow(odd, -1, modulus)) % modulus
+    assert g*2 != modulus
+    if 2*g > modulus:
+        g -= modulus
+    return odd*g
+
+
+def trace_checks():
     rng = Random(831695)
-    count, reconstructions = 0, 0
-    for reverse in (False, True):
-        for _ in range(200):
-            s, prefix, pairs = 100, 8, 29
-            p = rng.choice([F(1, 2), F(5, 8), F(2, 3)])
-            bits = [1]+[int(rng.randrange(p.denominator) < p.numerator)
-                        for _ in range(s-1)]
-            mod = 2**(s+1)
-            h = rng.randrange(1, mod)
-            a, r, u, jumps = [], [], [], []
-            for j in range(pairs+1):
-                i = prefix+2*j
-                if reverse:
-                    i = s-i
-                q = sum(bits[:i])
-                phase = centered(F(-2**i*h*pow(3, -q, mod), mod))
-                coeff = F(3**q, 2**i)*phase
-                assert (2**i * (coeff+F(h, mod))).denominator == 1
-                if j:
-                    g = abs(q-r[-1])
-                    if reverse:
-                        k = 4*phase-3**g*prev
-                        ell = k/3**g
-                    else:
-                        k = 3**g*phase-4*prev
-                        ell = k/4
-                    assert k.denominator == 1 and abs(k) <= 6
-                    assert coeff-a[-1] == ell * F(3**r[-1], 2**u[-1])
-                    if k:
-                        assert max(abs(phase), abs(prev)) > F(1, 20)
-                        jumps.append((j-1, ell))
-                        count += 1
-                a.append(coeff)
-                r.append(q)
-                u.append(i)
-                prev = phase
-            for i, (t0, _) in enumerate(jumps):
-                total = 0
-                for t, ell in jumps[i:]:
-                    total += ell * F(3)**(r[t]-r[t0]) * F(2)**(u[t0]-u[t])
-                    assert a[t+1] == a[t0]+total * F(3**r[t0], 2**u[t0])
-                    reconstructions += 1
-    # The geometric coding sum is less than one, by an integral bound.
-    assert 108*F(1, 2**10)*(1+F(1, 8)) < 1
-    return count, reconstructions
+    transitions, retained, recovered, rounded = 0, 0, 0, 0
+    for trial in range(220):
+        pairs, end = 72, 9
+        s = 2*pairs+end*2
+        p = rng.choice([F(1, 2), F(5, 8), F(2, 3)])
+        bits = [1]+[int(rng.randrange(p.denominator) < p.numerator)
+                    for _ in range(s-1)]
+        h = rng.randrange(1, 2**s, 2)
+        a = [s+1-(end+2*i) for i in range(pairs+1)]
+        q = [sum(bits[:end+2*i]) for i in range(pairs+1)]
+        # Some exact long returns to exercise actual rounding.
+        if trial % 5 == 0:
+            idx = rng.randrange(6, 20)
+            h = 2**a[idx]-3**q[idx+20]
+        u = [center(h, aa, qq) for aa, qq in zip(a, q)]
+        z = []
+        for i in range(pairs):
+            assert (u[i]+h) % 2**a[i] == 0 and u[i] % 3**q[i] == 0
+            k, r = divmod(u[i+1]-u[i], 2**a[i+1]*3**q[i])
+            assert r == 0 and abs(k) <= 6
+            if k:
+                assert any(20*abs(u[j]) > 2**a[j]*3**q[j] for j in (i, i+1))
+            z.append(k)
+            transitions += 1
+        last = {x: i for i, x in enumerate(u)}
+        trace = []
+        v = [u[0]]
+        while v[-1] != u[-1]:
+            t = last[v[-1]]
+            assert z[t]
+            trace.append(t)
+            v.append(u[t+1])
+        assert len(set(v)) == len(v)
+        retained += len(trace)
+        for i, t in enumerate(trace):
+            difference = v[i+1]-v[i]
+            assert valuation(difference//z[t], 2) == a[t+1]
+            assert valuation(difference//z[t], 3) == q[t]
+            if i == 0:
+                continue
+            prev = trace[i-1]
+            d = t-prev
+            level = d.bit_length()-1
+            M = 2**max(0, level-3)
+            aa = a[prev+1]//M*M
+            qq = q[t]//M*M
+            assert u[prev+1] == u[t] == v[i]
+            assert 2*abs(v[i]) < 2**aa * 3**qq
+            assert center(h, aa, qq) == v[i]
+            recovered += 1
+            rounded += int(M > 1)
+    assert rounded
+    return transitions, retained, recovered, rounded
 
 
 if __name__ == "__main__":
     words, pairs = launch_checks()
-    changes, codes = jump_checks()
+    transitions, retained, recovered, rounded = trace_checks()
     print(f"Words {words}, mixed orientations {pairs}")
-    print(f"Nonzero jumps {changes}, reconstructed segments {codes}")
+    print(f"Transitions {transitions}, retained {retained}")
+    print(f"Reconstructed centers {recovered}, including rounded {rounded}")
